@@ -76,7 +76,7 @@ var SETTINGS = {
         "On purchases of $750 or more with your TechNet credit card.",
         "Subject to credit approval."
       ],
-      url: "https://www.technetprofessional.com/synchrony",
+      url: "https://www.synchrony.com/mmc/CR220919605",
       link: "Explore TechNet"
     }
   ]
