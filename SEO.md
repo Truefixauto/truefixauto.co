@@ -8,7 +8,7 @@ Hours in the live HTML are the winter schedule: Monday to Saturday, 9:00 AM to 5
 | --- | --- | --- | --- | --- | --- |
 | Home | `index.html` | TrueFix Auto \| Auto Repair in Colorado Springs | Veteran-owned auto repair at 3826 E Pikes Peak Ave, Colorado Springs. Oil changes $74.99. Alignments $99.99. Call (719) 877-3191. | Same as title | Same as meta description |
 | Services hub | `services.html` | Auto Repair Services in Colorado Springs \| TrueFix Auto | One page per repair and maintenance job. | Same as title | Same as meta description |
-| Each service | `brake-repair.html` and the other service files | `[Service] in Colorado Springs \| TrueFix Auto` | Service name, Colorado Springs, price or by quote, warranty, phone. | Same as title | Same as meta description |
+| Each service | `brake-repair-colorado-springs.html` and the other service files | `[Service] in Colorado Springs \| TrueFix Auto` | Service name, Colorado Springs, price or by quote, warranty, phone. | Same as title | Same as meta description |
 | Vehicles | `vehicles.html` | Vehicles We Service in Colorado Springs \| TrueFix Auto | Make pages are waiting on the confirmed list. | Same as title | Same as meta description |
 | Pricing | `pricing.html` | Prices in Colorado Springs \| TrueFix Auto | Full synthetic oil change $74.99, alignment $99.99, vehicle inspections start at $99.99, pre-purchase inspection $139.99. TrueFix Auto, Colorado Springs. | Same as title | Same as meta description |
 | About | `about.html` | About Cowboy and TrueFix Auto in Colorado Springs | Cowboy is a U.S. Army veteran and the owner of TrueFix Auto at 3826 E Pikes Peak Ave, Colorado Springs. | Same as title | Same as meta description |
