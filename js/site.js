@@ -1,0 +1,382 @@
+/* TrueFix Auto owner settings.
+   Change the values below. You do not need to edit the page layout.
+   Hours: winter close is 5:00 PM. When daylight saving time returns in spring,
+   change hoursClose to "6:00 PM". Also update the matching hours text in each
+   HTML page if you want the no-JavaScript fallback to match. */
+var SETTINGS = {
+  phoneDisplay: "(719) 877-3191",
+  phoneHref: "tel:+17198773191",
+  email: "service@truefixauto.co",
+  street: "3826 E Pikes Peak Ave",
+  cityLine: "Colorado Springs, CO 80909",
+  hoursDays: "Monday to Saturday",
+  hoursOpen: "9:00 AM",
+  hoursClose: "5:00 PM",
+  sunday: "Sunday closed",
+  reviewUrl: "https://share.google/cd39ug82nThUmrA51",
+  tekmetricShopId: "3cb3215a-6490-4fc7-a79a-b58e09e67d48",
+  deposit: 0,
+  /* Promo end date is a placeholder. Replace it when the owner sets the real end date. */
+  promo: {
+    text: "Full synthetic oil change $74.99, up to 5 quarts of full synthetic. Alignment $99.99.",
+    href: "specials.html",
+    end: "2027-12-31"
+  },
+  /* Add a video later: { provider: "youtube", id: "VIDEO_ID" } or { provider: "vimeo", id: "123" }. */
+  videos: [],
+  /* Financing partners. logo is a path such as "img/affirm-logo.webp".
+     url is the official page. The card link opens that url in a new tab.
+     Do not add rates that the provider has not given us. */
+  financingPartners: [
+    {
+      name: "Affirm",
+      logo: "img/affirm-logo.webp",
+      alt: "Affirm",
+      headline: "Pay over time with Affirm.",
+      lines: [
+        "A plan can show with your estimate.",
+        "Read the terms before you accept.",
+        "Skip it and pay the shop instead."
+      ],
+      url: "https://www.affirm.com",
+      link: "Explore Affirm"
+    },
+    {
+      name: "Klarna",
+      logo: "img/klarna-logo.webp",
+      alt: "Klarna",
+      headline: "Pay flexibly with Klarna.",
+      lines: [
+        "Klarna may offer a way to split the bill.",
+        "The offer is for this visit.",
+        "Say yes only after you read it."
+      ],
+      url: "https://www.klarna.com/us/",
+      link: "Explore Klarna"
+    },
+    {
+      name: "Sunbit",
+      logo: "img/sunbit-logo.webp",
+      alt: "Sunbit",
+      headline: "Service now, pay over time.",
+      lines: [
+        "Get the repair, then pay on Sunbit's schedule.",
+        "The details live on their page.",
+        "Nothing starts until you accept."
+      ],
+      url: "https://sunbit.com",
+      link: "Explore Sunbit"
+    },
+    {
+      name: "TechNet",
+      logo: "img/synchrony-car-care.svg",
+      alt: "Synchrony Car Care",
+      headline: "12 months promotional financing.",
+      lines: [
+        "On purchases of $750 or more with your TechNet credit card.",
+        "Subject to credit approval."
+      ],
+      url: "https://www.technetprofessional.com/synchrony",
+      link: "Explore TechNet"
+    }
+  ]
+};
+
+/* Edit reviews here. The page reprints this list. Source for all: Google.
+   Do not fix customer spelling. */
+var REVIEWS = [
+  {
+    name: "Iris Mendoza",
+    stars: 5,
+    when: "a month ago",
+    topic: "inspection",
+    quote: "The staff is super friendly! I brought my car in for an inspection, and they were incredibly attentive to all my needs. I would definitely come back to this shop, and I highly recommend everyone give them a visit!"
+  },
+  {
+    name: "mayerli perea",
+    stars: 5,
+    when: "a month ago",
+    topic: "general",
+    quote: "True Fix Auto exceeded my expectations! As someone new to the area, finding an honest, trustworthy mechanic was stressful, but he made the entire process painless from beginning to end. He was responsive, accommodating, and got my car fixed the very next day. He's transparent about pricing, provides itemized costs, takes photos, and thoroughly explains what's going on and why each repair is needed. The entire team was helpful, and you can tell they genuinely care about their customers and community. All the great reviews are absolutely true! I would 100% recommend True Fix Auto to friends and family and encourage everyone to support this local business. It's hard to find this level of honesty and customer service. Thank you for making a stressful situation so much easier!"
+  },
+  {
+    name: "Kristina Robertson",
+    stars: 5,
+    when: "a month ago",
+    topic: "exhaust + Bluetooth radio",
+    quote: "We have taken my jeep wrangler here for numerous things, they always do an amazing job! They fixed my exhaust leak, and always have the best customer service! The most recent addition is the Bluetooth radio!"
+  },
+  {
+    name: "Nancy Wilkins",
+    stars: 5,
+    when: "2 weeks ago",
+    topic: "brake pads and winterizing",
+    quote: "Working with the crew from TrueFix Auto was a wonderful experience. They replaced break pads and winterized my vehicle. They are so kind and bend over backwards to help people in their community at a very fair rate. They are now my go-to auto professionals to take care of all my issues!"
+  },
+  {
+    name: "James Curry",
+    stars: 5,
+    when: "a month ago",
+    topic: "brakes",
+    quote: "The service at this place is top-notch. And even more so the honesty. I came in to get my brakes done, and the man who runs the place told me there's still break left life over half, and explain to me the reason why I'm hearing the sensor. I've honestly never experienced such honest group of mechanics. I definitely know where I'm coming back to you for further work on my truck without a doubt, you'd be nuts not to bring your automobile here. Super impressed!"
+  },
+  {
+    name: "Ariel Everaldo",
+    stars: 5,
+    when: "2 weeks ago",
+    topic: "diagnostics",
+    quote: "Paid for a diagnostic on my Mazda 6 and little did I know it would be a complex diag, I'm very impressed with this team. They took pictures of what was found and it was easy going forward with their suggested repairs. 100% recommend!"
+  },
+  {
+    name: "void_sinister",
+    stars: 5,
+    when: "a month ago",
+    topic: "engine replacement",
+    quote: "These gentlemen had me back in my day to day car right away ! I needed a new engine replacement for my Scion-frs , they got me the best quality and best price on labor and on the engine itself!! BEST PART these guys are fast and reliable, my car is back in the best condition and sounds even better now than before.\nThese guys are very good at what they do they are very trustworthy people who get the job done and get you all the information you need to keep you updated about your car progress , appreciate you fellas again so much!!! I recommend anyone to this place for any car problems !"
+  },
+  {
+    name: "Dani Castro",
+    stars: 5,
+    when: "2 months ago",
+    topic: "general",
+    quote: "want to thank the entire TrueFix Auto team for the excellent job they did on my car. They were very professional, friendly, and reliable. They repaired my car perfectly, and I'm very happy with the results.\n\nYou can tell they truly care about their work and their customers. I highly recommend TrueFix Auto 100%! \uD83D\uDE97\u2764\uFE0F\n\nThank you so much for the great service!"
+  },
+  {
+    name: "Rodrigo Martinez",
+    stars: 5,
+    when: "a week ago",
+    topic: "suspension",
+    quote: "They do phenomenal work, they always work on our cars. Very honest group of guys. They worked on our suspension last. 100% recommend truefix auto to anyone looking for an honest mechanic shop."
+  },
+  {
+    name: "Sa\u00e2d Konstantinov",
+    stars: 5,
+    when: "3 weeks ago",
+    topic: "general",
+    quote: "Excellent service! Very professional, honest, and helpful. They did a great job fixing my vehicle, and I couldn't be happier with the experience. Highly recommend this shop to anyone looking for reliable and quality service. Thank you!"
+  }
+];
+
+function tfaHoursLine() {
+  return SETTINGS.hoursDays + ", " + SETTINGS.hoursOpen + " to " + SETTINGS.hoursClose + ". " + SETTINGS.sunday + ".";
+}
+
+function tfaBook(event) {
+  if (event && event.preventDefault) event.preventDefault();
+  if (typeof window.onShowBooking === "function") {
+    window.onShowBooking(SETTINGS.tekmetricShopId);
+    return;
+  }
+  window.location.href = SETTINGS.phoneHref;
+}
+
+function tfaReady(fn) {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", fn);
+  } else {
+    fn();
+  }
+}
+
+tfaReady(function () {
+  var hours = tfaHoursLine();
+  document.querySelectorAll("[data-hours]").forEach(function (node) {
+    node.textContent = hours;
+  });
+
+  var promo = document.querySelector("[data-promo]");
+  if (promo && SETTINGS.promo && SETTINGS.promo.end) {
+    var end = new Date(SETTINGS.promo.end + "T23:59:59");
+    if (!(end.getTime() > Date.now())) promo.hidden = true;
+  }
+
+  var drops = Array.prototype.slice.call(document.querySelectorAll(".nav-drop"));
+  var closeTimer = null;
+  var sawMouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  document.addEventListener("pointerover", function (event) {
+    if (event.pointerType === "mouse") sawMouse = true;
+  }, true);
+  document.addEventListener("mouseover", function () {
+    sawMouse = true;
+  }, true);
+
+  function desktopHover() {
+    return sawMouse && window.matchMedia("(min-width: 901px)").matches;
+  }
+
+  function setOpen(drop, open) {
+    var toggle = drop.querySelector(".nav-drop-btn");
+    drop.classList.toggle("is-open", open);
+    if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function closeAll() {
+    if (closeTimer) {
+      clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+    drops.forEach(function (drop) { setOpen(drop, false); });
+  }
+
+  function openOne(drop) {
+    if (closeTimer) {
+      clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+    drops.forEach(function (other) { setOpen(other, other === drop); });
+  }
+
+  drops.forEach(function (drop) {
+    var toggle = drop.querySelector(".nav-drop-btn");
+    if (!toggle) return;
+    var blockHover = false;
+    var fromHover = false;
+
+    toggle.addEventListener("click", function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!drop.classList.contains("is-open")) {
+        fromHover = false;
+        openOne(drop);
+        return;
+      }
+      if (fromHover) {
+        fromHover = false;
+        return;
+      }
+      blockHover = true;
+      setOpen(drop, false);
+    });
+
+    drop.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () { closeAll(); });
+    });
+
+    drop.addEventListener("mouseenter", function () {
+      if (!desktopHover() || blockHover) return;
+      fromHover = true;
+      openOne(drop);
+    });
+
+    drop.addEventListener("mouseleave", function () {
+      if (!desktopHover()) return;
+      blockHover = false;
+      fromHover = false;
+      if (closeTimer) clearTimeout(closeTimer);
+      closeTimer = setTimeout(function () {
+        closeTimer = null;
+        setOpen(drop, false);
+      }, 250);
+    });
+  });
+
+  document.addEventListener("click", function (event) {
+    var inside = drops.some(function (drop) { return drop.contains(event.target); });
+    if (!inside) closeAll();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeAll();
+  });
+
+  var menuButton = document.querySelector("[data-menu]");
+  var menu = document.querySelector("[data-nav]");
+  if (menuButton && menu) {
+    menuButton.addEventListener("click", function () {
+      var open = menu.classList.toggle("tfa-open");
+      menuButton.setAttribute("aria-expanded", open ? "true" : "false");
+      menuButton.textContent = open ? "Close" : "Menu";
+    });
+  }
+
+  var reviewRoot = document.querySelector("[data-reviews]");
+  if (reviewRoot && typeof REVIEWS !== "undefined") {
+    reviewRoot.textContent = "";
+    /* Grid shows the first 9 of the 10 real reviews so every row is full. The full list stays above. */
+    REVIEWS.slice(0, 9).forEach(function (review) {
+      var card = document.createElement("article");
+      card.className = "rev";
+      var stars = document.createElement("p");
+      stars.className = "stars";
+      stars.setAttribute("aria-label", review.stars + " stars");
+      stars.textContent = "\u2605\u2605\u2605\u2605\u2605";
+      var quote = document.createElement("p");
+      quote.className = "quote";
+      quote.textContent = review.quote.replace(/\s+/g, " ").trim();
+      var who = document.createElement("p");
+      who.className = "who";
+      who.textContent = review.name + " \u00b7 Google review";
+      card.appendChild(stars);
+      card.appendChild(quote);
+      card.appendChild(who);
+      reviewRoot.appendChild(card);
+    });
+  }
+
+  var financeRoot = document.querySelector("[data-financing]");
+  if (financeRoot && SETTINGS.financingPartners && SETTINGS.financingPartners.length) {
+    financeRoot.textContent = "";
+    SETTINGS.financingPartners.forEach(function (partner) {
+      var card = document.createElement("article");
+      card.className = "partner";
+      if (partner.logo) {
+        var img = document.createElement("img");
+        img.src = partner.logo;
+        img.alt = partner.alt || partner.name;
+        card.appendChild(img);
+      }
+      var headline = document.createElement("h3");
+      headline.className = "partner-headline";
+      headline.textContent = partner.headline || partner.name;
+      card.appendChild(headline);
+      (partner.lines || []).forEach(function (line) {
+        var copy = document.createElement("p");
+        copy.className = "partner-line";
+        copy.textContent = line;
+        card.appendChild(copy);
+      });
+      var link = document.createElement("a");
+      link.className = "partner-link";
+      link.href = partner.url || "#";
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = partner.link || ("Explore " + partner.name);
+      card.appendChild(link);
+      financeRoot.appendChild(card);
+    });
+  }
+
+  var videoRoot = document.querySelector("[data-videos]");
+  var videoBand = document.querySelector("[data-videos-band]");
+  if (videoRoot && SETTINGS.videos && SETTINGS.videos.length) {
+    if (videoBand) videoBand.hidden = false;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    SETTINGS.videos.forEach(function (video) {
+      var src = "";
+      if (video.provider === "youtube" && video.id) {
+        src = "https://www.youtube-nocookie.com/embed/" + video.id + "?mute=1&playsinline=1";
+      }
+      if (video.provider === "vimeo" && video.id) {
+        src = "https://player.vimeo.com/video/" + video.id + "?muted=1";
+      }
+      if (!src) return;
+      var frame = document.createElement("iframe");
+      frame.title = "Shop video";
+      frame.dataset.src = src + (reduce ? "" : "&autoplay=1");
+      frame.allow = "autoplay; fullscreen";
+      frame.loading = "lazy";
+      videoRoot.appendChild(frame);
+    });
+    if (!reduce && "IntersectionObserver" in window) {
+      var watcher = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var frame = entry.target;
+          if (entry.isIntersecting && frame.dataset.src && !frame.src) frame.src = frame.dataset.src;
+          if (!entry.isIntersecting && frame.src) frame.src = "";
+        });
+      }, { threshold: 0.4 });
+      videoRoot.querySelectorAll("iframe").forEach(function (frame) { watcher.observe(frame); });
+    }
+  }
+});

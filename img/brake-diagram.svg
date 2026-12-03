@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Diagram of a brake disc and caliper">
+  <rect width="800" height="450" fill="#F3EBDD"/>
+  <g fill="none" stroke="#3F7A32" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="300" cy="225" r="150"/>
+    <circle cx="300" cy="225" r="48"/>
+    <path d="M252 225h96M300 177v96"/>
+    <path d="M430 150h90c28 0 48 22 48 50v50c0 28-20 50-48 50h-90V150z"/>
+    <path d="M448 190h70M448 225h70M448 260h70"/>
+  </g>
+  <circle cx="300" cy="225" r="18" fill="#3F7A32"/>
+</svg>
