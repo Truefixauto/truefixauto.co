@@ -73,11 +73,11 @@ var SETTINGS = {
       alt: "Synchrony Car Care",
       headline: "12 months promotional financing.",
       lines: [
-        "On purchases of $750 or more with your TechNet credit card.",
+        "On purchases of $750 or more with your Synchrony Car Care credit card.",
         "Subject to credit approval."
       ],
       url: "https://www.synchrony.com/mmc/CR220919605",
-      link: "Explore TechNet"
+      link: "Explore Synchrony"
     }
   ]
 };
