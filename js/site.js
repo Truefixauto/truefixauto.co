@@ -291,7 +291,7 @@ tfaReady(function () {
   }
 
   var reviewRoot = document.querySelector("[data-reviews]");
-  if (reviewRoot && typeof REVIEWS !== "undefined") {
+  if (reviewRoot && typeof REVIEWS !== "undefined" && !reviewRoot.querySelector(".rev")) {
     reviewRoot.textContent = "";
     /* Grid shows the first 9 of the 10 real reviews so every row is full. The full list stays above. */
     REVIEWS.slice(0, 9).forEach(function (review) {
