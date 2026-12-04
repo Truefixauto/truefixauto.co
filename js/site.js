@@ -469,4 +469,31 @@ tfaReady(function () {
       sendEvent("schedule_service", "", "Schedule Service");
     }
   });
+
+  /* Tekmetric pushes {event:"bookingTool:success"} when a booking finishes.
+     Turn that into one GA4 booking_complete. Ignore our own follow-up pushes. */
+  if (!window.__tfaBookingWatch) {
+    window.__tfaBookingWatch = true;
+    window.dataLayer = window.dataLayer || [];
+    var rawPush = window.dataLayer.push;
+    var sendingBooking = false;
+    function reportBooking(entry) {
+      if (sendingBooking || !entry || typeof entry !== "object") return;
+      if (entry.event !== "bookingTool:success") return;
+      sendingBooking = true;
+      try {
+        sendEvent("booking_complete", "", "Booking complete");
+      } finally {
+        sendingBooking = false;
+      }
+    }
+    window.dataLayer.push = function () {
+      var result = rawPush.apply(this, arguments);
+      if (!sendingBooking) {
+        for (var i = 0; i < arguments.length; i++) reportBooking(arguments[i]);
+      }
+      return result;
+    };
+    for (var j = 0; j < window.dataLayer.length; j++) reportBooking(window.dataLayer[j]);
+  }
 })();
