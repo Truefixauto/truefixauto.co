@@ -380,3 +380,75 @@ tfaReady(function () {
     }
   }
 });
+
+/* Click tracking. One delegated listener. Safe to load twice. */
+(function () {
+  if (window.__tfaClickTracking) return;
+  window.__tfaClickTracking = true;
+
+  function trimmedText(el) {
+    return (el.textContent || "").replace(/\s+/g, " ").trim();
+  }
+
+  function socialPlatform(href) {
+    var value = href.toLowerCase();
+    if (value.indexOf("facebook.com") !== -1 || value.indexOf("fb.com") !== -1) return "facebook";
+    if (value.indexOf("instagram.com") !== -1) return "instagram";
+    if (value.indexOf("tiktok.com") !== -1) return "tiktok";
+    if (value.indexOf("youtube.com") !== -1 || value.indexOf("youtu.be") !== -1) return "youtube";
+    if (value.indexOf("linkedin.com") !== -1) return "linkedin";
+    return "";
+  }
+
+  function sendEvent(name, linkUrl, linkText, platform) {
+    var params = {
+      link_url: linkUrl || "",
+      page_path: location.pathname,
+      link_text: linkText || ""
+    };
+    if (platform) params.platform = platform;
+    window.dataLayer = window.dataLayer || [];
+    var queued = { event: name };
+    var key;
+    for (key in params) {
+      if (Object.prototype.hasOwnProperty.call(params, key)) queued[key] = params[key];
+    }
+    window.dataLayer.push(queued);
+    if (typeof gtag === "function") {
+      params.transport_type = "beacon";
+      gtag("event", name, params);
+    }
+  }
+
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+    if (!target || !target.closest) return;
+    var link = target.closest("a");
+    var button = target.closest("button");
+    if (link) {
+      var href = link.getAttribute("href") || "";
+      var text = trimmedText(link);
+      var lower = href.toLowerCase();
+      if (lower.indexOf("tel:") === 0) {
+        sendEvent("phone_call", href, text);
+        return;
+      }
+      if (lower.indexOf("synchrony.com") !== -1) {
+        sendEvent("financing_click", href, text);
+        return;
+      }
+      var platform = socialPlatform(href);
+      if (platform) {
+        sendEvent("social_click", href, text, platform);
+        return;
+      }
+      if (lower.indexOf("tekmetric") !== -1) {
+        sendEvent("schedule_service", href, text);
+        return;
+      }
+    }
+    if (button && trimmedText(button) === "Schedule Service") {
+      sendEvent("schedule_service", "", "Schedule Service");
+    }
+  });
+})();
