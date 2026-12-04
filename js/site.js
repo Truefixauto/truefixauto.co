@@ -402,6 +402,18 @@ tfaReady(function () {
     return "";
   }
 
+  function isReviewLink(href) {
+    var value = href.toLowerCase();
+    if (value.indexOf("search.google.com/local/writereview") !== -1) return true;
+    if (value.indexOf("g.page/r/") !== -1) return true;
+    if (value.indexOf("maps.google.") !== -1) return true;
+    if (value.indexOf("google.com/maps") !== -1) return true;
+    if (value.indexOf("share.google/") !== -1) return true;
+    if (value.indexOf("yelp.com") !== -1) return true;
+    if ((value.indexOf("facebook.com") !== -1 || value.indexOf("fb.com") !== -1) && value.indexOf("review") !== -1) return true;
+    return false;
+  }
+
   function sendEvent(name, linkUrl, linkText, platform) {
     var params = {
       link_url: linkUrl || "",
@@ -437,6 +449,10 @@ tfaReady(function () {
       }
       if (lower.indexOf("synchrony.com") !== -1) {
         sendEvent("financing_click", href, text);
+        return;
+      }
+      if (isReviewLink(lower)) {
+        sendEvent("review_click", href, text);
         return;
       }
       var platform = socialPlatform(href);
