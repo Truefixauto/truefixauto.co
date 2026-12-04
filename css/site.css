@@ -1502,6 +1502,9 @@ pre { white-space: pre-wrap; font-family: Barlow, sans-serif; }
 }
 
 .band.cream .eyebrow { color: #386f2d; }
+.card > .eyebrow,
+.tfa-card > .eyebrow,
+.oil-more a { color: #386f2d; }
 .card > h2 {
   font-size: 1.17em;
   margin: 1em 0;
