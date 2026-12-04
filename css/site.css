@@ -198,7 +198,7 @@ p, li, label, summary { color: inherit; background: transparent; }
   text-decoration: none;
 }
 .hub-card h3 { font-size: 22px; margin: 0; }
-.hub-card span { color: var(--green-btn); font-family: "Barlow Condensed", sans-serif; font-weight: 700; }
+.hub-card span { color: #386f2d; font-family: "Barlow Condensed", sans-serif; font-weight: 700; }
 .nav-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
 .nav-actions .nav-call {
   color: #fff;
@@ -776,7 +776,7 @@ a.ex-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(17,17
 .partner-link {
   margin-top: auto;
   padding-top: 8px;
-  color: var(--green-btn);
+  color: #386f2d;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -1501,3 +1501,9 @@ pre { white-space: pre-wrap; font-family: Barlow, sans-serif; }
   .make-intro .make-photo { order: -1; }
 }
 
+.band.cream .eyebrow { color: #386f2d; }
+.card > h2 {
+  font-size: 1.17em;
+  margin: 1em 0;
+}
+aside[aria-label="Call"] { display: contents; }

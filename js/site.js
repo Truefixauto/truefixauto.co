@@ -291,7 +291,7 @@ tfaReady(function () {
   }
 
   var reviewRoot = document.querySelector("[data-reviews]");
-  if (reviewRoot && typeof REVIEWS !== "undefined") {
+  if (reviewRoot && typeof REVIEWS !== "undefined" && !reviewRoot.querySelector(".rev")) {
     reviewRoot.textContent = "";
     /* Grid shows the first 9 of the 10 real reviews so every row is full. The full list stays above. */
     REVIEWS.slice(0, 9).forEach(function (review) {
@@ -326,6 +326,17 @@ tfaReady(function () {
         img.alt = partner.alt || partner.name;
         img.loading = "lazy";
         img.decoding = "async";
+        var logoSize = {
+          "img/affirm-logo.webp": [250, 100],
+          "img/klarna-logo.webp": [250, 122],
+          "img/sunbit-logo.webp": [352, 100],
+          "img/synchrony-car-care.svg": [378, 237]
+        };
+        var size = logoSize[partner.logo];
+        if (size) {
+          img.width = size[0];
+          img.height = size[1];
+        }
         card.appendChild(img);
       }
       var headline = document.createElement("h3");
