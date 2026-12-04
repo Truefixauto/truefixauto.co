@@ -324,6 +324,8 @@ tfaReady(function () {
         var img = document.createElement("img");
         img.src = partner.logo;
         img.alt = partner.alt || partner.name;
+        img.loading = "lazy";
+        img.decoding = "async";
         card.appendChild(img);
       }
       var headline = document.createElement("h3");
