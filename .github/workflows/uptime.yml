@@ -1,0 +1,72 @@
+name: Uptime
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Every 15 minutes. GitHub may delay scheduled runs.
+    - cron: "*/15 * * * *"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check key pages
+        id: probe
+        run: |
+          set -u
+          fail=0
+          {
+            echo "Checked at $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo
+            for url in \
+              "https://truefixauto.co/" \
+              "https://truefixauto.co/oil-change-colorado-springs.html" \
+              "https://truefixauto.co/contact.html"
+            do
+              err=""
+              out=$(curl -sS -o /dev/null -w "%{http_code} %{time_total}" --max-time 10 "$url" 2>/tmp/curl-err) || err=$(cat /tmp/curl-err)
+              code=$(printf '%s' "$out" | awk '{print $1}')
+              secs=$(printf '%s' "$out" | awk '{print $2}')
+              echo "$url"
+              echo "  code: ${code:-none}"
+              echo "  seconds: ${secs:-none}"
+              if [ -n "$err" ]; then
+                echo "  error: $err"
+              fi
+              awk -v c="${code:-0}" -v s="${secs:-99}" 'BEGIN { exit !((c+0)==200 && (s+0)<=10) }' || fail=1
+              echo
+            done
+            if [ "$fail" -eq 0 ]; then
+              echo "All listed pages returned 200 in 10 seconds or less."
+            else
+              echo "One or more pages failed (not 200, or slower than 10 seconds)."
+            fi
+          } | tee /tmp/uptime.txt
+          exit "$fail"
+
+      - name: Close Site down alert when pages are up
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 20 --search 'in:title "Site down alert"' --json number,title --jq '.[] | select(.title=="Site down alert") | .number' | head -n 1)
+          if [ -n "$number" ]; then
+            gh issue close "$number" --repo "$GITHUB_REPOSITORY" --comment "The site is back up. Homepage, oil change, and contact each returned 200 within 10 seconds."
+          fi
+
+      - name: Open or update Site down alert
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          body=$(cat /tmp/uptime.txt)
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 20 --search 'in:title "Site down alert"' --json number,title --jq '.[] | select(.title=="Site down alert") | .number' | head -n 1)
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "Site down alert" --body "$body"
+          fi
