@@ -373,9 +373,8 @@ def main():
                         continue
                     absu = urljoin(url, href)
                     absu_nof, frag = urldefrag(absu)
-                    if frag:
+                    if frag and norm(args.base, absu_nof) == norm(args.base, url):
                         pages[url].setdefault("anchors", []).append(frag)
-                        pages[url].setdefault("ids", set()).update(parser.ids)
                     if same_site(args.base, absu_nof):
                         n = norm(args.base, absu_nof)
                         path = urlparse(n).path
@@ -433,7 +432,9 @@ def main():
     with ThreadPoolExecutor(max_workers=min(8, args.workers)) as pool:
         for fut in as_completed([pool.submit(check_url, u) for u in sorted(external)]):
             u, status, err = fut.result()
-            if status >= 400 or status == 0:
+            if status == 429:
+                add(findings, "note", u, "external-rate-limit", "HTTP 429. The host answered, so this is not counted as a dead link.")
+            elif status >= 400 or status == 0:
                 ext_fail.append((u, status, err))
                 sev = "critical" if status in (404, 410) or status == 0 else "should_fix"
                 add(findings, sev, u, "external", f"HTTP {status} {err}")
@@ -669,8 +670,45 @@ def main():
         "notes": len([f for f in findings if f["severity"] == "note"]),
         "seconds": round(time.time() - t0, 1),
     }
-    # spellcheck skipped unless a word list exists
-    spell = "not run: no system word list at /usr/share/dict/words"
+    spell = "not run"
+    word_path = Path("/usr/share/dict/words")
+    if not word_path.exists():
+        word_path = Path("/tmp/words_alpha.txt")
+    words = set()
+    if word_path.exists() and word_path.stat().st_size > 1000:
+        words = {w.strip().lower() for w in word_path.read_text(errors="replace").splitlines() if w.strip()}
+    allow = {
+        "truefix", "tekmetric", "duramax", "cummins", "pikes", "klarna", "sunbit",
+        "synchrony", "affirm", "colorado", "gmail", "https", "www", "json", "webp",
+        "svg", "png", "favicon", "noindex", "viewport", "og", "dvi", "abs", "ac",
+        "gmc", "vin", "obd", "ecu", "cv", "suv", "suvs", "jdm", "ppi", "nap",
+        "rideshare", "powerstroke", "duramax", "preconnect", "srcset",
+    }
+    if words:
+        bad_spell = []
+        for url, info in pages.items():
+            parsed = info.get("parsed")
+            if not parsed:
+                continue
+            for raw in re.findall(r"[A-Za-z][A-Za-z']{3,}", parsed["visible"]):
+                w = raw.strip("'").lower()
+                if w in words or w in allow or w.endswith("s") and w[:-1] in words:
+                    continue
+                if raw.isupper():
+                    continue
+                bad_spell.append((url, raw))
+        # keep a short sample; full list is in the report
+        for url, raw in bad_spell[:30]:
+            add(findings, "nice", url, "spell", raw)
+        spell = f"checked against {word_path}. Unknown words: {len(bad_spell)}. First 30 are listed as nice."
+        counts["spell_unknown"] = len(bad_spell)
+    else:
+        spell = "could not verify: no word list at /usr/share/dict/words or /tmp/words_alpha.txt"
+    counts["failures"] = len([f for f in findings if f["severity"] in ("critical", "should_fix")])
+    counts["critical"] = len([f for f in findings if f["severity"] == "critical"])
+    counts["should_fix"] = len([f for f in findings if f["severity"] == "should_fix"])
+    counts["nice"] = len([f for f in findings if f["severity"] == "nice"])
+    counts["notes"] = len([f for f in findings if f["severity"] == "note"])
     report = {
         "base": args.base,
         "resolve": args.resolve,
