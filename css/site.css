@@ -198,6 +198,7 @@ p, li, label, summary { color: inherit; background: transparent; }
   text-decoration: none;
 }
 .hub-card h3 { font-size: 22px; margin: 0; }
+.band.black .hub-card h3 { color: var(--text); }
 .hub-card span { color: #386f2d; font-family: "Barlow Condensed", sans-serif; font-weight: 700; }
 .nav-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
 .nav-actions .nav-call {
