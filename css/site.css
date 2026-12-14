@@ -162,6 +162,13 @@ p, li, label, summary { color: inherit; background: transparent; }
 .btn-book:hover, .tfa-btn-book:hover { background: var(--green-hover); border-color: var(--green-hover); }
 .btn-call, .tfa-btn-call { background: transparent; color: var(--black); border: 2px solid currentColor; }
 :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.nav :focus-visible,
+.footer :focus-visible,
+.band.black :focus-visible,
+.hero :focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
 
 .nav {
   position: sticky;
@@ -183,8 +190,8 @@ p, li, label, summary { color: inherit; background: transparent; }
   background: transparent;
   border: 0;
   box-shadow: none;
-  outline: none;
 }
+.nav-logo img { outline: none; }
 .nav-logo img { height: 56px; width: auto; display: block; }
 .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
 .nav-links a {
@@ -369,8 +376,6 @@ p, li, label, summary { color: inherit; background: transparent; }
 .hero.short .btns { justify-content: flex-start; }
 .hero.short .eyebrow { color: var(--cream); }
 .hero.short h1 { font-size: clamp(36px, 5vw, 68px); }
-.hero.make-hero { background-image: none; background-color: #111; }
-
 .band { padding: 80px 0; }
 .band.cream { background: var(--cream); }
 .band.white { background: var(--white); }
@@ -380,7 +385,6 @@ p, li, label, summary { color: inherit; background: transparent; }
 .band.black .btn-call, .band.black .tfa-btn-call { color: #fff; }
 .band h2 { font-size: clamp(32px, 5vw, 52px); margin: 0 0 22px; }
 .lede { max-width: 62ch; margin: 0 0 14px; }
-.muted { color: var(--muted); }
 
 .why-grid {
   display: grid;
@@ -450,10 +454,8 @@ a.why-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(17,1
   color: var(--green-btn);
   font-weight: 700;
 }
-.price-strip a { color: var(--green-btn); font-weight: 700; }
 .diag-off { margin: 0; color: var(--muted); font-size: 15px; }
 .diag-off strong,
-.price-strip .diag-off strong,
 .price-list .diag-off strong {
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
   font-weight: 700;
@@ -496,7 +498,7 @@ a.why-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(17,1
 }
 .price-card p { margin: 0; font-size: 15px; color: var(--muted); }
 .price-card p:last-child { margin-top: auto; }
-.price-card a { color: var(--green-btn); font-weight: 700; }
+.price-card a { color: #3D7830; font-weight: 700; }
 .band.white .price-card {
   background: var(--cream);
   border: 1px solid var(--cream-2);
@@ -510,22 +512,7 @@ a.why-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(17,1
     max-width: 420px;
   }
 }
-.price-strip {
-  margin-top: 28px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 24px;
-  color: var(--muted);
-  font-size: 16px;
-  align-items: flex-start;
-}
-.price-strip .price-group {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-}
-.price-strip strong, .tfa-price {
+.tfa-price {
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
   font-weight: 700;
   color: var(--green-btn);
@@ -537,7 +524,6 @@ a.why-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(17,1
   font-weight: 800;
   color: var(--green-btn);
 }
-.price-strip strong.quarts,
 .chip strong.quarts,
 .price-list strong.quarts,
 .hub-card strong {
@@ -611,11 +597,6 @@ a.why-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(17,1
   gap: 4px 16px;
 }
 .oil-check li { font-size: 15px; margin: 0; }
-.oil-note {
-  color: var(--muted);
-  font-size: 13px;
-  margin: 12px 0 0;
-}
 .sign-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -892,20 +873,6 @@ p.about-closer,
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.partner p.partner-detail {
-  color: var(--green-btn);
-  font-size: 14px;
-  margin-top: -4px;
-}
-.partner p.partner-note {
-  font-family: Barlow, "Barlow Fallback", sans-serif;
-  font-weight: 400;
-  text-transform: none;
-  letter-spacing: 0;
-  font-size: 14px;
-  color: var(--muted);
-  line-height: 1.4;
-}
 .partner img {
   width: auto;
   max-width: 176px;
@@ -917,7 +884,6 @@ p.about-closer,
   height: 78px;
   max-width: 124px;
 }
-.partner-logo { background: #fff; border: 1px dashed var(--cream-2); border-radius: 6px; }
 .partner p {
   margin: 0;
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
@@ -927,7 +893,6 @@ p.about-closer,
   font-size: 16px;
 }
 .fine { color: var(--muted); font-size: 13px; margin: 14px 0 0; }
-.coupon-grid + .fine { text-align: center; margin-top: 18px; }
 .city-cols {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -979,48 +944,6 @@ p.about-closer,
 .price-list .diag-main > span { min-width: 0; }
 .price-list .diag-main > strong { flex-shrink: 0; }
 .lede strong.tfa-price { margin: 0; }
-.coupon-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 16px;
-  align-items: stretch;
-}
-.coupon-grid .coupon {
-  flex: 0 0 calc((100% - 32px) / 3);
-  width: calc((100% - 32px) / 3);
-  max-width: calc((100% - 32px) / 3);
-}
-.coupon {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  background: var(--white);
-  border: 2px dashed var(--green-btn);
-  border-top: 6px solid var(--green-btn);
-  border-radius: 12px;
-  padding: 22px 20px 20px;
-}
-.coupon h2 {
-  font-size: clamp(26px, 3vw, 34px);
-  margin: 0;
-}
-.coupon h2 .nowrap { white-space: nowrap; }
-.coupon p { margin: 0; }
-.coupon .fine { color: var(--muted); font-size: 14px; }
-.coupon .was {
-  color: var(--muted);
-  text-decoration: line-through;
-}
-.coupon strong {
-  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
-  font-weight: 700;
-  color: var(--green-btn);
-  font-size: 28px;
-  letter-spacing: 0.04em;
-}
-.coupon .btn { margin-top: auto; }
 .nav-actions .btn { white-space: nowrap; }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
 .step-num {
@@ -1037,7 +960,6 @@ p.about-closer,
 .contact-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; }
 .contact-grid p { margin: 0 0 8px; }
 .contact-grid a { text-decoration: none; }
-.areas { margin-top: 16px; color: var(--muted); max-width: 46ch; }
 .crumbs { font-size: 15px; margin: 0 0 8px; }
 .crumbs a { color: var(--green-btn); text-decoration: none; }
 .list { margin: 0; padding: 0; list-style: none; }
@@ -1129,29 +1051,6 @@ p.about-closer,
   color: var(--text);
 }
 .field textarea, .tfa-field textarea { min-height: 120px; }
-.modes, .tabs, .tfa-modes, .tfa-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
-.tfa-tab {
-  min-height: 44px;
-  border-radius: 999px;
-  border: 1px solid var(--cream-2);
-  background: var(--white);
-  color: var(--text);
-  padding: 8px 14px;
-  cursor: pointer;
-  font: inherit;
-}
-.tfa-tab-on, .tfa-step-on { background: var(--black); color: var(--cream); border-color: var(--black); }
-.tool-steps { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 16px 0; padding: 0; }
-.tfa-total {
-  background: var(--white);
-  border: 1px solid var(--cream-2);
-  border-radius: 12px;
-  padding: 14px 16px;
-  margin-top: 16px;
-  font-weight: 600;
-}
-[data-list] { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-pre { white-space: pre-wrap; font-family: Barlow, "Barlow Fallback", sans-serif; }
 
 .footer {
   background: var(--black);
@@ -1195,11 +1094,6 @@ pre { white-space: pre-wrap; font-family: Barlow, "Barlow Fallback", sans-serif;
 
 @media (max-width: 900px) {
   .oil-include, .why-grid { grid-template-columns: 1fr; }
-  .coupon-grid .coupon {
-    flex-basis: calc((100% - 16px) / 2);
-    width: calc((100% - 16px) / 2);
-    max-width: calc((100% - 16px) / 2);
-  }
   .city-cols { grid-template-columns: 1fr 1fr; }
   .ex-grid, .sign-grid { grid-template-columns: 1fr 1fr; }
   .why-card.feature { grid-column: auto; }
@@ -1290,7 +1184,6 @@ pre { white-space: pre-wrap; font-family: Barlow, "Barlow Fallback", sans-serif;
   .rev-grid { grid-template-columns: 1fr; }
   .about-grid, .split, .contact-grid, .steps, .icon-row, .finance-panel { grid-template-columns: 1fr; }
   .partner-row { grid-template-columns: 1fr 1fr; }
-  [data-list] { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
   .oil-include { padding: 20px 16px 16px; }
@@ -1299,7 +1192,7 @@ pre { white-space: pre-wrap; font-family: Barlow, "Barlow Fallback", sans-serif;
   :root { --nav-h: 152px; }
   .icon-row, .about-grid, .steps, .contact-grid, .split { grid-template-columns: 1fr; }
   .rev-grid { grid-template-columns: 1fr; }
-  .grid, [data-list] { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
   .tile { min-height: 150px; padding: 16px 14px; border-radius: 10px; }
   .tile h3 { font-size: 20px; }
   .hero-inner { padding: 28px 0 88px; }
@@ -1310,11 +1203,6 @@ pre { white-space: pre-wrap; font-family: Barlow, "Barlow Fallback", sans-serif;
   #financing-partners .fine { margin-bottom: 84px; }
   .nav-drop { width: auto; min-width: 0; }
   .hub-grid { grid-template-columns: 1fr; }
-  .coupon-grid .coupon {
-    flex-basis: 100%;
-    width: 100%;
-    max-width: 100%;
-  }
   :root { --nav-h: 152px; }
   .path {
     display: flex;

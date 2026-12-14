@@ -161,15 +161,6 @@ function tfaHoursLine() {
   return SETTINGS.hoursDays + ", " + SETTINGS.hoursOpen + " to " + SETTINGS.hoursClose + ". " + SETTINGS.sunday + ".";
 }
 
-function tfaBook(event) {
-  if (event && event.preventDefault) event.preventDefault();
-  if (typeof window.onShowBooking === "function") {
-    window.onShowBooking(SETTINGS.tekmetricShopId);
-    return;
-  }
-  window.location.href = SETTINGS.phoneHref;
-}
-
 function tfaReady(fn) {
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", fn);
@@ -183,12 +174,6 @@ tfaReady(function () {
   document.querySelectorAll("[data-hours]").forEach(function (node) {
     node.textContent = hours;
   });
-
-  var promo = document.querySelector("[data-promo]");
-  if (promo && SETTINGS.promo && SETTINGS.promo.end) {
-    var end = new Date(SETTINGS.promo.end + "T23:59:59");
-    if (!(end.getTime() > Date.now())) promo.hidden = true;
-  }
 
   var drops = Array.prototype.slice.call(document.querySelectorAll(".nav-drop"));
   var closeTimer = null;
@@ -281,16 +266,6 @@ tfaReady(function () {
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape") closeAll();
   });
-
-  var menuButton = document.querySelector("[data-menu]");
-  var menu = document.querySelector("[data-nav]");
-  if (menuButton && menu) {
-    menuButton.addEventListener("click", function () {
-      var open = menu.classList.toggle("tfa-open");
-      menuButton.setAttribute("aria-expanded", open ? "true" : "false");
-      menuButton.textContent = open ? "Close" : "Menu";
-    });
-  }
 
   var reviewRoot = document.querySelector("[data-reviews]");
   if (reviewRoot && typeof REVIEWS !== "undefined" && !reviewRoot.querySelector(".rev")) {
