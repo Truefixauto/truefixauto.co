@@ -17,6 +17,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+
+      - name: Build the site with Jekyll
+        run: |
+          gem install github-pages --no-document
+          cat > "$RUNNER_TEMP/Gemfile" << 'EOF'
+          source "https://rubygems.org"
+          gem "github-pages", group: :jekyll_plugins
+          EOF
+          BUNDLE_GEMFILE="$RUNNER_TEMP/Gemfile" bundle install
+          BUNDLE_GEMFILE="$RUNNER_TEMP/Gemfile" JEKYLL_ENV=production bundle exec jekyll build --source "$GITHUB_WORKSPACE" --destination "$GITHUB_WORKSPACE/_site"
+
       - name: Check links
         id: lychee
         uses: lycheeverse/lychee-action@v2
@@ -26,6 +40,7 @@ jobs:
           args: >-
             --no-progress
             --max-retries 2
+            --root-dir _site
             --exclude '^mailto:'
             --exclude '^tel:'
             --exclude 'https?://([^/]*\.)?facebook\.com'
@@ -33,7 +48,7 @@ jobs:
             --exclude 'https?://([^/]*\.)?linkedin\.com'
             --exclude 'https?://([^/]*\.)?tiktok\.com'
             --exclude-path mockups
-            './**/*.html'
+            _site
 
       - name: Close Broken links found when the check is clean
         if: steps.lychee.outputs.exit_code == 0
@@ -50,14 +65,27 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [ -f lychee/out.md ]; then
-            body=$(cat lychee/out.md)
-          else
-            body="Lychee failed and did not write lychee/out.md."
+          set -euo pipefail
+          mkdir -p lychee
+          report=lychee/out.md
+          if [ ! -f "$report" ]; then
+            report=lychee/message.md
+            printf '%s\n' "Lychee failed and did not write lychee/out.md." > "$report"
           fi
+          python3 - "$report" << 'PY'
+          import sys
+          from pathlib import Path
+          path = Path(sys.argv[1])
+          data = path.read_text(encoding="utf-8", errors="replace")
+          limit = 60000
+          if len(data) > limit:
+              note = "\n\n[Report truncated to 60000 characters.]\n"
+              data = data[: limit - len(note)] + note
+              path.write_text(data, encoding="utf-8")
+          PY
           number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 20 --search 'in:title "Broken links found"' --json number,title --jq '.[] | select(.title=="Broken links found") | .number' | head -n 1)
           if [ -n "$number" ]; then
-            gh issue comment "$number" --repo "$GITHUB_REPOSITORY" --body "$body"
+            gh issue comment "$number" --repo "$GITHUB_REPOSITORY" --body-file "$report"
           else
-            gh issue create --repo "$GITHUB_REPOSITORY" --title "Broken links found" --body "$body"
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "Broken links found" --body-file "$report"
           fi
