@@ -47,6 +47,8 @@ jobs:
             --exclude 'https?://([^/]*\.)?instagram\.com'
             --exclude 'https?://([^/]*\.)?linkedin\.com'
             --exclude 'https?://([^/]*\.)?tiktok\.com'
+            --exclude 'https?://([^/]*\.)?google\.com'
+            --exclude 'https?://([^/]*\.)?uber\.com'
             --exclude-path mockups
             _site
 
