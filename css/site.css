@@ -1560,7 +1560,11 @@ aside[aria-label="Call"] { display: contents; }
   align-items: center;
 }
 .dvi-hero img, .dvi-home img { width: 100%; height: auto; border-radius: 14px; display: block; }
-.dvi-home img { max-width: 420px; margin-left: auto; }
+.dvi-home img { max-width: 100%; margin-left: auto; }
+.dvi-home .check-grid { grid-template-columns: 1fr; gap: 14px; margin: 18px 0 22px; }
+.dvi-home .check-grid svg { width: 28px; height: 28px; }
+.dvi-home .check-grid h3 { margin: 0 0 2px; font-size: 20px; }
+.dvi-home .check-grid p { margin: 0; color: var(--muted); font-size: 15px; }
 .dvi-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
 .dvi-shots img, .dvi-pair > img {
   width: 100%;
