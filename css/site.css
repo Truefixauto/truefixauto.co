@@ -152,6 +152,7 @@ p, li, label, summary { color: inherit; background: transparent; }
   padding: 8px 0;
 }
 .nav-drop-btn[aria-current="page"], .nav-drop-btn:hover { color: #fff; }
+.nav-links a.nav-drop-btn { display: inline-block; line-height: normal; padding: 8px 0; font-size: 13px; letter-spacing: 0.1em; }
 .nav-mega {
   display: none;
   position: absolute;
@@ -1158,7 +1159,8 @@ pre { white-space: pre-wrap; font-family: Barlow, "Barlow Fallback", sans-serif;
     border: 0;
   }
   .nav-links > a,
-  .nav-drop-btn {
+  .nav-drop-btn,
+  .nav-links a.nav-drop-btn {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1620,7 +1622,8 @@ li a,
     -webkit-overflow-scrolling: touch;
   }
   .nav-links > a,
-  .nav-drop-btn {
+  .nav-drop-btn,
+  .nav-links a.nav-drop-btn {
     flex: 0 0 auto;
     width: auto;
     min-height: 44px;
