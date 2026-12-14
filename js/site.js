@@ -427,13 +427,23 @@ tfaReady(function () {
     return false;
   }
 
-  function sendEvent(name, linkUrl, linkText, platform) {
+  function financingProvider(href) {
+    var value = href.toLowerCase();
+    if (value.indexOf("affirm.") !== -1 || value.indexOf("affirm.com") !== -1) return "affirm";
+    if (value.indexOf("klarna.") !== -1 || value.indexOf("klarna.com") !== -1) return "klarna";
+    if (value.indexOf("sunbit.") !== -1 || value.indexOf("sunbit.com") !== -1) return "sunbit";
+    if (value.indexOf("synchrony.") !== -1 || value.indexOf("synchrony.com") !== -1) return "synchrony";
+    return "";
+  }
+
+  function sendEvent(name, linkUrl, linkText, platform, provider) {
     var params = {
       link_url: linkUrl || "",
       page_path: location.pathname,
       link_text: linkText || ""
     };
     if (platform) params.platform = platform;
+    if (provider) params.provider = provider;
     window.dataLayer = window.dataLayer || [];
     var queued = { event: name };
     var key;
@@ -460,8 +470,13 @@ tfaReady(function () {
         sendEvent("phone_call", href, text);
         return;
       }
-      if (lower.indexOf("synchrony.com") !== -1) {
-        sendEvent("financing_click", href, text);
+      var provider = financingProvider(href);
+      if (provider) {
+        sendEvent("financing_click", href, text, "", provider);
+        return;
+      }
+      if (lower.indexOf("mobile-service-colorado-springs") !== -1) {
+        sendEvent("mobile_service_click", href, text);
         return;
       }
       if (isReviewLink(lower)) {
