@@ -1044,6 +1044,12 @@ p.about-closer,
   border-radius: 12px;
   background: var(--white);
 }
+.map-show { display: none; }
+@media (max-width: 768px) {
+  .map-show { display: inline-flex; }
+  iframe.map { display: none; }
+  iframe.map.is-open { display: block; }
+}
 .field, .tfa-field { display: grid; gap: 6px; margin-top: 12px; font-weight: 600; }
 .field input, .field select, .field textarea,
 .tfa-field input, .tfa-field select, .tfa-field textarea {
