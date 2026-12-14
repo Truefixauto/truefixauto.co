@@ -1551,3 +1551,16 @@ aside[aria-label="Call"] { display: contents; }
     grid-template-columns: 1fr;
   }
 }
+.redeem-steps { margin: 8px 0 0; padding: 0 0 0 1.35rem; }
+.redeem-steps li { margin: 0 0 14px; }
+.redeem-steps a,
+.redeem-steps button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--green-btn);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
