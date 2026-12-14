@@ -361,6 +361,9 @@ p, li, label, summary { color: inherit; background: transparent; }
   text-wrap: wrap;
 }
 #top h1 .ln { display: block; white-space: nowrap; }
+@media (max-width: 700px) {
+  #top h1 .ln { white-space: normal; }
+}
 .hero .btns { justify-content: center; }
 .hero .btn-call { color: #fff; }
 .hero-meta { margin: 22px 0 0; color: var(--cream); font-size: 15px; }
@@ -1620,7 +1623,7 @@ aside[aria-label="Call"] { display: contents; }
   background: none;
   border: 0;
   padding: 0;
-  color: var(--green-btn);
+  color: #2F6626;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -1632,10 +1635,15 @@ li a,
   overflow-wrap: anywhere;
 }
 @media (max-width: 900px) {
+  html, body { overflow-x: clip; }
+  .nav, .nav .wrap { max-width: 100%; min-width: 0; }
   .nav-links {
     display: flex;
     flex-wrap: nowrap;
     overflow-x: auto;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     gap: 0;
     -webkit-overflow-scrolling: touch;
   }
@@ -1738,4 +1746,105 @@ li a,
     line-height: 1.35;
     white-space: normal;
   }
+}
+
+.why-points,
+.why-points > div,
+.why-card,
+.city-cols,
+.city-cols ul,
+.city-cols li,
+form.card,
+.field,
+.field input,
+.field textarea,
+.callbar {
+  min-width: 0;
+  max-width: 100%;
+}
+.field input,
+.field textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+.why-points p,
+.why-points a,
+.why-points h3,
+.city-cols li,
+.city-cols a,
+.callbar {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.city-cols a,
+.why-points a {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.field-error {
+  margin: 0;
+  color: #8d1d1d;
+  font-size: 14px;
+  font-weight: 600;
+}
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: #8d1d1d;
+}
+.tekmetric-overlay {
+  width: 100%;
+  align-items: center;
+  display: flex;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.7);
+  justify-content: center;
+  z-index: 999999;
+}
+.tekmetric-booking-modal {
+  position: fixed;
+  overflow: hidden;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  left: 50%;
+  top: 5vh;
+  width: min(400px, calc(100% - 24px));
+  height: 90vh;
+  max-height: 900px;
+  transform: translateX(-50%);
+  background-color: #f0f0f0;
+}
+.tekmetric-booking-iframe {
+  max-width: 100%;
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  border: 0;
+  width: 100%;
+  height: 100%;
+}
+.tfa-book-fallback {
+  position: relative;
+  z-index: 3;
+  margin: 24px 16px;
+  padding: 20px 16px;
+  background: #fff;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 100%;
+}
+.tfa-book-fallback[hidden] { display: none !important; }
+.tfa-book-fallback p { margin: 0 0 14px; }
+.tfa-book-fallback .btns { justify-content: center; }
+.tfa-book-sentinel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
 }
