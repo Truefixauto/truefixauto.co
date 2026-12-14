@@ -1544,6 +1544,7 @@ aside[aria-label="Call"] { display: contents; }
   border: 1px solid var(--cream-2);
 }
 .band.cream .happy-card { background: #fff; border: 0; }
+.band.cream .faq details { background: #fff; border: 1px solid rgba(0,0,0,.06); }
 .happy-stars {
   margin: 0 0 12px;
   color: #C4A15A;
