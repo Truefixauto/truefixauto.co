@@ -537,6 +537,7 @@ a.why-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(17,1
   stroke-width: 1.7;
 }
 .sign p { margin: 10px 0 0; font-size: 15px; font-weight: 600; line-height: 1.35; }
+.band.cream .sign-grid .sign { background: #fff; border: 1px solid rgba(0,0,0,.06); }
 .ex-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
