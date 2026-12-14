@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -59,8 +62,8 @@
       <a href="contact.html">Contact</a>
     </div>
     <div class="nav-actions">
-      <a class="nav-call" href="tel:+17198773191">Call</a>
-      <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:+17198773191'}">Schedule Service</button>
+      <a class="nav-call" href="tel:{{ site.data.business.phone_tel }}">Call</a>
+      <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
     </div>
   </div>
 </nav>
@@ -69,8 +72,8 @@
   <div class="wrap narrow">
     <h1>Thanks. We got your message and will reach out soon.</h1>
     <div class="btns">
-      <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:+17198773191'}">Schedule Service</button>
-      <a class="btn btn-call" href="tel:+17198773191">Call now</a>
+      <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
+      <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a>
     </div>
   </div>
 </section>
@@ -79,9 +82,9 @@
   <div class="wrap">
     <img src="img/logo-transparent-v2.png?v=4" width="1210" height="664" alt="TrueFix Auto in Colorado Springs">
     <p>Veteran-owned family auto repair &middot; Where Integrity Drives</p>
-    <p><a href="tel:+17198773191">(719) 877-3191</a></p>
-    <p>3826 E Pikes Peak Ave, Colorado Springs, CO 80909</p>
-    <p>Monday to Saturday, 9:00 AM to 5:00 PM. Sunday closed.</p>
+    <p><a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a></p>
+    <p>{{ site.data.business.street }}, {{ site.data.business.city_line }}</p>
+    <p>{{ site.data.business.hours }}</p>
     <p><a href="mailto:service@truefixauto.co">service@truefixauto.co</a></p>
     <div class="footer-links" aria-label="Social">
       <a href="https://www.instagram.com/truefixauto_">Instagram</a>
@@ -112,7 +115,7 @@
     </div>
   </div>
 </footer>
-<aside aria-label="Call"><a class="callbar" href="tel:+17198773191">Call (719) 877-3191</a></aside>
+<aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call {{ site.data.business.phone_display }}</a></aside>
 <script>window.addEventListener('load',function(){window.tekmetricBooking={shopId:'3cb3215a-6490-4fc7-a79a-b58e09e67d48',orgId:undefined};var s=document.createElement('script');s.src='https://booking.tekmetric.com/iframe/modal.js?time='+Date.now();s.defer=true;document.body.appendChild(s);var l=document.createElement('link');l.rel='stylesheet';l.href='https://booking.tekmetric.com/iframe/modal.css?time='+Date.now();document.head.appendChild(l);});</script>
 <script src="js/site.js?v=14" defer></script>
 
