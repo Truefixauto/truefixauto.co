@@ -18,14 +18,30 @@ html, body {
   margin: 0;
   background: var(--cream);
   color: var(--text);
-  font-family: Barlow, sans-serif;
+  font-family: Barlow, "Barlow Fallback", sans-serif;
   font-size: 17px;
   line-height: 1.5;
 }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
+@font-face {
+  font-family: "Barlow Fallback";
+  src: local("Arial");
+  size-adjust: 104%;
+  ascent-override: 93%;
+  descent-override: 23%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Barlow Condensed Fallback";
+  src: local("Arial Narrow"), local("Arial");
+  size-adjust: 87%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
 h1, h2, h3 {
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.02em;
@@ -64,7 +80,7 @@ p, li, label, summary { color: inherit; background: transparent; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -225,7 +241,13 @@ p, li, label, summary { color: inherit; background: transparent; }
   color: #fff;
   background: #111 url("../img/car-front.jpg") center/cover no-repeat;
 }
-.hero.hero-tools { background-image: url("../img/tools-green.jpg"); }
+.hero.hero-tools {
+  background-image: url("../img/tools-green.jpg");
+  background-image: image-set(
+    url("../img/tools-green.webp") type("image/webp"),
+    url("../img/tools-green.jpg") type("image/jpeg")
+  );
+}
 .hero::before {
   content: "";
   position: absolute;
