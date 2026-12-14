@@ -205,15 +205,7 @@ layout: null
     </div>
   </div>
 </section>
-<section class="band black">
-  <div class="wrap narrow">
-    <span class="eyebrow">On every job</span>
-    <h2>24 month / 24,000 mile warranty</h2>
-    <p>Qualifying repairs are backed by our 24 month / 24,000 mile parts and labor warranty.</p>
-    <p><a href="warranty-and-repair-terms.html">See full warranty terms</a></p>
-    <div class="btns end"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
-  </div>
-</section>
+{% include warranty.html prefix="" eyebrow=true text="Qualifying repairs are backed by our 24 month / 24,000 mile parts and labor warranty." %}
 <section class="band cream">
   <div class="wrap narrow">
     <h2>Hear something under your vehicle? Bring it by and we&#39;ll take a look.</h2>
@@ -222,47 +214,7 @@ layout: null
   </div>
 </section>
 </main>
-<footer class="footer">
-  <div class="wrap">
-    <img src="img/logo-transparent-v2.png?v=4" width="1210" height="664" alt="TrueFix Auto in Colorado Springs">
-    <p>Veteran-owned family auto repair &middot; Where Integrity Drives</p>
-    <p><a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a></p>
-    <p>{{ site.data.business.street }}, {{ site.data.business.city_line }}</p>
-    <p>{{ site.data.business.hours }}</p>
-    <p><a href="mailto:service@truefixauto.co">service@truefixauto.co</a></p>
-    <div class="footer-links" aria-label="Social">
-      <a href="https://www.instagram.com/truefixauto_">Instagram</a>
-      <a href="https://www.facebook.com/Truefixauto/">Facebook</a>
-      <a href="https://www.yelp.com/biz/true-fix-auto-colorado-springs" target="_blank" rel="noopener" aria-label="TrueFix Auto on Yelp">Yelp</a>
-      <a href="https://g.page/r/Cf675UIvfS3-EAE/review" target="_blank" rel="noopener">Leave us a review</a>
-      <a href="https://www.tiktok.com/@truefixauto_">TikTok</a>
-      <a href="https://www.youtube.com/@TrueFix_Auto">YouTube</a>
-      <a href="https://www.linkedin.com/company/truefix-auto">LinkedIn</a>
-    </div>
-    <p class="serving">Proudly serving Colorado Springs and surrounding areas.</p>
-    <div class="footer-links">
-      <a href="services.html">All services</a>
-      <a href="mobile-service-colorado-springs.html">Mobile Service</a>
-      <a href="alignment-colorado-springs.html">Wheel Alignment</a>
-      <a href="brake-repair-colorado-springs.html">Brakes</a>
-      <a href="check-engine-light-colorado-springs.html">Check engine light</a>
-      <a href="oil-change-colorado-springs.html">Oil change</a>
-      <a href="pricing.html">Prices</a>
-      <a href="/#financing">Financing</a>
-      <a href="specials.html">Specials</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="careers.html">Careers</a>
-      <a href="vehicles.html">Vehicles</a>
-    </div>
-    <div class="footer-links">
-      <a href="sitemap.html">Sitemap</a>
-      <a href="privacy-policy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Use</a>
-      <a href="warranty-and-repair-terms.html">Warranty Terms</a>
-    </div>
-  </div>
-</footer>
+{% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call {{ site.data.business.phone_display }}</a></aside>
 <script>window.addEventListener('load',function(){window.tekmetricBooking={shopId:'3cb3215a-6490-4fc7-a79a-b58e09e67d48',orgId:undefined};var s=document.createElement('script');s.src='https://booking.tekmetric.com/iframe/modal.js?time='+Date.now();s.defer=true;document.body.appendChild(s);var l=document.createElement('link');l.rel='stylesheet';l.href='https://booking.tekmetric.com/iframe/modal.css?time='+Date.now();document.head.appendChild(l);});</script>
 <script src="js/site.js?v=14" defer></script>
