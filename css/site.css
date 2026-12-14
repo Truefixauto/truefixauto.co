@@ -153,6 +153,12 @@ p, li, label, summary { color: inherit; background: transparent; }
 }
 .nav-drop-btn[aria-current="page"], .nav-drop-btn:hover { color: #fff; }
 .nav-links a.nav-drop-btn { display: inline-block; line-height: normal; padding: 8px 0; font-size: 13px; letter-spacing: 0.1em; }
+@media (min-width: 901px) and (max-width: 1046px) {
+  .nav-links { column-gap: 8px; }
+  .nav-links a,
+  .nav-drop-btn,
+  .nav-links a.nav-drop-btn { letter-spacing: 0.05em; }
+}
 .nav-mega {
   display: none;
   position: absolute;
