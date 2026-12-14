@@ -1561,73 +1561,18 @@ aside[aria-label="Call"] { display: contents; }
 }
 .dvi-hero img, .dvi-home img { width: 100%; height: auto; border-radius: 14px; display: block; }
 .dvi-home img { max-width: 420px; margin-left: auto; }
-.dvi-phone {
-  width: min(280px, 100%);
-  margin: 0 auto;
-  background: #111;
-  border-radius: 28px;
-  padding: 12px;
-  color: #1a1a1a;
-}
-.dvi-screen { background: #fff; border-radius: 18px; overflow: hidden; }
-.dvi-screen h3 {
-  margin: 0;
-  background: #3F7A32;
-  color: #fff;
-  padding: 14px 12px;
-  font-size: 16px;
-  letter-spacing: 0.04em;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.dvi-screen h3 svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 1.7; }
-.dvi-line {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  align-items: center;
-  padding: 10px 12px;
-  border-bottom: 1px solid #E8DCC8;
-  font-size: 14px;
-}
-.dvi-line strong { font-weight: 700; }
-.dvi-ok { color: #3F7A32; }
-.dvi-watch { color: #8A6A12; }
-.dvi-need { color: #9B2C2C; }
-.dvi-job { padding: 12px; border-bottom: 1px solid #E8DCC8; }
-.dvi-job p { margin: 0 0 8px; font-weight: 700; }
-.dvi-pills { display: flex; gap: 6px; }
-.dvi-pills span {
-  border: 1px solid #E8DCC8;
-  border-radius: 999px;
-  padding: 4px 10px;
-  font-size: 12px;
-  font-weight: 700;
-}
-.dvi-pills .is-on { background: #3F7A32; color: #fff; border-color: #3F7A32; }
-.dvi-go, .dvi-pay {
+.dvi-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.dvi-shots img, .dvi-pair > img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
   display: block;
-  margin: 12px;
-  background: #3F7A32;
-  color: #fff;
-  text-align: center;
-  border-radius: 6px;
-  padding: 10px 12px;
-  font-weight: 700;
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(17, 17, 17, 0.12);
 }
-.dvi-pay { margin-top: 8px; }
-.dvi-invoice {
-  margin: 0 12px 12px;
-  background: #F3EBDD;
-  border: 1px solid #E8DCC8;
-  border-radius: 10px;
-  padding: 10px 12px 4px;
-}
-.dvi-invoice p { margin: 0 0 4px; font-size: 14px; }
 .dvi-pair + .dvi-pair { margin-top: 36px; }
 @media (max-width: 900px) {
-  .dvi-hero, .dvi-home, .dvi-pair { grid-template-columns: 1fr; }
+  .dvi-hero, .dvi-home, .dvi-pair, .dvi-shots { grid-template-columns: 1fr; }
   .dvi-home img { margin-left: 0; }
 }
 
