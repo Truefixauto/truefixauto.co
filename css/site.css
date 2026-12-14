@@ -404,6 +404,11 @@ a.why-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(17,1
 .price-card p { margin: 0; font-size: 15px; color: var(--muted); }
 .price-card p:last-child { margin-top: auto; }
 .price-card a { color: var(--green-btn); font-weight: 700; }
+.band.white .price-card {
+  background: var(--cream);
+  border: 1px solid var(--cream-2);
+  box-shadow: 0 1px 0 rgba(17,17,17,.04);
+}
 .price-cards-more { text-align: center; }
 @media (max-width: 800px) {
   .price-card {
