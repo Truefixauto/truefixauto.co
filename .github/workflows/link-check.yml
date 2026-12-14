@@ -48,7 +48,10 @@ jobs:
             --exclude 'https?://([^/]*\.)?linkedin\.com'
             --exclude 'https?://([^/]*\.)?tiktok\.com'
             --exclude 'https?://([^/]*\.)?google\.com'
+            --exclude 'https?://([^/]*\.)?g\.page'
+            --exclude 'https?://([^/]*\.)?yelp\.com'
             --exclude 'https?://([^/]*\.)?uber\.com'
+            --exclude 'https?://([^/]*\.)?nhtsa\.gov'
             --exclude-path mockups
             _site
 
