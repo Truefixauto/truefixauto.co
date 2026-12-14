@@ -1512,10 +1512,12 @@ pre { white-space: pre-wrap; font-family: Barlow, sans-serif; }
 }
 aside[aria-label="Call"] { display: contents; }
 
-/* Happy Customers. Cream band, three cards on desktop, one column on a phone. */
-.happy { background: #F3EBDD; overflow-x: clip; }
+/* Happy Customers. Background comes from band white, cream, or black. */
+.happy { overflow-x: clip; }
 .happy h2, .happy-sub { text-align: center; }
 .happy-sub { margin: -6px 0 28px; color: var(--muted); }
+.band.black.happy .happy-sub,
+.band.black.happy .happy-src { color: var(--cream); }
 .happy-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
