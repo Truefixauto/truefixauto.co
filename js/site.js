@@ -264,7 +264,17 @@ tfaReady(function () {
   });
 
   document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") closeAll();
+    if (event.key !== "Escape") return;
+    var openDrop = null;
+    drops.forEach(function (drop) {
+      if (drop.classList.contains("is-open")) openDrop = drop;
+    });
+    if (!openDrop) return;
+    var btn = openDrop.querySelector(".nav-drop-btn");
+    closeAll();
+    if (btn) btn.focus();
+    event.preventDefault();
+    event.stopPropagation();
   });
 
   var reviewRoot = document.querySelector("[data-reviews]");
@@ -505,4 +515,281 @@ tfaReady(function () {
     };
     for (var j = 0; j < window.dataLayer.length; j++) reportBooking(window.dataLayer[j]);
   }
+})();
+
+/* Booking dialog: label it, keep focus inside, and offer a way to book if the iframe stays blank. */
+(function () {
+  var SHOP = "3cb3215a-6490-4fc7-a79a-b58e09e67d48";
+  var BOOK_URL = "https://booking.tekmetric.com/?shop=" + SHOP;
+  var opener = null;
+  var waitTimer = null;
+
+  function storageBlocked() {
+    try {
+      localStorage.setItem("tfa_t", "1");
+      localStorage.removeItem("tfa_t");
+      return false;
+    } catch (err) {
+      return true;
+    }
+  }
+
+  function modalEls() {
+    return {
+      modal: document.getElementById("tekmetricBookingModal"),
+      iframe: document.getElementById("tekmetricBookingIframe")
+    };
+  }
+
+  function decorate(modal, iframe) {
+    if (!modal) return;
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-label", "Schedule service");
+    if (iframe && !iframe.getAttribute("title")) {
+      iframe.setAttribute("title", "Schedule service with TrueFix Auto");
+    }
+    if (!modal.querySelector(".tfa-book-sentinel")) {
+      var start = document.createElement("span");
+      var end = document.createElement("span");
+      start.className = "tfa-book-sentinel";
+      end.className = "tfa-book-sentinel";
+      start.tabIndex = 0;
+      end.tabIndex = 0;
+      modal.insertBefore(start, modal.firstChild);
+      modal.appendChild(end);
+    }
+    if (!modal.querySelector(".tfa-book-fallback")) {
+      var box = modal.querySelector(".tekmetric-booking-modal") || modal;
+      var panel = document.createElement("div");
+      panel.className = "tfa-book-fallback";
+      panel.hidden = true;
+      var note = document.createElement("p");
+      note.textContent = "Booking did not load here.";
+      var actions = document.createElement("div");
+      actions.className = "btns";
+      var book = document.createElement("a");
+      book.className = "btn btn-book";
+      book.href = BOOK_URL;
+      book.target = "_blank";
+      book.rel = "noopener";
+      book.textContent = "Book online";
+      var call = document.createElement("a");
+      call.className = "btn btn-call";
+      call.href = "tel:+17198773191";
+      call.textContent = "Call now";
+      actions.appendChild(book);
+      actions.appendChild(call);
+      panel.appendChild(note);
+      panel.appendChild(actions);
+      box.appendChild(panel);
+    }
+  }
+
+  function showFallback(modal) {
+    decorate(modal, document.getElementById("tekmetricBookingIframe"));
+    var panel = modal.querySelector(".tfa-book-fallback");
+    var iframe = document.getElementById("tekmetricBookingIframe");
+    var loader = document.getElementById("tekmetricBookingLoader");
+    if (panel) panel.hidden = false;
+    if (iframe) {
+      iframe.style.visibility = "hidden";
+      iframe.tabIndex = -1;
+    }
+    if (loader) loader.style.display = "none";
+    var book = panel && panel.querySelector("a");
+    if (book) book.focus();
+  }
+
+  function hideFallback(modal) {
+    var panel = modal.querySelector(".tfa-book-fallback");
+    var iframe = document.getElementById("tekmetricBookingIframe");
+    if (panel) panel.hidden = true;
+    if (iframe) iframe.tabIndex = 0;
+  }
+
+  function focusables(modal) {
+    return Array.prototype.slice.call(modal.querySelectorAll("a[href], button, iframe, [tabindex]")).filter(function (el) {
+      if (el.hidden || el.closest("[hidden]")) return false;
+      return el.tabIndex >= 0 || el.tagName === "IFRAME" || el.tagName === "A" || el.tagName === "BUTTON";
+    });
+  }
+
+  function closeBooking() {
+    var modal = document.getElementById("tekmetricBookingModal");
+    if (!modal || modal.style.display === "none") return;
+    if (typeof modal.onclick === "function") {
+      modal.onclick("message");
+    } else {
+      modal.style.display = "none";
+    }
+    var back = opener;
+    opener = null;
+    if (back && back.focus) back.focus();
+  }
+
+  function armWait(modal) {
+    if (waitTimer) clearTimeout(waitTimer);
+    if (storageBlocked()) {
+      showFallback(modal);
+      return;
+    }
+    hideFallback(modal);
+    waitTimer = setTimeout(function () {
+      waitTimer = null;
+      if (modal.style.display === "none") return;
+      showFallback(modal);
+    }, 6000);
+  }
+
+  function onIframeLoad() {
+    var modal = document.getElementById("tekmetricBookingModal");
+    if (!modal || storageBlocked()) return;
+    if (waitTimer) {
+      clearTimeout(waitTimer);
+      waitTimer = null;
+    }
+  }
+
+  function watchModal() {
+    var els = modalEls();
+    if (!els.modal) return;
+    decorate(els.modal, els.iframe);
+    if (els.iframe && !els.iframe.__tfaLoad) {
+      els.iframe.__tfaLoad = true;
+      els.iframe.addEventListener("load", onIframeLoad);
+    }
+  }
+
+  function wrapBooking(fn) {
+    if (typeof fn !== "function" || fn.__tfaPatched) return fn;
+    function wrapped(shopId, orgId) {
+      opener = document.activeElement;
+      var result = fn.apply(this, arguments);
+      watchModal();
+      var els = modalEls();
+      if (els.modal) {
+        els.modal.tabIndex = -1;
+        armWait(els.modal);
+        var focusTries = 0;
+        var focusTimer = setInterval(function () {
+          focusTries += 1;
+          var current = document.getElementById("tekmetricBookingModal");
+          if (!current || current.style.display === "none" || current.style.display === "") {
+            if (focusTries > 40) clearInterval(focusTimer);
+            return;
+          }
+          clearInterval(focusTimer);
+          if (storageBlocked()) {
+            var book = current.querySelector(".tfa-book-fallback a");
+            if (book) book.focus();
+            return;
+          }
+          current.tabIndex = -1;
+          current.focus();
+        }, 50);
+      }
+      return result;
+    }
+    wrapped.__tfaPatched = true;
+    return wrapped;
+  }
+
+  function patchBooking() {
+    if (typeof window.onShowBooking === "function" && !window.onShowBooking.__tfaPatched) {
+      window.onShowBooking = wrapBooking(window.onShowBooking);
+    }
+  }
+
+  var tries = 0;
+  var patchTimer = setInterval(function () {
+    tries += 1;
+    patchBooking();
+    if ((window.onShowBooking && window.onShowBooking.__tfaPatched) || tries > 50) clearInterval(patchTimer);
+  }, 100);
+
+  var observer = new MutationObserver(function () {
+    watchModal();
+    patchBooking();
+  });
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+
+  document.addEventListener("keydown", function (event) {
+    var modal = document.getElementById("tekmetricBookingModal");
+    if (!modal || modal.style.display === "none" || modal.style.display === "") return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeBooking();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    var items = focusables(modal);
+    if (!items.length) return;
+    var first = items[0];
+    var last = items[items.length - 1];
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === modal)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }, true);
+})();
+
+/* Inline errors for the shop forms. Native checks still run if this script does not. */
+(function () {
+  function messageFor(field) {
+    var name = (field.getAttribute("name") || "").toLowerCase();
+    if (field.type === "email") return "Please enter a valid email.";
+    if (name === "name" || name === "contact") return "Please enter your name.";
+    if (name === "company") return "Please enter your company name.";
+    if (name === "phone") return "Please enter your phone number.";
+    if (field.tagName === "TEXTAREA") return "Please enter the work you do.";
+    return "Please fill in this field.";
+  }
+
+  function clearField(field) {
+    field.removeAttribute("aria-invalid");
+    var id = field.getAttribute("aria-describedby");
+    if (!id) return;
+    var note = document.getElementById(id);
+    if (note && note.classList.contains("field-error")) note.remove();
+    field.removeAttribute("aria-describedby");
+  }
+
+  function showField(field) {
+    clearField(field);
+    var note = document.createElement("p");
+    note.className = "field-error";
+    note.id = "tfa-err-" + Math.random().toString(36).slice(2, 8);
+    note.textContent = messageFor(field);
+    field.setAttribute("aria-invalid", "true");
+    field.setAttribute("aria-describedby", note.id);
+    if (field.parentNode) field.parentNode.appendChild(note);
+  }
+
+  tfaReady(function () {
+    document.querySelectorAll('form[action*="formsubmit.co"]').forEach(function (form) {
+      form.noValidate = true;
+      form.addEventListener("submit", function (event) {
+        var bad = [];
+        Array.prototype.forEach.call(form.querySelectorAll("input, textarea, select"), function (field) {
+          if (field.type === "hidden" || field.name === "_honey") return;
+          if (!field.willValidate) return;
+          if (field.checkValidity()) clearField(field);
+          else bad.push(field);
+        });
+        if (!bad.length) return;
+        event.preventDefault();
+        bad.forEach(showField);
+        bad[0].focus();
+      });
+      form.addEventListener("input", function (event) {
+        var field = event.target;
+        if (!field || !field.checkValidity) return;
+        if (field.checkValidity()) clearField(field);
+      });
+    });
+  });
 })();
