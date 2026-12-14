@@ -234,6 +234,7 @@ tfaReady(function () {
     var fromHover = false;
 
     toggle.addEventListener("click", function (event) {
+      if (toggle.tagName === "A" && toggle.getAttribute("href") && desktopHover()) return;
       event.preventDefault();
       event.stopPropagation();
       if (!drop.classList.contains("is-open")) {
@@ -250,6 +251,7 @@ tfaReady(function () {
     });
 
     drop.querySelectorAll("a").forEach(function (link) {
+      if (link.classList.contains("nav-drop-btn")) return;
       link.addEventListener("click", function () { closeAll(); });
     });
 
