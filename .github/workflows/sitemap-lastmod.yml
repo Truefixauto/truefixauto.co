@@ -1,0 +1,31 @@
+name: Sitemap lastmod
+
+# GitHub Pages publishes the files in this repo and will not run a custom
+# Jekyll plugin. This workflow rewrites sitemap.xml lastmod values from git
+# history after each push to main, then commits the sitemap if a date changed.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  lastmod:
+    if: ${{ !contains(github.event.head_commit.message, 'Update sitemap lastmod') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set lastmod from git
+        run: python3 tools/update-sitemap-lastmod.py
+      - name: Commit sitemap when dates changed
+        run: |
+          git diff --quiet sitemap.xml && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml
+          git commit -m "Update sitemap lastmod"
+          git push
