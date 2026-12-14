@@ -22,7 +22,7 @@ City pages for Fountain, Security-Widefield, Manitou Springs, Monument, Falcon, 
 
 ## Structured data
 
-- `AutoRepair` on every page with NAP, winter hours (09:00 to 17:00), geo, and `aggregateRating` 5.0 / 130 because that rating is visible on the home page.
+- `AutoRepair` on every page with NAP, winter hours (09:00 to 17:00), geo, and `aggregateRating` 5.0 / 138 because that rating is visible on the home page.
 - Offers for the priced services: oil change 74.99, alignment 99.99, vehicle inspection from 99.99, pre-purchase inspection 99.99.
 - `FAQPage` on the home page, matching the visible questions.
 - `BreadcrumbList` on inner pages.
