@@ -1511,3 +1511,37 @@ pre { white-space: pre-wrap; font-family: Barlow, sans-serif; }
   margin: 1em 0;
 }
 aside[aria-label="Call"] { display: contents; }
+
+/* Happy Customers. Cream band, three cards on desktop, one column on a phone. */
+.happy { background: #F3EBDD; overflow-x: clip; }
+.happy h2, .happy-sub { text-align: center; }
+.happy-sub { margin: -6px 0 28px; color: var(--muted); }
+.happy-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.happy-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #fff;
+  color: var(--text);
+  border-radius: 14px;
+  padding: 22px 20px 18px;
+}
+.happy-stars {
+  margin: 0 0 12px;
+  color: #C4A15A;
+  letter-spacing: 2px;
+  font-size: 16px;
+  line-height: 1;
+}
+.happy-quote { margin: 0; font-size: 16px; line-height: 1.45; }
+.happy-quote p { margin: 0; overflow-wrap: break-word; }
+.happy-name { margin: auto 0 0; padding-top: 18px; font-weight: 700; font-size: 15px; }
+.happy-src { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.happy-more { text-align: center; margin: 28px 0 0; }
+@media (max-width: 900px) {
+  .happy-row { grid-template-columns: 1fr; }
+}
