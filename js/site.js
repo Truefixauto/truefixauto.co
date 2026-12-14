@@ -411,7 +411,13 @@ tfaReady(function () {
     return "";
   }
 
+  function liveSite() {
+    var host = location.hostname;
+    return host === "truefixauto.co" || host === "www.truefixauto.co";
+  }
+
   function sendEvent(name, linkUrl, linkText, platform, provider) {
+    if (!liveSite()) return;
     var params = {
       link_url: linkUrl || "",
       page_path: location.pathname,
