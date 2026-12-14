@@ -3,8 +3,8 @@ name: Uptime
 on:
   workflow_dispatch:
   schedule:
-    # Every 15 minutes. GitHub may delay scheduled runs.
-    - cron: "*/15 * * * *"
+    # Four times an hour, offset from the hour. GitHub can still delay cron.
+    - cron: "7,22,37,52 * * * *"
 
 permissions:
   contents: read
