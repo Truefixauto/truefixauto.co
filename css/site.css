@@ -370,6 +370,7 @@ a.why-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(17,1
 .why-card .more { margin-top: auto; padding-top: 16px; color: var(--green); font-weight: 700; }
 .icon-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; text-align: center; }
 .icon-row svg { width: 36px; height: 36px; margin: 0 auto 14px; stroke: var(--green-btn); fill: none; stroke-width: 1.7; }
+.icon-row h2,
 .icon-row h3 { font-size: 22px; margin: 0 0 8px; }
 .icon-row p { color: var(--muted); font-size: 16px; margin: 0; }
 
