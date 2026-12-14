@@ -641,6 +641,7 @@ a.ex-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(17,17
 
 .about-grid, .split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center; }
 .about-grid p, .split p { margin: 0 0 12px; max-width: 52ch; }
+p.about-closer,
 .about-grid p.about-closer {
   font-family: "Barlow Condensed", sans-serif;
   font-weight: 800;
@@ -1532,6 +1533,11 @@ aside[aria-label="Call"] { display: contents; }
   border-radius: 14px;
   padding: 22px 20px 18px;
 }
+.band.white .happy-card {
+  background: #F3EBDD;
+  border: 1px solid var(--cream-2);
+}
+.band.cream .happy-card { background: #fff; border: 0; }
 .happy-stars {
   margin: 0 0 12px;
   color: #C4A15A;
