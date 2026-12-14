@@ -1545,3 +1545,9 @@ aside[aria-label="Call"] { display: contents; }
 @media (max-width: 900px) {
   .happy-row { grid-template-columns: 1fr; }
 }
+@media (min-width: 901px) {
+  .nav-drop[data-coupons] .nav-mega {
+    width: min(280px, calc(100vw - 32px));
+    grid-template-columns: 1fr;
+  }
+}
