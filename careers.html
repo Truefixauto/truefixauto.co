@@ -86,7 +86,12 @@
 <section class="band cream">
   <div class="wrap narrow">
     <p class="lede">The shop is hiring. Send a note to service@truefixauto.co or use the form. Include the work you do and a phone number.</p>
-    <form class="card" action="mailto:service@truefixauto.co" method="post" enctype="text/plain">
+    <form class="card" action="https://formsubmit.co/service@truefixauto.co" method="POST">
+      <input type="hidden" name="_subject" value="Careers application from truefixauto.co">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://truefixauto.co/thanks.html">
+      <input type="text" name="_honey" style="display:none">
       <label class="field">Name <input name="name" required></label>
       <label class="field">Phone <input name="phone" required></label>
       <label class="field">Email <input name="email" type="email" required></label>
