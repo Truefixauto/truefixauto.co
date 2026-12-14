@@ -1492,6 +1492,22 @@ pre { white-space: pre-wrap; font-family: Barlow, "Barlow Fallback", sans-serif;
   stroke-linejoin: round;
   flex: 0 0 auto;
 }
+.intro-facts li a {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-decoration: none;
+}
+.intro-facts li a:hover,
+.intro-facts li a:focus {
+  text-decoration: underline;
+}
 @media (max-width: 800px) {
   .band.cream.intro-lift {
     padding-top: 32px;
