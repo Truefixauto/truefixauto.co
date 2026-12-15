@@ -38,6 +38,9 @@ layout: null
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://truefixauto.co/services.html"},{"@type":"ListItem","position":3,"name":"Suspension Repair","item":"https://truefixauto.co/suspension-repair-colorado-springs.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"A clunk means the struts are done, right?","acceptedAnswer":{"@type":"Answer","text":"We check links and bushings too. A sway bar link clunks and costs less than a strut."}},{"@type":"Question","name":"Will new struts stop edge wear?","acceptedAnswer":{"@type":"Answer","text":"We repair the loose part, then align it if the angles are off. Parts alone do not set the toe."}},{"@type":"Question","name":"What is the warranty?","acceptedAnswer":{"@type":"Answer","text":"Your warranty starts the day your repair is completed. If something isn't right, call us at {{ site.data.business.phone_display }} and we'll take care of it."}},{"@type":"Question","name":"How do I book?","acceptedAnswer":{"@type":"Answer","text":"Tap Schedule Service, or call {{ site.data.business.phone_display }}."}}]}</script>
 
+<style id="info-sharp">
+.make-intro .make-photo.info-suspension img { max-width: 100%; height: auto; object-fit: contain; }
+</style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -51,8 +54,8 @@ layout: null
     <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
   </div>
 </header>
-<section class="band cream intro-lift">
-  <div class="wrap narrow">
+<section class="band cream">
+  <div class="wrap make-intro">
     <div class="intro-card">
       <svg class="intro-card-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6.4 6.1L3 17.7 6.3 21l5.3-5.3a4.5 4.5 0 0 0 6.1-6.4L15 12l-3-3 2.7-2.7z"/></svg>
       <p class="lede">The suspension needs work when the car clunks, bounces, leans, or wears the tires in a cup or a scallop.</p>
@@ -64,6 +67,9 @@ layout: null
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>You approve first</li>
       </ul>
     </div>
+    <figure class="make-photo info-suspension">
+      <img src="img/services/suspension-1x.webp" srcset="img/services/suspension-1x.webp 1x, img/services/suspension-2x.webp 2x" width="681" height="1014" alt="Labeled suspension system parts diagram" style="object-fit: contain;" decoding="async">
+    </figure>
 </div>
   </section>
 <section class="band white">

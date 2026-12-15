@@ -38,6 +38,9 @@ layout: null
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://truefixauto.co/services.html"},{"@type":"ListItem","position":3,"name":"Brake Pads","item":"https://truefixauto.co/brake-pads-colorado-springs.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do you replace pads on one wheel?","acceptedAnswer":{"@type":"Answer","text":"We replace pads on both wheels of the axle so the brakes pull evenly."}},{"@type":"Question","name":"Can I get the free brake inspection?","acceptedAnswer":{"@type":"Answer","text":"We check your brake pads, rotors, calipers, and brake fluid and tell you exactly what we find. No obligation."}},{"@type":"Question","name":"What is the warranty?","acceptedAnswer":{"@type":"Answer","text":"Your warranty starts the day your repair is completed. If something isn't right, call us at {{ site.data.business.phone_display }} and we'll take care of it."}},{"@type":"Question","name":"How do I book?","acceptedAnswer":{"@type":"Answer","text":"Tap Schedule Service, or call {{ site.data.business.phone_display }}."}}]}</script>
 
+<style id="info-sharp">
+.make-intro .make-photo.info-brakes img { max-width: 100%; height: auto; object-fit: contain; }
+</style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -51,8 +54,8 @@ layout: null
     <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
   </div>
 </header>
-<section class="band cream intro-lift">
-  <div class="wrap narrow">
+<section class="band cream">
+  <div class="wrap make-intro">
     <div class="intro-card">
       <svg class="intro-card-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6.4 6.1L3 17.7 6.3 21l5.3-5.3a4.5 4.5 0 0 0 6.1-6.4L15 12l-3-3 2.7-2.7z"/></svg>
       <p class="lede">The pads need attention when you hear a squeal, a grind, or the pedal has to travel farther.</p>
@@ -63,7 +66,10 @@ layout: null
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>You approve first</li>
       </ul>
     </div>
-</div>
+    <figure class="make-photo info-brakes">
+      <img src="img/services/braking-system-green-1x.webp" srcset="img/services/braking-system-green-1x.webp 1x, img/services/braking-system-green-2x.webp 2x" width="1200" height="720" alt="Diagram of a disc brake and a drum brake with parts labeled" style="object-fit: contain;" decoding="async">
+    </figure>
+  </div>
   </section>
 <section class="band white">
   <div class="wrap">

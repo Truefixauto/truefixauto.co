@@ -38,6 +38,9 @@ layout: null
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://truefixauto.co/services.html"},{"@type":"ListItem","position":3,"name":"Power Steering Repair","item":"https://truefixauto.co/power-steering-repair-colorado-springs.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a whine the rack?","acceptedAnswer":{"@type":"Answer","text":"We check the pump, the hoses, and the fluid first. Play in the rack is a different test. That repair is on the rack and pinion page."}},{"@type":"Question","name":"Can you just add fluid?","acceptedAnswer":{"@type":"Answer","text":"Low fluid is a clue, not the repair. We find the leak at the pump or a hose before we call a top off the job."}},{"@type":"Question","name":"What is the warranty?","acceptedAnswer":{"@type":"Answer","text":"Your warranty starts the day your repair is completed. If something isn't right, call us at {{ site.data.business.phone_display }} and we'll take care of it."}},{"@type":"Question","name":"How do I book?","acceptedAnswer":{"@type":"Answer","text":"Tap Schedule Service, or call {{ site.data.business.phone_display }}."}}]}</script>
 
+<style id="info-sharp">
+.make-intro .make-photo.info-power img { max-width: 100%; height: auto; object-fit: contain; }
+</style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -51,8 +54,8 @@ layout: null
     <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
   </div>
 </header>
-<section class="band cream intro-lift">
-  <div class="wrap narrow">
+<section class="band cream">
+  <div class="wrap make-intro">
     <div class="intro-card">
       <svg class="intro-card-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6.4 6.1L3 17.7 6.3 21l5.3-5.3a4.5 4.5 0 0 0 6.1-6.4L15 12l-3-3 2.7-2.7z"/></svg>
       <p class="lede">Power steering repair on this page is the pump, the hoses, the leaks, and the fluid. We check those parts when the wheel gets heavy, the pump whines, or the fluid is low. You see the finding on a digital inspection, and we do the work only after you approve the quote.</p>
@@ -64,7 +67,10 @@ layout: null
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>You approve first</li>
       </ul>
     </div>
-  </div>
+      <figure class="make-photo info-power">
+      <img src="img/services/power-steering-1x.webp" srcset="img/services/power-steering-1x.webp 1x, img/services/power-steering-2x.webp 2x" width="599" height="646" alt="Labeled diagram of how hydraulic power steering works" style="object-fit: contain;" decoding="async">
+    </figure>
+</div>
 </section>
 <section class="band white">
   <div class="wrap">
