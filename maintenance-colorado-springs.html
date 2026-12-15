@@ -38,6 +38,12 @@ layout: null
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://truefixauto.co/services.html"},{"@type":"ListItem","position":3,"name":"Maintenance","item":"https://truefixauto.co/maintenance-colorado-springs.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do you follow the dealer schedule?","acceptedAnswer":{"@type":"Answer","text":"We follow the schedule in your owner's manual for the way you drive."}},{"@type":"Question","name":"Can I bring the car in for one item?","acceptedAnswer":{"@type":"Answer","text":"TrueFix Auto can do a single service, such as oil, or the group of items that are due together."}},{"@type":"Question","name":"What is the warranty?","acceptedAnswer":{"@type":"Answer","text":"Your warranty starts the day your repair is completed. If something isn't right, call us at {{ site.data.business.phone_display }} and we'll take care of it."}},{"@type":"Question","name":"How do I book?","acceptedAnswer":{"@type":"Answer","text":"Tap Schedule Service, or call {{ site.data.business.phone_display }}."}}]}</script>
 
+<style id="info-sharp">
+.maint-stack { max-width: 1080px; margin: 0 auto; }
+.maint-stack .maint-figs figure { margin: 0 auto 28px; max-width: 1080px; }
+.maint-stack .maint-figs img { width: 100%; height: auto; display: block; border-radius: 14px; object-fit: contain; }
+.maint-stack .intro-card { margin: 28px auto 0; }
+</style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -51,8 +57,16 @@ layout: null
     <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
   </div>
 </header>
-<section class="band cream intro-lift">
-  <div class="wrap narrow">
+<section class="band cream">
+  <div class="wrap maint-stack">
+    <div class="maint-figs">
+    <figure class="make-photo info-maintenance">
+      <img src="img/services/maintenance-schedule-1-1x.webp" srcset="img/services/maintenance-schedule-1-1x.webp 1x, img/services/maintenance-schedule-1-2x.webp 2x" width="1080" height="6425" alt="TrueFix Auto preventive maintenance schedule, part 1: every oil change and around 30,000 miles" style="object-fit: contain;" decoding="async">
+    </figure>
+    <figure class="make-photo info-maintenance">
+      <img src="img/services/maintenance-schedule-2-1x.webp" srcset="img/services/maintenance-schedule-2-1x.webp 1x, img/services/maintenance-schedule-2-2x.webp 2x" width="1080" height="6076" alt="TrueFix Auto preventive maintenance schedule, part 2: around 45,000, 60,000, and 90,000 miles" style="object-fit: contain;" decoding="async">
+    </figure>
+    </div>
     <div class="intro-card">
       <svg class="intro-card-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6.4 6.1L3 17.7 6.3 21l5.3-5.3a4.5 4.5 0 0 0 6.1-6.4L15 12l-3-3 2.7-2.7z"/></svg>
       <p class="lede">Factory scheduled maintenance follows the list in your owner's manual, not a package we invented. <a href="maintenance-schedule-colorado-springs.html">See the maintenance schedule</a>.</p>
