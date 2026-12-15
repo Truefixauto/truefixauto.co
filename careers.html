@@ -45,6 +45,7 @@ layout: null
     <p class="crumbs"><a href="/">Home</a> / <span>Hiring</span></p>
     <h1>Careers at TrueFix Auto</h1>
     <div class="btns">
+      <a class="btn btn-book" href="#apply">Apply now</a>
       <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
       <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a>
     </div>
@@ -54,7 +55,7 @@ layout: null
   <div class="wrap narrow">
     <p>Now hiring: A level technicians.</p>
     <p>Join the TrueFix Auto team. We are a veteran-owned, family-run auto repair shop in Colorado Springs, and we run it on honest recommendations, clear communication, and careful work. We look for people who take pride in what they do, treat every customer with respect, and want to grow with a shop that values integrity. If that sounds like you, fill out the form below and we will be in touch.</p>
-    <form class="card" action="https://formsubmit.co/service@truefixauto.co" method="POST">
+    <form class="card" id="apply" action="https://formsubmit.co/service@truefixauto.co" method="POST">
       <input type="hidden" name="_subject" value="Careers application from truefixauto.co">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
