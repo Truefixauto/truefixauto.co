@@ -34,6 +34,7 @@ layout: null
 <link rel="stylesheet" href="css/site.css?v=34">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["AutoRepair","LocalBusiness"],"name":"TrueFix Auto","telephone":"{{ site.data.business.phone_e164 }}","email":"service@truefixauto.co","image":"https://truefixauto.co/img/logo.png","logo":"https://truefixauto.co/img/logo.png","url":"https://truefixauto.co/","sameAs":["https://www.instagram.com/truefixauto_","https://www.tiktok.com/@truefixauto_","https://www.youtube.com/@TrueFix_Auto","https://www.facebook.com/Truefixauto/","https://www.yelp.com/biz/true-fix-auto-colorado-springs","https://www.linkedin.com/company/truefix-auto","https://maps.google.com/?cid=18315432901524962302"],"hasMap":"https://maps.google.com/?cid=18315432901524962302","priceRange":"$$","address":{"@type":"PostalAddress","streetAddress":"{{ site.data.business.street }}","addressLocality":"Colorado Springs","addressRegion":"CO","postalCode":"80909","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":38.832315,"longitude":-104.756284},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"17:00"}],"areaServed":[{"@type":"City","name":"Colorado Springs"},{"@type":"City","name":"Fountain"},{"@type":"City","name":"Security-Widefield"},{"@type":"City","name":"Manitou Springs"},{"@type":"City","name":"Cimarron Hills"},{"@type":"City","name":"Falcon"},{"@type":"City","name":"Monument"},{"@type":"City","name":"Black Forest"},{"@type":"City","name":"Peyton"},{"@type":"City","name":"Woodmoor"},{"@type":"City","name":"Gleneagle"},{"@type":"City","name":"Air Force Academy"},{"@type":"City","name":"Stratmoor"},{"@type":"City","name":"Fort Carson"},{"@type":"City","name":"Peterson SFB"},{"@type":"City","name":"Ramah"},{"@type":"City","name":"Calhan"},{"@type":"City","name":"Palmer Lake"},{"@type":"City","name":"Crystola"},{"@type":"City","name":"Cascade-Chipita Park"},{"@type":"City","name":"Green Mountain Falls"},{"@type":"City","name":"Woodland Park"},{"@type":"City","name":"Divide"},{"@type":"City","name":"Florissant"},{"@type":"City","name":"Pueblo"},{"@type":"City","name":"Penrose"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"{{ site.data.business.rating }}","reviewCount":"{{ site.data.business.review_count }}","bestRating":"5"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"Refer a Friend","item":"https://truefixauto.co/referral-program-colorado-springs.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does my friend get their $25?","acceptedAnswer":{"@type":"Answer","text":"They give us your name when they book or drop off their vehicle, and we take $25 off their service."}},{"@type":"Question","name":"When do I get my $25 credit?","acceptedAnswer":{"@type":"Answer","text":"Your credit is added after your friend's first paid service, and it goes toward your next visit."}},{"@type":"Question","name":"Do I need a code or a form?","acceptedAnswer":{"@type":"Answer","text":"No. Just have your friend mention your name."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -47,6 +48,11 @@ layout: null
     <a class="g-badge" href="https://share.google/cd39ug82nThUmrA51"><span class="stars" aria-hidden="true">★★★★★</span> {{ site.data.business.rating }} on Google, {{ site.data.business.review_count }} reviews</a>
   </div>
 </header>
+<section class="band white">
+  <div class="wrap narrow">
+    <p class="lede">Most of our customers find us the best way there is: a friend who trusted us first. When you send someone our way, we want to say thank you.</p>
+  </div>
+</section>
 <section class="band cream">
   <div class="wrap narrow">
     <h2>How it works</h2>
@@ -59,6 +65,47 @@ layout: null
   </div>
 </section>
 <section class="band white">
+  <div class="wrap">
+    <h2>Why your friends will thank you</h2>
+    <div class="why-points">
+      <div>
+        <h3>Veteran owned and family run</h3>
+        <p>Honest work from a shop that treats every customer like a neighbor.</p>
+      </div>
+      <div>
+        <h3>24 month / 24,000 mile warranty</h3>
+        <p>Qualifying repairs are backed by our parts and labor warranty.</p>
+      </div>
+      <div>
+        <h3>{{ site.data.business.rating }} stars on Google</h3>
+        <p>{{ site.data.business.review_count }} reviews</p>
+      </div>
+      <div>
+        <h3><a class="heading-link" href="digital-vehicle-inspection-colorado-springs.html">Digital vehicle inspections</a></h3>
+        <p>Photos and clear notes so you see what we see.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band cream">
+  <div class="wrap narrow">
+    <h2>Share with a friend</h2>
+    <p>Send them this page or our number. It only takes a second.</p>
+    <div class="btns"><button class="btn btn-book" type="button" id="share-friend">Share with a friend</button></div>
+    <p><a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a></p>
+  </div>
+</section>
+<section class="band white">
+  <div class="wrap narrow">
+    <h2>Referral questions</h2>
+    <div class="faq">
+      <details><summary>How does my friend get their $25?</summary><p>They give us your name when they book or drop off their vehicle, and we take $25 off their service.</p></details>
+      <details><summary>When do I get my $25 credit?</summary><p>Your credit is added after your friend's first paid service, and it goes toward your next visit.</p></details>
+      <details><summary>Do I need a code or a form?</summary><p>No. Just have your friend mention your name.</p></details>
+    </div>
+  </div>
+</section>
+<section class="band cream">
   <div class="wrap narrow">
     <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
   </div>
@@ -67,6 +114,21 @@ layout: null
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call {{ site.data.business.phone_display }}</a></aside>
 <script>window.addEventListener('load',function(){window.tekmetricBooking={shopId:'3cb3215a-6490-4fc7-a79a-b58e09e67d48',orgId:undefined};var s=document.createElement('script');s.src='https://booking.tekmetric.com/iframe/modal.js?time='+Date.now();s.defer=true;document.body.appendChild(s);});</script>
+<script>
+document.getElementById("share-friend").addEventListener("click", function () {
+  var button = this;
+  var url = "https://truefixauto.co/referral-program-colorado-springs.html";
+  if (navigator.share) {
+    navigator.share({title: "TrueFix Auto", url: url});
+    return;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(function () {
+      button.textContent = "Link copied";
+    });
+  }
+});
+</script>
 <script src="js/site.js?v=17" defer></script>
 </body>
 </html>
