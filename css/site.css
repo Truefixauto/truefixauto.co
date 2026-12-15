@@ -329,6 +329,15 @@ p, li, label, summary { color: inherit; background: transparent; }
     url("../img/tools-green.jpg") type("image/jpeg")
   );
 }
+@media (max-width: 768px) {
+  .hero.hero-tools {
+    background-image: url("../img/tools-green-768.jpg");
+    background-image: image-set(
+      url("../img/tools-green-768.webp") type("image/webp"),
+      url("../img/tools-green-768.jpg") type("image/jpeg")
+    );
+  }
+}
 .hero::before {
   content: "";
   position: absolute;

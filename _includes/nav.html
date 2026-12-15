@@ -25,7 +25,7 @@
       <a href="{{ include.prefix }}contact.html"{% if include.current contains "|Contact|" %} aria-current="page"{% endif %}>Contact</a>
     </div>
     <div class="nav-actions">
-      <a class="nav-call" href="tel:{{ site.data.business.phone_tel }}"{% if include.current contains "|Call|" %} aria-current="page"{% endif %}>Call</a>
+      <a class="nav-call" href="tel:{{ site.data.business.phone_tel }}"{% if include.current contains "|Call|" %} aria-current="page"{% endif %}>Call now</a>
       <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}"{% if include.current contains "|Schedule Service|" %} aria-current="page"{% endif %}>Schedule Service</button>
     </div>
   </div>
