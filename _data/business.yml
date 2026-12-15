@@ -6,3 +6,10 @@ phone_e164: "+1-719-877-3191"
 hours: "Monday to Saturday, 9:00 AM to 5:00 PM. Sunday closed."
 street: "3826 E Pikes Peak Ave"
 city_line: "Colorado Springs, CO 80909"
+
+oil_price: "$74.99"
+price_99_99: "$99.99"
+diagnostic_price: "$159.99"
+diagnostic_first_price: "$87.99"
+warranty_sentence: "Qualifying repairs are backed by our 24 month / 24,000 mile parts and labor warranty."
+hours_spec: '"dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"17:00"'
