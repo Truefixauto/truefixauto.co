@@ -38,6 +38,9 @@ layout: null
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://truefixauto.co/services.html"},{"@type":"ListItem","position":3,"name":"Tire Rotation","item":"https://truefixauto.co/tire-rotation-colorado-springs.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How often should tires be rotated?","acceptedAnswer":{"@type":"Answer","text":"We follow the interval in your owner's manual. Many drivers ask at each oil change."}},{"@type":"Question","name":"Will a rotation fix a pull?","acceptedAnswer":{"@type":"Answer","text":"TrueFix Auto can spot a tire problem during a rotation. A pull from alignment is a separate {{ site.data.business.price_99_99 }} alignment."}},{"@type":"Question","name":"What is the warranty?","acceptedAnswer":{"@type":"Answer","text":"Your warranty starts the day your repair is completed. If something isn't right, call us at {{ site.data.business.phone_display }} and we'll take care of it."}},{"@type":"Question","name":"How do I book?","acceptedAnswer":{"@type":"Answer","text":"Tap Schedule Service, or call {{ site.data.business.phone_display }}."}}]}</script>
 
+<style id="info-sharp">
+.make-intro .make-photo.info-tire-rotation img { max-width: 100%; height: auto; object-fit: contain; }
+</style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -51,8 +54,8 @@ layout: null
     <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
   </div>
 </header>
-<section class="band cream intro-lift">
-  <div class="wrap narrow">
+<section class="band cream">
+  <div class="wrap make-intro">
     <div class="intro-card">
       <svg class="intro-card-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6.4 6.1L3 17.7 6.3 21l5.3-5.3a4.5 4.5 0 0 0 6.1-6.4L15 12l-3-3 2.7-2.7z"/></svg>
       <p class="lede">We rotate tires so they wear more evenly, using the pattern your vehicle calls for.</p>
@@ -63,6 +66,9 @@ layout: null
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>You approve first</li>
       </ul>
     </div>
+    <figure class="make-photo info-tire-rotation">
+      <img src="img/services/tire-rotation-1x.webp" srcset="img/services/tire-rotation-1x.webp 1x, img/services/tire-rotation-2x.webp 2x" width="1080" height="1640" alt="TrueFix Auto tire rotation guide" style="object-fit: contain;" decoding="async">
+    </figure>
 </div>
   </section>
 <section class="band white">
