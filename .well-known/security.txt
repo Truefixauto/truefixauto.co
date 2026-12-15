@@ -1,0 +1,4 @@
+Contact: mailto:service@truefixauto.co
+Expires: 2027-12-14T00:00:00Z
+Preferred-Languages: en
+Canonical: https://truefixauto.co/.well-known/security.txt
