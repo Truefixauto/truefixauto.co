@@ -1931,3 +1931,11 @@ form.card,
   overflow: hidden;
   clip: rect(0 0 0 0);
 }
+
+@media (max-width: 640px) {
+  html { scroll-padding-bottom: 64px; }
+}
+/* heading links: 43px to 48px or more */
+h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; margin-top: -5px; margin-bottom: -5px; }
+/* card heading links: 24px to 48px */
+.hub-grid h2 a, article.card h2 a { display: inline-block; padding: 12px 4px; margin: -12px -4px; }
