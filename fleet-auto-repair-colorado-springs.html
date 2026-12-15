@@ -91,7 +91,7 @@ layout: null
       <h1>Keep Your Fleet on the Road in Colorado Springs</h1>
       <p class="lede">We do maintenance and repairs for business and work vehicles.</p>
       <p class="lede">TrueFix Auto takes on that work so you can focus on running your business.</p>
-      <a class="g-badge g-badge-light" href="https://share.google/cd39ug82nThUmrA51"><span class="stars" aria-hidden="true">★★★★★</span> {{ site.data.business.rating }} on Google, {{ site.data.business.review_count }} reviews</a>
+      <a class="g-badge g-badge-light" href="https://maps.google.com/?cid=18315432901524962302"><span class="stars" aria-hidden="true">★★★★★</span> {{ site.data.business.rating }} on Google, {{ site.data.business.review_count }} reviews</a>
       <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
     </div>
     <img src="img/fleet-van.jpg" width="1200" height="900" alt="White work van">
@@ -134,11 +134,12 @@ layout: null
 <section class="band white" id="fleet-inquiry">
   <div class="wrap narrow">
     <h2>Send a fleet inquiry</h2>
+    <p id="form-thanks" hidden>Thanks, we got your message. We'll be in touch soon.</p>
     <form class="card" action="https://formsubmit.co/service@truefixauto.co" method="POST">
       <input type="hidden" name="_subject" value="Fleet inquiry from truefixauto.co">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" value="https://truefixauto.co/fleet-auto-repair-colorado-springs.html">
+      <input type="hidden" name="_next" value="https://truefixauto.co/fleet-auto-repair-colorado-springs.html?sent=1">
       <input type="text" name="_honey" style="display:none">
       <label class="field">Company name <input name="company" required></label>
       <label class="field">Contact name <input name="contact" required></label>
@@ -189,6 +190,7 @@ layout: null
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
 <script>window.addEventListener('load',function(){window.tekmetricBooking={shopId:'3cb3215a-6490-4fc7-a79a-b58e09e67d48',orgId:undefined};var s=document.createElement('script');s.src='https://booking.tekmetric.com/iframe/modal.js?time='+Date.now();s.defer=true;document.body.appendChild(s);});</script>
+<script>if(new URLSearchParams(location.search).get("sent")==="1"){var n=document.getElementById("form-thanks");if(n)n.hidden=false;}</script>
 <script src="js/site.js?v=18" defer></script>
 </body>
 </html>
