@@ -34,7 +34,7 @@ Logo green is not used for small text on cream. Links and eyebrows use green dee
 
 - Headlines: Barlow Condensed 700 and 800, uppercase, `clamp()` sizes.
 - Body: Barlow 400, 500, and 600.
-- Loaded from Google Fonts.
+- Served from this website.
 
 ## Layout
 
