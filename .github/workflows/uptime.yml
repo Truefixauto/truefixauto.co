@@ -3,70 +3,94 @@ name: Uptime
 on:
   workflow_dispatch:
   schedule:
-    # Four times an hour, offset from the hour. GitHub can still delay cron.
+    # Four times an hour, offset from the hour. GitHub delays scheduled runs,
+    # so in practice a run starts every 1 to 2.5 hours. Each run then keeps
+    # checking every 15 minutes for up to 3 hours (see below), so the site is
+    # still checked about every 15 minutes.
     - cron: "7,22,37,52 * * * *"
 
 permissions:
   contents: read
   issues: write
 
+# Only one uptime run at a time. A newly started run waits for the current
+# one to finish instead of cancelling it.
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 200
     steps:
-      - name: Check key pages
+      - name: Check key pages every 15 minutes
         id: probe
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
         run: |
           set -u
-          fail=0
-          {
-            echo "Checked at $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            echo
-            for url in \
-              "https://truefixauto.co/" \
-              "https://truefixauto.co/oil-change-colorado-springs.html" \
-              "https://truefixauto.co/contact.html"
-            do
-              err=""
-              out=$(curl -sS -o /dev/null -w "%{http_code} %{time_total}" --max-time 10 "$url" 2>/tmp/curl-err) || err=$(cat /tmp/curl-err)
-              code=$(printf '%s' "$out" | awk '{print $1}')
-              secs=$(printf '%s' "$out" | awk '{print $2}')
-              echo "$url"
-              echo "  code: ${code:-none}"
-              echo "  seconds: ${secs:-none}"
-              if [ -n "$err" ]; then
-                echo "  error: $err"
-              fi
-              awk -v c="${code:-0}" -v s="${secs:-99}" 'BEGIN { exit !((c+0)==200 && (s+0)<=10) }' || fail=1
+          # Scheduled runs: keep checking every 15 minutes for up to 3 hours.
+          # Manual runs: check once.
+          rounds=12
+          if [ "${{ github.event_name }}" != "schedule" ]; then rounds=1; fi
+          any_fail=0
+
+          alert_issue() {
+            gh issue list --repo "$REPO" --state open --limit 20 --search 'in:title "Site down alert"' --json number,title --jq '.[] | select(.title=="Site down alert") | .number' | head -n 1
+          }
+
+          for round in $(seq 1 "$rounds"); do
+            start=$(date +%s)
+            fail=0
+            {
+              echo "Checked at $(date -u +%Y-%m-%dT%H:%M:%SZ)"
               echo
-            done
+              for url in \
+                "https://truefixauto.co/" \
+                "https://truefixauto.co/oil-change-colorado-springs.html" \
+                "https://truefixauto.co/contact.html"
+              do
+                err=""
+                out=$(curl -sS -o /dev/null -w "%{http_code} %{time_total}" --max-time 10 "$url" 2>/tmp/curl-err) || err=$(cat /tmp/curl-err)
+                code=$(printf '%s' "$out" | awk '{print $1}')
+                secs=$(printf '%s' "$out" | awk '{print $2}')
+                echo "$url"
+                echo "  code: ${code:-none}"
+                echo "  seconds: ${secs:-none}"
+                if [ -n "$err" ]; then
+                  echo "  error: $err"
+                fi
+                awk -v c="${code:-0}" -v s="${secs:-99}" 'BEGIN { exit !((c+0)==200 && (s+0)<=10) }' || fail=1
+                echo
+              done
+              if [ "$fail" -eq 0 ]; then
+                echo "All listed pages returned 200 in 10 seconds or less."
+              else
+                echo "One or more pages failed (not 200, or slower than 10 seconds)."
+              fi
+            } | tee /tmp/uptime.txt
+
             if [ "$fail" -eq 0 ]; then
-              echo "All listed pages returned 200 in 10 seconds or less."
+              number=$(alert_issue)
+              if [ -n "$number" ]; then
+                gh issue close "$number" --repo "$REPO" --comment "The site is back up. Homepage, oil change, and contact each returned 200 within 10 seconds."
+              fi
             else
-              echo "One or more pages failed (not 200, or slower than 10 seconds)."
+              any_fail=1
+              number=$(alert_issue)
+              if [ -n "$number" ]; then
+                gh issue comment "$number" --repo "$REPO" --body-file /tmp/uptime.txt
+              else
+                gh issue create --repo "$REPO" --title "Site down alert" --body-file /tmp/uptime.txt
+              fi
             fi
-          } | tee /tmp/uptime.txt
-          exit "$fail"
 
-      - name: Close Site down alert when pages are up
-        if: success()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 20 --search 'in:title "Site down alert"' --json number,title --jq '.[] | select(.title=="Site down alert") | .number' | head -n 1)
-          if [ -n "$number" ]; then
-            gh issue close "$number" --repo "$GITHUB_REPOSITORY" --comment "The site is back up. Homepage, oil change, and contact each returned 200 within 10 seconds."
-          fi
-
-      - name: Open or update Site down alert
-        if: failure()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          body=$(cat /tmp/uptime.txt)
-          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 20 --search 'in:title "Site down alert"' --json number,title --jq '.[] | select(.title=="Site down alert") | .number' | head -n 1)
-          if [ -n "$number" ]; then
-            gh issue comment "$number" --repo "$GITHUB_REPOSITORY" --body "$body"
-          else
-            gh issue create --repo "$GITHUB_REPOSITORY" --title "Site down alert" --body "$body"
-          fi
+            if [ "$round" -lt "$rounds" ]; then
+              elapsed=$(( $(date +%s) - start ))
+              wait=$(( 900 - elapsed ))
+              if [ "$wait" -gt 0 ]; then sleep "$wait"; fi
+            fi
+          done
+          exit "$any_fail"
