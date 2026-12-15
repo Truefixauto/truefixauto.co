@@ -204,12 +204,28 @@ tfaReady(function () {
     drops.forEach(function (drop) { setOpen(drop, false); });
   }
 
+  var swallowClick = false;
+  var phoneNavQuery = window.matchMedia("(max-width: 900px)");
+
+  function placeMega(drop) {
+    if (!phoneNavQuery.matches) return;
+    var nav = document.querySelector(".nav");
+    var mega = drop.querySelector(".nav-mega");
+    if (!nav || !mega) return;
+    mega.style.setProperty("--tfa-mega-top", Math.round(nav.getBoundingClientRect().bottom) + "px");
+  }
+
   function openOne(drop) {
     if (closeTimer) {
       clearTimeout(closeTimer);
       closeTimer = null;
     }
+    placeMega(drop);
     drops.forEach(function (other) { setOpen(other, other === drop); });
+  }
+
+  function anyOpen() {
+    return drops.some(function (drop) { return drop.classList.contains("is-open"); });
   }
 
   drops.forEach(function (drop) {
@@ -218,7 +234,7 @@ tfaReady(function () {
     var blockHover = false;
     var fromHover = false;
 
-    toggle.addEventListener("click", function (event) {
+    function toggleMenu(event) {
       if (toggle.tagName === "A" && toggle.getAttribute("href") && desktopHover()) return;
       event.preventDefault();
       event.stopPropagation();
@@ -233,6 +249,23 @@ tfaReady(function () {
       }
       blockHover = true;
       setOpen(drop, false);
+    }
+
+    toggle.addEventListener("pointerup", function (event) {
+      if (event.pointerType === "mouse") return;
+      swallowClick = true;
+      window.setTimeout(function () { swallowClick = false; }, 500);
+      toggleMenu(event);
+    });
+
+    toggle.addEventListener("click", function (event) {
+      if (swallowClick) {
+        swallowClick = false;
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
+      toggleMenu(event);
     });
 
     drop.querySelectorAll("a").forEach(function (link) {
@@ -259,9 +292,44 @@ tfaReady(function () {
   });
 
   document.addEventListener("click", function (event) {
+    if (swallowClick) {
+      swallowClick = false;
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
     var inside = drops.some(function (drop) { return drop.contains(event.target); });
     if (!inside) closeAll();
-  });
+  }, true);
+
+  function placeOpen() {
+    drops.forEach(function (drop) {
+      if (drop.classList.contains("is-open")) placeMega(drop);
+    });
+  }
+  window.addEventListener("scroll", placeOpen, { passive: true });
+  window.addEventListener("resize", placeOpen);
+
+  var navRow = document.querySelector(".nav-links");
+  var navWrap = document.querySelector(".nav .wrap");
+  function syncNavFade() {
+    if (!navRow || !navWrap) return;
+    if (!phoneNavQuery.matches) {
+      navWrap.classList.remove("is-nav-end", "is-nav-scrolled");
+      return;
+    }
+    var atEnd = navRow.scrollLeft + navRow.clientWidth >= navRow.scrollWidth - 2;
+    navWrap.classList.toggle("is-nav-end", atEnd);
+    navWrap.classList.toggle("is-nav-scrolled", navRow.scrollLeft > 2);
+  }
+  if (navRow) {
+    navRow.addEventListener("scroll", function () {
+      syncNavFade();
+      if (anyOpen()) closeAll();
+    }, { passive: true });
+    syncNavFade();
+  }
+  window.addEventListener("resize", syncNavFade);
 
   document.addEventListener("keydown", function (event) {
     if (event.key !== "Escape") return;
