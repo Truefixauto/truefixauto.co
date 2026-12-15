@@ -4,7 +4,7 @@ layout: null
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());if(location.hostname==='truefixauto.co'||location.hostname==='www.truefixauto.co'){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-QNPCPGHSTY';document.head.appendChild(s);gtag('config','G-QNPCPGHSTY');(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","znkiz37swa");}</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());if(location.hostname==='truefixauto.co'||location.hostname==='www.truefixauto.co'){var tfaLoadStats=function(){if(window.__tfaStatsLoaded)return;window.__tfaStatsLoaded=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-QNPCPGHSTY';document.head.appendChild(s);gtag('config','G-QNPCPGHSTY');(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","znkiz37swa");};var tfaStatsSoon=function(){if('requestIdleCallback' in window){requestIdleCallback(tfaLoadStats,{timeout:2500});}else{setTimeout(tfaLoadStats,1200);}};if(document.readyState==='complete'){tfaStatsSoon();}else{window.addEventListener('load',tfaStatsSoon);}}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -63,7 +63,16 @@ layout: null
 
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
-<script>window.addEventListener('load',function(){window.tekmetricBooking={shopId:'3cb3215a-6490-4fc7-a79a-b58e09e67d48',orgId:undefined};var s=document.createElement('script');s.src='https://booking.tekmetric.com/iframe/modal.js?time='+Date.now();s.defer=true;document.body.appendChild(s);});</script>
+<script>(function(){var SHOP='3cb3215a-6490-4fc7-a79a-b58e09e67d48',started=false,tries=0,waiting=null;
+function ready(){return !!document.getElementById('tekmetricBookingModal')&&typeof window.onShowBooking==='function'&&!window.onShowBooking.__tfaStub;}
+function loadTek(){if(started)return;started=true;window.tekmetricBooking={shopId:SHOP,orgId:undefined};var s=document.createElement('script');s.src='https://booking.tekmetric.com/iframe/modal.js?time='+Date.now();s.async=true;s.onerror=function(){started=false;if(waiting){clearTimeout(waiting.timer);var w=waiting;waiting=null;location.href='tel:+17198773191';}};document.body.appendChild(s);}
+function stub(shopId,orgId){loadTek();if(waiting)return;var w={timer:0};waiting=w;w.timer=setTimeout(function tick(){if(waiting!==w)return;if(ready()){waiting=null;window.onShowBooking(shopId,orgId);return;}tries++;if(tries>150){waiting=null;location.href='tel:+17198773191';return;}w.timer=setTimeout(tick,100);},0);}
+stub.__tfaStub=true;window.onShowBooking=stub;
+function later(){setTimeout(loadTek,3000);}
+if(document.readyState==='complete'){later();}else{window.addEventListener('load',later);}
+['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
+if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
+})();</script>
 <script src="js/site.js?v=18" defer></script>
 
 </body>
