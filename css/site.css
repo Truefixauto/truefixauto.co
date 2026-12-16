@@ -1963,3 +1963,11 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
   .nav .wrap > .sat-cel { width: 64px; height: 41px; margin: 0 0 0 4px; }
   .sat-cel .sat-cel-txt span { font-size: 9px; }
 }
+
+/* Check engine badge: three-line hours "Open / Mon to Sat / 9 to 5" */
+.sat-cel .sat-cel-txt span { font-size: 10.5px; line-height: 1.02; }
+@media (max-width: 388px) { .sat-cel .sat-cel-txt span { font-size: 9px; } }
+@media (max-width: 374px) { .sat-cel .sat-cel-txt span { font-size: 8px; } }
+@media (min-width: 901px) { .sat-cel .sat-cel-txt span { font-size: 11.5px; } }
+@media (min-width: 901px) and (max-width: 1239px) { .sat-cel .sat-cel-txt span { font-size: 9.5px; } }
+@media (min-width: 901px) and (max-width: 959px) { .sat-cel .sat-cel-txt span { font-size: 8px; } }
