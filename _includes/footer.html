@@ -1,6 +1,6 @@
 <footer class="footer">
   <div class="tfa-10mm">
-    <button type="button" class="tfa-10mm-btn" aria-label="Missing 10mm socket"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="4" rx="1"/><rect x="6" y="6" width="12" height="14" rx="2"/><path d="M9 10h6M9 13h6M9 16h6"/></svg></button>
+    <button type="button" class="tfa-10mm-btn" aria-label="Mechanic wrench"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></button>
     <div class="tfa-10mm-toast" hidden role="status">
       <button type="button" class="tfa-pop-x" aria-label="Close">Close</button>
       <p>You found the missing 10mm socket! Put it back before the shop loses it again.</p>
@@ -75,8 +75,8 @@
           </div>
           <button type="button" class="tfa-cel-book">Schedule Service</button>
         </div>
-        <button type="button" class="tfa-cel-btn" aria-label="Check engine light" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9h8v7H8z"/><path d="M10 9V7h4v2M9 16v2h6v-2M4 11h4M16 11h4M4 14h4M16 14h4"/></svg>
+        <button type="button" class="tfa-cel-btn" aria-label="Car battery" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="1.5"/><path d="M6.5 7V5h3v2M14.5 7V5h3v2"/><path d="M6.5 13h3M15 13h3M16.5 11.5v3"/></svg>
         </button>
       </div>
     </div>
@@ -112,8 +112,8 @@
   width: 32px; height: 32px; padding: 6px; border: 0; border-radius: 6px;
   background: transparent; color: #8A8178; cursor: pointer;
 }
-.tfa-cel-btn svg { width: 18px; height: 18px; display: block; stroke: currentColor; fill: none; stroke-width: 1.7; }
-.tfa-cel-btn.is-clear { color: #609848; }
+.tfa-cel-btn svg { width: 26px; height: 26px; display: block; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.tfa-cel-btn:hover, .tfa-cel-btn:focus-visible, .tfa-cel-btn.is-clear { color: #609848; }
 .tfa-cel-toast {
   position: absolute; left: 0; bottom: calc(100% + 8px); width: min(280px, calc(100vw - 48px));
   box-sizing: border-box;
@@ -216,7 +216,8 @@
   width: 36px; height: 36px; padding: 6px; border: 0; border-radius: 8px;
   background: transparent; color: #8A8178; opacity: 0.7; cursor: pointer;
 }
-.tfa-10mm-btn svg { width: 22px; height: 22px; display: block; stroke: currentColor; fill: none; stroke-width: 1.6; }
+.tfa-10mm-btn svg { width: 26px; height: 26px; display: block; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.tfa-10mm-btn:hover, .tfa-10mm-btn:focus-visible { color: #609848; opacity: 1; }
 .tfa-10mm-toast {
   position: absolute; top: calc(100% + 8px); right: 196px; bottom: auto; width: min(280px, calc(100vw - 220px)); overflow-y: auto;
   box-sizing: border-box; margin: 0; background: #fff; color: #111;
