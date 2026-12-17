@@ -263,9 +263,11 @@
   font-size: 14px; line-height: 1.4; text-align: center; z-index: 6; box-shadow: none;
 }
 @media (max-width: 640px) {
+  .footer > .tfa-10mm { z-index: 910; }
   .footer > .tfa-10mm .tfa-10mm-toast {
     width: min(280px, calc(100vw - 32px));
     right: calc((100vw - min(280px, 100vw - 32px)) / 2 - 12px);
+    z-index: 910;
   }
 }
 .tfa-wrench-emblem {
@@ -388,6 +390,7 @@
       }
       var box = socketToast.getBoundingClientRect();
       var limit = window.innerHeight - footBar() - 8;
+      if (window.innerWidth <= 640) limit = Math.min(limit, window.innerHeight - 128);
       var shift = box.bottom - limit;
       if (shift > 0) {
         var nextTop = box.top - shift;
