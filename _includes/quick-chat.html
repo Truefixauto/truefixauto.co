@@ -36,17 +36,17 @@
 .tfa-qq-launch svg { display: block; flex: 0 0 auto; }
 .tfa-qq-panel {
   position: absolute; right: 0; bottom: calc(100% + 10px);
-  width: min(360px, calc(100vw - 32px)); max-height: min(70vh, 520px);
+  width: min(360px, calc(100vw - 32px)); max-height: min(72vh, 520px);
   display: flex; flex-direction: column; overflow: hidden;
   background: #fff; color: #1a1a1a; border-radius: 14px;
   box-shadow: 0 16px 40px rgba(0,0,0,.28);
 }
-.tfa-qq-panel[hidden], .tfa-qq-answer[hidden] { display: none !important; }
+.tfa-qq-panel[hidden], .tfa-qq-answer[hidden], .tfa-qq-form[hidden] { display: none !important; }
 .tfa-qq-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; background: #111; color: #fff; padding: 14px 14px 12px; }
 .tfa-qq-title { margin: 0; font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.03em; line-height: 1.1; }
 .tfa-qq-sub { margin: 4px 0 0; color: #d9d9d9; font-size: 13px; }
 .tfa-qq-x { background: transparent; color: #fff; border: 0; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; padding: 2px 4px; line-height: 1; }
-.tfa-qq-body { background: #F3EBDD; padding: 12px; overflow: auto; }
+.tfa-qq-body { background: #F3EBDD; padding: 12px; overflow-x: hidden; overflow-y: auto; min-height: 0; }
 .tfa-qq-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .tfa-qq-chip, .tfa-qq-act, .tfa-qq-send {
   background: #3F7A32; color: #fff; border: 0; border-radius: 999px;
@@ -65,10 +65,29 @@
   flex: 1; min-width: 0; border: 1px solid #d7cdb8; border-radius: 999px;
   padding: 10px 12px; font: inherit; font-size: 15px; background: #fff; color: #1a1a1a;
 }
+.tfa-qq-alt { margin-top: 12px; padding-top: 12px; border-top: 1px solid #e6dccb; }
+.tfa-qq-note { margin: 0 0 10px; font-size: 14px; line-height: 1.4; }
+.tfa-qq-outline {
+  background: #fff; color: #3F7A32; border: 2px solid #3F7A32; border-radius: 999px;
+  padding: 8px 12px; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer;
+}
+.tfa-qq-outline:hover { background: #3F7A32; color: #fff; }
+.tfa-qq-sendform { margin-top: 12px; display: grid; gap: 8px; }
+.tfa-qq-sendform label { display: grid; gap: 4px; font-size: 13px; font-weight: 700; }
+.tfa-qq-sendform input, .tfa-qq-sendform textarea {
+  width: 100%; box-sizing: border-box; border: 1px solid #d7cdb8; border-radius: 10px;
+  padding: 8px 10px; font: inherit; font-size: 15px; background: #fff; color: #1a1a1a;
+}
+.tfa-qq-honey { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.tfa-qq-sendrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tfa-qq-back {
+  background: transparent; color: #333; border: 0; padding: 8px 4px;
+  font: inherit; font-size: 14px; cursor: pointer; text-decoration: underline;
+}
+.tfa-qq-err { margin: 0; color: #8d1d1d; font-size: 14px; }
 @media (max-width: 900px) {
   .tfa-qq { bottom: 72px; }
   .tfa-qq-launch { padding: 10px 12px; font-size: 14px; }
-  .tfa-qq-panel { max-height: min(58vh, 460px); }
 }
 </style>
 <script>
@@ -96,7 +115,7 @@
     mobile: { text: 'Mobile service is booked by phone. Call us at (719) 877-3191 for availability.', actions: ['call'] },
     financing: { text: 'Financing options are on our financing page.', actions: ['financing'] },
     brakes: { text: 'Free brake inspection. We check your brake pads, rotors, calipers, and brake fluid and tell you exactly what we find. No obligation.', actions: ['book'] },
-    fallback: { text: 'For a specific quote or question about your vehicle, give us a call at (719) 877-3191 or book online.', actions: ['call', 'book'] }
+    fallback: { text: 'For a specific quote or question about your vehicle, give us a call at (719) 877-3191 or book online.', actions: ['call', 'book'], send: true }
   };
 
   function bookNow() {
@@ -129,7 +148,101 @@
     return a;
   }
 
-  function show(item) {
+  function field(tag, labelText, name, placeholder) {
+    var wrap = document.createElement('label');
+    wrap.appendChild(document.createTextNode(labelText));
+    var el = document.createElement(tag);
+    el.name = name;
+    el.required = true;
+    el.placeholder = placeholder;
+    if (tag === 'textarea') el.rows = 2;
+    wrap.appendChild(el);
+    return wrap;
+  }
+
+  function sendOffer(typed) {
+    var alt = document.createElement('div');
+    alt.className = 'tfa-qq-alt';
+    var note = document.createElement('p');
+    note.className = 'tfa-qq-note';
+    note.textContent = "Alternatively, send us your question and we'll get back to you:";
+    var openBtn = document.createElement('button');
+    openBtn.type = 'button';
+    openBtn.className = 'tfa-qq-outline';
+    openBtn.textContent = 'Send us your question';
+    openBtn.addEventListener('click', function () { alt.replaceWith(sendForm(typed)); });
+    alt.appendChild(note);
+    alt.appendChild(openBtn);
+    return alt;
+  }
+
+  function sendForm(typed) {
+    var f = document.createElement('form');
+    f.className = 'tfa-qq-sendform';
+    f.appendChild(field('input', 'Name', 'name', 'Your name'));
+    f.appendChild(field('input', 'Phone or email', 'contact', 'Phone or email'));
+    var qWrap = field('textarea', 'Your question', 'question', '');
+    qWrap.querySelector('textarea').value = typed || '';
+    f.appendChild(qWrap);
+    var honey = document.createElement('input');
+    honey.className = 'tfa-qq-honey';
+    honey.name = '_honey';
+    honey.tabIndex = -1;
+    honey.autocomplete = 'off';
+    f.appendChild(honey);
+    var row = document.createElement('div');
+    row.className = 'tfa-qq-sendrow';
+    var submit = document.createElement('button');
+    submit.type = 'submit';
+    submit.className = 'tfa-qq-act tfa-qq-submit';
+    submit.textContent = 'Send question';
+    var back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'tfa-qq-back';
+    back.textContent = 'Back';
+    back.addEventListener('click', function () { f.replaceWith(sendOffer(typed)); });
+    row.appendChild(submit);
+    row.appendChild(back);
+    f.appendChild(row);
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!f.reportValidity()) return;
+      submit.disabled = true;
+      submit.textContent = 'Sending...';
+      var err = f.querySelector('.tfa-qq-err');
+      if (err) err.remove();
+      fetch('https://formsubmit.co/ajax/service@truefixauto.co', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          name: f.querySelector('[name="name"]').value.trim(),
+          contact: f.querySelector('[name="contact"]').value.trim(),
+          question: f.querySelector('[name="question"]').value.trim(),
+          page: window.location.href,
+          _subject: 'Website Quick Question - TrueFix Auto',
+          _template: 'table',
+          _honey: honey.value
+        })
+      }).then(function (res) {
+        if (!res.ok) throw new Error('send');
+        return res.json();
+      }).then(function () {
+        var done = document.createElement('p');
+        done.textContent = 'Thanks! We got your question and will get back to you soon.';
+        f.replaceWith(done);
+      }).catch(function () {
+        submit.disabled = false;
+        submit.textContent = 'Send question';
+        var msg = document.createElement('p');
+        msg.className = 'tfa-qq-err';
+        msg.textContent = 'Could not send right now. Please call us at (719) 877-3191.';
+        f.appendChild(msg);
+      });
+    });
+    return f;
+  }
+
+  function show(item, typed) {
     answer.hidden = false;
     answer.textContent = '';
     var p = document.createElement('p');
@@ -139,6 +252,7 @@
     item.actions.forEach(function (kind) { row.appendChild(makeAction(kind)); });
     answer.appendChild(p);
     answer.appendChild(row);
+    if (item.send) answer.appendChild(sendOffer(typed || ''));
   }
 
   function byId(id) {
@@ -166,7 +280,7 @@
     chip.type = 'button';
     chip.className = 'tfa-qq-chip';
     chip.textContent = topic.label;
-    chip.addEventListener('click', function () { show(topic); });
+    chip.addEventListener('click', function () { show(topic, ''); });
     chips.appendChild(chip);
   });
 
@@ -182,13 +296,17 @@
     if (e.key === 'Escape' && !panel.hidden) setOpen(false);
   });
   document.addEventListener('click', function (e) {
-    if (!panel.hidden && !root.contains(e.target)) setOpen(false);
+    if (panel.hidden) return;
+    var t = e.target;
+    if (t && (root.contains(t) || !t.isConnected)) return;
+    setOpen(false);
   });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var id = match(input.value);
+    var typed = input.value;
+    var id = match(typed);
     if (!id) return;
-    show(byId(id));
+    show(byId(id), typed);
   });
 })();
 </script>
