@@ -1978,7 +1978,7 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 .vet-badge .vet-pic-t, .vet-badge .vet-pic-d { display: none; }
 @media (min-width: 901px) { .vet-badge { width: 73px; height: 73px; right: 40px; top: calc(var(--nav-h) + 22px); } .vet-badge .vet-pic-m { display: none; } .vet-badge .vet-pic-t { display: block; } }
 @media (min-width: 1240px) {
-  .nav .vet-badge { position: relative; right: auto; top: auto; width: 65px; height: 65px; margin: 0 -4px 0 0; flex: 0 0 auto; }
+  .nav .vet-badge { position: relative; right: auto; top: auto; width: 70px; height: 70px; margin: 0 -4px 0 0; flex: 0 0 auto; }
   .vet-badge .vet-pic-t { display: none; } .vet-badge .vet-pic-d { display: block; }
 }
 body:not(#tfa-home) .vet-badge { display: none; }
