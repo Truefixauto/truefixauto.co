@@ -415,25 +415,34 @@
   var noteTimer = 0;
   var noteAnchor = null;
   var noteOpened = 0;
+  var noteMode = '';
   function hideNote() {
     if (!note) return;
     note.hidden = true;
     if (noteTimer) { clearTimeout(noteTimer); noteTimer = 0; }
   }
-  function placeNote(anchor) {
+  function placeNote(anchor, mode) {
     var r = anchor.getBoundingClientRect();
     note.style.left = '12px';
     note.style.top = '12px';
     var w = note.offsetWidth;
     var h = note.offsetHeight;
-    var left = Math.max(12, Math.min(r.left, window.innerWidth - w - 12));
-    var top = r.top - h - 8;
-    if (top < 12) top = r.bottom + 8;
-    if (top + h > window.innerHeight - 12) top = Math.max(12, window.innerHeight - h - 12);
+    var left;
+    var top;
+    if (mode === 'below') {
+      left = r.left + (r.width - w) / 2;
+      left = Math.max(12, Math.min(left, window.innerWidth - w - 12));
+      top = r.bottom + 8;
+    } else {
+      left = Math.max(12, Math.min(r.left, window.innerWidth - w - 12));
+      top = r.top - h - 8;
+      if (top < 12) top = r.bottom + 8;
+      if (top + h > window.innerHeight - 12) top = Math.max(12, window.innerHeight - h - 12);
+    }
     note.style.left = left + 'px';
     note.style.top = top + 'px';
   }
-  function showNote(anchor, text) {
+  function showNote(anchor, text, mode) {
     if (!note) {
       note = document.createElement('div');
       note.className = 'tfa-note';
@@ -451,14 +460,15 @@
       document.addEventListener('touchend', noteOutside);
       document.addEventListener('pointerup', noteOutside);
       window.addEventListener('resize', function () {
-        if (note && !note.hidden && noteAnchor) placeNote(noteAnchor);
+        if (note && !note.hidden && noteAnchor) placeNote(noteAnchor, noteMode);
       });
     }
     note.querySelector('p').textContent = text;
     noteAnchor = anchor;
+    noteMode = mode || '';
     noteOpened = Date.now();
     note.hidden = false;
-    placeNote(anchor);
+    placeNote(anchor, noteMode);
     if (noteTimer) clearTimeout(noteTimer);
     noteTimer = setTimeout(hideNote, 3200);
   }
@@ -474,7 +484,7 @@
   function plainText(el) {
     return (el.textContent || '').replace(/\s+/g, ' ').trim();
   }
-  function armTriple(el, message) {
+  function armTriple(el, message, mode) {
     if (!el || tripleArmed.indexOf(el) !== -1) return;
     if (el.tagName === 'A') return;
     if (el.closest && (el.closest('a') || el.closest('.vet-badge') || el.closest('.vet-pic'))) return;
@@ -489,7 +499,7 @@
       times = [];
       e.preventDefault();
       e.stopPropagation();
-      showNote(el, message);
+      showNote(el, message, mode);
     });
   }
   Array.prototype.forEach.call(document.querySelectorAll('p'), function (el) {
@@ -501,13 +511,13 @@
   if (homePage) {
     var rating = document.querySelector('p.hero-meta');
     if (rating && /Google reviews/.test(plainText(rating))) {
-      armTriple(rating, 'Real Colorado Springs neighbors, real repairs. Zero paid reviews.');
+      armTriple(rating, 'Real Colorado Springs neighbors, real repairs. Zero paid reviews.', 'below');
     }
     Array.prototype.forEach.call(document.querySelectorAll('.why-card'), function (card) {
       if (card.tagName === 'A') return;
       var heading = card.querySelector('h3');
       if (!heading || plainText(heading) !== 'Veteran-owned') return;
-      armTriple(card, 'Thank you for your service. From one veteran family to yours.');
+      armTriple(card, 'Thank you for your service. From one veteran family to yours.', 'below');
     });
   }
   if (/\/military-discount\.html$/.test(path)) {
