@@ -64,7 +64,7 @@
 .tfa-qq-row { display: flex; gap: 8px; }
 .tfa-qq-row input {
   flex: 1; min-width: 0; border: 1px solid #d7cdb8; border-radius: 999px;
-  padding: 10px 12px; font: inherit; font-size: 15px; background: #fff; color: #1a1a1a;
+  padding: 10px 12px; font: inherit; font-size: 16px; background: #fff; color: #1a1a1a;
 }
 .tfa-qq-alt { margin-top: 12px; padding-top: 12px; border-top: 1px solid #e6dccb; }
 .tfa-qq-note { margin: 0 0 10px; font-size: 14px; line-height: 1.4; }
@@ -77,7 +77,7 @@
 .tfa-qq-sendform label { display: grid; gap: 4px; font-size: 13px; font-weight: 700; }
 .tfa-qq-sendform input, .tfa-qq-sendform textarea {
   width: 100%; box-sizing: border-box; border: 1px solid #d7cdb8; border-radius: 10px;
-  padding: 8px 10px; font: inherit; font-size: 15px; background: #fff; color: #1a1a1a;
+  padding: 8px 10px; font: inherit; font-size: 16px; background: #fff; color: #1a1a1a;
 }
 .tfa-qq-honey { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .tfa-qq-sendrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -308,7 +308,7 @@
     chips.hidden = false;
     panel.hidden = !open;
     launch.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) input.focus();
+    if (open && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) input.focus();
   }
 
   launch.addEventListener('click', function () { setOpen(panel.hidden); });
