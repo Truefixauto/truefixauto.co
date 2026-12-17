@@ -1942,7 +1942,7 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 
 /* Saturday header badge: classic check engine outline */
 .nav .wrap > .sat-cel { position: relative; flex: 0 0 auto; width: 90px; height: 57px; margin: 0 auto; background: none; border: 0; padding: 0; cursor: pointer; appearance: none; -webkit-appearance: none; }
-.sat-cel .sat-cel-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.sat-cel .sat-cel-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 0 3px rgba(245, 184, 0, 0.55)); }
 .sat-cel .sat-cel-txt { position: absolute; left: 19%; right: 17%; top: 30%; bottom: 12%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif; font-weight: 700; text-transform: uppercase; text-align: center; line-height: 1; letter-spacing: 0.02em; }
 .sat-cel .sat-cel-txt span { display: block; font-size: 12px; line-height: 1.05; white-space: nowrap; }
 @media (max-width: 388px) { .nav .wrap > .sat-cel { width: 74px; height: 47px; } .sat-cel .sat-cel-txt span { font-size: 10px; } }
