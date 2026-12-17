@@ -262,6 +262,12 @@
   background: transparent; color: #fff; border: 0; border-radius: 0;
   font-size: 14px; line-height: 1.4; text-align: center; z-index: 6; box-shadow: none;
 }
+@media (max-width: 640px) {
+  .footer > .tfa-10mm .tfa-10mm-toast {
+    width: min(280px, calc(100vw - 32px));
+    right: calc((100vw - min(280px, 100vw - 32px)) / 2 - 12px);
+  }
+}
 .tfa-wrench-emblem {
   position: absolute; left: 50%; top: 24px; transform: translate(-50%, -50%);
   width: 46px; height: 46px; box-sizing: border-box; border-radius: 50%;
