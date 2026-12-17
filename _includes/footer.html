@@ -2,6 +2,8 @@
   <div class="tfa-10mm">
     <button type="button" class="tfa-10mm-btn" aria-label="Mechanic wrench"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></button>
     <div class="tfa-10mm-toast" hidden role="status">
+      <div class="tfa-wrench-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#609848" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+      <div class="tfa-wrench-card">
       <button type="button" class="tfa-pop-x" aria-label="Close">Close</button>
       <p>You found the shop's favorite wrench! Put it back before we have to borrow yours.</p>
       <p class="tfa-crew">From Cowboy &amp; the TrueFix crew</p>
@@ -10,6 +12,7 @@
         <p class="tfa-code-mention">Mention this secret word when you book or come in:</p>
         <p class="tfa-code-value">OCTOPUS</p>
         <p class="tfa-code-fine">One per customer. Cannot combine with other offers.</p>
+      </div>
       </div>
     </div>
   </div>
@@ -64,7 +67,17 @@
     <div class="tfa-foot-eggs">
       <div class="tfa-cel">
         <div class="tfa-cel-toast" hidden role="status">
-          <button type="button" class="tfa-pop-x" aria-label="Close">Close</button>
+          <div class="tfa-batt-posts" aria-hidden="true">
+            <span class="tfa-batt-post tfa-batt-post-l"><span class="tfa-batt-cap"></span></span>
+            <span class="tfa-batt-post tfa-batt-post-r"><span class="tfa-batt-cap"></span></span>
+          </div>
+          <div class="tfa-batt-lid" aria-hidden="true"></div>
+          <div class="tfa-batt-body">
+          <div class="tfa-batt-poles">
+            <span class="tfa-batt-neg" aria-hidden="true">-</span>
+            <button type="button" class="tfa-pop-x" aria-label="Close">Close</button>
+            <span class="tfa-batt-pos" aria-hidden="true">+</span>
+          </div>
           <p>Fully charged! Cold Colorado mornings can't stop you.</p>
           <p class="tfa-crew">From Cowboy &amp; the TrueFix crew</p>
           <div class="tfa-code">
@@ -74,6 +87,7 @@
             <p class="tfa-code-fine">One per customer. Cannot combine with other offers.</p>
           </div>
           <button type="button" class="tfa-cel-book">Schedule Service</button>
+          </div>
         </div>
         <button type="button" class="tfa-cel-btn" aria-label="Car battery" aria-pressed="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="1.5"/><path d="M6.5 7V5h3v2M14.5 7V5h3v2"/><path d="M6.5 13h3M15 13h3M16.5 11.5v3"/></svg>
@@ -116,13 +130,36 @@
 .tfa-cel-btn:hover, .tfa-cel-btn:focus-visible, .tfa-cel-btn.is-clear { color: #609848; }
 .tfa-cel-toast {
   position: absolute; left: 0; bottom: calc(100% + 8px); width: min(280px, calc(100vw - 48px));
-  box-sizing: border-box;
-  background: #fff; color: #111; border: 1px solid rgba(17, 17, 17, 0.14);
-  border-radius: 10px; padding: 12px 14px; text-align: left;
-  box-shadow: 0 8px 20px rgba(17, 17, 17, 0.18); z-index: 6;
+  box-sizing: border-box; margin: 0; padding: 6px 0 0;
+  background: transparent; color: #fff; border: 0; border-radius: 0;
+  box-shadow: none; z-index: 6; overflow: visible; text-align: left;
 }
 .tfa-cel-toast[hidden] { display: none !important; }
-.footer .tfa-cel-toast p { color: #111; font-size: 14px; line-height: 1.4; margin: 0 0 8px; }
+.tfa-batt-posts { position: relative; height: 16px; margin: 0 22px; }
+.tfa-batt-post {
+  position: absolute; bottom: 0; width: 18px; height: 16px; box-sizing: border-box;
+  background: #222; border: 2px solid #609848; border-bottom: 0; border-radius: 3px 3px 0 0;
+}
+.tfa-batt-post-l { left: 10px; }
+.tfa-batt-post-r { right: 10px; }
+.tfa-batt-cap {
+  position: absolute; top: 0; left: 3px; right: 3px; height: 5px;
+  background: #609848; border-radius: 2px 2px 0 0;
+}
+.tfa-batt-lid {
+  height: 14px; box-sizing: border-box; background: #222;
+  border: 2px solid #609848; border-bottom: 0; border-radius: 8px 8px 0 0;
+}
+.tfa-batt-body {
+  margin: 0 8px; box-sizing: border-box; background: #151515; color: #fff;
+  border: 2px solid #609848; border-top: 0; border-radius: 0 0 10px 10px;
+  padding: 10px 12px 12px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+.tfa-batt-poles { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; }
+.tfa-batt-neg { color: #9a9288; font-weight: 700; font-size: 20px; line-height: 1; }
+.tfa-batt-pos { color: #609848; font-weight: 700; font-size: 20px; line-height: 1; }
+.tfa-batt-poles .tfa-pop-x { float: none; color: #fff; padding: 0; }
+.footer .tfa-cel-toast p { color: #fff; font-size: 14px; line-height: 1.4; margin: 0 0 8px; }
 .tfa-cel-book {
   background: #3F7A32; color: #fff; border: 0; border-radius: 4px; padding: 10px 14px;
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
@@ -147,7 +184,7 @@
 .tfa-crew { margin: 0 0 12px; color: #111; font-weight: 700; }
 .tfa-insider-card > .tfa-crew { margin: 14px 18px 0; padding: 0; }
 .tfa-insider-card > .tfa-code { margin: 16px 18px 0; }
-.footer .tfa-cel-toast .tfa-crew,
+.footer .tfa-cel-toast .tfa-crew { color: #fff; }
 .footer .tfa-cel-toast .tfa-code-mention { color: #111; }
 .tfa-code-value {
   margin-top: 2px; color: #111; font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
@@ -218,15 +255,28 @@
 }
 .tfa-10mm-btn svg { width: 26px; height: 26px; display: block; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .tfa-10mm-btn:hover, .tfa-10mm-btn:focus-visible { color: #609848; opacity: 1; }
-.tfa-10mm-toast {
-  position: absolute; top: calc(100% + 8px); right: 196px; bottom: auto; width: min(280px, calc(100vw - 220px)); overflow-y: auto;
-  box-sizing: border-box; margin: 0; background: #fff; color: #111;
-  border: 1px solid rgba(17, 17, 17, 0.14); border-radius: 10px; padding: 10px 12px;
-  font-size: 14px; line-height: 1.4; text-align: left; z-index: 6;
-  box-shadow: 0 8px 20px rgba(17, 17, 17, 0.12);
+.footer > .tfa-10mm .tfa-10mm-toast {
+  position: absolute; top: calc(100% + 8px); right: 196px; bottom: auto; left: auto;
+  width: min(280px, calc(100vw - 220px)); overflow: visible;
+  box-sizing: border-box; margin: 0; padding: 24px 0 0;
+  background: transparent; color: #fff; border: 0; border-radius: 0;
+  font-size: 14px; line-height: 1.4; text-align: center; z-index: 6; box-shadow: none;
 }
-.footer .tfa-10mm-toast p { color: #111; font-size: 14px; line-height: 1.4; margin: 0 0 8px; }
-.footer .tfa-10mm-toast .tfa-crew,
+.tfa-wrench-emblem {
+  position: absolute; left: 50%; top: 24px; transform: translate(-50%, -50%);
+  width: 46px; height: 46px; box-sizing: border-box; border-radius: 50%;
+  background: #151515; border: 2px solid #609848;
+  display: grid; place-items: center; z-index: 2;
+}
+.tfa-wrench-emblem svg { width: 24px; height: 24px; display: block; }
+.tfa-wrench-card {
+  position: relative; box-sizing: border-box; background: #151515; color: #fff;
+  border: 2px solid #609848; border-radius: 12px; padding: 28px 14px 14px;
+  text-align: center; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+.tfa-wrench-card .tfa-pop-x { float: none; position: absolute; top: 8px; right: 10px; color: #fff; padding: 0; }
+.footer .tfa-10mm-toast p { color: #fff; font-size: 14px; line-height: 1.4; margin: 0 0 8px; }
+.footer .tfa-10mm-toast .tfa-crew { color: #fff; }
 .footer .tfa-10mm-toast .tfa-code-mention,
 .footer .tfa-10mm-toast .tfa-code-offer,
 .footer .tfa-10mm-toast .tfa-code-value { color: #111; }
@@ -265,6 +315,17 @@
       var other = document.querySelector('.tfa-10mm-toast');
       if (other) other.hidden = true;
       toast.hidden = false;
+      var body = toast.querySelector('.tfa-batt-body');
+      if (body) {
+        body.style.maxHeight = '';
+        body.style.overflowY = '';
+        var top = toast.getBoundingClientRect().top;
+        if (top < 8) {
+          var room = Math.max(120, Math.floor(body.getBoundingClientRect().height - (8 - top)));
+          body.style.maxHeight = room + 'px';
+          body.style.overflowY = 'auto';
+        }
+      }
     });
     cel.querySelector('.tfa-pop-x').addEventListener('click', function (e) {
       e.stopPropagation();
@@ -303,19 +364,54 @@
   var socketBtn = document.querySelector('.tfa-10mm-btn');
   if (socketBtn) {
     var socketToast = document.querySelector('.tfa-10mm-toast');
+    function footBar() {
+      var bar = document.querySelector('.callbar');
+      if (!bar) return 0;
+      var s = window.getComputedStyle(bar);
+      if (s.display === 'none' || s.visibility === 'hidden') return 0;
+      return bar.getBoundingClientRect().height || 0;
+    }
     function fitSocket() {
-      var r = socketBtn.getBoundingClientRect();
-      var room = Math.floor(window.innerHeight - r.bottom - 20);
-      socketToast.style.maxHeight = Math.max(80, room) + 'px';
-      socketToast.style.overflowY = 'auto';
+      var card = socketToast.querySelector('.tfa-wrench-card');
+      socketToast.style.maxHeight = 'none';
+      socketToast.style.overflow = 'visible';
+      socketToast.style.transform = '';
+      if (card) {
+        card.style.maxHeight = 'none';
+        card.style.overflowY = 'visible';
+      }
+      var box = socketToast.getBoundingClientRect();
+      var limit = window.innerHeight - footBar() - 8;
+      var shift = box.bottom - limit;
+      if (shift > 0) {
+        var nextTop = box.top - shift;
+        if (nextTop < 8) {
+          var room = Math.max(140, Math.floor(limit - 8 - 24));
+          if (card) {
+            card.style.maxHeight = room + 'px';
+            card.style.overflowY = 'auto';
+          }
+          socketToast.style.transform = 'translateY(' + (8 - box.top) + 'px)';
+        } else {
+          socketToast.style.transform = 'translateY(' + (-shift) + 'px)';
+        }
+      }
     }
     socketBtn.addEventListener('click', function (e) {
       e.stopPropagation();
       if (!socketToast) return;
       var other = document.querySelector('.tfa-cel-toast');
       if (other) other.hidden = true;
-      fitSocket();
       socketToast.hidden = false;
+      fitSocket();
+      requestAnimationFrame(function () {
+        if (!socketToast.hidden) fitSocket();
+      });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () {
+          if (!socketToast.hidden) fitSocket();
+        });
+      }
     });
     var socketClose = socketToast && socketToast.querySelector('.tfa-pop-x');
     if (socketClose) {
