@@ -199,6 +199,19 @@
   box-shadow: 0 8px 20px rgba(17, 17, 17, 0.22);
 }
 .tfa-stamp[hidden] { display: none !important; }
+.tfa-note {
+  position: fixed; z-index: 86; box-sizing: border-box;
+  width: min(280px, calc(100vw - 24px)); background: #111; color: #fff;
+  border: 2px solid #609848; border-radius: 10px; padding: 10px 12px;
+  font-size: 14px; line-height: 1.35;
+  box-shadow: 0 8px 20px rgba(17, 17, 17, 0.22);
+}
+.tfa-note[hidden] { display: none !important; }
+.tfa-note p { margin: 0; color: #fff; font-size: 14px; line-height: 1.35; }
+.tfa-note-x {
+  float: right; background: transparent; border: 0; color: #fff;
+  font: inherit; font-weight: 700; cursor: pointer; padding: 0 0 4px 8px;
+}
 .tfa-10mm-btn {
   width: 36px; height: 36px; padding: 6px; border: 0; border-radius: 8px;
   background: transparent; color: #8A8178; opacity: 0.7; cursor: pointer;
@@ -397,6 +410,110 @@
     if (!warrantyRe.test(sample)) return;
     armWarranty((el.closest && el.closest('a')) || el);
   });
+
+  var note;
+  var noteTimer = 0;
+  var noteAnchor = null;
+  var noteOpened = 0;
+  function hideNote() {
+    if (!note) return;
+    note.hidden = true;
+    if (noteTimer) { clearTimeout(noteTimer); noteTimer = 0; }
+  }
+  function placeNote(anchor) {
+    var r = anchor.getBoundingClientRect();
+    note.style.left = '12px';
+    note.style.top = '12px';
+    var w = note.offsetWidth;
+    var h = note.offsetHeight;
+    var left = Math.max(12, Math.min(r.left, window.innerWidth - w - 12));
+    var top = r.top - h - 8;
+    if (top < 12) top = r.bottom + 8;
+    if (top + h > window.innerHeight - 12) top = Math.max(12, window.innerHeight - h - 12);
+    note.style.left = left + 'px';
+    note.style.top = top + 'px';
+  }
+  function showNote(anchor, text) {
+    if (!note) {
+      note = document.createElement('div');
+      note.className = 'tfa-note';
+      note.setAttribute('role', 'status');
+      note.hidden = true;
+      note.innerHTML = '<button type="button" class="tfa-note-x" aria-label="Close">Close</button><p></p>';
+      document.body.appendChild(note);
+      note.querySelector('button').addEventListener('click', function (e) {
+        e.stopPropagation();
+        hideNote();
+      });
+      note.addEventListener('touchend', function (e) { e.stopPropagation(); });
+      note.addEventListener('pointerup', function (e) { e.stopPropagation(); });
+      document.addEventListener('click', noteOutside);
+      document.addEventListener('touchend', noteOutside);
+      document.addEventListener('pointerup', noteOutside);
+      window.addEventListener('resize', function () {
+        if (note && !note.hidden && noteAnchor) placeNote(noteAnchor);
+      });
+    }
+    note.querySelector('p').textContent = text;
+    noteAnchor = anchor;
+    noteOpened = Date.now();
+    note.hidden = false;
+    placeNote(anchor);
+    if (noteTimer) clearTimeout(noteTimer);
+    noteTimer = setTimeout(hideNote, 3200);
+  }
+  function noteOutside(e) {
+    if (!note || note.hidden) return;
+    if (Date.now() - noteOpened < 450) return;
+    var t = e.target;
+    if (!t || note.contains(t)) return;
+    if (noteAnchor && (t === noteAnchor || (noteAnchor.contains && noteAnchor.contains(t)))) return;
+    hideNote();
+  }
+  var tripleArmed = [];
+  function plainText(el) {
+    return (el.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+  function armTriple(el, message) {
+    if (!el || tripleArmed.indexOf(el) !== -1) return;
+    if (el.tagName === 'A') return;
+    if (el.closest && (el.closest('a') || el.closest('.vet-badge') || el.closest('.vet-pic'))) return;
+    tripleArmed.push(el);
+    var times = [];
+    el.addEventListener('pointerup', function (e) {
+      if (e.button && e.button !== 0) return;
+      var now = Date.now();
+      times = times.filter(function (t) { return now - t < 1500; });
+      times.push(now);
+      if (times.length < 3) return;
+      times = [];
+      e.preventDefault();
+      e.stopPropagation();
+      showNote(el, message);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('p'), function (el) {
+    if (plainText(el) !== 'TrueFix Auto. Where Integrity Drives.') return;
+    armTriple(el, 'Veteran-owned, family-run, still turning wrenches the right way in Colorado Springs.');
+  });
+  var path = location.pathname || '';
+  var homePage = path === '/' || path === '/index.html';
+  if (homePage) {
+    var rating = document.querySelector('p.hero-meta');
+    if (rating && /Google reviews/.test(plainText(rating))) {
+      armTriple(rating, 'Real Colorado Springs neighbors, real repairs. Zero paid reviews.');
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.why-card'), function (card) {
+      if (card.tagName === 'A') return;
+      var heading = card.querySelector('h3');
+      if (!heading || plainText(heading) !== 'Veteran-owned') return;
+      armTriple(card, 'Thank you for your service. From one veteran family to yours.');
+    });
+  }
+  if (/\/military-discount\.html$/.test(path)) {
+    var mission = document.querySelector('header.hero h1');
+    if (mission) armTriple(mission, 'Thank you for your service. From one veteran family to yours.');
+  }
 
   var logo = document.querySelector('.nav-logo');
   var insider = document.querySelector('.tfa-insider');
