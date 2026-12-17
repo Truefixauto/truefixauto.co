@@ -106,6 +106,7 @@
   var topics = [
     { id: 'hours', label: 'Hours & location', text: "We're open Monday to Saturday, 9-5, at 3826 E Pikes Peak Ave, Colorado Springs, CO 80909.", actions: ['call', 'directions'] },
     { id: 'oil', label: 'Oil change price', text: 'Full synthetic oil changes are $74.99.', actions: ['book'] },
+    { id: 'alignment', label: 'Wheel alignment', text: 'A wheel alignment at TrueFix Auto is $99.99 when the car pulls, the wheel sits off center, or the tires wear on one edge. We set the alignment after new tires or suspension work, once the parts are tight.', actions: ['alignment', 'book', 'call'] },
     { id: 'military', label: 'Military discount', text: "We're veteran-owned and offer 20% off labor (up to $200) for active-duty military and veterans.", actions: ['military'] },
     { id: 'warranty', label: 'Warranty', text: 'Most repairs are backed by our 24 month / 24,000 mile warranty.', actions: ['warranty'] },
     { id: 'work', label: 'What do you work on?', text: 'We handle brakes, oil changes, diagnostics, A/C, suspension, steering, batteries, alignments, diesel repair, and more for most makes and models.', note: ' tire mounting/balancing, body or hail work, internal transmission rebuilds, hybrid/EV high-voltage work, or emissions testing.', actions: ['services'] },
@@ -139,6 +140,7 @@
       military: ['military-discount.html', 'Military discount details'],
       warranty: ['warranty-and-repair-terms.html', 'Warranty terms'],
       services: ['services.html', 'All services'],
+      alignment: ['alignment-colorado-springs.html', 'Wheel alignment'],
       financing: ['financing-colorado-springs.html', 'Financing']
     };
     var spec = map[kind];
@@ -284,6 +286,7 @@
     if (/financ/.test(s)) return 'financing';
     if (/brake inspection|free brake/.test(s)) return 'brakes';
     if (/oil/.test(s)) return 'oil';
+    if (/wheel alignment|alignment|\balign\b|pulling|crooked steering|camber|\btoe\b/.test(s)) return 'alignment';
     if (/militar|veteran|discount/.test(s)) return 'military';
     if (/warrant/.test(s)) return 'warranty';
     if (/hour|open|location|address|where|pikes|direction/.test(s)) return 'hours';
