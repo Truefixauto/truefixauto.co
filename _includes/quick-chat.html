@@ -45,6 +45,7 @@
 .tfa-qq-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; background: #111; color: #fff; padding: 14px 14px 12px; }
 .tfa-qq-title { margin: 0; font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.03em; line-height: 1.1; }
 .tfa-qq-sub { margin: 4px 0 0; color: #d9d9d9; font-size: 13px; }
+.tfa-qq-late { margin: 8px 0 0; color: #B7E3A8; font-size: 13px; line-height: 1.35; }
 .tfa-qq-x { background: transparent; color: #fff; border: 0; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; padding: 2px 4px; line-height: 1; }
 .tfa-qq-body { background: #F3EBDD; padding: 12px; overflow-x: hidden; overflow-y: auto; min-height: 0; }
 .tfa-qq-chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -95,6 +96,21 @@
 (function () {
   var root = document.getElementById('tfa-qq');
   if (!root) return;
+  (function lateNote() {
+    var preview = /(?:^|[?&])preview_afterhours=1(?:&|$)/.test(location.search);
+    var hour = 12;
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver', hour: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+      parts.forEach(function (part) { if (part.type === 'hour') hour = parseInt(part.value, 10); });
+    } catch (err) { hour = new Date().getHours(); }
+    if (!preview && !(hour >= 21 || hour < 6)) return;
+    var head = root.querySelector('.tfa-qq-head div');
+    if (!head || head.querySelector('.tfa-qq-late')) return;
+    var note = document.createElement('p');
+    note.className = 'tfa-qq-late';
+    note.textContent = "Late-night car worry? The bays are closed right now, but you can book online in 60 seconds and we'll take care of you at 9 AM.";
+    head.appendChild(note);
+  })();
   var launch = root.querySelector('.tfa-qq-launch');
   var panel = document.getElementById('tfa-qq-panel');
   var chips = root.querySelector('.tfa-qq-chips');
