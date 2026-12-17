@@ -1,0 +1,349 @@
+<div class="tfa-qq" id="tfa-qq">
+  <button class="tfa-qq-launch" type="button" aria-expanded="false" aria-controls="tfa-qq-panel">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 3.2V16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+    <span>Quick Questions</span>
+  </button>
+  <div class="tfa-qq-panel" id="tfa-qq-panel" role="dialog" aria-labelledby="tfa-qq-title" hidden>
+    <div class="tfa-qq-head">
+      <div>
+        <p class="tfa-qq-title" id="tfa-qq-title">TrueFix Auto Quick Questions</p>
+        <p class="tfa-qq-sub">Mon to Sat 9-5 · (719) 877-3191</p>
+      </div>
+      <button class="tfa-qq-x" type="button" aria-label="Close">X</button>
+    </div>
+    <div class="tfa-qq-body">
+      <div class="tfa-qq-chips" role="group" aria-label="Quick questions"></div>
+      <div class="tfa-qq-answer" hidden></div>
+      <form class="tfa-qq-form">
+        <label class="tfa-qq-label" for="tfa-qq-q">Type a quick question</label>
+        <div class="tfa-qq-row">
+          <input id="tfa-qq-q" type="text" name="q" autocomplete="off" placeholder="Type a quick question..." maxlength="160">
+          <button class="tfa-qq-send" type="submit">Ask</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<style>
+.tfa-qq { position: fixed; right: 16px; bottom: 16px; z-index: 900; font-family: "Barlow", "Barlow Fallback", sans-serif; }
+.tfa-qq-launch {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #3F7A32; color: #fff; border: 0; border-radius: 999px;
+  padding: 12px 16px; font: inherit; font-weight: 700; font-size: 15px;
+  letter-spacing: 0.02em; cursor: pointer; box-shadow: 0 8px 20px rgba(0,0,0,.28);
+}
+.tfa-qq-launch:hover { background: #336628; }
+.tfa-qq-launch svg { display: block; flex: 0 0 auto; }
+.tfa-qq-panel {
+  position: absolute; right: 0; bottom: calc(100% + 10px);
+  width: min(360px, calc(100vw - 32px)); max-height: min(72vh, 600px);
+  display: flex; flex-direction: column; overflow: hidden;
+  background: #fff; color: #1a1a1a; border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0,0,0,.28);
+}
+.tfa-qq-panel[hidden], .tfa-qq-answer[hidden], .tfa-qq-form[hidden], .tfa-qq-chips[hidden] { display: none !important; }
+.tfa-qq-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; background: #111; color: #fff; padding: 14px 14px 12px; }
+.tfa-qq-title { margin: 0; font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.03em; line-height: 1.1; }
+.tfa-qq-sub { margin: 4px 0 0; color: #d9d9d9; font-size: 13px; }
+.tfa-qq-late { margin: 8px 0 0; color: #B7E3A8; font-size: 13px; line-height: 1.35; }
+.tfa-qq-x { background: transparent; color: #fff; border: 0; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; padding: 2px 4px; line-height: 1; }
+.tfa-qq-body { background: #F3EBDD; padding: 12px; overflow-x: hidden; overflow-y: auto; min-height: 0; }
+.tfa-qq-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.tfa-qq-chip, .tfa-qq-act, .tfa-qq-send {
+  background: #3F7A32; color: #fff; border: 0; border-radius: 999px;
+  padding: 8px 12px; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center;
+}
+.tfa-qq-chip { background: #fff; color: #1a1a1a; border: 1px solid #d7cdb8; }
+.tfa-qq-chip:hover, .tfa-qq-act:hover, .tfa-qq-send:hover, .tfa-qq-launch:hover { background: #336628; color: #fff; }
+.tfa-qq-chip:hover { background: #3F7A32; }
+.tfa-qq-answer { margin-top: 12px; background: #fff; border-radius: 12px; padding: 12px; }
+.tfa-qq-answer p { margin: 0 0 10px; line-height: 1.4; }
+.tfa-qq-not { background: #FFF3CD; color: #7A4F01; padding: 1px 6px; border-radius: 4px; font-weight: 700; display: inline-block; }
+.tfa-qq-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.tfa-qq-form { margin-top: 12px; }
+.tfa-qq-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.tfa-qq-row { display: flex; gap: 8px; }
+.tfa-qq-row input {
+  flex: 1; min-width: 0; border: 1px solid #d7cdb8; border-radius: 999px;
+  padding: 10px 12px; font: inherit; font-size: 16px; background: #fff; color: #1a1a1a;
+}
+.tfa-qq-alt { margin-top: 12px; padding-top: 12px; border-top: 1px solid #e6dccb; }
+.tfa-qq-note { margin: 0 0 10px; font-size: 14px; line-height: 1.4; }
+.tfa-qq-outline {
+  background: #fff; color: #3F7A32; border: 2px solid #3F7A32; border-radius: 999px;
+  padding: 8px 12px; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer;
+}
+.tfa-qq-outline:hover { background: #3F7A32; color: #fff; }
+.tfa-qq-sendform { margin-top: 12px; display: grid; gap: 8px; }
+.tfa-qq-sendform label { display: grid; gap: 4px; font-size: 13px; font-weight: 700; }
+.tfa-qq-sendform input, .tfa-qq-sendform textarea {
+  width: 100%; box-sizing: border-box; border: 1px solid #d7cdb8; border-radius: 10px;
+  padding: 8px 10px; font: inherit; font-size: 16px; background: #fff; color: #1a1a1a;
+}
+.tfa-qq-honey { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.tfa-qq-sendrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tfa-qq-back {
+  background: transparent; color: #333; border: 0; padding: 8px 4px;
+  font: inherit; font-size: 14px; cursor: pointer; text-decoration: underline;
+}
+.tfa-qq-err { margin: 0; color: #8d1d1d; font-size: 14px; }
+@media (max-width: 900px) {
+  .tfa-qq { bottom: 72px; }
+  .tfa-qq-launch { padding: 10px 12px; font-size: 14px; }
+}
+</style>
+<script>
+(function () {
+  var root = document.getElementById('tfa-qq');
+  if (!root) return;
+  (function lateNote() {
+    var preview = /(?:^|[?&])preview_afterhours=1(?:&|$)/.test(location.search);
+    var hour = 12;
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver', hour: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+      parts.forEach(function (part) { if (part.type === 'hour') hour = parseInt(part.value, 10); });
+    } catch (err) { hour = new Date().getHours(); }
+    if (!preview && !(hour >= 21 || hour < 6)) return;
+    var head = root.querySelector('.tfa-qq-head div');
+    if (!head || head.querySelector('.tfa-qq-late')) return;
+    var note = document.createElement('p');
+    note.className = 'tfa-qq-late';
+    note.textContent = "Late-night car worry? The bays are closed right now, but you can book online in 60 seconds and we'll take care of you at 9 AM.";
+    head.appendChild(note);
+  })();
+  var launch = root.querySelector('.tfa-qq-launch');
+  var panel = document.getElementById('tfa-qq-panel');
+  var chips = root.querySelector('.tfa-qq-chips');
+  var answer = root.querySelector('.tfa-qq-answer');
+  var form = root.querySelector('.tfa-qq-form');
+  var input = document.getElementById('tfa-qq-q');
+  var SHOP = '3cb3215a-6490-4fc7-a79a-b58e09e67d48';
+
+  var topics = [
+    { id: 'hours', label: 'Hours & location', text: "We're open Monday to Saturday, 9-5, at 3826 E Pikes Peak Ave, Colorado Springs, CO 80909.", actions: ['call', 'directions'] },
+    { id: 'oil', label: 'Oil change price', text: 'Full synthetic oil changes are $74.99.', actions: ['book'] },
+    { id: 'alignment', label: 'Wheel alignment', text: 'A wheel alignment at TrueFix Auto is $99.99 when the car pulls, the wheel sits off center, or the tires wear on one edge. We set the alignment after new tires or suspension work, once the parts are tight.', actions: ['alignment', 'book', 'call'] },
+    { id: 'military', label: 'Military discount', text: "We're veteran-owned and offer 20% off labor (up to $200) for active-duty military and veterans.", actions: ['military'] },
+    { id: 'warranty', label: 'Warranty', text: 'Most repairs are backed by our 24 month / 24,000 mile warranty.', actions: ['warranty'] },
+    { id: 'work', label: 'What do you work on?', text: 'We handle brakes, oil changes, diagnostics, A/C, suspension, steering, batteries, alignments, diesel repair, and more for most makes and models.', note: ' tire mounting/balancing, body or hail work, internal transmission rebuilds, hybrid/EV high-voltage work, or emissions testing.', actions: ['services'] },
+    { id: 'book', label: 'Book or call', text: 'Ready to get on the schedule or need a quote?', actions: ['book', 'call'] }
+  ];
+
+  var extras = {
+    mobile: { text: 'Mobile service is booked by phone. Call us at (719) 877-3191 for availability.', actions: ['call'] },
+    financing: { text: 'Financing options are on our financing page.', actions: ['financing'] },
+    brakes: { text: 'Free brake inspection. We check your brake pads, rotors, calipers, and brake fluid and tell you exactly what we find. No obligation.', actions: ['book'] },
+    fallback: { text: 'For a specific quote or question about your vehicle, give us a call at (719) 877-3191 or book online.', actions: ['call', 'book'], send: true }
+  };
+
+  function bookNow() {
+    if (typeof onShowBooking === 'function') onShowBooking(SHOP);
+    else location.href = 'tel:+17198773191';
+  }
+
+  function makeAction(kind) {
+    if (kind === 'book') {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tfa-qq-act';
+      b.textContent = 'Schedule Service';
+      b.addEventListener('click', bookNow);
+      return b;
+    }
+    var map = {
+      call: ['tel:+17198773191', 'Call now'],
+      directions: ['contact.html', 'Directions'],
+      military: ['military-discount.html', 'Military discount details'],
+      warranty: ['warranty-and-repair-terms.html', 'Warranty terms'],
+      services: ['services.html', 'All services'],
+      alignment: ['alignment-colorado-springs.html', 'Wheel alignment'],
+      financing: ['financing-colorado-springs.html', 'Financing']
+    };
+    var spec = map[kind];
+    var a = document.createElement('a');
+    a.className = 'tfa-qq-act';
+    a.href = spec[0];
+    a.textContent = spec[1];
+    return a;
+  }
+
+  function field(tag, labelText, name, placeholder) {
+    var wrap = document.createElement('label');
+    wrap.appendChild(document.createTextNode(labelText));
+    var el = document.createElement(tag);
+    el.name = name;
+    el.required = true;
+    el.placeholder = placeholder;
+    if (tag === 'textarea') el.rows = 2;
+    wrap.appendChild(el);
+    return wrap;
+  }
+
+  function sendOffer(typed) {
+    var alt = document.createElement('div');
+    alt.className = 'tfa-qq-alt';
+    var note = document.createElement('p');
+    note.className = 'tfa-qq-note';
+    note.textContent = "Alternatively, send us your question and we'll get back to you:";
+    var openBtn = document.createElement('button');
+    openBtn.type = 'button';
+    openBtn.className = 'tfa-qq-outline';
+    openBtn.textContent = 'Send us your question';
+    openBtn.addEventListener('click', function () {
+      chips.hidden = true;
+      alt.replaceWith(sendForm(typed));
+    });
+    alt.appendChild(note);
+    alt.appendChild(openBtn);
+    return alt;
+  }
+
+  function sendForm(typed) {
+    var f = document.createElement('form');
+    f.className = 'tfa-qq-sendform';
+    f.appendChild(field('input', 'Name', 'name', 'Your name'));
+    f.appendChild(field('input', 'Phone or email', 'contact', 'Phone or email'));
+    var qWrap = field('textarea', 'Your question', 'question', '');
+    qWrap.querySelector('textarea').value = typed || '';
+    f.appendChild(qWrap);
+    var honey = document.createElement('input');
+    honey.className = 'tfa-qq-honey';
+    honey.name = '_honey';
+    honey.tabIndex = -1;
+    honey.autocomplete = 'off';
+    f.appendChild(honey);
+    var row = document.createElement('div');
+    row.className = 'tfa-qq-sendrow';
+    var submit = document.createElement('button');
+    submit.type = 'submit';
+    submit.className = 'tfa-qq-act tfa-qq-submit';
+    submit.textContent = 'Send question';
+    var back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'tfa-qq-back';
+    back.textContent = 'Back';
+    back.addEventListener('click', function () {
+      chips.hidden = false;
+      f.replaceWith(sendOffer(typed));
+    });
+    row.appendChild(submit);
+    row.appendChild(back);
+    f.appendChild(row);
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!f.reportValidity()) return;
+      submit.disabled = true;
+      submit.textContent = 'Sending...';
+      var err = f.querySelector('.tfa-qq-err');
+      if (err) err.remove();
+      fetch('https://formsubmit.co/ajax/service@truefixauto.co', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          name: f.querySelector('[name="name"]').value.trim(),
+          contact: f.querySelector('[name="contact"]').value.trim(),
+          question: f.querySelector('[name="question"]').value.trim(),
+          page: window.location.href,
+          _subject: 'Website Quick Question - TrueFix Auto',
+          _template: 'table',
+          _honey: honey.value
+        })
+      }).then(function (res) {
+        if (!res.ok) throw new Error('send');
+        return res.json();
+      }).then(function () {
+        var done = document.createElement('p');
+        done.textContent = 'Thanks! We got your question and will get back to you soon.';
+        f.replaceWith(done);
+      }).catch(function () {
+        submit.disabled = false;
+        submit.textContent = 'Send question';
+        var msg = document.createElement('p');
+        msg.className = 'tfa-qq-err';
+        msg.textContent = 'Could not send right now. Please call us at (719) 877-3191.';
+        f.appendChild(msg);
+      });
+    });
+    return f;
+  }
+
+  function show(item, typed) {
+    chips.hidden = false;
+    answer.hidden = false;
+    answer.textContent = '';
+    var p = document.createElement('p');
+    p.textContent = item.text;
+    answer.appendChild(p);
+    if (item.note) {
+      var note = document.createElement('p');
+      var mark = document.createElement('strong');
+      mark.className = 'tfa-qq-not';
+      mark.textContent = "We don't do";
+      note.appendChild(mark);
+      note.appendChild(document.createTextNode(item.note));
+      answer.appendChild(note);
+    }
+    var row = document.createElement('div');
+    row.className = 'tfa-qq-acts';
+    item.actions.forEach(function (kind) { row.appendChild(makeAction(kind)); });
+    answer.appendChild(row);
+    if (item.send) answer.appendChild(sendOffer(typed || ''));
+  }
+
+  function byId(id) {
+    for (var i = 0; i < topics.length; i++) if (topics[i].id === id) return topics[i];
+    return extras[id] || extras.fallback;
+  }
+
+  function match(raw) {
+    var s = (raw || '').toLowerCase();
+    if (!s.trim()) return null;
+    if (/mobile|come to me|come to my|my house|my home|to my door/.test(s)) return 'mobile';
+    if (/financ/.test(s)) return 'financing';
+    if (/brake inspection|free brake/.test(s)) return 'brakes';
+    if (/oil/.test(s)) return 'oil';
+    if (/wheel alignment|alignment|\balign\b|pulling|crooked steering|camber|\btoe\b/.test(s)) return 'alignment';
+    if (/militar|veteran|discount/.test(s)) return 'military';
+    if (/warrant/.test(s)) return 'warranty';
+    if (/hour|open|location|address|where|pikes|direction/.test(s)) return 'hours';
+    if (/book|schedul|quote|\bcall\b/.test(s)) return 'book';
+    if (/work on|service|brake|diesel|diagnos|align|battery|suspension|steering|a\/c|\bac\b|make|model/.test(s)) return 'work';
+    return 'fallback';
+  }
+
+  topics.forEach(function (topic) {
+    var chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'tfa-qq-chip';
+    chip.textContent = topic.label;
+    chip.addEventListener('click', function () { show(topic, ''); });
+    chips.appendChild(chip);
+  });
+
+  function setOpen(open) {
+    chips.hidden = false;
+    panel.hidden = !open;
+    launch.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) input.focus();
+  }
+
+  launch.addEventListener('click', function () { setOpen(panel.hidden); });
+  root.querySelector('.tfa-qq-x').addEventListener('click', function () { setOpen(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) setOpen(false);
+  });
+  document.addEventListener('click', function (e) {
+    if (panel.hidden) return;
+    var t = e.target;
+    if (t && (root.contains(t) || !t.isConnected)) return;
+    setOpen(false);
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var typed = input.value;
+    var id = match(typed);
+    if (!id) return;
+    show(byId(id), typed);
+  });
+})();
+</script>
