@@ -45,7 +45,7 @@ layout: null
   overflow: hidden;
   max-width: 100%;
   background: #fff;
-  border: 1px solid #e6dccb;
+  border: 1px solid rgba(17, 17, 17, 0.14);
 }
 #contact .visit-map iframe { display: block; width: 100%; height: 320px; border: 0; max-width: 100%; }
 @media (max-width: 700px) {
@@ -92,6 +92,36 @@ layout: null
 #tfa-home #how .path-badge {
   background: #3F7A32;
   color: #fff;
+}
+#tfa-home #reviews {
+  color: #111;
+}
+#tfa-home #reviews h2 {
+  color: #111;
+}
+#tfa-home #reviews .eyebrow {
+  color: #386f2d;
+}
+#tfa-home #reviews .rev {
+  background: #fff;
+  color: #1A1A1A;
+  border: 1px solid rgba(17, 17, 17, 0.12);
+}
+#tfa-home #reviews .rev p,
+#tfa-home #reviews .rev .who {
+  color: #1A1A1A;
+}
+#tfa-home #reviews .rev .stars {
+  color: #3F7A32;
+}
+#tfa-home #reviews .rev-more {
+  color: #386f2d;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#tfa-home #faq.band.cream .faq details {
+  background: #fff;
+  border: 1px solid rgba(17, 17, 17, 0.12);
 }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["AutoRepair","LocalBusiness"],"@id":"https://truefixauto.co/#business","name":"TrueFix Auto","alternateName":["True Fix Auto","TrueFix Auto Colorado Springs"],"telephone":"{{ site.data.business.phone_e164 }}","email":"service@truefixauto.co","image":"https://truefixauto.co/img/logo.png","logo":"https://truefixauto.co/img/logo.png","url":"https://truefixauto.co/","sameAs":["https://www.instagram.com/truefixauto_","https://www.tiktok.com/@truefixauto_","https://www.youtube.com/@TrueFix_Auto","https://www.facebook.com/Truefixauto/","https://www.yelp.com/biz/true-fix-auto-colorado-springs","https://www.linkedin.com/company/truefix-auto","https://maps.google.com/?cid=18315432901524962302"],"hasMap":"https://maps.google.com/?cid=18315432901524962302","priceRange":"$$","paymentAccepted":"Cash, Credit Card, Financing","address":{"@type":"PostalAddress","streetAddress":"{{ site.data.business.street }}","addressLocality":"Colorado Springs","addressRegion":"CO","postalCode":"80909","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":38.832315,"longitude":-104.756284},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification",{{ site.data.business.hours_spec }}}],"areaServed":[{"@type":"City","name":"Colorado Springs"},{"@type":"City","name":"Fountain"},{"@type":"City","name":"Security-Widefield"},{"@type":"City","name":"Manitou Springs"},{"@type":"City","name":"Cimarron Hills"},{"@type":"City","name":"Falcon"},{"@type":"City","name":"Monument"},{"@type":"City","name":"Black Forest"},{"@type":"City","name":"Peyton"},{"@type":"City","name":"Woodmoor"},{"@type":"City","name":"Gleneagle"},{"@type":"City","name":"Air Force Academy"},{"@type":"City","name":"Stratmoor"},{"@type":"City","name":"Fort Carson"},{"@type":"City","name":"Peterson SFB"},{"@type":"City","name":"Ramah"},{"@type":"City","name":"Calhan"},{"@type":"City","name":"Palmer Lake"},{"@type":"City","name":"Crystola"},{"@type":"City","name":"Cascade-Chipita Park"},{"@type":"City","name":"Green Mountain Falls"},{"@type":"City","name":"Woodland Park"},{"@type":"City","name":"Divide"},{"@type":"City","name":"Florissant"},{"@type":"City","name":"Pueblo"},{"@type":"City","name":"Penrose"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"{{ site.data.business.rating }}","reviewCount":"{{ site.data.business.review_count }}","bestRating":"5"},"hasOfferCatalog":{"@type":"OfferCatalog","itemListElement":[{"@type":"Offer","price":"74.99","priceCurrency":"USD","itemOffered":{"@type":"Service","name":"Full synthetic oil change"}},{"@type":"Offer","price":"99.99","priceCurrency":"USD","itemOffered":{"@type":"Service","name":"Alignment"}},{"@type":"Offer","price":"159.99","priceCurrency":"USD","description":"{{ site.data.business.diagnostic_first_price }} first-time diagnostic (45% off). The fee is waived if you approve the repair.","itemOffered":{"@type":"Service","name":"Vehicle Diagnostic"}},{"@type":"Offer","price":"99.99","priceCurrency":"USD","itemOffered":{"@type":"Service","name":"Rideshare inspection"}},{"@type":"Offer","priceSpecification":{"@type":"PriceSpecification","minPrice":"99.99","priceCurrency":"USD"},"itemOffered":{"@type":"Service","name":"Pre-purchase inspection"}}]},"slogan":"Where Integrity Drives."}</script>
@@ -364,7 +394,7 @@ layout: null
     </div>
   </div>
 </section>
-<section class="band black" id="reviews">
+<section class="band cream" id="reviews">
   <div class="wrap">
     <span class="eyebrow">Customer reviews</span>
     <h2>Five stars from Colorado Springs drivers</h2>
@@ -403,7 +433,7 @@ layout: null
     <p class="rev-more-wrap"><a class="rev-more" href="https://maps.google.com/?cid=18315432901524962302">Read all {{ site.data.business.review_count }} reviews on Google</a></p>
   </div>
 </section>
-<section class="band cream" id="contact">
+<section class="band white" id="contact">
   <div class="wrap">
     <div>
       <span class="eyebrow">Visit</span>
@@ -435,7 +465,7 @@ layout: null
     <div class="video-grid" data-videos></div>
   </div>
 </section>
-<section class="band white" id="faq">
+<section class="band cream" id="faq">
   <div class="wrap narrow">
     <span class="eyebrow">Questions</span>
     <h2>Before you come in</h2>
