@@ -1989,6 +1989,8 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 
 /* Veteran owned sticker badge (all pages) */
 .vet-badge { position: absolute; z-index: 3; width: 60px; height: 60px; pointer-events: none; right: 12px; top: calc(100% + 10px); filter: drop-shadow(0 3px 8px rgba(0,0,0,.45)); }
+.vet-badge-link { display: block; width: 100%; height: 100%; pointer-events: auto; cursor: pointer; text-decoration: none; color: inherit; border-radius: 4px; }
+.vet-badge-link:focus-visible { outline: 2px solid #609848; outline-offset: 2px; }
 .vet-badge .vet-pic, .vet-badge img { width: 100%; height: 100%; display: block; }
 .vet-badge .vet-pic-t, .vet-badge .vet-pic-d { display: none; }
 @media (min-width: 901px) { .vet-badge { width: 73px; height: 73px; right: 40px; top: calc(var(--nav-h) + 22px); } .vet-badge .vet-pic-m { display: none; } .vet-badge .vet-pic-t { display: block; } }
