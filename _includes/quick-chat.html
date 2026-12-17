@@ -57,6 +57,7 @@
 .tfa-qq-chip:hover { background: #3F7A32; }
 .tfa-qq-answer { margin-top: 12px; background: #fff; border-radius: 12px; padding: 12px; }
 .tfa-qq-answer p { margin: 0 0 10px; line-height: 1.4; }
+.tfa-qq-not { background: #FFF3CD; color: #7A4F01; padding: 1px 6px; border-radius: 4px; font-weight: 700; display: inline-block; }
 .tfa-qq-acts { display: flex; flex-wrap: wrap; gap: 8px; }
 .tfa-qq-form { margin-top: 12px; }
 .tfa-qq-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -107,7 +108,7 @@
     { id: 'oil', label: 'Oil change price', text: 'Full synthetic oil changes are $74.99.', actions: ['book'] },
     { id: 'military', label: 'Military discount', text: "We're veteran-owned and offer 20% off labor (up to $200) for active-duty military and veterans.", actions: ['military'] },
     { id: 'warranty', label: 'Warranty', text: 'Most repairs are backed by our 24 month / 24,000 mile warranty.', actions: ['warranty'] },
-    { id: 'work', label: 'What do you work on?', text: "We handle brakes, oil changes, diagnostics, A/C, suspension, steering, batteries, alignments, diesel repair, and more for most makes and models. We don't do tire mounting/balancing, body or hail work, internal transmission rebuilds, hybrid/EV high-voltage work, or emissions testing.", actions: ['services'] },
+    { id: 'work', label: 'What do you work on?', text: 'We handle brakes, oil changes, diagnostics, A/C, suspension, steering, batteries, alignments, diesel repair, and more for most makes and models.', note: ' tire mounting/balancing, body or hail work, internal transmission rebuilds, hybrid/EV high-voltage work, or emissions testing.', actions: ['services'] },
     { id: 'book', label: 'Book or call', text: 'Ready to get on the schedule or need a quote?', actions: ['book', 'call'] }
   ];
 
@@ -254,10 +255,19 @@
     answer.textContent = '';
     var p = document.createElement('p');
     p.textContent = item.text;
+    answer.appendChild(p);
+    if (item.note) {
+      var note = document.createElement('p');
+      var mark = document.createElement('strong');
+      mark.className = 'tfa-qq-not';
+      mark.textContent = "We don't do";
+      note.appendChild(mark);
+      note.appendChild(document.createTextNode(item.note));
+      answer.appendChild(note);
+    }
     var row = document.createElement('div');
     row.className = 'tfa-qq-acts';
     item.actions.forEach(function (kind) { row.appendChild(makeAction(kind)); });
-    answer.appendChild(p);
     answer.appendChild(row);
     if (item.send) answer.appendChild(sendOffer(typed || ''));
   }
