@@ -419,9 +419,9 @@
   logo.addEventListener('click', function (e) {
     if (!onHome()) return;
     var now = Date.now();
-    taps = taps.filter(function (t) { return now - t < 3000; });
+    taps = taps.filter(function (t) { return now - t < 1500; });
     taps.push(now);
-    if (taps.length >= 5) {
+    if (taps.length >= 3) {
       e.preventDefault();
       taps = [];
       openInsider();
