@@ -1983,3 +1983,23 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
   .vet-badge .vet-pic-t { display: none; } .vet-badge .vet-pic-d { display: block; }
 }
 body:not(#tfa-home) .vet-badge { display: none; }
+@media (max-width: 900px) {
+  #tfa-home .nav .wrap { column-gap: 6px; }
+  #tfa-home .nav .vet-badge { position: relative; right: auto; top: auto; width: 50px; height: 50px; margin: 0 auto; flex: 0 0 auto; order: 0; }
+  #tfa-home .nav .wrap > .sat-cel { width: 82px; height: 52px; margin: 0 auto 0 0; }
+  #tfa-home .nav .sat-cel .sat-cel-txt span { font-size: 9.5px; }
+  #tfa-home .nav-actions .btn { padding: 10px 10px; font-size: 13px; }
+}
+@media (max-width: 410px) {
+  #tfa-home .nav .vet-badge { width: 46px; height: 46px; }
+  #tfa-home .nav .wrap > .sat-cel { width: 74px; height: 47px; }
+  #tfa-home .nav .sat-cel .sat-cel-txt span { font-size: 8.8px; }
+  #tfa-home .nav-actions .btn { padding: 9px 9px; font-size: 12px; }
+}
+@media (max-width: 379px) {
+  #tfa-home .nav-logo img { height: 48px; }
+  #tfa-home .nav .vet-badge { width: 42px; height: 42px; }
+  #tfa-home .nav .wrap > .sat-cel { width: 66px; height: 42px; }
+  #tfa-home .nav .sat-cel .sat-cel-txt span { font-size: 8px; }
+  #tfa-home .nav-actions .btn { padding: 8px 8px; font-size: 11.5px; }
+}
