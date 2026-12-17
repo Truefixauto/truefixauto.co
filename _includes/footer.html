@@ -417,6 +417,7 @@
     logo.focus();
   }
   logo.addEventListener('click', function (e) {
+    if (!onHome()) return;
     var now = Date.now();
     taps = taps.filter(function (t) { return now - t < 3000; });
     taps.push(now);
@@ -426,7 +427,10 @@
       openInsider();
       return;
     }
-    if (onHome()) e.preventDefault();
+    e.preventDefault();
+    if (taps.length === 1 && window.scrollY > 8) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   });
   closer.addEventListener('click', closeInsider);
   insider.querySelector('.tfa-insider-back').addEventListener('click', closeInsider);
