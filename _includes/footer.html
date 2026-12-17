@@ -129,15 +129,18 @@
 .tfa-cel-btn svg { width: 26px; height: 26px; display: block; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .tfa-cel-btn:hover, .tfa-cel-btn:focus-visible, .tfa-cel-btn.is-clear { color: #609848; }
 .tfa-cel-toast {
-  position: absolute; left: 0; bottom: calc(100% + 8px); width: min(280px, calc(100vw - 48px));
-  box-sizing: border-box; margin: 0; padding: 6px 0 0;
+  position: absolute; left: 0; bottom: calc(100% + 8px); width: 380px;
+  box-sizing: border-box; margin: 0; padding: 4px 0 0;
   background: transparent; color: #fff; border: 0; border-radius: 0;
   box-shadow: none; z-index: 6; overflow: visible; text-align: left;
 }
+@media (max-width: 640px) {
+  .tfa-cel-toast { width: min(360px, calc(100vw - 32px)); }
+}
 .tfa-cel-toast[hidden] { display: none !important; }
-.tfa-batt-posts { position: relative; height: 16px; margin: 0 22px; }
+.tfa-batt-posts { position: relative; height: 12px; margin: 0 28px; }
 .tfa-batt-post {
-  position: absolute; bottom: 0; width: 18px; height: 16px; box-sizing: border-box;
+  position: absolute; bottom: 0; width: 16px; height: 12px; box-sizing: border-box;
   background: #222; border: 2px solid #609848; border-bottom: 0; border-radius: 3px 3px 0 0;
 }
 .tfa-batt-post-l { left: 10px; }
@@ -147,21 +150,21 @@
   background: #609848; border-radius: 2px 2px 0 0;
 }
 .tfa-batt-lid {
-  height: 14px; box-sizing: border-box; background: #222;
+  height: 10px; box-sizing: border-box; background: #222;
   border: 2px solid #609848; border-bottom: 0; border-radius: 8px 8px 0 0;
 }
 .tfa-batt-body {
   margin: 0 8px; box-sizing: border-box; background: #151515; color: #fff;
   border: 2px solid #609848; border-top: 0; border-radius: 0 0 10px 10px;
-  padding: 10px 12px 12px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  padding: 10px 14px 12px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
 }
-.tfa-batt-poles { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; }
-.tfa-batt-neg { color: #9a9288; font-weight: 700; font-size: 20px; line-height: 1; }
-.tfa-batt-pos { color: #609848; font-weight: 700; font-size: 20px; line-height: 1; }
-.tfa-batt-poles .tfa-pop-x { float: none; color: #fff; padding: 0; }
-.footer .tfa-cel-toast p { color: #fff; font-size: 14px; line-height: 1.4; margin: 0 0 8px; }
+.tfa-batt-poles { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 2px; }
+.tfa-batt-neg { color: #9a9288; font-weight: 700; font-size: 16px; line-height: 1; }
+.tfa-batt-pos { color: #609848; font-weight: 700; font-size: 16px; line-height: 1; }
+.tfa-batt-poles .tfa-pop-x { float: none; color: #fff; padding: 0; font-size: 14px; line-height: 1; }
+.footer .tfa-cel-toast p { color: #fff; font-size: 14px; line-height: 1.25; margin: 0 0 2px; }
 .tfa-cel-book {
-  background: #3F7A32; color: #fff; border: 0; border-radius: 4px; padding: 10px 14px;
+  background: #3F7A32; color: #fff; border: 0; border-radius: 4px; padding: 5px 12px; font-size: 14px; line-height: 1.2;
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
   font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
 }
@@ -184,8 +187,17 @@
 .tfa-crew { margin: 0 0 12px; color: #111; font-weight: 700; }
 .tfa-insider-card > .tfa-crew { margin: 14px 18px 0; padding: 0; }
 .tfa-insider-card > .tfa-code { margin: 16px 18px 0; }
-.footer .tfa-cel-toast .tfa-crew { color: #fff; }
-.footer .tfa-cel-toast .tfa-code-mention { color: #111; }
+.footer .tfa-cel-toast .tfa-crew { color: #fff; margin: 0 0 4px; }
+.footer .tfa-cel-toast .tfa-code { padding: 4px 10px; margin: 0 0 6px; }
+.footer .tfa-cel-toast .tfa-code-mention { margin-top: 2px; font-size: 12px; line-height: 1.25; }
+.footer .tfa-cel-toast .tfa-code-fine { margin-top: 2px; font-size: 12px; line-height: 1.25; }
+.footer .tfa-cel-toast .tfa-code-mention { color: #111111; }
+.footer .tfa-cel-toast .tfa-code-offer,
+.footer .tfa-10mm-toast .tfa-code-offer { color: #111111; font-weight: 700; }
+.footer .tfa-cel-toast .tfa-code-value,
+.footer .tfa-10mm-toast .tfa-code-value {
+  color: #3F7A32; font-weight: 800; letter-spacing: 0.06em; font-size: 20px;
+}
 .tfa-code-value {
   margin-top: 2px; color: #111; font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
   font-weight: 700; font-size: 28px; letter-spacing: 0.08em; user-select: all;
@@ -285,9 +297,13 @@
 .tfa-wrench-card .tfa-pop-x { float: none; position: absolute; top: 8px; right: 10px; color: #fff; padding: 0; }
 .footer .tfa-10mm-toast p { color: #fff; font-size: 14px; line-height: 1.4; margin: 0 0 8px; }
 .footer .tfa-10mm-toast .tfa-crew { color: #fff; }
-.footer .tfa-10mm-toast .tfa-code-mention,
-.footer .tfa-10mm-toast .tfa-code-offer,
-.footer .tfa-10mm-toast .tfa-code-value { color: #111; }
+.footer .tfa-10mm-toast .tfa-code-mention { color: #111111; }
+.footer .tfa-cel-toast .tfa-code-offer,
+.footer .tfa-10mm-toast .tfa-code-offer { color: #111111; font-weight: 700; }
+.footer .tfa-cel-toast .tfa-code-value,
+.footer .tfa-10mm-toast .tfa-code-value {
+  color: #3F7A32; font-weight: 800; letter-spacing: 0.06em; font-size: 20px;
+}
 .footer .tfa-10mm-toast .tfa-code-fine { color: #5A564E; }
 .tfa-10mm-toast[hidden] { display: none !important; }
 </style>
