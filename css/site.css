@@ -1078,12 +1078,27 @@ p.about-closer,
 .field textarea, .tfa-field textarea { min-height: 120px; }
 
 .footer {
+  position: relative;
   background: var(--black);
   color: var(--cream);
   padding: 40px 0 28px;
   border-top: 1px solid #2a2a2a;
 }
-.footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; }
+.footer > .tfa-10mm {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 4;
+}
+.footer > .tfa-10mm .tfa-10mm-toast {
+  top: calc(100% + 8px);
+  right: 196px;
+  bottom: auto;
+  left: auto;
+  width: min(280px, calc(100vw - 220px));
+  overflow-y: auto;
+}
+.footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; box-sizing: border-box; padding-right: 52px; }
 .footer img { height: 48px; width: auto; }
 .footer a { color: #fff; text-decoration: none; }
 .footer p { font-size: 15px; margin: 0; }

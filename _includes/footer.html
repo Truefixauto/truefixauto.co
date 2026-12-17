@@ -1,4 +1,18 @@
 <footer class="footer">
+  <div class="tfa-10mm">
+    <button type="button" class="tfa-10mm-btn" aria-label="Missing 10mm socket"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="4" rx="1"/><rect x="6" y="6" width="12" height="14" rx="2"/><path d="M9 10h6M9 13h6M9 16h6"/></svg></button>
+    <div class="tfa-10mm-toast" hidden role="status">
+      <button type="button" class="tfa-pop-x" aria-label="Close">Close</button>
+      <p>You found the missing 10mm socket! Put it back before the shop loses it again.</p>
+      <p class="tfa-crew">From Cowboy &amp; the TrueFix crew</p>
+      <div class="tfa-code">
+        <p class="tfa-code-offer">$15 off ANY service</p>
+        <p class="tfa-code-mention">Mention this secret word when you book or come in:</p>
+        <p class="tfa-code-value">OCTOPUS</p>
+        <p class="tfa-code-fine">One per customer. Cannot combine with other offers.</p>
+      </div>
+    </div>
+  </div>
   <div class="wrap">
     <img src="{{ include.prefix }}img/logo-transparent-v2.png?v=6" width="204" height="112" alt="TrueFix Auto in Colorado Springs">
     <p>Veteran-owned family auto repair &middot; Where Integrity Drives</p>
@@ -65,20 +79,6 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9h8v7H8z"/><path d="M10 9V7h4v2M9 16v2h6v-2M4 11h4M16 11h4M4 14h4M16 14h4"/></svg>
         </button>
       </div>
-      <div class="tfa-10mm">
-        <div class="tfa-10mm-toast" hidden role="status">
-          <button type="button" class="tfa-pop-x" aria-label="Close">Close</button>
-          <p>You found the missing 10mm socket! Put it back before the shop loses it again.</p>
-          <p class="tfa-crew">From Cowboy &amp; the TrueFix crew</p>
-          <div class="tfa-code">
-            <p class="tfa-code-offer">$15 off ANY service</p>
-            <p class="tfa-code-mention">Mention this secret word when you book or come in:</p>
-            <p class="tfa-code-value">OCTOPUS</p>
-            <p class="tfa-code-fine">One per customer. Cannot combine with other offers.</p>
-          </div>
-        </div>
-        <button type="button" class="tfa-10mm-btn" aria-label="Missing 10mm socket"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="4" rx="1"/><rect x="6" y="6" width="12" height="14" rx="2"/><path d="M9 10h6M9 13h6M9 16h6"/></svg></button>
-      </div>
     </div>
   </div>
 </footer>
@@ -104,9 +104,10 @@
   </div>
 </div>
 <style>
-.tfa-foot-eggs { position: relative; width: 100%; display: flex; justify-content: space-between; align-items: flex-end; box-sizing: border-box; }
+.footer > .tfa-10mm { position: absolute; top: 10px; right: 12px; z-index: 4; }
+.footer .wrap { box-sizing: border-box; padding-right: 52px; }
+.tfa-foot-eggs { position: relative; width: 100%; display: flex; justify-content: flex-start; align-items: flex-end; box-sizing: border-box; }
 .tfa-cel { position: relative; width: auto; display: flex; justify-content: flex-start; }
-.tfa-10mm { position: relative; display: flex; justify-content: flex-end; }
 .tfa-cel-btn {
   width: 32px; height: 32px; padding: 6px; border: 0; border-radius: 6px;
   background: transparent; color: #8A8178; cursor: pointer;
@@ -204,7 +205,7 @@
 }
 .tfa-10mm-btn svg { width: 22px; height: 22px; display: block; stroke: currentColor; fill: none; stroke-width: 1.6; }
 .tfa-10mm-toast {
-  position: absolute; right: 0; bottom: calc(100% + 8px); width: min(280px, calc(100vw - 48px));
+  position: absolute; top: calc(100% + 8px); right: 196px; bottom: auto; width: min(280px, calc(100vw - 220px)); overflow-y: auto;
   box-sizing: border-box; margin: 0; background: #fff; color: #111;
   border: 1px solid rgba(17, 17, 17, 0.14); border-radius: 10px; padding: 10px 12px;
   font-size: 14px; line-height: 1.4; text-align: left; z-index: 6;
@@ -288,11 +289,18 @@
   var socketBtn = document.querySelector('.tfa-10mm-btn');
   if (socketBtn) {
     var socketToast = document.querySelector('.tfa-10mm-toast');
+    function fitSocket() {
+      var r = socketBtn.getBoundingClientRect();
+      var room = Math.floor(window.innerHeight - r.bottom - 20);
+      socketToast.style.maxHeight = Math.max(80, room) + 'px';
+      socketToast.style.overflowY = 'auto';
+    }
     socketBtn.addEventListener('click', function (e) {
       e.stopPropagation();
       if (!socketToast) return;
       var other = document.querySelector('.tfa-cel-toast');
       if (other) other.hidden = true;
+      fitSocket();
       socketToast.hidden = false;
     });
     var socketClose = socketToast && socketToast.querySelector('.tfa-pop-x');
