@@ -1,0 +1,511 @@
+<div class="tfa-drive" id="tfa-drive">
+  <button class="tfa-drive-launch" type="button" aria-expanded="false" aria-controls="tfa-drive-panel" aria-haspopup="dialog" aria-label="Is it safe to drive?">
+    <svg class="tfa-drive-svg" viewBox="0 0 88 40" aria-hidden="true" focusable="false" fill="none" stroke="#F5B800" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M8 30 H18 L28 18 H46 L56 12 H74 L82 20 V30 H78"/>
+      <path d="M32 18 L38 13 H52 L58 18"/>
+      <circle cx="28" cy="30" r="6"/>
+      <circle cx="66" cy="30" r="6"/>
+    </svg>
+  </button>
+  <div class="tfa-drive-panel" id="tfa-drive-panel" role="dialog" aria-modal="true" aria-labelledby="tfa-drive-title" tabindex="-1" hidden>
+    <div class="tfa-drive-car">
+      <svg class="tfa-drive-top" viewBox="0 0 360 120" aria-hidden="true" focusable="false">
+        <path fill="#151515" d="M18 114 V86 L46 80 L78 76 L112 40 H196 L236 74 L292 82 L338 94 V114 Z"/>
+        <path fill="none" stroke="#F5B800" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M18 114 V86 L46 80 L78 76 L112 40 H196 L236 74 L292 82 L338 94 V114"/>
+        <path fill="none" stroke="#F5B800" stroke-width="3.5" stroke-linejoin="round" d="M118 48 H156 L172 74 H100 Z"/>
+        <path fill="none" stroke="#F5B800" stroke-width="3.5" stroke-linejoin="round" d="M164 46 H198 L228 74 H150 Z"/>
+      </svg>
+      <div class="tfa-drive-body">
+        <div class="tfa-drive-head">
+          <div>
+            <p class="tfa-drive-kicker">Rough draft</p>
+            <p class="tfa-drive-title" id="tfa-drive-title">Is it safe to drive?</p>
+          </div>
+          <button class="tfa-drive-x" type="button" aria-label="Close">Close</button>
+        </div>
+        <div class="tfa-drive-scroll">
+          <div class="tfa-drive-pick">
+            <p class="tfa-drive-hint">Tap a part of the car.</p>
+            <div class="tfa-drive-zones">
+              <button class="tfa-drive-zone" type="button" data-sym="heat">
+                <span class="tfa-drive-part">Cooling</span>
+                <span class="tfa-drive-sym">Overheating</span>
+              </button>
+              <button class="tfa-drive-zone" type="button" data-sym="crank">
+                <span class="tfa-drive-part">Battery</span>
+                <span class="tfa-drive-sym">Slow cold crank</span>
+              </button>
+              <button class="tfa-drive-zone tfa-drive-zone-wide" type="button" data-sym="flash">
+                <span class="tfa-drive-part">Engine</span>
+                <span class="tfa-drive-sym">Flashing check engine light</span>
+              </button>
+            </div>
+          </div>
+          <button class="tfa-drive-back" type="button" hidden>All symptoms</button>
+          <div class="tfa-drive-result" id="tfa-drive-flash" tabindex="-1" hidden>
+            <h2>Have the car towed.</h2>
+            <p>A flashing check engine light can mean a serious misfire. Pull over when you can do it safely, and have the car towed to the shop. Keeping it on the road can damage the engine.</p>
+            <h3>What we check in the shop</h3>
+            <p>We read the stored fault, look at live data, and test the likely cause before we name a part. We explain it in plain words. No work starts until you approve it.</p>
+            <p>This does not replace an inspection. If the car feels unsafe, pull over when you can do it safely and call us.</p>
+          </div>
+          <div class="tfa-drive-result" id="tfa-drive-brakes" tabindex="-1" hidden>
+            <h2>Have the car towed.</h2>
+            <p>A soft or spongy pedal, or a grind when you brake, is a reason to stop driving. Have the car towed to the shop. A soft pedal can mean the car needs more distance to stop, and a grind that stays can mean metal is touching metal.</p>
+            <h3>What we check in the shop</h3>
+            <p>A free brake inspection checks the pads, rotors, calipers, and brake fluid. We tell you what we find. There is no obligation, and no work starts until you approve it.</p>
+            <p>This does not replace an inspection. If the car feels unsafe, pull over when you can do it safely and call us.</p>
+          </div>
+          <div class="tfa-drive-result" id="tfa-drive-click" tabindex="-1" hidden>
+            <h2>Book a shop visit this week.</h2>
+            <p>If the car still drives normally, you can book a shop visit this week. Clicking or popping in a turn can be a worn joint, and it can get worse if it is left alone. If the noise is sudden and the car feels unsafe, pull over and have it towed instead.</p>
+            <h3>What we check in the shop</h3>
+            <p>We check the CV boots, the CV joints, and the CV axles at the shop. You get pictures and notes in a digital vehicle inspection, and we quote any repair before work starts.</p>
+            <p>This does not replace an inspection. If the car feels unsafe, pull over when you can do it safely and call us.</p>
+          </div>
+          <div class="tfa-drive-result" id="tfa-drive-heat" tabindex="-1" hidden>
+            <h2>Have the car towed.</h2>
+            <p>Stop and let the engine cool. Do not keep driving while it is hot. Heat can warp engine parts. After it cools, have the car towed to the shop.</p>
+            <h3>What we check in the shop</h3>
+            <p>We pressure test the cooling system and check the hoses, the cap, and the radiator. We include pictures and notes, and we explain the price before any work.</p>
+            <p>This does not replace an inspection. If the car feels unsafe, pull over when you can do it safely and call us.</p>
+          </div>
+          <div class="tfa-drive-result" id="tfa-drive-crank" tabindex="-1" hidden>
+            <h2>Book a shop visit this week.</h2>
+            <p>If the engine still starts, you can book a shop visit this week. A slow crank on a cold morning often points to the battery. If the car will not start, call us instead of repeated tries that drain the battery.</p>
+            <h3>What we check in the shop</h3>
+            <p>We test the battery first, then the charging system, so a weak battery is not confused with the starter or the alternator.</p>
+            <p>This does not replace an inspection. If the car feels unsafe, pull over when you can do it safely and call us.</p>
+          </div>
+          <div class="tfa-drive-actions" hidden>
+            <div class="btns">
+              <button class="btn btn-book" type="button" aria-label="Book a shop visit" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Book</button>
+              <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}" aria-label="Call {{ site.data.business.phone_display }}">Call</a>
+            </div>
+            <p class="tfa-drive-shop">Shop visit at {{ site.data.business.street }}, {{ site.data.business.city_line }}.</p>
+          </div>
+        </div>
+        <div class="tfa-drive-axle">
+          <button class="tfa-drive-wheelbtn" type="button" data-sym="click">
+            <span class="tfa-drive-tire" aria-hidden="true"></span>
+            <span class="tfa-drive-wlabel">
+              <span class="tfa-drive-part">Wheel</span>
+              <span class="tfa-drive-sym">Clicking on turns</span>
+            </span>
+          </button>
+          <button class="tfa-drive-wheelbtn" type="button" data-sym="brakes">
+            <span class="tfa-drive-tire" aria-hidden="true"></span>
+            <span class="tfa-drive-wlabel">
+              <span class="tfa-drive-part">Brakes</span>
+              <span class="tfa-drive-sym">Spongy or grinding brakes</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="tfa-drive-sr" id="tfa-drive-status" aria-live="polite"></p>
+</div>
+<style>
+.tfa-drive {
+  position: fixed;
+  left: 6px;
+  bottom: 16px;
+  z-index: 880;
+  font-family: "Barlow", "Barlow Fallback", sans-serif;
+  color: #fff;
+}
+.tfa-drive-launch {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 48px;
+  padding: 5px;
+  background: #111;
+  color: #fff;
+  border: 2px solid #F5B800;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+.tfa-drive-svg {
+  width: 36px;
+  height: 18px;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 0 3px rgba(245, 184, 0, 0.55));
+}
+.tfa-drive-panel {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 12px);
+  width: min(400px, calc(100vw - 24px));
+  max-height: calc(100dvh - 120px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  z-index: 2;
+}
+.tfa-drive-panel[hidden],
+.tfa-drive-result[hidden],
+.tfa-drive-actions[hidden],
+.tfa-drive-back[hidden],
+.tfa-drive-pick[hidden] { display: none !important; }
+.tfa-drive-car { filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.4)); }
+.tfa-drive-top { display: block; width: 100%; height: auto; }
+.tfa-drive-body {
+  position: relative;
+  background: #151515;
+  border: 3px solid #F5B800;
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  margin-top: -6px;
+  padding: 2px 10px 8px;
+}
+.tfa-drive-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 4px 6px;
+}
+.tfa-drive-kicker {
+  margin: 0;
+  color: #F5B800;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.tfa-drive-title {
+  margin: 1px 0 0;
+  color: #fff;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.tfa-drive-x {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 10px;
+  background: transparent;
+  color: #fff;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tfa-drive-scroll {
+  overflow: visible;
+  padding: 0 2px;
+}
+.tfa-drive-hint {
+  margin: 0 0 8px;
+  color: #F3EBDD;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.tfa-drive-zones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.tfa-drive-zone,
+.tfa-drive-wheelbtn {
+  min-height: 56px;
+  padding: 8px 10px;
+  background: #1c1c1c;
+  color: #fff;
+  border: 2px solid #F5B800;
+  border-radius: 10px;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.tfa-drive-zone-wide { grid-column: 1 / -1; }
+.tfa-drive-zone:hover,
+.tfa-drive-wheelbtn:hover { background: #2a2a2a; }
+.tfa-drive-part {
+  display: block;
+  color: #F5B800;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.tfa-drive-sym {
+  display: block;
+  margin-top: 2px;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.2;
+}
+.tfa-drive-back {
+  min-height: 44px;
+  padding: 8px 2px;
+  background: transparent;
+  color: #F5B800;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+.tfa-drive-car h2,
+.tfa-drive-car h3 {
+  color: #fff;
+  text-transform: uppercase;
+}
+.tfa-drive-car h2 {
+  font-size: 26px;
+  line-height: 1.05;
+  margin: 0 0 8px;
+}
+.tfa-drive-car h3 {
+  color: #F5B800;
+  font-size: 16px;
+  line-height: 1.1;
+  margin: 12px 0 6px;
+}
+.tfa-drive-car p { color: #fff; font-size: 15px; line-height: 1.35; margin: 0 0 8px; }
+.tfa-drive-actions { margin-top: 4px; }
+.tfa-drive-actions .btn { min-height: 48px; min-width: 120px; }
+.tfa-drive-actions .btn-call { color: #fff; border-color: #F5B800; }
+.tfa-drive-shop { color: #F3EBDD; font-size: 14px; }
+.tfa-drive-axle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 8px 0 0;
+  position: relative;
+  z-index: 1;
+}
+.tfa-drive-wheelbtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 64px;
+  background: #151515;
+}
+.tfa-drive-tire {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  border: 3px solid #F5B800;
+  background:
+    radial-gradient(circle at 50% 50%, #3a3a3a 0 6px, #F5B800 7px 9px, #111 10px 15px, #2a2a2a 16px 100%);
+}
+.tfa-drive-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 640px) {
+  .tfa-drive-title { font-size: 20px; }
+}
+</style>
+<script>
+(function () {
+  var root = document.getElementById('tfa-drive');
+  if (!root || root.getAttribute('data-ready') === '1') return;
+  root.setAttribute('data-ready', '1');
+  var launch = root.querySelector('.tfa-drive-launch');
+  var panel = document.getElementById('tfa-drive-panel');
+  var pick = root.querySelector('.tfa-drive-pick');
+  var back = root.querySelector('.tfa-drive-back');
+  var actions = root.querySelector('.tfa-drive-actions');
+  var live = document.getElementById('tfa-drive-status');
+  var lastBtn = null;
+  var scheduled = false;
+
+  function shown(el) {
+    if (!el) return null;
+    var s = window.getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden' || s.visibility === 'collapse') return null;
+    var r = el.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) return null;
+    if (r.bottom < 0 || r.top > window.innerHeight || r.right < 0 || r.left > window.innerWidth) return null;
+    return r;
+  }
+  function hits(a, b, pad) {
+    if (!a || !b) return false;
+    return !(a.right < b.left - pad || a.left > b.right + pad || a.bottom < b.top - pad || a.top > b.bottom + pad);
+  }
+  function obstacles() {
+    var list = [
+      document.querySelector('.tfa-qq-launch'),
+      document.querySelector('.callbar'),
+      document.querySelector('.tfa-cel-btn'),
+      document.querySelector('.tfa-10mm-btn')
+    ];
+    var extras = document.querySelectorAll('.hero .btn, #top h1, .hero-inner > p, .hero-meta, .hero-addr');
+    for (var i = 0; i < extras.length; i++) list.push(extras[i]);
+    return list;
+  }
+  function place() {
+    var bar = document.querySelector('.callbar');
+    var barBox = shown(bar);
+    var bottom = barBox ? Math.ceil(barBox.height) + 12 : 16;
+    var nav = document.querySelector('.nav');
+    var navFloor = nav ? nav.getBoundingClientRect().bottom + 8 : 8;
+    root.style.left = '6px';
+    root.style.bottom = bottom + 'px';
+    var guard = 4;
+    for (var n = 0; n < 18; n++) {
+      var box = launch.getBoundingClientRect();
+      if (box.top < navFloor) {
+        bottom = Math.max(16, bottom - 18);
+        root.style.bottom = bottom + 'px';
+        break;
+      }
+      var blocked = false;
+      var list = obstacles();
+      for (var i = 0; i < list.length; i++) {
+        if (hits(box, shown(list[i]), guard)) blocked = true;
+      }
+      if (!blocked) break;
+      bottom += 16;
+      root.style.bottom = bottom + 'px';
+    }
+  }
+  function fitPanel() {
+    panel.style.width = '';
+    panel.style.maxWidth = '';
+    var launchBox = launch.getBoundingClientRect();
+    var room = Math.floor(launchBox.top - 8);
+    panel.style.maxHeight = Math.max(220, room) + 'px';
+    var pr = panel.getBoundingClientRect();
+    var qq = shown(document.querySelector('.tfa-qq-launch'));
+    var wrench = shown(document.querySelector('.tfa-10mm-btn'));
+    var side = [qq, wrench];
+    for (var i = 0; i < side.length; i++) {
+      var o = side[i];
+      if (!o || !hits(pr, o, 6)) continue;
+      if (o.left <= pr.left + 140) continue;
+      var w = Math.floor(o.left - 8 - pr.left);
+      if (w >= 260) {
+        panel.style.width = w + 'px';
+        panel.style.maxWidth = w + 'px';
+        pr = panel.getBoundingClientRect();
+      }
+    }
+  }
+  function showSymptom(id) {
+    var results = root.querySelectorAll('.tfa-drive-result');
+    for (var i = 0; i < results.length; i++) results[i].hidden = true;
+    if (!id) {
+      pick.hidden = false;
+      back.hidden = true;
+      actions.hidden = true;
+      if (live) live.textContent = '';
+      return;
+    }
+    pick.hidden = true;
+    back.hidden = false;
+    actions.hidden = false;
+    var result = document.getElementById('tfa-drive-' + id);
+    if (!result) return;
+    result.hidden = false;
+    if (live) live.textContent = result.innerText.replace(/\s+/g, ' ').trim();
+    result.focus();
+  }
+  function setOpen(on) {
+    panel.hidden = !on;
+    launch.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (on) {
+      place();
+      fitPanel();
+      panel.focus();
+    } else {
+      showSymptom('');
+      panel.style.width = '';
+      panel.style.maxWidth = '';
+      panel.style.maxHeight = '';
+      launch.focus();
+    }
+  }
+  function focusable() {
+    var nodes = panel.querySelectorAll('button, a[href]');
+    var list = [];
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].disabled || nodes[i].closest('[hidden]')) continue;
+      var r = nodes[i].getBoundingClientRect();
+      if (r.width < 1 && r.height < 1) continue;
+      list.push(nodes[i]);
+    }
+    return list;
+  }
+  launch.addEventListener('click', function () { setOpen(panel.hidden); });
+  root.querySelector('.tfa-drive-x').addEventListener('click', function () { setOpen(false); });
+  back.addEventListener('click', function () {
+    showSymptom('');
+    if (lastBtn) lastBtn.focus();
+    else pick.querySelector('button').focus();
+  });
+  var parts = root.querySelectorAll('[data-sym]');
+  for (var p = 0; p < parts.length; p++) {
+    parts[p].addEventListener('click', function (e) {
+      lastBtn = e.currentTarget;
+      showSymptom(e.currentTarget.getAttribute('data-sym'));
+      fitPanel();
+    });
+  }
+  document.addEventListener('pointerdown', function (e) {
+    if (panel.hidden) return;
+    if (!e.target || root.contains(e.target)) return;
+    setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (panel.hidden) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      setOpen(false);
+      return;
+    }
+    if (e.key !== 'Tab') return;
+    var list = focusable();
+    if (!list.length) return;
+    var first = list[0];
+    var last = list[list.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(function () {
+      scheduled = false;
+      place();
+      if (!panel.hidden) fitPanel();
+    });
+  }
+  function boot() {
+    place();
+    window.addEventListener('resize', schedule);
+    window.addEventListener('scroll', schedule, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
