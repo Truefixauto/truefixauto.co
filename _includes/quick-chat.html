@@ -124,7 +124,7 @@
     { id: 'hours', label: 'Hours & location', text: "We're open Monday to Saturday, 9-5, at 3826 E Pikes Peak Ave, Colorado Springs, CO 80909.", actions: ['call', 'directions'] },
     { id: 'oil', label: 'Oil change price', text: 'Full synthetic oil changes are $74.99.', actions: ['book'] },
     { id: 'alignment', label: 'Wheel alignment', text: 'A wheel alignment at TrueFix Auto is $99.99 when the car pulls, the wheel sits off center, or the tires wear on one edge. We set the alignment after new tires or suspension work, once the parts are tight.', actions: ['alignment', 'book', 'call'] },
-    { id: 'military', label: 'Military discount', text: "We're veteran-owned and offer 20% off labor (up to $200) for active-duty military and veterans.", actions: ['military'] },
+    { id: 'military', label: 'Military discount', text: "We're veteran-owned and offer 20% off labor (up to $200) for active duty, National Guard, Reserve, veterans, retirees, and military spouses with a valid military ID.", actions: ['military'] },
     { id: 'warranty', label: 'Warranty', text: 'Most repairs are backed by our 24 month / 24,000 mile warranty.', actions: ['warranty'] },
     { id: 'work', label: 'What do you work on?', text: 'We handle brakes, oil changes, diagnostics, A/C, suspension, steering, batteries, alignments, diesel repair, and more for most makes and models.', note: ' tire mounting/balancing, body or hail work, internal transmission rebuilds, hybrid/EV high-voltage work, or emissions testing.', actions: ['services'] },
     { id: 'book', label: 'Book or call', text: 'Ready to get on the schedule or need a quote?', actions: ['book', 'call'] }
@@ -134,6 +134,17 @@
     mobile: { text: 'Mobile service is booked by phone. Call us at (719) 877-3191 for availability.', actions: ['call'] },
     financing: { text: 'Financing options are on our financing page.', actions: ['financing'] },
     brakes: { text: 'Free brake inspection. We check your brake pads, rotors, calipers, and brake fluid and tell you exactly what we find. No obligation.', actions: ['book'] },
+    student: { text: 'Yes. Students get 20% off labor, up to $200, with a valid student ID. High school, college, university, and trade school students qualify.', actions: ['student'] },
+    healthcare: { text: 'Yes. Healthcare workers get 20% off labor, up to $200. Nurses, doctors, and hospital and clinic staff qualify.', actions: ['healthcare'] },
+    senior: { text: 'Yes. Seniors get 20% off labor, up to $200. Drivers 60 years of age and older qualify.', actions: ['senior'] },
+    educator: { text: 'Yes. Educators get 20% off labor, up to $200. Educators in grades PK through 12, college and university educators, professors, and school staff qualify.', actions: ['educator'] },
+    fireems: { text: 'Yes. Firefighters and EMS get 20% off labor, up to $200. Career and volunteer firefighters and EMS personnel, including EMTs and paramedics, qualify.', actions: ['fireems'] },
+    rideshare: { text: 'Yes. Active rideshare drivers, including Uber and Lyft drivers, get 10% off labor on repairs only, up to $200. This discount does not apply to the rideshare inspection.', actions: ['rideshare'] },
+    discounts: { text: 'Yes. We offer 20% off labor, up to $200, for military and veterans, students, healthcare workers, seniors, educators, and firefighters and EMS. Active rideshare drivers get 10% off labor on repairs only, up to $200. Mention your discount when you schedule.', actions: ['military', 'student', 'healthcare', 'senior', 'educator', 'fireems', 'rideshare'] },
+    oilleak: { text: 'If your car is leaking oil, check the oil level. If the oil pressure light comes on, pull over safely and do not keep driving. Schedule a diagnostic or inspection so we can find where the oil is leaking from.', actions: ['book', 'call'] },
+    eurooil: { text: 'Yes. The European Full Synthetic Oil Change is $84.99 for European vehicles.', actions: ['book'] },
+    overheat: { text: 'If your car is overheating, pull over safely and turn the engine off. Do not open a hot radiator cap, and do not keep driving while it is hot, which can cause major engine damage. Call us at (719) 877-3191 or schedule a cooling system or engine diagnostic.', actions: ['call', 'book'] },
+    sunday: { text: 'We are closed on Sundays. Our shop hours are Monday to Saturday, 9:00 AM to 5:00 PM.', actions: ['book', 'call'] },
     fallback: { text: 'For a specific quote or question about your vehicle, give us a call at (719) 877-3191 or book online.', actions: ['call', 'book'], send: true }
   };
 
@@ -158,7 +169,13 @@
       warranty: ['warranty-and-repair-terms.html', 'Warranty terms'],
       services: ['services.html', 'All services'],
       alignment: ['alignment-colorado-springs.html', 'Wheel alignment'],
-      financing: ['financing-colorado-springs.html', 'Financing']
+      financing: ['financing-colorado-springs.html', 'Financing'],
+      student: ['student-discount.html', 'Student discount'],
+      healthcare: ['healthcare-worker-discount.html', 'Healthcare worker discount'],
+      senior: ['senior-discount.html', 'Senior discount'],
+      educator: ['educator-discount.html', 'Educator discount'],
+      fireems: ['firefighter-ems-discount.html', 'Firefighter and EMS discount'],
+      rideshare: ['rideshare-driver-discount.html', 'Rideshare driver discount']
     };
     var spec = map[kind];
     var a = document.createElement('a');
@@ -299,12 +316,23 @@
   function match(raw) {
     var s = (raw || '').toLowerCase();
     if (!s.trim()) return null;
+    if (/\bsundays?\b/.test(s)) return 'sunday';
+    if (/overheat|temperature gauge|temp gauge|running hot|runs hot/.test(s)) return 'overheat';
+    if (/oil/.test(s) && /leak|dripping|drip|puddle|spots? under|burning smell/.test(s)) return 'oilleak';
+    if (/oil/.test(s) && /european|\bbmw\b|mercedes|\baudi\b|volkswagen|\bvw\b|porsche|\bmini\b|volvo/.test(s)) return 'eurooil';
+    if (/student|college|university/.test(s)) return 'student';
+    if (/nurse|nursing|healthcare|health care|medical|doctor|hospital/.test(s)) return 'healthcare';
+    if (/senior|\b60\b|elderly|retired driver/.test(s)) return 'senior';
+    if (/educator|teacher|professor|school staff/.test(s)) return 'educator';
+    if (/firefighter|fire fighter|\bems\b|\bemt\b|paramedic|first responder/.test(s)) return 'fireems';
+    if (/rideshare|ride share|\buber\b|\blyft\b/.test(s)) return 'rideshare';
+    if (/militar|veteran|national guard|\breserve|retiree|spouse|\barmy\b|\bnavy\b|air force|marines/.test(s)) return 'military';
+    if (/discount|coupon|deal/.test(s)) return 'discounts';
     if (/mobile|come to me|come to my|my house|my home|to my door/.test(s)) return 'mobile';
     if (/financ/.test(s)) return 'financing';
     if (/brake inspection|free brake/.test(s)) return 'brakes';
     if (/oil/.test(s)) return 'oil';
     if (/wheel alignment|alignment|\balign\b|pulling|crooked steering|camber|\btoe\b/.test(s)) return 'alignment';
-    if (/militar|veteran|discount/.test(s)) return 'military';
     if (/warrant/.test(s)) return 'warranty';
     if (/hour|open|location|address|where|pikes|direction/.test(s)) return 'hours';
     if (/book|schedul|quote|\bcall\b/.test(s)) return 'book';
