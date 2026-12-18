@@ -1,0 +1,222 @@
+<!-- TrueFix Auto temporary Christmas bar. Include directly after the opening <body> tag
+     (above <nav class="nav">, which is the top bar of the site; <header class="hero"> sits below the nav).
+     Drop this file into _includes and include it from each page.
+     Hides itself at or after Jan 2, 2027 00:00 Mountain Time. -->
+<style>
+#tfa-holiday{position:relative;z-index:51;isolation:isolate;width:100%;height:44px;overflow:hidden;box-sizing:border-box;
+  background:linear-gradient(90deg,#132a11 0%,#1f3f19 35%,#264d20 65%,#162f14 100%);
+  border-top:1px solid rgba(212,175,55,.85);border-bottom:1px solid rgba(232,196,90,.85);
+  font-family:"Barlow","Barlow Fallback",Arial,sans-serif;color:#fff8e7;
+  -webkit-tap-highlight-color:transparent;cursor:default;user-select:none;-webkit-user-select:none}
+#tfa-holiday *{box-sizing:border-box}
+#tfa-holiday .hb-snow{position:absolute;inset:0;pointer-events:none;opacity:.55}
+#tfa-holiday .hb-snow svg{position:absolute;top:50%;transform:translateY(-50%);color:#e8c45a}
+#tfa-holiday .hb-track{position:absolute;top:0;left:0;height:100%;display:flex;align-items:center;
+  width:max-content;will-change:transform;animation:hb-scroll 24s linear infinite}
+#tfa-holiday.is-paused .hb-track{animation-play-state:paused}
+@media (hover:hover){#tfa-holiday:hover .hb-track{animation-play-state:paused}}
+#tfa-holiday .hb-set{display:flex;align-items:center;flex:none;padding-right:160px}
+#tfa-holiday .hb-scene{display:block;height:40px;width:auto;flex:none;overflow:visible}
+#tfa-holiday .hb-gap{display:block;width:44px;height:1px;flex:none}
+#tfa-holiday .hb-msg{white-space:nowrap;font-size:16px;font-weight:600;letter-spacing:.02em;color:#fff8e7;
+  text-shadow:0 1px 2px rgba(0,0,0,.45)}
+#tfa-holiday .hb-msg b{color:#f1d27a;font-weight:700}
+#tfa-holiday .hb-leg{transform-box:fill-box;transform-origin:50% 0%;animation:hb-leg .42s ease-in-out infinite alternate}
+#tfa-holiday .hb-leg.b{animation-delay:-.21s}
+#tfa-holiday .hb-bob{animation:hb-bob .84s ease-in-out infinite alternate}
+#tfa-holiday .hb-nose{animation:hb-glow 1.2s ease-in-out infinite alternate}
+#tfa-holiday .hb-static{display:none}
+@keyframes hb-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes hb-leg{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+@keyframes hb-bob{from{transform:translateY(.6px)}to{transform:translateY(-.6px)}}
+@keyframes hb-glow{from{opacity:.75}to{opacity:1}}
+@media (max-width:767px){
+  #tfa-holiday{height:40px}
+  #tfa-holiday .hb-track{animation-duration:18s}
+  #tfa-holiday .hb-scene{height:32px}
+  #tfa-holiday .hb-set{padding-right:90px}
+  #tfa-holiday .hb-gap{width:28px}
+  #tfa-holiday .hb-msg{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  #tfa-holiday .hb-track,#tfa-holiday .hb-snow{display:none}
+  #tfa-holiday .hb-static{display:flex;align-items:center;justify-content:center;gap:10px;height:100%;
+    padding:0 14px;text-align:center;font-size:15px;font-weight:600;color:#fff8e7}
+  #tfa-holiday .hb-static svg{flex:none;color:#e8c45a}
+  #tfa-holiday .hb-static b{color:#f1d27a}
+}
+@media (prefers-reduced-motion:reduce) and (max-width:767px){
+  #tfa-holiday .hb-static{font-size:12.5px;gap:6px;padding:0 8px;line-height:1.15}
+  #tfa-holiday .hb-static svg{display:none}
+}
+</style>
+<div id="tfa-holiday" role="region" aria-label="Holiday message from TrueFix Auto">
+  <div class="hb-snow" aria-hidden="true">
+    <svg style="left:3%;width:11px;height:11px" viewBox="0 0 24 24"><use href="#hb-flake"/></svg>
+    <svg style="left:14%;width:7px;height:7px;opacity:.7" viewBox="0 0 24 24"><use href="#hb-flake"/></svg>
+    <svg style="left:27%;width:9px;height:9px" viewBox="0 0 24 24"><use href="#hb-flake"/></svg>
+    <svg style="left:41%;width:6px;height:6px;opacity:.7" viewBox="0 0 24 24"><use href="#hb-flake"/></svg>
+    <svg style="left:56%;width:10px;height:10px" viewBox="0 0 24 24"><use href="#hb-flake"/></svg>
+    <svg style="left:69%;width:7px;height:7px;opacity:.7" viewBox="0 0 24 24"><use href="#hb-flake"/></svg>
+    <svg style="left:82%;width:11px;height:11px" viewBox="0 0 24 24"><use href="#hb-flake"/></svg>
+    <svg style="left:94%;width:7px;height:7px;opacity:.7" viewBox="0 0 24 24"><use href="#hb-flake"/></svg>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="hb-flake" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/>
+          <path d="M12 5.2l-2-2M12 5.2l2-2M12 18.8l-2 2M12 18.8l2 2"/>
+          <path d="M5.6 8.3l-2.7-.3M5.6 8.3l.4-2.7M18.4 15.7l2.7.3M18.4 15.7l-.4 2.7"/>
+          <path d="M5.6 15.7l-2.7.3M5.6 15.7l.4 2.7M18.4 8.3l2.7-.3M18.4 8.3l-.4-2.7"/>
+        </g>
+      </symbol>
+      <!-- One reindeer, facing left, running. Drawn in a 64x44 box. -->
+      <symbol id="hb-deer" viewBox="0 0 64 44" overflow="visible">
+        <g class="hb-bob">
+          <!-- far legs -->
+          <g stroke="#0b160a" stroke-width="2.1" stroke-linecap="round" fill="none">
+            <g class="hb-leg b"><path d="M41 28 L44 34 L41 40"/></g>
+            <g class="hb-leg"><path d="M21 28 L17 33 L20 39"/></g>
+          </g>
+          <!-- tail -->
+          <path d="M46 19 Q50 18 49 22 Q47 22 45.5 21 Z" fill="#c9b38a"/>
+          <!-- body -->
+          <path d="M17 22 C17 17.5 22 16 28 16.2 L38 16 C43 16 46 18 46.5 21.5 C47 25.5 44 28.5 39 28.8 L26 29 C20 29 17 26.5 17 22 Z" fill="#1a120b"/>
+          <path d="M20 26.5 C25 28.5 36 28.8 43 27 C41 29 30 29.6 24 28.6 Z" fill="#3a2a1a" opacity=".7"/>
+          <!-- neck and head -->
+          <path d="M19 21 C17 17 16 13 15 10.5 L20.5 9 C22.5 12 24 15 25.5 18.5 Z" fill="#1a120b"/>
+          <path d="M14.5 10.5 C13 9 9.5 9.2 6.5 10.6 C5.2 11.2 5.2 12.6 6.6 12.9 C9 13.4 12 13.6 15.5 13.2 L18.5 12.2 C18 11.2 16.5 10.6 14.5 10.5 Z" fill="#1a120b"/>
+          <path d="M15.5 8.6 C14 7.4 13.2 8.2 13.6 9.6 Z" fill="#1a120b"/>
+          <!-- antlers -->
+          <g stroke="#c9a45c" stroke-width="1.25" stroke-linecap="round" fill="none">
+            <path d="M17 9.5 C18 6.5 17.5 4 19.5 1.5 M18 6.2 L15.6 4.4 M18.3 4.3 L20.8 3.2"/>
+            <path d="M18.6 9.3 C21 7.2 22.2 4.6 24.8 3 M21 6.8 L20.4 4.2 M22.6 5.2 L25 5.4"/>
+          </g>
+          <!-- near legs -->
+          <g stroke="#120c07" stroke-width="2.3" stroke-linecap="round" fill="none">
+            <g class="hb-leg"><path d="M43 28 L46.5 33.5 L49 39"/></g>
+            <g class="hb-leg b"><path d="M20 28.5 L15 33 L11.5 38.5"/></g>
+          </g>
+          <!-- harness -->
+          <path d="M27 16.4 L28.5 28.8" stroke="#c8202a" stroke-width="1.6"/>
+          <circle cx="28" cy="22.5" r="1.3" fill="#f1d27a"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+  <div class="hb-track" aria-hidden="true">
+    <div class="hb-set"><svg class="hb-scene" viewBox="0 0 434 44" width="394" height="40" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="hb-glow-grad"><stop offset="0" stop-color="#ff5a4a" stop-opacity=".95"/><stop offset=".45" stop-color="#ff2a1a" stop-opacity=".45"/><stop offset="1" stop-color="#ff2a1a" stop-opacity="0"/></radialGradient>
+      </defs>
+      <!-- reins from lead reindeer back to sleigh -->
+      <path d="M46 22 C120 25 230 26 300 24 L324 23.5" fill="none" stroke="#e8c45a" stroke-width=".9" opacity=".95"/>
+      <!-- reindeer: lead Rudolph at left, three behind stepping to the right, slight vertical offset for depth -->
+      <use href="#hb-deer" x="62" y="1" width="62" height="43" opacity=".92"/>
+      <use href="#hb-deer" x="124" y="-1" width="62" height="43" opacity=".96"/>
+      <use href="#hb-deer" x="186" y="1" width="62" height="43" opacity=".9"/>
+      <use href="#hb-deer" x="2" y="0" width="64" height="44"/>
+      <!-- Rudolph glowing nose -->
+      <g class="hb-nose">
+        <circle cx="7.6" cy="11.6" r="7.5" fill="url(#hb-glow-grad)"/>
+        <circle cx="7.6" cy="11.6" r="2.3" fill="#ff2d1f"/>
+        <circle cx="7" cy="10.9" r=".8" fill="#ffd2cc"/>
+      </g>
+      <!-- sleigh -->
+      <g transform="translate(324 0)">
+        <!-- runners -->
+        <path d="M4 38.5 L78 38.5 C86 38.5 90 35 89 30" fill="none" stroke="#e8c45a" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M14 38.5 L14 34 M40 38.5 L40 34 M66 38.5 L66 34" stroke="#e8c45a" stroke-width="1.4"/>
+        <path d="M8 34 L74 34" stroke="#c9a45c" stroke-width="1.2"/>
+        <!-- sack -->
+        <path d="M62 14 C60 8 66 5 71 7 C77 5 82 9 80 14 C86 16 86 25 80 28 L64 28 C58 26 57 17 62 14 Z" fill="#7a4a22"/>
+        <path d="M64 14 Q71 17 79 14" fill="none" stroke="#e8c45a" stroke-width="1.1"/>
+        <!-- Santa body -->
+        <path d="M40 30 L42 18 C43 14 48 13 52 15 L58 20 C60 24 59 29 56 30 Z" fill="#c8202a"/>
+        <path d="M42 22 L58 22" stroke="#1a120b" stroke-width="1.6"/>
+        <!-- arm to reins -->
+        <path d="M44 19 L36 22" stroke="#c8202a" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="35.5" cy="22.2" r="1.5" fill="#fff8e7"/>
+        <!-- head, beard -->
+        <circle cx="47" cy="10.5" r="3.3" fill="#f1c9a5"/>
+        <path d="M44 11 C43 15 45 18.5 48 18 C51 17.5 51.5 14 50.5 11.5 Z" fill="#ffffff"/>
+        <!-- hat -->
+        <path d="M43.4 9 C43 5 47 1.5 52.5 2.5 C55 3 57 5 58.5 6.5" fill="none" stroke="#c8202a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M43 8.8 L50.6 8.2" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="59" cy="7" r="1.6" fill="#ffffff"/>
+        <!-- sleigh body: classic curved front on the left -->
+        <path d="M6 16 C2 16 1 22 3 27 C5 32 10 34 16 34 L74 34 C80 34 82 31 82 26 L82 20 L62 20 C60 26 52 27 46 25 L30 25 C22 25 16 22 14 17 C13 15.5 9 15.2 6 16 Z" fill="#c8202a"/>
+        <path d="M6 16 C2 16 1 22 3 27 C5 32 10 34 16 34" fill="none" stroke="#e8c45a" stroke-width="1.3"/>
+        <path d="M16 33 L80 33" stroke="#e8c45a" stroke-width="1"/>
+        <path d="M30 25 L60 25" stroke="#8e141b" stroke-width="1"/>
+      </g>
+    </svg><span class="hb-gap"></span><span class="hb-msg"><b>Merry Christmas from TrueFix Auto!</b> May your holidays be filled with love, joy, and God's blessings.</span></div><div class="hb-set"><svg class="hb-scene" viewBox="0 0 434 44" width="394" height="40" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="hb-glow-grad"><stop offset="0" stop-color="#ff5a4a" stop-opacity=".95"/><stop offset=".45" stop-color="#ff2a1a" stop-opacity=".45"/><stop offset="1" stop-color="#ff2a1a" stop-opacity="0"/></radialGradient>
+      </defs>
+      <!-- reins from lead reindeer back to sleigh -->
+      <path d="M46 22 C120 25 230 26 300 24 L324 23.5" fill="none" stroke="#e8c45a" stroke-width=".9" opacity=".95"/>
+      <!-- reindeer: lead Rudolph at left, three behind stepping to the right, slight vertical offset for depth -->
+      <use href="#hb-deer" x="62" y="1" width="62" height="43" opacity=".92"/>
+      <use href="#hb-deer" x="124" y="-1" width="62" height="43" opacity=".96"/>
+      <use href="#hb-deer" x="186" y="1" width="62" height="43" opacity=".9"/>
+      <use href="#hb-deer" x="2" y="0" width="64" height="44"/>
+      <!-- Rudolph glowing nose -->
+      <g class="hb-nose">
+        <circle cx="7.6" cy="11.6" r="7.5" fill="url(#hb-glow-grad)"/>
+        <circle cx="7.6" cy="11.6" r="2.3" fill="#ff2d1f"/>
+        <circle cx="7" cy="10.9" r=".8" fill="#ffd2cc"/>
+      </g>
+      <!-- sleigh -->
+      <g transform="translate(324 0)">
+        <!-- runners -->
+        <path d="M4 38.5 L78 38.5 C86 38.5 90 35 89 30" fill="none" stroke="#e8c45a" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M14 38.5 L14 34 M40 38.5 L40 34 M66 38.5 L66 34" stroke="#e8c45a" stroke-width="1.4"/>
+        <path d="M8 34 L74 34" stroke="#c9a45c" stroke-width="1.2"/>
+        <!-- sack -->
+        <path d="M62 14 C60 8 66 5 71 7 C77 5 82 9 80 14 C86 16 86 25 80 28 L64 28 C58 26 57 17 62 14 Z" fill="#7a4a22"/>
+        <path d="M64 14 Q71 17 79 14" fill="none" stroke="#e8c45a" stroke-width="1.1"/>
+        <!-- Santa body -->
+        <path d="M40 30 L42 18 C43 14 48 13 52 15 L58 20 C60 24 59 29 56 30 Z" fill="#c8202a"/>
+        <path d="M42 22 L58 22" stroke="#1a120b" stroke-width="1.6"/>
+        <!-- arm to reins -->
+        <path d="M44 19 L36 22" stroke="#c8202a" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="35.5" cy="22.2" r="1.5" fill="#fff8e7"/>
+        <!-- head, beard -->
+        <circle cx="47" cy="10.5" r="3.3" fill="#f1c9a5"/>
+        <path d="M44 11 C43 15 45 18.5 48 18 C51 17.5 51.5 14 50.5 11.5 Z" fill="#ffffff"/>
+        <!-- hat -->
+        <path d="M43.4 9 C43 5 47 1.5 52.5 2.5 C55 3 57 5 58.5 6.5" fill="none" stroke="#c8202a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M43 8.8 L50.6 8.2" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="59" cy="7" r="1.6" fill="#ffffff"/>
+        <!-- sleigh body: classic curved front on the left -->
+        <path d="M6 16 C2 16 1 22 3 27 C5 32 10 34 16 34 L74 34 C80 34 82 31 82 26 L82 20 L62 20 C60 26 52 27 46 25 L30 25 C22 25 16 22 14 17 C13 15.5 9 15.2 6 16 Z" fill="#c8202a"/>
+        <path d="M6 16 C2 16 1 22 3 27 C5 32 10 34 16 34" fill="none" stroke="#e8c45a" stroke-width="1.3"/>
+        <path d="M16 33 L80 33" stroke="#e8c45a" stroke-width="1"/>
+        <path d="M30 25 L60 25" stroke="#8e141b" stroke-width="1"/>
+      </g>
+    </svg><span class="hb-gap"></span><span class="hb-msg"><b>Merry Christmas from TrueFix Auto!</b> May your holidays be filled with love, joy, and God's blessings.</span></div>
+  </div>
+  <div class="hb-static" aria-hidden="true">
+    <svg width="14" height="14" viewBox="0 0 24 24"><use href="#hb-flake"/></svg>
+    <span><b>Merry Christmas from TrueFix Auto!</b> May your holidays be filled with love, joy, and God's blessings.</span>
+    <svg width="14" height="14" viewBox="0 0 24 24"><use href="#hb-flake"/></svg>
+  </div>
+  <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Merry Christmas from TrueFix Auto! May your holidays be filled with love, joy, and God's blessings.</span>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('tfa-holiday');
+  if(!bar)return;
+  // Jan 2, 2027 00:00:00 America/Denver (MST, UTC-7) = 2027-01-02T07:00:00Z
+  var HIDE_AT=Date.UTC(2027,0,2,7,0,0);
+  var now=(typeof window.__tfaNow==='number')?window.__tfaNow:Date.now();
+  if(now>=HIDE_AT){bar.parentNode.removeChild(bar);return;}
+  var paused=false;
+  function toggle(){paused=!paused;bar.classList.toggle('is-paused',paused);}
+  var lastTouch=0;
+  bar.addEventListener('touchend',function(e){lastTouch=Date.now();toggle();},{passive:true});
+  bar.addEventListener('click',function(){if(Date.now()-lastTouch<700)return;toggle();});
+})();
+</script>

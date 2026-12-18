@@ -42,6 +42,7 @@ layout: null
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
+{% if site.holiday_bar %}{% include holiday-bar.html %}{% endif %}
 {% include nav.html prefix="" toggle=true current="|Services|" financing="/#financing" %}
 <main id="content">
 <header class="hero short hero-service-photo hero-intro" style="--hero-bg: url('/img/hero/coolant.webp')">

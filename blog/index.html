@@ -51,6 +51,7 @@ header.hero.short {
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
+{% if site.holiday_bar %}{% include holiday-bar.html %}{% endif %}
 {% include nav.html prefix="../" toggle=true current="|Blog|" financing="/#financing" %}
 <main id="content">
 <header class="hero short hero-tools">
