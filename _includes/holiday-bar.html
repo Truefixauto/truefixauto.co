@@ -3,7 +3,7 @@
      Drop this file into _includes and include it from each page.
      Hides itself at or after Jan 2, 2027 00:00 Mountain Time. -->
 <style>
-#tfa-holiday{position:relative;z-index:51;isolation:isolate;width:100%;height:44px;overflow:hidden;box-sizing:border-box;
+#tfa-holiday{contain:layout style paint;position:relative;z-index:51;isolation:isolate;width:100%;height:44px;overflow:hidden;box-sizing:border-box;
   background:linear-gradient(90deg,#132a11 0%,#1f3f19 35%,#264d20 65%,#162f14 100%);
   border-top:1px solid rgba(212,175,55,.85);border-bottom:1px solid rgba(232,196,90,.85);
   font-family:"Barlow","Barlow Fallback",Arial,sans-serif;color:#fff8e7;
@@ -12,7 +12,7 @@
 #tfa-holiday .hb-snow{position:absolute;inset:0;pointer-events:none;opacity:.55}
 #tfa-holiday .hb-snow svg{position:absolute;top:50%;transform:translateY(-50%);color:#e8c45a}
 #tfa-holiday .hb-track{position:absolute;top:0;left:0;height:100%;display:flex;align-items:center;
-  width:max-content;will-change:transform;animation:hb-scroll 24s linear infinite}
+  width:max-content;will-change:transform;contain:layout style paint;animation:hb-scroll 24s linear infinite}
 #tfa-holiday.is-paused .hb-track{animation-play-state:paused}
 @media (hover:hover){#tfa-holiday:hover .hb-track{animation-play-state:paused}}
 #tfa-holiday .hb-set{display:flex;align-items:center;flex:none;padding-right:160px}
@@ -26,7 +26,7 @@
 #tfa-holiday .hb-bob{animation:hb-bob .84s ease-in-out infinite alternate}
 #tfa-holiday .hb-nose{animation:hb-glow 1.2s ease-in-out infinite alternate}
 #tfa-holiday .hb-static{display:none}
-@keyframes hb-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes hb-scroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 @keyframes hb-leg{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
 @keyframes hb-bob{from{transform:translateY(.6px)}to{transform:translateY(-.6px)}}
 @keyframes hb-glow{from{opacity:.75}to{opacity:1}}
@@ -76,7 +76,6 @@
   <div class="hb-track" aria-hidden="true">
     <div class="hb-set"><svg class="hb-scene" viewBox="0 0 434 44" width="394" height="40" aria-hidden="true" focusable="false">
       <defs>
-        <radialGradient id="hb-glow-grad"><stop offset="0" stop-color="#ff5a4a" stop-opacity=".95"/><stop offset=".45" stop-color="#ff2a1a" stop-opacity=".45"/><stop offset="1" stop-color="#ff2a1a" stop-opacity="0"/></radialGradient>
       </defs>
       <!-- reins from lead reindeer back to sleigh -->
       <path d="M46 22 C120 25 230 26 300 24 L324 23.5" fill="none" stroke="#e8c45a" stroke-width=".9" opacity=".95"/>
@@ -207,7 +206,7 @@
       </g>
       <!-- Rudolph glowing nose -->
       <g class="hb-nose">
-        <circle cx="7.6" cy="11.6" r="7.5" fill="url(#hb-glow-grad)"/>
+        <circle cx="7.6" cy="11.6" r="7.5" fill="#ff2a1a" opacity=".18"/><circle cx="7.6" cy="11.6" r="4.6" fill="#ff3b2f" opacity=".28"/>
         <circle cx="7.6" cy="11.6" r="2.3" fill="#ff2d1f"/>
         <circle cx="7" cy="10.9" r=".8" fill="#ffd2cc"/>
       </g>
@@ -241,7 +240,6 @@
       </g>
     </svg><span class="hb-gap"></span><span class="hb-msg"><b>Merry Christmas from TrueFix Auto!</b> May your holidays be filled with love, joy, and God's blessings.</span></div><div class="hb-set"><svg class="hb-scene" viewBox="0 0 434 44" width="394" height="40" aria-hidden="true" focusable="false">
       <defs>
-        <radialGradient id="hb-glow-grad"><stop offset="0" stop-color="#ff5a4a" stop-opacity=".95"/><stop offset=".45" stop-color="#ff2a1a" stop-opacity=".45"/><stop offset="1" stop-color="#ff2a1a" stop-opacity="0"/></radialGradient>
       </defs>
       <!-- reins from lead reindeer back to sleigh -->
       <path d="M46 22 C120 25 230 26 300 24 L324 23.5" fill="none" stroke="#e8c45a" stroke-width=".9" opacity=".95"/>
@@ -372,7 +370,7 @@
       </g>
       <!-- Rudolph glowing nose -->
       <g class="hb-nose">
-        <circle cx="7.6" cy="11.6" r="7.5" fill="url(#hb-glow-grad)"/>
+        <circle cx="7.6" cy="11.6" r="7.5" fill="#ff2a1a" opacity=".18"/><circle cx="7.6" cy="11.6" r="4.6" fill="#ff3b2f" opacity=".28"/>
         <circle cx="7.6" cy="11.6" r="2.3" fill="#ff2d1f"/>
         <circle cx="7" cy="10.9" r=".8" fill="#ffd2cc"/>
       </g>
