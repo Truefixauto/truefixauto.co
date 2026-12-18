@@ -1,23 +1,45 @@
 # TrueFix Auto
 
-TrueFix Auto is a veteran-owned family auto repair shop.
+> Veteran-owned, family-run auto repair shop in Colorado Springs, Colorado, rated 5.0 stars from 140 Google reviews.
 
+- Business: TrueFix Auto, a veteran-owned, family-run auto repair shop. Tagline: "Where Integrity Drives."
+- Owner: Cowboy
 - Address: 3826 E Pikes Peak Ave, Colorado Springs, CO 80909
 - Phone: (719) 877-3191
-- Hours: Monday to Saturday, 9:00 AM to 5:00 PM. Sunday closed.
 - Email: service@truefixauto.co
-- Warranty: 24 month / 24,000 mile warranty on qualifying repairs
+- Hours: Monday to Saturday, 9:00 AM to 5:00 PM. Sunday closed.
+- Google rating: 5.0 stars from 140 Google reviews
+- Warranty: Qualifying repairs are backed by a 24 month / 24,000 mile parts and labor warranty.
+- Booking: Schedule Service online at https://booking.tekmetric.com/?shop=3cb3215a-6490-4fc7-a79a-b58e09e67d48 or call (719) 877-3191.
 
-## Main services
+## Key pages
 
-- https://truefixauto.co/oil-change-colorado-springs.html
-- https://truefixauto.co/brake-repair-colorado-springs.html
-- https://truefixauto.co/alignment-colorado-springs.html
-- https://truefixauto.co/computer-diagnostics-colorado-springs.html
-- https://truefixauto.co/pre-purchase-inspection-colorado-springs.html
-- https://truefixauto.co/drive-shaft-replacement-colorado-springs.html
-- https://truefixauto.co/car-heater-repair-colorado-springs.html
-- https://truefixauto.co/services.html
-- https://truefixauto.co/mobile-service-colorado-springs.html
-- https://truefixauto.co/contact.html
-- https://truefixauto.co/warranty-and-repair-terms.html
+- [Home](https://truefixauto.co/)
+- [All services](https://truefixauto.co/services.html)
+- [Prices](https://truefixauto.co/pricing.html)
+- [Coupons and discounts](https://truefixauto.co/coupons.html)
+- [Mobile auto maintenance](https://truefixauto.co/mobile-service-colorado-springs.html)
+- [Digital vehicle inspection](https://truefixauto.co/digital-vehicle-inspection-colorado-springs.html)
+- [Financing](https://truefixauto.co/financing-colorado-springs.html)
+- [Warranty and repair terms](https://truefixauto.co/warranty-and-repair-terms.html)
+- [About TrueFix Auto](https://truefixauto.co/about.html)
+- [Reviews](https://truefixauto.co/reviews.html)
+- [Contact](https://truefixauto.co/contact.html)
+- [Blog](https://truefixauto.co/blog/)
+
+## Popular services
+
+- [Oil Change](https://truefixauto.co/oil-change-colorado-springs.html)
+- [Brake Repair](https://truefixauto.co/brake-repair-colorado-springs.html)
+- [Alignment](https://truefixauto.co/alignment-colorado-springs.html)
+- [Computer Diagnostics](https://truefixauto.co/computer-diagnostics-colorado-springs.html)
+- [Check Engine Light](https://truefixauto.co/check-engine-light-colorado-springs.html)
+- [Pre-Purchase Inspection](https://truefixauto.co/pre-purchase-inspection-colorado-springs.html)
+- [Battery Replacement](https://truefixauto.co/battery-replacement-colorado-springs.html)
+- [Transmission Repair](https://truefixauto.co/transmission-repair-colorado-springs.html)
+
+## More
+
+- [Full reference for AI search (llms-full.txt)](https://truefixauto.co/llms-full.txt)
+- [Sitemap](https://truefixauto.co/sitemap.xml)
+- [Blog feed (RSS)](https://truefixauto.co/feed.xml)
