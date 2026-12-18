@@ -107,11 +107,11 @@ var REVIEWS = [
     quote: "We have taken my jeep wrangler here for numerous things, they always do an amazing job! They fixed my exhaust leak, and always have the best customer service! The most recent addition is the Bluetooth radio!"
   },
   {
-    name: "Nancy Wilkins",
+    name: "Serena Delamare",
     stars: 5,
-    when: "2 weeks ago",
-    topic: "brake pads and winterizing",
-    quote: "Working with the crew from TrueFix Auto was a wonderful experience. They replaced break pads and winterized my vehicle. They are so kind and bend over backwards to help people in their community at a very fair rate. They are now my go-to auto professionals to take care of all my issues!"
+    when: "recently",
+    topic: "alignment",
+    quote: "Truefix was quick, professional, and a fraction of the price compared to Firestone for an alignment. I felt like my car was actually being taken care of instead of just being another customer they were trying to get out the door as fast as possible. I will absolutely be back."
   },
   {
     name: "James Curry",
