@@ -444,7 +444,8 @@ a.why-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(17,1
 .why-card.feature h3 { font-size: clamp(28px, 3vw, 36px); color: #fff; }
 .why-card p { margin: 0; color: var(--muted); }
 .why-card.feature p { color: var(--cream); }
-.why-card .more { margin-top: auto; padding-top: 16px; color: var(--green); font-weight: 700; }
+.why-card .more { margin-top: auto; padding-top: 16px; color: #386f2d; font-weight: 700; }
+.why-card.feature .more { color: var(--green); }
 .icon-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; text-align: center; }
 .icon-row svg { width: 36px; height: 36px; margin: 0 auto 14px; stroke: var(--green-btn); fill: none; stroke-width: 1.7; }
 .icon-row h2,
@@ -2034,3 +2035,14 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
   .nav .sat-cel .sat-cel-txt span { font-size: 8px; }
   .nav-actions .btn { padding: 8px 8px; font-size: 11.5px; }
 }
+
+/* Small green text on cream backgrounds: darker green for WCAG AA contrast. */
+.band.cream .tfa-price,
+.band.cream .price-card .amt,
+.band.cream .price-list strong,
+.band.cream .chip strong,
+.band.cream .chip,
+.band.cream .quarts,
+.band.cream .quarts-line { color: #386f2d; }
+.band.black .tfa-price,
+.why-card.feature .tfa-price { color: var(--green-btn); }

@@ -34,7 +34,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/fleet-van.jpg" type="image/jpeg" fetchpriority="high">
-<link rel="stylesheet" href="css/site.css?v=43">
+<link rel="stylesheet" href="css/site.css?v=45">
 <style>
 .fleet-hero { background: var(--white); padding: 28px 0 56px; }
 .fleet-hero-grid {
@@ -149,7 +149,7 @@ layout: null
       <label class="field">Contact name <input name="contact" required></label>
       <label class="field">Phone <input name="phone" type="tel" required></label>
       <label class="field">Email <input name="email" type="email"></label>
-      <label class="field">Number of vehicles <input name="vehicles" type="number"></label>
+      <label class="field">Number of vehicles <input name="vehicles" type="number" min="1" step="1"></label>
       <label class="field">Vehicle types <input name="vehicle_types" type="text"></label>
       <label class="field">Message <textarea name="message"></textarea></label>
       <p class="end"><button class="btn btn-book" type="submit">Send fleet inquiry</button></p>
@@ -203,7 +203,7 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
 ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
 if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();</script>
-<script>if(new URLSearchParams(location.search).get("sent")==="1"){var n=document.getElementById("form-thanks");if(n)n.hidden=false;}</script>
-<script src="js/site.js?v=18" defer></script>
+<script>(function(){var K="tfa_fleet_sent";var f=document.getElementById("form-thanks");var fm=f?f.parentNode.querySelector("form"):document.querySelector("form");if(fm)fm.addEventListener("submit",function(){try{sessionStorage.setItem(K,"1");}catch(e){}});if(new URLSearchParams(location.search).get("sent")==="1"){var ok=false;try{ok=sessionStorage.getItem(K)==="1";sessionStorage.removeItem(K);}catch(e){}if(ok&&f)f.hidden=false;try{var u=new URL(location.href);u.searchParams.delete("sent");history.replaceState(null,"",u.pathname+u.search+u.hash);}catch(e){}}})();</script>
+<script src="js/site.js?v=19" defer></script>
 </body>
 </html>

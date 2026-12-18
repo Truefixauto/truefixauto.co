@@ -13,8 +13,9 @@
 #tfa-holiday .hb-snow svg{position:absolute;top:50%;transform:translateY(-50%);color:#e8c45a}
 #tfa-holiday .hb-track{position:absolute;top:0;left:0;height:100%;display:flex;align-items:center;
   width:max-content;will-change:transform;contain:layout style paint;animation:hb-scroll 24s linear infinite}
-#tfa-holiday.is-paused .hb-track{animation-play-state:paused}
-@media (hover:hover){#tfa-holiday:hover .hb-track{animation-play-state:paused}}
+#tfa-holiday.is-paused .hb-track,#tfa-holiday.is-paused .hb-leg,#tfa-holiday.is-paused .hb-bob,#tfa-holiday.is-paused .hb-nose{animation-play-state:paused}
+@media (hover:hover){#tfa-holiday:hover .hb-track,#tfa-holiday:hover .hb-leg,#tfa-holiday:hover .hb-bob,#tfa-holiday:hover .hb-nose{animation-play-state:paused}}
+#tfa-holiday:focus-visible{outline:3px solid #f1d27a;outline-offset:-3px}
 #tfa-holiday .hb-set{display:flex;align-items:center;flex:none;padding-right:160px}
 #tfa-holiday .hb-scene{display:block;height:40px;width:auto;flex:none;overflow:visible}
 #tfa-holiday .hb-gap{display:block;width:44px;height:1px;flex:none}
@@ -50,7 +51,7 @@
   #tfa-holiday .hb-static svg{display:none}
 }
 </style>
-<div id="tfa-holiday" role="region" aria-label="Holiday message from TrueFix Auto">
+<div id="tfa-holiday" role="button" tabindex="0" aria-pressed="false" aria-label="Holiday message from TrueFix Auto. Press Enter or Space to pause or resume the animation.">
   <div class="hb-snow" aria-hidden="true">
     <svg style="left:3%;width:11px;height:11px" viewBox="0 0 24 24"><use href="#hb-flake"/></svg>
     <svg style="left:14%;width:7px;height:7px;opacity:.7" viewBox="0 0 24 24"><use href="#hb-flake"/></svg>
@@ -420,7 +421,8 @@
   var now=(typeof window.__tfaNow==='number')?window.__tfaNow:Date.now();
   if(now>=HIDE_AT){bar.parentNode.removeChild(bar);return;}
   var paused=false;
-  function toggle(){paused=!paused;bar.classList.toggle('is-paused',paused);}
+  function toggle(){paused=!paused;bar.classList.toggle('is-paused',paused);bar.setAttribute('aria-pressed',paused?'true':'false');}
+  bar.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'||e.code==='Space'){e.preventDefault();toggle();}});
   var lastTouch=0;
   bar.addEventListener('touchend',function(e){lastTouch=Date.now();toggle();},{passive:true});
   bar.addEventListener('click',function(){if(Date.now()-lastTouch<700)return;toggle();});
