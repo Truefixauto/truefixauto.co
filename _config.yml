@@ -19,3 +19,4 @@ exclude:
   - vendor
 include:
   - .well-known
+holiday_bar: true
