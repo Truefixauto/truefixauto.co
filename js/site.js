@@ -73,9 +73,9 @@ var SETTINGS = {
       alt: "Synchrony Car Care",
       headline: "12 months promotional financing.",
       lines: [
-        "On purchases of $750 or more with your Synchrony Car Care credit card.",
-        "Subject to credit approval."
+        "On purchases of $750 or more with your Synchrony Car Care credit card."
       ],
+      fine: "Subject to credit approval. Minimum monthly payments required.",
       url: "https://www.synchrony.com/mmc/CR220919605",
       link: "Explore Synchrony"
     }
@@ -404,6 +404,12 @@ tfaReady(function () {
         copy.textContent = line;
         card.appendChild(copy);
       });
+      if (partner.fine) {
+        var fine = document.createElement("p");
+        fine.className = "partner-fine";
+        fine.textContent = partner.fine;
+        card.appendChild(fine);
+      }
       var link = document.createElement("a");
       link.className = "partner-link";
       link.href = partner.url || "#";
