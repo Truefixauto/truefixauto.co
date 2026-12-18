@@ -338,6 +338,21 @@ p, li, label, summary { color: inherit; background: transparent; }
     );
   }
 }
+.hero.hero-service-photo {
+  background-color: #111;
+  background-image: var(--hero-bg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.hero.hero-service-photo::before {
+  background: linear-gradient(90deg, rgba(17,17,17,0.88) 0%, rgba(17,17,17,0.72) 48%, rgba(17,17,17,0.38) 100%);
+}
+@media (max-width: 768px) {
+  .hero.hero-service-photo::before {
+    background: linear-gradient(180deg, rgba(17,17,17,0.78) 0%, rgba(17,17,17,0.74) 100%);
+  }
+}
 .hero::before {
   content: "";
   position: absolute;
