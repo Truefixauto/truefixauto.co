@@ -275,7 +275,11 @@
   font-size: 14px; line-height: 1.4; text-align: center; z-index: 6; box-shadow: none;
 }
 @media (max-width: 640px) {
-  .footer > .tfa-10mm { z-index: 910; }
+  /* Stay under the sticky nav (z-index 50). iOS Safari pins an absolute
+     element to that bar when its z-index is higher, so the wrench only
+     rises above the nav and Quick Questions while its popup is open. */
+  .footer > .tfa-10mm { z-index: 4; }
+  .footer > .tfa-10mm.is-open { z-index: 910; }
   .footer > .tfa-10mm .tfa-10mm-toast {
     width: min(280px, calc(100vw - 32px));
     right: calc((100vw - min(280px, 100vw - 32px)) / 2 - 12px);
@@ -337,7 +341,11 @@
       btn.classList.add('is-clear');
       btn.setAttribute('aria-pressed', 'true');
       var other = document.querySelector('.tfa-10mm-toast');
-      if (other) other.hidden = true;
+      if (other) {
+        other.hidden = true;
+        var wrench = other.closest('.tfa-10mm');
+        if (wrench) wrench.classList.remove('is-open');
+      }
       toast.hidden = false;
       var body = toast.querySelector('.tfa-batt-body');
       if (body) {
@@ -388,6 +396,12 @@
   var socketBtn = document.querySelector('.tfa-10mm-btn');
   if (socketBtn) {
     var socketToast = document.querySelector('.tfa-10mm-toast');
+    var socketRoot = socketBtn.closest('.tfa-10mm');
+    function socketShown(on) {
+      if (!socketToast) return;
+      socketToast.hidden = !on;
+      if (socketRoot) socketRoot.classList.toggle('is-open', !!on);
+    }
     function footBar() {
       var bar = document.querySelector('.callbar');
       if (!bar) return 0;
@@ -427,7 +441,7 @@
       if (!socketToast) return;
       var other = document.querySelector('.tfa-cel-toast');
       if (other) other.hidden = true;
-      socketToast.hidden = false;
+      socketShown(true);
       fitSocket();
       requestAnimationFrame(function () {
         if (!socketToast.hidden) fitSocket();
@@ -442,7 +456,7 @@
     if (socketClose) {
       socketClose.addEventListener('click', function (e) {
         e.stopPropagation();
-        socketToast.hidden = true;
+        socketShown(false);
       });
     }
     function socketOutside(e) {
@@ -450,7 +464,7 @@
       var t = e.target;
       if (!t) return;
       if (socketToast.contains(t) || socketBtn.contains(t)) return;
-      socketToast.hidden = true;
+      socketShown(false);
     }
     document.addEventListener('click', socketOutside);
     document.addEventListener('touchend', socketOutside);
