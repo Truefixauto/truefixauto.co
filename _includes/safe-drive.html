@@ -1,4 +1,5 @@
 <div class="tfa-drive" id="tfa-drive">
+  <div class="tfa-drive-dim" hidden></div>
   <button class="tfa-drive-launch" type="button" aria-expanded="false" aria-controls="tfa-drive-panel" aria-haspopup="dialog" aria-label="Is it safe to drive?">
     <svg class="tfa-drive-svg" viewBox="0 0 88 40" aria-hidden="true" focusable="false" fill="none" stroke="#F5B800" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
       <path d="M8 30 H18 L28 18 H46 L56 12 H74 L82 20 V30 H78"/>
@@ -108,7 +109,16 @@
   font-family: "Barlow", "Barlow Fallback", sans-serif;
   color: #fff;
 }
+.tfa-drive-dim {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 10, 14, 0.5);
+  z-index: 1;
+}
+.tfa-drive-dim[hidden] { display: none !important; }
 .tfa-drive-launch {
+  position: relative;
+  z-index: 3;
   display: grid;
   place-items: center;
   width: 44px;
@@ -137,7 +147,9 @@
   overflow: auto;
   overscroll-behavior: contain;
   z-index: 2;
-  background: transparent;
+  background: #121a22;
+  border-radius: 22px;
+  padding: 8px 8px 10px;
 }
 .tfa-drive-panel[hidden],
 .tfa-drive-result[hidden],
@@ -236,7 +248,7 @@
 }
 .tfa-spot-label {
   pointer-events: none;
-  background: rgba(10, 14, 18, 0.9);
+  background: #121a22;
   border: 1px solid #F5B800;
   border-radius: 999px;
   padding: 4px 8px;
@@ -301,6 +313,7 @@
   if (!root || root.getAttribute('data-ready') === '1') return;
   root.setAttribute('data-ready', '1');
   var launch = root.querySelector('.tfa-drive-launch');
+  var dim = root.querySelector('.tfa-drive-dim');
   var panel = document.getElementById('tfa-drive-panel');
   var hint = root.querySelector('.tfa-drive-hint');
   var readout = root.querySelector('.tfa-drive-readout');
@@ -411,6 +424,7 @@
   }
   function setOpen(on) {
     panel.hidden = !on;
+    if (dim) dim.hidden = !on;
     launch.setAttribute('aria-expanded', on ? 'true' : 'false');
     if (on) {
       place();
@@ -436,6 +450,7 @@
     return list;
   }
   launch.addEventListener('click', function () { setOpen(panel.hidden); });
+  if (dim) dim.addEventListener('click', function () { setOpen(false); });
   root.querySelector('.tfa-drive-x').addEventListener('click', function () { setOpen(false); });
   var parts = root.querySelectorAll('[data-sym]');
   for (var p = 0; p < parts.length; p++) {
