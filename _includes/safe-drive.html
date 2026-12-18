@@ -154,14 +154,13 @@
 .tfa-drive-hint[hidden],
 .tfa-drive-canvas[hidden] { display: none !important; }
 .tfa-drive-car { filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.45)); }
-.tfa-drive-canvas { position: relative; z-index: 2; padding: 68px 4px 22px; }
+.tfa-drive-canvas { position: relative; z-index: 2; padding: 68px 4px 8px; }
 .tfa-drive-figure { position: relative; }
 .tfa-drive-panel.is-result .tfa-drive-canvas { padding-top: 28px; }
 .tfa-drive-panel.is-result .tfa-drive-figure { width: 68%; margin: 0 auto; }
-.tfa-drive-panel.is-result .tfa-spot-label { font-size: 11px; padding: 3px 6px; }
+.tfa-drive-panel.is-result .tfa-spot-label { font-size: 11px; padding: 4px 7px; }
 .tfa-drive-panel.is-result .tfa-spot-crank .tfa-spot-label { bottom: calc(100% + 18px); }
-.tfa-drive-panel.is-result .tfa-spot-click .tfa-spot-label { top: calc(100% + 16px); }
-.tfa-drive-draw { display: block; width: 100%; height: auto; }
+.tfa-drive-draw { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 3px rgba(245, 184, 0, 0.55)); }
 .tfa-drive-head {
   position: absolute;
   left: 30%;
@@ -236,7 +235,7 @@
 .tfa-spot-flash { left: 76%; top: 36%; }
 .tfa-spot-flash .tfa-spot-label { bottom: calc(100% + 4px); left: auto; right: 8px; transform: none; }
 .tfa-spot-click { left: 24%; top: 68%; }
-.tfa-spot-click .tfa-spot-label { top: calc(100% + 22px); left: -8px; transform: none; }
+.tfa-spot-click .tfa-spot-label { top: calc(100% + 4px); bottom: auto; left: -8px; transform: none; }
 .tfa-spot-brakes { left: 71%; top: 78%; }
 .tfa-spot-brakes .tfa-spot-label { top: calc(100% + 4px); left: auto; right: -4px; transform: none; }
 .tfa-dot {
@@ -256,8 +255,9 @@
   background: #121a22;
   border: 1px solid #F5B800;
   border-radius: 999px;
-  padding: 4px 8px;
+  padding: 5px 9px;
   color: #fff;
+  filter: drop-shadow(0 0 3px rgba(245, 184, 0, 0.55));
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
   font-weight: 700;
   font-size: 13px;
@@ -277,7 +277,7 @@
   background: #121a22;
   border: 3px solid #F5B800;
   border-radius: 0 0 18px 18px;
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 3px rgba(245, 184, 0, 0.55), 0 10px 22px rgba(0, 0, 0, 0.35);
 }
 .tfa-drive-copy {
   overflow: auto;
