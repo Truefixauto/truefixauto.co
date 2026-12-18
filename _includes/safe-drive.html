@@ -160,6 +160,31 @@
 .tfa-drive-panel.is-result .tfa-drive-figure { width: 68%; margin: 0 auto; }
 .tfa-drive-panel.is-result .tfa-spot-label { font-size: 11px; padding: 4px 7px; }
 .tfa-drive-panel.is-result .tfa-spot-crank .tfa-spot-label { bottom: calc(100% + 18px); }
+@media (max-width: 999px) {
+  .tfa-drive-panel.is-result .tfa-spot-heat .tfa-spot-label { right: -42px; }
+}
+.tfa-drive-panel.is-narrow .tfa-spot-label {
+  font-size: 10px;
+  padding: 3px 6px;
+  letter-spacing: 0.02em;
+}
+.tfa-drive-panel.is-narrow .tfa-spot-heat .tfa-spot-label { right: 0; }
+.tfa-drive-panel.is-narrow .tfa-drive-hint {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.tfa-drive-panel.is-narrow .tfa-drive-title {
+  font-size: 11px;
+  white-space: nowrap;
+}
+.tfa-drive-panel.is-narrow.is-result .tfa-drive-head {
+  left: 30%;
+  width: 42%;
+  top: 40%;
+}
+.tfa-drive-panel.is-narrow.is-result .tfa-drive-title {
+  font-size: 9px;
+}
 .tfa-drive-draw { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 3px rgba(245, 184, 0, 0.55)); }
 .tfa-drive-head {
   position: absolute;
@@ -376,9 +401,28 @@
       root.style.bottom = bottom + 'px';
     }
   }
+  function headlineTextLeft() {
+    var lines = document.querySelectorAll('#top h1 .ln');
+    var left = Infinity;
+    for (var i = 0; i < lines.length; i++) {
+      var walker = document.createTreeWalker(lines[i], NodeFilter.SHOW_TEXT);
+      var node;
+      while ((node = walker.nextNode())) {
+        if (!node.textContent.trim()) continue;
+        var range = document.createRange();
+        range.selectNodeContents(node);
+        var rects = range.getClientRects();
+        for (var r = 0; r < rects.length; r++) {
+          if (rects[r].width > 2) left = Math.min(left, rects[r].left);
+        }
+      }
+    }
+    return left;
+  }
   function fitPanel() {
     panel.style.width = '';
     panel.style.maxWidth = '';
+    panel.classList.remove('is-narrow');
     var launchBox = launch.getBoundingClientRect();
     var nav = document.querySelector('.nav');
     var floor = nav ? nav.getBoundingClientRect().bottom + 8 : 8;
@@ -398,6 +442,18 @@
         panel.style.width = w + 'px';
         panel.style.maxWidth = w + 'px';
         pr = panel.getBoundingClientRect();
+      }
+    }
+    if (window.innerWidth >= 1000) {
+      var textLeft = headlineTextLeft();
+      pr = panel.getBoundingClientRect();
+      if (isFinite(textLeft) && pr.right > textLeft - 12) {
+        var clear = Math.floor(textLeft - 12 - pr.left);
+        if (clear >= 240 && clear < pr.width) {
+          panel.style.width = clear + 'px';
+          panel.style.maxWidth = clear + 'px';
+          panel.classList.add('is-narrow');
+        }
       }
     }
   }
