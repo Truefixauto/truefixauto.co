@@ -40,6 +40,14 @@ layout: null
 .mail-coupon-note .shop-figure { margin: 0; }
 .mail-coupon-note .shop-figure img { background: #111; }
 .mail-coupon-note .mail-coupon-details { margin-bottom: 0; }
+.mail-coupon-note .mail-coupon-highlight {
+  background: #ffe566;
+  color: #111111;
+  padding: 0.08em 0.18em;
+  border-radius: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
 @media (max-width: 640px) {
   .mail-coupon-note .split { gap: 24px; }
 }
@@ -65,7 +73,7 @@ layout: null
   <div class="wrap split">
     <div>
       <h2>You might find this coupon in the mail.</h2>
-      <p>It shows a $9.99 oil change, which includes up to 5 quarts of full synthetic oil and a standard filter. That price is a misprint, but we'll still honor it.</p>
+      <p>It shows a $9.99 oil change, which includes up to 5 quarts of full synthetic oil and a standard filter. <mark class="mail-coupon-highlight">That price is a misprint, but we'll still honor it.</mark></p>
       <p class="mail-coupon-details">Coupon required. Expires 3/1/2027.</p>
     </div>
     <figure class="shop-figure">
