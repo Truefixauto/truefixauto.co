@@ -997,6 +997,8 @@ p.about-closer,
 .crumbs { font-size: 15px; margin: 0 0 8px; }
 .crumbs a { color: var(--green-btn); text-decoration: none; }
 .dvi-hero .crumbs a { color: #2F6626; }
+.hero .crumbs a { color: #d0f2c6; }
+.hero .crumbs a:hover { color: #fff; }
 .list { margin: 0; padding: 0; list-style: none; }
 .list li { padding: 0.35rem 0 0.35rem 1rem; position: relative; }
 .list li::before {
