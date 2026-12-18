@@ -99,16 +99,17 @@
   (function lateNote() {
     var preview = /(?:^|[?&])preview_afterhours=1(?:&|$)/.test(location.search);
     var hour = 12;
+    var weekday = '';
     try {
-      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver', hour: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
-      parts.forEach(function (part) { if (part.type === 'hour') hour = parseInt(part.value, 10); });
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver', weekday: 'short', hour: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+      parts.forEach(function (part) { if (part.type === 'hour') hour = parseInt(part.value, 10); if (part.type === 'weekday') weekday = part.value; });
     } catch (err) { hour = new Date().getHours(); }
-    if (!preview && !(hour >= 21 || hour < 6)) return;
+    if (!preview && !(weekday === 'Sun' || hour >= 17 || hour < 9)) return;
     var head = root.querySelector('.tfa-qq-head div');
     if (!head || head.querySelector('.tfa-qq-late')) return;
     var note = document.createElement('p');
     note.className = 'tfa-qq-late';
-    note.textContent = "Late-night car worry? The bays are closed right now, but you can book online in 60 seconds and we'll take care of you at 9 AM.";
+    note.textContent = "After-hours car worry? The bays are closed right now, but you can book online in 60 seconds and we'll get you taken care of when we open at 9 AM.";
     head.appendChild(note);
   })();
   var launch = root.querySelector('.tfa-qq-launch');
