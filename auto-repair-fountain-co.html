@@ -35,7 +35,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/tools-green-768.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/tools-green.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
-<link rel="stylesheet" href="css/site.css?v=43">
+<link rel="stylesheet" href="css/site.css?v=45">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["AutoRepair","LocalBusiness"],"@id":"https://truefixauto.co/#business","name":"TrueFix Auto","alternateName":["True Fix Auto","TrueFix Auto Colorado Springs"],"telephone":"{{ site.data.business.phone_e164 }}","email":"service@truefixauto.co","image":"https://truefixauto.co/img/logo.png","logo":"https://truefixauto.co/img/logo.png","url":"https://truefixauto.co/","sameAs":["https://www.instagram.com/truefixauto_","https://www.tiktok.com/@truefixauto_","https://www.youtube.com/@TrueFix_Auto","https://www.facebook.com/Truefixauto/","https://www.yelp.com/biz/true-fix-auto-colorado-springs","https://www.linkedin.com/company/truefix-auto","https://maps.google.com/?cid=18315432901524962302"],"hasMap":"https://maps.google.com/?cid=18315432901524962302","priceRange":"$$","paymentAccepted":"Cash, Credit Card, Financing","address":{"@type":"PostalAddress","streetAddress":"{{ site.data.business.street }}","addressLocality":"Colorado Springs","addressRegion":"CO","postalCode":"80909","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":38.832315,"longitude":-104.756284},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification",{{ site.data.business.hours_spec }}}],"areaServed":{"@type":"City","name":"Fountain"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"{{ site.data.business.rating }}","reviewCount":"{{ site.data.business.review_count }}","bestRating":"5"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Auto Repair for Fountain Drivers","serviceType":"Auto Repair","areaServed":{"@type":"City","name":"Fountain"},"provider":{"@id":"https://truefixauto.co/#business"},"url":"https://truefixauto.co/auto-repair-fountain-co.html"}</script>
 
@@ -100,21 +100,6 @@ layout: null
         <p class="quote">We have taken my jeep wrangler here for numerous things, they always do an amazing job! They fixed my exhaust leak, and always have the best customer service! The most recent addition is the Bluetooth radio!</p>
         <p class="who">Kristina Robertson · Google review</p>
       </article>
-      <article class="rev">
-        <p class="stars" aria-label="5 stars">★★★★★</p>
-        <p class="quote">Truefix was quick, professional, and a fraction of the price compared to Firestone for an alignment. I felt like my car was actually being taken care of instead of just being another customer they were trying to get out the door as fast as possible. I will absolutely be back.</p>
-        <p class="who">Serena Delamare · Google review</p>
-      </article>
-      <article class="rev">
-        <p class="stars" aria-label="5 stars">★★★★★</p>
-        <p class="quote">The service at this place is top-notch. And even more so the honesty. I came in to get my brakes done, and the man who runs the place told me there's still break left life over half, and explain to me the reason why I'm hearing the sensor. I've honestly never experienced such honest group of mechanics. I definitely know where I'm coming back to you for further work on my truck without a doubt, you'd be nuts not to bring your automobile here. Super impressed!</p>
-        <p class="who">James Curry · Google review</p>
-      </article>
-      <article class="rev">
-        <p class="stars" aria-label="5 stars">★★★★★</p>
-        <p class="quote">Paid for a diagnostic on my Mazda 6 and little did I know it would be a complex diag, I'm very impressed with this team. They took pictures of what was found and it was easy going forward with their suggested repairs. 100% recommend!</p>
-        <p class="who">Ariel Everaldo · Google review</p>
-      </article>
     </div>
     <p class="rev-more-wrap"><a class="rev-more" href="https://maps.google.com/?cid=18315432901524962302">Read all {{ site.data.business.review_count }} reviews on Google</a></p>
   </div>
@@ -141,7 +126,7 @@ layout: null
   <div class="wrap narrow">
     <h2>Mobile service</h2>
     <p>Mobile service is separate from a shop visit. For Fountain addresses we can book oil changes, select brake services, <a href="spark-plug-replacement-colorado-springs.html">spark plug replacement</a>, and battery replacement. Other Fountain repairs happen at the shop on E Pikes Peak Ave.</p>
-    <p>A Fountain mobile visit can reach up to 25 miles from the shop on E Pikes Peak Ave. The service call is $100 within 10 miles and $125 from 10 to 25 miles, based on driving distance from our shop, and that fee is added to the service.</p>
+    <p>A Fountain mobile visit can reach up to 25 miles from the shop on E Pikes Peak Ave. The service call fee is $125 for up to 25 miles from our shop, and that fee is added to the service.</p>
     <p>Book the mobile visit by phone at <a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a>. We confirm the Fountain address is inside the range before we come out.</p>
   </div>
 </section>
@@ -197,6 +182,6 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
 ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
 if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();</script>
-<script src="js/site.js?v=18" defer></script>
+<script src="js/site.js?v=19" defer></script>
 </body>
 </html>

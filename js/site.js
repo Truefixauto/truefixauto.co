@@ -118,7 +118,7 @@ var REVIEWS = [
     stars: 5,
     when: "a month ago",
     topic: "brakes",
-    quote: "The service at this place is top-notch. And even more so the honesty. I came in to get my brakes done, and the man who runs the place told me there's still break left life over half, and explain to me the reason why I'm hearing the sensor. I've honestly never experienced such honest group of mechanics. I definitely know where I'm coming back to you for further work on my truck without a doubt, you'd be nuts not to bring your automobile here. Super impressed!"
+    quote: "The service at this place is top-notch. And even more so the honesty. ... I've honestly never experienced such honest group of mechanics. I definitely know where I'm coming back to you for further work on my truck without a doubt, you'd be nuts not to bring your automobile here. Super impressed!"
   },
   {
     name: "Ariel Everaldo",
@@ -474,8 +474,14 @@ tfaReady(function () {
     return "";
   }
 
+  function isDirectionsLink(href) {
+    var value = href.toLowerCase();
+    return value.indexOf("google.com/maps/dir") !== -1 || value.indexOf("google.com/maps/search") !== -1;
+  }
+
   function isReviewLink(href) {
     var value = href.toLowerCase();
+    if (isDirectionsLink(value)) return false;
     if (value.indexOf("search.google.com/local/writereview") !== -1) return true;
     if (value.indexOf("g.page/r/") !== -1) return true;
     if (value.indexOf("maps.google.") !== -1) return true;
@@ -544,6 +550,10 @@ tfaReady(function () {
         sendEvent("mobile_service_click", href, text);
         return;
       }
+      if (isDirectionsLink(lower)) {
+        sendEvent("directions_click", href, text);
+        return;
+      }
       if (isReviewLink(lower)) {
         sendEvent("review_click", href, text);
         return;
@@ -557,6 +567,13 @@ tfaReady(function () {
         sendEvent("schedule_service", href, text);
         return;
       }
+    }
+    /* Any element that opens the Tekmetric scheduler (Schedule Service buttons,
+       hours badges, discount page scheduling buttons, brake inspection buttons). */
+    var trigger = target.closest("[onclick]");
+    if (trigger && (trigger.getAttribute("onclick") || "").indexOf("onShowBooking") !== -1) {
+      sendEvent("schedule_service", "", trimmedText(trigger) || trigger.getAttribute("aria-label") || "Schedule Service");
+      return;
     }
     if (button && trimmedText(button) === "Schedule Service") {
       sendEvent("schedule_service", "", "Schedule Service");
