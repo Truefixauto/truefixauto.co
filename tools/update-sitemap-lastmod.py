@@ -46,10 +46,11 @@ def main():
         date = commit_date(page_path(loc))
         if not date:
             return match.group(0)
-        return f"<url><loc>{loc}</loc><lastmod>{date}</lastmod></url>"
+        # Keep any image sitemap entries that follow </lastmod>.
+        return f"<url><loc>{loc}</loc><lastmod>{date}</lastmod>{match.group(2)}</url>"
 
     updated, n = re.subn(
-        r"<url><loc>([^<]+)</loc><lastmod>[^<]*</lastmod></url>",
+        r"<url><loc>([^<]+)</loc><lastmod>[^<]*</lastmod>(.*?)</url>",
         repl,
         text,
     )

@@ -1,0 +1,143 @@
+name: IndexNow
+
+# Tell IndexNow search engines (Bing, Yandex, and others) about pages that
+# changed on main, after GitHub Pages has published them.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Find changed public URLs
+        id: urls
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 - << 'PY'
+          import os, re, subprocess
+          from pathlib import Path
+
+          ORIGIN = "https://truefixauto.co"
+          KEY_RE = re.compile(r"^[0-9a-f]{32}\.txt$")
+          keys = [p.name for p in Path(".").glob("*.txt") if KEY_RE.match(p.name)]
+          key = keys[0][:-4] if keys else ""
+
+          def git(*args):
+              r = subprocess.run(["git", *args], capture_output=True, text=True)
+              return r.stdout if r.returncode == 0 else None
+
+          before = os.environ.get("BEFORE", "")
+          manual = os.environ.get("EVENT") == "workflow_dispatch"
+          changed = None
+          if not manual and before and set(before) != {"0"}:
+              out = git("diff", "--name-only", before, "HEAD")
+              if out is not None:
+                  changed = out.splitlines()
+          if changed is None and not manual:
+              out = git("diff", "--name-only", "HEAD~1", "HEAD")
+              changed = out.splitlines() if out is not None else []
+
+          def to_url(path):
+              if path.startswith(("_site/", ".github/", "tools/", "_includes/", "_data/", "_layouts/")):
+                  return None
+              if path in ("sitemap.xml", "feed.xml", "llms.txt", "llms-full.txt", "robots.txt"):
+                  return ORIGIN + "/" + path
+              if not path.endswith(".html"):
+                  return None
+              fp = Path(path)
+              if not fp.exists():
+                  return None
+              text = fp.read_text(encoding="utf-8", errors="replace")
+              if re.search(r'<meta\s+name="robots"\s+content="[^"]*noindex', text, re.I):
+                  canon = re.search(r'<link\s+rel="canonical"\s+href="([^"]+)"', text)
+                  return canon.group(1) if canon and canon.group(1).startswith(ORIGIN) else None
+              if path == "index.html":
+                  return ORIGIN + "/"
+              if path.endswith("/index.html"):
+                  return ORIGIN + "/" + path[: -len("index.html")]
+              return ORIGIN + "/" + path
+
+          if manual:
+              urls = []
+              for line in Path("sitemap.xml").read_text(encoding="utf-8").splitlines():
+                  m = re.search(r"<loc>([^<]+)</loc>", line)
+                  if m:
+                      urls.append(m.group(1))
+              urls += [ORIGIN + "/feed.xml", ORIGIN + "/llms.txt", ORIGIN + "/llms-full.txt"]
+          else:
+              urls = [u for u in (to_url(p) for p in changed) if u]
+
+          seen, clean = set(), []
+          for u in urls:
+              if u not in seen:
+                  seen.add(u)
+                  clean.append(u)
+          clean = clean[:1000]
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"key={key}\n")
+              f.write(f"count={len(clean)}\n")
+          Path("/tmp/indexnow-urls.txt").write_text("\n".join(clean), encoding="utf-8")
+          print(f"{len(clean)} URL(s) to submit")
+          for u in clean:
+              print(" ", u)
+          PY
+
+      - name: Wait for GitHub Pages, then submit to IndexNow
+        if: steps.urls.outputs.count != '0' && steps.urls.outputs.key != ''
+        env:
+          KEY: ${{ steps.urls.outputs.key }}
+        run: |
+          set -u
+          # Wait until the key file is live (Pages usually publishes within a few minutes).
+          live=0
+          for i in $(seq 1 30); do
+            body=$(curl -s --max-time 10 "https://truefixauto.co/${KEY}.txt?cb=$RANDOM" || true)
+            if [ "$body" = "$KEY" ]; then live=1; break; fi
+            sleep 20
+          done
+          if [ "$live" -ne 1 ]; then
+            echo "Key file not confirmed live yet; submitting anyway."
+          fi
+          sleep 30
+          python3 - "$KEY" << 'PY'
+          import json, sys, urllib.request, urllib.error
+          key = sys.argv[1]
+          urls = [u for u in open("/tmp/indexnow-urls.txt", encoding="utf-8").read().splitlines() if u]
+          payload = {
+              "host": "truefixauto.co",
+              "key": key,
+              "keyLocation": f"https://truefixauto.co/{key}.txt",
+              "urlList": urls,
+          }
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps(payload).encode(),
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST",
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  print("IndexNow HTTP", r.status, "for", len(urls), "URL(s)")
+          except urllib.error.HTTPError as e:
+              print("IndexNow HTTP", e.code, e.read().decode(errors="replace")[:500])
+              if e.code not in (200, 202):
+                  sys.exit(1)
+          PY
