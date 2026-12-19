@@ -40,13 +40,14 @@ layout: null
 <style>
 html, body { background: #0b0e13; }
 #tfa-lights { background: #0b0e13; color: #fff; }
+#tfa-lights .tfa-drive { display: none !important; }
 #tfa-lights .hero.short { min-height: 0; background: #0b0e13; background-image: none; }
-#tfa-lights .hero.short .hero-inner { padding: 16px 0 8px; }
+#tfa-lights .hero.short .hero-inner { padding: 10px 0 4px; }
 #tfa-lights .hero h1, #tfa-lights .hero p, #tfa-lights .hero .eyebrow { color: #fff; }
 #tfa-lights .hero .eyebrow { color: #F5B800; }
-#tfa-lights .hero h1 { font-size: clamp(30px, 5vw, 48px); margin: 0 0 8px; }
-#tfa-lights .hero p { max-width: 42rem; margin: 0; font-size: 17px; line-height: 1.4; }
-#tfa-lights .wl-band { background: #0b0e13; padding: 8px 0 140px; }
+#tfa-lights .hero h1 { font-size: clamp(28px, 4.4vw, 40px); margin: 0 0 6px; }
+#tfa-lights .hero p { max-width: 42rem; margin: 0; font-size: 16px; line-height: 1.35; }
+#tfa-lights .wl-band { background: #0b0e13; padding: 4px 0 72px; }
 #tfa-lights .wl-wrap { width: min(1180px, calc(100% - 24px)); margin: 0 auto; }
 #tfa-lights .wl-layout { display: grid; gap: 14px; }
 #tfa-lights .wl-stage-card {
@@ -57,7 +58,7 @@ html, body { background: #0b0e13; }
   overflow: hidden;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
 }
-#tfa-lights .wl-stage { position: relative; width: 100%; height: 420px; background: #07090d; }
+#tfa-lights .wl-stage { position: relative; width: 100%; height: 380px; background: #07090d; }
 #tfa-lights #wl-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 #tfa-lights #wl-canvas:active { cursor: grabbing; }
 #tfa-lights .wl-stage:not(.is-ready)::after {
@@ -76,19 +77,52 @@ html, body { background: #0b0e13; }
 #tfa-lights .wl-hint { margin: 0; color: #F3EBDD; font-size: 15px; line-height: 1.35; }
 #tfa-lights .wl-panel {
   background: #141a22; border: 1px solid rgba(245, 184, 0, 0.38); border-radius: 18px;
-  padding: 16px; min-height: 168px;
+  padding: 14px 16px;
 }
-#tfa-lights .wl-panel h2 { margin: 0 0 8px; color: #fff; font-size: clamp(26px, 4vw, 34px); line-height: 1.05; text-transform: uppercase; }
-#tfa-lights .wl-panel p { margin: 0; color: #fff; font-size: 17px; line-height: 1.4; }
-#tfa-lights .wl-actions { margin-top: 14px; }
+#tfa-lights .wl-panel h2 { margin: 0 0 6px; color: #fff; font-size: clamp(24px, 3.4vw, 32px); line-height: 1.05; text-transform: uppercase; }
+#tfa-lights .wl-panel p { margin: 0; color: #fff; font-size: 16px; line-height: 1.4; }
+#tfa-lights .wl-detail-head { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: center; margin-bottom: 10px; }
+#tfa-lights .wl-detail-head img { width: 56px; height: 56px; object-fit: contain; background: #07090d; border-radius: 12px; }
+#tfa-lights .wl-badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0; }
+#tfa-lights .wl-urgency, #tfa-lights .wl-card-urgency {
+  display: inline-block; padding: 3px 8px; border-radius: 999px;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-weight: 700; letter-spacing: 0.04em; font-size: 12px; text-transform: uppercase;
+}
+#tfa-lights .wl-urgency[data-urgency="STOP DRIVING"], #tfa-lights .wl-card-urgency[data-urgency="STOP DRIVING"] { background: rgba(255, 59, 48, 0.18); color: #ff8a80; }
+#tfa-lights .wl-urgency[data-urgency="GET IT CHECKED SOON"], #tfa-lights .wl-card-urgency[data-urgency="GET IT CHECKED SOON"] { background: rgba(255, 176, 32, 0.16); color: #ffcc66; }
+#tfa-lights .wl-urgency[data-urgency="INFORMATIONAL"], #tfa-lights .wl-card-urgency[data-urgency="INFORMATIONAL"] { background: rgba(52, 199, 89, 0.16); color: #8ee0a8; }
+#tfa-lights .wl-color { color: #F3EBDD; font-size: 14px; }
+#tfa-lights .wl-lead { font-weight: 700; margin: 0 0 8px; }
+#tfa-lights .wl-drive {
+  margin: 12px 0; padding: 10px 12px; border-left: 4px solid #F5B800;
+  background: #10161e; border-radius: 0 10px 10px 0;
+}
+#tfa-lights .wl-drive[data-tone="red"] { border-left-color: #ff3b30; }
+#tfa-lights .wl-drive[data-tone="amber"] { border-left-color: #ffb020; }
+#tfa-lights .wl-drive[data-tone="green"] { border-left-color: #34c759; }
+#tfa-lights .wl-drive[data-tone="blue"] { border-left-color: #4da3ff; }
+#tfa-lights .wl-panel h3 { margin: 12px 0 6px; color: #fff; font-size: 18px; text-transform: uppercase; }
+#tfa-lights .wl-panel ol, #tfa-lights .wl-panel ul { margin: 0; padding-left: 1.2rem; color: #fff; }
+#tfa-lights .wl-panel li { margin: 0 0 4px; line-height: 1.35; }
+#tfa-lights .wl-share { display: inline-block; margin-top: 10px; color: #F5B800; }
+#tfa-lights .wl-actions { margin-top: 12px; }
 #tfa-lights .wl-actions .btn { min-height: 48px; min-width: 120px; }
 #tfa-lights .wl-actions .btn-call { color: #fff; border-color: #F5B800; background: transparent; }
 #tfa-lights .wl-note { margin: 10px 0 0; color: #F3EBDD; font-size: 14px; }
-#tfa-lights .wl-library { margin-top: 22px; scroll-margin-top: 96px; }
-#tfa-lights .wl-library-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+#tfa-lights .wl-tip {
+  position: absolute; z-index: 3; transform: translate(-50%, -120%);
+  padding: 6px 10px; border-radius: 999px; background: #11161d; color: #fff;
+  border: 1px solid rgba(255,255,255,0.16); font-size: 13px; white-space: nowrap;
+  pointer-events: none;
+}
+#tfa-lights .wl-tip[hidden] { display: none !important; }
+#tfa-lights .wl-library { margin-top: 12px; scroll-margin-top: 120px; }
+#tfa-lights .wl-library-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; scroll-margin-top: 120px; scroll-margin-bottom: 88px; }
+#tfa-lights #wl-search, #tfa-lights .wl-filter { scroll-margin-top: 120px; scroll-margin-bottom: 88px; }
 #tfa-lights .wl-library h2 { margin: 0; color: #fff; font-size: clamp(26px, 4vw, 36px); text-transform: uppercase; }
 #tfa-lights .wl-count { margin: 0; color: #F3EBDD; }
-#tfa-lights .wl-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; }
+#tfa-lights .wl-tools { display: flex; flex-wrap: nowrap; gap: 8px; align-items: center; justify-content: flex-end; }
 #tfa-lights #wl-search {
   min-height: 44px; min-width: min(240px, 100%); padding: 8px 12px;
   border: 1px solid rgba(245, 184, 0, 0.45); border-radius: 10px;
@@ -103,18 +137,20 @@ html, body { background: #0b0e13; }
 #tfa-lights .wl-filter.is-on { background: #F5B800; color: #111; border-color: #F5B800; }
 #tfa-lights .wl-cards { display: grid; grid-template-columns: 1fr; gap: 10px; }
 #tfa-lights .wl-card {
-  display: grid; grid-template-columns: 52px minmax(0, 1fr); grid-template-rows: auto auto;
-  column-gap: 12px; row-gap: 2px; align-items: center; text-align: left;
-  min-height: 84px; padding: 12px; border: 1px solid rgba(245, 184, 0, 0.28);
+  display: grid; grid-template-columns: 48px minmax(0, 1fr); grid-template-rows: auto auto auto;
+  column-gap: 10px; row-gap: 4px; align-items: start; text-align: left;
+  min-height: 132px; padding: 12px; border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 14px; background: #12181f; color: #fff; cursor: pointer;
 }
-#tfa-lights .wl-card img { grid-row: 1 / span 2; width: 52px; height: 52px; object-fit: contain; background: #07090d; border-radius: 10px; }
+#tfa-lights .wl-card img { grid-row: 1 / span 2; width: 48px; height: 48px; object-fit: contain; background: #07090d; border-radius: 10px; }
 #tfa-lights .wl-card-name {
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
-  font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; font-size: 18px; line-height: 1.1;
+  font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; font-size: 17px; line-height: 1.1;
 }
-#tfa-lights .wl-card-copy { color: #F3EBDD; font-size: 14px; line-height: 1.3; }
-#tfa-lights .wl-card.is-on { border-color: #F5B800; box-shadow: inset 0 0 0 1px #F5B800; }
+#tfa-lights .wl-card-copy { color: #F3EBDD; font-size: 13px; line-height: 1.3; }
+#tfa-lights .wl-card-foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px; }
+#tfa-lights .wl-card-details { color: #F5B800; font-size: 13px; font-weight: 700; }
+#tfa-lights .wl-card.is-on { border-color: #0b0e13; box-shadow: 0 0 0 2px #f4f7fb, inset 0 0 0 1px #0b0e13; background: #18202a; }
 #tfa-lights .wl-card[hidden] { display: none !important; }
 #tfa-lights :focus-visible { outline: 3px solid #F5B800; outline-offset: 3px; }
 #tfa-lights .wl-sr {
@@ -122,29 +158,33 @@ html, body { background: #0b0e13; }
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
 @media (max-width: 640px) {
-  #tfa-lights .wl-band { padding-bottom: 168px; }
+  #tfa-lights .wl-band { padding-bottom: 96px; }
   #tfa-lights .wl-stage { height: 292px; }
   #tfa-lights .hero.short .hero-inner { padding-top: 8px; padding-bottom: 2px; }
   #tfa-lights .hero h1 { font-size: 26px; }
   #tfa-lights .hero p { font-size: 14px; }
-  #tfa-lights .wl-side { margin-bottom: 78px; }
-  #tfa-lights .wl-panel { padding: 12px 12px 12px 56px; scroll-margin-bottom: 96px; }
+  #tfa-lights .wl-side { margin-bottom: 12px; }
+  #tfa-lights .wl-panel { padding: 12px; scroll-margin-bottom: 96px; }
   #tfa-lights .wl-panel h2 { font-size: 24px; }
   #tfa-lights .wl-panel p { font-size: 16px; }
   #tfa-lights .wl-actions { margin-top: 10px; }
   #tfa-lights .wl-actions .btn { min-height: 44px; }
-  #tfa-lights .wl-actions .btns { padding-right: 4px; }
-  #tfa-lights .wl-library { padding-left: 72px; padding-right: 4px; padding-bottom: 96px; scroll-margin-top: 96px; }
+  #tfa-lights .wl-library { padding-bottom: 88px; scroll-margin-top: 96px; }
+  #tfa-lights .wl-tools { flex-wrap: wrap; }
   #tfa-lights .wl-filter { min-height: 40px; padding: 8px 10px; }
 }
 @media (min-width: 700px) {
   #tfa-lights .wl-cards { grid-template-columns: 1fr 1fr; }
 }
 @media (min-width: 980px) {
-  #tfa-lights .wl-layout { grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.7fr); align-items: start; }
-  #tfa-lights .wl-stage { height: 560px; }
-  #tfa-lights .wl-side, #tfa-lights .wl-panel { min-height: 560px; }
-  #tfa-lights .wl-cards { grid-template-columns: 1fr 1fr 1fr; }
+  #tfa-lights .wl-layout { grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.75fr); align-items: start; }
+  #tfa-lights .wl-stage { height: 352px; }
+  #tfa-lights .wl-side { max-height: 406px; }
+  #tfa-lights .wl-panel { max-height: 406px; overflow: auto; }
+  #tfa-lights .wl-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  #tfa-lights .wl-card { min-height: 148px; padding: 8px; grid-template-columns: 1fr; }
+  #tfa-lights .wl-card-copy { font-size: 12px; }
+  #tfa-lights .wl-card img { grid-row: auto; }
 }
 </style>
 </head>
@@ -157,7 +197,7 @@ html, body { background: #0b0e13; }
   <div class="hero-inner">
     <p class="eyebrow">TrueFix Auto</p>
     <h1>Dashboard warning lights</h1>
-    <p>Tap a light on the cluster. Drag to tilt the dash. You get a short next step, then Book or Call. Symbols can vary a little by make.</p>
+    <p>Tap a light on the cluster, or pick one from the list below. The details open beside the cluster on a wide screen, and under it on a phone. Drag to tilt the dash. Symbols can vary a little by make.</p>
   </div>
 </header>
 <section class="wl-band" aria-labelledby="wl-heading">
@@ -168,6 +208,7 @@ html, body { background: #0b0e13; }
         <div class="wl-stage-card">
           <div class="wl-stage" id="wl-stage">
             <canvas id="wl-canvas" aria-label="3D instrument cluster with warning lights"></canvas>
+            <div class="wl-tip" id="wl-tip" hidden></div>
           </div>
         </div>
         <div class="wl-toolbar">
@@ -177,15 +218,30 @@ html, body { background: #0b0e13; }
       </div>
       <div class="wl-side">
         <div class="wl-panel" id="wl-result" hidden>
-          <h2 id="wl-title"></h2>
+          <div class="wl-detail-head">
+            <img id="wl-icon" alt="">
+            <div>
+              <h2 id="wl-title"></h2>
+              <p class="wl-badges"><span class="wl-urgency" id="wl-urgency"></span> <span class="wl-color" id="wl-color"></span></p>
+            </div>
+          </div>
+          <p class="wl-lead" id="wl-lead"></p>
           <p id="wl-copy"></p>
+          <div class="wl-drive" id="wl-drive-box">
+            <p><strong>Can I keep driving?</strong> <span id="wl-drive"></span></p>
+          </div>
+          <h3>What to do now</h3>
+          <ol id="wl-steps"></ol>
+          <h3>Likely causes</h3>
+          <ul id="wl-causes"></ul>
           <p class="wl-note">This is a general guide. It does not replace an inspection.</p>
           <div class="wl-actions">
             <div class="btns">
-              <button class="btn btn-book" type="button" aria-label="Book a shop visit" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:+17198773191'}">Book</button>
-              <a class="btn btn-call" href="tel:+17198773191" aria-label="Call (719) 877-3191">Call</a>
+              <button class="btn btn-book" type="button" aria-label="Schedule service" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:+17198773191'}">Schedule Service</button>
+              <a class="btn btn-call" href="tel:+17198773191" aria-label="Call (719) 877-3191">Call (719) 877-3191</a>
             </div>
           </div>
+          <a class="wl-share" id="wl-share" href="warning-lights.html">Share or bookmark this light</a>
         </div>
         <div class="wl-panel" id="wl-idle">
           <p>Pick a light on the cluster to see what it means and what to do next.</p>
@@ -200,7 +256,7 @@ html, body { background: #0b0e13; }
         </div>
         <div class="wl-tools">
           <label class="wl-sr" for="wl-search">Search warning lights</label>
-          <input id="wl-search" type="search" placeholder="Search oil, brake, tire" autocomplete="off">
+          <input id="wl-search" type="search" placeholder="Search: oil, brake, TPMS..." autocomplete="off">
           <button class="wl-filter is-on" type="button" data-filter="all">All</button>
           <button class="wl-filter" type="button" data-filter="red">Red</button>
           <button class="wl-filter" type="button" data-filter="amber">Amber</button>
