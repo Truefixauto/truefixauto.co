@@ -55,6 +55,111 @@ layout: null
 @media (max-width: 700px) {
   #contact .visit-map iframe { height: 240px; }
 }
+#glovebox .glovebox-card {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 18px 18px;
+  border: 1px solid rgba(96, 152, 72, 0.7);
+  border-radius: 28px 28px 22px 22px;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(96, 152, 72, 0.16), transparent 46%),
+    linear-gradient(180deg, #1a1f18 0%, #0c0f0c 42%, #090b09 100%);
+  box-shadow: 0 0 0 1px rgba(63, 122, 50, 0.35), 0 0 28px rgba(63, 122, 50, 0.22), 0 18px 36px rgba(0, 0, 0, 0.35);
+  color: #fff;
+  overflow: visible;
+}
+#glovebox .glovebox-hood {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 0;
+  height: 18px;
+  border-radius: 0 0 40px 40px;
+  background: linear-gradient(180deg, #2a3328, #121612);
+  box-shadow: inset 0 -1px 0 rgba(96, 152, 72, 0.35);
+}
+#glovebox .glovebox-cluster {
+  position: relative;
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) 92px;
+  gap: 12px;
+  align-items: center;
+}
+#glovebox .glovebox-gauge {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 3px solid rgba(77, 163, 255, 0.55);
+  box-shadow: inset 0 0 0 8px #0a1016, 0 0 12px rgba(77, 163, 255, 0.18);
+  background:
+    radial-gradient(circle at 50% 50%, #121a24 0 42%, transparent 43%),
+    conic-gradient(from 210deg, rgba(77, 163, 255, 0.15), rgba(77, 163, 255, 0.7), rgba(77, 163, 255, 0.15));
+}
+#glovebox .glovebox-screen {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  text-align: center;
+  padding: 16px 16px 14px;
+  border: 1px solid rgba(96, 152, 72, 0.55);
+  border-radius: 14px;
+  background: #071018;
+  box-shadow: inset 0 0 0 1px rgba(96, 152, 72, 0.18);
+}
+#glovebox .eyebrow { color: #609848; }
+#glovebox h2 { margin: 0; color: #fff; }
+#glovebox p { margin: 0; color: #F3EBDD; max-width: 36rem; }
+#glovebox .btn-book { justify-self: center; }
+#glovebox .glovebox-lights {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px 8px 4px;
+  border-top: 1px solid rgba(96, 152, 72, 0.28);
+}
+#glovebox .glovebox-light {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #07090d;
+  text-decoration: none;
+}
+#glovebox .glovebox-light svg { width: 34px; height: 34px; display: block; }
+#glovebox .glovebox-light[data-tone="red"] { box-shadow: 0 0 10px rgba(255, 59, 48, 0.28); }
+#glovebox .glovebox-light[data-tone="amber"] { box-shadow: 0 0 10px rgba(255, 176, 32, 0.28); }
+#glovebox .glovebox-light:hover,
+#glovebox .glovebox-light:focus-visible { box-shadow: 0 0 16px rgba(255, 255, 255, 0.28); }
+#glovebox .glovebox-tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #11161d;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+#glovebox .glovebox-light:hover .glovebox-tip,
+#glovebox .glovebox-light:focus-visible .glovebox-tip { opacity: 1; }
+@media (max-width: 700px) {
+  #glovebox .glovebox-card { padding: 22px 12px 14px; border-radius: 22px; }
+  #glovebox .glovebox-cluster { grid-template-columns: 1fr; }
+  #glovebox .glovebox-gauge { display: none; }
+  #glovebox .glovebox-light { width: 42px; height: 42px; }
+  #glovebox .glovebox-light svg { width: 30px; height: 30px; }
+  #glovebox .btn-book { width: 100%; }
+}
 #financing-partners { margin-top: 28px; }
 #tfa-home #financing .partner {
   background: #fff;
@@ -256,6 +361,33 @@ layout: null
       </article>
     </div>
     <p class="end price-cards-more"><a class="btn btn-book" href="pricing.html">See all prices</a></p>
+  </div>
+</section>
+<section class="band black" id="glovebox">
+  <div class="wrap">
+    <div class="glovebox-card">
+      <div class="glovebox-hood" aria-hidden="true"></div>
+      <div class="glovebox-cluster">
+        <div class="glovebox-gauge" aria-hidden="true"></div>
+        <div class="glovebox-screen">
+          <span class="eyebrow">TRUEFIX GLOVEBOX</span>
+          <h2>DASHBOARD LIGHT ON?</h2>
+          <p>Tap any glowing light below to see what it means and whether it is safe to drive.</p>
+          <a class="btn btn-book" href="/warning-lights.html">OPEN TRUEFIX GLOVEBOX</a>
+        </div>
+        <div class="glovebox-gauge" aria-hidden="true"></div>
+      </div>
+      <div class="glovebox-lights">
+        <a class="glovebox-light" data-tone="amber" href="/warning-lights.html?light=cel" aria-label="Check Engine" title="Check Engine"><svg viewBox="0 0 256 256" aria-hidden="true" fill="none" stroke="#ffb020" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M48 120h22V94h108v16h28l16 18v38h-22v18H94L72 168H48z"/><path d="M36 106v74"/><path d="M114 94V74h36v20"/></svg><span class="glovebox-tip">Check Engine</span></a>
+        <a class="glovebox-light" data-tone="red" href="/warning-lights.html?light=oil" aria-label="Oil Pressure" title="Oil Pressure"><svg viewBox="0 0 256 256" aria-hidden="true" fill="none" stroke="#ff3b30" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M40 118h108l20-20h40v72h-40l-20-16H40z"/><path d="M74 118V96h46v22"/><path d="M86 96V82h22v14"/><path d="M226 126c16 22 0 44-16 22 0-10 7-18 16-22z"/></svg><span class="glovebox-tip">Oil Pressure</span></a>
+        <a class="glovebox-light" data-tone="red" href="/warning-lights.html?light=battery" aria-label="Battery" title="Battery"><svg viewBox="0 0 256 256" aria-hidden="true" fill="none" stroke="#ff3b30" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><rect x="50" y="86" width="156" height="100" rx="8"/><path d="M78 68h28v18H78zM150 68h28v18h-28z" fill="#ff3b30"/><path d="M84 136h28M98 122v28M148 136h28"/></svg><span class="glovebox-tip">Battery</span></a>
+        <a class="glovebox-light" data-tone="red" href="/warning-lights.html?light=brake" aria-label="Brake" title="Brake"><svg viewBox="0 0 256 256" aria-hidden="true" fill="none" stroke="#ff3b30" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><circle cx="128" cy="128" r="30"/><path d="M78 78a70 70 0 0 0 0 100"/><path d="M178 78a70 70 0 0 1 0 100"/><text x="128" y="140" text-anchor="middle" font-size="44" font-family="Arial" font-weight="700" fill="#ff3b30" stroke="none">!</text></svg><span class="glovebox-tip">Brake</span></a>
+        <a class="glovebox-light" data-tone="red" href="/warning-lights.html?light=temp" aria-label="Coolant Temp" title="Coolant Temp"><svg viewBox="0 0 256 256" aria-hidden="true" fill="none" stroke="#ff3b30" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M116 46v92a30 30 0 1 0 24 0V46a12 12 0 0 0-24 0z"/><path d="M128 78v78"/><circle cx="128" cy="168" r="12" fill="#ff3b30"/><path d="M62 206c20-16 40 0 60 0s40-16 60 0 40 16 60 0"/></svg><span class="glovebox-tip">Coolant Temp</span></a>
+        <a class="glovebox-light" data-tone="amber" href="/warning-lights.html?light=tire" aria-label="Tire Pressure" title="Tire Pressure"><svg viewBox="0 0 256 256" aria-hidden="true" fill="none" stroke="#ffb020" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M70 156a70 70 0 1 1 116 0"/><path d="M70 156L58 196M186 156l12 40"/><path d="M86 92l10 8M108 74l6 12M128 68v14M148 74l-6 12M170 92l-10 8"/><text x="128" y="136" text-anchor="middle" font-size="48" font-family="Arial" font-weight="700" fill="#ffb020" stroke="none">!</text></svg><span class="glovebox-tip">Tire Pressure</span></a>
+        <a class="glovebox-light" data-tone="amber" href="/warning-lights.html?light=abs" aria-label="ABS" title="ABS"><svg viewBox="0 0 256 256" aria-hidden="true" fill="none" stroke="#ffb020" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><circle cx="128" cy="128" r="30"/><path d="M78 78a70 70 0 0 0 0 100"/><path d="M178 78a70 70 0 0 1 0 100"/><text x="128" y="138" text-anchor="middle" font-size="32" font-family="Arial" font-weight="700" fill="#ffb020" stroke="none">ABS</text></svg><span class="glovebox-tip">ABS</span></a>
+        <a class="glovebox-light" data-tone="amber" href="/warning-lights.html?light=esc" aria-label="Traction Control" title="Traction Control"><svg viewBox="0 0 256 256" aria-hidden="true" fill="none" stroke="#ffb020" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M78 108h100l14 18v30H64v-30z"/><path d="M86 108l10-22h64l10 22"/><circle cx="86" cy="160" r="12"/><circle cx="170" cy="160" r="12"/><path d="M58 188c18-14 36 0 54 0s36-14 54 0 36 14 54 0"/><path d="M58 214c18-14 36 0 54 0s36-14 54 0 36 14 54 0"/></svg><span class="glovebox-tip">Traction Control</span></a>
+      </div>
+    </div>
   </div>
 </section>
 <section class="band cream" id="dvi">
