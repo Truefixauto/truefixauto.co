@@ -95,6 +95,7 @@
         </button>
       </div>
     </div>
+    <p class="footer-legal">© 2026 TrueFix Auto. All rights reserved. No copying, scraping, reproduction, or unauthorized use of any site content, photos, branding, or tools without prior written permission.</p>
   </div>
 </footer>
 <div class="tfa-insider" hidden>
@@ -121,6 +122,28 @@
 <style>
 .footer > .tfa-10mm { position: absolute; top: 10px; right: 12px; z-index: 4; }
 .footer .wrap { box-sizing: border-box; padding-right: 52px; }
+.footer { padding-bottom: 84px; }
+.footer p.footer-legal {
+  flex: 1 0 100%;
+  width: 100%;
+  max-width: 100%;
+  margin: 4px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px solid #2a2a2a;
+  color: #A39A90;
+  font-size: 12px;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+}
+@media (max-width: 640px) {
+  .footer { padding-bottom: 132px; }
+  .footer p.footer-legal {
+    margin-top: 2px;
+    padding-top: 8px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+}
 .tfa-foot-eggs { position: relative; width: 100%; display: flex; justify-content: flex-start; align-items: flex-end; box-sizing: border-box; }
 .tfa-cel { position: relative; width: auto; display: flex; justify-content: flex-start; }
 .tfa-cel-btn {
