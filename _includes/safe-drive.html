@@ -19,7 +19,7 @@
           <source srcset="/img/safe-drive-option-a.webp" type="image/webp">
           <img src="/img/safe-drive-option-a.jpg" alt="" width="960" height="306" decoding="async">
         </picture>
-        <button class="tfa-spot tfa-spot-below tfa-spot-heat" type="button" data-sym="heat" data-advice="tow" aria-pressed="false" aria-label="Overheating">
+        <button class="tfa-spot tfa-spot-above tfa-spot-heat" type="button" data-sym="heat" data-advice="tow" aria-pressed="false" aria-label="Overheating">
           <span class="tfa-dot" aria-hidden="true"></span>
           <span class="tfa-spot-label">Overheating</span>
         </button>
@@ -119,16 +119,16 @@
   cursor: pointer;
   box-shadow:
     0 6px 14px rgba(0, 0, 0, 0.32),
-    0 0 0 1px rgba(245, 166, 35, 0.22),
-    0 0 10px 1px rgba(245, 166, 35, 0.28);
+    0 0 0 0.8px rgba(245, 166, 35, 0.176),
+    0 0 8px 0.8px rgba(245, 166, 35, 0.224);
 }
 .tfa-drive-launch:hover,
 .tfa-drive-launch:focus-visible {
   border-color: rgba(255, 176, 0, 0.78);
   box-shadow:
     0 6px 14px rgba(0, 0, 0, 0.32),
-    0 0 0 1px rgba(255, 176, 0, 0.28),
-    0 0 12px 1px rgba(245, 166, 35, 0.34);
+    0 0 0 0.8px rgba(255, 176, 0, 0.224),
+    0 0 9.6px 0.8px rgba(245, 166, 35, 0.272);
 }
 .tfa-drive-icon,
 .tfa-drive-icon img {
@@ -159,15 +159,15 @@
   padding: 6px 52px 8px 8px;
 }
 .tfa-drive-car { filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.45)); }
-.tfa-drive-canvas { position: relative; z-index: 2; padding: 42px 10px 46px; }
+.tfa-drive-canvas { position: relative; z-index: 2; padding: 46px 10px 50px; }
 .tfa-drive-figure { position: relative; background: #121a22; }
-.tfa-drive-panel.is-result .tfa-drive-canvas { padding-top: 36px; padding-bottom: 40px; }
+.tfa-drive-panel.is-result .tfa-drive-canvas { padding-top: 40px; padding-bottom: 44px; }
 .tfa-drive-panel.is-result .tfa-drive-figure { width: 88%; margin: 0 auto; }
 .tfa-drive-panel.is-result .tfa-spot-label { font-size: 11px; padding: 4px 7px; }
-.tfa-drive-panel.is-result .tfa-spot-crank .tfa-spot-label { top: -12px; bottom: auto; left: auto; right: 0; transform: none; }
-.tfa-drive-panel.is-result .tfa-spot-flash .tfa-spot-label { top: -12px; bottom: auto; left: -42px; right: auto; transform: none; }
-.tfa-drive-panel.is-result .tfa-spot-heat .tfa-spot-label { top: calc(100% + 22px); right: 0; }
-.tfa-drive-panel.is-result .tfa-spot-brakes .tfa-spot-label { top: 50%; right: calc(100% + 4px); transform: translateY(-50%); }
+.tfa-drive-panel.is-result .tfa-spot-crank .tfa-spot-label { top: -28px; bottom: auto; left: -58px; right: auto; transform: none; }
+.tfa-drive-panel.is-result .tfa-spot-flash .tfa-spot-label { top: -16px; bottom: auto; left: -62px; right: auto; transform: none; }
+.tfa-drive-panel.is-result .tfa-spot-heat .tfa-spot-label { top: -40px; bottom: auto; left: auto; right: -4px; transform: none; }
+.tfa-drive-panel.is-result .tfa-spot-brakes .tfa-spot-label { top: calc(100% + 6px); bottom: auto; left: 50%; right: auto; transform: translateX(-42%); }
 .tfa-drive-draw {
   display: block;
   width: 100%;
@@ -237,15 +237,15 @@
 .tfa-spot-above .tfa-spot-label { bottom: calc(100% - 6px); left: 50%; transform: translateX(-50%); }
 .tfa-spot-below .tfa-spot-label { top: calc(100% - 6px); left: 50%; transform: translateX(-50%); }
 .tfa-spot-heat { left: 93%; top: 52%; }
-.tfa-spot-heat .tfa-spot-label { top: calc(100% + 34px); left: auto; right: -2px; transform: none; }
+.tfa-spot-heat .tfa-spot-label { top: -46px; bottom: auto; left: auto; right: -6px; transform: none; }
 .tfa-spot-crank { left: 80%; top: 42%; }
-.tfa-spot-crank .tfa-spot-label { top: -18px; bottom: auto; left: auto; right: 0; transform: none; }
+.tfa-spot-crank .tfa-spot-label { top: -34px; bottom: auto; left: -66px; right: auto; transform: none; }
 .tfa-spot-flash { left: 52%; top: 33%; }
-.tfa-spot-flash .tfa-spot-label { top: -18px; bottom: auto; left: -48px; right: auto; transform: none; }
+.tfa-spot-flash .tfa-spot-label { top: -20px; bottom: auto; left: -86px; right: auto; transform: none; }
 .tfa-spot-click { left: 24%; top: 72%; }
 .tfa-spot-click .tfa-spot-label { top: calc(100% + 6px); bottom: auto; left: -2px; transform: none; }
 .tfa-spot-brakes { left: 76%; top: 72%; }
-.tfa-spot-brakes .tfa-spot-label { top: 50%; left: auto; right: calc(100% + 8px); transform: translateY(-50%); }
+.tfa-spot-brakes .tfa-spot-label { top: calc(100% + 8px); bottom: auto; left: 50%; right: auto; transform: translateX(-38%); }
 .tfa-dot {
   width: 16px;
   height: 16px;
@@ -385,12 +385,15 @@
   .tfa-drive-icon img { width: 42px; }
   .tfa-drive-title { font-size: 22px; }
   .tfa-drive-prompt { font-size: 13px; }
-  .tfa-spot-label { font-size: 12px; }
-  .tfa-spot-crank .tfa-spot-label { top: -16px; left: auto; right: 0; }
-  .tfa-spot-flash .tfa-spot-label { top: -16px; left: -42px; }
-  .tfa-spot-heat .tfa-spot-label { top: calc(100% + 30px); right: 0; }
-  .tfa-drive-panel.is-result .tfa-spot-crank .tfa-spot-label { top: -12px; left: auto; right: 0; }
-  .tfa-drive-panel.is-result .tfa-spot-flash .tfa-spot-label { top: -12px; left: -28px; }
+  .tfa-drive-canvas { padding: 44px 8px 48px; }
+  .tfa-spot-label { font-size: 11px; padding: 4px 7px; letter-spacing: 0.02em; }
+  .tfa-spot-crank .tfa-spot-label { top: -30px; left: -56px; right: auto; }
+  .tfa-spot-flash .tfa-spot-label { top: -18px; left: -74px; }
+  .tfa-spot-heat .tfa-spot-label { top: -42px; right: -2px; }
+  .tfa-spot-brakes .tfa-spot-label { top: calc(100% + 6px); transform: translateX(-34%); }
+  .tfa-drive-panel.is-result .tfa-spot-crank .tfa-spot-label { top: -26px; left: -52px; right: auto; }
+  .tfa-drive-panel.is-result .tfa-spot-flash .tfa-spot-label { top: -14px; left: -54px; }
+  .tfa-drive-panel.is-result .tfa-spot-heat .tfa-spot-label { top: -36px; right: 0; }
   .tfa-drive-actions .btn { font-size: 13px; padding: 10px 6px; }
 }
 @media (max-width: 390px) {
