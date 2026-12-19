@@ -244,8 +244,10 @@ function iconUrl(id) {
   return iconCache[id];
 }
 
-function setResetVisible(on) {
-  if (resetBtn) resetBtn.hidden = !on;
+function setResetVisible() {
+  if (!resetBtn) return;
+  resetBtn.hidden = false;
+  resetBtn.removeAttribute("hidden");
 }
 
 function setCardState(id) {
@@ -395,7 +397,7 @@ function resetSelection() {
   const back = lastTrigger;
   showCopy("");
   if (sceneApi) sceneApi.clear();
-  setResetVisible(false);
+  setResetVisible();
   if (back && document.contains(back) && typeof back.focus === "function") {
     window.setTimeout(() => back.focus(), 0);
   }
@@ -713,7 +715,10 @@ if (copyBtn) {
 }
 if (closeBtn) closeBtn.addEventListener("click", resetSelection);
 if (sheetBack) sheetBack.addEventListener("click", resetSelection);
-if (resetBtn) resetBtn.addEventListener("click", resetSelection);
+if (resetBtn) {
+  setResetVisible();
+  resetBtn.addEventListener("click", resetSelection);
+}
 
 const start = readStart();
 if (start.id) selectLight(start.id, start.mode, "url");
@@ -1039,7 +1044,7 @@ function startScene() {
     if (event.pointerType === "touch" && !canvas.hasPointerCapture(event.pointerId)) {
       canvas.setPointerCapture(event.pointerId);
     }
-    setResetVisible(true);
+    setResetVisible();
     targetRotY = THREE.MathUtils.clamp(targetRotY + dx * 0.005, -0.5, 0.5);
     targetRotX = THREE.MathUtils.clamp(targetRotX + dy * 0.004, -0.24, 0.32);
     cluster.rotation.y = targetRotY;
