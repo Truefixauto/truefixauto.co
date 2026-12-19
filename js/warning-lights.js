@@ -132,6 +132,12 @@ const ALIASES = {
 
 const canvas = document.getElementById("wl-canvas");
 const stage = document.getElementById("wl-stage");
+const screenOverlay = document.getElementById("wl-screen-overlay");
+const screenIdle = document.getElementById("wl-screen-idle");
+const screenSelected = document.getElementById("wl-screen-selected");
+const screenIconEl = document.getElementById("wl-screen-icon");
+const screenUrgencyEl = document.getElementById("wl-screen-urgency");
+const screenNameEl = document.getElementById("wl-screen-name");
 const resetBtn = document.getElementById("wl-reset");
 const result = document.getElementById("wl-result");
 const idle = document.getElementById("wl-idle");
@@ -988,6 +994,8 @@ async function startScene() {
     } else if (selectedId) {
       aimAtLight(selectedId, false);
     }
+    applyCamera();
+    syncScreenOverlay();
   }
 
   function applyCamera() {
@@ -1055,6 +1063,84 @@ async function startScene() {
   function setScreen(view) {
     if (screen && typeof screen.userData.setLabel === "function") {
       screen.userData.setLabel(view);
+    } else {
+      paintScreenOverlay(view);
+    }
+  }
+
+  function syncScreenOverlay() {
+    if (!screenOverlay || !screen || !screen.userData.plane || !stage) return;
+    const plane = screen.userData.plane;
+    plane.updateWorldMatrix(true, false);
+    const hw = 0.69;
+    const hh = 0.37;
+    const corners = [
+      new THREE.Vector3(-hw, hh, 0),
+      new THREE.Vector3(hw, hh, 0),
+      new THREE.Vector3(-hw, -hh, 0),
+      new THREE.Vector3(hw, -hh, 0)
+    ];
+    const stageRect = stage.getBoundingClientRect();
+    const canvasRect = canvas.getBoundingClientRect();
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    let behind = false;
+    corners.forEach((corner) => {
+      corner.applyMatrix4(plane.matrixWorld);
+      corner.project(camera);
+      if (corner.z > 1) behind = true;
+      const x = canvasRect.left + (corner.x * 0.5 + 0.5) * canvasRect.width - stageRect.left;
+      const y = canvasRect.top + (-corner.y * 0.5 + 0.5) * canvasRect.height - stageRect.top;
+      minX = Math.min(minX, x);
+      minY = Math.min(minY, y);
+      maxX = Math.max(maxX, x);
+      maxY = Math.max(maxY, y);
+    });
+    if (behind || !Number.isFinite(minX) || maxX - minX < 8 || maxY - minY < 8) {
+      screenOverlay.hidden = true;
+      return;
+    }
+    const width = maxX - minX;
+    const height = maxY - minY;
+    screenOverlay.hidden = false;
+    screenOverlay.style.left = minX + "px";
+    screenOverlay.style.top = minY + "px";
+    screenOverlay.style.width = width + "px";
+    screenOverlay.style.height = height + "px";
+    screenOverlay.style.setProperty("--wl-box-w", width + "px");
+    screenOverlay.style.setProperty("--wl-box-h", height + "px");
+    fitOverlayText();
+  }
+
+  function fitLine(el, minSize) {
+    if (!el || el.hidden) return;
+    el.style.fontSize = "";
+    let size = parseFloat(getComputedStyle(el).fontSize) || minSize;
+    while (el.scrollWidth > el.clientWidth + 0.5 && size > minSize) {
+      size -= 0.25;
+      el.style.fontSize = size + "px";
+    }
+  }
+
+  function fitOverlayText() {
+    if (!screenOverlay || screenOverlay.hidden) return;
+    if (screenIdle && !screenIdle.hidden) fitLine(screenIdle, 8);
+    if (screenSelected && !screenSelected.hidden) {
+      fitLine(screenUrgencyEl, 6);
+      fitName();
+    }
+  }
+
+  function fitName() {
+    const el = screenNameEl;
+    if (!el) return;
+    el.style.fontSize = "";
+    let size = parseFloat(getComputedStyle(el).fontSize) || 8;
+    while ((el.scrollHeight > el.clientHeight + 0.5 || el.scrollWidth > el.clientWidth + 0.5) && size > 4.5) {
+      size -= 0.25;
+      el.style.fontSize = size + "px";
     }
   }
 
@@ -1293,6 +1379,7 @@ async function startScene() {
       }
     }
     applyCamera();
+    syncScreenOverlay();
     if (hoverId && tip && !tip.hidden) {
       placeTip(projectLight(hoverId), false);
     }
@@ -1592,160 +1679,48 @@ function hexToRgba(hex, alpha) {
   return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + alpha + ")";
 }
 
-function wrapCanvasText(ctx, text, maxWidth) {
-  const words = String(text || "").split(/\s+/);
-  const lines = [];
-  let line = "";
-  words.forEach((word) => {
-    const next = line ? line + " " + word : word;
-    if (ctx.measureText(next).width <= maxWidth) line = next;
-    else {
-      if (line) lines.push(line);
-      line = word;
+function paintScreenOverlay(view) {
+  if (!screenOverlay) return;
+  if (view && view.name) {
+    if (screenIdle) screenIdle.hidden = true;
+    if (screenSelected) screenSelected.hidden = false;
+    if (screenIconEl) screenIconEl.innerHTML = symbolSvg(lightById(view.id) || view);
+    if (screenUrgencyEl) {
+      screenUrgencyEl.textContent = view.urgency || "";
+      screenUrgencyEl.setAttribute("data-urgency", view.urgency || "");
     }
-  });
-  if (line) lines.push(line);
-  return lines.slice(0, 3);
+    if (screenNameEl) screenNameEl.textContent = view.name;
+  } else {
+    if (screenIdle) screenIdle.hidden = false;
+    if (screenSelected) screenSelected.hidden = true;
+    if (screenIconEl) screenIconEl.innerHTML = "";
+    if (screenUrgencyEl) {
+      screenUrgencyEl.textContent = "";
+      screenUrgencyEl.removeAttribute("data-urgency");
+    }
+    if (screenNameEl) screenNameEl.textContent = "";
+  }
 }
 
 function makeCenterScreen() {
   const group = new THREE.Group();
   const bezel = new THREE.Mesh(
-    curvedHousing(1.28, 0.78, 0.05, 0.08),
+    curvedHousing(1.56, 0.9, 0.05, 0.08),
     new THREE.MeshStandardMaterial({ color: 0x243140, roughness: 0.32, metalness: 0.55 })
   );
   bezel.position.z = -0.03;
   group.add(bezel);
-  const canvasEl = document.createElement("canvas");
-  canvasEl.width = 1024;
-  canvasEl.height = 576;
-  const tex = new THREE.CanvasTexture(canvasEl);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.generateMipmaps = true;
-  tex.minFilter = THREE.LinearMipmapLinearFilter;
-  tex.magFilter = THREE.LinearFilter;
-  tex.anisotropy = maxAnisotropy;
   const screen = new THREE.Mesh(
-    new THREE.PlaneGeometry(1.12, 0.62),
-    new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })
+    new THREE.PlaneGeometry(1.38, 0.74),
+    new THREE.MeshBasicMaterial({ color: 0x071018, toneMapped: false })
   );
   screen.position.z = 0.05;
   group.add(screen);
-  const ctx = canvasEl.getContext("2d");
-  const urgencyColor = {
-    "STOP DRIVING": "#d97870",
-    "CHECK SOON": "#c9a04e",
-    "BEFORE YOU DRIVE": "#c49a12",
-    "SYSTEM ON": "#6fbf88"
-  };
-  const urgencyFill = {
-    "STOP DRIVING": "rgba(255, 59, 48, 0.22)",
-    "CHECK SOON": "rgba(255, 176, 32, 0.2)",
-    "BEFORE YOU DRIVE": "rgba(245, 184, 0, 0.2)",
-    "SYSTEM ON": "rgba(52, 199, 89, 0.2)"
-  };
-  const screenIcons = {};
-
-  function screenIcon(id) {
-    if (!screenIcons[id]) {
-      const img = new Image();
-      img.src = iconUrl(id);
-      screenIcons[id] = img;
-    }
-    return screenIcons[id];
-  }
-
-  function roundRect(x, y, w, h, r) {
-    const radius = Math.min(r, w / 2, h / 2);
-    ctx.beginPath();
-    ctx.moveTo(x + radius, y);
-    ctx.arcTo(x + w, y, x + w, y + h, radius);
-    ctx.arcTo(x + w, y + h, x, y + h, radius);
-    ctx.arcTo(x, y + h, x, y, radius);
-    ctx.arcTo(x, y, x + w, y, radius);
-    ctx.closePath();
-  }
-
-  function drawIdle() {
-    ctx.fillStyle = "#071018";
-    ctx.fillRect(0, 0, 1024, 576);
-    ctx.strokeStyle = "#609848";
-    ctx.lineWidth = 16;
-    ctx.strokeRect(24, 24, 976, 528);
-    ctx.font = "700 84px Barlow Condensed, Arial, sans-serif";
-    ctx.textAlign = "left";
-    ctx.textBaseline = "alphabetic";
-    const brand = "TRUEFIX";
-    const rest = " AUTO";
-    const brandW = ctx.measureText(brand).width;
-    const restW = ctx.measureText(rest).width;
-    const startX = 512 - (brandW + restW) / 2;
-    ctx.fillStyle = "#dce6f0";
-    ctx.fillText(brand, startX, 312);
-    ctx.fillStyle = "#609848";
-    ctx.fillText(rest, startX + brandW, 312);
-    tex.needsUpdate = true;
-  }
-
-  function drawSelected(view) {
-    ctx.fillStyle = "#071018";
-    ctx.fillRect(0, 0, 1024, 576);
-    ctx.strokeStyle = "#609848";
-    ctx.lineWidth = 16;
-    ctx.strokeRect(24, 24, 976, 528);
-
-    const color = TONES[view.tone] || "#dce6f0";
-    const iconX = 236;
-    const iconY = 296;
-    const glow = ctx.createRadialGradient(iconX, iconY, 16, iconX, iconY, 140);
-    glow.addColorStop(0, hexToRgba(color, 0.38));
-    glow.addColorStop(0.34, hexToRgba(color, 0.16));
-    glow.addColorStop(1, hexToRgba(color, 0));
-    ctx.fillStyle = glow;
-    ctx.beginPath();
-    ctx.arc(iconX, iconY, 140, 0, Math.PI * 2);
-    ctx.fill();
-
-    const img = screenIcon(view.id);
-    if (img.complete && img.naturalWidth) {
-      ctx.drawImage(img, iconX - 136, iconY - 136, 272, 272);
-    } else {
-      img.onload = () => {
-        if (selectedId === view.id) drawSelected(viewFor(selectedId, selectedMode) || view);
-      };
-    }
-
-    const badge = view.urgency || "";
-    ctx.font = "700 48px Barlow Condensed, Arial, sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    const badgeW = Math.max(276, ctx.measureText(badge).width + 60);
-    const badgeH = 72;
-    const badgeX = 428;
-    const badgeY = 144;
-    roundRect(badgeX, badgeY, badgeW, badgeH, 36);
-    ctx.fillStyle = urgencyFill[badge] || "rgba(245, 184, 0, 0.2)";
-    ctx.fill();
-    ctx.fillStyle = urgencyColor[badge] || "#c49a12";
-    ctx.fillText(badge, badgeX + badgeW / 2, badgeY + badgeH / 2 + 2);
-
-    ctx.fillStyle = "#dce6f0";
-    ctx.font = "700 68px Barlow Condensed, Arial, sans-serif";
-    ctx.textAlign = "left";
-    ctx.textBaseline = "alphabetic";
-    const lines = wrapCanvasText(ctx, view.name, 536);
-    const nameTop = lines.length > 1 ? 296 : 336;
-    lines.forEach((line, index) => {
-      ctx.fillText(line, 428, nameTop + index * 72);
-    });
-    tex.needsUpdate = true;
-  }
-
+  group.userData.plane = screen;
   group.userData.setLabel = function (view) {
-    if (view && view.name) drawSelected(view);
-    else drawIdle();
+    paintScreenOverlay(view);
   };
-  drawIdle();
+  paintScreenOverlay(null);
   return group;
 }
 
