@@ -167,6 +167,37 @@
     animation: none;
   }
 }
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  /* Animating box-shadow on this button composites poorly with the holiday
+     marquee on iPhone WebKit. Keep the resting glow and pulse a cheaper layer. */
+  .tfa-drive-launch {
+    animation: none;
+  }
+  .tfa-drive-launch::after {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border-radius: 18px;
+    pointer-events: none;
+    z-index: -1;
+    box-shadow:
+      0 0 9.6px 2.4px rgba(245, 184, 0, 0.8),
+      0 0 20.8px 6.4px rgba(245, 184, 0, 0.70),
+      0 0 36.8px 11.2px rgba(245, 184, 0, 0.50);
+    opacity: 0.45;
+    animation: tfa-drive-launch-glow-soft 3.2s ease-in-out infinite;
+  }
+  @keyframes tfa-drive-launch-glow-soft {
+    0%, 100% { opacity: 0.28; }
+    50% { opacity: 0.88; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tfa-drive-launch::after {
+    animation: none;
+    opacity: 0;
+  }
+}
 .tfa-drive-panel {
   position: absolute;
   left: 0;
