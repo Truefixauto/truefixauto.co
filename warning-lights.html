@@ -8,13 +8,12 @@ layout: null
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="robots" content="noindex, nofollow">
 <title>Dashboard warning lights | TrueFix Auto</title>
-<meta name="description" content="Tap a dashboard warning light for a short next step. This review draft is from TrueFix Auto in Colorado Springs.">
+<meta name="description" content="Tap a warning light on a 3D instrument cluster for a short next step from TrueFix Auto in Colorado Springs.">
 <link rel="canonical" href="https://truefixauto.co/warning-lights.html">
 <meta property="og:url" content="https://truefixauto.co/warning-lights.html">
 <meta property="og:title" content="Dashboard warning lights | TrueFix Auto">
-<meta property="og:description" content="Tap a dashboard warning light for a short next step. This review draft is from TrueFix Auto in Colorado Springs.">
+<meta property="og:description" content="Tap a warning light on a 3D instrument cluster for a short next step from TrueFix Auto in Colorado Springs.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TrueFix Auto">
 <meta property="og:image" content="https://truefixauto.co/img/shop-exterior.jpg">
@@ -22,7 +21,7 @@ layout: null
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dashboard warning lights | TrueFix Auto">
-<meta name="twitter:description" content="Tap a dashboard warning light for a short next step. This review draft is from TrueFix Auto in Colorado Springs.">
+<meta name="twitter:description" content="Tap a warning light on a 3D instrument cluster for a short next step from TrueFix Auto in Colorado Springs.">
 <meta name="twitter:image" content="https://truefixauto.co/img/shop-exterior.jpg">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -34,212 +33,295 @@ layout: null
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="js/warning-lights.js">
 <link rel="stylesheet" href="css/site.css?v=46">
 <style>
-html, body { background: #121a22; }
-#tfa-lights { background: #121a22; color: #fff; }
-#tfa-lights .hero.short {
-  min-height: 0;
-  background: #121a22;
-  background-image: none;
+html, body { background: #0b0e13; }
+#tfa-lights { background: #0b0e13; color: #fff; }
+#tfa-lights .tfa-drive { display: none !important; }
+#tfa-lights .hero.short { min-height: 0; background: #0b0e13; background-image: none; }
+#tfa-lights .hero.short .hero-inner { padding: 10px 0 4px; }
+#tfa-lights .hero h1, #tfa-lights .hero p, #tfa-lights .hero .eyebrow { color: #fff; }
+#tfa-lights .hero .eyebrow { color: #609848; }
+#tfa-lights .hero h1 { font-size: clamp(28px, 4.4vw, 40px); margin: 0 0 6px; }
+#tfa-lights .hero p { max-width: 42rem; margin: 0; font-size: 16px; line-height: 1.35; }
+#tfa-lights .nav .wrap > .sat-cel {
+  width: auto; height: auto; min-height: 44px; padding: 6px 2px;
+  display: flex; align-items: center; justify-content: center;
 }
-#tfa-lights .hero.short .hero-inner { padding: 22px 0 8px; }
-#tfa-lights .hero h1,
-#tfa-lights .hero p,
-#tfa-lights .hero .eyebrow { color: #fff; }
-#tfa-lights .hero .eyebrow { color: #F5B800; }
-#tfa-lights .hero p { max-width: 38rem; }
-#tfa-lights .lights-band {
-  background: #121a22;
-  padding: 12px 0 120px;
-}
-#tfa-lights .lights-wrap {
-  width: min(920px, calc(100% - 28px));
-  margin: 0 auto;
-}
-#tfa-lights .dash {
-  position: relative;
-  background: #0c141c;
-  border: 3px solid #F5B800;
-  border-radius: 28px;
-  padding: 18px 14px 16px;
-  box-shadow: 0 0 3px rgba(245, 184, 0, 0.55), 0 16px 32px rgba(0, 0, 0, 0.35);
-}
-#tfa-lights .dash-gauges {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin: 0 auto 8px;
-  max-width: 520px;
-}
-#tfa-lights .dash-gauge {
-  display: block;
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 0 3px rgba(245, 184, 0, 0.55));
-}
-#tfa-lights .dash-brand {
-  margin: 0 0 12px;
-  text-align: center;
-  color: #fff;
-  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  font-size: 13px;
-}
-#tfa-lights .dash-lights {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-#tfa-lights .dash-light {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  background: transparent;
-  border: 0;
-  color: #fff;
-  cursor: pointer;
-}
-#tfa-lights .dash-symbol {
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  border: 2px solid #F5B800;
-  border-radius: 16px;
-  background: #121a22;
-  filter: drop-shadow(0 0 3px rgba(245, 184, 0, 0.55));
-}
-#tfa-lights .dash-symbol svg {
-  width: 38px;
-  height: 38px;
-  display: block;
-  overflow: visible;
-}
-#tfa-lights .dash-label {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 100%;
-  padding: 6px 8px;
-  border: 2px solid #F5B800;
-  border-radius: 10px;
-  color: #fff;
-  background: #121a22;
-  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
-  font-weight: 700;
-  font-size: 13px;
-  line-height: 1.15;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  text-align: center;
-  filter: drop-shadow(0 0 3px rgba(245, 184, 0, 0.55));
-}
-#tfa-lights .dash-light.is-on .dash-symbol,
-#tfa-lights .dash-light.is-on .dash-label {
-  background: #1b2833;
-  box-shadow: 0 0 10px rgba(245, 184, 0, 0.7);
-}
-#tfa-lights .dash-hint {
-  margin: 16px 0 0;
-  text-align: center;
-  color: #fff;
-  font-size: 16px;
-}
-#tfa-lights .dash-result {
-  margin-top: 16px;
-  padding: 16px 14px 14px;
-  background: #121a22;
-  border: 3px solid #F5B800;
-  border-radius: 18px;
-  box-shadow: 0 0 3px rgba(245, 184, 0, 0.55);
-}
-#tfa-lights .dash-result[hidden],
-#tfa-lights .dash-answer[hidden],
-#tfa-lights .dash-hint[hidden] { display: none !important; }
-#tfa-lights .dash-result h2 {
-  margin: 0 0 8px;
-  color: #fff;
-  font-size: clamp(26px, 4vw, 36px);
-  line-height: 1.05;
-  text-transform: uppercase;
-}
-#tfa-lights .dash-result p {
-  margin: 0;
-  color: #fff;
-  font-size: 17px;
-  line-height: 1.4;
-}
-#tfa-lights .dash-actions { margin-top: 14px; }
-#tfa-lights .dash-actions .btns { gap: 10px; }
-#tfa-lights .dash-actions .btn {
-  min-height: 48px;
-  min-width: 120px;
-}
-#tfa-lights .dash-actions .btn-call {
-  color: #fff;
-  border-color: #F5B800;
-  background: transparent;
-}
-#tfa-lights .dash-note {
-  margin: 10px 0 0;
-  color: #F3EBDD;
-  font-size: 14px;
-}
-#tfa-lights :focus-visible {
-  outline: 3px solid #F5B800;
-  outline-offset: 3px;
-}
-#tfa-lights .lights-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+#tfa-lights .sat-cel .sat-cel-svg { display: none !important; }
+#tfa-lights .sat-cel .sat-cel-txt {
+  position: static; inset: auto; display: block; color: #fff;
+  font-size: 13px; line-height: 1.2; letter-spacing: 0.02em; text-transform: none;
   white-space: nowrap;
-  border: 0;
 }
-@media (max-width: 640px) {
-  #tfa-lights .dash { padding: 14px 10px 12px; border-radius: 22px; }
-  #tfa-lights .dash-gauges { max-width: 280px; }
-  #tfa-lights .dash-symbol { width: 56px; height: 56px; }
-  #tfa-lights .dash-symbol svg { width: 32px; height: 32px; }
-  #tfa-lights .dash-label { font-size: 12px; padding: 6px 5px; }
-  #tfa-lights .dash-lights { gap: 14px 8px; }
-  #tfa-lights .lights-band { padding-bottom: 132px; }
+#tfa-lights .wl-band { background: #0b0e13; padding: 4px 0 72px; }
+#tfa-lights .wl-wrap { width: min(1180px, calc(100% - 24px)); margin: 0 auto; }
+#tfa-lights .wl-layout { display: grid; gap: 14px; }
+#tfa-lights .wl-stage-card {
+  position: relative;
+  background: #07090d;
+  border: 1px solid rgba(96, 152, 72, 0.55);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
 }
-@media (min-width: 800px) {
-  #tfa-lights .dash {
-    display: grid;
-    grid-template-columns: 168px minmax(0, 1fr) 168px;
-    grid-template-areas:
-      "left brand right"
-      "left lights right"
-      "left hint right";
-    align-items: center;
-    column-gap: 18px;
-    padding: 22px 20px 18px;
+#tfa-lights .wl-stage { position: relative; width: 100%; height: 380px; background: #07090d; touch-action: pan-y; }
+#tfa-lights #wl-canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+#tfa-lights .wl-hitlayer { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+#tfa-lights .wl-hit {
+  position: absolute; transform: translate(-50%, -50%);
+  width: 36px; height: 36px; padding: 0; margin: 0;
+  border: 0; border-radius: 8px; background: transparent;
+  pointer-events: none;
+}
+#tfa-lights .wl-hit:focus-visible { outline: 3px solid #609848; outline-offset: 1px; }
+#tfa-lights #wl-canvas:active { cursor: grabbing; }
+#tfa-lights .wl-stage:not(.is-ready)::after {
+  content: "Loading the cluster";
+  position: absolute; inset: 0; display: grid; place-items: center;
+  color: #fff; font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+#tfa-lights .wl-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
+#tfa-lights .wl-reset {
+  flex: none; margin-left: auto; min-height: 44px; padding: 10px 14px;
+  border: 2px solid #F5B800; border-radius: 999px; background: #12181f; color: #fff;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+}
+#tfa-lights .wl-reset[hidden] { display: none !important; }
+#tfa-lights .wl-top-search { display: none; margin-top: 10px; }
+#tfa-lights .wl-top-search input,
+#tfa-lights #wl-search {
+  width: 100%; min-height: 44px; padding: 8px 12px;
+  border: 1px solid rgba(96, 152, 72, 0.45); border-radius: 10px;
+  background: #12181f; color: #fff; font: inherit;
+}
+#tfa-lights .wl-search-help { margin: 6px 0 0; color: #F3EBDD; font-size: 14px; line-height: 1.35; }
+#tfa-lights .wl-matches { display: grid; gap: 6px; margin-top: 8px; }
+#tfa-lights .wl-matches[hidden] { display: none !important; }
+#tfa-lights .wl-match {
+  display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; align-items: center;
+  width: 100%; min-height: 48px; padding: 8px 10px; text-align: left;
+  border: 1px solid rgba(255,255,255,0.12); border-radius: 12px;
+  background: #12181f; color: #fff; cursor: pointer;
+}
+#tfa-lights .wl-match img { width: 36px; height: 36px; object-fit: contain; }
+#tfa-lights .wl-match strong { display: block; font-size: 15px; }
+#tfa-lights .wl-match span { color: #F3EBDD; font-size: 13px; }
+#tfa-lights .wl-hint { margin: 0; color: #F3EBDD; font-size: 15px; line-height: 1.35; }
+#tfa-lights .wl-panel {
+  background: #141a22; border: 1px solid rgba(96, 152, 72, 0.42); border-top: 3px solid #3F7A32; border-radius: 18px;
+  padding: 14px 16px;
+}
+#tfa-lights .wl-panel h2 { margin: 0 0 6px; color: #fff; font-size: clamp(24px, 3.4vw, 32px); line-height: 1.05; text-transform: uppercase; }
+#tfa-lights .wl-panel p { margin: 0; color: #fff; font-size: 16px; line-height: 1.4; }
+#tfa-lights .wl-detail-head { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: center; margin-bottom: 10px; }
+#tfa-lights .wl-detail-head img { width: 56px; height: 56px; object-fit: contain; background: #07090d; border-radius: 12px; }
+#tfa-lights .wl-badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0; }
+#tfa-lights .wl-urgency, #tfa-lights .wl-card-urgency {
+  display: inline-block; padding: 3px 8px; border-radius: 999px;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-weight: 700; letter-spacing: 0.04em; font-size: 12px; text-transform: uppercase;
+}
+#tfa-lights .wl-urgency[data-urgency="STOP DRIVING"], #tfa-lights .wl-card-urgency[data-urgency="STOP DRIVING"] { background: rgba(255, 59, 48, 0.18); color: #ff8a80; }
+#tfa-lights .wl-urgency[data-urgency="CHECK SOON"], #tfa-lights .wl-card-urgency[data-urgency="CHECK SOON"] { background: rgba(255, 176, 32, 0.16); color: #ffcc66; }
+#tfa-lights .wl-urgency[data-urgency="BEFORE YOU DRIVE"], #tfa-lights .wl-card-urgency[data-urgency="BEFORE YOU DRIVE"] { background: rgba(245, 184, 0, 0.16); color: #F5B800; }
+#tfa-lights .wl-urgency[data-urgency="SYSTEM ON"], #tfa-lights .wl-card-urgency[data-urgency="SYSTEM ON"] { background: rgba(52, 199, 89, 0.16); color: #8ee0a8; }
+#tfa-lights .wl-color { color: #F3EBDD; font-size: 14px; }
+#tfa-lights .wl-mode-box { margin: 12px 0; }
+#tfa-lights .wl-mode-box[hidden] { display: none !important; }
+#tfa-lights .wl-mode-box p { margin: 0 0 8px; font-weight: 700; }
+#tfa-lights .wl-mode-toggle { display: flex; flex-wrap: wrap; gap: 8px; }
+#tfa-lights .wl-mode-btn {
+  min-height: 40px; padding: 8px 12px; border: 1px solid rgba(245, 184, 0, 0.45);
+  border-radius: 999px; background: #12181f; color: #fff; cursor: pointer;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+}
+#tfa-lights .wl-mode-btn.is-on { background: #F5B800; color: #111; border-color: #F5B800; }
+#tfa-lights .wl-marks { color: #F5B800; font-weight: 700; }
+#tfa-lights .wl-urgency-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+#tfa-lights .wl-drive {
+  margin: 12px 0; padding: 10px 12px; border-left: 4px solid #F5B800;
+  background: #10161e; border-radius: 0 10px 10px 0;
+}
+#tfa-lights .wl-drive[data-tone="red"] { border-left-color: #ff3b30; }
+#tfa-lights .wl-drive[data-tone="amber"] { border-left-color: #ffb020; }
+#tfa-lights .wl-drive[data-tone="green"] { border-left-color: #34c759; }
+#tfa-lights .wl-drive[data-tone="blue"] { border-left-color: #4da3ff; }
+#tfa-lights .wl-panel h3 { margin: 12px 0 6px; color: #fff; font-size: 18px; text-transform: uppercase; }
+#tfa-lights .wl-panel h3.wl-next { color: #609848; }
+#tfa-lights .wl-panel ol, #tfa-lights .wl-panel ul { margin: 0; padding-left: 1.2rem; color: #fff; }
+#tfa-lights .wl-panel li { margin: 0 0 4px; line-height: 1.35; }
+#tfa-lights .wl-panel ol#wl-steps li::marker { color: #609848; font-weight: 700; }
+#tfa-lights .wl-service { margin: 10px 0 0; }
+#tfa-lights .wl-service a { color: #609848; }
+#tfa-lights .wl-copy-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+#tfa-lights .wl-copy-btn {
+  min-height: 40px; padding: 8px 12px; border: 1px solid rgba(245, 184, 0, 0.45);
+  border-radius: 999px; background: #12181f; color: #fff; cursor: pointer;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+}
+#tfa-lights .wl-copy-btn.is-copied {
+  background: #3F7A32; border-color: #3F7A32; color: #fff;
+}
+#tfa-lights .wl-copy-status { display: none !important; }
+#tfa-lights .wl-actions { margin-top: 12px; }
+#tfa-lights .wl-actions .btn { min-height: 48px; min-width: 120px; }
+#tfa-lights .wl-actions .btn-book {
+  background: #3F7A32; color: #fff; border: 2px solid #3F7A32;
+}
+#tfa-lights .wl-actions .btn-book:hover { background: #2F5D26; border-color: #2F5D26; }
+#tfa-lights .wl-actions .btn-call { color: #fff; border-color: #609848; background: transparent; }
+#tfa-lights .wl-panel[data-urgency="STOP DRIVING"] .btn-call {
+  background: #fff; color: #111; border-color: #fff; font-weight: 700;
+}
+#tfa-lights .wl-note { margin: 10px 0 0; color: #F3EBDD; font-size: 14px; }
+#tfa-lights .wl-sheet-bar { display: none; }
+#tfa-lights .wl-close {
+  display: none; margin: 0 0 10px auto; min-height: 40px; padding: 8px 12px;
+  border: 1px solid rgba(255,255,255,0.2); border-radius: 999px;
+  background: #12181f; color: #fff; cursor: pointer;
+}
+#tfa-lights .wl-panel, #tfa-lights .wl-library, #tfa-lights .wl-filter, #tfa-lights .wl-card {
+  scroll-margin-top: 180px;
+  scroll-margin-bottom: 120px;
+}
+#tfa-lights .wl-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+#tfa-lights .wl-quick button {
+  min-height: 40px; padding: 8px 12px; border: 1px solid rgba(96, 152, 72, 0.55);
+  border-radius: 999px; background: #12181f; color: #fff; cursor: pointer;
+}
+#tfa-lights .wl-quick button:hover { border-color: #609848; }
+#tfa-lights .wl-tip {
+  position: absolute; z-index: 3; transform: translate(-50%, -120%);
+  padding: 6px 10px; border-radius: 999px; background: #11161d; color: #fff;
+  border: 1px solid rgba(255,255,255,0.16); font-size: 13px; white-space: nowrap;
+  pointer-events: none;
+}
+#tfa-lights .wl-tip[hidden] { display: none !important; }
+#tfa-lights .wl-library { margin-top: 16px; scroll-margin-top: 120px; }
+#tfa-lights .wl-library-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+#tfa-lights .wl-library h2 { margin: 0; color: #fff; font-size: clamp(26px, 4vw, 36px); text-transform: uppercase; }
+#tfa-lights .wl-count { margin: 0; color: #F3EBDD; }
+#tfa-lights .wl-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+#tfa-lights .wl-filter {
+  min-height: 40px; padding: 8px 12px; border: 1px solid rgba(245, 184, 0, 0.45);
+  border-radius: 999px; background: #12181f; color: #fff;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer;
+}
+#tfa-lights .wl-filter[data-filter="all"].is-on,
+#tfa-lights .wl-filter[data-urgency-filter="all"].is-on { background: #3F7A32; color: #fff; border-color: #3F7A32; }
+#tfa-lights .wl-filter[data-filter="red"].is-on { background: #ff3b30; color: #fff; border-color: #ff3b30; }
+#tfa-lights .wl-filter[data-filter="amber"].is-on { background: #ffb020; color: #111; border-color: #ffb020; }
+#tfa-lights .wl-filter[data-filter="green"].is-on { background: #34c759; color: #111; border-color: #34c759; }
+#tfa-lights .wl-filter[data-filter="blue"].is-on { background: #4da3ff; color: #111; border-color: #4da3ff; }
+#tfa-lights .wl-filter[data-urgency-filter="STOP DRIVING"].is-on { background: #ff3b30; color: #fff; border-color: #ff3b30; }
+#tfa-lights .wl-filter[data-urgency-filter="CHECK SOON"].is-on { background: #ffb020; color: #111; border-color: #ffb020; }
+#tfa-lights .wl-filter[data-urgency-filter="BEFORE YOU DRIVE"].is-on { background: #F5B800; color: #111; border-color: #F5B800; }
+#tfa-lights .wl-filter[data-urgency-filter="SYSTEM ON"].is-on { background: #34c759; color: #111; border-color: #34c759; }
+#tfa-lights .wl-top-search input:focus,
+#tfa-lights #wl-search:focus {
+  outline: none; border-color: #609848; box-shadow: 0 0 0 3px rgba(96, 152, 72, 0.45);
+}
+#tfa-lights .wl-cards { display: grid; grid-template-columns: 1fr; gap: 10px; }
+#tfa-lights .wl-empty {
+  margin-top: 12px; padding: 16px; border: 1px solid rgba(96, 152, 72, 0.45);
+  border-radius: 16px; background: #12181f;
+}
+#tfa-lights .wl-empty[hidden] { display: none !important; }
+#tfa-lights .wl-empty p { margin: 0 0 10px; color: #F3EBDD; }
+#tfa-lights .wl-empty-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#tfa-lights .wl-empty button {
+  min-height: 44px; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  border: 1px solid #3F7A32; background: #3F7A32; color: #fff;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+}
+#tfa-lights .wl-empty button.wl-empty-secondary {
+  background: transparent; color: #fff; border-color: #609848;
+}
+#tfa-lights .wl-card {
+  display: grid; grid-template-columns: 48px minmax(0, 1fr); grid-template-rows: auto auto auto;
+  column-gap: 10px; row-gap: 4px; align-items: start; text-align: left;
+  min-height: 132px; padding: 12px; border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px; background: #12181f; color: #fff; cursor: pointer;
+}
+#tfa-lights .wl-card:hover, #tfa-lights .wl-match:hover { border-color: rgba(245, 184, 0, 0.7); background: #18202a; }
+#tfa-lights .wl-card img { grid-row: 1 / span 2; width: 48px; height: 48px; object-fit: contain; background: #07090d; border-radius: 10px; }
+#tfa-lights .wl-card-name {
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; font-size: 17px; line-height: 1.1;
+}
+#tfa-lights .wl-card-copy { color: #F3EBDD; font-size: 13px; line-height: 1.3; }
+#tfa-lights .wl-card-foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px; }
+#tfa-lights .wl-card.is-on { border-color: #0b0e13; box-shadow: 0 0 0 2px #f4f7fb, inset 0 0 0 1px #0b0e13; background: #18202a; }
+#tfa-lights .wl-card[hidden] { display: none !important; }
+#tfa-lights :focus-visible { outline: 3px solid #609848; outline-offset: 3px; }
+#tfa-lights .wl-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+#tfa-lights .wl-sheet-back { display: none; }
+@media (max-width: 767px) {
+  #tfa-lights .nav-actions { display: none !important; }
+  #tfa-lights .nav .wrap { padding-bottom: 0; }
+  #tfa-lights .wl-hit { width: 44px; height: 44px; }
+}
+@media (max-width: 979px) {
+  #tfa-lights .wl-band { padding-bottom: 200px; }
+  #tfa-lights .wl-stage { height: 220px; }
+  #tfa-lights .hero.short .hero-inner { padding-top: 8px; padding-bottom: 2px; }
+  #tfa-lights .hero h1 { font-size: 24px; margin-bottom: 4px; }
+  #tfa-lights .hero p { font-size: 15px; }
+  #tfa-lights .wl-top-search { display: block; }
+  #tfa-lights .wl-library #wl-search-wrap { display: none; }
+  #tfa-lights .wl-idle { display: none !important; }
+  #tfa-lights .wl-side { margin-bottom: 12px; }
+  #tfa-lights .wl-panel { padding: 12px; scroll-margin-bottom: 120px; }
+  #tfa-lights .wl-library { padding-bottom: 180px; }
+  #tfa-lights .wl-urgency-tools {
+    display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px;
+    overflow: visible;
   }
-  #tfa-lights .dash-gauges { display: contents; }
-  #tfa-lights .dash-gauge-left { grid-area: left; }
-  #tfa-lights .dash-gauge-right { grid-area: right; }
-  #tfa-lights .dash-brand { grid-area: brand; margin: 0 0 8px; }
-  #tfa-lights .dash-lights { grid-area: lights; }
-  #tfa-lights .dash-hint { grid-area: hint; }
-  #tfa-lights .dash-symbol { width: 72px; height: 72px; }
-  #tfa-lights .dash-symbol svg { width: 42px; height: 42px; }
-  #tfa-lights .dash-label { font-size: 15px; }
+  #tfa-lights .wl-urgency-tools .wl-filter {
+    flex: none; min-height: 36px; padding: 6px 10px; font-size: 12px;
+  }
+  #tfa-lights .wl-sheet-bar { display: flex; justify-content: flex-end; }
+  #tfa-lights .wl-close { display: inline-flex; }
+  #tfa-lights .wl-panel.is-sheet .wl-sheet-bar {
+    position: sticky; top: 0; z-index: 5;
+    width: calc(100% + 24px);
+    margin: 0 -12px 10px; padding: 10px 12px;
+    background: #141a22;
+    border-top: 3px solid #3F7A32;
+    border-bottom: 1px solid rgba(96, 152, 72, 0.42);
+  }
+  #tfa-lights .wl-panel.is-sheet .wl-close { margin: 0; }
+  #tfa-lights .wl-sheet-back.is-on {
+    display: block; position: fixed; inset: 0; z-index: 44;
+    background: rgba(0,0,0,0.55);
+  }
+  #tfa-lights .wl-panel.is-sheet {
+    position: fixed; left: 0; right: 0; bottom: 68px; z-index: 45;
+    max-height: calc(100dvh - 300px); overflow: auto;
+    border-radius: 18px 18px 0 0; border-top: 0; padding-top: 0; padding-bottom: 24px;
+  }
+}
+@media (min-width: 700px) and (max-width: 979px) {
+  #tfa-lights .wl-cards { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 980px) {
+  #tfa-lights .wl-layout { grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.75fr); align-items: start; }
+  #tfa-lights .wl-stage { height: 352px; }
+  #tfa-lights .wl-side { position: sticky; top: 88px; }
+  #tfa-lights .wl-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #tfa-lights .wl-card { min-height: 168px; }
+  #tfa-lights .wl-sheet-bar, #tfa-lights .wl-close { display: none !important; }
 }
 </style>
 </head>
@@ -250,143 +332,135 @@ html, body { background: #121a22; }
 <main id="content">
 <header class="hero short">
   <div class="hero-inner">
-    <p class="eyebrow">Rough draft for review</p>
+    <p class="eyebrow">TrueFix Auto</p>
     <h1>Dashboard warning lights</h1>
-    <p>Tap a light on the dash. You get the name, a short next step, then Book or Call.</p>
+    <p>Tap a light to see what it means and what to do next.</p>
+    <div class="wl-top-search">
+      <label class="wl-sr" for="wl-search-top">Search warning lights</label>
+      <input id="wl-search-top" type="search" placeholder="Search warning lights" autocomplete="off">
+      <p class="wl-search-help">Try oil can, TPMS, or skidding car</p>
+      <div class="wl-matches" id="wl-matches-top" hidden></div>
+    </div>
   </div>
 </header>
-<section class="lights-band" aria-labelledby="lights-heading">
-  <div class="lights-wrap">
-    <h2 class="lights-sr" id="lights-heading">Tap a warning light</h2>
-    <div class="dash" id="dash">
-      <div class="dash-gauges" aria-hidden="true">
-        <svg class="dash-gauge dash-gauge-left" viewBox="0 0 160 160" focusable="false">
-          <circle cx="80" cy="80" r="70" fill="#101820" stroke="#F5B800" stroke-width="5"/>
-          <circle cx="80" cy="80" r="54" fill="none" stroke="#F5B800" stroke-width="2" opacity="0.7"/>
-          <path d="M80 22 V34 M118 42 L110 50 M138 80 H126 M118 118 L110 110 M80 138 V126 M42 118 L50 110 M22 80 H34 M42 42 L50 50" fill="none" stroke="#F5B800" stroke-width="3" stroke-linecap="round"/>
-          <path d="M80 80 L112 52" fill="none" stroke="#F5B800" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="80" cy="80" r="6" fill="#F5B800"/>
-          <text x="80" y="118" text-anchor="middle" fill="#fff" font-family="Barlow Condensed, sans-serif" font-size="14" font-weight="700">MPH</text>
-        </svg>
-        <svg class="dash-gauge dash-gauge-right" viewBox="0 0 160 160" focusable="false">
-          <circle cx="80" cy="80" r="70" fill="#101820" stroke="#F5B800" stroke-width="5"/>
-          <circle cx="80" cy="80" r="54" fill="none" stroke="#F5B800" stroke-width="2" opacity="0.7"/>
-          <path d="M80 22 V34 M118 42 L110 50 M138 80 H126 M118 118 L110 110 M80 138 V126 M42 118 L50 110 M22 80 H34 M42 42 L50 50" fill="none" stroke="#F5B800" stroke-width="3" stroke-linecap="round"/>
-          <path d="M80 80 L48 54" fill="none" stroke="#F5B800" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="80" cy="80" r="6" fill="#F5B800"/>
-          <text x="80" y="118" text-anchor="middle" fill="#fff" font-family="Barlow Condensed, sans-serif" font-size="14" font-weight="700">RPM</text>
-        </svg>
-      </div>
-      <p class="dash-brand">TrueFix Auto</p>
-      <div class="dash-lights" role="group" aria-label="Warning lights">
-        <button class="dash-light" type="button" data-light="cel" aria-pressed="false" aria-label="Check engine light">
-          <span class="dash-symbol" aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="none" stroke="#F5B800" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
-              <path d="M6 20 V32"/>
-              <path d="M6 26 H12"/>
-              <path d="M20 8 H32"/>
-              <path d="M26 8 V14"/>
-              <path d="M12 16 Q12 14 14 14 H36 Q38 14 38 16 V24 H43 L45 27 V36 L43 38 H38 V41 Q38 43 36 43 H26 V39 H23 V43 H12 L8 38 H6 Q4 38 4 36 V20 Q4 18 6 18"/>
-            </svg>
-          </span>
-          <span class="dash-label">Check engine</span>
-        </button>
-        <button class="dash-light" type="button" data-light="oil" aria-pressed="false" aria-label="Oil pressure light">
-          <span class="dash-symbol" aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="none" stroke="#F5B800" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
-              <path d="M8 22 H28 L34 16 H40 V22"/>
-              <path d="M8 22 V34 H30 L34 30 H40 V22"/>
-              <path d="M14 22 V18 H22 V22"/>
-              <path d="M40 28 Q44 32 40 36 Q36 32 40 28"/>
-            </svg>
-          </span>
-          <span class="dash-label">Oil pressure</span>
-        </button>
-        <button class="dash-light" type="button" data-light="battery" aria-pressed="false" aria-label="Battery or charging light">
-          <span class="dash-symbol" aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="none" stroke="#F5B800" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
-              <rect x="8" y="16" width="32" height="20" rx="2"/>
-              <path d="M16 16 V12 H20 V16"/>
-              <path d="M28 16 V12 H32 V16"/>
-              <path d="M15 26 H21"/>
-              <path d="M18 23 V29"/>
-              <path d="M27 26 H33"/>
-            </svg>
-          </span>
-          <span class="dash-label">Battery</span>
-        </button>
-        <button class="dash-light" type="button" data-light="temp" aria-pressed="false" aria-label="Engine temperature light">
-          <span class="dash-symbol" aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="none" stroke="#F5B800" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
-              <path d="M21 8 H27 V27 A7 7 0 1 1 21 27 Z"/>
-              <path d="M24 16 V32"/>
-              <circle cx="24" cy="34" r="3.2" fill="#F5B800" stroke="none"/>
-              <path d="M8 42 Q12 38 16 42 Q20 46 24 42 Q28 38 32 42 Q36 46 40 42"/>
-            </svg>
-          </span>
-          <span class="dash-label">Temperature</span>
-        </button>
-        <button class="dash-light" type="button" data-light="brake" aria-pressed="false" aria-label="Brake system light">
-          <span class="dash-symbol" aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="none" stroke="#F5B800" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
-              <circle cx="24" cy="24" r="8"/>
-              <path d="M12 16 Q8 24 12 32"/>
-              <path d="M36 16 Q40 24 36 32"/>
-              <path d="M24 20 V25"/>
-              <path d="M24 29 V30"/>
-            </svg>
-          </span>
-          <span class="dash-label">Brakes</span>
-        </button>
-        <button class="dash-light" type="button" data-light="tire" aria-pressed="false" aria-label="Tire pressure light">
-          <span class="dash-symbol" aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="none" stroke="#F5B800" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
-              <path d="M14 34 Q10 24 14 14 Q24 8 34 14 Q38 24 34 34"/>
-              <path d="M18 32 Q16 24 18 16"/>
-              <path d="M30 32 Q32 24 30 16"/>
-              <path d="M24 18 V25"/>
-              <path d="M24 29 V30"/>
-            </svg>
-          </span>
-          <span class="dash-label">Tire pressure</span>
-        </button>
-      </div>
-      <p class="dash-hint" id="dash-hint">Tap a yellow light.</p>
-    </div>
-    <div class="dash-result" id="dash-result" hidden>
-      <div class="dash-answer" id="answer-cel" hidden>
-        <h2>Check engine light</h2>
-        <p>A steady check engine light means the engine computer stored a fault, so have it checked soon. If it is flashing, pull over when you can do it safely.</p>
-      </div>
-      <div class="dash-answer" id="answer-oil" hidden>
-        <h2>Oil pressure light</h2>
-        <p>This light means oil pressure is too low to protect the engine. Pull over when you can do it safely and turn the engine off.</p>
-      </div>
-      <div class="dash-answer" id="answer-battery" hidden>
-        <h2>Battery or charging light</h2>
-        <p>This light means the charging system is not keeping the battery charged. Have it checked soon, and call us if the lights dim or the car stalls.</p>
-      </div>
-      <div class="dash-answer" id="answer-temp" hidden>
-        <h2>Engine temperature light</h2>
-        <p>This light means the engine is running too hot. Pull over when you can do it safely, turn the engine off, and let it cool.</p>
-      </div>
-      <div class="dash-answer" id="answer-brake" hidden>
-        <h2>Brake system light</h2>
-        <p>This light can mean the parking brake is on, or the brake system needs a check. If the pedal feels soft or the car is hard to stop, pull over when you can do it safely.</p>
-      </div>
-      <div class="dash-answer" id="answer-tire" hidden>
-        <h2>Tire pressure light</h2>
-        <p>This light means one or more tires may be low on air. Check the pressure when you can stop safely, and have a tire that keeps losing air checked.</p>
-      </div>
-      <div class="dash-actions">
-        <div class="btns">
-          <button class="btn btn-book" type="button" aria-label="Book a shop visit" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Book</button>
-          <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}" aria-label="Call {{ site.data.business.phone_display }}">Call</a>
+<section class="wl-band" aria-labelledby="wl-heading">
+  <div class="wl-wrap">
+    <h2 class="wl-sr" id="wl-heading">Tap a warning light</h2>
+    <div class="wl-layout">
+      <div class="wl-main">
+        <div class="wl-stage-card">
+          <div class="wl-stage" id="wl-stage">
+            <canvas id="wl-canvas" aria-hidden="true"></canvas>
+            <div class="wl-hitlayer" id="wl-hitlayer" role="group" aria-label="Dashboard warning light symbols"></div>
+            <div class="wl-tip" id="wl-tip" hidden></div>
+          </div>
         </div>
-        <p class="dash-note">This is a general guide. It does not replace an inspection.</p>
+        <div class="wl-toolbar">
+          <p class="wl-hint" id="wl-hint">Drag to tilt</p>
+          <button class="wl-reset" id="wl-reset" type="button" hidden>Reset view</button>
+        </div>
+        <div class="wl-side-mobile" id="wl-mobile-slot"></div>
+        <div class="wl-library">
+          <div class="wl-library-head">
+            <div>
+              <h2>Browse Dashboard Symbols</h2>
+              <p class="wl-count" id="wl-count">22 lights</p>
+            </div>
+            <div class="wl-tools" id="wl-search-wrap">
+              <label class="wl-sr" for="wl-search">Search warning lights</label>
+              <input id="wl-search" type="search" placeholder="Search warning lights" autocomplete="off">
+              <p class="wl-search-help">Try oil can, TPMS, or skidding car</p>
+              <div class="wl-matches" id="wl-matches" hidden></div>
+            </div>
+            <div class="wl-tools">
+              <button class="wl-filter is-on" type="button" data-filter="all">All</button>
+              <button class="wl-filter" type="button" data-filter="red">Red</button>
+              <button class="wl-filter" type="button" data-filter="amber">Amber</button>
+              <button class="wl-filter" type="button" data-filter="green">Green</button>
+              <button class="wl-filter" type="button" data-filter="blue">Blue</button>
+            </div>
+            <div class="wl-urgency-tools" role="group" aria-label="Filter by driver action">
+              <button class="wl-filter is-on" type="button" data-urgency-filter="all">All</button>
+              <button class="wl-filter" type="button" data-urgency-filter="STOP DRIVING">Stop Driving</button>
+              <button class="wl-filter" type="button" data-urgency-filter="CHECK SOON">Check Soon</button>
+              <button class="wl-filter" type="button" data-urgency-filter="BEFORE YOU DRIVE">Before You Drive</button>
+              <button class="wl-filter" type="button" data-urgency-filter="SYSTEM ON">System On</button>
+            </div>
+          </div>
+          <div class="wl-cards" id="wl-cards"></div>
+          <div class="wl-empty" id="wl-empty" hidden>
+            <p id="wl-empty-msg">No warning lights match this search.</p>
+            <p id="wl-empty-filter" hidden></p>
+            <div class="wl-empty-actions">
+              <button type="button" id="wl-clear-search">Clear search</button>
+              <button type="button" class="wl-empty-secondary" id="wl-show-all" hidden>Show all</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wl-side" id="wl-side">
+        <div class="wl-panel" id="wl-result" hidden>
+          <div class="wl-sheet-bar">
+            <button class="wl-close" id="wl-close" type="button">Close</button>
+          </div>
+          <div class="wl-detail-head">
+            <img id="wl-icon" alt="">
+            <div>
+              <h2 id="wl-title" tabindex="-1"></h2>
+              <p class="wl-badges"><span class="wl-urgency" id="wl-urgency"></span> <span class="wl-color" id="wl-color"></span></p>
+            </div>
+          </div>
+          <div class="wl-mode-box" id="wl-mode-box" hidden>
+            <p>What is the light doing?</p>
+            <div class="wl-mode-toggle" id="wl-mode-toggle" role="radiogroup" aria-label="What is the light doing?"></div>
+          </div>
+          <div class="wl-drive" id="wl-drive-box">
+            <p><strong>Can I keep driving?</strong> <span id="wl-drive"></span></p>
+          </div>
+          <h3 class="wl-next">What to do next</h3>
+          <ol id="wl-steps"></ol>
+          <h3>What this light means</h3>
+          <p id="wl-copy"></p>
+          <h3>Likely causes</h3>
+          <ul id="wl-causes"></ul>
+          <div id="wl-marks-wrap" hidden>
+            <h3>Other markings</h3>
+            <p class="wl-marks" id="wl-marks"></p>
+            <p class="wl-note" id="wl-mark-note"></p>
+          </div>
+          <p class="wl-service" id="wl-service" hidden></p>
+          <p class="wl-note">This is a general guide. It does not replace an inspection.</p>
+          <div class="wl-actions">
+            <div class="btns">
+              <button class="btn btn-book" type="button" aria-label="Schedule service" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:+17198773191'}">Schedule Service</button>
+              <a class="btn btn-call" href="tel:+17198773191" aria-label="Call (719) 877-3191">Call (719) 877-3191</a>
+            </div>
+          </div>
+          <div class="wl-copy-row">
+            <button class="wl-copy-btn" id="wl-copy-link" type="button">Copy link</button>
+            <span class="wl-copy-status" id="wl-copy-status" hidden>Link copied.</span>
+          </div>
+        </div>
+        <div class="wl-panel wl-idle" id="wl-idle">
+          <p>Pick a light on the cluster to see what it means and what to do next.</p>
+          <div class="wl-quick" id="wl-quick">
+            <button type="button" data-quick="cel">Check Engine</button>
+            <button type="button" data-quick="tire">Tire Pressure</button>
+            <button type="button" data-quick="brake">Brake</button>
+            <button type="button" data-quick="oil">Oil Pressure</button>
+            <button type="button" data-quick="battery">Battery</button>
+          </div>
+        </div>
       </div>
     </div>
-    <p class="lights-sr" id="lights-status" aria-live="polite"></p>
+    <div class="wl-sheet-back" id="wl-sheet-back" hidden></div>
+    <div id="wl-fallback" hidden>
+      <p>This browser cannot show the 3D cluster. Use the light cards below.</p>
+    </div>
+    <noscript>
+      <p>Turn on JavaScript to use the 3D cluster. A steady check engine light means have it checked soon. A flashing check engine light, oil pressure light, or engine temperature light means pull over when you can do it safely.</p>
+    </noscript>
+    <p class="wl-sr" id="wl-status" aria-live="polite"></p>
   </div>
 </section>
 </main>
@@ -394,52 +468,11 @@ html, body { background: #121a22; }
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
 <script>
 (function () {
-  var lights = document.querySelectorAll(".dash-light");
-  var hint = document.getElementById("dash-hint");
-  var result = document.getElementById("dash-result");
-  var live = document.getElementById("lights-status");
-  function show(id) {
-    var answers = document.querySelectorAll(".dash-answer");
-    for (var i = 0; i < answers.length; i++) answers[i].hidden = true;
-    for (var n = 0; n < lights.length; n++) {
-      var on = lights[n].getAttribute("data-light") === id;
-      lights[n].classList.toggle("is-on", on);
-      lights[n].setAttribute("aria-pressed", on ? "true" : "false");
-    }
-    if (!id) {
-      if (result) result.hidden = true;
-      if (hint) hint.hidden = false;
-      if (live) live.textContent = "";
-      return;
-    }
-    var answer = document.getElementById("answer-" + id);
-    if (hint) hint.hidden = true;
-    if (result) result.hidden = false;
-    if (answer) answer.hidden = false;
-    if (live && answer) live.textContent = answer.innerText.replace(/\s+/g, " ").trim();
-    if (result) {
-      var nav = document.querySelector(".nav");
-      var holiday = document.getElementById("tfa-holiday");
-      var bar = document.querySelector(".callbar");
-      var navH = nav ? nav.getBoundingClientRect().height : 0;
-      var holH = holiday ? holiday.getBoundingClientRect().height : 0;
-      var barH = 0;
-      if (bar && getComputedStyle(bar).display !== "none") barH = bar.getBoundingClientRect().height || 0;
-      result.style.scrollMarginTop = (holH + navH + 16) + "px";
-      result.style.scrollMarginBottom = (barH + 16) + "px";
-      result.scrollIntoView({ block: "nearest" });
-      var box = result.getBoundingClientRect();
-      var floor = window.innerHeight - barH - 12;
-      if (box.bottom > floor) window.scrollBy(0, box.bottom - floor);
-    }
-  }
-  for (var i = 0; i < lights.length; i++) {
-    lights[i].addEventListener("click", function (e) {
-      show(e.currentTarget.getAttribute("data-light"));
-    });
-  }
+  var txt = document.querySelector("#tfa-lights .sat-cel-txt");
+  if (txt) txt.textContent = "Open Mon to Sat, 9-5";
 })();
 </script>
+<script type="module" src="js/warning-lights.js"></script>
 <script>(function(){var SHOP='3cb3215a-6490-4fc7-a79a-b58e09e67d48',started=false,tries=0,waiting=null;
 function ready(){return !!document.getElementById('tekmetricBookingModal')&&typeof window.onShowBooking==='function'&&!window.onShowBooking.__tfaStub;}
 function loadTek(){if(started)return;started=true;window.tekmetricBooking={shopId:SHOP,orgId:undefined};var s=document.createElement('script');s.src='https://booking.tekmetric.com/iframe/modal.js?time='+Date.now();s.async=true;s.onerror=function(){started=false;if(waiting){clearTimeout(waiting.timer);var w=waiting;waiting=null;location.href='tel:+17198773191';}};document.body.appendChild(s);}
