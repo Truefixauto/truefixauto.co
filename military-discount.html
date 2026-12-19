@@ -54,8 +54,8 @@ layout: null
   bottom: 16px;
   z-index: 860;
   display: block;
-  width: 286px;
-  height: 90px;
+  width: 176px;
+  height: 108px;
   text-decoration: none;
   filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 7px rgba(245, 184, 0, 0.58));
 }
@@ -67,10 +67,10 @@ layout: null
 }
 .tfa-mil-float-txt {
   position: absolute;
-  left: 24%;
-  width: 48%;
-  top: 20%;
-  height: 60%;
+  left: 12%;
+  right: 12%;
+  top: 38%;
+  bottom: 12%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -78,7 +78,7 @@ layout: null
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.045em;
+  letter-spacing: 0.04em;
   line-height: 0.95;
   text-align: center;
   pointer-events: none;
@@ -88,30 +88,30 @@ layout: null
   white-space: nowrap;
 }
 .tfa-mil-float-off {
-  font-size: 22px;
+  font-size: 24px;
   color: #F5B800;
 }
 .tfa-mil-float-svc {
-  margin-top: 4px;
+  margin-top: 5px;
   font-size: 15px;
-  color: #fff8e7;
+  color: #FFFFFF;
 }
 .tfa-mil-float:hover .tfa-mil-float-off,
 .tfa-mil-float:focus-visible .tfa-mil-float-off { color: #ffd24a; }
 .tfa-mil-float:focus-visible {
   outline: 3px solid #609848;
   outline-offset: 4px;
-  border-radius: 18px;
+  border-radius: 16px;
 }
 @media (max-width: 640px) {
   .tfa-mil-float {
     right: 10px;
-    bottom: calc(70px + env(safe-area-inset-bottom, 0px));
-    width: 228px;
-    height: 72px;
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    width: 154px;
+    height: 96px;
   }
-  .tfa-mil-float-off { font-size: 17px; }
-  .tfa-mil-float-svc { font-size: 12.5px; margin-top: 3px; }
+  .tfa-mil-float-off { font-size: 20px; }
+  .tfa-mil-float-svc { font-size: 13px; margin-top: 4px; }
 }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["AutoRepair","LocalBusiness"],"@id":"https://truefixauto.co/#business","name":"TrueFix Auto","alternateName":["True Fix Auto","TrueFix Auto Colorado Springs"],"telephone":"{{ site.data.business.phone_e164 }}","email":"service@truefixauto.co","image":"https://truefixauto.co/img/logo.png","logo":"https://truefixauto.co/img/logo.png","url":"https://truefixauto.co/","sameAs":["https://www.instagram.com/truefixauto_","https://www.tiktok.com/@truefixauto_","https://www.youtube.com/@TrueFix_Auto","https://www.facebook.com/Truefixauto/","https://www.yelp.com/biz/true-fix-auto-colorado-springs","https://www.linkedin.com/company/truefix-auto","https://maps.google.com/?cid=18315432901524962302"],"hasMap":"https://maps.google.com/?cid=18315432901524962302","priceRange":"$$","paymentAccepted":"Cash, Credit Card, Financing","address":{"@type":"PostalAddress","streetAddress":"{{ site.data.business.street }}","addressLocality":"Colorado Springs","addressRegion":"CO","postalCode":"80909","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":38.832315,"longitude":-104.756284},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification",{{ site.data.business.hours_spec }}}],"areaServed":[{"@type":"City","name":"Colorado Springs"},{"@type":"City","name":"Fountain"},{"@type":"City","name":"Security-Widefield"},{"@type":"City","name":"Manitou Springs"},{"@type":"City","name":"Cimarron Hills"},{"@type":"City","name":"Falcon"},{"@type":"City","name":"Monument"},{"@type":"City","name":"Black Forest"},{"@type":"City","name":"Peyton"},{"@type":"City","name":"Woodmoor"},{"@type":"City","name":"Gleneagle"},{"@type":"City","name":"Air Force Academy"},{"@type":"City","name":"Stratmoor"},{"@type":"City","name":"Fort Carson"},{"@type":"City","name":"Peterson SFB"},{"@type":"City","name":"Cheyenne Mountain SFS"},{"@type":"City","name":"Schriever SFB"},{"@type":"City","name":"Ramah"},{"@type":"City","name":"Calhan"},{"@type":"City","name":"Palmer Lake"},{"@type":"City","name":"Crystola"},{"@type":"City","name":"Cascade-Chipita Park"},{"@type":"City","name":"Green Mountain Falls"},{"@type":"City","name":"Woodland Park"},{"@type":"City","name":"Divide"},{"@type":"City","name":"Florissant"},{"@type":"City","name":"Pueblo"},{"@type":"City","name":"Penrose"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"{{ site.data.business.rating }}","reviewCount":"{{ site.data.business.review_count }}","bestRating":"5"}}</script>
@@ -344,8 +344,12 @@ layout: null
 
 {% include footer.html prefix="" %}
 <a class="tfa-mil-float" href="#military-discount-offer" aria-label="20% off any service. See military discount terms.">
-  <svg viewBox="0 0 340 100" aria-hidden="true" focusable="false">
-    <path fill="#181a18" fill-rule="evenodd" stroke="#F5B800" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" d="M8 14V36H42V64H8V86Q8 96 20 96H56Q76 96 82 80V78H248C252 90 266 98 284 98C308 98 326 80 326 56C326 32 308 14 284 14C266 14 252 22 248 34H82V32Q76 4 56 4H20Q8 4 8 14ZM284 36A14 14 0 1 0 284.1 36Z"/>
+  <svg viewBox="0 0 200 124" aria-hidden="true" focusable="false">
+    <rect x="8" y="22" width="184" height="94" rx="14" fill="#141614" stroke="#F5B800" stroke-width="3.4"/>
+    <rect x="30" y="6" width="30" height="20" rx="4" fill="#141614" stroke="#F5B800" stroke-width="3.2"/>
+    <rect x="140" y="6" width="30" height="20" rx="4" fill="#141614" stroke="#F5B800" stroke-width="3.2"/>
+    <path d="M28 42 H46" fill="none" stroke="#F5B800" stroke-width="3" stroke-linecap="round"/>
+    <path d="M154 42 H172 M163 33 V51" fill="none" stroke="#F5B800" stroke-width="3" stroke-linecap="round"/>
   </svg>
   <span class="tfa-mil-float-txt" aria-hidden="true">
     <span class="tfa-mil-float-off">20% OFF</span>
