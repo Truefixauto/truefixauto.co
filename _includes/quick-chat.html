@@ -108,6 +108,9 @@
   .tfa-qq { bottom: 72px; }
   .tfa-qq-launch { min-height: 31px; padding: 4px 5px 5px; font-size: 12.5px; }
 }
+@media (max-width: 767px) {
+  .tfa-qq { bottom: 68px; }
+}
 </style>
 <script>
 (function () {
@@ -393,5 +396,28 @@
     if (!id) return;
     show(byId(id), typed);
   });
+
+  function callbarBox() {
+    var bar = document.querySelector('.callbar');
+    if (!bar) return null;
+    var s = window.getComputedStyle(bar);
+    if (s.display === 'none' || s.visibility === 'hidden' || s.visibility === 'collapse') return null;
+    var r = bar.getBoundingClientRect();
+    if (r.height < 2 || r.width < 2) return null;
+    return r;
+  }
+  function placeLaunch() {
+    var barBox = callbarBox();
+    if (barBox) root.style.bottom = (Math.ceil(barBox.height) + 12) + 'px';
+    else if (window.matchMedia && window.matchMedia('(max-width: 767px)').matches) root.style.bottom = '68px';
+    else if (window.matchMedia && window.matchMedia('(max-width: 900px)').matches) root.style.bottom = '72px';
+    else root.style.bottom = '16px';
+  }
+  function bootPlace() {
+    placeLaunch();
+    window.addEventListener('resize', placeLaunch);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootPlace);
+  else bootPlace();
 })();
 </script>
