@@ -162,7 +162,7 @@
 @media (max-width: 999px) {
   .tfa-drive-panel.is-result .tfa-spot-heat .tfa-spot-label { right: -42px; }
 }
-.tfa-drive-draw { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 3px rgba(245, 184, 0, 0.55)); }
+.tfa-drive-draw { display: block; width: 100%; height: auto; pointer-events: none; filter: drop-shadow(0 0 3px rgba(245, 184, 0, 0.55)); }
 .tfa-drive-head {
   position: absolute;
   left: 30%;
@@ -220,6 +220,7 @@
   align-items: center;
   justify-content: center;
   padding: 0;
+  overflow: visible;
   background: transparent;
   border: 0;
   color: #fff;
@@ -253,7 +254,7 @@
   box-shadow: 0 0 0 7px rgba(245, 184, 0, 0.45), 0 0 16px #F5B800;
 }
 .tfa-spot-label {
-  pointer-events: none;
+  pointer-events: auto;
   background: #121a22;
   border: 1px solid #F5B800;
   border-radius: 999px;
