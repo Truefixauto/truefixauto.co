@@ -145,7 +145,7 @@
     { id: 'oil', label: 'Oil change price', text: 'Full synthetic oil changes are $74.99. Free tire rotation with every oil change. Just ask for your free tire rotation!', actions: ['book'] },
     { id: 'alignment', label: 'Wheel alignment', text: 'A wheel alignment at TrueFix Auto is $99.99 when the car pulls, the wheel sits off center, or the tires wear on one edge. We set the alignment after new tires or suspension work, once the parts are tight.', actions: ['alignment', 'book', 'call'] },
     { id: 'military', label: 'Military discount', text: "We're veteran-owned and offer 20% off any service (up to $200) for active duty, National Guard, Reserve, veterans, retirees, and military spouses with a valid military ID.", actions: ['military'] },
-    { id: 'warranty', label: 'Warranty', text: 'Most repairs are backed by our 24 month / 24,000 mile warranty.', actions: ['warranty'] },
+    { id: 'warranty', label: 'Warranty', text: 'Qualifying repairs are backed by our 24 month / 24,000 mile parts and labor warranty.', actions: ['warranty'] },
     { id: 'work', label: 'What do you work on?', text: 'We handle brakes, oil changes, diagnostics, A/C, suspension, steering, batteries, alignments, diesel repair, and more for most makes and models.', note: ' tire mounting/balancing, body or hail work, internal transmission rebuilds, hybrid/EV high-voltage work, or emissions testing.', actions: ['services'] },
     { id: 'book', label: 'Book or call', text: 'Ready to get on the schedule or need a quote?', actions: ['book', 'call'] }
   ];
@@ -162,6 +162,7 @@
     rideshare: { text: 'Yes. Active rideshare drivers, including Uber and Lyft drivers, get 10% off labor on repairs, up to $200. This discount does not apply to the rideshare inspection.', actions: ['rideshare'] },
     discounts: { text: 'Yes. We offer 20% off any service, up to $200, for military and veterans, students, healthcare workers, seniors, educators, and firefighters and EMS. Active rideshare drivers get 10% off labor on repairs, up to $200. Mention your discount when you schedule.', actions: ['military', 'student', 'healthcare', 'senior', 'educator', 'fireems', 'rideshare'] },
     oilleak: { text: 'If your car is leaking oil, check the oil level. If the oil pressure light comes on, pull over safely and do not keep driving. Schedule a diagnostic or inspection so we can find where the oil is leaking from.', actions: ['book', 'call'] },
+    oillight: { text: 'If the oil pressure light is on, pull over safely and turn the engine off. Do not keep driving. This is an oil pressure warning, not a reminder to change the oil. Open the Warning Light Decoder, or call us at (719) 877-3191.', actions: ['oillight', 'call'] },
     eurooil: { text: 'Yes. The European Full Synthetic Oil Change is $84.99 for European vehicles.', actions: ['book'] },
     overheat: { text: 'If your car is overheating, pull over safely and turn the engine off. Do not open a hot radiator cap, and do not keep driving while it is hot, which can cause major engine damage. Call us at (719) 877-3191 or schedule a cooling system or engine diagnostic.', actions: ['call', 'book'] },
     sunday: { text: 'We are closed on Sundays. Our shop hours are Monday to Saturday, 9:00 AM to 5:00 PM.', actions: ['book', 'call'] },
@@ -195,7 +196,8 @@
       senior: ['/senior-discount.html', 'Senior discount'],
       educator: ['/educator-discount.html', 'Educator discount'],
       fireems: ['/firefighter-ems-discount.html', 'Firefighter and EMS discount'],
-      rideshare: ['/rideshare-driver-discount.html', 'Rideshare driver discount']
+      rideshare: ['/rideshare-driver-discount.html', 'Rideshare driver discount'],
+      oillight: ['/warning-lights.html?light=oil', 'Warning Light Decoder']
     };
     var spec = map[kind];
     var a = document.createElement('a');
@@ -341,6 +343,7 @@
     if (/\bsundays?\b/.test(s)) return 'sunday';
     if (/overheat|temperature gauge|temp gauge|running hot|runs hot/.test(s)) return 'overheat';
     if (/oil/.test(s) && /leak|dripping|drip|puddle|spots? under|burning smell/.test(s)) return 'oilleak';
+    if (/oil/.test(s) && /light|pressure|warning/.test(s)) return 'oillight';
     if (/oil/.test(s) && /european|\bbmw\b|mercedes|\baudi\b|volkswagen|\bvw\b|porsche|\bmini\b|volvo/.test(s)) return 'eurooil';
     if (/student|college|university/.test(s)) return 'student';
     if (/nurse|nursing|healthcare|health care|medical|doctor|hospital/.test(s)) return 'healthcare';
@@ -348,7 +351,7 @@
     if (/educator|teacher|professor|school staff/.test(s)) return 'educator';
     if (/firefighter|fire fighter|\bems\b|\bemt\b|paramedic|first responder/.test(s)) return 'fireems';
     if (/rideshare|ride share|\buber\b|\blyft\b/.test(s)) return 'rideshare';
-    if (/militar|veteran|national guard|\breserve|retiree|spouse|\barmy\b|\bnavy\b|air force|marines/.test(s)) return 'military';
+    if (/militar|veteran|national guard|\breserves?\b|\breservists?\b|retiree|spouse|\barmy\b|\bnavy\b|air force|marines/.test(s)) return 'military';
     if (/discount|coupon|deal/.test(s)) return 'discounts';
     if (/mobile|come to me|come to my|my house|my home|to my door/.test(s)) return 'mobile';
     if (/financ/.test(s)) return 'financing';
