@@ -1,7 +1,9 @@
 <!-- TrueFix Auto temporary Christmas bar. Include directly after the opening <body> tag
      (above <nav class="nav">, which is the top bar of the site; <header class="hero"> sits below the nav).
      Drop this file into _includes and include it from each page.
-     Hides itself at or after Jan 2, 2027 00:00 Mountain Time. -->
+     Hides itself at or after Jan 2, 2027 00:00 Mountain Time.
+     Through 5:00 PM Mountain Time on Dec 26, 2026 the bar also shows the Christmas oil change deal
+     and a live countdown. At or after 5:00 PM MT on Dec 26, only the Christmas greeting remains. -->
 <style>
 #tfa-holiday{contain:layout style paint;position:relative;z-index:51;isolation:isolate;width:100%;height:44px;overflow:hidden;box-sizing:border-box;
   background:linear-gradient(90deg,#132a11 0%,#1f3f19 35%,#264d20 65%,#162f14 100%);
@@ -21,7 +23,11 @@
 #tfa-holiday .hb-gap{display:block;width:44px;height:1px;flex:none}
 #tfa-holiday .hb-msg{white-space:nowrap;font-size:16px;font-weight:600;letter-spacing:.02em;color:#fff8e7;
   text-shadow:0 1px 2px rgba(0,0,0,.45)}
-#tfa-holiday .hb-msg b{color:#f1d27a;font-weight:700}
+#tfa-holiday .hb-msg b,#tfa-holiday .hb-static b{color:#f1d27a;font-weight:700}
+#tfa-holiday .hb-deal{color:#f1d27a}
+#tfa-holiday .hb-count,#tfa-holiday .hb-ends{font-variant-numeric:tabular-nums;letter-spacing:.03em;white-space:nowrap}
+#tfa-holiday .hb-sep{padding:0 .5em;color:#e8c45a;font-weight:700}
+#tfa-holiday.deal-over .hb-deal,#tfa-holiday.deal-over .hb-sep-deal{display:none}
 #tfa-holiday .hb-leg{transform-box:fill-box;transform-origin:50% 0%;animation:hb-leg .42s ease-in-out infinite alternate}
 #tfa-holiday .hb-leg.b{animation-delay:-.21s}
 #tfa-holiday .hb-bob{animation:hb-bob .84s ease-in-out infinite alternate}
@@ -38,6 +44,7 @@
   #tfa-holiday .hb-set{padding-right:90px}
   #tfa-holiday .hb-gap{width:28px}
   #tfa-holiday .hb-msg{font-size:14px}
+  #tfa-holiday .hb-sep{padding:0 .4em}
 }
 @media (prefers-reduced-motion:reduce){
   #tfa-holiday .hb-track,#tfa-holiday .hb-snow{display:none}
@@ -45,13 +52,18 @@
     padding:0 14px;text-align:center;font-size:15px;font-weight:600;color:#fff8e7}
   #tfa-holiday .hb-static svg{flex:none;color:#e8c45a}
   #tfa-holiday .hb-static b{color:#f1d27a}
+  #tfa-holiday.deal-on .hb-static .hb-copy{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15}
 }
 @media (prefers-reduced-motion:reduce) and (max-width:767px){
   #tfa-holiday .hb-static{font-size:12.5px;gap:6px;padding:0 8px;line-height:1.15}
   #tfa-holiday .hb-static svg{display:none}
+  #tfa-holiday.deal-on .hb-static .hb-greet{display:none}
+  #tfa-holiday.deal-on .hb-static .hb-deal{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;line-height:1.15}
+  #tfa-holiday.deal-on .hb-static .hb-deal .hb-sep-offer{display:none}
+  #tfa-holiday.deal-on .hb-static .hb-meta{display:block;white-space:nowrap}
 }
 </style>
-<div id="tfa-holiday" role="button" tabindex="0" aria-pressed="false" aria-label="Holiday message from TrueFix Auto. Press Enter or Space to pause or resume the animation.">
+<div id="tfa-holiday" class="deal-on" role="button" tabindex="0" aria-pressed="false" aria-label="Holiday message from TrueFix Auto. Press Enter or Space to pause or resume the animation.">
   <div class="hb-snow" aria-hidden="true">
     <svg style="left:3%;width:11px;height:11px" viewBox="0 0 24 24"><use href="#hb-flake"/></svg>
     <svg style="left:14%;width:7px;height:7px;opacity:.7" viewBox="0 0 24 24"><use href="#hb-flake"/></svg>
@@ -239,7 +251,7 @@
         <path d="M16 33 L80 33" stroke="#e8c45a" stroke-width="1"/>
         <path d="M30 25 L60 25" stroke="#8e141b" stroke-width="1"/>
       </g>
-    </svg><span class="hb-gap"></span><span class="hb-msg"><b>Merry Christmas from TrueFix Auto!</b> May your holidays be filled with love, joy, and God's blessings.</span></div><div class="hb-set"><svg class="hb-scene" viewBox="0 0 434 44" width="394" height="40" aria-hidden="true" focusable="false">
+    </svg><span class="hb-gap"></span><span class="hb-msg"><span class="hb-deal"><b>Christmas Deal: $15 off your next oil change</b><span class="hb-sep hb-sep-offer" aria-hidden="true">·</span><span class="hb-meta"><span class="hb-ends">Ends Dec 26 at 5 PM</span><span class="hb-sep" aria-hidden="true">·</span><span class="hb-count"></span></span></span><span class="hb-sep hb-sep-deal" aria-hidden="true">·</span><span class="hb-greet"><b>Merry Christmas from TrueFix Auto!</b> May your holidays be filled with love, joy, and God's blessings.</span></span></div><div class="hb-set"><svg class="hb-scene" viewBox="0 0 434 44" width="394" height="40" aria-hidden="true" focusable="false">
       <defs>
       </defs>
       <!-- reins from lead reindeer back to sleigh -->
@@ -403,14 +415,14 @@
         <path d="M16 33 L80 33" stroke="#e8c45a" stroke-width="1"/>
         <path d="M30 25 L60 25" stroke="#8e141b" stroke-width="1"/>
       </g>
-    </svg><span class="hb-gap"></span><span class="hb-msg"><b>Merry Christmas from TrueFix Auto!</b> May your holidays be filled with love, joy, and God's blessings.</span></div>
+    </svg><span class="hb-gap"></span><span class="hb-msg"><span class="hb-deal"><b>Christmas Deal: $15 off your next oil change</b><span class="hb-sep hb-sep-offer" aria-hidden="true">·</span><span class="hb-meta"><span class="hb-ends">Ends Dec 26 at 5 PM</span><span class="hb-sep" aria-hidden="true">·</span><span class="hb-count"></span></span></span><span class="hb-sep hb-sep-deal" aria-hidden="true">·</span><span class="hb-greet"><b>Merry Christmas from TrueFix Auto!</b> May your holidays be filled with love, joy, and God's blessings.</span></span></div>
   </div>
   <div class="hb-static" aria-hidden="true">
     <svg width="14" height="14" viewBox="0 0 24 24"><use href="#hb-flake"/></svg>
-    <span><b>Merry Christmas from TrueFix Auto!</b> May your holidays be filled with love, joy, and God's blessings.</span>
+    <span class="hb-copy"><span class="hb-deal"><b>Christmas Deal: $15 off your next oil change</b><span class="hb-sep hb-sep-offer" aria-hidden="true">·</span><span class="hb-meta"><span class="hb-ends">Ends Dec 26 at 5 PM</span><span class="hb-sep" aria-hidden="true">·</span><span class="hb-count"></span></span></span><span class="hb-greet"><b>Merry Christmas from TrueFix Auto!</b> May your holidays be filled with love, joy, and God's blessings.</span></span>
     <svg width="14" height="14" viewBox="0 0 24 24"><use href="#hb-flake"/></svg>
   </div>
-  <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Merry Christmas from TrueFix Auto! May your holidays be filled with love, joy, and God's blessings.</span>
+  <span class="hb-sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Merry Christmas from TrueFix Auto! May your holidays be filled with love, joy, and God's blessings.</span>
 </div>
 <script>
 (function(){
@@ -418,8 +430,39 @@
   if(!bar)return;
   // Jan 2, 2027 00:00:00 America/Denver (MST, UTC-7) = 2027-01-02T07:00:00Z
   var HIDE_AT=Date.UTC(2027,0,2,7,0,0);
-  var now=(typeof window.__tfaNow==='number')?window.__tfaNow:Date.now();
-  if(now>=HIDE_AT){bar.parentNode.removeChild(bar);return;}
+  // 5:00 PM Dec 26, 2026 America/Denver (MST, UTC-7) = 2026-12-27T00:00:00Z
+  var DEAL_ENDS=Date.UTC(2026,11,27,0,0,0);
+  var GREETING='Merry Christmas from TrueFix Auto! May your holidays be filled with love, joy, and God\'s blessings.';
+  function nowMs(){return (typeof window.__tfaNow==='number')?window.__tfaNow:Date.now();}
+  function pad(n){return (n<10?'0':'')+n;}
+  function remainText(ms){
+    if(ms<0)ms=0;
+    var totalMin=Math.floor(ms/60000);
+    var days=Math.floor(totalMin/1440);
+    var hours=Math.floor((totalMin%1440)/60);
+    var mins=totalMin%60;
+    return days+'d '+pad(hours)+'h '+pad(mins)+'m';
+  }
+  function hideBar(){if(bar.parentNode)bar.parentNode.removeChild(bar);}
+  function applyDeal(){
+    var now=nowMs();
+    if(now>=HIDE_AT){hideBar();return;}
+    var active=now<DEAL_ENDS;
+    bar.classList.toggle('deal-on',active);
+    bar.classList.toggle('deal-over',!active);
+    var sr=bar.querySelector('.hb-sr');
+    if(active){
+      var left=remainText(DEAL_ENDS-now);
+      var counts=bar.querySelectorAll('.hb-count');
+      for(var i=0;i<counts.length;i++)counts[i].textContent=left;
+      if(sr)sr.textContent='Christmas Deal: $15 off your next oil change. Ends Dec 26 at 5 PM. '+left+' remaining. '+GREETING;
+    }else if(sr){
+      sr.textContent=GREETING;
+    }
+  }
+  if(nowMs()>=HIDE_AT){hideBar();return;}
+  applyDeal();
+  setInterval(applyDeal,1000);
   var paused=false;
   function toggle(){paused=!paused;bar.classList.toggle('is-paused',paused);bar.setAttribute('aria-pressed',paused?'true':'false');}
   bar.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'||e.code==='Space'){e.preventDefault();toggle();}});
