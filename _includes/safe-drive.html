@@ -1,12 +1,13 @@
 <div class="tfa-drive" id="tfa-drive">
   <div class="tfa-drive-dim" hidden></div>
-  <button class="tfa-drive-launch" type="button" aria-expanded="false" aria-controls="tfa-drive-panel" aria-haspopup="dialog" aria-label="Safe to drive?" title="Safe to drive?">
+  <button class="tfa-drive-launch" type="button" aria-expanded="false" aria-controls="tfa-drive-panel" aria-haspopup="dialog" aria-label="Safe to drive?" aria-describedby="tfa-drive-tip">
     <picture class="tfa-drive-icon">
       <source srcset="/img/safe-drive-launcher.webp" type="image/webp">
       <img src="/img/safe-drive-launcher.jpg" alt="" width="184" height="55" decoding="async">
     </picture>
     <span class="tfa-drive-q" aria-hidden="true">?</span>
   </button>
+  <span class="tfa-drive-tip" id="tfa-drive-tip" role="tooltip">Is my car safe to drive?</span>
   <div class="tfa-drive-panel" id="tfa-drive-panel" role="dialog" aria-modal="true" aria-labelledby="tfa-drive-title" tabindex="-1" hidden>
     <button class="tfa-drive-x" type="button" aria-label="Close">Close</button>
     <div class="tfa-drive-intro">
@@ -29,7 +30,7 @@
           <span class="tfa-dot" aria-hidden="true"></span>
           <span class="tfa-spot-label">No-Start</span>
         </button>
-        <button class="tfa-spot tfa-spot-above tfa-spot-flash" type="button" data-sym="flash" data-advice="tow" aria-pressed="false" aria-label="Warning Light">
+        <button class="tfa-spot tfa-spot-above tfa-spot-flash" type="button" data-sym="flash" data-advice="visit" aria-pressed="false" aria-label="Warning Light">
           <span class="tfa-dot" aria-hidden="true"></span>
           <span class="tfa-spot-label">Warning Light</span>
         </button>
@@ -46,9 +47,10 @@
       <div class="tfa-drive-readout" hidden>
         <div class="tfa-drive-copy">
             <div class="tfa-drive-result" id="tfa-drive-flash" tabindex="-1" hidden>
-              <h2>Have the car towed.</h2>
-              <p>A flashing check engine light can mean a serious misfire. Pull over when you can do it safely, and have the car towed to the shop. Keeping it on the road can damage the engine.</p>
-              <!-- When the Toolbox hub is live, link this result to the Warning Light Decoder. -->
+              <h2>Which warning light do you see?</h2>
+              <p>Dashboard lights mean different things. Open the Warning Light Decoder, tap the symbol that matches yours, and see what to do next.</p>
+              <p class="tfa-drive-decoder-wrap"><a class="tfa-drive-decoder" href="/warning-lights.html">Open the Warning Light Decoder</a></p>
+              <p>A flashing check engine light means pull over when you can do it safely and call the shop right away. You can also schedule a visit.</p>
               <h3>What we check in the shop</h3>
               <p>We read the stored fault, look at live data, and test the likely cause before we name a part. We explain it in plain words. No work starts until you approve it.</p>
             </div>
@@ -93,7 +95,7 @@
 <style>
 .tfa-drive {
   position: fixed;
-  left: 8px;
+  left: 16px;
   bottom: 16px;
   z-index: 880;
   font-family: "Barlow", "Barlow Fallback", sans-serif;
@@ -146,6 +148,41 @@
   line-height: 1;
   letter-spacing: 0;
   pointer-events: none;
+}
+.tfa-drive-tip {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  z-index: 4;
+  width: max-content;
+  max-width: min(220px, calc(100vw - 32px));
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: #121a22;
+  color: #fff;
+  border: 1px solid rgba(245, 184, 0, 0.78);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  font-size: 13px;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+.tfa-drive.is-tip-on .tfa-drive-tip,
+.tfa-drive-launch:hover + .tfa-drive-tip,
+.tfa-drive-launch:focus-visible + .tfa-drive-tip {
+  opacity: 1;
+  visibility: visible;
+}
+.tfa-drive.is-open .tfa-drive-tip {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tfa-drive-tip { transition: none; }
 }
 .tfa-drive-panel {
   position: absolute;
@@ -371,6 +408,24 @@
   color: #fff;
   border-color: #F5B800;
 }
+.tfa-drive-decoder-wrap { margin: 8px 0; }
+.tfa-drive-decoder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #3F7A32;
+  color: #fff;
+  text-decoration: none;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.tfa-drive-decoder:hover,
+.tfa-drive-decoder:focus-visible { background: #2F5D26; color: #fff; }
 .tfa-drive-shop { color: #F3EBDD; font-size: 13px; margin: 6px 0 0; }
 .tfa-drive-else {
   margin: 10px 8px 2px;
@@ -397,11 +452,12 @@
   border: 0;
 }
 @media (max-width: 640px) {
-  .tfa-drive { left: 8px; }
+  .tfa-drive { left: 16px; }
   .tfa-drive-launch { width: 48px; height: 48px; padding: 3px 2px; }
   .tfa-drive-icon,
   .tfa-drive-icon img { width: 42px; }
   .tfa-drive-q { top: 2px; right: 4px; font-size: 10px; }
+  .tfa-drive-tip { font-size: 12px; left: 0; width: max-content; max-width: min(210px, calc(100vw - 32px)); white-space: nowrap; }
   .tfa-drive-title { font-size: 22px; }
   .tfa-drive-prompt { font-size: 13px; }
   .tfa-drive-canvas { padding: 44px 8px 48px; }
@@ -431,6 +487,44 @@
   var actions = root.querySelector('.tfa-drive-actions');
   var live = document.getElementById('tfa-drive-status');
   var scheduled = false;
+  var activeHotspot = '';
+  var activeHotspotLabel = '';
+  var tipShowTimer = 0;
+  var tipHideTimer = 0;
+
+  function clearTipTimers() {
+    if (tipShowTimer) {
+      clearTimeout(tipShowTimer);
+      tipShowTimer = 0;
+    }
+    if (tipHideTimer) {
+      clearTimeout(tipHideTimer);
+      tipHideTimer = 0;
+    }
+  }
+  function hideLaunchTip() {
+    clearTipTimers();
+    root.classList.remove('is-tip-on');
+  }
+  function showLaunchTip() {
+    if (!panel.hidden) return;
+    root.classList.add('is-tip-on');
+    tipHideTimer = setTimeout(function () {
+      tipHideTimer = 0;
+      root.classList.remove('is-tip-on');
+    }, 7000);
+  }
+  function scheduleLaunchTip() {
+    clearTipTimers();
+    tipShowTimer = setTimeout(function () {
+      tipShowTimer = 0;
+      showLaunchTip();
+    }, 800);
+  }
+
+  function trackEvent(name, params) {
+    if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+  }
 
   function shown(el) {
     if (!el) return null;
@@ -462,7 +556,7 @@
     var bottom = barBox ? Math.ceil(barBox.height) + 12 : 16;
     var nav = document.querySelector('.nav');
     var navFloor = nav ? nav.getBoundingClientRect().bottom + 8 : 8;
-    root.style.left = '8px';
+    root.style.left = '16px';
     root.style.bottom = bottom + 'px';
     var guard = 4;
     for (var n = 0; n < 18; n++) {
@@ -569,6 +663,8 @@
     if (!id) {
       readout.hidden = true;
       setAdvice('');
+      activeHotspot = '';
+      activeHotspotLabel = '';
       panel.scrollTop = 0;
       if (live) live.textContent = '';
       drawLeads();
@@ -581,6 +677,8 @@
       spot.classList.add('is-on');
       spot.setAttribute('aria-pressed', 'true');
       setAdvice(spot.getAttribute('data-advice') || 'visit');
+      activeHotspot = id;
+      activeHotspotLabel = spot.getAttribute('aria-label') || '';
     }
     if (!result) return;
     result.hidden = false;
@@ -596,7 +694,10 @@
     panel.hidden = !on;
     if (dim) dim.hidden = !on;
     launch.setAttribute('aria-expanded', on ? 'true' : 'false');
+    root.classList.toggle('is-open', !!on);
     if (on) {
+      hideLaunchTip();
+      trackEvent('safe_to_drive_open');
       place();
       fitPanel();
       drawLeads();
@@ -626,8 +727,27 @@
   var parts = root.querySelectorAll('[data-sym]');
   for (var p = 0; p < parts.length; p++) {
     parts[p].addEventListener('click', function (e) {
-      showSymptom(e.currentTarget.getAttribute('data-sym'));
+      var id = e.currentTarget.getAttribute('data-sym');
+      showSymptom(id);
+      trackEvent('safe_to_drive_hotspot', {
+        hotspot_id: id,
+        hotspot_label: e.currentTarget.getAttribute('aria-label') || ''
+      });
       fitPanel();
+    });
+  }
+  var decoder = root.querySelector('.tfa-drive-decoder');
+  if (decoder) {
+    decoder.addEventListener('click', function () {
+      trackEvent('safe_to_drive_decoder_click');
+    });
+  }
+  var bookBtn = root.querySelector('.tfa-drive-book');
+  if (bookBtn) {
+    bookBtn.addEventListener('click', function () {
+      var payload = { source: 'safe_to_drive' };
+      if (activeHotspot) payload.hotspot_id = activeHotspot;
+      trackEvent('tool_schedule_click', payload);
     });
   }
   document.addEventListener('pointerdown', function (e) {
@@ -669,6 +789,7 @@
   }
   function boot() {
     place();
+    scheduleLaunchTip();
     window.addEventListener('resize', schedule);
     window.addEventListener('scroll', schedule, { passive: true });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
