@@ -1,21 +1,11 @@
 <div class="tfa-drive" id="tfa-drive">
   <div class="tfa-drive-dim" hidden></div>
   <button class="tfa-drive-launch" type="button" aria-expanded="false" aria-controls="tfa-drive-panel" aria-haspopup="dialog" aria-label="Safe to drive?" title="Safe to drive?">
-    <svg class="tfa-drive-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-      <rect x="15" y="46" width="8.6" height="6" rx="1.2" fill="#F5A623"/>
-      <rect x="40.4" y="46" width="8.6" height="6" rx="1.2" fill="#F5A623"/>
-      <path fill="#F5A623" d="M9 32 H55 V44.6 C55 45.4 54.4 46 53.6 46 H10.4 C9.6 46 9 45.4 9 44.6 Z"/>
-      <path fill="#F5A623" d="M20.2 32 L24 20 H40 L43.8 32 Z"/>
-      <rect x="4" y="30.1" width="5.8" height="3.1" rx="0.6" fill="#F5A623"/>
-      <rect x="54.2" y="30.1" width="5.8" height="3.1" rx="0.6" fill="#F5A623"/>
-      <path fill="#0d0f12" d="M23.2 30.5 L26.1 22.1 H37.9 L40.8 30.5 Z"/>
-      <path fill="#0d0f12" d="M11.4 35.4 L21.2 35.9 V39.1 L11.4 38.6 Z"/>
-      <path fill="#0d0f12" d="M52.6 35.4 L42.8 35.9 V39.1 L52.6 38.6 Z"/>
-      <rect x="24" y="41.5" width="16" height="2.1" fill="#0d0f12"/>
-      <circle cx="46" cy="21" r="11.3" fill="#0d0f12"/>
-      <circle cx="46" cy="21" r="9.5" fill="#FFB000"/>
-      <path fill="#0d0f12" d="M42.62 17.62c.4-2.02 2.08-3.32 4.12-3.32 2.26 0 3.9 1.4 3.9 3.44 0 1.6-.86 2.54-2.24 3.38-.98.58-1.36 1.1-1.36 2.08v.4h-2.24v-.56c0-1.6.66-2.54 2.04-3.38.96-.58 1.46-1.12 1.46-1.94 0-.96-.7-1.6-1.7-1.6-.96 0-1.66.6-1.9 1.6l-1.98-.1zm3.5 8.48a1.36 1.36 0 1 1 0-2.72 1.36 1.36 0 0 1 0 2.72z"/>
-    </svg>
+    <picture class="tfa-drive-icon">
+      <source srcset="/img/safe-drive-launcher.webp" type="image/webp">
+      <img src="/img/safe-drive-launcher.jpg" alt="" width="184" height="55" decoding="async">
+    </picture>
+    <span class="tfa-drive-q" aria-hidden="true">?</span>
   </button>
   <div class="tfa-drive-panel" id="tfa-drive-panel" role="dialog" aria-modal="true" aria-labelledby="tfa-drive-title" tabindex="-1" hidden>
     <button class="tfa-drive-x" type="button" aria-label="Close">Close</button>
@@ -25,12 +15,13 @@
     </div>
     <div class="tfa-drive-car">
       <div class="tfa-drive-canvas">
+        <svg class="tfa-drive-leads" aria-hidden="true" focusable="false"></svg>
         <div class="tfa-drive-figure">
         <picture class="tfa-drive-draw">
           <source srcset="/img/safe-drive-option-a.webp" type="image/webp">
           <img src="/img/safe-drive-option-a.jpg" alt="" width="960" height="306" decoding="async">
         </picture>
-        <button class="tfa-spot tfa-spot-below tfa-spot-heat" type="button" data-sym="heat" data-advice="tow" aria-pressed="false" aria-label="Overheating">
+        <button class="tfa-spot tfa-spot-above tfa-spot-heat" type="button" data-sym="heat" data-advice="tow" aria-pressed="false" aria-label="Overheating">
           <span class="tfa-dot" aria-hidden="true"></span>
           <span class="tfa-spot-label">Overheating</span>
         </button>
@@ -122,30 +113,39 @@
   place-items: center;
   width: 52px;
   height: 52px;
-  padding: 5px;
+  padding: 4px 3px;
   background: #0d0f12;
   color: #fff;
-  border: 1.5px solid rgba(245, 166, 35, 0.66);
+  border: 1.5px solid rgba(245, 184, 0, 0.85);
   border-radius: 22%;
   cursor: pointer;
-  box-shadow:
-    0 6px 14px rgba(0, 0, 0, 0.32),
-    0 0 0 1px rgba(245, 166, 35, 0.22),
-    0 0 10px 1px rgba(245, 166, 35, 0.28);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.32), 0 0 3px rgba(245, 184, 0, 0.55);
 }
 .tfa-drive-launch:hover,
 .tfa-drive-launch:focus-visible {
-  border-color: rgba(255, 176, 0, 0.78);
-  box-shadow:
-    0 6px 14px rgba(0, 0, 0, 0.32),
-    0 0 0 1px rgba(255, 176, 0, 0.28),
-    0 0 12px 1px rgba(245, 166, 35, 0.34);
+  border-color: #F5B800;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.38), 0 0 6px rgba(245, 184, 0, 0.75);
 }
-.tfa-drive-svg {
-  width: 40px;
-  height: 40px;
+.tfa-drive-icon,
+.tfa-drive-icon img {
   display: block;
-  overflow: visible;
+  width: 44px;
+  height: auto;
+  background: #0d0f12;
+  pointer-events: none;
+}
+.tfa-drive-q {
+  position: absolute;
+  top: 3px;
+  right: 5px;
+  z-index: 1;
+  color: #f5a623;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0;
+  pointer-events: none;
 }
 .tfa-drive-panel {
   position: absolute;
@@ -168,15 +168,24 @@
   padding: 6px 52px 8px 8px;
 }
 .tfa-drive-car { filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.45)); }
-.tfa-drive-canvas { position: relative; z-index: 2; padding: 42px 10px 46px; }
+.tfa-drive-canvas { position: relative; z-index: 2; padding: 46px 10px 50px; }
+.tfa-drive-leads {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 3;
+}
 .tfa-drive-figure { position: relative; background: #121a22; }
-.tfa-drive-panel.is-result .tfa-drive-canvas { padding-top: 36px; padding-bottom: 40px; }
+.tfa-drive-panel.is-result .tfa-drive-canvas { padding-top: 40px; padding-bottom: 44px; }
 .tfa-drive-panel.is-result .tfa-drive-figure { width: 88%; margin: 0 auto; }
 .tfa-drive-panel.is-result .tfa-spot-label { font-size: 11px; padding: 4px 7px; }
-.tfa-drive-panel.is-result .tfa-spot-crank .tfa-spot-label { top: -12px; bottom: auto; left: auto; right: 0; transform: none; }
-.tfa-drive-panel.is-result .tfa-spot-flash .tfa-spot-label { top: -12px; bottom: auto; left: -42px; right: auto; transform: none; }
-.tfa-drive-panel.is-result .tfa-spot-heat .tfa-spot-label { top: calc(100% + 22px); right: 0; }
-.tfa-drive-panel.is-result .tfa-spot-brakes .tfa-spot-label { top: 50%; right: calc(100% + 4px); transform: translateY(-50%); }
+.tfa-drive-panel.is-result .tfa-spot-crank .tfa-spot-label { top: -28px; bottom: auto; left: -58px; right: auto; transform: none; }
+.tfa-drive-panel.is-result .tfa-spot-flash .tfa-spot-label { top: -16px; bottom: auto; left: -62px; right: auto; transform: none; }
+.tfa-drive-panel.is-result .tfa-spot-heat .tfa-spot-label { top: -40px; bottom: auto; left: auto; right: -4px; transform: none; }
+.tfa-drive-panel.is-result .tfa-spot-brakes .tfa-spot-label { top: calc(100% + 6px); bottom: auto; left: 50%; right: auto; transform: translateX(-42%); }
 .tfa-drive-draw {
   display: block;
   width: 100%;
@@ -246,15 +255,15 @@
 .tfa-spot-above .tfa-spot-label { bottom: calc(100% - 6px); left: 50%; transform: translateX(-50%); }
 .tfa-spot-below .tfa-spot-label { top: calc(100% - 6px); left: 50%; transform: translateX(-50%); }
 .tfa-spot-heat { left: 93%; top: 52%; }
-.tfa-spot-heat .tfa-spot-label { top: calc(100% + 34px); left: auto; right: -2px; transform: none; }
+.tfa-spot-heat .tfa-spot-label { top: -46px; bottom: auto; left: auto; right: -6px; transform: none; }
 .tfa-spot-crank { left: 80%; top: 42%; }
-.tfa-spot-crank .tfa-spot-label { top: -18px; bottom: auto; left: auto; right: 0; transform: none; }
+.tfa-spot-crank .tfa-spot-label { top: -34px; bottom: auto; left: -66px; right: auto; transform: none; }
 .tfa-spot-flash { left: 52%; top: 33%; }
-.tfa-spot-flash .tfa-spot-label { top: -18px; bottom: auto; left: -48px; right: auto; transform: none; }
+.tfa-spot-flash .tfa-spot-label { top: -20px; bottom: auto; left: -86px; right: auto; transform: none; }
 .tfa-spot-click { left: 24%; top: 72%; }
 .tfa-spot-click .tfa-spot-label { top: calc(100% + 6px); bottom: auto; left: -2px; transform: none; }
 .tfa-spot-brakes { left: 76%; top: 72%; }
-.tfa-spot-brakes .tfa-spot-label { top: 50%; left: auto; right: calc(100% + 8px); transform: translateY(-50%); }
+.tfa-spot-brakes .tfa-spot-label { top: calc(100% + 8px); bottom: auto; left: 50%; right: auto; transform: translateX(-38%); }
 .tfa-dot {
   width: 16px;
   height: 16px;
@@ -389,16 +398,21 @@
 }
 @media (max-width: 640px) {
   .tfa-drive { left: 8px; }
-  .tfa-drive-launch { width: 48px; height: 48px; padding: 4px; }
-  .tfa-drive-svg { width: 38px; height: 38px; }
+  .tfa-drive-launch { width: 48px; height: 48px; padding: 3px 2px; }
+  .tfa-drive-icon,
+  .tfa-drive-icon img { width: 42px; }
+  .tfa-drive-q { top: 2px; right: 4px; font-size: 10px; }
   .tfa-drive-title { font-size: 22px; }
   .tfa-drive-prompt { font-size: 13px; }
-  .tfa-spot-label { font-size: 12px; }
-  .tfa-spot-crank .tfa-spot-label { top: -16px; left: auto; right: 0; }
-  .tfa-spot-flash .tfa-spot-label { top: -16px; left: -42px; }
-  .tfa-spot-heat .tfa-spot-label { top: calc(100% + 30px); right: 0; }
-  .tfa-drive-panel.is-result .tfa-spot-crank .tfa-spot-label { top: -12px; left: auto; right: 0; }
-  .tfa-drive-panel.is-result .tfa-spot-flash .tfa-spot-label { top: -12px; left: -28px; }
+  .tfa-drive-canvas { padding: 44px 8px 48px; }
+  .tfa-spot-label { font-size: 11px; padding: 4px 7px; letter-spacing: 0.02em; }
+  .tfa-spot-crank .tfa-spot-label { top: -30px; left: -56px; right: auto; }
+  .tfa-spot-flash .tfa-spot-label { top: -18px; left: -74px; }
+  .tfa-spot-heat .tfa-spot-label { top: -42px; right: -2px; }
+  .tfa-spot-brakes .tfa-spot-label { top: calc(100% + 6px); transform: translateX(-34%); }
+  .tfa-drive-panel.is-result .tfa-spot-crank .tfa-spot-label { top: -26px; left: -52px; right: auto; }
+  .tfa-drive-panel.is-result .tfa-spot-flash .tfa-spot-label { top: -14px; left: -54px; }
+  .tfa-drive-panel.is-result .tfa-spot-heat .tfa-spot-label { top: -36px; right: 0; }
   .tfa-drive-actions .btn { font-size: 13px; padding: 10px 6px; }
 }
 @media (max-width: 390px) {
@@ -468,6 +482,50 @@
       root.style.bottom = bottom + 'px';
     }
   }
+  function drawLeads() {
+    var svg = root.querySelector('.tfa-drive-leads');
+    var canvas = root.querySelector('.tfa-drive-canvas');
+    if (!svg || !canvas || panel.hidden) return;
+    var box = canvas.getBoundingClientRect();
+    if (box.width < 2 || box.height < 2) return;
+    svg.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
+    svg.setAttribute('width', String(box.width));
+    svg.setAttribute('height', String(box.height));
+    var spots = root.querySelectorAll('.tfa-spot');
+    var parts = [
+      '<defs><marker id="tfa-lead-arrow" viewBox="0 0 8 8" refX="7.2" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto" markerUnits="strokeWidth">',
+      '<path d="M0.4 0.6 L7.4 4 L0.4 7.4 Z" fill="#f5a623" fill-opacity="0.85"></path>',
+      '</marker></defs>'
+    ];
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    for (var i = 0; i < spots.length; i++) {
+      var spot = spots[i];
+      var label = spot.querySelector('.tfa-spot-label');
+      var dot = spot.querySelector('.tfa-dot');
+      if (!label || !dot) continue;
+      var lr = label.getBoundingClientRect();
+      var dr = dot.getBoundingClientRect();
+      var below = spot.classList.contains('tfa-spot-below');
+      var dotCx = (dr.left + dr.right) / 2 - box.left;
+      var dotCy = (dr.top + dr.bottom) / 2 - box.top;
+      var labelLeft = lr.left - box.left;
+      var labelRight = lr.right - box.left;
+      var startX = clamp(dotCx, labelLeft + 8, labelRight - 8);
+      var startY = (below ? lr.top : lr.bottom) - box.top;
+      var dx = startX - dotCx;
+      var dy = startY - dotCy;
+      var len = Math.sqrt(dx * dx + dy * dy) || 1;
+      var radius = 9;
+      var endX = dotCx + (dx / len) * radius;
+      var endY = dotCy + (dy / len) * radius;
+      parts.push(
+        '<line x1="' + startX.toFixed(1) + '" y1="' + startY.toFixed(1) +
+        '" x2="' + endX.toFixed(1) + '" y2="' + endY.toFixed(1) +
+        '" stroke="#f5a623" stroke-width="1.5" stroke-opacity="0.85" stroke-linecap="round" marker-end="url(#tfa-lead-arrow)"></line>'
+      );
+    }
+    svg.innerHTML = parts.join('');
+  }
   function fitPanel() {
     panel.style.width = '';
     panel.style.maxWidth = '';
@@ -492,6 +550,7 @@
         pr = panel.getBoundingClientRect();
       }
     }
+    drawLeads();
   }
   function setAdvice(kind) {
     if (!actions) return;
@@ -512,6 +571,7 @@
       setAdvice('');
       panel.scrollTop = 0;
       if (live) live.textContent = '';
+      drawLeads();
       return;
     }
     readout.hidden = false;
@@ -529,6 +589,7 @@
     if (copy) copy.scrollTop = 0;
     panel.scrollTop = 0;
     fitPanel();
+    drawLeads();
     result.focus({ preventScroll: true });
   }
   function setOpen(on) {
@@ -538,6 +599,7 @@
     if (on) {
       place();
       fitPanel();
+      drawLeads();
       panel.focus();
     } else {
       showSymptom('');
@@ -599,14 +661,20 @@
     requestAnimationFrame(function () {
       scheduled = false;
       place();
-      if (!panel.hidden) fitPanel();
+      if (!panel.hidden) {
+        fitPanel();
+        drawLeads();
+      }
     });
   }
   function boot() {
     place();
     window.addEventListener('resize', schedule);
     window.addEventListener('scroll', schedule, { passive: true });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
+      place();
+      if (!panel.hidden) drawLeads();
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
