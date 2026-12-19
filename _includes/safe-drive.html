@@ -111,11 +111,14 @@
 .tfa-drive-launch {
   position: relative;
   z-index: 3;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
   width: 52px;
   height: 52px;
-  padding: 4px 3px;
+  padding: 4px;
   background: #0d0f12;
   color: #fff;
   border: 1.5px solid rgba(245, 184, 0, 0.85);
@@ -131,8 +134,11 @@
 .tfa-drive-icon,
 .tfa-drive-icon img {
   display: block;
-  width: 44px;
+  width: 100%;
+  max-width: 40px;
   height: auto;
+  margin: 0 auto;
+  object-fit: contain;
   background: #0d0f12;
   pointer-events: none;
 }
@@ -451,11 +457,12 @@
   white-space: nowrap;
   border: 0;
 }
+@media (max-width: 767px) {
+  .tfa-drive { left: 16px; bottom: 68px; }
+}
 @media (max-width: 640px) {
   .tfa-drive { left: 16px; }
-  .tfa-drive-launch { width: 48px; height: 48px; padding: 3px 2px; }
-  .tfa-drive-icon,
-  .tfa-drive-icon img { width: 42px; }
+  .tfa-drive-launch { width: 50px; height: 50px; padding: 4px; }
   .tfa-drive-q { top: 2px; right: 4px; font-size: 10px; }
   .tfa-drive-tip { font-size: 12px; left: 0; width: max-content; max-width: min(210px, calc(100vw - 32px)); white-space: nowrap; }
   .tfa-drive-title { font-size: 22px; }
@@ -539,42 +546,20 @@
     if (!a || !b) return false;
     return !(a.right < b.left - pad || a.left > b.right + pad || a.bottom < b.top - pad || a.top > b.bottom + pad);
   }
-  function obstacles() {
-    var list = [
-      document.querySelector('.tfa-qq-launch'),
-      document.querySelector('.callbar'),
-      document.querySelector('.tfa-cel-btn'),
-      document.querySelector('.tfa-10mm-btn')
-    ];
-    var extras = document.querySelectorAll('.hero .btn, #top h1, .hero-inner > p, .hero-meta, .hero-addr');
-    for (var i = 0; i < extras.length; i++) list.push(extras[i]);
-    return list;
+  function callbarBox() {
+    var bar = document.querySelector('.callbar');
+    if (!bar) return null;
+    var s = window.getComputedStyle(bar);
+    if (s.display === 'none' || s.visibility === 'hidden' || s.visibility === 'collapse') return null;
+    var r = bar.getBoundingClientRect();
+    if (r.height < 2 || r.width < 2) return null;
+    return r;
   }
   function place() {
-    var bar = document.querySelector('.callbar');
-    var barBox = shown(bar);
+    var barBox = callbarBox();
     var bottom = barBox ? Math.ceil(barBox.height) + 12 : 16;
-    var nav = document.querySelector('.nav');
-    var navFloor = nav ? nav.getBoundingClientRect().bottom + 8 : 8;
     root.style.left = '16px';
     root.style.bottom = bottom + 'px';
-    var guard = 4;
-    for (var n = 0; n < 18; n++) {
-      var box = launch.getBoundingClientRect();
-      if (box.top < navFloor) {
-        bottom = Math.max(16, bottom - 18);
-        root.style.bottom = bottom + 'px';
-        break;
-      }
-      var blocked = false;
-      var list = obstacles();
-      for (var i = 0; i < list.length; i++) {
-        if (hits(box, shown(list[i]), guard)) blocked = true;
-      }
-      if (!blocked) break;
-      bottom += 16;
-      root.style.bottom = bottom + 'px';
-    }
   }
   function drawLeads() {
     var svg = root.querySelector('.tfa-drive-leads');
@@ -787,11 +772,19 @@
       }
     });
   }
+  function schedulePanel() {
+    if (panel.hidden) return;
+    requestAnimationFrame(function () {
+      if (panel.hidden) return;
+      fitPanel();
+      drawLeads();
+    });
+  }
   function boot() {
     place();
     scheduleLaunchTip();
     window.addEventListener('resize', schedule);
-    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('scroll', schedulePanel, { passive: true });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
       place();
       if (!panel.hidden) drawLeads();
