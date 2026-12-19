@@ -14,6 +14,7 @@
     </div>
     <div class="tfa-drive-car">
       <div class="tfa-drive-canvas">
+        <svg class="tfa-drive-leads" aria-hidden="true" focusable="false"></svg>
         <div class="tfa-drive-figure">
         <picture class="tfa-drive-draw">
           <source srcset="/img/safe-drive-option-a.webp" type="image/webp">
@@ -119,16 +120,16 @@
   cursor: pointer;
   box-shadow:
     0 6px 14px rgba(0, 0, 0, 0.32),
-    0 0 0 0.8px rgba(245, 166, 35, 0.176),
-    0 0 8px 0.8px rgba(245, 166, 35, 0.224);
+    0 0 0 0.9px rgba(245, 166, 35, 0.198),
+    0 0 9px 0.9px rgba(245, 166, 35, 0.252);
 }
 .tfa-drive-launch:hover,
 .tfa-drive-launch:focus-visible {
   border-color: rgba(255, 176, 0, 0.78);
   box-shadow:
     0 6px 14px rgba(0, 0, 0, 0.32),
-    0 0 0 0.8px rgba(255, 176, 0, 0.224),
-    0 0 9.6px 0.8px rgba(245, 166, 35, 0.272);
+    0 0 0 0.9px rgba(255, 176, 0, 0.252),
+    0 0 10.8px 0.9px rgba(245, 166, 35, 0.306);
 }
 .tfa-drive-icon,
 .tfa-drive-icon img {
@@ -160,6 +161,15 @@
 }
 .tfa-drive-car { filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.45)); }
 .tfa-drive-canvas { position: relative; z-index: 2; padding: 46px 10px 50px; }
+.tfa-drive-leads {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 3;
+}
 .tfa-drive-figure { position: relative; background: #121a22; }
 .tfa-drive-panel.is-result .tfa-drive-canvas { padding-top: 40px; padding-bottom: 44px; }
 .tfa-drive-panel.is-result .tfa-drive-figure { width: 88%; margin: 0 auto; }
@@ -463,6 +473,50 @@
       root.style.bottom = bottom + 'px';
     }
   }
+  function drawLeads() {
+    var svg = root.querySelector('.tfa-drive-leads');
+    var canvas = root.querySelector('.tfa-drive-canvas');
+    if (!svg || !canvas || panel.hidden) return;
+    var box = canvas.getBoundingClientRect();
+    if (box.width < 2 || box.height < 2) return;
+    svg.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
+    svg.setAttribute('width', String(box.width));
+    svg.setAttribute('height', String(box.height));
+    var spots = root.querySelectorAll('.tfa-spot');
+    var parts = [
+      '<defs><marker id="tfa-lead-arrow" viewBox="0 0 8 8" refX="7.2" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto" markerUnits="strokeWidth">',
+      '<path d="M0.4 0.6 L7.4 4 L0.4 7.4 Z" fill="#f5a623" fill-opacity="0.85"></path>',
+      '</marker></defs>'
+    ];
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    for (var i = 0; i < spots.length; i++) {
+      var spot = spots[i];
+      var label = spot.querySelector('.tfa-spot-label');
+      var dot = spot.querySelector('.tfa-dot');
+      if (!label || !dot) continue;
+      var lr = label.getBoundingClientRect();
+      var dr = dot.getBoundingClientRect();
+      var below = spot.classList.contains('tfa-spot-below');
+      var dotCx = (dr.left + dr.right) / 2 - box.left;
+      var dotCy = (dr.top + dr.bottom) / 2 - box.top;
+      var labelLeft = lr.left - box.left;
+      var labelRight = lr.right - box.left;
+      var startX = clamp(dotCx, labelLeft + 8, labelRight - 8);
+      var startY = (below ? lr.top : lr.bottom) - box.top;
+      var dx = startX - dotCx;
+      var dy = startY - dotCy;
+      var len = Math.sqrt(dx * dx + dy * dy) || 1;
+      var radius = 9;
+      var endX = dotCx + (dx / len) * radius;
+      var endY = dotCy + (dy / len) * radius;
+      parts.push(
+        '<line x1="' + startX.toFixed(1) + '" y1="' + startY.toFixed(1) +
+        '" x2="' + endX.toFixed(1) + '" y2="' + endY.toFixed(1) +
+        '" stroke="#f5a623" stroke-width="1.5" stroke-opacity="0.85" stroke-linecap="round" marker-end="url(#tfa-lead-arrow)"></line>'
+      );
+    }
+    svg.innerHTML = parts.join('');
+  }
   function fitPanel() {
     panel.style.width = '';
     panel.style.maxWidth = '';
@@ -487,6 +541,7 @@
         pr = panel.getBoundingClientRect();
       }
     }
+    drawLeads();
   }
   function setAdvice(kind) {
     if (!actions) return;
@@ -507,6 +562,7 @@
       setAdvice('');
       panel.scrollTop = 0;
       if (live) live.textContent = '';
+      drawLeads();
       return;
     }
     readout.hidden = false;
@@ -524,6 +580,7 @@
     if (copy) copy.scrollTop = 0;
     panel.scrollTop = 0;
     fitPanel();
+    drawLeads();
     result.focus({ preventScroll: true });
   }
   function setOpen(on) {
@@ -533,6 +590,7 @@
     if (on) {
       place();
       fitPanel();
+      drawLeads();
       panel.focus();
     } else {
       showSymptom('');
@@ -594,14 +652,20 @@
     requestAnimationFrame(function () {
       scheduled = false;
       place();
-      if (!panel.hidden) fitPanel();
+      if (!panel.hidden) {
+        fitPanel();
+        drawLeads();
+      }
     });
   }
   function boot() {
     place();
     window.addEventListener('resize', schedule);
     window.addEventListener('scroll', schedule, { passive: true });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
+      place();
+      if (!panel.hidden) drawLeads();
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
