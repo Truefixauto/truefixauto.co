@@ -1,0 +1,1544 @@
+const TONES = {
+  red: "#ff3b30",
+  amber: "#ffb020",
+  green: "#34c759",
+  blue: "#4da3ff"
+};
+
+const COLOR_LABEL = {
+  red: "Red",
+  amber: "Amber or yellow",
+  green: "Green",
+  blue: "Blue"
+};
+
+const LIGHTS = [
+  { id: "brake", name: "Brake system light", tone: "red", urgency: "STOP DRIVING", copy: "The parking brake may be on, or the brake system needs a check.", explain: "If the parking brake is off and this light stays on, brake performance may be reduced.", drive: "Only if the parking brake was on and the light goes out after you release it. Otherwise stop when it is safe.", steps: ["Make sure the parking brake is fully released.", "If the light stays on, check whether the pedal feels normal.", "If braking feels weak, pull over when it is safe and have the car checked."], causes: ["Parking brake left on", "Low brake fluid", "A brake hydraulic fault"] },
+  { id: "temp", name: "Engine temperature light", tone: "red", urgency: "STOP DRIVING", copy: "The engine is running too hot. Stop as soon as it is safe.", explain: "Overheating can damage the engine. Pull over when you can do it safely, turn the engine off, and let it cool.", drive: "No. Pull over and turn the engine off as soon as it is safe.", steps: ["Pull over safely and turn the engine off.", "Let the engine cool before you check anything.", "Have the cooling system checked before you drive again."], causes: ["Low coolant", "A stuck thermostat or failed fan", "A coolant leak or water pump problem"] },
+  { id: "oil", name: "Oil pressure light", tone: "red", urgency: "STOP DRIVING", copy: "Oil pressure is too low to protect the engine. Stop as soon as it is safe.", explain: "Without enough oil pressure, engine parts can wear quickly. This is not the same as a reminder to change the oil.", drive: "No. Pull over and turn the engine off as soon as it is safe.", steps: ["Pull over safely and turn the engine off.", "Wait a few minutes, then check the oil level if you can do that safely.", "If the level is fine and the light stays on, do not keep driving."], causes: ["Low oil level", "A failing oil pump or pressure switch", "An oil leak"] },
+  { id: "trans", name: "Transmission temperature light", tone: "red", urgency: "STOP DRIVING", copy: "The transmission is running too hot. Stop as soon as it is safe.", explain: "Heat can damage the transmission. Pull over when you can do it safely and let it cool.", drive: "No. Pull over and let it cool as soon as it is safe.", steps: ["Pull over safely.", "Let the transmission cool.", "Have it checked before a long drive."], causes: ["Low or old transmission fluid", "Heavy load or towing heat", "A cooler or sensor fault"] },
+  { id: "cel", name: "Check engine light", tone: "amber", urgency: "CHECK SOON", copy: "A steady check engine light means the engine computer stored a fault.", explain: "The car can often still run, but the fault can affect emissions, fuel use, or how the engine runs.", drive: "Usually yes for a short trip if the car runs normally. Get it checked soon.", steps: ["Watch for shaking, power loss, or a flashing light.", "If the light starts flashing, pull over when you can do it safely.", "Have the fault checked before a long trip."], causes: ["A loose or faulty gas cap", "A sensor or emissions fault", "A misfire or ignition problem"] },
+  { id: "battery", name: "Battery or charging light", tone: "red", urgency: "CHECK SOON", copy: "The charging system is not keeping the battery charged.", explain: "The car may keep running for a while on battery power, then stall.", drive: "Only as far as you must. The car can stall once the battery runs down.", steps: ["Turn off extra electrical loads if you can.", "Watch for dim lights or a rough idle.", "Have the charging system checked soon."], causes: ["A failing alternator", "A loose or broken belt", "A weak battery or cable connection"] },
+  { id: "airbag", name: "Airbag light", tone: "red", urgency: "CHECK SOON", copy: "The airbag system found a fault.", explain: "Some airbags may not deploy in a crash while this light is on.", drive: "The car can usually still be driven, but the airbags may not work. Have it checked soon.", steps: ["Do not ignore a light that stays on.", "Avoid tapping or covering the airbag areas.", "Have the airbag system checked soon."], causes: ["A seat sensor or connector fault", "A clock spring or wiring problem", "A stored crash sensor fault"] },
+  { id: "abs", name: "ABS light", tone: "amber", urgency: "CHECK SOON", copy: "The anti-lock brake system has a fault.", explain: "Regular brakes usually still work, but the wheels can lock in a hard stop.", drive: "Yes, with extra care. Have it checked soon.", steps: ["Drive gently and leave more following distance.", "Avoid hard stops if you can.", "Have the ABS checked soon."], causes: ["A wheel speed sensor fault", "Low brake fluid", "An ABS module or wiring fault"] },
+  { id: "steer", name: "Power steering light", tone: "amber", urgency: "CHECK SOON", copy: "Steering assist may be reduced, so the wheel can feel heavy.", explain: "You can usually still steer, but it may take more effort.", drive: "Only if you can steer safely. If the wheel is very hard to turn, stop when it is safe.", steps: ["Notice whether the wheel feels heavier than normal.", "Drive slowly if you continue.", "Have the steering system checked soon."], causes: ["Low power steering fluid on some cars", "An electric assist fault", "A belt or pump problem"] },
+  { id: "tire", name: "Tire pressure light", tone: "amber", urgency: "CHECK SOON", copy: "One or more tires may be low on air.", explain: "Low pressure can affect handling and tire wear. Check the pressure when you can stop safely.", drive: "Yes, after you check the tires if it is safe to stop. Do not ignore a tire that keeps losing air.", steps: ["Stop when it is safe and look at the tires.", "Check pressures against the driver door sticker.", "Have a leaking tire checked."], causes: ["A slow leak or nail", "Cold weather pressure drop", "A faulty pressure sensor"] },
+  { id: "pads", name: "Brake pad wear light", tone: "amber", urgency: "CHECK SOON", copy: "The brake pads may be worn.", explain: "Worn pads can reduce stopping power and damage the rotors.", drive: "Yes, gently, and have the brakes checked soon.", steps: ["Avoid hard stops if you can.", "Listen for grinding or scraping.", "Have the brakes checked soon."], causes: ["Worn brake pads", "A pad wear sensor", "Uneven pad wear"] },
+  { id: "esc", name: "Traction or stability light", tone: "amber", urgency: "CHECK SOON", copy: "The light stays on when the system is off or needs a check.", explain: "A steady traction or stability light can mean the system is off or has a fault.", drive: "Yes, gently. Have the system inspected.", steps: ["Drive gently.", "Check whether the system was switched off.", "Have it inspected if the light stays on."], causes: ["The system was switched off", "A wheel speed sensor fault", "A stability control fault"] },
+  { id: "bulb", name: "Bulb out light", tone: "amber", urgency: "CHECK SOON", copy: "An exterior bulb may be out.", explain: "Other drivers may not see your brake lights, turn signals, or headlights.", drive: "Yes, with care, and have the bulb checked soon.", steps: ["Check headlights, brake lights, and turn signals.", "Have a failed bulb replaced.", "If the bulbs look fine, have the circuit checked."], causes: ["A burned out bulb", "A socket or wiring fault"] },
+  { id: "maint", name: "Maintenance light", tone: "amber", urgency: "CHECK SOON", copy: "A scheduled service may be due.", explain: "This light is a reminder, not a sudden failure. Book a visit when you can.", drive: "Yes. Book service when you can.", steps: ["Check the owner manual for what this reminder means on your car.", "Book a service visit.", "Do not ignore it for a long time."], causes: ["Oil life or mileage reminder", "A scheduled inspection due"] },
+  { id: "fuel", name: "Low fuel light", tone: "amber", urgency: "BEFORE YOU DRIVE", copy: "The tank is low. Refuel when you can do it safely.", explain: "This light is a reminder that fuel is low. Running very low can leave you stranded.", drive: "Yes. Refuel when you can do it safely.", steps: ["Plan a stop for fuel.", "Do not wait until the car sputters.", "If the car stalls, move it out of traffic if you can do that safely."], causes: ["Low fuel level", "A fuel gauge or sender fault if the tank is not low"] },
+  { id: "belt", name: "Seat belt light", tone: "red", urgency: "BEFORE YOU DRIVE", copy: "A seat belt is not fastened. Buckle up before you drive.", explain: "This light stays on until the belts in use are fastened.", drive: "Yes, after everyone is buckled.", steps: ["Fasten the seat belts.", "Check that the light goes out.", "If it stays on with belts fastened, have the reminder checked."], causes: ["An unbuckled belt", "A seat sensor or buckle switch fault"] },
+  { id: "door", name: "Door open light", tone: "red", urgency: "BEFORE YOU DRIVE", copy: "A door, hood, or trunk may be open.", explain: "Close it before you drive. Driving with a door or hood open is not safe.", drive: "No, not until the door, hood, or trunk is closed.", steps: ["Stop when it is safe.", "Close the open door, hood, or trunk.", "If the light stays on, have the switch checked."], causes: ["A door, hood, or trunk not fully closed", "A faulty latch switch"] },
+  { id: "washer", name: "Washer fluid light", tone: "amber", urgency: "BEFORE YOU DRIVE", copy: "Washer fluid is low. Refill it when you can.", explain: "You may not be able to clear the windshield.", drive: "Yes. Refill when you can, especially in rain or snow.", steps: ["Refill with washer fluid.", "Check that the light goes out.", "If it stays on with a full tank, have the sensor checked."], causes: ["Low washer fluid", "A fluid level sensor fault"] },
+  { id: "glow", name: "Glow plug light", tone: "amber", urgency: "SYSTEM ON", copy: "On a diesel, the glow plugs are warming the engine.", explain: "Wait for the light to go out before you start. Have it checked if it stays on or flashes while driving.", drive: "Yes, once it goes out after start up. If it flashes while driving, get it checked soon.", steps: ["Turn the key on and wait for the light to go out.", "Then start the engine.", "If it stays on or flashes while driving, have it checked."], causes: ["Normal diesel warm up", "A glow plug or relay fault", "An engine computer fault"] },
+  { id: "lamps", name: "Headlights on light", tone: "green", urgency: "SYSTEM ON", copy: "The headlights or parking lights are on.", explain: "This light means the lamps are on. Turn them off when you park if the car does not do that for you.", drive: "Yes.", steps: ["Leave the lights on while driving if you need them.", "Turn them off when you park if needed.", "If the battery is weak, have the charging system checked."], causes: ["Headlights or parking lights switched on", "Automatic lights left on"] },
+  { id: "highbeam", name: "High beam light", tone: "blue", urgency: "SYSTEM ON", copy: "The high beams are on. Dim them for oncoming traffic.", explain: "This light means the high beams are on. Dim them when other drivers are coming toward you.", drive: "Yes. Dim the high beams for other traffic.", steps: ["Dim the high beams for oncoming cars.", "Use high beams only when the road is clear.", "If they will not dim, have the switch checked."], causes: ["High beams switched on", "A stuck dimmer switch"] },
+  { id: "cruise", name: "Cruise control light", tone: "green", urgency: "SYSTEM ON", copy: "Cruise control is on or ready.", explain: "This light means cruise control is on or ready. Turn it off if you do not want the car to hold speed.", drive: "Yes. Turn cruise off in traffic, rain, or if you want full control of speed.", steps: ["Confirm whether cruise is set.", "Turn it off if you do not want it.", "If it will not turn off, use the brake and have it checked."], causes: ["Cruise control switched on", "Cruise set to hold speed"] }
+];
+
+const MODES = {
+  cel: {
+    fallback: "steady",
+    options: [
+      { id: "steady", label: "Steady", urgency: "CHECK SOON", copy: "A steady check engine light means the engine computer stored a fault.", explain: "The car can often still run, but the fault can affect emissions, fuel use, or how the engine runs.", drive: "Usually yes for a short trip if the car runs normally. Get it checked soon.", steps: ["Watch for shaking, power loss, or a flashing light.", "If the light starts flashing, pull over when you can do it safely.", "Have the fault checked before a long trip."], causes: ["A loose or faulty gas cap", "A sensor or emissions fault", "A misfire or ignition problem"] },
+      { id: "flashing", label: "Flashing", urgency: "STOP DRIVING", copy: "A flashing check engine light can mean a serious misfire.", explain: "A flash usually means the engine is misfiring badly enough to damage the catalytic converter.", drive: "No. Pull over when you can do it safely and have the car towed.", steps: ["Ease off the gas and pull over when it is safe.", "Turn the engine off.", "Have the car towed for a check."], causes: ["A failed ignition coil or spark plug", "A fuel delivery problem", "A vacuum leak or sensor fault"] }
+    ]
+  },
+  esc: {
+    fallback: "stays-on",
+    options: [
+      { id: "flashes", label: "Flashes briefly", urgency: "SYSTEM ON", copy: "The car is helping control a skid.", explain: "A brief flash is normal on snow, ice, or wet roads while the system helps keep control.", drive: "Yes. Ease off the gas and drive to the conditions.", steps: ["Ease off the gas.", "Steer smoothly.", "Keep extra space until the road is clear."], causes: ["Normal traction help on a slippery road", "Hard acceleration on a wet or icy surface"] },
+      { id: "stays-on", label: "Stays on", urgency: "CHECK SOON", copy: "The light stays on when the system is off or needs a check.", explain: "A steady traction or stability light can mean the system is off or has a fault.", drive: "Yes, gently. Have the system inspected.", steps: ["Drive gently.", "Check whether the system was switched off.", "Have it inspected if the light stays on."], causes: ["The system was switched off", "A wheel speed sensor fault", "A stability control fault"] }
+    ]
+  }
+};
+
+const LOOKS = {
+  brake: ["circle with exclamation", "circle with (!)", "brake circle"],
+  temp: ["thermometer", "temperature gauge", "thermometer in waves"],
+  oil: ["oil can", "genie lamp", "oil lamp"],
+  trans: ["gear with heat symbol", "transmission heat gauge"],
+  cel: ["engine", "check engine", "flashing check engine", "steady check engine", "flashing engine"],
+  battery: ["box with plus minus", "battery", "plus minus"],
+  airbag: ["person with ball", "person with circle", "airbag", "srs"],
+  abs: ["abs circle", "circle with abs"],
+  steer: ["steering wheel", "wheel with exclamation"],
+  tire: ["horseshoe with exclamation point", "horseshoe", "tire exclamation", "flat tire", "tpms", "dotted circle"],
+  pads: ["brake pad", "circle with dashed arcs"],
+  esc: ["car with squiggly lines", "skidding car", "swerving car", "skid marks"],
+  bulb: ["light bulb", "bulb with exclamation"],
+  maint: ["wrench", "spanner"],
+  fuel: ["gas pump", "fuel pump"],
+  belt: ["seatbelt", "seat belt", "person with belt"],
+  door: ["open door", "car door", "car with open doors"],
+  washer: ["windshield fountain", "windshield spray", "washer"],
+  glow: ["coil", "spring", "glow coil"],
+  lamps: ["headlight", "green light", "lamp with rays"],
+  highbeam: ["blue light", "high beam", "blue headlight"],
+  cruise: ["speedometer", "cruise gauge", "gauge with arrow"]
+};
+
+const MARKS = {
+  brake: { labels: ["BRAKE", "(!)", "(P)"], note: "Some cars show BRAKE or a circle with an exclamation for the brake system. A P in a circle often means the parking brake is on." },
+  temp: { labels: ["thermometer", "TEMP"], note: "Most cars use a thermometer symbol. Some also show a temperature message." },
+  oil: { labels: ["oil can", "OIL"], note: "The usual mark is an oil can. Some cars add the word OIL." },
+  trans: { labels: ["AT", "gear"], note: "A transmission temperature warning may show a gear or the letters AT with a heat symbol." },
+  cel: { labels: ["CHECK", "SERVICE ENGINE SOON", "MIL"], note: "This light may say CHECK, SERVICE ENGINE SOON, or show an engine symbol. MIL means malfunction indicator lamp." },
+  battery: { labels: ["ALT", "GEN", "CHG"], note: "Charging warnings may use a battery symbol or the letters ALT, GEN, or CHG." },
+  airbag: { labels: ["SRS", "AIR BAG"], note: "Airbag warnings often say SRS or AIR BAG, or show a seated person with a circle." },
+  abs: { labels: ["ABS"], note: "The usual mark is the letters ABS inside or beside a circle." },
+  steer: { labels: ["EPS", "steering wheel"], note: "Power steering warnings often show a steering wheel, sometimes with EPS." },
+  tire: { labels: ["TPMS", "LOW TIRE"], note: "Tire pressure warnings may show a horseshoe with an exclamation, or say TPMS or LOW TIRE." },
+  pads: { labels: ["BRAKE PAD"], note: "Pad wear warnings often show a circle with dashed arcs on both sides." },
+  esc: { labels: ["ESC", "VSC", "TCS", "ESP", "TRAC OFF"], note: "Stability and traction warnings may say ESC, VSC, TCS, ESP, or TRAC OFF, or show a skidding car over wavy tracks." },
+  bulb: { labels: ["lamp", "bulb"], note: "A bulb out warning may show a lamp symbol or a bulb message." },
+  maint: { labels: ["MAINT REQD", "SERVICE DUE"], note: "Maintenance reminders may say MAINT REQD or SERVICE DUE, or show a wrench." },
+  fuel: { labels: ["fuel pump"], note: "Low fuel is usually a pump symbol, sometimes with a low fuel message." },
+  belt: { labels: ["seat belt"], note: "The usual mark is a person with a belt across the chest." },
+  door: { labels: ["door"], note: "Door warnings often show a car with an open door." },
+  washer: { labels: ["washer"], note: "Washer warnings often show a windshield with spray rising from the bottom." },
+  glow: { labels: ["glow plug"], note: "Diesel glow plug warnings usually show a coil or looped line." },
+  lamps: { labels: ["lights"], note: "A green lamp symbol usually means the headlights or parking lights are on." },
+  highbeam: { labels: ["high beam"], note: "A blue lamp symbol usually means the high beams are on." },
+  cruise: { labels: ["CRUISE"], note: "Cruise control may show a gauge symbol or the word CRUISE." }
+};
+
+const SERVICES = {
+  brake: [{ href: "brake-repair-colorado-springs.html", label: "Brake repair" }, { href: "brake-fluid-colorado-springs.html", label: "Brake fluid" }],
+  temp: [{ href: "coolant-colorado-springs.html", label: "Coolant service" }, { href: "radiator-repair-colorado-springs.html", label: "Radiator repair" }],
+  oil: [{ href: "oil-change-colorado-springs.html", label: "Oil change" }],
+  trans: [{ href: "transmission-repair-colorado-springs.html", label: "Transmission repair" }, { href: "transmission-fluid-colorado-springs.html", label: "Transmission fluid" }],
+  cel: [{ href: "check-engine-light-colorado-springs.html", label: "Check engine light" }, { href: "computer-diagnostics-colorado-springs.html", label: "Computer diagnostics" }],
+  battery: [{ href: "battery-replacement-colorado-springs.html", label: "Battery replacement" }, { href: "alternator-repair-colorado-springs.html", label: "Alternator repair" }],
+  abs: [{ href: "abs-repair-colorado-springs.html", label: "ABS repair" }],
+  steer: [{ href: "power-steering-repair-colorado-springs.html", label: "Power steering repair" }, { href: "steering-repair-colorado-springs.html", label: "Steering repair" }],
+  pads: [{ href: "brake-pads-colorado-springs.html", label: "Brake pads" }],
+  bulb: [{ href: "headlight-repair-colorado-springs.html", label: "Headlight repair" }],
+  maint: [{ href: "maintenance-colorado-springs.html", label: "Maintenance" }],
+  washer: [{ href: "windshield-wipers-colorado-springs.html", label: "Windshield wipers" }],
+  glow: [{ href: "computer-diagnostics-colorado-springs.html", label: "Computer diagnostics" }],
+  lamps: [{ href: "headlight-repair-colorado-springs.html", label: "Headlight repair" }],
+  highbeam: [{ href: "headlight-repair-colorado-springs.html", label: "Headlight repair" }]
+};
+
+const ALIASES = {
+  "check-engine": "cel",
+  "check-engine-flashing": "cel",
+  "cel-flash": "cel",
+  "oil-pressure": "oil",
+  "tire-pressure": "tire"
+};
+
+const canvas = document.getElementById("wl-canvas");
+const stage = document.getElementById("wl-stage");
+const resetBtn = document.getElementById("wl-reset");
+const result = document.getElementById("wl-result");
+const idle = document.getElementById("wl-idle");
+const resultTitle = document.getElementById("wl-title");
+const resultCopy = document.getElementById("wl-copy");
+const resultIcon = document.getElementById("wl-icon");
+const resultUrgency = document.getElementById("wl-urgency");
+const resultColor = document.getElementById("wl-color");
+const resultMarks = document.getElementById("wl-marks");
+const resultMarkNote = document.getElementById("wl-mark-note");
+const resultMarksWrap = document.getElementById("wl-marks-wrap");
+const resultDrive = document.getElementById("wl-drive");
+const resultDriveBox = document.getElementById("wl-drive-box");
+const resultSteps = document.getElementById("wl-steps");
+const resultCauses = document.getElementById("wl-causes");
+const resultService = document.getElementById("wl-service");
+const modeBox = document.getElementById("wl-mode-box");
+const modeToggle = document.getElementById("wl-mode-toggle");
+const copyBtn = document.getElementById("wl-copy-link");
+const copyStatus = document.getElementById("wl-copy-status");
+const closeBtn = document.getElementById("wl-close");
+const sheetBack = document.getElementById("wl-sheet-back");
+const tip = document.getElementById("wl-tip");
+const live = document.getElementById("wl-status");
+const fallback = document.getElementById("wl-fallback");
+const cardGrid = document.getElementById("wl-cards");
+const emptyBox = document.getElementById("wl-empty");
+const emptyMsg = document.getElementById("wl-empty-msg");
+const emptyFilter = document.getElementById("wl-empty-filter");
+const clearSearchBtn = document.getElementById("wl-clear-search");
+const showAllBtn = document.getElementById("wl-show-all");
+const hitLayer = document.getElementById("wl-hitlayer");
+const searchInput = document.getElementById("wl-search");
+const searchTop = document.getElementById("wl-search-top");
+const matchesBox = document.getElementById("wl-matches");
+const matchesTop = document.getElementById("wl-matches-top");
+const filterButtons = document.querySelectorAll("[data-filter]");
+const urgencyButtons = document.querySelectorAll("[data-urgency-filter]");
+const countEl = document.getElementById("wl-count");
+const side = document.getElementById("wl-side");
+const mobileSlot = document.getElementById("wl-mobile-slot");
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const iconCache = {};
+let THREE = null;
+let sceneApi = null;
+let selectedId = "";
+let selectedMode = "";
+let sheetOpen = false;
+let lastTrigger = null;
+let lastAutoQuery = "";
+
+function isCompact() {
+  return window.innerWidth < 980;
+}
+
+function lightById(id) {
+  return LIGHTS.find((item) => item.id === id);
+}
+
+function resolveId(raw) {
+  if (!raw) return "";
+  if (lightById(raw)) return raw;
+  return ALIASES[raw] || "";
+}
+
+function modePack(id, mode) {
+  const pack = MODES[id];
+  if (!pack) return null;
+  const want = mode || pack.fallback;
+  return pack.options.find((item) => item.id === want) || pack.options.find((item) => item.id === pack.fallback);
+}
+
+function viewFor(id, mode) {
+  const info = lightById(id);
+  if (!info) return null;
+  const extra = modePack(id, mode);
+  return extra ? Object.assign({}, info, extra, { id: info.id, name: info.name, tone: info.tone, mode: extra.id }) : Object.assign({}, info, { mode: "" });
+}
+
+function lightUrl(id, mode) {
+  const url = new URL(window.location.href);
+  if (id === "cel" && mode === "flashing") {
+    url.searchParams.set("light", "check-engine-flashing");
+    url.searchParams.delete("mode");
+  } else if (id === "cel") {
+    url.searchParams.set("light", "check-engine");
+    url.searchParams.delete("mode");
+  } else if (id) {
+    url.searchParams.set("light", id);
+    const pack = MODES[id];
+    if (pack && mode && mode !== pack.fallback) url.searchParams.set("mode", mode);
+    else url.searchParams.delete("mode");
+  } else {
+    url.searchParams.delete("light");
+    url.searchParams.delete("mode");
+  }
+  return url.pathname + url.search + url.hash;
+}
+
+function writeLightParam(id, mode) {
+  const next = lightUrl(id, mode);
+  if (next !== window.location.pathname + window.location.search + window.location.hash) {
+    window.history.replaceState({}, "", next);
+  }
+}
+
+function iconUrl(id) {
+  if (!iconCache[id]) iconCache[id] = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(symbolSvg(lightById(id)));
+  return iconCache[id];
+}
+
+function setResetVisible(on) {
+  if (resetBtn) resetBtn.hidden = !on;
+}
+
+function setCardState(id) {
+  document.querySelectorAll(".wl-card").forEach((card) => {
+    const on = card.getAttribute("data-light") === id;
+    card.classList.toggle("is-on", on);
+    card.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+
+function fillList(el, items) {
+  if (!el) return;
+  el.innerHTML = "";
+  items.forEach((text) => {
+    const item = document.createElement("li");
+    item.textContent = text;
+    el.appendChild(item);
+  });
+}
+
+function placePanel(useSheet) {
+  if (!result || !side || !mobileSlot) return;
+  if (isCompact() && selectedId && !useSheet) {
+    mobileSlot.appendChild(result);
+  } else {
+    side.insertBefore(result, idle);
+  }
+  result.classList.toggle("is-sheet", Boolean(useSheet && isCompact() && selectedId));
+  if (sheetBack) {
+    const on = Boolean(useSheet && isCompact() && selectedId);
+    sheetBack.hidden = !on;
+    sheetBack.classList.toggle("is-on", on);
+  }
+  sheetOpen = Boolean(useSheet && isCompact() && selectedId);
+}
+
+function showCopy(id, mode) {
+  const view = viewFor(id, mode);
+  setCardState(id || "");
+  writeLightParam(view ? view.id : "", view ? view.mode : "");
+  selectedId = view ? view.id : "";
+  selectedMode = view ? view.mode : "";
+  if (!view) {
+    if (result) result.hidden = true;
+    if (idle) idle.hidden = false;
+    if (live) live.textContent = "";
+    if (tip) tip.hidden = true;
+    placePanel(false);
+    return;
+  }
+  if (result) {
+    result.hidden = false;
+    result.setAttribute("data-urgency", view.urgency);
+  }
+  if (idle) idle.hidden = true;
+  if (resultTitle) resultTitle.textContent = view.name;
+  if (resultCopy) resultCopy.textContent = view.explain;
+  if (resultIcon) resultIcon.src = iconUrl(view.id);
+  if (resultUrgency) {
+    resultUrgency.textContent = view.urgency;
+    resultUrgency.setAttribute("data-urgency", view.urgency);
+  }
+  if (resultColor) resultColor.textContent = COLOR_LABEL[view.tone];
+  if (modeBox && modeToggle) {
+    const pack = MODES[view.id];
+    modeBox.hidden = !pack;
+    modeToggle.innerHTML = "";
+    if (pack) {
+      pack.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "wl-mode-btn" + (opt.id === view.mode ? " is-on" : "");
+        btn.setAttribute("role", "radio");
+        btn.setAttribute("aria-checked", opt.id === view.mode ? "true" : "false");
+        btn.textContent = opt.label;
+        btn.addEventListener("click", () => selectLight(view.id, opt.id, "mode"));
+        modeToggle.appendChild(btn);
+      });
+    }
+  }
+  const marks = MARKS[view.id];
+  if (resultMarksWrap) resultMarksWrap.hidden = !marks;
+  if (marks && resultMarks) resultMarks.textContent = marks.labels.join(", ");
+  if (marks && resultMarkNote) resultMarkNote.textContent = marks.note;
+  if (resultDrive) resultDrive.textContent = view.drive;
+  if (resultDriveBox) resultDriveBox.setAttribute("data-tone", view.tone);
+  fillList(resultSteps, view.steps);
+  fillList(resultCauses, view.causes);
+  if (resultService) {
+    const links = SERVICES[view.id] ? SERVICES[view.id].slice() : [];
+    if (view.id === "cel" && view.mode === "flashing") {
+      links.push({ href: "catalytic-converter-colorado-springs.html", label: "Catalytic converter" });
+    }
+    resultService.hidden = !links.length;
+    resultService.innerHTML = links.length
+      ? "Related service: " + links.map((item) => '<a href="' + item.href + '">' + item.label + "</a>").join(", ")
+      : "";
+  }
+  if (copyBtn) {
+    copyBtn.textContent = "Copy link";
+    copyBtn.classList.remove("is-copied");
+  }
+  if (copyStatus) copyStatus.hidden = true;
+  if (tip) {
+    tip.hidden = false;
+    tip.textContent = view.mode ? view.name + " (" + (modePack(view.id, view.mode) || {}).label + ")" : view.name;
+  }
+  if (live) live.textContent = view.name + ". " + view.copy;
+}
+
+function clusterButton(id) {
+  return hitLayer ? hitLayer.querySelector('.wl-hit[data-light="' + id + '"]') : null;
+}
+
+function rememberTrigger(source, id, trigger) {
+  if (trigger && typeof trigger.focus === "function") {
+    lastTrigger = trigger;
+    return;
+  }
+  if (source === "card") lastTrigger = document.querySelector('.wl-card[data-light="' + id + '"]');
+  else if (source === "cluster" || source === "key") lastTrigger = clusterButton(id);
+  else if (source === "quick") lastTrigger = document.querySelector('[data-quick="' + id + '"]');
+}
+
+function selectLight(id, mode, source, trigger) {
+  const resolved = resolveId(id);
+  if (!resolved) return;
+  const pack = MODES[resolved];
+  const nextMode = pack ? (mode || pack.fallback) : "";
+  if (source !== "mode" && source !== "url" && source !== "api") rememberTrigger(source, resolved, trigger);
+  showCopy(resolved, nextMode);
+  const useSheet = source === "card" || source === "match" || (source === "mode" && sheetOpen);
+  placePanel(useSheet);
+  if (sceneApi) sceneApi.highlight(resolved, nextMode);
+  if (source !== "mode" && source !== "url" && source !== "api" && source !== "search") {
+    if (useSheet && closeBtn) closeBtn.focus();
+    else if (resultTitle) resultTitle.focus();
+  }
+  if (isCompact() && result && !useSheet) {
+    window.setTimeout(() => {
+      result.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+    }, reduceMotion ? 0 : 180);
+  }
+}
+
+function resetSelection() {
+  const back = lastTrigger;
+  showCopy("");
+  if (sceneApi) sceneApi.clear();
+  setResetVisible(false);
+  if (back && document.contains(back) && typeof back.focus === "function") {
+    window.setTimeout(() => back.focus(), 0);
+  }
+}
+
+function haystack(info) {
+  const looks = (LOOKS[info.id] || []).join(" ");
+  const marks = MARKS[info.id] ? MARKS[info.id].labels.join(" ") + " " + MARKS[info.id].note : "";
+  const modes = MODES[info.id] ? MODES[info.id].options.map((item) => item.label + " " + item.copy + " " + item.explain).join(" ") : "";
+  return (info.name + " " + info.copy + " " + info.explain + " " + info.urgency + " " + looks + " " + marks + " " + modes).toLowerCase();
+}
+
+function normalizeText(value) {
+  return String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+function editDistance(a, b) {
+  if (a === b) return 0;
+  if (!a.length) return b.length;
+  if (!b.length) return a.length;
+  const row = [];
+  for (let j = 0; j <= b.length; j++) row[j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    let prev = i - 1;
+    row[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const cur = row[j];
+      const cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + cost);
+      prev = cur;
+    }
+  }
+  return row[b.length];
+}
+
+function tokenClose(queryToken, hayToken) {
+  if (!queryToken || !hayToken) return false;
+  if (hayToken.indexOf(queryToken) !== -1 || (hayToken.length >= 4 && queryToken.indexOf(hayToken) !== -1)) return true;
+  if (queryToken.length < 4 || hayToken.length < 4) return false;
+  const limit = queryToken.length >= 8 || hayToken.length >= 8 ? 2 : 1;
+  return editDistance(queryToken, hayToken) <= limit;
+}
+
+function textMatches(info, query) {
+  const q = normalizeText(query);
+  if (!q) return true;
+  const hay = normalizeText(haystack(info));
+  if (hay.indexOf(q) !== -1) return true;
+  const hayTokens = hay.split(" ").filter(Boolean);
+  return q.split(" ").filter(Boolean).every((token) => hayTokens.some((item) => tokenClose(token, item)));
+}
+
+function wantsFlashingCheckEngine(query) {
+  const text = normalizeText(query);
+  return /flash/.test(text) && /(check|engine|cel)/.test(text);
+}
+
+function queryMode(q, id) {
+  const text = normalizeText(q);
+  if (id === "cel" && /flash/.test(text)) return "flashing";
+  if (id === "esc" && /flash/.test(text)) return "flashes";
+  if (id === "esc" && /stay/.test(text)) return "stays-on";
+  return "";
+}
+
+function matchingLights(q) {
+  const text = (q || "").trim();
+  if (!text) return [];
+  return LIGHTS.filter((info) => textMatches(info, text)).map((info) => ({
+    id: info.id,
+    mode: queryMode(text, info.id),
+    name: info.id === "cel" && /flash/.test(normalizeText(text)) ? "Flashing check engine light" : info.name,
+    copy: info.id === "cel" && /flash/.test(normalizeText(text)) ? MODES.cel.options[1].copy : info.copy
+  }));
+}
+
+function currentQuery() {
+  return ((searchInput && searchInput.value) || (searchTop && searchTop.value) || "").trim();
+}
+
+function activeUrgencyFilter() {
+  const urgencyBtn = document.querySelector("[data-urgency-filter].is-on");
+  return urgencyBtn ? urgencyBtn.getAttribute("data-urgency-filter") : "all";
+}
+
+function celBrowseFlashing() {
+  return activeUrgencyFilter() === "STOP DRIVING" || wantsFlashingCheckEngine(currentQuery());
+}
+
+function celCardView() {
+  const info = lightById("cel");
+  if (!info) return null;
+  if (!celBrowseFlashing()) {
+    return { name: info.name, copy: info.copy, urgency: info.urgency, mode: "" };
+  }
+  const flashing = modePack("cel", "flashing");
+  return {
+    name: "Flashing check engine light",
+    copy: flashing.copy,
+    urgency: flashing.urgency,
+    mode: "flashing"
+  };
+}
+
+function syncCelCard() {
+  const card = document.querySelector('.wl-card[data-light="cel"]');
+  const view = celCardView();
+  if (!card || !view) return;
+  const nameEl = card.querySelector(".wl-card-name");
+  const copyEl = card.querySelector(".wl-card-copy");
+  const badge = card.querySelector(".wl-card-urgency");
+  if (nameEl) nameEl.textContent = view.name;
+  if (copyEl) copyEl.textContent = view.copy;
+  if (badge) {
+    badge.textContent = view.urgency;
+    badge.setAttribute("data-urgency", view.urgency);
+  }
+  card.setAttribute("aria-label", view.name);
+}
+
+function activeFilterLabels() {
+  const labels = [];
+  const toneBtn = document.querySelector("[data-filter].is-on");
+  const tone = toneBtn ? toneBtn.getAttribute("data-filter") : "all";
+  const urgencyBtn = document.querySelector("[data-urgency-filter].is-on");
+  const urgency = urgencyBtn ? urgencyBtn.getAttribute("data-urgency-filter") : "all";
+  if (tone && tone !== "all") labels.push(toneBtn.textContent.trim());
+  if (urgency && urgency !== "all") labels.push(urgencyBtn.textContent.trim());
+  return labels;
+}
+
+function renderEmptyState(shown, query) {
+  if (!emptyBox) return;
+  const filters = activeFilterLabels();
+  const unfiltered = query ? matchingLights(query).length : LIGHTS.length;
+  const limited = filters.length > 0 && unfiltered > 0 && shown === 0;
+  if (shown > 0 || (!query && !limited)) {
+    emptyBox.hidden = true;
+    return;
+  }
+  emptyBox.hidden = false;
+  if (emptyMsg) {
+    emptyMsg.textContent = query
+      ? "No warning lights match this search."
+      : "No warning lights match the current filters.";
+  }
+  if (emptyFilter) {
+    if (limited) {
+      emptyFilter.hidden = false;
+      emptyFilter.textContent = "The " + filters.join(" and ") + " filter is hiding matches. Show all to see them.";
+    } else if (filters.length && query && unfiltered === 0) {
+      emptyFilter.hidden = false;
+      emptyFilter.textContent = "The " + filters.join(" and ") + " filter is also on.";
+    } else {
+      emptyFilter.hidden = true;
+      emptyFilter.textContent = "";
+    }
+  }
+  if (clearSearchBtn) clearSearchBtn.hidden = !query;
+  if (showAllBtn) showAllBtn.hidden = filters.length === 0;
+}
+
+function clearSearch() {
+  if (searchInput) searchInput.value = "";
+  if (searchTop) searchTop.value = "";
+  applyFilters();
+  const field = window.innerWidth < 980 ? searchTop : searchInput;
+  if (field) field.focus();
+}
+
+function showAllFilters() {
+  filterButtons.forEach((btn) => btn.classList.toggle("is-on", btn.getAttribute("data-filter") === "all"));
+  urgencyButtons.forEach((btn) => btn.classList.toggle("is-on", btn.getAttribute("data-urgency-filter") === "all"));
+  applyFilters();
+}
+
+function renderMatches(q) {
+  const items = matchingLights(q);
+  [matchesBox, matchesTop].forEach((box) => {
+    if (!box) return;
+    box.innerHTML = "";
+    if (!items.length || !(q || "").trim()) {
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    items.slice(0, 6).forEach((item) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "wl-match";
+      btn.innerHTML = '<img alt="" src="' + iconUrl(item.id) + '"><span><strong></strong><span></span></span>';
+      btn.querySelector("strong").textContent = item.name;
+      btn.querySelector("span span").textContent = item.copy;
+      btn.addEventListener("click", () => selectLight(item.id, item.mode, "match"));
+      box.appendChild(btn);
+    });
+  });
+}
+
+function buildCards() {
+  if (!cardGrid) return;
+  cardGrid.innerHTML = "";
+  LIGHTS.forEach((info) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "wl-card";
+    btn.setAttribute("data-light", info.id);
+    btn.setAttribute("data-tone", info.tone);
+    btn.setAttribute("aria-pressed", "false");
+    btn.setAttribute("aria-label", info.name);
+    btn.innerHTML = '<img alt="" src="' + iconUrl(info.id) + '"><span class="wl-card-name"></span><span class="wl-card-copy"></span><span class="wl-card-foot"><span class="wl-card-urgency"></span></span>';
+    btn.querySelector(".wl-card-name").textContent = info.name;
+    btn.querySelector(".wl-card-copy").textContent = info.copy;
+    btn.querySelector(".wl-card-urgency").textContent = info.urgency;
+    btn.querySelector(".wl-card-urgency").setAttribute("data-urgency", info.urgency);
+    btn.addEventListener("click", () => {
+      const mode = info.id === "cel" ? (celCardView() || {}).mode || "" : "";
+      selectLight(info.id, mode, "card");
+    });
+    cardGrid.appendChild(btn);
+  });
+  if (countEl) countEl.textContent = LIGHTS.length + " lights";
+}
+
+function applyFilters() {
+  const q = currentQuery();
+  const toneBtn = document.querySelector("[data-filter].is-on");
+  const tone = toneBtn ? toneBtn.getAttribute("data-filter") : "all";
+  const urgency = activeUrgencyFilter();
+  let shown = 0;
+  syncCelCard();
+  document.querySelectorAll(".wl-card").forEach((card) => {
+    const info = lightById(card.getAttribute("data-light"));
+    const okTone = tone === "all" || info.tone === tone;
+    const okUrgency = urgency === "all" || info.urgency === urgency || (info.id === "cel" && urgency === "STOP DRIVING");
+    const okText = !q || textMatches(info, q);
+    const show = okTone && okUrgency && okText;
+    card.hidden = !show;
+    if (show) shown += 1;
+  });
+  if (countEl) countEl.textContent = shown + (shown === 1 ? " light" : " lights");
+  renderMatches(q);
+  renderEmptyState(shown, q);
+  if (wantsFlashingCheckEngine(q) && q !== lastAutoQuery) {
+    lastAutoQuery = q;
+    selectLight("cel", "flashing", "search", window.innerWidth < 980 ? searchTop : searchInput);
+  }
+  if (!wantsFlashingCheckEngine(q)) lastAutoQuery = "";
+}
+
+function syncSearch(from, to) {
+  if (from && to && to.value !== from.value) to.value = from.value;
+  applyFilters();
+}
+
+function readStart() {
+  const params = new URLSearchParams(window.location.search);
+  let raw = params.get("light") || "";
+  let mode = params.get("mode") || "";
+  if (raw === "check-engine-flashing" || raw === "cel-flash") mode = "flashing";
+  const id = resolveId(raw);
+  if (id === "esc" && (mode === "flashing" || mode === "flashes-briefly")) mode = "flashes";
+  if (id === "esc" && mode === "stays-on") mode = "stays-on";
+  return { id, mode };
+}
+
+buildCards();
+if (searchInput) searchInput.addEventListener("input", () => syncSearch(searchInput, searchTop));
+if (searchTop) searchTop.addEventListener("input", () => syncSearch(searchTop, searchInput));
+filterButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    filterButtons.forEach((item) => item.classList.toggle("is-on", item === btn));
+    applyFilters();
+  });
+});
+urgencyButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    urgencyButtons.forEach((item) => item.classList.toggle("is-on", item === btn));
+    applyFilters();
+    if (btn.getAttribute("data-urgency-filter") === "STOP DRIVING") {
+      selectLight("cel", "flashing", "filter", btn);
+    }
+  });
+});
+if (clearSearchBtn) clearSearchBtn.addEventListener("click", clearSearch);
+if (showAllBtn) showAllBtn.addEventListener("click", showAllFilters);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && selectedId) resetSelection();
+});
+document.querySelectorAll("[data-quick]").forEach((btn) => {
+  btn.addEventListener("click", () => selectLight(btn.getAttribute("data-quick"), "", "quick"));
+});
+if (copyBtn) {
+  copyBtn.addEventListener("click", async () => {
+    const href = window.location.origin + lightUrl(selectedId, selectedMode);
+    try {
+      await navigator.clipboard.writeText(href);
+    } catch (err) {
+      const area = document.createElement("textarea");
+      area.value = href;
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      area.remove();
+    }
+    copyBtn.textContent = "Link copied.";
+    copyBtn.classList.add("is-copied");
+    if (copyStatus) copyStatus.hidden = false;
+    window.setTimeout(() => {
+      copyBtn.textContent = "Copy link";
+      copyBtn.classList.remove("is-copied");
+      if (copyStatus) copyStatus.hidden = true;
+    }, 1600);
+  });
+}
+if (closeBtn) closeBtn.addEventListener("click", resetSelection);
+if (sheetBack) sheetBack.addEventListener("click", resetSelection);
+if (resetBtn) resetBtn.addEventListener("click", resetSelection);
+
+const start = readStart();
+if (start.id) selectLight(start.id, start.mode, "url");
+
+window.__tfaDash = {
+  get ready() { return Boolean(sceneApi && sceneApi.ready); },
+  get selected() { return selectedId; },
+  get mode() { return selectedMode; },
+  get animating() { return sceneApi ? sceneApi.animating : false; },
+  get lightCount() { return LIGHTS.length; },
+  getState() {
+    return sceneApi ? sceneApi.getState() : { ready: false, selected: selectedId, mode: selectedMode, lightCount: LIGHTS.length, lights: [] };
+  },
+  select: (id, mode) => selectLight(id, mode, "api"),
+  reset: resetSelection
+};
+
+if (!canvas || !window.WebGLRenderingContext) {
+  if (fallback) fallback.hidden = false;
+} else {
+  import("./vendor/three.module.min.js").then((mod) => {
+    THREE = mod;
+    const boot = () => startScene();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(boot).catch(boot);
+    else boot();
+  }).catch(() => {
+    if (fallback) fallback.hidden = false;
+  });
+}
+
+function startScene() {
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: true,
+    alpha: false,
+    powerPreference: "high-performance"
+  });
+  renderer.setClearColor(0x05070b, 1);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.28;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x05070b, 11, 22);
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
+  const cluster = new THREE.Group();
+  scene.add(cluster);
+
+  scene.add(new THREE.HemisphereLight(0xd5e4f4, 0x1a140c, 0.72));
+  const key = new THREE.DirectionalLight(0xfff4e4, 1.85);
+  key.position.set(-2.6, 4.6, 5.6);
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  scene.add(key);
+  const fill = new THREE.DirectionalLight(0x9ec4ea, 0.55);
+  fill.position.set(3.6, 1.6, 3.2);
+  scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xf5b800, 0.28);
+  rim.position.set(0.2, 2.4, -3.6);
+  scene.add(rim);
+
+  const housingMat = new THREE.MeshStandardMaterial({ color: 0x0a0d12, roughness: 0.7, metalness: 0.12 });
+  const hoodMat = new THREE.MeshStandardMaterial({ color: 0x080b10, roughness: 0.68, metalness: 0.1 });
+  const faceMat = new THREE.MeshStandardMaterial({ color: 0x05080d, roughness: 0.74, metalness: 0.08 });
+  const trayMat = new THREE.MeshStandardMaterial({ color: 0x04070b, roughness: 0.72, metalness: 0.06 });
+  const housing = new THREE.Mesh(curvedHousing(6.08, 3.5, 0.82, 0.92), housingMat);
+  housing.castShadow = true;
+  housing.receiveShadow = true;
+  housing.position.z = -0.22;
+  cluster.add(housing);
+
+  const hood = new THREE.Mesh(smoothCowl(), hoodMat);
+  hood.position.set(0, 1.48, -0.02);
+  hood.rotation.x = -0.22;
+  hood.castShadow = true;
+  cluster.add(hood);
+
+  const lip = new THREE.Mesh(curvedHousing(5.92, 0.28, 0.42, 0.18), hoodMat);
+  lip.position.set(0, -1.62, 0.06);
+  cluster.add(lip);
+
+  const face = new THREE.Mesh(curvedHousing(5.42, 2.92, 0.08, 0.48), faceMat);
+  face.position.z = 0.16;
+  face.receiveShadow = true;
+  cluster.add(face);
+
+  const tray = new THREE.Mesh(curvedHousing(5.16, 1.24, 0.05, 0.28), trayMat);
+  tray.position.set(0, -0.8, 0.24);
+  cluster.add(tray);
+
+  const screen = makeCenterScreen();
+  screen.position.set(0, 0.52, 0.3);
+  cluster.add(screen);
+
+  const leftGauge = makeGauge({ label: "MPH", max: 140, major: 20, redFrom: null, needleT: 0 });
+  leftGauge.position.set(-1.72, 0.52, 0.28);
+  cluster.add(leftGauge);
+
+  const rightGauge = makeGauge({ label: "RPM", max: 8, major: 1, redFrom: 6, needleT: 0.1, suffix: "x1000" });
+  rightGauge.position.set(1.72, 0.52, 0.28);
+  cluster.add(rightGauge);
+
+  const pickables = [];
+  const lightNodes = {};
+  const cols = 11;
+  LIGHTS.forEach((info, index) => {
+    const row = index < cols ? 0 : 1;
+    const col = index < cols ? index : index - cols;
+    const count = row === 0 ? cols : LIGHTS.length - cols;
+    const span = 5.02;
+    const x = -span / 2 + (count === 1 ? span / 2 : (col * span) / (count - 1));
+    const y = row === 0 ? -0.52 : -1.08;
+    const node = makeTellTale(info);
+    node.group.position.set(x, y, 0.32);
+    cluster.add(node.group);
+    lightNodes[info.id] = node;
+    pickables.push(node.hit);
+  });
+
+  const floor = new THREE.Mesh(
+    new THREE.CircleGeometry(8, 48),
+    new THREE.MeshStandardMaterial({ color: 0x090c10, roughness: 0.94, metalness: 0.04 })
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = -1.85;
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  const clusterBox = new THREE.Box3().setFromObject(cluster);
+  const defaultView = {
+    pos: new THREE.Vector3(0, 0.28, 6.4),
+    look: new THREE.Vector3(0, 0.02, 0),
+    rotX: 0.06,
+    rotY: 0
+  };
+  const camPos = defaultView.pos.clone();
+  const camLook = defaultView.look.clone();
+  const targetPos = defaultView.pos.clone();
+  const targetLook = defaultView.look.clone();
+  let targetRotX = defaultView.rotX;
+  let targetRotY = defaultView.rotY;
+  cluster.rotation.x = defaultView.rotX;
+
+  let animating = false;
+  let dragging = false;
+  let dragMoved = false;
+  let scrolling = false;
+  let pointerId = null;
+  let lastX = 0;
+  let lastY = 0;
+  let downX = 0;
+  let downY = 0;
+  let ready = false;
+  const clock = new THREE.Clock();
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+
+  function fitDistance(compact) {
+    const size = new THREE.Vector3();
+    clusterBox.getSize(size);
+    const vFov = THREE.MathUtils.degToRad(camera.fov);
+    const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
+    const distH = (size.x * (compact ? 0.40 : 0.54)) / Math.tan(hFov / 2);
+    const distV = (size.y * (compact ? 0.46 : 0.56)) / Math.tan(vFov / 2);
+    return Math.max(distH, distV) + (compact ? 0.06 : 0.16);
+  }
+
+  function resize() {
+    const w = Math.max(1, stage.clientWidth);
+    const h = Math.max(1, stage.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    const compact = w < 720;
+    camera.fov = compact ? 38 : 32;
+    camera.updateProjectionMatrix();
+    const dist = fitDistance(compact);
+    defaultView.pos.set(0, compact ? 0.18 : 0.26, dist);
+    if (!selectedId && !dragging) {
+      targetPos.copy(defaultView.pos);
+      targetLook.copy(defaultView.look);
+    } else if (selectedId) {
+      aimAtLight(selectedId, false);
+    }
+  }
+
+  function applyCamera() {
+    camera.position.copy(camPos);
+    camera.lookAt(camLook);
+  }
+
+  function aimAtLight(id, animate) {
+    const node = lightNodes[id];
+    if (!node) return;
+    const world = new THREE.Vector3();
+    node.group.getWorldPosition(world);
+    const compact = stage.clientWidth < 720;
+    const dist = fitDistance(compact) * 0.98;
+    targetLook.set(world.x * 0.18, 0.04, 0);
+    targetPos.set(world.x * 0.12, compact ? 0.16 : 0.22, dist);
+    targetRotX = 0.04;
+    targetRotY = THREE.MathUtils.clamp(-world.x * 0.03, -0.08, 0.08);
+    if (animate) animating = true;
+  }
+
+  function highlight(id) {
+    Object.keys(lightNodes).forEach((key) => {
+      const item = lightNodes[key];
+      const on = key === id;
+      item.glow.material.opacity = on ? 0.28 : 0.06;
+      item.ring.visible = on;
+      item.group.scale.setScalar(on ? 1.08 : 1);
+    });
+    if (id) aimAtLight(id, true);
+  }
+
+  function clearHighlight() {
+    Object.keys(lightNodes).forEach((key) => {
+      lightNodes[key].glow.material.opacity = 0.06;
+      lightNodes[key].ring.visible = false;
+      lightNodes[key].group.scale.setScalar(1);
+    });
+    if (tip) tip.hidden = true;
+    targetPos.copy(defaultView.pos);
+    targetLook.copy(defaultView.look);
+    targetRotX = defaultView.rotX;
+    targetRotY = defaultView.rotY;
+    animating = true;
+  }
+
+  function projectLight(id) {
+    const node = lightNodes[id];
+    if (!node) return null;
+    const world = new THREE.Vector3();
+    node.group.getWorldPosition(world);
+    world.project(camera);
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: rect.left + (world.x * 0.5 + 0.5) * rect.width,
+      y: rect.top + (-world.y * 0.5 + 0.5) * rect.height
+    };
+  }
+
+  function gaugeTopsVisible() {
+    const tops = [leftGauge, rightGauge].map((gauge) => {
+      const p = new THREE.Vector3(0, 0.96, 0.1);
+      gauge.localToWorld(p);
+      p.project(camera);
+      return p.y < 0.96 && p.y > -0.96;
+    });
+    return tops.every(Boolean);
+  }
+
+  function pickAt(clientX, clientY) {
+    const mobile = window.innerWidth <= 767;
+    const maxDist = mobile ? 22 : 18;
+    let best = "";
+    let bestDist = Infinity;
+    LIGHTS.forEach((info) => {
+      const point = projectLight(info.id);
+      if (!point) return;
+      const dist = Math.hypot(clientX - point.x, clientY - point.y);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = info.id;
+      }
+    });
+    if (best && bestDist <= maxDist) return best;
+    const rect = canvas.getBoundingClientRect();
+    pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+    const hits = raycaster.intersectObjects(pickables, false);
+    return hits.length ? hits[0].object.userData.lightId || "" : "";
+  }
+
+  function syncHitLayer() {
+    if (!hitLayer) return;
+    const rect = stage.getBoundingClientRect();
+    const mobile = window.innerWidth <= 767;
+    LIGHTS.forEach((info) => {
+      const btn = hitLayer.querySelector('.wl-hit[data-light="' + info.id + '"]');
+      const point = projectLight(info.id);
+      if (!btn || !point) return;
+      btn.style.left = point.x - rect.left + "px";
+      btn.style.top = point.y - rect.top + "px";
+      btn.style.width = (mobile ? 44 : 36) + "px";
+      btn.style.height = (mobile ? 44 : 36) + "px";
+    });
+  }
+
+  canvas.addEventListener("pointerdown", (event) => {
+    if (event.button && event.button !== 0) return;
+    dragging = true;
+    dragMoved = false;
+    scrolling = false;
+    pointerId = event.pointerId;
+    lastX = event.clientX;
+    lastY = event.clientY;
+    downX = event.clientX;
+    downY = event.clientY;
+    if (event.pointerType !== "touch") canvas.setPointerCapture(event.pointerId);
+  });
+
+  canvas.addEventListener("pointermove", (event) => {
+    if (!dragging || event.pointerId !== pointerId) return;
+    const dx = event.clientX - lastX;
+    const dy = event.clientY - lastY;
+    lastX = event.clientX;
+    lastY = event.clientY;
+    const totalX = event.clientX - downX;
+    const totalY = event.clientY - downY;
+    if (event.pointerType === "touch" && Math.abs(totalY) > 12 && Math.abs(totalY) > Math.abs(totalX) * 1.15) {
+      scrolling = true;
+      dragging = false;
+      return;
+    }
+    const threshold = event.pointerType === "touch" ? 16 : 10;
+    if (Math.hypot(totalX, totalY) > threshold) dragMoved = true;
+    if (!dragMoved) return;
+    if (event.pointerType === "touch" && !canvas.hasPointerCapture(event.pointerId)) {
+      canvas.setPointerCapture(event.pointerId);
+    }
+    setResetVisible(true);
+    targetRotY = THREE.MathUtils.clamp(targetRotY + dx * 0.005, -0.5, 0.5);
+    targetRotX = THREE.MathUtils.clamp(targetRotX + dy * 0.004, -0.24, 0.32);
+    cluster.rotation.y = targetRotY;
+    cluster.rotation.x = targetRotX;
+    animating = false;
+  });
+
+  function endPointer(event) {
+    if (scrolling) {
+      scrolling = false;
+      pointerId = null;
+      return;
+    }
+    if (!dragging || (pointerId !== null && event.pointerId !== pointerId)) return;
+    dragging = false;
+    pointerId = null;
+    if (!dragMoved) {
+      const id = pickAt(event.clientX, event.clientY);
+      if (id) selectLight(id, "", "cluster", clusterButton(id));
+    }
+  }
+
+  canvas.addEventListener("pointerup", endPointer);
+  canvas.addEventListener("pointercancel", endPointer);
+  window.addEventListener("resize", () => {
+    resize();
+    if (selectedId) placePanel(sheetOpen);
+  });
+  if (hitLayer) {
+    hitLayer.innerHTML = "";
+    LIGHTS.forEach((info) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "wl-hit";
+      btn.setAttribute("data-light", info.id);
+      btn.setAttribute("aria-label", info.name);
+      btn.addEventListener("click", () => selectLight(info.id, "", "key", btn));
+      hitLayer.appendChild(btn);
+    });
+  }
+  resize();
+  camPos.copy(defaultView.pos);
+  camLook.copy(defaultView.look);
+  applyCamera();
+  if (selectedId) highlight(selectedId);
+
+  function tick() {
+    const dt = Math.min(clock.getDelta(), 0.05);
+    const cel = lightNodes.cel;
+    if (cel && selectedId === "cel" && selectedMode === "flashing") {
+      const on = reduceMotion ? true : Math.sin(clock.elapsedTime * 8) > 0;
+      cel.glow.material.opacity = on ? 0.34 : 0.04;
+      cel.group.scale.setScalar(on ? 1.12 : 1.02);
+    }
+    if (!dragging) {
+      const ease = reduceMotion ? 1 : 1 - Math.pow(0.001, dt);
+      camPos.lerp(targetPos, ease);
+      camLook.lerp(targetLook, ease);
+      cluster.rotation.x += (targetRotX - cluster.rotation.x) * ease;
+      cluster.rotation.y += (targetRotY - cluster.rotation.y) * ease;
+      const settled =
+        camPos.distanceTo(targetPos) < 0.01 &&
+        camLook.distanceTo(targetLook) < 0.01 &&
+        Math.abs(cluster.rotation.x - targetRotX) < 0.002 &&
+        Math.abs(cluster.rotation.y - targetRotY) < 0.002;
+      if (settled) {
+        camPos.copy(targetPos);
+        camLook.copy(targetLook);
+        cluster.rotation.x = targetRotX;
+        cluster.rotation.y = targetRotY;
+        animating = false;
+      }
+    }
+    applyCamera();
+    if (selectedId && tip && !tip.hidden) {
+      const point = projectLight(selectedId);
+      if (point) {
+        const rect = stage.getBoundingClientRect();
+        tip.style.left = point.x - rect.left + "px";
+        tip.style.top = point.y - rect.top - 18 + "px";
+      }
+    }
+    renderer.render(scene, camera);
+    syncHitLayer();
+    if (!ready) {
+      ready = true;
+      stage.classList.add("is-ready");
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  sceneApi = {
+    get ready() { return ready; },
+    get animating() { return animating; },
+    highlight,
+    clear: clearHighlight,
+    getState() {
+      return {
+        ready,
+        selected: selectedId,
+        mode: selectedMode,
+        animating,
+        lightCount: LIGHTS.length,
+        gaugesFramed: gaugeTopsVisible(),
+        camera: { x: camPos.x, y: camPos.y, z: camPos.z },
+        look: { x: camLook.x, y: camLook.y, z: camLook.z },
+        rotation: { x: cluster.rotation.x, y: cluster.rotation.y },
+        lights: LIGHTS.map((item) => {
+          const p = projectLight(item.id);
+          return { id: item.id, x: p ? p.x : 0, y: p ? p.y : 0 };
+        })
+      };
+    }
+  };
+}
+
+function curvedHousing(width, height, depth, radius) {
+  const shape = new THREE.Shape();
+  const x = -width / 2;
+  const y = -height / 2;
+  const r = Math.min(radius, width / 2, height / 2);
+  shape.moveTo(x + r, y);
+  shape.lineTo(x + width - r, y);
+  shape.quadraticCurveTo(x + width, y, x + width, y + r);
+  shape.lineTo(x + width, y + height - r);
+  shape.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
+  shape.lineTo(x + r, y + height);
+  shape.quadraticCurveTo(x, y + height, x, y + height - r);
+  shape.lineTo(x, y + r);
+  shape.quadraticCurveTo(x, y, x + r, y);
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth,
+    bevelEnabled: true,
+    bevelThickness: 0.07,
+    bevelSize: 0.08,
+    bevelSegments: 6,
+    curveSegments: 18
+  });
+  geo.center();
+  bendCluster(geo, 0.078, 0.02);
+  return geo;
+}
+
+function smoothCowl() {
+  const shape = new THREE.Shape();
+  shape.moveTo(-3.04, -0.08);
+  shape.quadraticCurveTo(-1.7, 0.34, 0, 0.4);
+  shape.quadraticCurveTo(1.7, 0.34, 3.04, -0.08);
+  shape.lineTo(2.82, -0.34);
+  shape.quadraticCurveTo(1.55, 0.02, 0, 0.06);
+  shape.quadraticCurveTo(-1.55, 0.02, -2.82, -0.34);
+  shape.closePath();
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: 0.78,
+    bevelEnabled: true,
+    bevelThickness: 0.05,
+    bevelSize: 0.05,
+    bevelSegments: 6,
+    curveSegments: 24
+  });
+  geo.center();
+  bendCluster(geo, 0.055, 0.008);
+  return geo;
+}
+
+function bendCluster(geo, curveX, curveY) {
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const px = pos.getX(i);
+    const py = pos.getY(i);
+    pos.setZ(i, pos.getZ(i) - curveX * px * px - curveY * py * py);
+  }
+  geo.computeVertexNormals();
+}
+
+function makeGauge(opts) {
+  const group = new THREE.Group();
+  const radius = 0.82;
+  const well = new THREE.Mesh(
+    new THREE.CylinderGeometry(radius + 0.08, radius + 0.1, 0.14, 72),
+    new THREE.MeshStandardMaterial({ color: 0x04060a, roughness: 0.82, metalness: 0.08 })
+  );
+  well.rotation.x = Math.PI / 2;
+  well.castShadow = true;
+  group.add(well);
+  const recess = new THREE.Mesh(
+    new THREE.TorusGeometry(radius + 0.07, 0.038, 18, 96),
+    new THREE.MeshStandardMaterial({ color: 0x05070b, roughness: 0.78, metalness: 0.12 })
+  );
+  recess.position.z = 0.1;
+  group.add(recess);
+  const backGlow = new THREE.Mesh(
+    new THREE.TorusGeometry(radius + 0.045, 0.028, 18, 96),
+    new THREE.MeshStandardMaterial({
+      color: 0x0b1c33,
+      emissive: 0x2f78d8,
+      emissiveIntensity: 0.55,
+      roughness: 0.55,
+      metalness: 0.04
+    })
+  );
+  backGlow.position.z = 0.11;
+  group.add(backGlow);
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(radius + 0.012, 0.007, 12, 96),
+    new THREE.MeshStandardMaterial({
+      color: 0x3d7ec8,
+      emissive: 0x3d8cff,
+      emissiveIntensity: 0.48,
+      roughness: 0.5,
+      metalness: 0.04
+    })
+  );
+  ring.position.z = 0.125;
+  group.add(ring);
+  const faceTex = new THREE.CanvasTexture(drawGaugeFace(opts));
+  faceTex.colorSpace = THREE.SRGBColorSpace;
+  faceTex.anisotropy = 16;
+  faceTex.minFilter = THREE.LinearMipmapLinearFilter;
+  const face = new THREE.Mesh(
+    new THREE.CircleGeometry(radius, 72),
+    new THREE.MeshBasicMaterial({ map: faceTex, toneMapped: false })
+  );
+  face.position.z = 0.11;
+  group.add(face);
+  const needleShape = new THREE.Shape();
+  needleShape.moveTo(0, -0.05);
+  needleShape.lineTo(0.022, 0.02);
+  needleShape.lineTo(0.006, radius * 0.74);
+  needleShape.lineTo(-0.006, radius * 0.74);
+  needleShape.lineTo(-0.022, 0.02);
+  needleShape.closePath();
+  const needle = new THREE.Mesh(
+    new THREE.ShapeGeometry(needleShape),
+    new THREE.MeshStandardMaterial({
+      color: 0xff9a2e,
+      emissive: 0xff7a12,
+      emissiveIntensity: 0.45,
+      roughness: 0.28,
+      metalness: 0.35
+    })
+  );
+  needle.position.z = 0.145;
+  const pivot = new THREE.Group();
+  pivot.rotation.z = THREE.MathUtils.degToRad(135 - opts.needleT * 270);
+  pivot.add(needle);
+  group.add(pivot);
+  const hub = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.06, 0.06, 0.05, 24),
+    new THREE.MeshStandardMaterial({ color: 0xd5dbe3, roughness: 0.18, metalness: 0.92 })
+  );
+  hub.rotation.x = Math.PI / 2;
+  hub.position.z = 0.16;
+  group.add(hub);
+  const glassTex = new THREE.CanvasTexture(drawGlassHighlight());
+  glassTex.colorSpace = THREE.SRGBColorSpace;
+  const glass = new THREE.Mesh(
+    new THREE.CircleGeometry(radius - 0.01, 72),
+    new THREE.MeshBasicMaterial({
+      map: glassTex,
+      transparent: true,
+      opacity: 0.55,
+      depthWrite: false,
+      toneMapped: false
+    })
+  );
+  glass.position.z = 0.175;
+  glass.renderOrder = 3;
+  group.add(glass);
+  const lamp = new THREE.PointLight(0x4aa0ff, 0.42, 2.1, 2);
+  lamp.position.set(0, 0, 0.4);
+  group.add(lamp);
+  return group;
+}
+
+function drawGaugeFace(opts) {
+  const size = 1024;
+  const c = document.createElement("canvas");
+  c.width = size;
+  c.height = size;
+  const ctx = c.getContext("2d");
+  const cx = 512;
+  const cy = 512;
+  const grd = ctx.createRadialGradient(cx, cy, 30, cx, cy, 500);
+  grd.addColorStop(0, "#24344a");
+  grd.addColorStop(0.55, "#121a28");
+  grd.addColorStop(1, "#070b12");
+  ctx.fillStyle = grd;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 500, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = "rgba(158,196,255,0.22)";
+  ctx.lineWidth = 10;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 468, 0, Math.PI * 2);
+  ctx.stroke();
+  const start = Math.PI * 0.75;
+  const sweep = Math.PI * 1.5;
+  const steps = Math.round(opts.max / (opts.max === 8 ? 0.25 : 2));
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const ang = start + t * sweep;
+    const major = opts.max === 8 ? i % 4 === 0 : i % 10 === 0;
+    const mid = opts.max === 8 ? i % 2 === 0 : i % 5 === 0;
+    const inner = major ? 328 : mid ? 356 : 378;
+    ctx.strokeStyle = major ? "#f7fbff" : mid ? "rgba(230,238,248,0.82)" : "rgba(190,206,224,0.5)";
+    ctx.lineWidth = major ? 9 : mid ? 5 : 3;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(ang) * inner, cy + Math.sin(ang) * inner);
+    ctx.lineTo(cx + Math.cos(ang) * 424, cy + Math.sin(ang) * 424);
+    ctx.stroke();
+    if (major) {
+      const value = opts.max === 8 ? i / 4 : i * 2;
+      if (opts.redFrom != null && value >= opts.redFrom) ctx.fillStyle = "#ff6a5a";
+      else ctx.fillStyle = "#ffffff";
+      ctx.font = "700 62px Barlow Condensed, Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(String(value), cx + Math.cos(ang) * 258, cy + Math.sin(ang) * 258);
+    }
+  }
+  if (opts.redFrom != null) {
+    const t0 = opts.redFrom / opts.max;
+    ctx.strokeStyle = "rgba(255,70,60,0.95)";
+    ctx.lineWidth = 16;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 438, start + t0 * sweep, start + sweep);
+    ctx.stroke();
+  }
+  ctx.fillStyle = "#b7d6ff";
+  ctx.font = "700 54px Barlow Condensed, Arial, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(opts.label, cx, 688);
+  if (opts.suffix) {
+    ctx.fillStyle = "rgba(255,255,255,0.78)";
+    ctx.font = "600 30px Barlow Condensed, Arial, sans-serif";
+    ctx.fillText(opts.suffix, cx, 730);
+  }
+  return c;
+}
+
+function drawGlassHighlight() {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 512;
+  const ctx = c.getContext("2d");
+  ctx.clearRect(0, 0, 512, 512);
+  const g = ctx.createLinearGradient(80, 40, 280, 260);
+  g.addColorStop(0, "rgba(255,255,255,0.55)");
+  g.addColorStop(0.35, "rgba(255,255,255,0.08)");
+  g.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.ellipse(190, 150, 150, 70, -0.6, 0, Math.PI * 2);
+  ctx.fill();
+  return c;
+}
+
+function makeCenterScreen() {
+  const group = new THREE.Group();
+  const bezel = new THREE.Mesh(
+    curvedHousing(1.28, 0.78, 0.05, 0.08),
+    new THREE.MeshStandardMaterial({ color: 0x1c2430, roughness: 0.35, metalness: 0.55 })
+  );
+  bezel.position.z = -0.03;
+  group.add(bezel);
+  const canvasEl = document.createElement("canvas");
+  canvasEl.width = 512;
+  canvasEl.height = 288;
+  const tex = new THREE.CanvasTexture(canvasEl);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const screen = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.12, 0.62),
+    new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })
+  );
+  screen.position.z = 0.05;
+  group.add(screen);
+  const ctx = canvasEl.getContext("2d");
+  ctx.fillStyle = "#071018";
+  ctx.fillRect(0, 0, 512, 288);
+  ctx.strokeStyle = "#609848";
+  ctx.lineWidth = 8;
+  ctx.strokeRect(12, 12, 488, 264);
+  ctx.font = "700 42px Barlow Condensed, Arial, sans-serif";
+  ctx.textAlign = "left";
+  const brand = "TRUEFIX";
+  const rest = " AUTO";
+  const brandW = ctx.measureText(brand).width;
+  const restW = ctx.measureText(rest).width;
+  const startX = 256 - (brandW + restW) / 2;
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText(brand, startX, 156);
+  ctx.fillStyle = "#609848";
+  ctx.fillText(rest, startX + brandW, 156);
+  ctx.textAlign = "center";
+  tex.needsUpdate = true;
+  group.userData.setLabel = function () {};
+  return group;
+}
+
+function makeTellTale(info) {
+  const group = new THREE.Group();
+  const iconCanvas = document.createElement("canvas");
+  iconCanvas.width = 512;
+  iconCanvas.height = 512;
+  const tex = new THREE.CanvasTexture(iconCanvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 16;
+  tex.generateMipmaps = false;
+  tex.minFilter = THREE.LinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  const iconImage = new Image();
+  iconImage.onload = () => {
+    const iconCtx = iconCanvas.getContext("2d");
+    iconCtx.clearRect(0, 0, 512, 512);
+    iconCtx.drawImage(iconImage, 0, 0, 512, 512);
+    tex.needsUpdate = true;
+  };
+  iconImage.src = iconUrl(info.id);
+  const plate = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.38, 0.38),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false, depthWrite: false })
+  );
+  plate.renderOrder = 2;
+  group.add(plate);
+  const glowTex = new THREE.CanvasTexture(drawGlow(TONES[info.tone]));
+  glowTex.colorSpace = THREE.SRGBColorSpace;
+  const glow = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.4, 0.4),
+    new THREE.MeshBasicMaterial({
+      map: glowTex,
+      transparent: true,
+      opacity: 0.06,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      toneMapped: false
+    })
+  );
+  glow.position.z = -0.014;
+  glow.renderOrder = 1;
+  group.add(glow);
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(0.2, 0.245, 40),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, toneMapped: false })
+  );
+  ring.position.z = 0.01;
+  ring.visible = false;
+  ring.renderOrder = 3;
+  group.add(ring);
+  const hit = new THREE.Mesh(
+    new THREE.CircleGeometry(window.innerWidth <= 767 ? 0.28 : 0.2, 16),
+    new THREE.MeshBasicMaterial({ visible: false })
+  );
+  hit.userData.lightId = info.id;
+  group.add(hit);
+  return { group, plate, glow, ring, hit };
+}
+
+function drawGlow(color) {
+  const c = document.createElement("canvas");
+  c.width = 128;
+  c.height = 128;
+  const ctx = c.getContext("2d");
+  const g = ctx.createRadialGradient(64, 64, 6, 64, 64, 62);
+  g.addColorStop(0, color);
+  g.addColorStop(0.28, color);
+  g.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 128, 128);
+  return c;
+}
+
+function symbolSvg(info) {
+  const color = TONES[info.tone];
+  const paths = {
+    brake: '<circle cx="128" cy="128" r="30"/><path d="M78 78a70 70 0 0 0 0 100"/><path d="M178 78a70 70 0 0 1 0 100"/><text x="128" y="140" text-anchor="middle" font-size="44" font-family="Arial" font-weight="700" fill="' + color + '" stroke="none">!</text>',
+    temp: '<path d="M116 46v92a30 30 0 1 0 24 0V46a12 12 0 0 0-24 0z"/><path d="M128 78v78"/><circle cx="128" cy="168" r="12" fill="' + color + '"/><path d="M62 206c20-16 40 0 60 0s40-16 60 0 40 16 60 0"/>',
+    oil: '<path d="M40 118h108l20-20h40v72h-40l-20-16H40z"/><path d="M74 118V96h46v22"/><path d="M86 96V82h22v14"/><path d="M226 126c16 22 0 44-16 22 0-10 7-18 16-22z"/>',
+    trans: '<circle cx="118" cy="118" r="46"/><circle cx="118" cy="118" r="16"/><path d="M118 62v16M118 158v16M62 118h16M158 118h16M80 80l12 12M144 144l12 12M80 156l12-12M144 92l12-12"/><path d="M176 86v70a22 22 0 1 0 18 0V86a9 9 0 0 0-18 0z"/><path d="M185 108v52"/>',
+    cel: '<path d="M48 120h22V94h108v16h28l16 18v38h-22v18H94L72 168H48z"/><path d="M36 106v74"/><path d="M114 94V74h36v20"/>',
+    battery: '<rect x="50" y="86" width="156" height="100" rx="8"/><path d="M78 68h28v18H78zM150 68h28v18h-28z" fill="' + color + '"/><path d="M84 136h28M98 122v28M148 136h28"/>',
+    airbag: '<circle cx="86" cy="70" r="16"/><path d="M70 92h32v46l18 58M86 138l28 58M78 112h40"/><circle cx="176" cy="112" r="32"/><path d="M150 168c16 18 38 18 54 0"/>',
+    abs: '<circle cx="128" cy="128" r="30"/><path d="M78 78a70 70 0 0 0 0 100"/><path d="M178 78a70 70 0 0 1 0 100"/><text x="128" y="138" text-anchor="middle" font-size="32" font-family="Arial" font-weight="700" fill="' + color + '" stroke="none">ABS</text>',
+    steer: '<circle cx="128" cy="128" r="68"/><circle cx="128" cy="128" r="16"/><path d="M128 144v52M114 120L66 96M142 120l48-24"/><text x="198" y="74" text-anchor="middle" font-size="34" font-family="Arial" font-weight="700" fill="' + color + '" stroke="none">!</text>',
+    tire: '<path d="M70 156a70 70 0 1 1 116 0"/><path d="M70 156L58 196M186 156l12 40"/><path d="M86 92l10 8M108 74l6 12M128 68v14M148 74l-6 12M170 92l-10 8"/><text x="128" y="136" text-anchor="middle" font-size="48" font-family="Arial" font-weight="700" fill="' + color + '" stroke="none">!</text>',
+    pads: '<circle cx="128" cy="128" r="26"/><path d="M86 86a58 58 0 0 0-16 28"/><path d="M64 122a58 58 0 0 0 0 24"/><path d="M70 154a58 58 0 0 0 18 26"/><path d="M170 86a58 58 0 0 1 16 28"/><path d="M192 122a58 58 0 0 1 0 24"/><path d="M186 154a58 58 0 0 1-18 26"/>',
+    esc: '<path d="M78 108h100l14 18v30H64v-30z"/><path d="M86 108l10-22h64l10 22"/><circle cx="86" cy="160" r="12"/><circle cx="170" cy="160" r="12"/><path d="M58 188c18-14 36 0 54 0s36-14 54 0 36 14 54 0"/><path d="M58 214c18-14 36 0 54 0s36-14 54 0 36 14 54 0"/>',
+    bulb: '<path d="M84 112a44 44 0 1 1 88 0c0 22-16 34-22 44H106c-6-10-22-22-22-44z"/><path d="M108 156v28h40v-28"/><path d="M114 198h28"/><text x="198" y="74" text-anchor="middle" font-size="34" font-family="Arial" font-weight="700" fill="' + color + '" stroke="none">!</text>',
+    maint: '<path d="M78 178L154 86"/><path d="M166 74a24 24 0 1 0 10 34l-18-8z"/><path d="M92 164l28 26"/>',
+    fuel: '<rect x="60" y="68" width="90" height="132" rx="6"/><path d="M150 94h30l14 22v62c0 12-8 20-20 20"/><path d="M76 116h58"/><path d="M76 148h58"/>',
+    belt: '<circle cx="128" cy="68" r="18"/><path d="M128 88v58l-30 58M128 146l30 58"/><path d="M92 112l72 36"/><path d="M100 128h56"/>',
+    door: '<path d="M78 86h100v92H78z"/><path d="M78 86L48 70v124l30-16"/><path d="M178 86l30-16v124l-30-16"/><circle cx="128" cy="132" r="8" fill="' + color + '"/>',
+    washer: '<path d="M52 168c10-58 40-86 76-86s66 28 76 86"/><path d="M52 168h152"/><path d="M128 168v-26"/><path d="M128 142c-18-16-30-8-38-22"/><path d="M128 142c18-16 30-8 38-22"/><path d="M128 132c-8-18 8-18 0-30"/>',
+    glow: '<path d="M46 128c16-36 32 36 48 0s32 36 48 0 32 36 48 0 32 36 48 0"/><path d="M46 156c16-36 32 36 48 0s32 36 48 0 32 36 48 0 32 36 48 0"/>',
+    lamps: '<path d="M78 78c-30 50 0 100 0 100h30V78z"/><path d="M128 96l72 16M128 128l80 16M128 160l72 16"/>',
+    highbeam: '<path d="M78 78c-30 50 0 100 0 100h30V78z"/><path d="M128 88h78M128 128h86M128 168h78"/>',
+    cruise: '<circle cx="128" cy="128" r="70"/><path d="M128 128l48-32"/><circle cx="128" cy="128" r="10" fill="' + color + '"/><path d="M128 58v16M198 128h-16M128 198v-16M58 128h16"/>'
+  };
+  const body = paths[info.id] || paths.cel;
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none" stroke="' + color + '" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">' + body + "</svg>";
+}
