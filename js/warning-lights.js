@@ -40,16 +40,71 @@ const LIGHTS = [
   { id: "cruise", name: "Cruise control light", tone: "green", urgency: "INFORMATIONAL", copy: "Cruise control is on or ready.", explain: "This light means cruise control is on or ready. Turn it off if you do not want the car to hold speed.", drive: "Yes. Turn cruise off in traffic, rain, or if you want full control of speed.", steps: ["Confirm whether cruise is set.", "Turn it off if you do not want it.", "If it will not turn off, use the brake and have it checked."], causes: ["Cruise control switched on", "Cruise set to hold speed"] }
 ];
 
+const LOOKS = {
+  brake: ["circle with exclamation", "circle with (!)", "brake circle"],
+  temp: ["thermometer", "temperature gauge"],
+  oil: ["oil can", "genie lamp", "oil lamp"],
+  trans: ["gear with heat symbol", "transmission heat gauge"],
+  "cel-flash": ["engine", "check engine", "flashing engine"],
+  cel: ["engine", "check engine"],
+  battery: ["box with plus minus", "battery", "plus minus"],
+  airbag: ["person with ball", "person with circle", "airbag"],
+  abs: ["abs circle", "circle with abs"],
+  steer: ["steering wheel", "wheel with exclamation"],
+  tire: ["horseshoe with exclamation point", "horseshoe", "flat tire", "dotted circle"],
+  pads: ["brake pad", "horseshoe brake"],
+  esc: ["car with squiggly lines", "swerving car", "skid marks"],
+  bulb: ["light bulb", "bulb with exclamation"],
+  maint: ["wrench", "spanner"],
+  fuel: ["gas pump", "fuel pump"],
+  belt: ["seatbelt", "seat belt", "person with belt"],
+  door: ["open door", "car door"],
+  washer: ["windshield fountain", "washer bottle", "faucet"],
+  glow: ["coil", "spring", "jellyfish", "glow coil"],
+  lamps: ["headlight", "green light", "lamp with rays"],
+  highbeam: ["blue light", "high beam", "blue headlight"],
+  cruise: ["speedometer", "cruise gauge", "gauge with arrow"]
+};
+
+const MARKS = {
+  brake: { labels: ["BRAKE", "(!)", "(P)"], note: "Some cars show BRAKE or a circle with an exclamation for the brake system. A P in a circle often means the parking brake is on. The exact mark varies by make." },
+  temp: { labels: ["thermometer", "TEMP"], note: "Most cars use a thermometer symbol. Some also show a temperature message." },
+  oil: { labels: ["oil can", "OIL"], note: "The usual mark is an oil can. Some cars add the word OIL." },
+  trans: { labels: ["AT", "gear"], note: "A transmission temperature warning may show a gear or the letters AT with a heat symbol." },
+  "cel-flash": { labels: ["CHECK", "SERVICE ENGINE SOON", "MIL"], note: "A flashing engine symbol is the same family of marks as CHECK, SERVICE ENGINE SOON, or MIL." },
+  cel: { labels: ["CHECK", "SERVICE ENGINE SOON", "MIL"], note: "This light may say CHECK, SERVICE ENGINE SOON, or show an engine symbol. MIL means malfunction indicator lamp." },
+  battery: { labels: ["ALT", "GEN", "CHG"], note: "Charging warnings may use a battery symbol or the letters ALT, GEN, or CHG." },
+  airbag: { labels: ["SRS", "AIR BAG"], note: "Airbag warnings often say SRS or AIR BAG, or show a seated person with a circle." },
+  abs: { labels: ["ABS"], note: "The usual mark is the letters ABS inside or beside a circle." },
+  steer: { labels: ["EPS", "steering wheel"], note: "Power steering warnings often show a steering wheel, sometimes with EPS." },
+  tire: { labels: ["TPMS", "LOW TIRE"], note: "Tire pressure warnings may show a horseshoe with an exclamation, or say TPMS or LOW TIRE." },
+  pads: { labels: ["BRAKE PAD"], note: "Pad wear warnings vary. Some cars use a pad symbol and some show a brake message." },
+  esc: { labels: ["ESC", "VSC", "TCS", "ESP", "TRAC OFF"], note: "Stability and traction warnings may say ESC, VSC, TCS, ESP, or TRAC OFF, or show a car with skid marks." },
+  bulb: { labels: ["lamp", "bulb"], note: "A bulb out warning may show a lamp symbol or a bulb message." },
+  maint: { labels: ["MAINT REQD", "SERVICE DUE"], note: "Maintenance reminders may say MAINT REQD or SERVICE DUE, or show a wrench." },
+  fuel: { labels: ["fuel pump"], note: "Low fuel is usually a pump symbol, sometimes with a low fuel message." },
+  belt: { labels: ["seat belt"], note: "The usual mark is a person with a belt across the chest." },
+  door: { labels: ["door"], note: "Door warnings often show a car with an open door." },
+  washer: { labels: ["washer"], note: "Washer warnings often show a windshield with spray or a fluid bottle." },
+  glow: { labels: ["glow plug"], note: "Diesel glow plug warnings usually show a coil or looped line." },
+  lamps: { labels: ["lights"], note: "A green lamp symbol usually means the headlights or parking lights are on." },
+  highbeam: { labels: ["high beam"], note: "A blue lamp symbol usually means the high beams are on." },
+  cruise: { labels: ["CRUISE"], note: "Cruise control may show a gauge symbol or the word CRUISE." }
+};
+
 const canvas = document.getElementById("wl-canvas");
 const stage = document.getElementById("wl-stage");
 const resetBtn = document.getElementById("wl-reset");
 const result = document.getElementById("wl-result");
 const resultTitle = document.getElementById("wl-title");
 const resultCopy = document.getElementById("wl-copy");
-const resultLead = document.getElementById("wl-lead");
 const resultIcon = document.getElementById("wl-icon");
 const resultUrgency = document.getElementById("wl-urgency");
+const resultMode = document.getElementById("wl-mode");
 const resultColor = document.getElementById("wl-color");
+const resultMarks = document.getElementById("wl-marks");
+const resultMarkNote = document.getElementById("wl-mark-note");
+const resultMarksWrap = document.getElementById("wl-marks-wrap");
 const resultDrive = document.getElementById("wl-drive");
 const resultDriveBox = document.getElementById("wl-drive-box");
 const resultSteps = document.getElementById("wl-steps");
@@ -60,7 +115,9 @@ const live = document.getElementById("wl-status");
 const fallback = document.getElementById("wl-fallback");
 const cardGrid = document.getElementById("wl-cards");
 const searchInput = document.getElementById("wl-search");
+const searchTop = document.getElementById("wl-search-top");
 const filterButtons = document.querySelectorAll("[data-filter]");
+const urgencyButtons = document.querySelectorAll("[data-urgency-filter]");
 const countEl = document.getElementById("wl-count");
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -85,8 +142,19 @@ function writeLightParam(id) {
 }
 
 function iconUrl(id) {
-  if (!iconCache[id]) iconCache[id] = drawSymbol(lightById(id)).toDataURL("image/png");
+  if (!iconCache[id]) iconCache[id] = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(symbolSvg(lightById(id)));
   return iconCache[id];
+}
+
+function modeLabel(info) {
+  if (!info) return "";
+  if (info.id === "cel") return "Steady";
+  if (info.id === "cel-flash") return "Flashing";
+  return "";
+}
+
+function setResetVisible(on) {
+  if (resetBtn) resetBtn.hidden = !on;
 }
 
 function setCardState(id) {
@@ -109,14 +177,22 @@ function showCopy(id) {
   }
   if (result) result.hidden = false;
   if (resultTitle) resultTitle.textContent = info.name;
-  if (resultLead) resultLead.textContent = info.copy;
   if (resultCopy) resultCopy.textContent = info.explain;
   if (resultIcon) resultIcon.src = iconUrl(info.id);
   if (resultUrgency) {
     resultUrgency.textContent = info.urgency;
     resultUrgency.setAttribute("data-urgency", info.urgency);
   }
+  if (resultMode) {
+    const mode = modeLabel(info);
+    resultMode.hidden = !mode;
+    resultMode.textContent = mode;
+  }
   if (resultColor) resultColor.textContent = COLOR_LABEL[info.tone];
+  const marks = MARKS[info.id];
+  if (resultMarksWrap) resultMarksWrap.hidden = !marks;
+  if (marks && resultMarks) resultMarks.textContent = marks.labels.join(", ");
+  if (marks && resultMarkNote) resultMarkNote.textContent = marks.note;
   if (resultDrive) resultDrive.textContent = info.drive;
   if (resultDriveBox) resultDriveBox.setAttribute("data-tone", info.tone);
   if (resultSteps) {
@@ -138,7 +214,7 @@ function showCopy(id) {
   if (shareLink) shareLink.href = lightUrl(info.id);
   if (tip) {
     tip.hidden = false;
-    tip.textContent = info.name;
+    tip.textContent = modeLabel(info) ? info.name + " (" + modeLabel(info) + ")" : info.name;
   }
   if (live) live.textContent = info.name + ". " + info.copy;
 }
@@ -170,10 +246,15 @@ function applyFilters() {
   let shown = 0;
   document.querySelectorAll(".wl-card").forEach((card) => {
     const info = lightById(card.getAttribute("data-light"));
-    const hay = (info.name + " " + info.copy + " " + info.explain + " " + info.urgency).toLowerCase();
+    const urgencyBtn = document.querySelector("[data-urgency-filter].is-on");
+    const urgency = urgencyBtn ? urgencyBtn.getAttribute("data-urgency-filter") : "all";
+    const looks = (LOOKS[info.id] || []).join(" ");
+    const marks = MARKS[info.id] ? MARKS[info.id].labels.join(" ") + " " + MARKS[info.id].note : "";
+    const hay = (info.name + " " + info.copy + " " + info.explain + " " + info.urgency + " " + looks + " " + marks).toLowerCase();
     const okTone = tone === "all" || info.tone === tone;
+    const okUrgency = urgency === "all" || info.urgency === urgency;
     const okText = !q || hay.indexOf(q) !== -1;
-    const show = okTone && okText;
+    const show = okTone && okUrgency && okText;
     card.hidden = !show;
     if (show) shown += 1;
   });
@@ -181,10 +262,21 @@ function applyFilters() {
 }
 
 buildCards();
-if (searchInput) searchInput.addEventListener("input", applyFilters);
+function syncSearch(from, to) {
+  if (from && to && to.value !== from.value) to.value = from.value;
+  applyFilters();
+}
+if (searchInput) searchInput.addEventListener("input", () => syncSearch(searchInput, searchTop));
+if (searchTop) searchTop.addEventListener("input", () => syncSearch(searchTop, searchInput));
 filterButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
     filterButtons.forEach((item) => item.classList.toggle("is-on", item === btn));
+    applyFilters();
+  });
+});
+urgencyButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    urgencyButtons.forEach((item) => item.classList.toggle("is-on", item === btn));
     applyFilters();
   });
 });
@@ -282,11 +374,11 @@ function startScene() {
   screen.position.set(0, 0.52, 0.3);
   cluster.add(screen);
 
-  const leftGauge = makeGauge({ label: "MPH", max: 140, major: 20, redFrom: null, needleT: 0.42 });
+  const leftGauge = makeGauge({ label: "MPH", max: 140, major: 20, redFrom: null, needleT: 0 });
   leftGauge.position.set(-1.72, 0.52, 0.28);
   cluster.add(leftGauge);
 
-  const rightGauge = makeGauge({ label: "RPM", max: 8, major: 1, redFrom: 6, needleT: 0.28, suffix: "x1000" });
+  const rightGauge = makeGauge({ label: "RPM", max: 8, major: 1, redFrom: 6, needleT: 0.1, suffix: "x1000" });
   rightGauge.position.set(1.72, 0.52, 0.28);
   cluster.add(rightGauge);
 
@@ -402,10 +494,11 @@ function startScene() {
     Object.keys(lightNodes).forEach((key) => {
       const item = lightNodes[key];
       const on = key === id;
-      item.glow.material.opacity = on ? 0.72 : 0.28;
-      item.group.scale.setScalar(on ? 1.16 : 1);
+      item.glow.material.opacity = on ? 0.28 : 0.06;
+      item.ring.visible = on;
+      item.group.scale.setScalar(on ? 1.08 : 1);
     });
-    screen.userData.setLabel(info.name, info.urgency);
+    screen.userData.setLabel(info.name, info.urgency, modeLabel(info));
     aimAtLight(id, true);
     if (stage.clientWidth < 720 && result) {
       window.setTimeout(() => {
@@ -423,7 +516,8 @@ function startScene() {
     selected = "";
     showCopy("");
     Object.keys(lightNodes).forEach((key) => {
-      lightNodes[key].glow.material.opacity = 0.32;
+      lightNodes[key].glow.material.opacity = 0.06;
+      lightNodes[key].ring.visible = false;
       lightNodes[key].group.scale.setScalar(1);
     });
     screen.userData.setLabel("Tap a light");
@@ -433,6 +527,7 @@ function startScene() {
     targetRotX = defaultView.rotX;
     targetRotY = defaultView.rotY;
     animating = true;
+    setResetVisible(false);
   }
 
   function projectLight(id) {
@@ -485,8 +580,10 @@ function startScene() {
     const dy = event.clientY - lastY;
     lastX = event.clientX;
     lastY = event.clientY;
-    if (Math.hypot(event.clientX - downX, event.clientY - downY) > 7) dragMoved = true;
+    const threshold = event.pointerType === "touch" ? 16 : 10;
+    if (Math.hypot(event.clientX - downX, event.clientY - downY) > threshold) dragMoved = true;
     if (!dragMoved) return;
+    setResetVisible(true);
     targetRotY = THREE.MathUtils.clamp(targetRotY + dx * 0.005, -0.5, 0.5);
     targetRotX = THREE.MathUtils.clamp(targetRotX + dy * 0.004, -0.24, 0.32);
     cluster.rotation.y = targetRotY;
@@ -527,7 +624,7 @@ function startScene() {
     const flash = lightNodes["cel-flash"];
     if (flash) {
       const on = reduceMotion ? true : Math.sin(clock.elapsedTime * 8) > 0;
-      flash.glow.material.opacity = on ? (selected === "cel-flash" ? 1 : 0.7) : 0.16;
+      flash.glow.material.opacity = on ? (selected === "cel-flash" ? 0.34 : 0.1) : 0.04;
       flash.group.scale.setScalar((selected === "cel-flash" ? 1.18 : 1) * (on ? 1.03 : 0.98));
     }
 
@@ -871,7 +968,7 @@ function makeCenterScreen() {
   screen.position.z = 0.05;
   group.add(screen);
 
-  function setLabel(text, urgency) {
+  function setLabel(text, urgency, mode) {
     const ctx = canvasEl.getContext("2d");
     ctx.fillStyle = "#071018";
     ctx.fillRect(0, 0, 512, 288);
@@ -885,7 +982,7 @@ function makeCenterScreen() {
     if (urgency) {
       ctx.fillStyle = urgency === "STOP DRIVING" ? "#ff6b5a" : urgency === "INFORMATIONAL" ? "#7dcea0" : "#ffb020";
       ctx.font = "700 26px Barlow Condensed, Arial, sans-serif";
-      ctx.fillText(urgency, 256, 112);
+      ctx.fillText(mode ? urgency + "  " + mode.toUpperCase() : urgency, 256, 112);
     }
     ctx.fillStyle = "#ffffff";
     ctx.font = "700 36px Barlow Condensed, Arial, sans-serif";
@@ -917,12 +1014,23 @@ function wrapCenter(ctx, text, x, y, maxWidth, lineHeight) {
 
 function makeTellTale(info) {
   const group = new THREE.Group();
-  const tex = new THREE.CanvasTexture(drawSymbol(info));
+  const iconCanvas = document.createElement("canvas");
+  iconCanvas.width = 512;
+  iconCanvas.height = 512;
+  const tex = new THREE.CanvasTexture(iconCanvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 16;
-  tex.generateMipmaps = true;
-  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.generateMipmaps = false;
+  tex.minFilter = THREE.LinearFilter;
   tex.magFilter = THREE.LinearFilter;
+  const iconImage = new Image();
+  iconImage.onload = () => {
+    const iconCtx = iconCanvas.getContext("2d");
+    iconCtx.clearRect(0, 0, 512, 512);
+    iconCtx.drawImage(iconImage, 0, 0, 512, 512);
+    tex.needsUpdate = true;
+  };
+  iconImage.src = iconUrl(info.id);
   const plate = new THREE.Mesh(
     new THREE.PlaneGeometry(0.38, 0.38),
     new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false, depthWrite: false })
@@ -937,7 +1045,7 @@ function makeTellTale(info) {
     new THREE.MeshBasicMaterial({
       map: glowTex,
       transparent: true,
-      opacity: 0.22,
+      opacity: 0.06,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
       toneMapped: false
@@ -947,13 +1055,22 @@ function makeTellTale(info) {
   glow.renderOrder = 1;
   group.add(glow);
 
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(0.2, 0.245, 40),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, toneMapped: false })
+  );
+  ring.position.z = 0.01;
+  ring.visible = false;
+  ring.renderOrder = 3;
+  group.add(ring);
+
   const hit = new THREE.Mesh(
-    new THREE.CircleGeometry(0.22, 16),
+    new THREE.CircleGeometry(0.18, 16),
     new THREE.MeshBasicMaterial({ visible: false })
   );
   hit.userData.lightId = info.id;
   group.add(hit);
-  return { group, plate, glow, hit };
+  return { group, plate, glow, ring, hit };
 }
 
 function drawGlow(color) {
@@ -968,6 +1085,37 @@ function drawGlow(color) {
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 128, 128);
   return c;
+}
+
+function symbolSvg(info) {
+  const color = TONES[info.tone];
+  const paths = {
+    brake: '<circle cx="128" cy="128" r="34"/><path d="M78 78a70 70 0 0 0 0 100"/><path d="M178 78a70 70 0 0 1 0 100"/><text x="128" y="140" text-anchor="middle" font-size="46" font-family="Arial" font-weight="700" fill="' + color + '" stroke="none">!</text>',
+    temp: '<path d="M116 48v90a30 30 0 1 0 24 0V48a12 12 0 0 0-24 0z"/><path d="M128 78v80"/><circle cx="128" cy="168" r="12" fill="' + color + '"/><path d="M70 206c22-18 44 0 66 0s44-18 66 0"/>',
+    oil: '<path d="M42 112h104l22-22h38v78h-38l-22-16H42z"/><path d="M78 112V92h42v20"/><path d="M224 128c18 24 0 48-18 24 0-12 8-20 18-24z"/>',
+    trans: '<rect x="78" y="58" width="100" height="120" rx="8"/><path d="M128 78v72"/><circle cx="128" cy="168" r="14" fill="' + color + '"/><text x="128" y="214" text-anchor="middle" font-size="28" font-family="Arial" font-weight="700" fill="' + color + '" stroke="none">AT</text>',
+    "cel-flash": '<path d="M46 118h24V92h106v18h30l14 18v40h-24v18H92L70 168H46z"/><path d="M34 104v76"/><path d="M112 92V70h38v22"/><circle cx="128" cy="128" r="112" fill="none" stroke="#ffe08a" stroke-width="10"/>',
+    cel: '<path d="M46 118h24V92h106v18h30l14 18v40h-24v18H92L70 168H46z"/><path d="M34 104v76"/><path d="M112 92V70h38v22"/>',
+    battery: '<rect x="52" y="88" width="152" height="96" rx="8"/><path d="M80 70h26v18H80zM150 70h26v18h-26z" fill="' + color + '"/><path d="M84 136h28M98 122v28M144 136h28"/>',
+    airbag: '<circle cx="86" cy="72" r="16"/><path d="M86 90v52l-24 54M86 142l26 54M86 112l42 16"/><circle cx="176" cy="118" r="34"/><path d="M148 168c18 20 40 20 58 0"/>',
+    abs: '<circle cx="128" cy="128" r="34"/><path d="M78 78a70 70 0 0 0 0 100"/><path d="M178 78a70 70 0 0 1 0 100"/><text x="128" y="138" text-anchor="middle" font-size="36" font-family="Arial" font-weight="700" fill="' + color + '" stroke="none">ABS</text>',
+    steer: '<circle cx="128" cy="128" r="70"/><circle cx="128" cy="128" r="18"/><path d="M128 146v52M112 120L64 96M144 120l48-24"/><text x="196" y="78" text-anchor="middle" font-size="34" font-family="Arial" font-weight="700" fill="' + color + '" stroke="none">!</text>',
+    tire: '<path d="M74 168a68 68 0 1 1 108 0"/><path d="M74 168L64 202M182 168l10 34"/><text x="128" y="132" text-anchor="middle" font-size="48" font-family="Arial" font-weight="700" fill="' + color + '" stroke="none">!</text>',
+    pads: '<path d="M66 118a62 62 0 0 1 124 0"/><path d="M66 118v50h124v-50"/><path d="M92 168v28M164 168v28"/>',
+    esc: '<path d="M128 46l40 32h-18v40h-44V78H88z"/><path d="M70 168c28-20 58 0 86 0s30-20 30-20"/><path d="M70 198c28-20 58 0 86 0"/>',
+    bulb: '<path d="M82 112a46 46 0 1 1 92 0c0 22-16 34-22 44H104c-6-10-22-22-22-44z"/><path d="M108 156v30h40v-30"/><path d="M112 200h32"/><text x="196" y="78" text-anchor="middle" font-size="34" font-family="Arial" font-weight="700" fill="' + color + '" stroke="none">!</text>',
+    maint: '<path d="M70 186L150 78"/><path d="M168 70a22 22 0 1 0 8 30"/><path d="M86 168l32 28"/>',
+    fuel: '<rect x="62" y="70" width="92" height="130" rx="6"/><path d="M154 96h32l12 22v58c0 12-8 20-20 20"/><path d="M78 118h60"/>',
+    belt: '<circle cx="128" cy="70" r="18"/><path d="M128 90v60l-32 56M128 150l32 56M96 118l64 32"/>',
+    door: '<rect x="78" y="52" width="100" height="156" rx="4"/><circle cx="158" cy="132" r="8" fill="' + color + '"/><path d="M78 52L58 72v136h20"/>',
+    washer: '<path d="M78 96h100l-12 100H90z"/><path d="M108 96V74h40v22"/><path d="M96 150c22-18 42 0 64 0"/>',
+    glow: '<path d="M48 150c20-60 40 60 60 0s40 60 60 0 40 60 40 0"/>',
+    lamps: '<path d="M78 78c-30 50 0 100 0 100h30V78z"/><path d="M128 96l72 16M128 128l80 16M128 160l72 16"/>',
+    highbeam: '<path d="M78 78c-30 50 0 100 0 100h30V78z"/><path d="M128 88h78M128 128h86M128 168h78"/>',
+    cruise: '<circle cx="128" cy="128" r="70"/><path d="M128 128l48-32"/><circle cx="128" cy="128" r="10" fill="' + color + '"/>'
+  };
+  const body = paths[info.id] || paths.cel;
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none" stroke="' + color + '" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">' + body + "</svg>";
 }
 
 function drawSymbol(info) {
@@ -1021,11 +1169,6 @@ function drawSymbol(info) {
   c.height = 1024;
   const out = c.getContext("2d");
   out.clearRect(0, 0, 1024, 1024);
-  out.save();
-  out.filter = "blur(3px)";
-  out.globalAlpha = 0.16;
-  out.drawImage(sharp, 0, 0);
-  out.restore();
   out.drawImage(sharp, 0, 0);
   return c;
 }
