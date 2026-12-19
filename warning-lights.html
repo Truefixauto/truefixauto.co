@@ -199,11 +199,16 @@ html, body { background: #0b0e13; }
 #tfa-lights .wl-tip {
   position: absolute; z-index: 3; left: 8px; top: 8px; transform: none;
   max-width: calc(100% - 16px); box-sizing: border-box;
-  padding: 6px 10px; border-radius: 999px; background: #11161d; color: #fff;
-  border: 1px solid rgba(255,255,255,0.16); font-size: 13px; white-space: nowrap;
-  pointer-events: none;
+  padding: 5px 11px; border-radius: 999px; background: #11161d; color: #fff;
+  border: 1px solid rgba(255,255,255,0.18); font-size: 13px; line-height: 1.2;
+  white-space: nowrap; pointer-events: none;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.38);
+  transition: left 160ms ease, top 160ms ease;
 }
 #tfa-lights .wl-tip[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  #tfa-lights .wl-tip { transition: none; }
+}
 #tfa-lights .wl-library { margin-top: 16px; scroll-margin-top: 120px; }
 #tfa-lights .wl-library-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 #tfa-lights .wl-library h2 { margin: 0; color: #fff; font-size: clamp(26px, 4vw, 36px); text-transform: uppercase; }
