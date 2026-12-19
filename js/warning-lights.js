@@ -476,6 +476,46 @@ function currentQuery() {
   return ((searchInput && searchInput.value) || (searchTop && searchTop.value) || "").trim();
 }
 
+function activeUrgencyFilter() {
+  const urgencyBtn = document.querySelector("[data-urgency-filter].is-on");
+  return urgencyBtn ? urgencyBtn.getAttribute("data-urgency-filter") : "all";
+}
+
+function celBrowseFlashing() {
+  return activeUrgencyFilter() === "STOP DRIVING" || wantsFlashingCheckEngine(currentQuery());
+}
+
+function celCardView() {
+  const info = lightById("cel");
+  if (!info) return null;
+  if (!celBrowseFlashing()) {
+    return { name: info.name, copy: info.copy, urgency: info.urgency, mode: "" };
+  }
+  const flashing = modePack("cel", "flashing");
+  return {
+    name: "Flashing check engine light",
+    copy: flashing.copy,
+    urgency: flashing.urgency,
+    mode: "flashing"
+  };
+}
+
+function syncCelCard() {
+  const card = document.querySelector('.wl-card[data-light="cel"]');
+  const view = celCardView();
+  if (!card || !view) return;
+  const nameEl = card.querySelector(".wl-card-name");
+  const copyEl = card.querySelector(".wl-card-copy");
+  const badge = card.querySelector(".wl-card-urgency");
+  if (nameEl) nameEl.textContent = view.name;
+  if (copyEl) copyEl.textContent = view.copy;
+  if (badge) {
+    badge.textContent = view.urgency;
+    badge.setAttribute("data-urgency", view.urgency);
+  }
+  card.setAttribute("aria-label", view.name);
+}
+
 function activeFilterLabels() {
   const labels = [];
   const toneBtn = document.querySelector("[data-filter].is-on");
@@ -571,7 +611,10 @@ function buildCards() {
     btn.querySelector(".wl-card-copy").textContent = info.copy;
     btn.querySelector(".wl-card-urgency").textContent = info.urgency;
     btn.querySelector(".wl-card-urgency").setAttribute("data-urgency", info.urgency);
-    btn.addEventListener("click", () => selectLight(info.id, "", "card"));
+    btn.addEventListener("click", () => {
+      const mode = info.id === "cel" ? (celCardView() || {}).mode || "" : "";
+      selectLight(info.id, mode, "card");
+    });
     cardGrid.appendChild(btn);
   });
   if (countEl) countEl.textContent = LIGHTS.length + " lights";
@@ -581,11 +624,11 @@ function applyFilters() {
   const q = currentQuery();
   const toneBtn = document.querySelector("[data-filter].is-on");
   const tone = toneBtn ? toneBtn.getAttribute("data-filter") : "all";
+  const urgency = activeUrgencyFilter();
   let shown = 0;
+  syncCelCard();
   document.querySelectorAll(".wl-card").forEach((card) => {
     const info = lightById(card.getAttribute("data-light"));
-    const urgencyBtn = document.querySelector("[data-urgency-filter].is-on");
-    const urgency = urgencyBtn ? urgencyBtn.getAttribute("data-urgency-filter") : "all";
     const okTone = tone === "all" || info.tone === tone;
     const okUrgency = urgency === "all" || info.urgency === urgency || (info.id === "cel" && urgency === "STOP DRIVING");
     const okText = !q || textMatches(info, q);
