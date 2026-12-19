@@ -1,21 +1,7 @@
 <div class="tfa-drive" id="tfa-drive">
   <div class="tfa-drive-dim" hidden></div>
   <button class="tfa-drive-launch" type="button" aria-expanded="false" aria-controls="tfa-drive-panel" aria-haspopup="dialog" aria-label="Safe to drive?" title="Safe to drive?">
-    <svg class="tfa-drive-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-      <rect x="15" y="46" width="8.6" height="6" rx="1.2" fill="#F5A623"/>
-      <rect x="40.4" y="46" width="8.6" height="6" rx="1.2" fill="#F5A623"/>
-      <path fill="#F5A623" d="M9 32 H55 V44.6 C55 45.4 54.4 46 53.6 46 H10.4 C9.6 46 9 45.4 9 44.6 Z"/>
-      <path fill="#F5A623" d="M20.2 32 L24 20 H40 L43.8 32 Z"/>
-      <rect x="4" y="30.1" width="5.8" height="3.1" rx="0.6" fill="#F5A623"/>
-      <rect x="54.2" y="30.1" width="5.8" height="3.1" rx="0.6" fill="#F5A623"/>
-      <path fill="#0d0f12" d="M23.2 30.5 L26.1 22.1 H37.9 L40.8 30.5 Z"/>
-      <path fill="#0d0f12" d="M11.4 35.4 L21.2 35.9 V39.1 L11.4 38.6 Z"/>
-      <path fill="#0d0f12" d="M52.6 35.4 L42.8 35.9 V39.1 L52.6 38.6 Z"/>
-      <rect x="24" y="41.5" width="16" height="2.1" fill="#0d0f12"/>
-      <circle cx="46" cy="21" r="11.3" fill="#0d0f12"/>
-      <circle cx="46" cy="21" r="9.5" fill="#FFB000"/>
-      <path fill="#0d0f12" d="M42.62 17.62c.4-2.02 2.08-3.32 4.12-3.32 2.26 0 3.9 1.4 3.9 3.44 0 1.6-.86 2.54-2.24 3.38-.98.58-1.36 1.1-1.36 2.08v.4h-2.24v-.56c0-1.6.66-2.54 2.04-3.38.96-.58 1.46-1.12 1.46-1.94 0-.96-.7-1.6-1.7-1.6-.96 0-1.66.6-1.9 1.6l-1.98-.1zm3.5 8.48a1.36 1.36 0 1 1 0-2.72 1.36 1.36 0 0 1 0 2.72z"/>
-    </svg>
+    <img class="tfa-drive-icon" src="/img/safe-drive-launcher.webp" alt="" width="276" height="85" decoding="async">
   </button>
   <div class="tfa-drive-panel" id="tfa-drive-panel" role="dialog" aria-modal="true" aria-labelledby="tfa-drive-title" tabindex="-1" hidden>
     <button class="tfa-drive-x" type="button" aria-label="Close">Close</button>
@@ -122,7 +108,8 @@
   place-items: center;
   width: 52px;
   height: 52px;
-  padding: 5px;
+  padding: 3px;
+  overflow: hidden;
   background: #0d0f12;
   color: #fff;
   border: 1.5px solid rgba(245, 166, 35, 0.66);
@@ -141,11 +128,12 @@
     0 0 0 1px rgba(255, 176, 0, 0.28),
     0 0 12px 1px rgba(245, 166, 35, 0.34);
 }
-.tfa-drive-svg {
-  width: 40px;
-  height: 40px;
+.tfa-drive-icon {
+  width: 46px;
+  height: auto;
   display: block;
-  overflow: visible;
+  pointer-events: none;
+  background: #0d0f12;
 }
 .tfa-drive-panel {
   position: absolute;
@@ -389,8 +377,8 @@
 }
 @media (max-width: 640px) {
   .tfa-drive { left: 8px; }
-  .tfa-drive-launch { width: 48px; height: 48px; padding: 4px; }
-  .tfa-drive-svg { width: 38px; height: 38px; }
+  .tfa-drive-launch { width: 48px; height: 48px; padding: 3px; }
+  .tfa-drive-icon { width: 42px; }
   .tfa-drive-title { font-size: 22px; }
   .tfa-drive-prompt { font-size: 13px; }
   .tfa-spot-label { font-size: 12px; }
