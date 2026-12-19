@@ -64,7 +64,7 @@ const LOOKS = {
   airbag: ["person with ball", "person with circle", "airbag", "srs"],
   abs: ["abs circle", "circle with abs"],
   steer: ["steering wheel", "wheel with exclamation"],
-  tire: ["horseshoe with exclamation point", "horseshoe", "flat tire", "tpms", "dotted circle"],
+  tire: ["horseshoe with exclamation point", "horseshoe", "tire exclamation", "flat tire", "tpms", "dotted circle"],
   pads: ["brake pad", "circle with dashed arcs"],
   esc: ["car with squiggly lines", "skidding car", "swerving car", "skid marks"],
   bulb: ["light bulb", "bulb with exclamation"],
@@ -158,6 +158,12 @@ const tip = document.getElementById("wl-tip");
 const live = document.getElementById("wl-status");
 const fallback = document.getElementById("wl-fallback");
 const cardGrid = document.getElementById("wl-cards");
+const emptyBox = document.getElementById("wl-empty");
+const emptyMsg = document.getElementById("wl-empty-msg");
+const emptyFilter = document.getElementById("wl-empty-filter");
+const clearSearchBtn = document.getElementById("wl-clear-search");
+const showAllBtn = document.getElementById("wl-show-all");
+const hitLayer = document.getElementById("wl-hitlayer");
 const searchInput = document.getElementById("wl-search");
 const searchTop = document.getElementById("wl-search-top");
 const matchesBox = document.getElementById("wl-matches");
@@ -175,6 +181,8 @@ let sceneApi = null;
 let selectedId = "";
 let selectedMode = "";
 let sheetOpen = false;
+let lastTrigger = null;
+let lastAutoQuery = "";
 
 function isCompact() {
   return window.innerWidth < 980;
@@ -208,6 +216,9 @@ function lightUrl(id, mode) {
   const url = new URL(window.location.href);
   if (id === "cel" && mode === "flashing") {
     url.searchParams.set("light", "check-engine-flashing");
+    url.searchParams.delete("mode");
+  } else if (id === "cel") {
+    url.searchParams.set("light", "check-engine");
     url.searchParams.delete("mode");
   } else if (id) {
     url.searchParams.set("light", id);
@@ -307,6 +318,8 @@ function showCopy(id, mode) {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "wl-mode-btn" + (opt.id === view.mode ? " is-on" : "");
+        btn.setAttribute("role", "radio");
+        btn.setAttribute("aria-checked", opt.id === view.mode ? "true" : "false");
         btn.textContent = opt.label;
         btn.addEventListener("click", () => selectLight(view.id, opt.id, "mode"));
         modeToggle.appendChild(btn);
@@ -343,15 +356,34 @@ function showCopy(id, mode) {
   if (live) live.textContent = view.name + ". " + view.copy;
 }
 
-function selectLight(id, mode, source) {
+function clusterButton(id) {
+  return hitLayer ? hitLayer.querySelector('.wl-hit[data-light="' + id + '"]') : null;
+}
+
+function rememberTrigger(source, id, trigger) {
+  if (trigger && typeof trigger.focus === "function") {
+    lastTrigger = trigger;
+    return;
+  }
+  if (source === "card") lastTrigger = document.querySelector('.wl-card[data-light="' + id + '"]');
+  else if (source === "cluster" || source === "key") lastTrigger = clusterButton(id);
+  else if (source === "quick") lastTrigger = document.querySelector('[data-quick="' + id + '"]');
+}
+
+function selectLight(id, mode, source, trigger) {
   const resolved = resolveId(id);
   if (!resolved) return;
   const pack = MODES[resolved];
   const nextMode = pack ? (mode || pack.fallback) : "";
+  if (source !== "mode" && source !== "url" && source !== "api") rememberTrigger(source, resolved, trigger);
   showCopy(resolved, nextMode);
   const useSheet = source === "card" || source === "match" || (source === "mode" && sheetOpen);
   placePanel(useSheet);
   if (sceneApi) sceneApi.highlight(resolved, nextMode);
+  if (source !== "mode" && source !== "url" && source !== "api" && source !== "search") {
+    if (useSheet && closeBtn) closeBtn.focus();
+    else if (resultTitle) resultTitle.focus();
+  }
   if (isCompact() && result && !useSheet) {
     window.setTimeout(() => {
       result.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
@@ -360,9 +392,13 @@ function selectLight(id, mode, source) {
 }
 
 function resetSelection() {
+  const back = lastTrigger;
   showCopy("");
   if (sceneApi) sceneApi.clear();
   setResetVisible(false);
+  if (back && document.contains(back) && typeof back.focus === "function") {
+    window.setTimeout(() => back.focus(), 0);
+  }
 }
 
 function haystack(info) {
@@ -372,8 +408,53 @@ function haystack(info) {
   return (info.name + " " + info.copy + " " + info.explain + " " + info.urgency + " " + looks + " " + marks + " " + modes).toLowerCase();
 }
 
+function normalizeText(value) {
+  return String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+function editDistance(a, b) {
+  if (a === b) return 0;
+  if (!a.length) return b.length;
+  if (!b.length) return a.length;
+  const row = [];
+  for (let j = 0; j <= b.length; j++) row[j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    let prev = i - 1;
+    row[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const cur = row[j];
+      const cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + cost);
+      prev = cur;
+    }
+  }
+  return row[b.length];
+}
+
+function tokenClose(queryToken, hayToken) {
+  if (!queryToken || !hayToken) return false;
+  if (hayToken.indexOf(queryToken) !== -1 || (hayToken.length >= 4 && queryToken.indexOf(hayToken) !== -1)) return true;
+  if (queryToken.length < 4 || hayToken.length < 4) return false;
+  const limit = queryToken.length >= 8 || hayToken.length >= 8 ? 2 : 1;
+  return editDistance(queryToken, hayToken) <= limit;
+}
+
+function textMatches(info, query) {
+  const q = normalizeText(query);
+  if (!q) return true;
+  const hay = normalizeText(haystack(info));
+  if (hay.indexOf(q) !== -1) return true;
+  const hayTokens = hay.split(" ").filter(Boolean);
+  return q.split(" ").filter(Boolean).every((token) => hayTokens.some((item) => tokenClose(token, item)));
+}
+
+function wantsFlashingCheckEngine(query) {
+  const text = normalizeText(query);
+  return /flash/.test(text) && /(check|engine|cel)/.test(text);
+}
+
 function queryMode(q, id) {
-  const text = q.toLowerCase();
+  const text = normalizeText(q);
   if (id === "cel" && /flash/.test(text)) return "flashing";
   if (id === "esc" && /flash/.test(text)) return "flashes";
   if (id === "esc" && /stay/.test(text)) return "stays-on";
@@ -381,14 +462,74 @@ function queryMode(q, id) {
 }
 
 function matchingLights(q) {
-  const text = (q || "").trim().toLowerCase();
+  const text = (q || "").trim();
   if (!text) return [];
-  return LIGHTS.filter((info) => haystack(info).indexOf(text) !== -1).map((info) => ({
+  return LIGHTS.filter((info) => textMatches(info, text)).map((info) => ({
     id: info.id,
     mode: queryMode(text, info.id),
-    name: info.id === "cel" && /flash/.test(text) ? "Flashing check engine light" : info.name,
-    copy: info.id === "cel" && /flash/.test(text) ? MODES.cel.options[1].copy : info.copy
+    name: info.id === "cel" && /flash/.test(normalizeText(text)) ? "Flashing check engine light" : info.name,
+    copy: info.id === "cel" && /flash/.test(normalizeText(text)) ? MODES.cel.options[1].copy : info.copy
   }));
+}
+
+function currentQuery() {
+  return ((searchInput && searchInput.value) || (searchTop && searchTop.value) || "").trim();
+}
+
+function activeFilterLabels() {
+  const labels = [];
+  const toneBtn = document.querySelector("[data-filter].is-on");
+  const tone = toneBtn ? toneBtn.getAttribute("data-filter") : "all";
+  const urgencyBtn = document.querySelector("[data-urgency-filter].is-on");
+  const urgency = urgencyBtn ? urgencyBtn.getAttribute("data-urgency-filter") : "all";
+  if (tone && tone !== "all") labels.push(toneBtn.textContent.trim());
+  if (urgency && urgency !== "all") labels.push(urgencyBtn.textContent.trim());
+  return labels;
+}
+
+function renderEmptyState(shown, query) {
+  if (!emptyBox) return;
+  const filters = activeFilterLabels();
+  const unfiltered = query ? matchingLights(query).length : LIGHTS.length;
+  const limited = filters.length > 0 && unfiltered > 0 && shown === 0;
+  if (shown > 0 || (!query && !limited)) {
+    emptyBox.hidden = true;
+    return;
+  }
+  emptyBox.hidden = false;
+  if (emptyMsg) {
+    emptyMsg.textContent = query
+      ? "No warning lights match this search."
+      : "No warning lights match the current filters.";
+  }
+  if (emptyFilter) {
+    if (limited) {
+      emptyFilter.hidden = false;
+      emptyFilter.textContent = "The " + filters.join(" and ") + " filter is hiding matches. Show all to see them.";
+    } else if (filters.length && query && unfiltered === 0) {
+      emptyFilter.hidden = false;
+      emptyFilter.textContent = "The " + filters.join(" and ") + " filter is also on.";
+    } else {
+      emptyFilter.hidden = true;
+      emptyFilter.textContent = "";
+    }
+  }
+  if (clearSearchBtn) clearSearchBtn.hidden = !query;
+  if (showAllBtn) showAllBtn.hidden = filters.length === 0;
+}
+
+function clearSearch() {
+  if (searchInput) searchInput.value = "";
+  if (searchTop) searchTop.value = "";
+  applyFilters();
+  const field = window.innerWidth < 980 ? searchTop : searchInput;
+  if (field) field.focus();
+}
+
+function showAllFilters() {
+  filterButtons.forEach((btn) => btn.classList.toggle("is-on", btn.getAttribute("data-filter") === "all"));
+  urgencyButtons.forEach((btn) => btn.classList.toggle("is-on", btn.getAttribute("data-urgency-filter") === "all"));
+  applyFilters();
 }
 
 function renderMatches(q) {
@@ -424,6 +565,7 @@ function buildCards() {
     btn.setAttribute("data-light", info.id);
     btn.setAttribute("data-tone", info.tone);
     btn.setAttribute("aria-pressed", "false");
+    btn.setAttribute("aria-label", info.name);
     btn.innerHTML = '<img alt="" src="' + iconUrl(info.id) + '"><span class="wl-card-name"></span><span class="wl-card-copy"></span><span class="wl-card-foot"><span class="wl-card-urgency"></span></span>';
     btn.querySelector(".wl-card-name").textContent = info.name;
     btn.querySelector(".wl-card-copy").textContent = info.copy;
@@ -436,7 +578,7 @@ function buildCards() {
 }
 
 function applyFilters() {
-  const q = ((searchInput && searchInput.value) || (searchTop && searchTop.value) || "").trim().toLowerCase();
+  const q = currentQuery();
   const toneBtn = document.querySelector("[data-filter].is-on");
   const tone = toneBtn ? toneBtn.getAttribute("data-filter") : "all";
   let shown = 0;
@@ -445,14 +587,20 @@ function applyFilters() {
     const urgencyBtn = document.querySelector("[data-urgency-filter].is-on");
     const urgency = urgencyBtn ? urgencyBtn.getAttribute("data-urgency-filter") : "all";
     const okTone = tone === "all" || info.tone === tone;
-    const okUrgency = urgency === "all" || info.urgency === urgency || (info.id === "cel" && urgency === "STOP DRIVING" && /flash/.test(q));
-    const okText = !q || haystack(info).indexOf(q) !== -1;
+    const okUrgency = urgency === "all" || info.urgency === urgency || (info.id === "cel" && urgency === "STOP DRIVING");
+    const okText = !q || textMatches(info, q);
     const show = okTone && okUrgency && okText;
     card.hidden = !show;
     if (show) shown += 1;
   });
   if (countEl) countEl.textContent = shown + (shown === 1 ? " light" : " lights");
   renderMatches(q);
+  renderEmptyState(shown, q);
+  if (wantsFlashingCheckEngine(q) && q !== lastAutoQuery) {
+    lastAutoQuery = q;
+    selectLight("cel", "flashing", "search", window.innerWidth < 980 ? searchTop : searchInput);
+  }
+  if (!wantsFlashingCheckEngine(q)) lastAutoQuery = "";
 }
 
 function syncSearch(from, to) {
@@ -484,7 +632,15 @@ urgencyButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
     urgencyButtons.forEach((item) => item.classList.toggle("is-on", item === btn));
     applyFilters();
+    if (btn.getAttribute("data-urgency-filter") === "STOP DRIVING") {
+      selectLight("cel", "flashing", "filter", btn);
+    }
   });
+});
+if (clearSearchBtn) clearSearchBtn.addEventListener("click", clearSearch);
+if (showAllBtn) showAllBtn.addEventListener("click", showAllFilters);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && selectedId) resetSelection();
 });
 document.querySelectorAll("[data-quick]").forEach((btn) => {
   btn.addEventListener("click", () => selectLight(btn.getAttribute("data-quick"), "", "quick"));
@@ -502,7 +658,7 @@ if (copyBtn) {
       document.execCommand("copy");
       area.remove();
     }
-    copyBtn.textContent = "Copied!";
+    copyBtn.textContent = "Link copied.";
     copyBtn.classList.add("is-copied");
     if (copyStatus) copyStatus.hidden = false;
     window.setTimeout(() => {
@@ -626,7 +782,7 @@ function startScene() {
     const row = index < cols ? 0 : 1;
     const col = index < cols ? index : index - cols;
     const count = row === 0 ? cols : LIGHTS.length - cols;
-    const span = 4.7;
+    const span = 5.02;
     const x = -span / 2 + (count === 1 ? span / 2 : (col * span) / (count - 1));
     const y = row === 0 ? -0.52 : -1.08;
     const node = makeTellTale(info);
@@ -679,8 +835,8 @@ function startScene() {
     clusterBox.getSize(size);
     const vFov = THREE.MathUtils.degToRad(camera.fov);
     const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
-    const distH = (size.x * (compact ? 0.48 : 0.54)) / Math.tan(hFov / 2);
-    const distV = (size.y * (compact ? 0.52 : 0.56)) / Math.tan(vFov / 2);
+    const distH = (size.x * (compact ? 0.40 : 0.54)) / Math.tan(hFov / 2);
+    const distV = (size.y * (compact ? 0.46 : 0.56)) / Math.tan(vFov / 2);
     return Math.max(distH, distV) + (compact ? 0.06 : 0.16);
   }
 
@@ -771,12 +927,41 @@ function startScene() {
   }
 
   function pickAt(clientX, clientY) {
+    const mobile = window.innerWidth <= 767;
+    const maxDist = mobile ? 22 : 18;
+    let best = "";
+    let bestDist = Infinity;
+    LIGHTS.forEach((info) => {
+      const point = projectLight(info.id);
+      if (!point) return;
+      const dist = Math.hypot(clientX - point.x, clientY - point.y);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = info.id;
+      }
+    });
+    if (best && bestDist <= maxDist) return best;
     const rect = canvas.getBoundingClientRect();
     pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
     pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
     raycaster.setFromCamera(pointer, camera);
     const hits = raycaster.intersectObjects(pickables, false);
     return hits.length ? hits[0].object.userData.lightId || "" : "";
+  }
+
+  function syncHitLayer() {
+    if (!hitLayer) return;
+    const rect = stage.getBoundingClientRect();
+    const mobile = window.innerWidth <= 767;
+    LIGHTS.forEach((info) => {
+      const btn = hitLayer.querySelector('.wl-hit[data-light="' + info.id + '"]');
+      const point = projectLight(info.id);
+      if (!btn || !point) return;
+      btn.style.left = point.x - rect.left + "px";
+      btn.style.top = point.y - rect.top + "px";
+      btn.style.width = (mobile ? 44 : 36) + "px";
+      btn.style.height = (mobile ? 44 : 36) + "px";
+    });
   }
 
   canvas.addEventListener("pointerdown", (event) => {
@@ -830,7 +1015,7 @@ function startScene() {
     pointerId = null;
     if (!dragMoved) {
       const id = pickAt(event.clientX, event.clientY);
-      if (id) selectLight(id, "", "cluster");
+      if (id) selectLight(id, "", "cluster", clusterButton(id));
     }
   }
 
@@ -840,6 +1025,18 @@ function startScene() {
     resize();
     if (selectedId) placePanel(sheetOpen);
   });
+  if (hitLayer) {
+    hitLayer.innerHTML = "";
+    LIGHTS.forEach((info) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "wl-hit";
+      btn.setAttribute("data-light", info.id);
+      btn.setAttribute("aria-label", info.name);
+      btn.addEventListener("click", () => selectLight(info.id, "", "key", btn));
+      hitLayer.appendChild(btn);
+    });
+  }
   resize();
   camPos.copy(defaultView.pos);
   camLook.copy(defaultView.look);
@@ -883,6 +1080,7 @@ function startScene() {
       }
     }
     renderer.render(scene, camera);
+    syncHitLayer();
     if (!ready) {
       ready = true;
       stage.classList.add("is-ready");
@@ -1250,7 +1448,7 @@ function makeTellTale(info) {
   ring.renderOrder = 3;
   group.add(ring);
   const hit = new THREE.Mesh(
-    new THREE.CircleGeometry(0.18, 16),
+    new THREE.CircleGeometry(window.innerWidth <= 767 ? 0.28 : 0.2, 16),
     new THREE.MeshBasicMaterial({ visible: false })
   );
   hit.userData.lightId = info.id;
