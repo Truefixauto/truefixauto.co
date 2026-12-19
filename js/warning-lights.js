@@ -357,10 +357,7 @@ function showCopy(id, mode) {
     copyBtn.classList.remove("is-copied");
   }
   if (copyStatus) copyStatus.hidden = true;
-  if (tip) {
-    tip.hidden = false;
-    tip.textContent = view.mode ? view.name + " (" + (modePack(view.id, view.mode) || {}).label + ")" : view.name;
-  }
+  if (tip) tip.hidden = true;
   if (live) live.textContent = view.name + ". " + view.copy;
   if (sceneApi && sceneApi.setScreen) sceneApi.setScreen(view);
 }
@@ -897,6 +894,7 @@ async function startScene() {
   let ready = false;
   let hoverId = "";
   let composer = null;
+  paintLights("");
   const clock = new THREE.Clock();
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
@@ -984,9 +982,14 @@ async function startScene() {
       const item = lightNodes[key];
       const on = key === activeId;
       const hover = key === hoverId;
-      item.glow.material.opacity = on ? 0.62 : hover ? 0.34 : 0.07;
-      item.ring.visible = on;
-      item.group.scale.setScalar(on ? 1.1 : hover ? 1.05 : 1);
+      item.plate.material.opacity = on ? 1 : hover ? 0.82 : 0.46;
+      item.glow.material.opacity = on ? 0.95 : hover ? 0.22 : 0.03;
+      item.glow.scale.setScalar(on ? 2.15 : hover ? 1.28 : 1);
+      if (item.halo) {
+        item.halo.material.opacity = on ? 0.72 : 0;
+        item.halo.visible = on;
+      }
+      item.group.scale.setScalar(on ? 1.12 : hover ? 1.04 : 1);
     });
   }
 
@@ -1015,24 +1018,48 @@ async function startScene() {
     }
   }
 
-  function placeTip(point) {
+  function placeTip(point, snap) {
     if (!tip || !point) return;
     const rect = stage.getBoundingClientRect();
     const pad = 8;
-    tip.hidden = false;
+    const gap = 10;
     const tw = Math.max(tip.offsetWidth, 1);
     const th = Math.max(tip.offsetHeight, 1);
     let left = point.x - rect.left - tw / 2;
-    let top = point.y - rect.top + 20;
-    if (top + th > rect.height - pad) {
-      top = point.y - rect.top - th - 16;
-    }
+    let top = point.y - rect.top - th - gap;
     if (left < pad) left = pad;
     if (left + tw > rect.width - pad) left = Math.max(pad, rect.width - pad - tw);
     if (top < pad) top = pad;
-    if (top + th > rect.height - pad) top = Math.max(pad, rect.height - pad - th);
-    tip.style.left = left + "px";
-    tip.style.top = top + "px";
+    if (snap || reduceMotion) {
+      const prev = tip.style.transition;
+      tip.style.transition = "none";
+      tip.style.left = left + "px";
+      tip.style.top = top + "px";
+      void tip.offsetWidth;
+      tip.style.transition = prev;
+    } else {
+      tip.style.left = left + "px";
+      tip.style.top = top + "px";
+    }
+  }
+
+  function showHoverTip(id) {
+    if (!tip) return;
+    const info = lightById(id);
+    const point = id ? projectLight(id) : null;
+    if (!info || !point) {
+      tip.hidden = true;
+      return;
+    }
+    const snap = tip.hidden;
+    tip.textContent = info.name;
+    if (snap) {
+      tip.hidden = false;
+      placeTip(point, true);
+    } else {
+      tip.hidden = false;
+      placeTip(point, false);
+    }
   }
 
   function projectLight(id) {
@@ -1107,6 +1134,7 @@ async function startScene() {
     downX = event.clientX;
     downY = event.clientY;
     if (event.pointerType !== "touch") canvas.setPointerCapture(event.pointerId);
+    if (tip) tip.hidden = true;
   });
 
   canvas.addEventListener("pointermove", (event) => {
@@ -1157,49 +1185,18 @@ async function startScene() {
     if (dragging || event.pointerType === "touch") return;
     const id = pickAt(event.clientX, event.clientY);
     if (id === hoverId) {
-      if (id && tip) {
-        const info = lightById(id);
-        if (info) {
-          tip.hidden = false;
-          tip.textContent = info.name;
-          placeTip(projectLight(id));
-        }
-      }
+      if (id) showHoverTip(id);
       return;
     }
     hoverId = id;
     paintLights(selectedId);
-    if (id) {
-      const info = lightById(id);
-      if (tip && info) {
-        tip.hidden = false;
-        tip.textContent = info.name;
-        placeTip(projectLight(id));
-      }
-    } else if (selectedId && tip) {
-      const view = viewFor(selectedId, selectedMode);
-      if (view) {
-        tip.hidden = false;
-        tip.textContent = view.mode ? view.name + " (" + (modePack(view.id, view.mode) || {}).label + ")" : view.name;
-        placeTip(projectLight(selectedId));
-      }
-    } else if (tip) {
-      tip.hidden = true;
-    }
+    if (id) showHoverTip(id);
+    else if (tip) tip.hidden = true;
   });
   canvas.addEventListener("pointerleave", () => {
     hoverId = "";
     paintLights(selectedId);
-    if (selectedId && tip) {
-      const view = viewFor(selectedId, selectedMode);
-      if (view) {
-        tip.hidden = false;
-        tip.textContent = view.mode ? view.name + " (" + (modePack(view.id, view.mode) || {}).label + ")" : view.name;
-        placeTip(projectLight(selectedId));
-      }
-    } else if (tip) {
-      tip.hidden = true;
-    }
+    if (tip) tip.hidden = true;
   });
   window.addEventListener("resize", () => {
     resize();
@@ -1228,7 +1225,12 @@ async function startScene() {
     const cel = lightNodes.cel;
     if (cel && selectedId === "cel" && selectedMode === "flashing") {
       const on = reduceMotion ? true : Math.sin(clock.elapsedTime * 8) > 0;
-      cel.glow.material.opacity = on ? 0.34 : 0.04;
+      cel.glow.material.opacity = on ? 0.95 : 0.12;
+      cel.glow.scale.setScalar(on ? 2.15 : 1.2);
+      if (cel.halo) {
+        cel.halo.material.opacity = on ? 0.72 : 0.08;
+        cel.halo.visible = true;
+      }
       cel.group.scale.setScalar(on ? 1.12 : 1.02);
     }
     if (!dragging) {
@@ -1251,9 +1253,8 @@ async function startScene() {
       }
     }
     applyCamera();
-    const tipId = hoverId || selectedId;
-    if (tipId && tip && !tip.hidden) {
-      placeTip(projectLight(tipId));
+    if (hoverId && tip && !tip.hidden) {
+      placeTip(projectLight(hoverId), false);
     }
     if (composer) {
       try {
@@ -1543,6 +1544,14 @@ function drawGlassHighlight() {
   return c;
 }
 
+function hexToRgba(hex, alpha) {
+  const raw = String(hex || "").replace("#", "");
+  const full = raw.length === 3 ? raw.split("").map((ch) => ch + ch).join("") : raw;
+  const n = parseInt(full, 16);
+  if (!Number.isFinite(n)) return "rgba(255,255,255," + alpha + ")";
+  return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + alpha + ")";
+}
+
 function wrapCanvasText(ctx, text, maxWidth) {
   const words = String(text || "").split(/\s+/);
   const lines = [];
@@ -1589,6 +1598,33 @@ function makeCenterScreen() {
     "BEFORE YOU DRIVE": "#F5B800",
     "SYSTEM ON": "#8ee0a8"
   };
+  const urgencyFill = {
+    "STOP DRIVING": "rgba(255, 59, 48, 0.22)",
+    "CHECK SOON": "rgba(255, 176, 32, 0.2)",
+    "BEFORE YOU DRIVE": "rgba(245, 184, 0, 0.2)",
+    "SYSTEM ON": "rgba(52, 199, 89, 0.2)"
+  };
+  const screenIcons = {};
+
+  function screenIcon(id) {
+    if (!screenIcons[id]) {
+      const img = new Image();
+      img.src = iconUrl(id);
+      screenIcons[id] = img;
+    }
+    return screenIcons[id];
+  }
+
+  function roundRect(x, y, w, h, r) {
+    const radius = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.arcTo(x + w, y, x + w, y + h, radius);
+    ctx.arcTo(x + w, y + h, x, y + h, radius);
+    ctx.arcTo(x, y + h, x, y, radius);
+    ctx.arcTo(x, y, x + w, y, radius);
+    ctx.closePath();
+  }
 
   function drawIdle() {
     ctx.fillStyle = "#071018";
@@ -1617,18 +1653,51 @@ function makeCenterScreen() {
     ctx.strokeStyle = "#609848";
     ctx.lineWidth = 8;
     ctx.strokeRect(12, 12, 488, 264);
+
+    const color = TONES[view.tone] || "#ffffff";
+    const iconX = 118;
+    const iconY = 148;
+    const glow = ctx.createRadialGradient(iconX, iconY, 8, iconX, iconY, 78);
+    glow.addColorStop(0, hexToRgba(color, 0.95));
+    glow.addColorStop(0.34, hexToRgba(color, 0.4));
+    glow.addColorStop(1, hexToRgba(color, 0));
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(iconX, iconY, 78, 0, Math.PI * 2);
+    ctx.fill();
+
+    const img = screenIcon(view.id);
+    if (img.complete && img.naturalWidth) {
+      ctx.drawImage(img, iconX - 68, iconY - 68, 136, 136);
+    } else {
+      img.onload = () => {
+        if (selectedId === view.id) drawSelected(viewFor(selectedId, selectedMode) || view);
+      };
+    }
+
+    const badge = view.urgency || "";
+    ctx.font = "700 24px Barlow Condensed, Arial, sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
+    const badgeW = Math.max(138, ctx.measureText(badge).width + 30);
+    const badgeH = 36;
+    const badgeX = 214;
+    const badgeY = 72;
+    roundRect(badgeX, badgeY, badgeW, badgeH, 18);
+    ctx.fillStyle = urgencyFill[badge] || "rgba(245, 184, 0, 0.2)";
+    ctx.fill();
+    ctx.fillStyle = urgencyColor[badge] || "#F5B800";
+    ctx.fillText(badge, badgeX + badgeW / 2, badgeY + badgeH / 2 + 1);
+
     ctx.fillStyle = "#ffffff";
-    ctx.font = "700 36px Barlow Condensed, Arial, sans-serif";
-    const lines = wrapCanvasText(ctx, view.name, 440);
-    const startY = lines.length > 1 ? 108 : 118;
+    ctx.font = "700 34px Barlow Condensed, Arial, sans-serif";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    const lines = wrapCanvasText(ctx, view.name, 268);
+    const nameTop = lines.length > 1 ? 148 : 168;
     lines.forEach((line, index) => {
-      ctx.fillText(line, 256, startY + index * 40);
+      ctx.fillText(line, 214, nameTop + index * 36);
     });
-    ctx.fillStyle = urgencyColor[view.urgency] || "#F5B800";
-    ctx.font = "700 28px Barlow Condensed, Arial, sans-serif";
-    ctx.fillText(view.urgency, 256, 214);
     tex.needsUpdate = true;
   }
 
@@ -1672,7 +1741,7 @@ function makeTellTale(info) {
     new THREE.MeshBasicMaterial({
       map: glowTex,
       transparent: true,
-      opacity: 0.06,
+      opacity: 0.03,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
       toneMapped: false
@@ -1681,21 +1750,28 @@ function makeTellTale(info) {
   glow.position.z = -0.014;
   glow.renderOrder = 1;
   group.add(glow);
-  const ring = new THREE.Mesh(
-    new THREE.RingGeometry(0.2, 0.245, 40),
-    new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, toneMapped: false })
+  const halo = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.78, 0.78),
+    new THREE.MeshBasicMaterial({
+      map: glowTex,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      toneMapped: false
+    })
   );
-  ring.position.z = 0.01;
-  ring.visible = false;
-  ring.renderOrder = 3;
-  group.add(ring);
+  halo.position.z = -0.022;
+  halo.visible = false;
+  halo.renderOrder = 0;
+  group.add(halo);
   const hit = new THREE.Mesh(
     new THREE.CircleGeometry(window.innerWidth <= 767 ? 0.28 : 0.2, 16),
     new THREE.MeshBasicMaterial({ visible: false })
   );
   hit.userData.lightId = info.id;
   group.add(hit);
-  return { group, plate, glow, ring, hit };
+  return { group, plate, glow, halo, hit };
 }
 
 function drawGlow(color) {
@@ -1703,10 +1779,11 @@ function drawGlow(color) {
   c.width = 128;
   c.height = 128;
   const ctx = c.getContext("2d");
-  const g = ctx.createRadialGradient(64, 64, 6, 64, 64, 62);
-  g.addColorStop(0, color);
-  g.addColorStop(0.28, color);
-  g.addColorStop(1, "rgba(0,0,0,0)");
+  const g = ctx.createRadialGradient(64, 64, 4, 64, 64, 62);
+  g.addColorStop(0, hexToRgba(color, 1));
+  g.addColorStop(0.22, hexToRgba(color, 0.72));
+  g.addColorStop(0.52, hexToRgba(color, 0.22));
+  g.addColorStop(1, hexToRgba(color, 0));
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 128, 128);
   return c;
