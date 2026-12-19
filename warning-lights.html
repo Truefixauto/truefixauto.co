@@ -38,161 +38,113 @@ layout: null
 <link rel="modulepreload" href="js/warning-lights.js">
 <link rel="stylesheet" href="css/site.css?v=46">
 <style>
-html, body { background: #10151b; }
-#tfa-lights { background: #10151b; color: #fff; }
-#tfa-lights .hero.short {
-  min-height: 0;
-  background: #10151b;
-  background-image: none;
-}
-#tfa-lights .hero.short .hero-inner { padding: 18px 0 10px; }
-#tfa-lights .hero h1,
-#tfa-lights .hero p,
-#tfa-lights .hero .eyebrow { color: #fff; }
+html, body { background: #0b0e13; }
+#tfa-lights { background: #0b0e13; color: #fff; }
+#tfa-lights .hero.short { min-height: 0; background: #0b0e13; background-image: none; }
+#tfa-lights .hero.short .hero-inner { padding: 16px 0 8px; }
+#tfa-lights .hero h1, #tfa-lights .hero p, #tfa-lights .hero .eyebrow { color: #fff; }
 #tfa-lights .hero .eyebrow { color: #F5B800; }
 #tfa-lights .hero h1 { font-size: clamp(30px, 5vw, 48px); margin: 0 0 8px; }
-#tfa-lights .hero p { max-width: 40rem; margin: 0; font-size: 17px; line-height: 1.4; }
-#tfa-lights .wl-band { background: #10151b; padding: 8px 0 120px; }
+#tfa-lights .hero p { max-width: 42rem; margin: 0; font-size: 17px; line-height: 1.4; }
+#tfa-lights .wl-band { background: #0b0e13; padding: 8px 0 140px; }
 #tfa-lights .wl-wrap { width: min(1180px, calc(100% - 24px)); margin: 0 auto; }
 #tfa-lights .wl-layout { display: grid; gap: 14px; }
 #tfa-lights .wl-stage-card {
   position: relative;
-  background: #0b0f14;
-  border: 1px solid rgba(245, 184, 0, 0.35);
+  background: #07090d;
+  border: 1px solid rgba(245, 184, 0, 0.28);
   border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
 }
-#tfa-lights .wl-stage {
-  position: relative;
-  width: 100%;
-  height: min(62vw, 420px);
-  min-height: 280px;
-  background: #10151b;
-}
-#tfa-lights #wl-canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  touch-action: none;
-  cursor: grab;
-}
+#tfa-lights .wl-stage { position: relative; width: 100%; height: 420px; background: #07090d; }
+#tfa-lights #wl-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 #tfa-lights #wl-canvas:active { cursor: grabbing; }
 #tfa-lights .wl-stage:not(.is-ready)::after {
   content: "Loading the cluster";
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  position: absolute; inset: 0; display: grid; place-items: center;
+  color: #fff; font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  letter-spacing: 0.08em; text-transform: uppercase;
 }
-#tfa-lights .wl-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 10px;
-}
+#tfa-lights .wl-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
 #tfa-lights .wl-reset {
-  flex: none;
-  margin-left: auto;
-  min-height: 44px;
-  padding: 10px 14px;
-  border: 2px solid #F5B800;
-  border-radius: 999px;
-  background: #12181f;
-  color: #fff;
+  flex: none; margin-left: auto; min-height: 44px; padding: 10px 14px;
+  border: 2px solid #F5B800; border-radius: 999px; background: #12181f; color: #fff;
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
+  font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
 }
-#tfa-lights .wl-hint {
-  margin: 0;
-  color: #F3EBDD;
-  font-size: 15px;
-  line-height: 1.35;
-}
+#tfa-lights .wl-hint { margin: 0; color: #F3EBDD; font-size: 15px; line-height: 1.35; }
 #tfa-lights .wl-panel {
-  background: #161c23;
-  border: 1px solid rgba(245, 184, 0, 0.4);
-  border-radius: 18px;
-  padding: 16px 16px 14px;
-  min-height: 168px;
+  background: #141a22; border: 1px solid rgba(245, 184, 0, 0.38); border-radius: 18px;
+  padding: 16px; min-height: 168px;
 }
-#tfa-lights .wl-panel h2 {
-  margin: 0 0 8px;
-  color: #fff;
-  font-size: clamp(26px, 4vw, 34px);
-  line-height: 1.05;
-  text-transform: uppercase;
-}
+#tfa-lights .wl-panel h2 { margin: 0 0 8px; color: #fff; font-size: clamp(26px, 4vw, 34px); line-height: 1.05; text-transform: uppercase; }
 #tfa-lights .wl-panel p { margin: 0; color: #fff; font-size: 17px; line-height: 1.4; }
-#tfa-lights .wl-empty { color: #F3EBDD; }
 #tfa-lights .wl-actions { margin-top: 14px; }
 #tfa-lights .wl-actions .btn { min-height: 48px; min-width: 120px; }
 #tfa-lights .wl-actions .btn-call { color: #fff; border-color: #F5B800; background: transparent; }
 #tfa-lights .wl-note { margin: 10px 0 0; color: #F3EBDD; font-size: 14px; }
-#tfa-lights .wl-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 14px 0 0;
-  padding: 0 0 0 52px;
-  list-style: none;
+#tfa-lights .wl-library { margin-top: 22px; scroll-margin-top: 96px; }
+#tfa-lights .wl-library-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+#tfa-lights .wl-library h2 { margin: 0; color: #fff; font-size: clamp(26px, 4vw, 36px); text-transform: uppercase; }
+#tfa-lights .wl-count { margin: 0; color: #F3EBDD; }
+#tfa-lights .wl-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; }
+#tfa-lights #wl-search {
+  min-height: 44px; min-width: min(240px, 100%); padding: 8px 12px;
+  border: 1px solid rgba(245, 184, 0, 0.45); border-radius: 10px;
+  background: #12181f; color: #fff; font: inherit;
 }
-#tfa-lights .wl-chip {
-  min-height: 40px;
-  padding: 8px 12px;
-  border: 1px solid rgba(245, 184, 0, 0.55);
-  border-radius: 999px;
-  background: #12181f;
-  color: #fff;
+#tfa-lights .wl-filter {
+  min-height: 40px; padding: 8px 12px; border: 1px solid rgba(245, 184, 0, 0.45);
+  border-radius: 999px; background: #12181f; color: #fff;
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  font-size: 14px;
-  cursor: pointer;
+  font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer;
 }
-#tfa-lights .wl-chip.is-on {
-  background: #F5B800;
-  color: #111;
-  border-color: #F5B800;
+#tfa-lights .wl-filter.is-on { background: #F5B800; color: #111; border-color: #F5B800; }
+#tfa-lights .wl-cards { display: grid; grid-template-columns: 1fr; gap: 10px; }
+#tfa-lights .wl-card {
+  display: grid; grid-template-columns: 52px minmax(0, 1fr); grid-template-rows: auto auto;
+  column-gap: 12px; row-gap: 2px; align-items: center; text-align: left;
+  min-height: 84px; padding: 12px; border: 1px solid rgba(245, 184, 0, 0.28);
+  border-radius: 14px; background: #12181f; color: #fff; cursor: pointer;
 }
+#tfa-lights .wl-card img { grid-row: 1 / span 2; width: 52px; height: 52px; object-fit: contain; background: #07090d; border-radius: 10px; }
+#tfa-lights .wl-card-name {
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; font-size: 18px; line-height: 1.1;
+}
+#tfa-lights .wl-card-copy { color: #F3EBDD; font-size: 14px; line-height: 1.3; }
+#tfa-lights .wl-card.is-on { border-color: #F5B800; box-shadow: inset 0 0 0 1px #F5B800; }
+#tfa-lights .wl-card[hidden] { display: none !important; }
 #tfa-lights :focus-visible { outline: 3px solid #F5B800; outline-offset: 3px; }
 #tfa-lights .wl-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
-#tfa-lights noscript p { color: #fff; }
 @media (max-width: 640px) {
-  #tfa-lights .wl-band { padding-bottom: 148px; }
-  #tfa-lights .wl-stage { height: 340px; min-height: 320px; }
-  #tfa-lights .hero.short .hero-inner { padding-top: 14px; }
-  #tfa-lights .wl-chips { padding-left: 48px; }
-  #tfa-lights .wl-panel { padding-left: 18px; padding-bottom: 18px; }
-  #tfa-lights .wl-note { padding-left: 48px; padding-right: 8px; }
+  #tfa-lights .wl-band { padding-bottom: 168px; }
+  #tfa-lights .wl-stage { height: 292px; }
+  #tfa-lights .hero.short .hero-inner { padding-top: 8px; padding-bottom: 2px; }
+  #tfa-lights .hero h1 { font-size: 26px; }
+  #tfa-lights .hero p { font-size: 14px; }
+  #tfa-lights .wl-side { margin-bottom: 78px; }
+  #tfa-lights .wl-panel { padding: 12px 12px 12px 56px; scroll-margin-bottom: 96px; }
+  #tfa-lights .wl-panel h2 { font-size: 24px; }
+  #tfa-lights .wl-panel p { font-size: 16px; }
+  #tfa-lights .wl-actions { margin-top: 10px; }
+  #tfa-lights .wl-actions .btn { min-height: 44px; }
+  #tfa-lights .wl-actions .btns { padding-right: 4px; }
+  #tfa-lights .wl-library { padding-left: 72px; padding-right: 4px; padding-bottom: 96px; scroll-margin-top: 96px; }
+  #tfa-lights .wl-filter { min-height: 40px; padding: 8px 10px; }
 }
-@media (min-width: 900px) {
-  #tfa-lights .wl-layout {
-    grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.7fr);
-    align-items: start;
-  }
+@media (min-width: 700px) {
+  #tfa-lights .wl-cards { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 980px) {
+  #tfa-lights .wl-layout { grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.7fr); align-items: start; }
   #tfa-lights .wl-stage { height: 560px; }
-  #tfa-lights .wl-side { min-height: 560px; }
-  #tfa-lights .wl-panel { min-height: 560px; }
+  #tfa-lights .wl-side, #tfa-lights .wl-panel { min-height: 560px; }
+  #tfa-lights .wl-cards { grid-template-columns: 1fr 1fr 1fr; }
 }
 </style>
 </head>
@@ -212,7 +164,7 @@ html, body { background: #10151b; }
   <div class="wl-wrap">
     <h2 class="wl-sr" id="wl-heading">Tap a warning light</h2>
     <div class="wl-layout">
-      <div>
+      <div class="wl-dash">
         <div class="wl-stage-card">
           <div class="wl-stage" id="wl-stage">
             <canvas id="wl-canvas" aria-label="3D instrument cluster with warning lights"></canvas>
@@ -222,43 +174,44 @@ html, body { background: #10151b; }
           <p class="wl-hint" id="wl-hint">Tap a light. Drag to tilt.</p>
           <button class="wl-reset" id="wl-reset" type="button">Reset view</button>
         </div>
-        <ul class="wl-chips" aria-label="Warning lights">
-          <li><button class="wl-chip" type="button" data-light="cel" aria-pressed="false">Check engine</button></li>
-          <li><button class="wl-chip" type="button" data-light="cel-flash" aria-pressed="false">Flashing check engine</button></li>
-          <li><button class="wl-chip" type="button" data-light="oil" aria-pressed="false">Oil pressure</button></li>
-          <li><button class="wl-chip" type="button" data-light="battery" aria-pressed="false">Battery</button></li>
-          <li><button class="wl-chip" type="button" data-light="temp" aria-pressed="false">Temperature</button></li>
-          <li><button class="wl-chip" type="button" data-light="brake" aria-pressed="false">Brakes</button></li>
-          <li><button class="wl-chip" type="button" data-light="abs" aria-pressed="false">ABS</button></li>
-          <li><button class="wl-chip" type="button" data-light="airbag" aria-pressed="false">Airbag</button></li>
-          <li><button class="wl-chip" type="button" data-light="tire" aria-pressed="false">Tire pressure</button></li>
-        </ul>
       </div>
       <div class="wl-side">
         <div class="wl-panel" id="wl-result" hidden>
           <h2 id="wl-title"></h2>
           <p id="wl-copy"></p>
+          <p class="wl-note">This is a general guide. It does not replace an inspection.</p>
           <div class="wl-actions">
             <div class="btns">
               <button class="btn btn-book" type="button" aria-label="Book a shop visit" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:+17198773191'}">Book</button>
               <a class="btn btn-call" href="tel:+17198773191" aria-label="Call (719) 877-3191">Call</a>
             </div>
-            <p class="wl-note">This is a general guide. It does not replace an inspection.</p>
           </div>
         </div>
         <div class="wl-panel" id="wl-idle">
-          <p class="wl-empty">Pick a light on the cluster to see what it means and what to do next.</p>
-          <div class="wl-actions">
-            <div class="btns">
-              <button class="btn btn-book" type="button" aria-label="Book a shop visit" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:+17198773191'}">Book</button>
-              <a class="btn btn-call" href="tel:+17198773191" aria-label="Call (719) 877-3191">Call</a>
-            </div>
-          </div>
+          <p>Pick a light on the cluster to see what it means and what to do next.</p>
         </div>
       </div>
     </div>
+    <div class="wl-library">
+      <div class="wl-library-head">
+        <div>
+          <h2>All warning lights</h2>
+          <p class="wl-count" id="wl-count">23 lights</p>
+        </div>
+        <div class="wl-tools">
+          <label class="wl-sr" for="wl-search">Search warning lights</label>
+          <input id="wl-search" type="search" placeholder="Search oil, brake, tire" autocomplete="off">
+          <button class="wl-filter is-on" type="button" data-filter="all">All</button>
+          <button class="wl-filter" type="button" data-filter="red">Red</button>
+          <button class="wl-filter" type="button" data-filter="amber">Amber</button>
+          <button class="wl-filter" type="button" data-filter="green">Green</button>
+          <button class="wl-filter" type="button" data-filter="blue">Blue</button>
+        </div>
+      </div>
+      <div class="wl-cards" id="wl-cards"></div>
+    </div>
     <div id="wl-fallback" hidden>
-      <p>This browser cannot show the 3D cluster. Use the light names above.</p>
+      <p>This browser cannot show the 3D cluster. Use the light cards below.</p>
     </div>
     <noscript>
       <p>Turn on JavaScript to use the 3D cluster. A steady check engine light means have it checked soon. A flashing check engine light, oil pressure light, or engine temperature light means pull over when you can do it safely.</p>
@@ -275,11 +228,8 @@ html, body { background: #10151b; }
   var result = document.getElementById("wl-result");
   var idle = document.getElementById("wl-idle");
   if (!result || !idle) return;
-  var sync = function () {
-    idle.hidden = !result.hidden;
-  };
-  var observer = new MutationObserver(sync);
-  observer.observe(result, { attributes: true, attributeFilter: ["hidden"] });
+  var sync = function () { idle.hidden = !result.hidden; };
+  new MutationObserver(sync).observe(result, { attributes: true, attributeFilter: ["hidden"] });
   sync();
 })();
 </script>
