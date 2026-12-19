@@ -132,6 +132,12 @@ const ALIASES = {
 
 const canvas = document.getElementById("wl-canvas");
 const stage = document.getElementById("wl-stage");
+const screenOverlay = document.getElementById("wl-screen-overlay");
+const screenIdle = document.getElementById("wl-screen-idle");
+const screenSelected = document.getElementById("wl-screen-selected");
+const screenIconEl = document.getElementById("wl-screen-icon");
+const screenUrgencyEl = document.getElementById("wl-screen-urgency");
+const screenNameEl = document.getElementById("wl-screen-name");
 const resetBtn = document.getElementById("wl-reset");
 const result = document.getElementById("wl-result");
 const idle = document.getElementById("wl-idle");
@@ -183,6 +189,13 @@ let selectedMode = "";
 let sheetOpen = false;
 let lastTrigger = null;
 let lastAutoQuery = "";
+let maxAnisotropy = 8;
+
+function trackEvent(name, params) {
+  if (typeof window.gtag === "function") {
+    window.gtag("event", name, params || {});
+  }
+}
 
 function isCompact() {
   return window.innerWidth < 980;
@@ -244,8 +257,8 @@ function iconUrl(id) {
   return iconCache[id];
 }
 
-function setResetVisible(on) {
-  if (resetBtn) resetBtn.hidden = !on;
+function setResetVisible() {
+  if (resetBtn) resetBtn.hidden = false;
 }
 
 function setCardState(id) {
@@ -293,6 +306,7 @@ function showCopy(id, mode) {
     if (idle) idle.hidden = false;
     if (live) live.textContent = "";
     if (tip) tip.hidden = true;
+    if (sceneApi && sceneApi.setScreen) sceneApi.setScreen(null);
     placePanel(false);
     return;
   }
@@ -349,11 +363,9 @@ function showCopy(id, mode) {
     copyBtn.classList.remove("is-copied");
   }
   if (copyStatus) copyStatus.hidden = true;
-  if (tip) {
-    tip.hidden = false;
-    tip.textContent = view.mode ? view.name + " (" + (modePack(view.id, view.mode) || {}).label + ")" : view.name;
-  }
+  if (tip) tip.hidden = true;
   if (live) live.textContent = view.name + ". " + view.copy;
+  if (sceneApi && sceneApi.setScreen) sceneApi.setScreen(view);
 }
 
 function clusterButton(id) {
@@ -380,6 +392,16 @@ function selectLight(id, mode, source, trigger) {
   const useSheet = source === "card" || source === "match" || (source === "mode" && sheetOpen);
   placePanel(useSheet);
   if (sceneApi) sceneApi.highlight(resolved, nextMode);
+  if (source !== "url" && source !== "api") {
+    const view = viewFor(resolved, nextMode);
+    if (view) {
+      trackEvent("warning_light_select", {
+        light_id: view.id,
+        light_name: view.name,
+        urgency: view.urgency
+      });
+    }
+  }
   if (source !== "mode" && source !== "url" && source !== "api" && source !== "search") {
     if (useSheet && closeBtn) closeBtn.focus();
     else if (resultTitle) resultTitle.focus();
@@ -391,14 +413,54 @@ function selectLight(id, mode, source, trigger) {
   }
 }
 
+function stickyHeaderBottom() {
+  const nav = document.querySelector(".nav");
+  if (!nav) return 0;
+  return Math.max(0, nav.getBoundingClientRect().bottom);
+}
+
+function clusterStageTuckedUnderHeader() {
+  const el = stage || document.querySelector(".wl-stage");
+  if (!el) return false;
+  return el.getBoundingClientRect().top < stickyHeaderBottom();
+}
+
+function restoreClusterStageView() {
+  const el = stage || document.querySelector(".wl-stage");
+  if (!el) return;
+  const headerBottom = stickyHeaderBottom();
+  const rect = el.getBoundingClientRect();
+  if (rect.top >= headerBottom) return;
+  const top = Math.max(0, window.scrollY + rect.top - headerBottom);
+  window.scrollTo({
+    top,
+    left: window.scrollX,
+    behavior: reduceMotion ? "auto" : "smooth"
+  });
+}
+
+function scheduleClusterStageRestore() {
+  const run = () => {
+    if (isCompact() || clusterStageTuckedUnderHeader()) restoreClusterStageView();
+  };
+  if (typeof window.requestAnimationFrame === "function") {
+    window.requestAnimationFrame(() => window.requestAnimationFrame(run));
+  } else {
+    window.setTimeout(run, 0);
+  }
+}
+
 function resetSelection() {
   const back = lastTrigger;
   showCopy("");
   if (sceneApi) sceneApi.clear();
-  setResetVisible(false);
-  if (back && document.contains(back) && typeof back.focus === "function") {
-    window.setTimeout(() => back.focus(), 0);
-  }
+  setResetVisible();
+  window.setTimeout(() => {
+    if (back && document.contains(back) && typeof back.focus === "function") {
+      back.focus();
+    }
+    scheduleClusterStageRestore();
+  }, 0);
 }
 
 function haystack(info) {
@@ -714,6 +776,14 @@ if (copyBtn) {
 if (closeBtn) closeBtn.addEventListener("click", resetSelection);
 if (sheetBack) sheetBack.addEventListener("click", resetSelection);
 if (resetBtn) resetBtn.addEventListener("click", resetSelection);
+setResetVisible();
+document.querySelectorAll("#wl-result .wl-actions .btn-book").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const payload = { source: "warning_lights" };
+    if (selectedId) payload.light_id = selectedId;
+    trackEvent("tool_schedule_click", payload);
+  });
+});
 
 const start = readStart();
 if (start.id) selectLight(start.id, start.mode, "url");
@@ -736,7 +806,11 @@ if (!canvas || !window.WebGLRenderingContext) {
 } else {
   import("./vendor/three.module.min.js").then((mod) => {
     THREE = mod;
-    const boot = () => startScene();
+    const boot = () => {
+      Promise.resolve(startScene()).catch(() => {
+        if (fallback) fallback.hidden = false;
+      });
+    };
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(boot).catch(boot);
     else boot();
   }).catch(() => {
@@ -744,43 +818,47 @@ if (!canvas || !window.WebGLRenderingContext) {
   });
 }
 
-function startScene() {
+async function startScene() {
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,
     alpha: false,
     powerPreference: "high-performance"
   });
-  renderer.setClearColor(0x05070b, 1);
+  renderer.setClearColor(0x030508, 1);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.28;
+  renderer.toneMappingExposure = 1.18;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  maxAnisotropy = renderer.capabilities.getMaxAnisotropy() || 8;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x05070b, 11, 22);
+  scene.background = new THREE.Color(0x030508);
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
   const cluster = new THREE.Group();
   scene.add(cluster);
 
-  scene.add(new THREE.HemisphereLight(0xd5e4f4, 0x1a140c, 0.72));
-  const key = new THREE.DirectionalLight(0xfff4e4, 1.85);
+  scene.add(new THREE.HemisphereLight(0xd5e4f4, 0x121820, 0.78));
+  const key = new THREE.DirectionalLight(0xfff4e4, 1.72);
   key.position.set(-2.6, 4.6, 5.6);
   key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048);
   scene.add(key);
-  const fill = new THREE.DirectionalLight(0x9ec4ea, 0.55);
+  const fill = new THREE.DirectionalLight(0x9ec4ea, 0.62);
   fill.position.set(3.6, 1.6, 3.2);
   scene.add(fill);
-  const rim = new THREE.DirectionalLight(0xf5b800, 0.28);
-  rim.position.set(0.2, 2.4, -3.6);
+  const rim = new THREE.DirectionalLight(0xe8f1ff, 0.78);
+  rim.position.set(0.2, 2.6, -3.8);
   scene.add(rim);
+  const edge = new THREE.DirectionalLight(0xf5b800, 0.22);
+  edge.position.set(-3.2, 0.4, -2.2);
+  scene.add(edge);
 
-  const housingMat = new THREE.MeshStandardMaterial({ color: 0x0a0d12, roughness: 0.7, metalness: 0.12 });
-  const hoodMat = new THREE.MeshStandardMaterial({ color: 0x080b10, roughness: 0.68, metalness: 0.1 });
-  const faceMat = new THREE.MeshStandardMaterial({ color: 0x05080d, roughness: 0.74, metalness: 0.08 });
-  const trayMat = new THREE.MeshStandardMaterial({ color: 0x04070b, roughness: 0.72, metalness: 0.06 });
+  const housingMat = new THREE.MeshStandardMaterial({ color: 0x1b2430, roughness: 0.5, metalness: 0.3 });
+  const hoodMat = new THREE.MeshStandardMaterial({ color: 0x17202b, roughness: 0.48, metalness: 0.28 });
+  const faceMat = new THREE.MeshStandardMaterial({ color: 0x070b11, roughness: 0.7, metalness: 0.1 });
+  const trayMat = new THREE.MeshStandardMaterial({ color: 0x080d14, roughness: 0.66, metalness: 0.08 });
   const housing = new THREE.Mesh(curvedHousing(6.08, 3.5, 0.82, 0.92), housingMat);
   housing.castShadow = true;
   housing.receiveShadow = true;
@@ -835,15 +913,6 @@ function startScene() {
     pickables.push(node.hit);
   });
 
-  const floor = new THREE.Mesh(
-    new THREE.CircleGeometry(8, 48),
-    new THREE.MeshStandardMaterial({ color: 0x090c10, roughness: 0.94, metalness: 0.04 })
-  );
-  floor.rotation.x = -Math.PI / 2;
-  floor.position.y = -1.85;
-  floor.receiveShadow = true;
-  scene.add(floor);
-
   const clusterBox = new THREE.Box3().setFromObject(cluster);
   const defaultView = {
     pos: new THREE.Vector3(0, 0.28, 6.4),
@@ -869,18 +938,39 @@ function startScene() {
   let downX = 0;
   let downY = 0;
   let ready = false;
+  let hoverId = "";
+  let composer = null;
+  paintLights("");
   const clock = new THREE.Clock();
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
+
+  try {
+    const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all([
+      import("./vendor/addons/postprocessing/EffectComposer.js"),
+      import("./vendor/addons/postprocessing/RenderPass.js"),
+      import("./vendor/addons/postprocessing/UnrealBloomPass.js"),
+      import("./vendor/addons/postprocessing/OutputPass.js")
+    ]);
+    composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.14, 0.22, 0.94);
+    composer.addPass(bloomPass);
+    composer.addPass(new OutputPass());
+  } catch (err) {
+    composer = null;
+  }
 
   function fitDistance(compact) {
     const size = new THREE.Vector3();
     clusterBox.getSize(size);
     const vFov = THREE.MathUtils.degToRad(camera.fov);
     const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
-    const distH = (size.x * (compact ? 0.40 : 0.54)) / Math.tan(hFov / 2);
-    const distV = (size.y * (compact ? 0.46 : 0.56)) / Math.tan(vFov / 2);
-    return Math.max(distH, distV) + (compact ? 0.06 : 0.16);
+    const padX = compact ? 1.12 : 1.08;
+    const padY = compact ? 1.14 : 1.12;
+    const distH = (size.x * 0.5 * padX) / Math.tan(hFov / 2);
+    const distV = (size.y * 0.5 * padY) / Math.tan(vFov / 2);
+    return Math.max(distH, distV) + (compact ? 0.22 : 0.16);
   }
 
   function resize() {
@@ -888,6 +978,10 @@ function startScene() {
     const h = Math.max(1, stage.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(w, h, false);
+    if (composer) {
+      composer.setPixelRatio(renderer.getPixelRatio());
+      composer.setSize(w, h);
+    }
     camera.aspect = w / h;
     const compact = w < 720;
     camera.fov = compact ? 38 : 32;
@@ -900,6 +994,8 @@ function startScene() {
     } else if (selectedId) {
       aimAtLight(selectedId, false);
     }
+    applyCamera();
+    syncScreenOverlay();
   }
 
   function applyCamera() {
@@ -913,37 +1009,183 @@ function startScene() {
     const world = new THREE.Vector3();
     node.group.getWorldPosition(world);
     const compact = stage.clientWidth < 720;
-    const dist = fitDistance(compact) * 0.98;
+    if (compact) {
+      targetPos.copy(defaultView.pos);
+      targetLook.copy(defaultView.look);
+      targetRotX = defaultView.rotX;
+      targetRotY = defaultView.rotY;
+      if (animate) animating = true;
+      return;
+    }
+    const dist = fitDistance(false) * 0.98;
     targetLook.set(world.x * 0.18, 0.04, 0);
-    targetPos.set(world.x * 0.12, compact ? 0.16 : 0.22, dist);
+    targetPos.set(world.x * 0.12, 0.22, dist);
     targetRotX = 0.04;
     targetRotY = THREE.MathUtils.clamp(-world.x * 0.03, -0.08, 0.08);
     if (animate) animating = true;
   }
 
-  function highlight(id) {
+  function paintLights(activeId) {
     Object.keys(lightNodes).forEach((key) => {
       const item = lightNodes[key];
-      const on = key === id;
-      item.glow.material.opacity = on ? 0.28 : 0.06;
-      item.ring.visible = on;
-      item.group.scale.setScalar(on ? 1.08 : 1);
+      const on = key === activeId;
+      const hover = key === hoverId;
+      item.plate.material.opacity = on ? 1 : hover ? 0.82 : 0.46;
+      item.glow.material.opacity = on ? 0.42 : hover ? 0.16 : 0.03;
+      item.glow.scale.setScalar(on ? 1.38 : hover ? 1.16 : 1);
+      if (item.halo) {
+        item.halo.material.opacity = on ? 0.34 : 0;
+        item.halo.visible = on;
+      }
+      item.group.scale.setScalar(on ? 1.12 : hover ? 1.04 : 1);
     });
+  }
+
+  function highlight(id) {
+    paintLights(id);
     if (id) aimAtLight(id, true);
+    const view = viewFor(id, selectedMode);
+    setScreen(view);
   }
 
   function clearHighlight() {
-    Object.keys(lightNodes).forEach((key) => {
-      lightNodes[key].glow.material.opacity = 0.06;
-      lightNodes[key].ring.visible = false;
-      lightNodes[key].group.scale.setScalar(1);
-    });
+    hoverId = "";
+    paintLights("");
     if (tip) tip.hidden = true;
+    setScreen(null);
     targetPos.copy(defaultView.pos);
     targetLook.copy(defaultView.look);
     targetRotX = defaultView.rotX;
     targetRotY = defaultView.rotY;
     animating = true;
+  }
+
+  function setScreen(view) {
+    if (screen && typeof screen.userData.setLabel === "function") {
+      screen.userData.setLabel(view);
+    } else {
+      paintScreenOverlay(view);
+    }
+  }
+
+  function syncScreenOverlay() {
+    if (!screenOverlay || !screen || !screen.userData.plane || !stage) return;
+    const plane = screen.userData.plane;
+    plane.updateWorldMatrix(true, false);
+    const hw = 0.69;
+    const hh = 0.37;
+    const corners = [
+      new THREE.Vector3(-hw, hh, 0),
+      new THREE.Vector3(hw, hh, 0),
+      new THREE.Vector3(-hw, -hh, 0),
+      new THREE.Vector3(hw, -hh, 0)
+    ];
+    const stageRect = stage.getBoundingClientRect();
+    const canvasRect = canvas.getBoundingClientRect();
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    let behind = false;
+    corners.forEach((corner) => {
+      corner.applyMatrix4(plane.matrixWorld);
+      corner.project(camera);
+      if (corner.z > 1) behind = true;
+      const x = canvasRect.left + (corner.x * 0.5 + 0.5) * canvasRect.width - stageRect.left;
+      const y = canvasRect.top + (-corner.y * 0.5 + 0.5) * canvasRect.height - stageRect.top;
+      minX = Math.min(minX, x);
+      minY = Math.min(minY, y);
+      maxX = Math.max(maxX, x);
+      maxY = Math.max(maxY, y);
+    });
+    if (behind || !Number.isFinite(minX) || maxX - minX < 8 || maxY - minY < 8) {
+      screenOverlay.hidden = true;
+      return;
+    }
+    const width = maxX - minX;
+    const height = maxY - minY;
+    screenOverlay.hidden = false;
+    screenOverlay.style.left = minX + "px";
+    screenOverlay.style.top = minY + "px";
+    screenOverlay.style.width = width + "px";
+    screenOverlay.style.height = height + "px";
+    screenOverlay.style.setProperty("--wl-box-w", width + "px");
+    screenOverlay.style.setProperty("--wl-box-h", height + "px");
+    fitOverlayText();
+  }
+
+  function fitLine(el, minSize) {
+    if (!el || el.hidden) return;
+    el.style.fontSize = "";
+    let size = parseFloat(getComputedStyle(el).fontSize) || minSize;
+    while (el.scrollWidth > el.clientWidth + 0.5 && size > minSize) {
+      size -= 0.25;
+      el.style.fontSize = size + "px";
+    }
+  }
+
+  function fitOverlayText() {
+    if (!screenOverlay || screenOverlay.hidden) return;
+    if (screenIdle && !screenIdle.hidden) fitLine(screenIdle, 8);
+    if (screenSelected && !screenSelected.hidden) {
+      fitLine(screenUrgencyEl, 6);
+      fitName();
+    }
+  }
+
+  function fitName() {
+    const el = screenNameEl;
+    if (!el) return;
+    el.style.fontSize = "";
+    let size = parseFloat(getComputedStyle(el).fontSize) || 8;
+    while ((el.scrollHeight > el.clientHeight + 0.5 || el.scrollWidth > el.clientWidth + 0.5) && size > 4.5) {
+      size -= 0.25;
+      el.style.fontSize = size + "px";
+    }
+  }
+
+  function placeTip(point, snap) {
+    if (!tip || !point) return;
+    const rect = stage.getBoundingClientRect();
+    const pad = 8;
+    const gap = 10;
+    const tw = Math.max(tip.offsetWidth, 1);
+    const th = Math.max(tip.offsetHeight, 1);
+    let left = point.x - rect.left - tw / 2;
+    let top = point.y - rect.top - th - gap;
+    if (left < pad) left = pad;
+    if (left + tw > rect.width - pad) left = Math.max(pad, rect.width - pad - tw);
+    if (top < pad) top = pad;
+    if (snap || reduceMotion) {
+      const prev = tip.style.transition;
+      tip.style.transition = "none";
+      tip.style.left = left + "px";
+      tip.style.top = top + "px";
+      void tip.offsetWidth;
+      tip.style.transition = prev;
+    } else {
+      tip.style.left = left + "px";
+      tip.style.top = top + "px";
+    }
+  }
+
+  function showHoverTip(id) {
+    if (!tip) return;
+    const info = lightById(id);
+    const point = id ? projectLight(id) : null;
+    if (!info || !point) {
+      tip.hidden = true;
+      return;
+    }
+    const snap = tip.hidden;
+    tip.textContent = info.name;
+    if (snap) {
+      tip.hidden = false;
+      placeTip(point, true);
+    } else {
+      tip.hidden = false;
+      placeTip(point, false);
+    }
   }
 
   function projectLight(id) {
@@ -1018,6 +1260,7 @@ function startScene() {
     downX = event.clientX;
     downY = event.clientY;
     if (event.pointerType !== "touch") canvas.setPointerCapture(event.pointerId);
+    if (tip) tip.hidden = true;
   });
 
   canvas.addEventListener("pointermove", (event) => {
@@ -1039,7 +1282,7 @@ function startScene() {
     if (event.pointerType === "touch" && !canvas.hasPointerCapture(event.pointerId)) {
       canvas.setPointerCapture(event.pointerId);
     }
-    setResetVisible(true);
+    setResetVisible();
     targetRotY = THREE.MathUtils.clamp(targetRotY + dx * 0.005, -0.5, 0.5);
     targetRotX = THREE.MathUtils.clamp(targetRotX + dy * 0.004, -0.24, 0.32);
     cluster.rotation.y = targetRotY;
@@ -1064,6 +1307,23 @@ function startScene() {
 
   canvas.addEventListener("pointerup", endPointer);
   canvas.addEventListener("pointercancel", endPointer);
+  canvas.addEventListener("pointermove", (event) => {
+    if (dragging || event.pointerType === "touch") return;
+    const id = pickAt(event.clientX, event.clientY);
+    if (id === hoverId) {
+      if (id) showHoverTip(id);
+      return;
+    }
+    hoverId = id;
+    paintLights(selectedId);
+    if (id) showHoverTip(id);
+    else if (tip) tip.hidden = true;
+  });
+  canvas.addEventListener("pointerleave", () => {
+    hoverId = "";
+    paintLights(selectedId);
+    if (tip) tip.hidden = true;
+  });
   window.addEventListener("resize", () => {
     resize();
     if (selectedId) placePanel(sheetOpen);
@@ -1091,7 +1351,12 @@ function startScene() {
     const cel = lightNodes.cel;
     if (cel && selectedId === "cel" && selectedMode === "flashing") {
       const on = reduceMotion ? true : Math.sin(clock.elapsedTime * 8) > 0;
-      cel.glow.material.opacity = on ? 0.34 : 0.04;
+      cel.glow.material.opacity = on ? 0.42 : 0.1;
+      cel.glow.scale.setScalar(on ? 1.38 : 1.12);
+      if (cel.halo) {
+        cel.halo.material.opacity = on ? 0.34 : 0.06;
+        cel.halo.visible = true;
+      }
       cel.group.scale.setScalar(on ? 1.12 : 1.02);
     }
     if (!dragging) {
@@ -1114,15 +1379,20 @@ function startScene() {
       }
     }
     applyCamera();
-    if (selectedId && tip && !tip.hidden) {
-      const point = projectLight(selectedId);
-      if (point) {
-        const rect = stage.getBoundingClientRect();
-        tip.style.left = point.x - rect.left + "px";
-        tip.style.top = point.y - rect.top - 18 + "px";
-      }
+    syncScreenOverlay();
+    if (hoverId && tip && !tip.hidden) {
+      placeTip(projectLight(hoverId), false);
     }
-    renderer.render(scene, camera);
+    if (composer) {
+      try {
+        composer.render();
+      } catch (err) {
+        composer = null;
+        renderer.render(scene, camera);
+      }
+    } else {
+      renderer.render(scene, camera);
+    }
     syncHitLayer();
     if (!ready) {
       ready = true;
@@ -1137,6 +1407,7 @@ function startScene() {
     get animating() { return animating; },
     highlight,
     clear: clearHighlight,
+    setScreen,
     getState() {
       return {
         ready,
@@ -1236,8 +1507,8 @@ function makeGauge(opts) {
     new THREE.TorusGeometry(radius + 0.045, 0.028, 18, 96),
     new THREE.MeshStandardMaterial({
       color: 0x0b1c33,
-      emissive: 0x2f78d8,
-      emissiveIntensity: 0.55,
+      emissive: 0x3d8cff,
+      emissiveIntensity: 1.05,
       roughness: 0.55,
       metalness: 0.04
     })
@@ -1248,8 +1519,8 @@ function makeGauge(opts) {
     new THREE.TorusGeometry(radius + 0.012, 0.007, 12, 96),
     new THREE.MeshStandardMaterial({
       color: 0x3d7ec8,
-      emissive: 0x3d8cff,
-      emissiveIntensity: 0.48,
+      emissive: 0x6eb0ff,
+      emissiveIntensity: 1.22,
       roughness: 0.5,
       metalness: 0.04
     })
@@ -1258,7 +1529,8 @@ function makeGauge(opts) {
   group.add(ring);
   const faceTex = new THREE.CanvasTexture(drawGaugeFace(opts));
   faceTex.colorSpace = THREE.SRGBColorSpace;
-  faceTex.anisotropy = 16;
+  faceTex.anisotropy = maxAnisotropy;
+  faceTex.generateMipmaps = true;
   faceTex.minFilter = THREE.LinearMipmapLinearFilter;
   const face = new THREE.Mesh(
     new THREE.CircleGeometry(radius, 72),
@@ -1278,7 +1550,7 @@ function makeGauge(opts) {
     new THREE.MeshStandardMaterial({
       color: 0xff9a2e,
       emissive: 0xff7a12,
-      emissiveIntensity: 0.45,
+      emissiveIntensity: 0.92,
       roughness: 0.28,
       metalness: 0.35
     })
@@ -1290,7 +1562,7 @@ function makeGauge(opts) {
   group.add(pivot);
   const hub = new THREE.Mesh(
     new THREE.CylinderGeometry(0.06, 0.06, 0.05, 24),
-    new THREE.MeshStandardMaterial({ color: 0xd5dbe3, roughness: 0.18, metalness: 0.92 })
+    new THREE.MeshStandardMaterial({ color: 0x526072, roughness: 0.42, metalness: 0.72 })
   );
   hub.rotation.x = Math.PI / 2;
   hub.position.z = 0.16;
@@ -1310,7 +1582,7 @@ function makeGauge(opts) {
   glass.position.z = 0.175;
   glass.renderOrder = 3;
   group.add(glass);
-  const lamp = new THREE.PointLight(0x4aa0ff, 0.42, 2.1, 2);
+  const lamp = new THREE.PointLight(0x4aa0ff, 0.26, 2.1, 2);
   lamp.position.set(0, 0, 0.4);
   group.add(lamp);
   return group;
@@ -1399,45 +1671,56 @@ function drawGlassHighlight() {
   return c;
 }
 
+function hexToRgba(hex, alpha) {
+  const raw = String(hex || "").replace("#", "");
+  const full = raw.length === 3 ? raw.split("").map((ch) => ch + ch).join("") : raw;
+  const n = parseInt(full, 16);
+  if (!Number.isFinite(n)) return "rgba(255,255,255," + alpha + ")";
+  return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + alpha + ")";
+}
+
+function paintScreenOverlay(view) {
+  if (!screenOverlay) return;
+  if (view && view.name) {
+    if (screenIdle) screenIdle.hidden = true;
+    if (screenSelected) screenSelected.hidden = false;
+    if (screenIconEl) screenIconEl.innerHTML = symbolSvg(lightById(view.id) || view);
+    if (screenUrgencyEl) {
+      screenUrgencyEl.textContent = view.urgency || "";
+      screenUrgencyEl.setAttribute("data-urgency", view.urgency || "");
+    }
+    if (screenNameEl) screenNameEl.textContent = view.name;
+  } else {
+    if (screenIdle) screenIdle.hidden = false;
+    if (screenSelected) screenSelected.hidden = true;
+    if (screenIconEl) screenIconEl.innerHTML = "";
+    if (screenUrgencyEl) {
+      screenUrgencyEl.textContent = "";
+      screenUrgencyEl.removeAttribute("data-urgency");
+    }
+    if (screenNameEl) screenNameEl.textContent = "";
+  }
+}
+
 function makeCenterScreen() {
   const group = new THREE.Group();
   const bezel = new THREE.Mesh(
-    curvedHousing(1.28, 0.78, 0.05, 0.08),
-    new THREE.MeshStandardMaterial({ color: 0x1c2430, roughness: 0.35, metalness: 0.55 })
+    curvedHousing(1.56, 0.9, 0.05, 0.08),
+    new THREE.MeshStandardMaterial({ color: 0x243140, roughness: 0.32, metalness: 0.55 })
   );
   bezel.position.z = -0.03;
   group.add(bezel);
-  const canvasEl = document.createElement("canvas");
-  canvasEl.width = 512;
-  canvasEl.height = 288;
-  const tex = new THREE.CanvasTexture(canvasEl);
-  tex.colorSpace = THREE.SRGBColorSpace;
   const screen = new THREE.Mesh(
-    new THREE.PlaneGeometry(1.12, 0.62),
-    new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })
+    new THREE.PlaneGeometry(1.38, 0.74),
+    new THREE.MeshBasicMaterial({ color: 0x071018, toneMapped: false })
   );
   screen.position.z = 0.05;
   group.add(screen);
-  const ctx = canvasEl.getContext("2d");
-  ctx.fillStyle = "#071018";
-  ctx.fillRect(0, 0, 512, 288);
-  ctx.strokeStyle = "#609848";
-  ctx.lineWidth = 8;
-  ctx.strokeRect(12, 12, 488, 264);
-  ctx.font = "700 42px Barlow Condensed, Arial, sans-serif";
-  ctx.textAlign = "left";
-  const brand = "TRUEFIX";
-  const rest = " AUTO";
-  const brandW = ctx.measureText(brand).width;
-  const restW = ctx.measureText(rest).width;
-  const startX = 256 - (brandW + restW) / 2;
-  ctx.fillStyle = "#ffffff";
-  ctx.fillText(brand, startX, 156);
-  ctx.fillStyle = "#609848";
-  ctx.fillText(rest, startX + brandW, 156);
-  ctx.textAlign = "center";
-  tex.needsUpdate = true;
-  group.userData.setLabel = function () {};
+  group.userData.plane = screen;
+  group.userData.setLabel = function (view) {
+    paintScreenOverlay(view);
+  };
+  paintScreenOverlay(null);
   return group;
 }
 
@@ -1448,9 +1731,9 @@ function makeTellTale(info) {
   iconCanvas.height = 512;
   const tex = new THREE.CanvasTexture(iconCanvas);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 16;
-  tex.generateMipmaps = false;
-  tex.minFilter = THREE.LinearFilter;
+  tex.anisotropy = maxAnisotropy;
+  tex.generateMipmaps = true;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
   tex.magFilter = THREE.LinearFilter;
   const iconImage = new Image();
   iconImage.onload = () => {
@@ -1473,7 +1756,7 @@ function makeTellTale(info) {
     new THREE.MeshBasicMaterial({
       map: glowTex,
       transparent: true,
-      opacity: 0.06,
+      opacity: 0.03,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
       toneMapped: false
@@ -1482,21 +1765,28 @@ function makeTellTale(info) {
   glow.position.z = -0.014;
   glow.renderOrder = 1;
   group.add(glow);
-  const ring = new THREE.Mesh(
-    new THREE.RingGeometry(0.2, 0.245, 40),
-    new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, toneMapped: false })
+  const halo = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.52, 0.52),
+    new THREE.MeshBasicMaterial({
+      map: glowTex,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      toneMapped: false
+    })
   );
-  ring.position.z = 0.01;
-  ring.visible = false;
-  ring.renderOrder = 3;
-  group.add(ring);
+  halo.position.z = -0.022;
+  halo.visible = false;
+  halo.renderOrder = 0;
+  group.add(halo);
   const hit = new THREE.Mesh(
     new THREE.CircleGeometry(window.innerWidth <= 767 ? 0.28 : 0.2, 16),
     new THREE.MeshBasicMaterial({ visible: false })
   );
   hit.userData.lightId = info.id;
   group.add(hit);
-  return { group, plate, glow, ring, hit };
+  return { group, plate, glow, halo, hit };
 }
 
 function drawGlow(color) {
@@ -1504,10 +1794,11 @@ function drawGlow(color) {
   c.width = 128;
   c.height = 128;
   const ctx = c.getContext("2d");
-  const g = ctx.createRadialGradient(64, 64, 6, 64, 64, 62);
-  g.addColorStop(0, color);
-  g.addColorStop(0.28, color);
-  g.addColorStop(1, "rgba(0,0,0,0)");
+  const g = ctx.createRadialGradient(64, 64, 8, 64, 64, 62);
+  g.addColorStop(0, hexToRgba(color, 0.58));
+  g.addColorStop(0.28, hexToRgba(color, 0.32));
+  g.addColorStop(0.58, hexToRgba(color, 0.12));
+  g.addColorStop(1, hexToRgba(color, 0));
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 128, 128);
   return c;
