@@ -168,16 +168,21 @@
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
 }
+.tfa-drive.is-tip-on .tfa-drive-tip,
 .tfa-drive-launch:hover + .tfa-drive-tip,
-.tfa-drive-launch:focus-visible + .tfa-drive-tip,
-.tfa-drive-launch:focus + .tfa-drive-tip {
+.tfa-drive-launch:focus-visible + .tfa-drive-tip {
   opacity: 1;
   visibility: visible;
 }
 .tfa-drive.is-open .tfa-drive-tip {
   opacity: 0;
   visibility: hidden;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tfa-drive-tip { transition: none; }
 }
 .tfa-drive-panel {
   position: absolute;
@@ -484,6 +489,38 @@
   var scheduled = false;
   var activeHotspot = '';
   var activeHotspotLabel = '';
+  var tipShowTimer = 0;
+  var tipHideTimer = 0;
+
+  function clearTipTimers() {
+    if (tipShowTimer) {
+      clearTimeout(tipShowTimer);
+      tipShowTimer = 0;
+    }
+    if (tipHideTimer) {
+      clearTimeout(tipHideTimer);
+      tipHideTimer = 0;
+    }
+  }
+  function hideLaunchTip() {
+    clearTipTimers();
+    root.classList.remove('is-tip-on');
+  }
+  function showLaunchTip() {
+    if (!panel.hidden) return;
+    root.classList.add('is-tip-on');
+    tipHideTimer = setTimeout(function () {
+      tipHideTimer = 0;
+      root.classList.remove('is-tip-on');
+    }, 7000);
+  }
+  function scheduleLaunchTip() {
+    clearTipTimers();
+    tipShowTimer = setTimeout(function () {
+      tipShowTimer = 0;
+      showLaunchTip();
+    }, 800);
+  }
 
   function trackEvent(name, params) {
     if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
@@ -659,6 +696,7 @@
     launch.setAttribute('aria-expanded', on ? 'true' : 'false');
     root.classList.toggle('is-open', !!on);
     if (on) {
+      hideLaunchTip();
       trackEvent('safe_to_drive_open');
       place();
       fitPanel();
@@ -751,6 +789,7 @@
   }
   function boot() {
     place();
+    scheduleLaunchTip();
     window.addEventListener('resize', schedule);
     window.addEventListener('scroll', schedule, { passive: true });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
