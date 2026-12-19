@@ -127,10 +127,10 @@
   cursor: pointer;
   box-shadow:
     0 8px 18px rgba(0, 0, 0, 0.35),
-    0 0 0 1px rgba(245, 184, 0, 0.95),
-    0 0 8px 2px rgba(245, 184, 0, 0.95),
-    0 0 18px 6px rgba(245, 184, 0, 0.72),
-    0 0 34px 10px rgba(245, 184, 0, 0.48);
+    0 0 0 0.8px rgba(245, 184, 0, 0.76),
+    0 0 6.4px 1.6px rgba(245, 184, 0, 0.76),
+    0 0 14.4px 4.8px rgba(245, 184, 0, 0.58),
+    0 0 27.2px 8px rgba(245, 184, 0, 0.38);
   animation: tfa-drive-launch-glow 3.2s ease-in-out infinite;
 }
 .tfa-drive-svg {
@@ -139,27 +139,27 @@
   display: block;
   overflow: visible;
   filter:
-    drop-shadow(0 0 1px #F5B800)
-    drop-shadow(0 0 4px rgba(245, 184, 0, 1))
-    drop-shadow(0 0 8px rgba(245, 184, 0, 0.95))
-    drop-shadow(0 0 14px rgba(245, 184, 0, 0.8));
+    drop-shadow(0 0 0.8px rgba(245, 184, 0, 0.8))
+    drop-shadow(0 0 3.2px rgba(245, 184, 0, 0.8))
+    drop-shadow(0 0 6.4px rgba(245, 184, 0, 0.76))
+    drop-shadow(0 0 11.2px rgba(245, 184, 0, 0.64));
 }
 @keyframes tfa-drive-launch-glow {
   0%, 100% {
     box-shadow:
       0 8px 18px rgba(0, 0, 0, 0.35),
-      0 0 0 1px rgba(245, 184, 0, 0.95),
-      0 0 8px 2px rgba(245, 184, 0, 0.95),
-      0 0 18px 6px rgba(245, 184, 0, 0.72),
-      0 0 34px 10px rgba(245, 184, 0, 0.48);
+      0 0 0 0.8px rgba(245, 184, 0, 0.76),
+      0 0 6.4px 1.6px rgba(245, 184, 0, 0.76),
+      0 0 14.4px 4.8px rgba(245, 184, 0, 0.58),
+      0 0 27.2px 8px rgba(245, 184, 0, 0.38);
   }
   50% {
     box-shadow:
       0 8px 18px rgba(0, 0, 0, 0.35),
-      0 0 0 1px #F5B800,
-      0 0 12px 3px rgba(245, 184, 0, 1),
-      0 0 26px 8px rgba(245, 184, 0, 0.88),
-      0 0 46px 14px rgba(245, 184, 0, 0.62);
+      0 0 0 0.8px rgba(245, 184, 0, 0.8),
+      0 0 9.6px 2.4px rgba(245, 184, 0, 0.8),
+      0 0 20.8px 6.4px rgba(245, 184, 0, 0.70),
+      0 0 36.8px 11.2px rgba(245, 184, 0, 0.50);
   }
 }
 @media (prefers-reduced-motion: reduce) {
