@@ -948,7 +948,7 @@ async function startScene() {
     ]);
     composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
-    const bloomPass = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.38, 0.32, 0.84);
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.14, 0.22, 0.94);
     composer.addPass(bloomPass);
     composer.addPass(new OutputPass());
   } catch (err) {
@@ -1023,10 +1023,10 @@ async function startScene() {
       const on = key === activeId;
       const hover = key === hoverId;
       item.plate.material.opacity = on ? 1 : hover ? 0.82 : 0.46;
-      item.glow.material.opacity = on ? 0.95 : hover ? 0.22 : 0.03;
-      item.glow.scale.setScalar(on ? 2.15 : hover ? 1.28 : 1);
+      item.glow.material.opacity = on ? 0.42 : hover ? 0.16 : 0.03;
+      item.glow.scale.setScalar(on ? 1.38 : hover ? 1.16 : 1);
       if (item.halo) {
-        item.halo.material.opacity = on ? 0.72 : 0;
+        item.halo.material.opacity = on ? 0.34 : 0;
         item.halo.visible = on;
       }
       item.group.scale.setScalar(on ? 1.12 : hover ? 1.04 : 1);
@@ -1265,10 +1265,10 @@ async function startScene() {
     const cel = lightNodes.cel;
     if (cel && selectedId === "cel" && selectedMode === "flashing") {
       const on = reduceMotion ? true : Math.sin(clock.elapsedTime * 8) > 0;
-      cel.glow.material.opacity = on ? 0.95 : 0.12;
-      cel.glow.scale.setScalar(on ? 2.15 : 1.2);
+      cel.glow.material.opacity = on ? 0.42 : 0.1;
+      cel.glow.scale.setScalar(on ? 1.38 : 1.12);
       if (cel.halo) {
-        cel.halo.material.opacity = on ? 0.72 : 0.08;
+        cel.halo.material.opacity = on ? 0.34 : 0.06;
         cel.halo.visible = true;
       }
       cel.group.scale.setScalar(on ? 1.12 : 1.02);
@@ -1475,7 +1475,7 @@ function makeGauge(opts) {
   group.add(pivot);
   const hub = new THREE.Mesh(
     new THREE.CylinderGeometry(0.06, 0.06, 0.05, 24),
-    new THREE.MeshStandardMaterial({ color: 0xd5dbe3, roughness: 0.18, metalness: 0.92 })
+    new THREE.MeshStandardMaterial({ color: 0x526072, roughness: 0.42, metalness: 0.72 })
   );
   hub.rotation.x = Math.PI / 2;
   hub.position.z = 0.16;
@@ -1495,7 +1495,7 @@ function makeGauge(opts) {
   glass.position.z = 0.175;
   glass.renderOrder = 3;
   group.add(glass);
-  const lamp = new THREE.PointLight(0x4aa0ff, 0.58, 2.1, 2);
+  const lamp = new THREE.PointLight(0x4aa0ff, 0.26, 2.1, 2);
   lamp.position.set(0, 0, 0.4);
   group.add(lamp);
   return group;
@@ -1617,8 +1617,8 @@ function makeCenterScreen() {
   bezel.position.z = -0.03;
   group.add(bezel);
   const canvasEl = document.createElement("canvas");
-  canvasEl.width = 512;
-  canvasEl.height = 288;
+  canvasEl.width = 1024;
+  canvasEl.height = 576;
   const tex = new THREE.CanvasTexture(canvasEl);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.generateMipmaps = true;
@@ -1633,10 +1633,10 @@ function makeCenterScreen() {
   group.add(screen);
   const ctx = canvasEl.getContext("2d");
   const urgencyColor = {
-    "STOP DRIVING": "#ff8a80",
-    "CHECK SOON": "#ffcc66",
-    "BEFORE YOU DRIVE": "#F5B800",
-    "SYSTEM ON": "#8ee0a8"
+    "STOP DRIVING": "#d97870",
+    "CHECK SOON": "#c9a04e",
+    "BEFORE YOU DRIVE": "#c49a12",
+    "SYSTEM ON": "#6fbf88"
   };
   const urgencyFill = {
     "STOP DRIVING": "rgba(255, 59, 48, 0.22)",
@@ -1668,47 +1668,47 @@ function makeCenterScreen() {
 
   function drawIdle() {
     ctx.fillStyle = "#071018";
-    ctx.fillRect(0, 0, 512, 288);
+    ctx.fillRect(0, 0, 1024, 576);
     ctx.strokeStyle = "#609848";
-    ctx.lineWidth = 8;
-    ctx.strokeRect(12, 12, 488, 264);
-    ctx.font = "700 42px Barlow Condensed, Arial, sans-serif";
+    ctx.lineWidth = 16;
+    ctx.strokeRect(24, 24, 976, 528);
+    ctx.font = "700 84px Barlow Condensed, Arial, sans-serif";
     ctx.textAlign = "left";
     ctx.textBaseline = "alphabetic";
     const brand = "TRUEFIX";
     const rest = " AUTO";
     const brandW = ctx.measureText(brand).width;
     const restW = ctx.measureText(rest).width;
-    const startX = 256 - (brandW + restW) / 2;
-    ctx.fillStyle = "#ffffff";
-    ctx.fillText(brand, startX, 156);
+    const startX = 512 - (brandW + restW) / 2;
+    ctx.fillStyle = "#dce6f0";
+    ctx.fillText(brand, startX, 312);
     ctx.fillStyle = "#609848";
-    ctx.fillText(rest, startX + brandW, 156);
+    ctx.fillText(rest, startX + brandW, 312);
     tex.needsUpdate = true;
   }
 
   function drawSelected(view) {
     ctx.fillStyle = "#071018";
-    ctx.fillRect(0, 0, 512, 288);
+    ctx.fillRect(0, 0, 1024, 576);
     ctx.strokeStyle = "#609848";
-    ctx.lineWidth = 8;
-    ctx.strokeRect(12, 12, 488, 264);
+    ctx.lineWidth = 16;
+    ctx.strokeRect(24, 24, 976, 528);
 
-    const color = TONES[view.tone] || "#ffffff";
-    const iconX = 118;
-    const iconY = 148;
-    const glow = ctx.createRadialGradient(iconX, iconY, 8, iconX, iconY, 78);
-    glow.addColorStop(0, hexToRgba(color, 0.95));
-    glow.addColorStop(0.34, hexToRgba(color, 0.4));
+    const color = TONES[view.tone] || "#dce6f0";
+    const iconX = 236;
+    const iconY = 296;
+    const glow = ctx.createRadialGradient(iconX, iconY, 16, iconX, iconY, 140);
+    glow.addColorStop(0, hexToRgba(color, 0.38));
+    glow.addColorStop(0.34, hexToRgba(color, 0.16));
     glow.addColorStop(1, hexToRgba(color, 0));
     ctx.fillStyle = glow;
     ctx.beginPath();
-    ctx.arc(iconX, iconY, 78, 0, Math.PI * 2);
+    ctx.arc(iconX, iconY, 140, 0, Math.PI * 2);
     ctx.fill();
 
     const img = screenIcon(view.id);
     if (img.complete && img.naturalWidth) {
-      ctx.drawImage(img, iconX - 68, iconY - 68, 136, 136);
+      ctx.drawImage(img, iconX - 136, iconY - 136, 272, 272);
     } else {
       img.onload = () => {
         if (selectedId === view.id) drawSelected(viewFor(selectedId, selectedMode) || view);
@@ -1716,27 +1716,27 @@ function makeCenterScreen() {
     }
 
     const badge = view.urgency || "";
-    ctx.font = "700 24px Barlow Condensed, Arial, sans-serif";
+    ctx.font = "700 48px Barlow Condensed, Arial, sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    const badgeW = Math.max(138, ctx.measureText(badge).width + 30);
-    const badgeH = 36;
-    const badgeX = 214;
-    const badgeY = 72;
-    roundRect(badgeX, badgeY, badgeW, badgeH, 18);
+    const badgeW = Math.max(276, ctx.measureText(badge).width + 60);
+    const badgeH = 72;
+    const badgeX = 428;
+    const badgeY = 144;
+    roundRect(badgeX, badgeY, badgeW, badgeH, 36);
     ctx.fillStyle = urgencyFill[badge] || "rgba(245, 184, 0, 0.2)";
     ctx.fill();
-    ctx.fillStyle = urgencyColor[badge] || "#F5B800";
-    ctx.fillText(badge, badgeX + badgeW / 2, badgeY + badgeH / 2 + 1);
+    ctx.fillStyle = urgencyColor[badge] || "#c49a12";
+    ctx.fillText(badge, badgeX + badgeW / 2, badgeY + badgeH / 2 + 2);
 
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "700 34px Barlow Condensed, Arial, sans-serif";
+    ctx.fillStyle = "#dce6f0";
+    ctx.font = "700 68px Barlow Condensed, Arial, sans-serif";
     ctx.textAlign = "left";
     ctx.textBaseline = "alphabetic";
-    const lines = wrapCanvasText(ctx, view.name, 268);
-    const nameTop = lines.length > 1 ? 148 : 168;
+    const lines = wrapCanvasText(ctx, view.name, 536);
+    const nameTop = lines.length > 1 ? 296 : 336;
     lines.forEach((line, index) => {
-      ctx.fillText(line, 214, nameTop + index * 36);
+      ctx.fillText(line, 428, nameTop + index * 72);
     });
     tex.needsUpdate = true;
   }
@@ -1791,7 +1791,7 @@ function makeTellTale(info) {
   glow.renderOrder = 1;
   group.add(glow);
   const halo = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.78, 0.78),
+    new THREE.PlaneGeometry(0.52, 0.52),
     new THREE.MeshBasicMaterial({
       map: glowTex,
       transparent: true,
@@ -1819,10 +1819,10 @@ function drawGlow(color) {
   c.width = 128;
   c.height = 128;
   const ctx = c.getContext("2d");
-  const g = ctx.createRadialGradient(64, 64, 4, 64, 64, 62);
-  g.addColorStop(0, hexToRgba(color, 1));
-  g.addColorStop(0.22, hexToRgba(color, 0.72));
-  g.addColorStop(0.52, hexToRgba(color, 0.22));
+  const g = ctx.createRadialGradient(64, 64, 8, 64, 64, 62);
+  g.addColorStop(0, hexToRgba(color, 0.58));
+  g.addColorStop(0.28, hexToRgba(color, 0.32));
+  g.addColorStop(0.58, hexToRgba(color, 0.12));
   g.addColorStop(1, hexToRgba(color, 0));
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 128, 128);
