@@ -153,7 +153,8 @@
   var extras = {
     mobile: { text: 'Mobile service is booked by phone. Mobile appointments include a $125 service call fee for up to 25 miles from our shop, plus the price of the service. Call us at (719) 877-3191 for availability.', actions: ['call'] },
     financing: { text: 'Financing options are on our financing page.', actions: ['financing'] },
-    brakes: { text: 'Free brake inspection. We check your brake pads, rotors, calipers, and brake fluid and tell you exactly what we find. No obligation.', actions: ['book'] },
+    brakes: { text: 'Brake repair is by quote. Free brake inspection. We check your brake pads, rotors, calipers, and brake fluid and tell you exactly what we find. No obligation.', actions: ['brakespage', 'book'] },
+    brakesafety: { text: 'Do not drive — have the car towed. A soft or spongy pedal, a pedal that goes to the floor, or metal-on-metal grinding means do not drive it. Pull over safely and have it towed to the shop. A free brake inspection checks the pads, rotors, calipers, and brake fluid. Call (719) 877-3191 or book an inspection.', actions: ['call', 'inspect'] },
     student: { text: 'Yes. Students get 20% off any service, up to $200, with a valid student ID. High school, college, university, and trade school students qualify.', actions: ['student'] },
     healthcare: { text: 'Yes. Healthcare workers get 20% off any service, up to $200. Nurses, doctors, and hospital and clinic staff qualify.', actions: ['healthcare'] },
     senior: { text: 'Yes. Seniors get 20% off any service, up to $200. Drivers 60 years of age and older qualify.', actions: ['senior'] },
@@ -164,7 +165,9 @@
     oilleak: { text: 'If your car is leaking oil, check the oil level. If the oil pressure light comes on, pull over safely and do not keep driving. Schedule a diagnostic or inspection so we can find where the oil is leaking from.', actions: ['book', 'call'] },
     oillight: { text: 'If the oil pressure light is on, pull over safely and turn the engine off. Do not keep driving. This is an oil pressure warning, not a reminder to change the oil. Open the Warning Light Decoder, or call us at (719) 877-3191.', actions: ['oillight', 'call'] },
     eurooil: { text: 'Yes. The European Full Synthetic Oil Change is $84.99 for European vehicles.', actions: ['book'] },
-    overheat: { text: 'If your car is overheating, pull over safely and turn the engine off. Do not open a hot radiator cap, and do not keep driving while it is hot, which can cause major engine damage. Call us at (719) 877-3191 or schedule a cooling system or engine diagnostic.', actions: ['call', 'book'] },
+    overheat: { text: 'Do not drive. Stop and let the engine cool. Do not open a hot radiator cap, and do not keep driving while it is hot. After it cools, have the car towed to the shop. Call (719) 877-3191 or book an inspection.', actions: ['call', 'inspect'] },
+    flashcel: { text: 'A flashing check engine light means pull over safely and call the shop right away. This is not the same as a steady check engine light. Open the Warning Light Decoder, or call (719) 877-3191.', actions: ['cel', 'call'] },
+    unsafe: { text: 'Pull over safely and call the shop before driving further. Smoke, a burning smell, or a steering failure is not safe to keep driving with. Call (719) 877-3191.', actions: ['call', 'inspect'] },
     sunday: { text: 'We are closed on Sundays. Our shop hours are Monday to Saturday, 9:00 AM to 5:00 PM.', actions: ['book', 'call'] },
     fallback: { text: 'For a specific quote or question about your vehicle, give us a call at (719) 877-3191 or book online.', actions: ['call', 'book'], send: true }
   };
@@ -175,11 +178,11 @@
   }
 
   function makeAction(kind) {
-    if (kind === 'book') {
+    if (kind === 'book' || kind === 'inspect') {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'tfa-qq-act';
-      b.textContent = 'Schedule Service';
+      b.textContent = kind === 'inspect' ? 'Book an inspection' : 'Schedule Service';
       b.addEventListener('click', bookNow);
       return b;
     }
@@ -197,7 +200,9 @@
       educator: ['/educator-discount.html', 'Educator discount'],
       fireems: ['/firefighter-ems-discount.html', 'Firefighter and EMS discount'],
       rideshare: ['/rideshare-driver-discount.html', 'Rideshare driver discount'],
-      oillight: ['/warning-lights.html?light=oil', 'Warning Light Decoder']
+      oillight: ['/warning-lights.html?light=oil', 'Warning Light Decoder'],
+      cel: ['/warning-lights.html?light=cel', 'Warning Light Decoder'],
+      brakespage: ['/brake-repair-colorado-springs.html', 'Brake repair']
     };
     var spec = map[kind];
     var a = document.createElement('a');
@@ -337,13 +342,28 @@
     return extras[id] || extras.fallback;
   }
 
+  function urgentBrakes(s) {
+    if (/no brakes|lost brakes|brake failure|brakes failed|brakes fail(?:ed|ure)?/.test(s)) return true;
+    if (/brake/.test(s) && /pedal/.test(s) && /floor|soft|spongy|sink(?:s|ing)?|goes down|to the floor/.test(s)) return true;
+    if (/spongy/.test(s) && /brake|pedal/.test(s)) return true;
+    if (/soft/.test(s) && /brake/.test(s) && /pedal/.test(s)) return true;
+    if (/grind/.test(s) && /brake/.test(s)) return true;
+    if (/metal[- ]on[- ]metal|metal to metal/.test(s) && /brake/.test(s)) return true;
+    if (/red brake light|brake warning(?: light)?|brake system light/.test(s)) return true;
+    if (/brake light/.test(s) && /\b(?:on|stays on|is on|came on|warning)\b/.test(s) && !/\b(?:out|bulb|replace|tail)\b/.test(s)) return true;
+    return false;
+  }
+
   function match(raw) {
     var s = (raw || '').toLowerCase();
     if (!s.trim()) return null;
     if (/\bsundays?\b/.test(s)) return 'sunday';
-    if (/overheat|temperature gauge|temp gauge|running hot|runs hot/.test(s)) return 'overheat';
-    if (/oil/.test(s) && /leak|dripping|drip|puddle|spots? under|burning smell/.test(s)) return 'oilleak';
+    if (urgentBrakes(s)) return 'brakesafety';
     if (/oil/.test(s) && /light|pressure|warning/.test(s)) return 'oillight';
+    if (/overheat|temperature gauge|temp gauge|running hot|runs hot|\bsteam\b|coolant light|temperature light|temp light|(?:gauge|temp(?:erature)?).{0,24}(?:in the )?red|(?:in the )?red.{0,16}(?:gauge|temp)/.test(s)) return 'overheat';
+    if (/(?:check engine|engine light|\bcel\b).{0,28}flash|flash.{0,28}(?:check engine|engine light|\bcel\b)/.test(s)) return 'flashcel';
+    if (/\bsmoke\b|\bsmoking\b|burning smell|smell(?:s|ing)?(?: like)? burn|burn(?:ing|t)? smell|steering fail|failed steering|no steering|lost steering|can(?:no|')t steer|cannot steer|steering locked|(?:wheel|steering).{0,16}(?:won'?t|will not|wont) turn/.test(s)) return 'unsafe';
+    if (/oil/.test(s) && /leak|dripping|drip|puddle|spots? under/.test(s)) return 'oilleak';
     if (/oil/.test(s) && /european|\bbmw\b|mercedes|\baudi\b|volkswagen|\bvw\b|porsche|\bmini\b|volvo/.test(s)) return 'eurooil';
     if (/student|college|university/.test(s)) return 'student';
     if (/nurse|nursing|healthcare|health care|medical|doctor|hospital/.test(s)) return 'healthcare';
@@ -355,7 +375,7 @@
     if (/discount|coupon|deal/.test(s)) return 'discounts';
     if (/mobile|come to me|come to my|my house|my home|to my door/.test(s)) return 'mobile';
     if (/financ/.test(s)) return 'financing';
-    if (/brake inspection|free brake/.test(s)) return 'brakes';
+    if (/brake/.test(s)) return 'brakes';
     if (/oil/.test(s)) return 'oil';
     if (/wheel alignment|alignment|\balign\b|pulling|crooked steering|camber|\btoe\b/.test(s)) return 'alignment';
     if (/warrant/.test(s)) return 'warranty';
