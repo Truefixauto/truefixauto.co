@@ -26,22 +26,25 @@
     <div class="tfa-drive-car">
       <div class="tfa-drive-canvas">
         <div class="tfa-drive-figure">
-        <img class="tfa-drive-draw" src="/img/safe-drive-sedan.svg" alt="" width="900" height="460" decoding="async">
+        <picture class="tfa-drive-draw">
+          <source srcset="/img/safe-drive-option-a.webp" type="image/webp">
+          <img src="/img/safe-drive-option-a.jpg" alt="" width="960" height="306" decoding="async">
+        </picture>
         <button class="tfa-spot tfa-spot-below tfa-spot-heat" type="button" data-sym="heat" data-advice="tow" aria-pressed="false" aria-label="Overheating">
           <span class="tfa-dot" aria-hidden="true"></span>
           <span class="tfa-spot-label">Overheating</span>
         </button>
-        <button class="tfa-spot tfa-spot-above tfa-spot-crank" type="button" data-sym="crank" data-advice="visit" aria-pressed="false" aria-label="Slow cold crank">
+        <button class="tfa-spot tfa-spot-above tfa-spot-crank" type="button" data-sym="crank" data-advice="visit" aria-pressed="false" aria-label="No-Start">
           <span class="tfa-dot" aria-hidden="true"></span>
-          <span class="tfa-spot-label">Slow cold crank</span>
+          <span class="tfa-spot-label">No-Start</span>
         </button>
-        <button class="tfa-spot tfa-spot-above tfa-spot-flash" type="button" data-sym="flash" data-advice="tow" aria-pressed="false" aria-label="Check engine light">
+        <button class="tfa-spot tfa-spot-above tfa-spot-flash" type="button" data-sym="flash" data-advice="tow" aria-pressed="false" aria-label="Warning Light">
           <span class="tfa-dot" aria-hidden="true"></span>
-          <span class="tfa-spot-label">Check engine light</span>
+          <span class="tfa-spot-label">Warning Light</span>
         </button>
-        <button class="tfa-spot tfa-spot-above tfa-spot-click" type="button" data-sym="click" data-advice="visit" aria-pressed="false" aria-label="Clicking on turns">
+        <button class="tfa-spot tfa-spot-below tfa-spot-click" type="button" data-sym="click" data-advice="visit" aria-pressed="false" aria-label="Steering / Tires">
           <span class="tfa-dot" aria-hidden="true"></span>
-          <span class="tfa-spot-label">Clicking on turns</span>
+          <span class="tfa-spot-label">Steering / Tires</span>
         </button>
         <button class="tfa-spot tfa-spot-below tfa-spot-brakes" type="button" data-sym="brakes" data-advice="tow" aria-pressed="false" aria-label="Brakes">
           <span class="tfa-dot" aria-hidden="true"></span>
@@ -54,7 +57,7 @@
             <div class="tfa-drive-result" id="tfa-drive-flash" tabindex="-1" hidden>
               <h2>Have the car towed.</h2>
               <p>A flashing check engine light can mean a serious misfire. Pull over when you can do it safely, and have the car towed to the shop. Keeping it on the road can damage the engine.</p>
-              <!-- When the Glovebox hub is live, link this result to the Warning Light Decoder. -->
+              <!-- When the Toolbox hub is live, link this result to the Warning Light Decoder. -->
               <h3>What we check in the shop</h3>
               <p>We read the stored fault, look at live data, and test the likely cause before we name a part. We explain it in plain words. No work starts until you approve it.</p>
             </div>
@@ -165,17 +168,28 @@
   padding: 6px 52px 8px 8px;
 }
 .tfa-drive-car { filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.45)); }
-.tfa-drive-canvas { position: relative; z-index: 2; padding: 36px 4px 28px; }
-.tfa-drive-figure { position: relative; }
-.tfa-drive-panel.is-result .tfa-drive-canvas { padding-top: 28px; }
-.tfa-drive-panel.is-result .tfa-drive-figure { width: 68%; margin: 0 auto; }
+.tfa-drive-canvas { position: relative; z-index: 2; padding: 42px 10px 46px; }
+.tfa-drive-figure { position: relative; background: #121a22; }
+.tfa-drive-panel.is-result .tfa-drive-canvas { padding-top: 36px; padding-bottom: 40px; }
+.tfa-drive-panel.is-result .tfa-drive-figure { width: 88%; margin: 0 auto; }
 .tfa-drive-panel.is-result .tfa-spot-label { font-size: 11px; padding: 4px 7px; }
-.tfa-drive-panel.is-result .tfa-spot-crank .tfa-spot-label { top: -12px; bottom: auto; left: 24px; right: auto; transform: none; }
-.tfa-drive-panel.is-result .tfa-spot-flash .tfa-spot-label { top: 11px; bottom: auto; left: 34px; right: auto; transform: none; }
-@media (max-width: 999px) {
-  .tfa-drive-panel.is-result .tfa-spot-heat .tfa-spot-label { right: -42px; }
+.tfa-drive-panel.is-result .tfa-spot-crank .tfa-spot-label { top: -12px; bottom: auto; left: auto; right: 0; transform: none; }
+.tfa-drive-panel.is-result .tfa-spot-flash .tfa-spot-label { top: -12px; bottom: auto; left: -42px; right: auto; transform: none; }
+.tfa-drive-panel.is-result .tfa-spot-heat .tfa-spot-label { top: calc(100% + 22px); right: 0; }
+.tfa-drive-panel.is-result .tfa-spot-brakes .tfa-spot-label { top: 50%; right: calc(100% + 4px); transform: translateY(-50%); }
+.tfa-drive-draw {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  background: #121a22;
 }
-.tfa-drive-draw { display: block; width: 100%; height: auto; pointer-events: none; }
+.tfa-drive-draw img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #121a22;
+}
 .tfa-drive-x {
   position: absolute;
   top: 4px;
@@ -231,16 +245,16 @@
 .tfa-spot-label { position: absolute; white-space: nowrap; }
 .tfa-spot-above .tfa-spot-label { bottom: calc(100% - 6px); left: 50%; transform: translateX(-50%); }
 .tfa-spot-below .tfa-spot-label { top: calc(100% - 6px); left: 50%; transform: translateX(-50%); }
-.tfa-spot-heat { left: 90%; top: 58%; }
-.tfa-spot-heat .tfa-spot-label { top: calc(100% + 4px); left: auto; right: -6px; transform: none; }
-.tfa-spot-crank { left: 42%; top: 28%; }
-.tfa-spot-crank .tfa-spot-label { top: -14px; bottom: auto; left: 14px; right: auto; transform: none; }
-.tfa-spot-flash { left: 76%; top: 36%; }
-.tfa-spot-flash .tfa-spot-label { top: -19px; bottom: auto; left: -3px; right: auto; transform: none; }
-.tfa-spot-click { left: 24%; top: 68%; }
-.tfa-spot-click .tfa-spot-label { top: calc(100% + 4px); bottom: auto; left: -8px; transform: none; }
-.tfa-spot-brakes { left: 79%; top: 64%; }
-.tfa-spot-brakes .tfa-spot-label { top: 50%; left: auto; right: calc(100% + 6px); transform: translateY(-50%); }
+.tfa-spot-heat { left: 93%; top: 52%; }
+.tfa-spot-heat .tfa-spot-label { top: calc(100% + 34px); left: auto; right: -2px; transform: none; }
+.tfa-spot-crank { left: 80%; top: 42%; }
+.tfa-spot-crank .tfa-spot-label { top: -18px; bottom: auto; left: auto; right: 0; transform: none; }
+.tfa-spot-flash { left: 52%; top: 33%; }
+.tfa-spot-flash .tfa-spot-label { top: -18px; bottom: auto; left: -48px; right: auto; transform: none; }
+.tfa-spot-click { left: 24%; top: 72%; }
+.tfa-spot-click .tfa-spot-label { top: calc(100% + 6px); bottom: auto; left: -2px; transform: none; }
+.tfa-spot-brakes { left: 76%; top: 72%; }
+.tfa-spot-brakes .tfa-spot-label { top: 50%; left: auto; right: calc(100% + 8px); transform: translateY(-50%); }
 .tfa-dot {
   width: 16px;
   height: 16px;
@@ -380,10 +394,11 @@
   .tfa-drive-title { font-size: 22px; }
   .tfa-drive-prompt { font-size: 13px; }
   .tfa-spot-label { font-size: 12px; }
-  .tfa-spot-crank .tfa-spot-label { top: -12px; left: 0; }
-  .tfa-spot-flash .tfa-spot-label { top: -18px; left: -4px; }
-  .tfa-drive-panel.is-result .tfa-spot-crank .tfa-spot-label { top: -14px; left: 12px; }
-  .tfa-drive-panel.is-result .tfa-spot-flash .tfa-spot-label { top: 10px; left: 34px; }
+  .tfa-spot-crank .tfa-spot-label { top: -16px; left: auto; right: 0; }
+  .tfa-spot-flash .tfa-spot-label { top: -16px; left: -42px; }
+  .tfa-spot-heat .tfa-spot-label { top: calc(100% + 30px); right: 0; }
+  .tfa-drive-panel.is-result .tfa-spot-crank .tfa-spot-label { top: -12px; left: auto; right: 0; }
+  .tfa-drive-panel.is-result .tfa-spot-flash .tfa-spot-label { top: -12px; left: -28px; }
   .tfa-drive-actions .btn { font-size: 13px; padding: 10px 6px; }
 }
 @media (max-width: 390px) {
