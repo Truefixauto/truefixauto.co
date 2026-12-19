@@ -285,7 +285,10 @@ function showCopy(id, mode) {
     placePanel(false);
     return;
   }
-  if (result) result.hidden = false;
+  if (result) {
+    result.hidden = false;
+    result.setAttribute("data-urgency", view.urgency);
+  }
   if (idle) idle.hidden = true;
   if (resultTitle) resultTitle.textContent = view.name;
   if (resultCopy) resultCopy.textContent = view.explain;
@@ -327,6 +330,10 @@ function showCopy(id, mode) {
     resultService.innerHTML = links.length
       ? "Related service: " + links.map((item) => '<a href="' + item.href + '">' + item.label + "</a>").join(", ")
       : "";
+  }
+  if (copyBtn) {
+    copyBtn.textContent = "Copy link";
+    copyBtn.classList.remove("is-copied");
   }
   if (copyStatus) copyStatus.hidden = true;
   if (tip) {
@@ -495,10 +502,14 @@ if (copyBtn) {
       document.execCommand("copy");
       area.remove();
     }
-    if (copyStatus) {
-      copyStatus.hidden = false;
-      window.setTimeout(() => { copyStatus.hidden = true; }, 1600);
-    }
+    copyBtn.textContent = "Copied!";
+    copyBtn.classList.add("is-copied");
+    if (copyStatus) copyStatus.hidden = false;
+    window.setTimeout(() => {
+      copyBtn.textContent = "Copy link";
+      copyBtn.classList.remove("is-copied");
+      if (copyStatus) copyStatus.hidden = true;
+    }, 1600);
   });
 }
 if (closeBtn) closeBtn.addEventListener("click", resetSelection);
@@ -1169,13 +1180,21 @@ function makeCenterScreen() {
   const ctx = canvasEl.getContext("2d");
   ctx.fillStyle = "#071018";
   ctx.fillRect(0, 0, 512, 288);
-  ctx.strokeStyle = "#4aa0ff";
+  ctx.strokeStyle = "#609848";
   ctx.lineWidth = 8;
   ctx.strokeRect(12, 12, 488, 264);
-  ctx.fillStyle = "#F5B800";
   ctx.font = "700 42px Barlow Condensed, Arial, sans-serif";
+  ctx.textAlign = "left";
+  const brand = "TRUEFIX";
+  const rest = " AUTO";
+  const brandW = ctx.measureText(brand).width;
+  const restW = ctx.measureText(rest).width;
+  const startX = 256 - (brandW + restW) / 2;
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText(brand, startX, 156);
+  ctx.fillStyle = "#609848";
+  ctx.fillText(rest, startX + brandW, 156);
   ctx.textAlign = "center";
-  ctx.fillText("TRUEFIX AUTO", 256, 156);
   tex.needsUpdate = true;
   group.userData.setLabel = function () {};
   return group;
