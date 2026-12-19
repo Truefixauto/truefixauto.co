@@ -407,14 +407,54 @@ function selectLight(id, mode, source, trigger) {
   }
 }
 
+function stickyHeaderBottom() {
+  const nav = document.querySelector(".nav");
+  if (!nav) return 0;
+  return Math.max(0, nav.getBoundingClientRect().bottom);
+}
+
+function clusterStageTuckedUnderHeader() {
+  const el = stage || document.querySelector(".wl-stage");
+  if (!el) return false;
+  return el.getBoundingClientRect().top < stickyHeaderBottom();
+}
+
+function restoreClusterStageView() {
+  const el = stage || document.querySelector(".wl-stage");
+  if (!el) return;
+  const headerBottom = stickyHeaderBottom();
+  const rect = el.getBoundingClientRect();
+  if (rect.top >= headerBottom) return;
+  const top = Math.max(0, window.scrollY + rect.top - headerBottom);
+  window.scrollTo({
+    top,
+    left: window.scrollX,
+    behavior: reduceMotion ? "auto" : "smooth"
+  });
+}
+
+function scheduleClusterStageRestore() {
+  const run = () => {
+    if (isCompact() || clusterStageTuckedUnderHeader()) restoreClusterStageView();
+  };
+  if (typeof window.requestAnimationFrame === "function") {
+    window.requestAnimationFrame(() => window.requestAnimationFrame(run));
+  } else {
+    window.setTimeout(run, 0);
+  }
+}
+
 function resetSelection() {
   const back = lastTrigger;
   showCopy("");
   if (sceneApi) sceneApi.clear();
   setResetVisible();
-  if (back && document.contains(back) && typeof back.focus === "function") {
-    window.setTimeout(() => back.focus(), 0);
-  }
+  window.setTimeout(() => {
+    if (back && document.contains(back) && typeof back.focus === "function") {
+      back.focus();
+    }
+    scheduleClusterStageRestore();
+  }, 0);
 }
 
 function haystack(info) {
