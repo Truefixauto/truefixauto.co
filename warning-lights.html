@@ -74,6 +74,9 @@ html, body { background: #0b0e13; }
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
   font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
 }
+#tfa-lights .wl-reset[hidden] { display: none !important; }
+#tfa-lights .wl-top-search { display: none; margin-top: 10px; }
+#tfa-lights .wl-top-search input { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid rgba(245, 184, 0, 0.45); border-radius: 10px; background: #12181f; color: #fff; font: inherit; }
 #tfa-lights .wl-hint { margin: 0; color: #F3EBDD; font-size: 15px; line-height: 1.35; }
 #tfa-lights .wl-panel {
   background: #141a22; border: 1px solid rgba(245, 184, 0, 0.38); border-radius: 18px;
@@ -93,6 +96,15 @@ html, body { background: #0b0e13; }
 #tfa-lights .wl-urgency[data-urgency="GET IT CHECKED SOON"], #tfa-lights .wl-card-urgency[data-urgency="GET IT CHECKED SOON"] { background: rgba(255, 176, 32, 0.16); color: #ffcc66; }
 #tfa-lights .wl-urgency[data-urgency="INFORMATIONAL"], #tfa-lights .wl-card-urgency[data-urgency="INFORMATIONAL"] { background: rgba(52, 199, 89, 0.16); color: #8ee0a8; }
 #tfa-lights .wl-color { color: #F3EBDD; font-size: 14px; }
+#tfa-lights .wl-mode {
+  display: inline-block; padding: 3px 8px; border-radius: 999px;
+  background: rgba(245, 184, 0, 0.16); color: #F5B800;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-weight: 700; letter-spacing: 0.04em; font-size: 12px; text-transform: uppercase;
+}
+#tfa-lights .wl-mode[hidden] { display: none !important; }
+#tfa-lights .wl-marks { color: #F5B800; font-weight: 700; }
+#tfa-lights .wl-urgency-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
 #tfa-lights .wl-lead { font-weight: 700; margin: 0 0 8px; }
 #tfa-lights .wl-drive {
   margin: 12px 0; padding: 10px 12px; border-left: 4px solid #F5B800;
@@ -158,18 +170,21 @@ html, body { background: #0b0e13; }
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
 @media (max-width: 640px) {
-  #tfa-lights .wl-band { padding-bottom: 96px; }
+  #tfa-lights .wl-band { padding-bottom: 180px; }
   #tfa-lights .wl-stage { height: 292px; }
   #tfa-lights .hero.short .hero-inner { padding-top: 8px; padding-bottom: 2px; }
   #tfa-lights .hero h1 { font-size: 26px; }
-  #tfa-lights .hero p { font-size: 14px; }
+  #tfa-lights .hero p { font-size: 15px; }
+  #tfa-lights .wl-top-search { display: block; }
+  #tfa-lights .wl-library #wl-search { display: none; }
   #tfa-lights .wl-side { margin-bottom: 12px; }
   #tfa-lights .wl-panel { padding: 12px; scroll-margin-bottom: 96px; }
   #tfa-lights .wl-panel h2 { font-size: 24px; }
   #tfa-lights .wl-panel p { font-size: 16px; }
   #tfa-lights .wl-actions { margin-top: 10px; }
   #tfa-lights .wl-actions .btn { min-height: 44px; }
-  #tfa-lights .wl-library { padding-bottom: 88px; scroll-margin-top: 96px; }
+  #tfa-lights .wl-library { padding-bottom: 140px; scroll-margin-top: 96px; }
+  #tfa-lights .wl-share, #tfa-lights .wl-actions .btn { scroll-margin-bottom: 120px; }
   #tfa-lights .wl-tools { flex-wrap: wrap; }
   #tfa-lights .wl-filter { min-height: 40px; padding: 8px 10px; }
 }
@@ -195,7 +210,11 @@ html, body { background: #0b0e13; }
   <div class="hero-inner">
     <p class="eyebrow">TrueFix Auto</p>
     <h1>Dashboard warning lights</h1>
-    <p>Tap a light on the cluster, or pick one from the list below. The details open beside the cluster on a wide screen, and under it on a phone. Drag to tilt the dash. Symbols can vary a little by make.</p>
+    <p>Tap a light to see what it means and what to do next.</p>
+    <div class="wl-top-search">
+      <label class="wl-sr" for="wl-search-top">Search warning lights</label>
+      <input id="wl-search-top" type="search" placeholder='Search by name or look: "oil can", "horseshoe", "squiggly lines"...' autocomplete="off">
+    </div>
   </div>
 </header>
 <section class="wl-band" aria-labelledby="wl-heading">
@@ -211,7 +230,7 @@ html, body { background: #0b0e13; }
         </div>
         <div class="wl-toolbar">
           <p class="wl-hint" id="wl-hint">Tap a light. Drag to tilt.</p>
-          <button class="wl-reset" id="wl-reset" type="button">Reset view</button>
+          <button class="wl-reset" id="wl-reset" type="button" hidden>Reset view</button>
         </div>
       </div>
       <div class="wl-side">
@@ -220,18 +239,23 @@ html, body { background: #0b0e13; }
             <img id="wl-icon" alt="">
             <div>
               <h2 id="wl-title"></h2>
-              <p class="wl-badges"><span class="wl-urgency" id="wl-urgency"></span> <span class="wl-color" id="wl-color"></span></p>
+              <p class="wl-badges"><span class="wl-urgency" id="wl-urgency"></span> <span class="wl-mode" id="wl-mode" hidden></span> <span class="wl-color" id="wl-color"></span></p>
             </div>
           </div>
-          <p class="wl-lead" id="wl-lead"></p>
-          <p id="wl-copy"></p>
           <div class="wl-drive" id="wl-drive-box">
             <p><strong>Can I keep driving?</strong> <span id="wl-drive"></span></p>
           </div>
-          <h3>What to do now</h3>
+          <h3>What to do next</h3>
           <ol id="wl-steps"></ol>
+          <h3>What this light means</h3>
+          <p id="wl-copy"></p>
           <h3>Likely causes</h3>
           <ul id="wl-causes"></ul>
+          <div id="wl-marks-wrap" hidden>
+            <h3>Other markings</h3>
+            <p class="wl-marks" id="wl-marks"></p>
+            <p class="wl-note" id="wl-mark-note"></p>
+          </div>
           <p class="wl-note">This is a general guide. It does not replace an inspection.</p>
           <div class="wl-actions">
             <div class="btns">
@@ -254,12 +278,18 @@ html, body { background: #0b0e13; }
         </div>
         <div class="wl-tools">
           <label class="wl-sr" for="wl-search">Search warning lights</label>
-          <input id="wl-search" type="search" placeholder="Search: oil, brake, TPMS..." autocomplete="off">
+          <input id="wl-search" type="search" placeholder='Search by name or look: "oil can", "horseshoe", "squiggly lines"...' autocomplete="off">
           <button class="wl-filter is-on" type="button" data-filter="all">All</button>
           <button class="wl-filter" type="button" data-filter="red">Red</button>
           <button class="wl-filter" type="button" data-filter="amber">Amber</button>
           <button class="wl-filter" type="button" data-filter="green">Green</button>
           <button class="wl-filter" type="button" data-filter="blue">Blue</button>
+        </div>
+        <div class="wl-urgency-tools" role="group" aria-label="Filter by urgency">
+          <button class="wl-filter is-on" type="button" data-urgency-filter="all">All</button>
+          <button class="wl-filter" type="button" data-urgency-filter="STOP DRIVING">Stop Driving</button>
+          <button class="wl-filter" type="button" data-urgency-filter="GET IT CHECKED SOON">Check Soon</button>
+          <button class="wl-filter" type="button" data-urgency-filter="INFORMATIONAL">Informational</button>
         </div>
       </div>
       <div class="wl-cards" id="wl-cards"></div>
