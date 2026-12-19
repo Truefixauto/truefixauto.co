@@ -5,6 +5,7 @@
       <source srcset="/img/safe-drive-launcher.webp" type="image/webp">
       <img src="/img/safe-drive-launcher.jpg" alt="" width="184" height="55" decoding="async">
     </picture>
+    <span class="tfa-drive-q" aria-hidden="true">?</span>
   </button>
   <div class="tfa-drive-panel" id="tfa-drive-panel" role="dialog" aria-modal="true" aria-labelledby="tfa-drive-title" tabindex="-1" hidden>
     <button class="tfa-drive-x" type="button" aria-label="Close">Close</button>
@@ -137,6 +138,19 @@
   width: 44px;
   height: auto;
   background: #0d0f12;
+  pointer-events: none;
+}
+.tfa-drive-q {
+  position: absolute;
+  top: 3px;
+  right: 5px;
+  z-index: 1;
+  color: #f5a623;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0;
   pointer-events: none;
 }
 .tfa-drive-panel {
@@ -393,6 +407,7 @@
   .tfa-drive-launch { width: 48px; height: 48px; padding: 3px 2px; }
   .tfa-drive-icon,
   .tfa-drive-icon img { width: 42px; }
+  .tfa-drive-q { top: 2px; right: 4px; font-size: 10px; }
   .tfa-drive-title { font-size: 22px; }
   .tfa-drive-prompt { font-size: 13px; }
   .tfa-drive-canvas { padding: 44px 8px 48px; }
