@@ -826,7 +826,8 @@ function makeGauge(opts) {
   );
   needle.position.z = 0.145;
   const pivot = new THREE.Group();
-  pivot.rotation.z = THREE.MathUtils.degToRad(-128 + opts.needleT * 256);
+  // Face ticks start at 7:30 and sweep 270 deg clockwise. Needle mesh points +Y at rest.
+  pivot.rotation.z = THREE.MathUtils.degToRad(135 - opts.needleT * 270);
   pivot.add(needle);
   group.add(pivot);
 
