@@ -183,6 +183,13 @@ let selectedMode = "";
 let sheetOpen = false;
 let lastTrigger = null;
 let lastAutoQuery = "";
+let maxAnisotropy = 8;
+
+function trackEvent(name, params) {
+  if (typeof window.gtag === "function") {
+    window.gtag("event", name, params || {});
+  }
+}
 
 function isCompact() {
   return window.innerWidth < 980;
@@ -244,8 +251,8 @@ function iconUrl(id) {
   return iconCache[id];
 }
 
-function setResetVisible(on) {
-  if (resetBtn) resetBtn.hidden = !on;
+function setResetVisible() {
+  if (resetBtn) resetBtn.hidden = false;
 }
 
 function setCardState(id) {
@@ -293,6 +300,7 @@ function showCopy(id, mode) {
     if (idle) idle.hidden = false;
     if (live) live.textContent = "";
     if (tip) tip.hidden = true;
+    if (sceneApi && sceneApi.setScreen) sceneApi.setScreen(null);
     placePanel(false);
     return;
   }
@@ -354,6 +362,7 @@ function showCopy(id, mode) {
     tip.textContent = view.mode ? view.name + " (" + (modePack(view.id, view.mode) || {}).label + ")" : view.name;
   }
   if (live) live.textContent = view.name + ". " + view.copy;
+  if (sceneApi && sceneApi.setScreen) sceneApi.setScreen(view);
 }
 
 function clusterButton(id) {
@@ -380,6 +389,16 @@ function selectLight(id, mode, source, trigger) {
   const useSheet = source === "card" || source === "match" || (source === "mode" && sheetOpen);
   placePanel(useSheet);
   if (sceneApi) sceneApi.highlight(resolved, nextMode);
+  if (source !== "url" && source !== "api") {
+    const view = viewFor(resolved, nextMode);
+    if (view) {
+      trackEvent("warning_light_select", {
+        light_id: view.id,
+        light_name: view.name,
+        urgency: view.urgency
+      });
+    }
+  }
   if (source !== "mode" && source !== "url" && source !== "api" && source !== "search") {
     if (useSheet && closeBtn) closeBtn.focus();
     else if (resultTitle) resultTitle.focus();
@@ -395,7 +414,7 @@ function resetSelection() {
   const back = lastTrigger;
   showCopy("");
   if (sceneApi) sceneApi.clear();
-  setResetVisible(false);
+  setResetVisible();
   if (back && document.contains(back) && typeof back.focus === "function") {
     window.setTimeout(() => back.focus(), 0);
   }
@@ -714,6 +733,14 @@ if (copyBtn) {
 if (closeBtn) closeBtn.addEventListener("click", resetSelection);
 if (sheetBack) sheetBack.addEventListener("click", resetSelection);
 if (resetBtn) resetBtn.addEventListener("click", resetSelection);
+setResetVisible();
+document.querySelectorAll("#wl-result .wl-actions .btn-book").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const payload = { source: "warning_lights" };
+    if (selectedId) payload.light_id = selectedId;
+    trackEvent("tool_schedule_click", payload);
+  });
+});
 
 const start = readStart();
 if (start.id) selectLight(start.id, start.mode, "url");
@@ -736,7 +763,11 @@ if (!canvas || !window.WebGLRenderingContext) {
 } else {
   import("./vendor/three.module.min.js").then((mod) => {
     THREE = mod;
-    const boot = () => startScene();
+    const boot = () => {
+      Promise.resolve(startScene()).catch(() => {
+        if (fallback) fallback.hidden = false;
+      });
+    };
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(boot).catch(boot);
     else boot();
   }).catch(() => {
@@ -744,43 +775,47 @@ if (!canvas || !window.WebGLRenderingContext) {
   });
 }
 
-function startScene() {
+async function startScene() {
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,
     alpha: false,
     powerPreference: "high-performance"
   });
-  renderer.setClearColor(0x05070b, 1);
+  renderer.setClearColor(0x030508, 1);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.28;
+  renderer.toneMappingExposure = 1.18;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  maxAnisotropy = renderer.capabilities.getMaxAnisotropy() || 8;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x05070b, 11, 22);
+  scene.background = new THREE.Color(0x030508);
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
   const cluster = new THREE.Group();
   scene.add(cluster);
 
-  scene.add(new THREE.HemisphereLight(0xd5e4f4, 0x1a140c, 0.72));
-  const key = new THREE.DirectionalLight(0xfff4e4, 1.85);
+  scene.add(new THREE.HemisphereLight(0xd5e4f4, 0x121820, 0.78));
+  const key = new THREE.DirectionalLight(0xfff4e4, 1.72);
   key.position.set(-2.6, 4.6, 5.6);
   key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048);
   scene.add(key);
-  const fill = new THREE.DirectionalLight(0x9ec4ea, 0.55);
+  const fill = new THREE.DirectionalLight(0x9ec4ea, 0.62);
   fill.position.set(3.6, 1.6, 3.2);
   scene.add(fill);
-  const rim = new THREE.DirectionalLight(0xf5b800, 0.28);
-  rim.position.set(0.2, 2.4, -3.6);
+  const rim = new THREE.DirectionalLight(0xe8f1ff, 0.78);
+  rim.position.set(0.2, 2.6, -3.8);
   scene.add(rim);
+  const edge = new THREE.DirectionalLight(0xf5b800, 0.22);
+  edge.position.set(-3.2, 0.4, -2.2);
+  scene.add(edge);
 
-  const housingMat = new THREE.MeshStandardMaterial({ color: 0x0a0d12, roughness: 0.7, metalness: 0.12 });
-  const hoodMat = new THREE.MeshStandardMaterial({ color: 0x080b10, roughness: 0.68, metalness: 0.1 });
-  const faceMat = new THREE.MeshStandardMaterial({ color: 0x05080d, roughness: 0.74, metalness: 0.08 });
-  const trayMat = new THREE.MeshStandardMaterial({ color: 0x04070b, roughness: 0.72, metalness: 0.06 });
+  const housingMat = new THREE.MeshStandardMaterial({ color: 0x1b2430, roughness: 0.5, metalness: 0.3 });
+  const hoodMat = new THREE.MeshStandardMaterial({ color: 0x17202b, roughness: 0.48, metalness: 0.28 });
+  const faceMat = new THREE.MeshStandardMaterial({ color: 0x070b11, roughness: 0.7, metalness: 0.1 });
+  const trayMat = new THREE.MeshStandardMaterial({ color: 0x080d14, roughness: 0.66, metalness: 0.08 });
   const housing = new THREE.Mesh(curvedHousing(6.08, 3.5, 0.82, 0.92), housingMat);
   housing.castShadow = true;
   housing.receiveShadow = true;
@@ -835,15 +870,6 @@ function startScene() {
     pickables.push(node.hit);
   });
 
-  const floor = new THREE.Mesh(
-    new THREE.CircleGeometry(8, 48),
-    new THREE.MeshStandardMaterial({ color: 0x090c10, roughness: 0.94, metalness: 0.04 })
-  );
-  floor.rotation.x = -Math.PI / 2;
-  floor.position.y = -1.85;
-  floor.receiveShadow = true;
-  scene.add(floor);
-
   const clusterBox = new THREE.Box3().setFromObject(cluster);
   const defaultView = {
     pos: new THREE.Vector3(0, 0.28, 6.4),
@@ -869,9 +895,27 @@ function startScene() {
   let downX = 0;
   let downY = 0;
   let ready = false;
+  let hoverId = "";
+  let composer = null;
   const clock = new THREE.Clock();
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
+
+  try {
+    const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all([
+      import("./vendor/addons/postprocessing/EffectComposer.js"),
+      import("./vendor/addons/postprocessing/RenderPass.js"),
+      import("./vendor/addons/postprocessing/UnrealBloomPass.js"),
+      import("./vendor/addons/postprocessing/OutputPass.js")
+    ]);
+    composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.38, 0.32, 0.84);
+    composer.addPass(bloomPass);
+    composer.addPass(new OutputPass());
+  } catch (err) {
+    composer = null;
+  }
 
   function fitDistance(compact) {
     const size = new THREE.Vector3();
@@ -888,6 +932,10 @@ function startScene() {
     const h = Math.max(1, stage.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(w, h, false);
+    if (composer) {
+      composer.setPixelRatio(renderer.getPixelRatio());
+      composer.setSize(w, h);
+    }
     camera.aspect = w / h;
     const compact = w < 720;
     camera.fov = compact ? 38 : 32;
@@ -921,29 +969,60 @@ function startScene() {
     if (animate) animating = true;
   }
 
-  function highlight(id) {
+  function paintLights(activeId) {
     Object.keys(lightNodes).forEach((key) => {
       const item = lightNodes[key];
-      const on = key === id;
-      item.glow.material.opacity = on ? 0.28 : 0.06;
+      const on = key === activeId;
+      const hover = key === hoverId;
+      item.glow.material.opacity = on ? 0.62 : hover ? 0.34 : 0.07;
       item.ring.visible = on;
-      item.group.scale.setScalar(on ? 1.08 : 1);
+      item.group.scale.setScalar(on ? 1.1 : hover ? 1.05 : 1);
     });
+  }
+
+  function highlight(id) {
+    paintLights(id);
     if (id) aimAtLight(id, true);
+    const view = viewFor(id, selectedMode);
+    setScreen(view);
   }
 
   function clearHighlight() {
-    Object.keys(lightNodes).forEach((key) => {
-      lightNodes[key].glow.material.opacity = 0.06;
-      lightNodes[key].ring.visible = false;
-      lightNodes[key].group.scale.setScalar(1);
-    });
+    hoverId = "";
+    paintLights("");
     if (tip) tip.hidden = true;
+    setScreen(null);
     targetPos.copy(defaultView.pos);
     targetLook.copy(defaultView.look);
     targetRotX = defaultView.rotX;
     targetRotY = defaultView.rotY;
     animating = true;
+  }
+
+  function setScreen(view) {
+    if (screen && typeof screen.userData.setLabel === "function") {
+      screen.userData.setLabel(view);
+    }
+  }
+
+  function placeTip(point) {
+    if (!tip || !point) return;
+    const rect = stage.getBoundingClientRect();
+    const pad = 8;
+    tip.hidden = false;
+    const tw = Math.max(tip.offsetWidth, 1);
+    const th = Math.max(tip.offsetHeight, 1);
+    let left = point.x - rect.left - tw / 2;
+    let top = point.y - rect.top + 20;
+    if (top + th > rect.height - pad) {
+      top = point.y - rect.top - th - 16;
+    }
+    if (left < pad) left = pad;
+    if (left + tw > rect.width - pad) left = Math.max(pad, rect.width - pad - tw);
+    if (top < pad) top = pad;
+    if (top + th > rect.height - pad) top = Math.max(pad, rect.height - pad - th);
+    tip.style.left = left + "px";
+    tip.style.top = top + "px";
   }
 
   function projectLight(id) {
@@ -1039,7 +1118,7 @@ function startScene() {
     if (event.pointerType === "touch" && !canvas.hasPointerCapture(event.pointerId)) {
       canvas.setPointerCapture(event.pointerId);
     }
-    setResetVisible(true);
+    setResetVisible();
     targetRotY = THREE.MathUtils.clamp(targetRotY + dx * 0.005, -0.5, 0.5);
     targetRotX = THREE.MathUtils.clamp(targetRotX + dy * 0.004, -0.24, 0.32);
     cluster.rotation.y = targetRotY;
@@ -1064,6 +1143,54 @@ function startScene() {
 
   canvas.addEventListener("pointerup", endPointer);
   canvas.addEventListener("pointercancel", endPointer);
+  canvas.addEventListener("pointermove", (event) => {
+    if (dragging || event.pointerType === "touch") return;
+    const id = pickAt(event.clientX, event.clientY);
+    if (id === hoverId) {
+      if (id && tip) {
+        const info = lightById(id);
+        if (info) {
+          tip.hidden = false;
+          tip.textContent = info.name;
+          placeTip(projectLight(id));
+        }
+      }
+      return;
+    }
+    hoverId = id;
+    paintLights(selectedId);
+    if (id) {
+      const info = lightById(id);
+      if (tip && info) {
+        tip.hidden = false;
+        tip.textContent = info.name;
+        placeTip(projectLight(id));
+      }
+    } else if (selectedId && tip) {
+      const view = viewFor(selectedId, selectedMode);
+      if (view) {
+        tip.hidden = false;
+        tip.textContent = view.mode ? view.name + " (" + (modePack(view.id, view.mode) || {}).label + ")" : view.name;
+        placeTip(projectLight(selectedId));
+      }
+    } else if (tip) {
+      tip.hidden = true;
+    }
+  });
+  canvas.addEventListener("pointerleave", () => {
+    hoverId = "";
+    paintLights(selectedId);
+    if (selectedId && tip) {
+      const view = viewFor(selectedId, selectedMode);
+      if (view) {
+        tip.hidden = false;
+        tip.textContent = view.mode ? view.name + " (" + (modePack(view.id, view.mode) || {}).label + ")" : view.name;
+        placeTip(projectLight(selectedId));
+      }
+    } else if (tip) {
+      tip.hidden = true;
+    }
+  });
   window.addEventListener("resize", () => {
     resize();
     if (selectedId) placePanel(sheetOpen);
@@ -1114,15 +1241,20 @@ function startScene() {
       }
     }
     applyCamera();
-    if (selectedId && tip && !tip.hidden) {
-      const point = projectLight(selectedId);
-      if (point) {
-        const rect = stage.getBoundingClientRect();
-        tip.style.left = point.x - rect.left + "px";
-        tip.style.top = point.y - rect.top - 18 + "px";
-      }
+    const tipId = hoverId || selectedId;
+    if (tipId && tip && !tip.hidden) {
+      placeTip(projectLight(tipId));
     }
-    renderer.render(scene, camera);
+    if (composer) {
+      try {
+        composer.render();
+      } catch (err) {
+        composer = null;
+        renderer.render(scene, camera);
+      }
+    } else {
+      renderer.render(scene, camera);
+    }
     syncHitLayer();
     if (!ready) {
       ready = true;
@@ -1137,6 +1269,7 @@ function startScene() {
     get animating() { return animating; },
     highlight,
     clear: clearHighlight,
+    setScreen,
     getState() {
       return {
         ready,
@@ -1236,8 +1369,8 @@ function makeGauge(opts) {
     new THREE.TorusGeometry(radius + 0.045, 0.028, 18, 96),
     new THREE.MeshStandardMaterial({
       color: 0x0b1c33,
-      emissive: 0x2f78d8,
-      emissiveIntensity: 0.55,
+      emissive: 0x3d8cff,
+      emissiveIntensity: 1.05,
       roughness: 0.55,
       metalness: 0.04
     })
@@ -1248,8 +1381,8 @@ function makeGauge(opts) {
     new THREE.TorusGeometry(radius + 0.012, 0.007, 12, 96),
     new THREE.MeshStandardMaterial({
       color: 0x3d7ec8,
-      emissive: 0x3d8cff,
-      emissiveIntensity: 0.48,
+      emissive: 0x6eb0ff,
+      emissiveIntensity: 1.22,
       roughness: 0.5,
       metalness: 0.04
     })
@@ -1258,7 +1391,8 @@ function makeGauge(opts) {
   group.add(ring);
   const faceTex = new THREE.CanvasTexture(drawGaugeFace(opts));
   faceTex.colorSpace = THREE.SRGBColorSpace;
-  faceTex.anisotropy = 16;
+  faceTex.anisotropy = maxAnisotropy;
+  faceTex.generateMipmaps = true;
   faceTex.minFilter = THREE.LinearMipmapLinearFilter;
   const face = new THREE.Mesh(
     new THREE.CircleGeometry(radius, 72),
@@ -1278,7 +1412,7 @@ function makeGauge(opts) {
     new THREE.MeshStandardMaterial({
       color: 0xff9a2e,
       emissive: 0xff7a12,
-      emissiveIntensity: 0.45,
+      emissiveIntensity: 0.92,
       roughness: 0.28,
       metalness: 0.35
     })
@@ -1310,7 +1444,7 @@ function makeGauge(opts) {
   glass.position.z = 0.175;
   glass.renderOrder = 3;
   group.add(glass);
-  const lamp = new THREE.PointLight(0x4aa0ff, 0.42, 2.1, 2);
+  const lamp = new THREE.PointLight(0x4aa0ff, 0.58, 2.1, 2);
   lamp.position.set(0, 0, 0.4);
   group.add(lamp);
   return group;
@@ -1399,11 +1533,27 @@ function drawGlassHighlight() {
   return c;
 }
 
+function wrapCanvasText(ctx, text, maxWidth) {
+  const words = String(text || "").split(/\s+/);
+  const lines = [];
+  let line = "";
+  words.forEach((word) => {
+    const next = line ? line + " " + word : word;
+    if (ctx.measureText(next).width <= maxWidth) line = next;
+    else {
+      if (line) lines.push(line);
+      line = word;
+    }
+  });
+  if (line) lines.push(line);
+  return lines.slice(0, 3);
+}
+
 function makeCenterScreen() {
   const group = new THREE.Group();
   const bezel = new THREE.Mesh(
     curvedHousing(1.28, 0.78, 0.05, 0.08),
-    new THREE.MeshStandardMaterial({ color: 0x1c2430, roughness: 0.35, metalness: 0.55 })
+    new THREE.MeshStandardMaterial({ color: 0x243140, roughness: 0.32, metalness: 0.55 })
   );
   bezel.position.z = -0.03;
   group.add(bezel);
@@ -1412,6 +1562,10 @@ function makeCenterScreen() {
   canvasEl.height = 288;
   const tex = new THREE.CanvasTexture(canvasEl);
   tex.colorSpace = THREE.SRGBColorSpace;
+  tex.generateMipmaps = true;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.anisotropy = maxAnisotropy;
   const screen = new THREE.Mesh(
     new THREE.PlaneGeometry(1.12, 0.62),
     new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })
@@ -1419,25 +1573,60 @@ function makeCenterScreen() {
   screen.position.z = 0.05;
   group.add(screen);
   const ctx = canvasEl.getContext("2d");
-  ctx.fillStyle = "#071018";
-  ctx.fillRect(0, 0, 512, 288);
-  ctx.strokeStyle = "#609848";
-  ctx.lineWidth = 8;
-  ctx.strokeRect(12, 12, 488, 264);
-  ctx.font = "700 42px Barlow Condensed, Arial, sans-serif";
-  ctx.textAlign = "left";
-  const brand = "TRUEFIX";
-  const rest = " AUTO";
-  const brandW = ctx.measureText(brand).width;
-  const restW = ctx.measureText(rest).width;
-  const startX = 256 - (brandW + restW) / 2;
-  ctx.fillStyle = "#ffffff";
-  ctx.fillText(brand, startX, 156);
-  ctx.fillStyle = "#609848";
-  ctx.fillText(rest, startX + brandW, 156);
-  ctx.textAlign = "center";
-  tex.needsUpdate = true;
-  group.userData.setLabel = function () {};
+  const urgencyColor = {
+    "STOP DRIVING": "#ff8a80",
+    "CHECK SOON": "#ffcc66",
+    "BEFORE YOU DRIVE": "#F5B800",
+    "SYSTEM ON": "#8ee0a8"
+  };
+
+  function drawIdle() {
+    ctx.fillStyle = "#071018";
+    ctx.fillRect(0, 0, 512, 288);
+    ctx.strokeStyle = "#609848";
+    ctx.lineWidth = 8;
+    ctx.strokeRect(12, 12, 488, 264);
+    ctx.font = "700 42px Barlow Condensed, Arial, sans-serif";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    const brand = "TRUEFIX";
+    const rest = " AUTO";
+    const brandW = ctx.measureText(brand).width;
+    const restW = ctx.measureText(rest).width;
+    const startX = 256 - (brandW + restW) / 2;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(brand, startX, 156);
+    ctx.fillStyle = "#609848";
+    ctx.fillText(rest, startX + brandW, 156);
+    tex.needsUpdate = true;
+  }
+
+  function drawSelected(view) {
+    ctx.fillStyle = "#071018";
+    ctx.fillRect(0, 0, 512, 288);
+    ctx.strokeStyle = "#609848";
+    ctx.lineWidth = 8;
+    ctx.strokeRect(12, 12, 488, 264);
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "700 36px Barlow Condensed, Arial, sans-serif";
+    const lines = wrapCanvasText(ctx, view.name, 440);
+    const startY = lines.length > 1 ? 108 : 118;
+    lines.forEach((line, index) => {
+      ctx.fillText(line, 256, startY + index * 40);
+    });
+    ctx.fillStyle = urgencyColor[view.urgency] || "#F5B800";
+    ctx.font = "700 28px Barlow Condensed, Arial, sans-serif";
+    ctx.fillText(view.urgency, 256, 214);
+    tex.needsUpdate = true;
+  }
+
+  group.userData.setLabel = function (view) {
+    if (view && view.name) drawSelected(view);
+    else drawIdle();
+  };
+  drawIdle();
   return group;
 }
 
@@ -1448,9 +1637,9 @@ function makeTellTale(info) {
   iconCanvas.height = 512;
   const tex = new THREE.CanvasTexture(iconCanvas);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 16;
-  tex.generateMipmaps = false;
-  tex.minFilter = THREE.LinearFilter;
+  tex.anisotropy = maxAnisotropy;
+  tex.generateMipmaps = true;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
   tex.magFilter = THREE.LinearFilter;
   const iconImage = new Image();
   iconImage.onload = () => {

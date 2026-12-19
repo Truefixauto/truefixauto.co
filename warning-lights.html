@@ -197,7 +197,8 @@ html, body { background: #0b0e13; }
 }
 #tfa-lights .wl-quick button:hover { border-color: #609848; }
 #tfa-lights .wl-tip {
-  position: absolute; z-index: 3; transform: translate(-50%, -120%);
+  position: absolute; z-index: 3; left: 8px; top: 8px; transform: none;
+  max-width: calc(100% - 16px); box-sizing: border-box;
   padding: 6px 10px; border-radius: 999px; background: #11161d; color: #fff;
   border: 1px solid rgba(255,255,255,0.16); font-size: 13px; white-space: nowrap;
   pointer-events: none;
@@ -271,10 +272,11 @@ html, body { background: #0b0e13; }
   #tfa-lights .nav-actions { display: none !important; }
   #tfa-lights .nav .wrap { padding-bottom: 0; }
   #tfa-lights .wl-hit { width: 44px; height: 44px; }
+  #tfa-lights .wl-stage { height: 332px; }
 }
 @media (max-width: 979px) {
   #tfa-lights .wl-band { padding-bottom: 200px; }
-  #tfa-lights .wl-stage { height: 220px; }
+  #tfa-lights .wl-stage { height: 332px; }
   #tfa-lights .hero.short .hero-inner { padding-top: 8px; padding-bottom: 2px; }
   #tfa-lights .hero h1 { font-size: 24px; margin-bottom: 4px; }
   #tfa-lights .hero p { font-size: 15px; }
@@ -357,7 +359,7 @@ html, body { background: #0b0e13; }
         </div>
         <div class="wl-toolbar">
           <p class="wl-hint" id="wl-hint">Drag to tilt</p>
-          <button class="wl-reset" id="wl-reset" type="button" hidden>Reset view</button>
+          <button class="wl-reset" id="wl-reset" type="button">Reset view</button>
         </div>
         <div class="wl-side-mobile" id="wl-mobile-slot"></div>
         <div class="wl-library">
