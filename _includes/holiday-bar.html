@@ -21,11 +21,16 @@
 #tfa-holiday .hb-set{display:flex;align-items:center;flex:none;padding-right:160px}
 #tfa-holiday .hb-scene{display:block;height:40px;width:auto;flex:none;overflow:visible}
 #tfa-holiday .hb-gap{display:block;width:44px;height:1px;flex:none}
-#tfa-holiday .hb-msg{white-space:nowrap;font-size:16px;font-weight:600;letter-spacing:.02em;color:#fff8e7;
+#tfa-holiday .hb-msg{display:inline-flex;align-items:center;white-space:nowrap;font-size:16px;font-weight:600;letter-spacing:.02em;color:#fff8e7;
   text-shadow:0 1px 2px rgba(0,0,0,.45)}
 #tfa-holiday .hb-msg b,#tfa-holiday .hb-static b{color:#f1d27a;font-weight:700}
-#tfa-holiday .hb-deal{color:#f1d27a}
-#tfa-holiday .hb-count,#tfa-holiday .hb-ends{font-variant-numeric:tabular-nums;letter-spacing:.03em;white-space:nowrap}
+#tfa-holiday .hb-deal{display:inline-flex;align-items:center;color:#f1d27a}
+#tfa-holiday .hb-meta{display:inline-flex;align-items:center}
+#tfa-holiday .hb-ends{white-space:nowrap}
+#tfa-holiday .hb-count{display:inline-flex;align-items:center;justify-content:center;flex:none;
+  min-width:9.6em;margin-left:.45em;padding:2px 8px;border:1.5px solid #e8c45a;border-radius:4px;
+  background:#0c180b;color:#f1d27a;font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:.04em;
+  line-height:1.15;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(241,210,122,.22)}
 #tfa-holiday .hb-sep{padding:0 .5em;color:#e8c45a;font-weight:700}
 #tfa-holiday.deal-over .hb-deal,#tfa-holiday.deal-over .hb-sep-deal{display:none}
 #tfa-holiday .hb-leg{transform-box:fill-box;transform-origin:50% 0%;animation:hb-leg .42s ease-in-out infinite alternate}
@@ -45,6 +50,7 @@
   #tfa-holiday .hb-gap{width:28px}
   #tfa-holiday .hb-msg{font-size:14px}
   #tfa-holiday .hb-sep{padding:0 .4em}
+  #tfa-holiday .hb-count{min-width:9.2em;margin-left:.35em;padding:1px 6px;font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){
   #tfa-holiday .hb-track,#tfa-holiday .hb-snow{display:none}
@@ -53,6 +59,8 @@
   #tfa-holiday .hb-static svg{flex:none;color:#e8c45a}
   #tfa-holiday .hb-static b{color:#f1d27a}
   #tfa-holiday.deal-on .hb-static .hb-copy{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15}
+  #tfa-holiday.deal-on .hb-static .hb-deal{display:inline-flex;align-items:center;justify-content:center}
+  #tfa-holiday.deal-on .hb-static .hb-count{font-size:13px;padding:1px 7px}
 }
 @media (prefers-reduced-motion:reduce) and (max-width:767px){
   #tfa-holiday .hb-static{font-size:12.5px;gap:6px;padding:0 8px;line-height:1.15}
@@ -60,7 +68,8 @@
   #tfa-holiday.deal-on .hb-static .hb-greet{display:none}
   #tfa-holiday.deal-on .hb-static .hb-deal{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;line-height:1.15}
   #tfa-holiday.deal-on .hb-static .hb-deal .hb-sep-offer{display:none}
-  #tfa-holiday.deal-on .hb-static .hb-meta{display:block;white-space:nowrap}
+  #tfa-holiday.deal-on .hb-static .hb-meta{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+  #tfa-holiday.deal-on .hb-static .hb-count{font-size:11px;min-width:9em;padding:1px 6px}
 }
 </style>
 <div id="tfa-holiday" class="deal-on" role="button" tabindex="0" aria-pressed="false" aria-label="Holiday message from TrueFix Auto. Press Enter or Space to pause or resume the animation.">
@@ -251,7 +260,7 @@
         <path d="M16 33 L80 33" stroke="#e8c45a" stroke-width="1"/>
         <path d="M30 25 L60 25" stroke="#8e141b" stroke-width="1"/>
       </g>
-    </svg><span class="hb-gap"></span><span class="hb-msg"><span class="hb-deal"><b>Christmas Deal: $15 off your next oil change</b><span class="hb-sep hb-sep-offer" aria-hidden="true">·</span><span class="hb-meta"><span class="hb-ends">Ends Dec 26 at 5 PM</span><span class="hb-sep" aria-hidden="true">·</span><span class="hb-count"></span></span></span><span class="hb-sep hb-sep-deal" aria-hidden="true">·</span><span class="hb-greet"><b>Merry Christmas from TrueFix Auto!</b> May your holidays be filled with love, joy, and God's blessings.</span></span></div><div class="hb-set"><svg class="hb-scene" viewBox="0 0 434 44" width="394" height="40" aria-hidden="true" focusable="false">
+    </svg><span class="hb-gap"></span><span class="hb-msg"><span class="hb-deal"><b>Christmas Deal: 50% off your next oil change</b><span class="hb-sep hb-sep-offer" aria-hidden="true">·</span><span class="hb-meta"><span class="hb-ends">Ends Dec 26 at 5 PM</span><span class="hb-count"></span></span></span><span class="hb-sep hb-sep-deal" aria-hidden="true">·</span><span class="hb-greet"><b>Merry Christmas from TrueFix Auto!</b> May your holidays be filled with love, joy, and God's blessings.</span></span></div><div class="hb-set"><svg class="hb-scene" viewBox="0 0 434 44" width="394" height="40" aria-hidden="true" focusable="false">
       <defs>
       </defs>
       <!-- reins from lead reindeer back to sleigh -->
@@ -415,11 +424,11 @@
         <path d="M16 33 L80 33" stroke="#e8c45a" stroke-width="1"/>
         <path d="M30 25 L60 25" stroke="#8e141b" stroke-width="1"/>
       </g>
-    </svg><span class="hb-gap"></span><span class="hb-msg"><span class="hb-deal"><b>Christmas Deal: $15 off your next oil change</b><span class="hb-sep hb-sep-offer" aria-hidden="true">·</span><span class="hb-meta"><span class="hb-ends">Ends Dec 26 at 5 PM</span><span class="hb-sep" aria-hidden="true">·</span><span class="hb-count"></span></span></span><span class="hb-sep hb-sep-deal" aria-hidden="true">·</span><span class="hb-greet"><b>Merry Christmas from TrueFix Auto!</b> May your holidays be filled with love, joy, and God's blessings.</span></span></div>
+    </svg><span class="hb-gap"></span><span class="hb-msg"><span class="hb-deal"><b>Christmas Deal: 50% off your next oil change</b><span class="hb-sep hb-sep-offer" aria-hidden="true">·</span><span class="hb-meta"><span class="hb-ends">Ends Dec 26 at 5 PM</span><span class="hb-count"></span></span></span><span class="hb-sep hb-sep-deal" aria-hidden="true">·</span><span class="hb-greet"><b>Merry Christmas from TrueFix Auto!</b> May your holidays be filled with love, joy, and God's blessings.</span></span></div>
   </div>
   <div class="hb-static" aria-hidden="true">
     <svg width="14" height="14" viewBox="0 0 24 24"><use href="#hb-flake"/></svg>
-    <span class="hb-copy"><span class="hb-deal"><b>Christmas Deal: $15 off your next oil change</b><span class="hb-sep hb-sep-offer" aria-hidden="true">·</span><span class="hb-meta"><span class="hb-ends">Ends Dec 26 at 5 PM</span><span class="hb-sep" aria-hidden="true">·</span><span class="hb-count"></span></span></span><span class="hb-greet"><b>Merry Christmas from TrueFix Auto!</b> May your holidays be filled with love, joy, and God's blessings.</span></span>
+    <span class="hb-copy"><span class="hb-deal"><b>Christmas Deal: 50% off your next oil change</b><span class="hb-sep hb-sep-offer" aria-hidden="true">·</span><span class="hb-meta"><span class="hb-ends">Ends Dec 26 at 5 PM</span><span class="hb-count"></span></span></span><span class="hb-greet"><b>Merry Christmas from TrueFix Auto!</b> May your holidays be filled with love, joy, and God's blessings.</span></span>
     <svg width="14" height="14" viewBox="0 0 24 24"><use href="#hb-flake"/></svg>
   </div>
   <span class="hb-sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Merry Christmas from TrueFix Auto! May your holidays be filled with love, joy, and God's blessings.</span>
@@ -437,11 +446,12 @@
   function pad(n){return (n<10?'0':'')+n;}
   function remainText(ms){
     if(ms<0)ms=0;
-    var totalMin=Math.floor(ms/60000);
-    var days=Math.floor(totalMin/1440);
-    var hours=Math.floor((totalMin%1440)/60);
-    var mins=totalMin%60;
-    return days+'d '+pad(hours)+'h '+pad(mins)+'m';
+    var totalSec=Math.floor(ms/1000);
+    var days=Math.floor(totalSec/86400);
+    var hours=Math.floor((totalSec%86400)/3600);
+    var mins=Math.floor((totalSec%3600)/60);
+    var secs=totalSec%60;
+    return days+'d '+pad(hours)+'h '+pad(mins)+'m '+pad(secs)+'s';
   }
   function hideBar(){if(bar.parentNode)bar.parentNode.removeChild(bar);}
   function applyDeal(){
@@ -455,7 +465,7 @@
       var left=remainText(DEAL_ENDS-now);
       var counts=bar.querySelectorAll('.hb-count');
       for(var i=0;i<counts.length;i++)counts[i].textContent=left;
-      if(sr)sr.textContent='Christmas Deal: $15 off your next oil change. Ends Dec 26 at 5 PM. '+left+' remaining. '+GREETING;
+      if(sr)sr.textContent='Christmas Deal: 50% off your next oil change. Ends Dec 26 at 5 PM. '+left+' remaining. '+GREETING;
     }else if(sr){
       sr.textContent=GREETING;
     }
