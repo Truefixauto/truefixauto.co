@@ -95,7 +95,7 @@
 <style>
 .tfa-drive {
   position: fixed;
-  left: 8px;
+  left: 16px;
   bottom: 16px;
   z-index: 880;
   font-family: "Barlow", "Barlow Fallback", sans-serif;
@@ -151,11 +151,11 @@
 }
 .tfa-drive-tip {
   position: absolute;
-  left: calc(100% + 10px);
-  bottom: 10px;
+  left: 0;
+  bottom: calc(100% + 8px);
   z-index: 4;
   width: max-content;
-  max-width: min(220px, calc(100vw - 84px));
+  max-width: min(220px, calc(100vw - 32px));
   padding: 7px 10px;
   border-radius: 10px;
   background: #121a22;
@@ -447,12 +447,12 @@
   border: 0;
 }
 @media (max-width: 640px) {
-  .tfa-drive { left: 8px; }
+  .tfa-drive { left: 16px; }
   .tfa-drive-launch { width: 48px; height: 48px; padding: 3px 2px; }
   .tfa-drive-icon,
   .tfa-drive-icon img { width: 42px; }
   .tfa-drive-q { top: 2px; right: 4px; font-size: 10px; }
-  .tfa-drive-tip { font-size: 12px; width: max-content; max-width: min(210px, calc(100vw - 76px)); white-space: nowrap; }
+  .tfa-drive-tip { font-size: 12px; left: 0; width: max-content; max-width: min(210px, calc(100vw - 32px)); white-space: nowrap; }
   .tfa-drive-title { font-size: 22px; }
   .tfa-drive-prompt { font-size: 13px; }
   .tfa-drive-canvas { padding: 44px 8px 48px; }
@@ -519,7 +519,7 @@
     var bottom = barBox ? Math.ceil(barBox.height) + 12 : 16;
     var nav = document.querySelector('.nav');
     var navFloor = nav ? nav.getBoundingClientRect().bottom + 8 : 8;
-    root.style.left = '8px';
+    root.style.left = '16px';
     root.style.bottom = bottom + 'px';
     var guard = 4;
     for (var n = 0; n < 18; n++) {

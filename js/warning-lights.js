@@ -922,9 +922,11 @@ async function startScene() {
     clusterBox.getSize(size);
     const vFov = THREE.MathUtils.degToRad(camera.fov);
     const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
-    const distH = (size.x * (compact ? 0.40 : 0.54)) / Math.tan(hFov / 2);
-    const distV = (size.y * (compact ? 0.46 : 0.56)) / Math.tan(vFov / 2);
-    return Math.max(distH, distV) + (compact ? 0.06 : 0.16);
+    const padX = compact ? 1.12 : 1.08;
+    const padY = compact ? 1.14 : 1.12;
+    const distH = (size.x * 0.5 * padX) / Math.tan(hFov / 2);
+    const distV = (size.y * 0.5 * padY) / Math.tan(vFov / 2);
+    return Math.max(distH, distV) + (compact ? 0.22 : 0.16);
   }
 
   function resize() {
@@ -961,9 +963,17 @@ async function startScene() {
     const world = new THREE.Vector3();
     node.group.getWorldPosition(world);
     const compact = stage.clientWidth < 720;
-    const dist = fitDistance(compact) * 0.98;
+    if (compact) {
+      targetPos.copy(defaultView.pos);
+      targetLook.copy(defaultView.look);
+      targetRotX = defaultView.rotX;
+      targetRotY = defaultView.rotY;
+      if (animate) animating = true;
+      return;
+    }
+    const dist = fitDistance(false) * 0.98;
     targetLook.set(world.x * 0.18, 0.04, 0);
-    targetPos.set(world.x * 0.12, compact ? 0.16 : 0.22, dist);
+    targetPos.set(world.x * 0.12, 0.22, dist);
     targetRotX = 0.04;
     targetRotY = THREE.MathUtils.clamp(-world.x * 0.03, -0.08, 0.08);
     if (animate) animating = true;
