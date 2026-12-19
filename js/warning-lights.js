@@ -206,11 +206,18 @@ function viewFor(id, mode) {
 
 function lightUrl(id, mode) {
   const url = new URL(window.location.href);
-  if (id) url.searchParams.set("light", id);
-  else url.searchParams.delete("light");
-  const pack = MODES[id];
-  if (id && pack && mode && mode !== pack.fallback) url.searchParams.set("mode", mode);
-  else url.searchParams.delete("mode");
+  if (id === "cel" && mode === "flashing") {
+    url.searchParams.set("light", "check-engine-flashing");
+    url.searchParams.delete("mode");
+  } else if (id) {
+    url.searchParams.set("light", id);
+    const pack = MODES[id];
+    if (pack && mode && mode !== pack.fallback) url.searchParams.set("mode", mode);
+    else url.searchParams.delete("mode");
+  } else {
+    url.searchParams.delete("light");
+    url.searchParams.delete("mode");
+  }
   return url.pathname + url.search + url.hash;
 }
 
@@ -335,7 +342,7 @@ function selectLight(id, mode, source) {
   const pack = MODES[resolved];
   const nextMode = pack ? (mode || pack.fallback) : "";
   showCopy(resolved, nextMode);
-  const useSheet = source === "card" || source === "match";
+  const useSheet = source === "card" || source === "match" || (source === "mode" && sheetOpen);
   placePanel(useSheet);
   if (sceneApi) sceneApi.highlight(resolved, nextMode);
   if (isCompact() && result && !useSheet) {
