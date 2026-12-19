@@ -14,7 +14,8 @@
 #tfa-holiday .hb-snow{position:absolute;inset:0;pointer-events:none;opacity:.55}
 #tfa-holiday .hb-snow svg{position:absolute;top:50%;transform:translateY(-50%);color:#e8c45a}
 #tfa-holiday .hb-track{position:absolute;top:0;left:0;height:100%;display:flex;align-items:center;
-  width:max-content;will-change:transform;contain:layout style paint;animation:hb-scroll 24s linear infinite}
+  width:max-content;will-change:transform;contain:layout style paint;animation:hb-scroll 32s linear infinite;
+  transform:translate3d(0,0,0);backface-visibility:hidden;-webkit-backface-visibility:hidden}
 #tfa-holiday.is-paused .hb-track,#tfa-holiday.is-paused .hb-leg,#tfa-holiday.is-paused .hb-bob,#tfa-holiday.is-paused .hb-nose{animation-play-state:paused}
 @media (hover:hover){#tfa-holiday:hover .hb-track,#tfa-holiday:hover .hb-leg,#tfa-holiday:hover .hb-bob,#tfa-holiday:hover .hb-nose{animation-play-state:paused}}
 #tfa-holiday:focus-visible{outline:3px solid #f1d27a;outline-offset:-3px}
@@ -44,7 +45,7 @@
 @keyframes hb-glow{from{opacity:.75}to{opacity:1}}
 @media (max-width:767px){
   #tfa-holiday{height:40px}
-  #tfa-holiday .hb-track{animation-duration:18s}
+  #tfa-holiday .hb-track{animation-duration:26s}
   #tfa-holiday .hb-scene{height:32px}
   #tfa-holiday .hb-set{padding-right:90px}
   #tfa-holiday .hb-gap{width:28px}
@@ -52,8 +53,12 @@
   #tfa-holiday .hb-sep{padding:0 .4em}
   #tfa-holiday .hb-count{min-width:9.2em;margin-left:.35em;padding:1px 6px;font-size:12px}
 }
+@media (max-width:767px), (hover:none) and (pointer:coarse){
+  #tfa-holiday .hb-leg,#tfa-holiday .hb-bob,#tfa-holiday .hb-nose{animation:none}
+}
 @media (prefers-reduced-motion:reduce){
   #tfa-holiday .hb-track,#tfa-holiday .hb-snow{display:none}
+  #tfa-holiday .hb-leg,#tfa-holiday .hb-bob,#tfa-holiday .hb-nose{animation:none}
   #tfa-holiday .hb-static{display:flex;align-items:center;justify-content:center;gap:10px;height:100%;
     padding:0 14px;text-align:center;font-size:15px;font-weight:600;color:#fff8e7}
   #tfa-holiday .hb-static svg{flex:none;color:#e8c45a}
@@ -455,10 +460,10 @@
     var days=Math.floor(totalSec/86400);
     var hours=Math.floor((totalSec%86400)/3600);
     var mins=Math.floor((totalSec%3600)/60);
-    var secs=totalSec%60;
-    return days+'d '+pad(hours)+'h '+pad(mins)+'m '+pad(secs)+'s';
+    return days+'d '+pad(hours)+'h '+pad(mins)+'m';
   }
   function hideBar(){if(bar.parentNode)bar.parentNode.removeChild(bar);}
+  function setText(el,next){if(el&&el.textContent!==next)el.textContent=next;}
   function applyDeal(){
     var now=nowMs();
     if(now>=HIDE_AT){hideBar();return;}
@@ -469,15 +474,15 @@
     if(active){
       var left=remainText(DEAL_ENDS-now);
       var counts=bar.querySelectorAll('.hb-count');
-      for(var i=0;i<counts.length;i++)counts[i].textContent=left;
-      if(sr)sr.textContent='Christmas Deal: 50% off your next oil change or alignment. Ends Dec 26 at 5 PM. '+left+' remaining. '+GREETING;
-    }else if(sr){
-      sr.textContent=GREETING;
+      for(var i=0;i<counts.length;i++)setText(counts[i],left);
+      setText(sr,'Christmas Deal: 50% off your next oil change or alignment. Ends Dec 26 at 5 PM. '+left+' remaining. '+GREETING);
+    }else{
+      setText(sr,GREETING);
     }
   }
   if(nowMs()>=HIDE_AT){hideBar();return;}
   applyDeal();
-  setInterval(applyDeal,1000);
+  setInterval(applyDeal,30000);
   var paused=false;
   function toggle(){paused=!paused;bar.classList.toggle('is-paused',paused);bar.setAttribute('aria-pressed',paused?'true':'false');}
   bar.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'||e.code==='Space'){e.preventDefault();toggle();}});
