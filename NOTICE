@@ -3,14 +3,16 @@ All Rights Reserved
 
 Copyright (c) 2026 TrueFix Auto. All rights reserved.
 
-This notice covers the entire truefixauto.co repository, including the
-website source code, assets, photos, graphics, 3D models, tools, and copy.
+This notice covers the truefixauto.co repository, including the website
+source code, original assets, original photos, original graphics, 3D models,
+tools, and copy, except for the third-party materials listed below.
 
-All rights in this repository and in the truefixauto.co website and its
-content are reserved exclusively to TrueFix Auto. No license is granted to
-copy, reproduce, republish, redistribute, scrape, mirror, download, modify,
-train AI models on, or otherwise use any part of this repository or the
-truefixauto.co website, except with prior written permission from TrueFix Auto.
+All rights in TrueFix Auto original material in this repository and on the
+truefixauto.co website are reserved exclusively to TrueFix Auto. No license
+is granted to copy, reproduce, republish, redistribute, scrape, mirror,
+download, modify, train AI models on, or otherwise use any part of this
+repository or the truefixauto.co website, except with prior written
+permission from TrueFix Auto.
 
 Unauthorized use is strictly prohibited and will be enforced to the fullest
 extent of the law.
@@ -18,5 +20,37 @@ extent of the law.
 Third-party vendor files remain under their own licenses. In particular,
 js/vendor/THREE-LICENSE.txt and the related three.js files remain under the
 MIT License of the three.js authors, as stated in that file.
+
+Wikimedia Commons photographs used on the vehicle and diesel pages remain
+under their Creative Commons licenses. TrueFix Auto does not claim those
+photographs as all-rights-reserved works. The files were resized and
+converted to WebP. Each diesel page shows the author, source, and license.
+
+Diesel truck photographs:
+- img/makes/chevy-diesel.webp
+  Chevrolet Silverado 2500 HD Duramax. Photo: Kevauto.
+  Source: https://commons.wikimedia.org/wiki/File:2020_Chevrolet_Silverado_2500_LTZ_Z71,_front_2.11.20.jpg
+  License: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+  Changes: resized and converted to WebP.
+- img/makes/dodge-diesel.webp
+  Dodge Ram 3500 Cummins. Photo: HJUdall.
+  Source: https://commons.wikimedia.org/wiki/File:09_Dodge_Ram_3500_SLT.jpg
+  License: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+  Changes: resized and converted to WebP.
+- img/makes/ford-diesel.webp
+  Ford F-250 Super Duty Power Stroke. Photo: Alexander-93.
+  Source: https://commons.wikimedia.org/wiki/File:Ford_F-250_Super_Duty_(P558)_1X7A7058.jpg
+  License: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+  Changes: resized and converted to WebP.
+- img/makes/gmc-diesel.webp
+  GMC Sierra 2500 HD Duramax. Photo: Kevauto.
+  Source: https://commons.wikimedia.org/wiki/File:2020_GMC_Sierra_2500_Denali_HD,_Duramax_6.6L,_front_2.1.20.jpg
+  License: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+  Changes: resized and converted to WebP.
+- img/makes/ram-diesel.webp
+  Ram 3500 Cummins. Photo: Kevauto.
+  Source: https://commons.wikimedia.org/wiki/File:2019_Ram_3500_Heavy_Duty_Turbo_Diesel_with_Cummins_engine_front_NYIAS_2019.jpg
+  License: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+  Changes: resized and converted to WebP.
 
 Contact: service@truefixauto.co
