@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram of serpentine belt routing around the crankshaft pulley, alternator, A/C compressor, water pump, idler pulley, and spring-loaded belt tensioner" viewBox="0 0 920 700">
+  <rect width="920" height="700" fill="#E8DFC8"/>
+  <text x="460" y="46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#111111">Serpentine belt routing</text>
+  <text x="460" y="74" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#111111">One belt turns the engine accessories</text>
+  <path d="M 351.2 554.2 A 80.0 80.0 0 1 1 433.6 576.4 L 704.7 492.8 A 50.0 50.0 0 1 1 739.8 449.9 L 763.7 205.3 A 54.0 54.0 0 1 1 715.4 146.3 L 474.6 122.2 A 46.0 46.0 0 1 1 467.3 122.1 L 247.6 135.1 A 40.0 40.0 0 1 1 210.4 169.3 L 184.5 348.4 A 46.0 46.0 0 1 1 196.2 386.2 Z" fill="none" stroke="#2E9E44" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="#E8DFC8" stroke="#111111" stroke-width="6">
+    <circle cx="410" cy="500" r="80"/>
+    <circle cx="690" cy="445" r="50"/>
+    <circle cx="710" cy="200" r="54"/>
+    <circle cx="470" cy="168" r="46"/>
+    <circle cx="250" cy="175" r="40"/>
+    <circle cx="230" cy="355" r="46"/>
+  </g>
+  <g fill="#2E9E44">
+    <circle cx="410" cy="500" r="16"/>
+    <circle cx="690" cy="445" r="12"/>
+    <circle cx="710" cy="200" r="12"/>
+    <circle cx="470" cy="168" r="11"/>
+    <circle cx="250" cy="175" r="10"/>
+    <circle cx="230" cy="355" r="11"/>
+  </g>
+  <path d="M176 332 q-16 12 0 24 q16 12 0 24" fill="none" stroke="#2E9E44" stroke-width="5" stroke-linecap="round"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#111111">
+    <text x="410" y="620" text-anchor="middle">Crankshaft pulley</text>
+    <text x="756" y="452" text-anchor="start">A/C compressor</text>
+    <text x="778" y="206" text-anchor="start">Alternator</text>
+    <text x="470" y="108" text-anchor="middle">Water pump</text>
+    <text x="250" y="118" text-anchor="middle">Idler pulley</text>
+    <text x="230" y="430" text-anchor="middle">Belt tensioner</text>
+  </g>
+  <text x="230" y="454" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#111111">Spring-loaded</text>
+  <g stroke="#111111" stroke-width="2">
+    <line x1="410" y1="580" x2="410" y2="600"/>
+    <line x1="740" y1="445" x2="750" y2="445"/>
+    <line x1="764" y1="200" x2="772" y2="200"/>
+    <line x1="470" y1="122" x2="470" y2="136"/>
+    <line x1="250" y1="135" x2="250" y2="148"/>
+    <line x1="230" y1="401" x2="230" y2="412"/>
+  </g>
+</svg>
