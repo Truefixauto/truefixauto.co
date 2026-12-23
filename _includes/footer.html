@@ -87,7 +87,7 @@
             <p class="tfa-code-value"></p>
             <p class="tfa-code-fine"></p>
           </div>
-          <button type="button" class="tfa-cel-book">Schedule Service</button>
+          <button type="button" class="tfa-cel-book">{% if include.lang == "es" %}Agendar servicio{% else %}Schedule Service{% endif %}</button>
           </div>
         </div>
         <button type="button" class="tfa-cel-btn" aria-label="Car battery" aria-pressed="false">
@@ -114,7 +114,7 @@
       <p class="tfa-code-fine"></p>
     </div>
     <div class="tfa-insider-acts">
-      <button type="button" class="btn btn-book tfa-insider-book">Schedule Service</button>
+      <button type="button" class="btn btn-book tfa-insider-book">{% if include.lang == "es" %}Agendar servicio{% else %}Schedule Service{% endif %}</button>
       <button type="button" class="tfa-insider-back">Back to site</button>
     </div>
   </div>
