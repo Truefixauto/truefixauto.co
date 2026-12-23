@@ -793,6 +793,21 @@ p.about-closer,
   z-index: 0;
   pointer-events: none;
 }
+.path-road { overflow: visible; }
+.path-road-mobile { display: none; }
+.path-car {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 42px;
+  height: 21px;
+  margin: -10.5px 0 0 -21px;
+  z-index: 2;
+  pointer-events: none;
+}
+.path-car svg { display: block; }
+.path-car .path-car-side { display: block; width: 42px; height: 21px; }
+.path-car .path-car-top { display: none; }
 .path-step { position: relative; z-index: 1; text-align: center; padding: 0 10px; }
 .path-step:nth-child(even) { margin-top: 156px; }
 .path-node { width: 84px; height: 84px; margin: 0 auto 12px; position: relative; }
@@ -1273,14 +1288,30 @@ p.about-closer,
     padding: 0 0 0 8px;
   }
   .path-line { display: none; }
-  .path::before {
-    content: "";
+  .path::before, .path::after { display: none; }
+  .path-road-mobile {
+    display: block;
     position: absolute;
-    left: 49px;
-    top: 42px;
-    bottom: 42px;
-    border-left: 2px dashed var(--green-btn);
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: visible;
   }
+  .path-car {
+    display: block;
+    left: 0;
+    top: 0;
+    width: 30px;
+    height: 15px;
+    margin: -7.5px 0 0 -15px;
+    z-index: 2;
+    animation: none;
+  }
+  .path-car .path-car-side { display: block; width: 30px; height: 15px; }
+  .path-car .path-car-top { display: none; }
   .path-step, .path-step:nth-child(even) {
     margin-top: 0;
     text-align: left;
@@ -1296,6 +1327,7 @@ p.about-closer,
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .tile { transition: none; }
+  .path-car { animation: none; }
 }
 
 .g-badge {
