@@ -9,11 +9,11 @@ layout: null
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Recall Checker | TrueFix Auto</title>
-<meta name="description" content="Look up NHTSA safety recalls by VIN or by year, make, and model. TrueFix Auto in Colorado Springs.">
+<meta name="description" content="Check any 17-character VIN against the official NHTSA recall database. Free, no signup. TrueFix Auto in Colorado Springs.">
 <link rel="canonical" href="https://truefixauto.co/recall-checker.html">
 <meta property="og:url" content="https://truefixauto.co/recall-checker.html">
 <meta property="og:title" content="Recall Checker | TrueFix Auto">
-<meta property="og:description" content="Look up NHTSA safety recalls by VIN or by year, make, and model. TrueFix Auto in Colorado Springs.">
+<meta property="og:description" content="Check any 17-character VIN against the official NHTSA recall database. Free, no signup. TrueFix Auto in Colorado Springs.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TrueFix Auto">
 <meta property="og:image" content="https://truefixauto.co/img/shop-exterior.jpg">
@@ -21,7 +21,7 @@ layout: null
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Recall Checker | TrueFix Auto">
-<meta name="twitter:description" content="Look up NHTSA safety recalls by VIN or by year, make, and model. TrueFix Auto in Colorado Springs.">
+<meta name="twitter:description" content="Check any 17-character VIN against the official NHTSA recall database. Free, no signup. TrueFix Auto in Colorado Springs.">
 <meta name="twitter:image" content="https://truefixauto.co/img/shop-exterior.jpg">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -36,217 +36,151 @@ layout: null
 <link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/tools-green-768.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
-<link rel="preload" as="image" href="img/tools-green.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=58">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Recall Checker","url":"https://truefixauto.co/recall-checker.html","description":"Look up NHTSA safety recalls by VIN or by year, make, and model. TrueFix Auto in Colorado Springs.","isPartOf":{"@type":"WebSite","name":"TrueFix Auto","url":"https://truefixauto.co/"},"publisher":{"@id":"https://truefixauto.co/#business"}}</script>
+<link rel="stylesheet" href="css/recall-checker.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Recall Checker","url":"https://truefixauto.co/recall-checker.html","description":"Check any 17-character VIN against the official NHTSA recall database. Free, no signup. TrueFix Auto in Colorado Springs.","isPartOf":{"@type":"WebSite","name":"TrueFix Auto","url":"https://truefixauto.co/"},"publisher":{"@id":"https://truefixauto.co/#business"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"TrueFix Toolbox","item":"https://truefixauto.co/toolbox.html"},{"@type":"ListItem","position":3,"name":"Recall Checker","item":"https://truefixauto.co/recall-checker.html"}]}</script>
-<style>
-#tfa-recall { overflow-x: hidden; }
-#tfa-recall [hidden] { display: none !important; }
-#tfa-recall .hero.short { min-height: 0; }
-#tfa-recall .hero.short .hero-inner { padding: 22px 0 28px; }
-#tfa-recall .hero h1 { margin: 0 0 8px; }
-#tfa-recall .hero p { max-width: 38rem; margin: 0; }
-#tfa-recall .band { padding: 36px 0; }
-#tfa-recall .rc-tool,
-#tfa-recall .rc-results,
-#tfa-recall .rc-cta { min-width: 0; }
-#tfa-recall h2 { font-size: clamp(26px, 4vw, 36px); margin: 0 0 12px; }
-#tfa-recall .rc-tabs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin: 0 0 16px;
-}
-#tfa-recall .rc-tab {
-  min-height: 48px;
-  border: 1px solid #d9cdb6;
-  border-radius: 8px;
-  background: #fff;
-  color: var(--black);
-  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  font-size: 16px;
-  cursor: pointer;
-}
-#tfa-recall .rc-tab[aria-selected="true"] {
-  border-color: #3F7A32;
-  box-shadow: inset 0 -3px 0 #3F7A32;
-  background: #f4f8f1;
-}
-#tfa-recall .rc-card-form,
-#tfa-recall .rc-card,
-#tfa-recall .rc-callout,
-#tfa-recall .rc-cta-card {
-  background: #fff;
-  border: 1px solid #d9cdb6;
-  border-radius: 8px;
-  padding: 16px;
-  min-width: 0;
-}
-#tfa-recall .band.white .rc-card,
-#tfa-recall .band.white .rc-callout { background: var(--cream); }
-#tfa-recall label {
-  display: block;
-  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  margin: 0 0 6px;
-}
-#tfa-recall input,
-#tfa-recall select {
-  width: 100%;
-  max-width: 100%;
-  min-height: 48px;
-  margin: 0 0 12px;
-  padding: 10px 12px;
-  border: 1px solid #cbbfa8;
-  border-radius: 6px;
-  font: inherit;
-  background: #fff;
-  box-sizing: border-box;
-}
-#tfa-recall .rc-ymm {
-  display: grid;
-  gap: 0;
-}
-#tfa-recall .rc-help { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
-#tfa-recall .rc-status { margin: 12px 0 0; }
-#tfa-recall .rc-status.is-error { color: #8a1f1f; }
-#tfa-recall .rc-status.is-load { color: #2F5D26; }
-#tfa-recall .rc-summary {
-  margin: 0 0 14px;
-  padding: 14px 16px;
-  border-radius: 8px;
-  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
-  font-weight: 700;
-  font-size: clamp(22px, 4vw, 30px);
-  line-height: 1.15;
-}
-#tfa-recall .rc-summary.is-hit { background: #f4e4c8; color: #3a2a10; }
-#tfa-recall .rc-summary.is-clear { background: #dcead4; color: #1d3b16; }
-#tfa-recall .rc-list { display: grid; gap: 12px; }
-#tfa-recall .rc-card-top { display: grid; gap: 8px; margin: 0 0 10px; }
-#tfa-recall .rc-badge {
-  display: inline-block;
-  justify-self: start;
-  width: fit-content;
-  max-width: 100%;
-  padding: 4px 8px;
-  border-radius: 999px;
-  background: #3F7A32;
-  color: #fff;
-  font-size: 13px;
-  line-height: 1.3;
-  overflow-wrap: anywhere;
-}
-#tfa-recall .rc-meta { margin: 0; color: var(--muted); font-size: 14px; }
-#tfa-recall .rc-block { margin: 0 0 10px; }
-#tfa-recall .rc-block:last-child { margin-bottom: 0; }
-#tfa-recall .rc-block h3 {
-  margin: 0 0 4px;
-  font-size: 18px;
-  letter-spacing: 0.03em;
-}
-#tfa-recall .rc-block p,
-#tfa-recall .rc-block summary { margin: 0; overflow-wrap: anywhere; }
-#tfa-recall .rc-block details p { margin-top: 8px; }
-#tfa-recall .rc-block summary { cursor: pointer; }
-#tfa-recall .rc-callout { margin-top: 16px; }
-#tfa-recall .rc-callout p { margin: 0 0 10px; }
-#tfa-recall .rc-callout .btns { margin: 0; }
-#tfa-recall .rc-copy-note { margin: 8px 0 0; }
-#tfa-recall .rc-cta-card p { margin: 0 0 12px; }
-#tfa-recall .btn { min-height: 48px; }
-#tfa-recall #rc-results { scroll-margin-top: 96px; }
-@media (min-width: 720px) {
-  #tfa-recall .rc-ymm { grid-template-columns: 120px 1fr 1fr; gap: 12px; }
-  #tfa-recall .rc-ymm .rc-field { min-width: 0; }
-}
-@media (max-width: 640px) {
-  #tfa-recall .band:last-of-type { padding-bottom: 120px; }
-}
-</style>
 </head>
 <body id="tfa-recall">
 <a class="skip" href="#content">Skip to content</a>
 {% if site.holiday_bar %}{% include holiday-bar.html %}{% endif %}
 {% include nav.html prefix="" toggle=true current="|Toolbox|" financing="/#financing" %}
 <main id="content">
-<header class="hero short hero-tools">
-  <div class="hero-inner">
-    <p class="crumbs"><a href="/">Home</a> / <a href="toolbox.html">TrueFix Toolbox</a> / <span>Recall Checker</span></p>
-    <p class="eyebrow">TrueFix Auto Toolbox</p>
-    <h1>Recall Checker</h1>
-    <p>Look up safety recalls by VIN, or by year, make, and model.</p>
-  </div>
-</header>
-<section class="band cream" aria-labelledby="rc-lookup-heading">
-  <div class="wrap narrow rc-tool">
-    <h2 id="rc-lookup-heading">Check a vehicle</h2>
-    <div class="rc-tabs" role="tablist" aria-label="Lookup mode">
-      <button class="rc-tab" type="button" role="tab" id="rc-tab-vin" aria-controls="rc-panel-vin" aria-selected="true">VIN</button>
-      <button class="rc-tab" type="button" role="tab" id="rc-tab-ymm" aria-controls="rc-panel-ymm" aria-selected="false" tabindex="-1">Year / Make / Model</button>
+<section class="rc-hero" aria-labelledby="rc-heading">
+  <div class="rc-hero-inner">
+    <p class="rc-pill"><span class="rc-live-dot" aria-hidden="true"></span>Powered by live NHTSA data · Free · No signup</p>
+    <h1 id="rc-heading">Check your vehicle for recalls</h1>
+    <p class="rc-sub">Check any 17-character VIN against the official NHTSA recall database and get a plain-English safety verdict in seconds. Free, no signup.</p>
+    <div class="rc-decode">
+      <div class="rc-mini" id="rc-mini" aria-live="polite"></div>
+      <div class="rc-tiles" id="rc-tiles" aria-hidden="true">
+        <span class="rc-tile is-wmi">·</span><span class="rc-tile is-wmi">·</span><span class="rc-tile is-wmi">·</span>
+        <span class="rc-tile is-desc">·</span><span class="rc-tile is-desc">·</span><span class="rc-tile is-desc">·</span><span class="rc-tile is-desc">·</span><span class="rc-tile is-desc">·</span>
+        <span class="rc-tile is-check">·</span>
+        <span class="rc-tile is-year">·</span>
+        <span class="rc-tile is-plant">·</span>
+        <span class="rc-tile is-serial">·</span><span class="rc-tile is-serial">·</span><span class="rc-tile is-serial">·</span><span class="rc-tile is-serial">·</span><span class="rc-tile is-serial">·</span><span class="rc-tile is-serial">·</span>
+      </div>
+      <div class="rc-groups" aria-hidden="true">
+        <span class="rc-g-wmi">WMI</span>
+        <span class="rc-g-desc"><span class="rc-long">Vehicle descriptor</span><span class="rc-short">Desc</span></span>
+        <span class="rc-g-check">✓</span>
+        <span class="rc-g-year"><span class="rc-long">Year</span><span class="rc-short">Yr</span></span>
+        <span class="rc-g-plant"><span class="rc-long">Plant</span><span class="rc-short">Pl</span></span>
+        <span class="rc-g-serial">Serial</span>
+      </div>
     </div>
-    <form class="rc-card-form" id="rc-vin-form" novalidate>
-      <div id="rc-panel-vin" role="tabpanel" aria-labelledby="rc-tab-vin">
-        <label for="rc-vin">17-digit VIN</label>
-        <input id="rc-vin" name="vin" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="1HGCM82633A123456">
-        <p class="rc-help">Letters I, O, and Q are not used in a VIN.</p>
-        <button class="btn btn-book" type="submit">Check recalls</button>
+    <form id="rc-vin-form" novalidate>
+      <div class="rc-search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="skip" for="rc-vin" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">17-character VIN</label>
+        <input id="rc-vin" name="vin" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="e.g. 19XFC2F59JE000001">
+        <button class="rc-go" type="submit">Check →</button>
       </div>
     </form>
-    <form class="rc-card-form" id="rc-ymm-form" novalidate hidden>
-      <div id="rc-panel-ymm" role="tabpanel" aria-labelledby="rc-tab-ymm">
-        <div class="rc-ymm">
-          <div class="rc-field">
-            <label for="rc-year">Year</label>
-            <select id="rc-year" name="year" required></select>
-          </div>
-          <div class="rc-field">
-            <label for="rc-make">Make</label>
-            <select id="rc-make" name="make" required></select>
-            <input id="rc-make-fallback" name="makeFallback" type="text" hidden placeholder="Make">
-          </div>
-          <div class="rc-field">
-            <label for="rc-model">Model</label>
-            <select id="rc-model" name="model" required></select>
-            <input id="rc-model-fallback" name="modelFallback" type="text" hidden placeholder="Model">
-          </div>
-        </div>
-        <button class="btn btn-book" type="submit">Check recalls</button>
+    <p class="rc-help">Your VIN lives on the driver-side dashboard, door jamb, or registration card. We don't store it.</p>
+    <button class="rc-toggle" type="button" id="rc-toggle-ymm">No VIN handy? Check by Year, Make &amp; Model →</button>
+    <form class="rc-ymm" id="rc-ymm-form" hidden novalidate>
+      <div>
+        <label for="rc-year">Year</label>
+        <select id="rc-year" name="year"></select>
       </div>
+      <div>
+        <label for="rc-make">Make</label>
+        <select id="rc-make" name="make"></select>
+        <input id="rc-make-fallback" type="text" hidden placeholder="Make">
+      </div>
+      <div>
+        <label for="rc-model">Model</label>
+        <select id="rc-model" name="model"></select>
+        <input id="rc-model-fallback" type="text" hidden placeholder="Model">
+      </div>
+      <button class="rc-go" type="submit">Check →</button>
     </form>
+    <ul class="rc-trust">
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg>Official NHTSA data</li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 19c1.5-3 4-4.5 7-4.5S17.5 16 19 19"/></svg>No tracking, no signup</li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h4l2-6 4 12 2-6h4"/></svg>Live results</li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.2 6.6H21l-5.4 4 2.1 6.4L12 16.8 6.3 20l2.1-6.4L3 9.6h6.8z"/></svg>Severity-scored verdicts</li>
+    </ul>
     <p class="rc-status" id="rc-status" hidden aria-live="polite"></p>
   </div>
 </section>
-<section class="band white" id="rc-results" hidden aria-labelledby="rc-results-heading">
-  <div class="wrap narrow rc-results">
-    <h2 id="rc-results-heading">Recall results</h2>
-    <p class="rc-summary" id="rc-summary"></p>
-    <div class="rc-list" id="rc-list"></div>
-    <div class="rc-callout" id="rc-vin-callout" hidden>
-      <p>NHTSA can confirm whether this exact VIN already had the free dealer repair.</p>
-      <div class="btns">
-        <a class="btn btn-book" href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener">Check VIN status on NHTSA</a>
-        <button class="btn btn-call" type="button" id="rc-copy-vin" hidden>Copy VIN</button>
+<section class="rc-section" id="rc-results" hidden aria-labelledby="rc-verdict-title">
+  <div class="rc-wrap">
+    <article class="rc-verdict" id="rc-verdict">
+      <div class="rc-verdict-main">
+        <div class="rc-verdict-copy">
+          <svg class="rc-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg>
+          <div>
+            <p class="rc-eyebrow">Safety verdict</p>
+            <h2 id="rc-verdict-title">ALL CLEAR</h2>
+            <p id="rc-verdict-sub">No safety recalls found in the NHTSA database.</p>
+          </div>
+        </div>
+        <div class="rc-gauge" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="42" fill="none" stroke="#e5e7eb" stroke-width="8"/>
+            <circle id="rc-gauge-arc" cx="50" cy="50" r="42" fill="none" stroke="#16a34a" stroke-width="8" stroke-linecap="round" transform="rotate(-90 50 50)"/>
+            <text id="rc-gauge-num" x="50" y="48" text-anchor="middle" font-size="22" font-weight="800" fill="#111827">0</text>
+            <text id="rc-gauge-label" x="50" y="64" text-anchor="middle" font-size="7" font-weight="700" fill="#6b7280">ALL CLEAR</text>
+          </svg>
+        </div>
+      </div>
+      <div class="rc-verdict-foot">
+        <div class="rc-car">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#44822e" stroke-width="1.8" aria-hidden="true"><path d="M4 13l2-5h12l2 5"/><path d="M3 13h18v5H3z"/><circle cx="7" cy="18" r="1.4"/><circle cx="17" cy="18" r="1.4"/></svg>
+          <div>
+            <strong id="rc-vehicle-name">Vehicle</strong>
+            <code id="rc-vehicle-vin" hidden></code>
+          </div>
+        </div>
+        <a class="rc-pill-btn" href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener">Verify exact VIN on NHTSA.gov ↗</a>
+        <button class="rc-copy" type="button" id="rc-copy-vin" hidden>Copy VIN</button>
       </div>
       <p class="rc-copy-note" id="rc-copy-note" hidden></p>
+    </article>
+    <details class="rc-decode-acc" id="rc-decode-acc" hidden>
+      <summary id="rc-decode-summary">Full VIN decode</summary>
+      <div class="rc-spec-grid" id="rc-spec-grid"></div>
+    </details>
+    <div class="rc-list" id="rc-list"></div>
+  </div>
+</section>
+<section class="rc-section rc-how" aria-labelledby="rc-how-heading">
+  <div class="rc-wrap">
+    <h2 id="rc-how-heading">How it works</h2>
+    <div class="rc-how-grid">
+      <article class="rc-how-card">
+        <span>01</span>
+        <h3>Paste your VIN</h3>
+        <p>17 characters from the windshield, door jamb, or registration. We decode it live as you type.</p>
+      </article>
+      <article class="rc-how-card">
+        <span>02</span>
+        <h3>We run NHTSA</h3>
+        <p>We query the official recall API and score each campaign for fire, crash, and stall risk.</p>
+      </article>
+      <article class="rc-how-card">
+        <span>03</span>
+        <h3>See the verdict</h3>
+        <p>A one-screen safety card tells you if the car is clear, should be watched, or needs action now.</p>
+      </article>
     </div>
   </div>
 </section>
-<section class="band cream" aria-labelledby="rc-cta-heading">
-  <div class="wrap narrow rc-cta">
-    <div class="rc-cta-card">
-      <h2 id="rc-cta-heading">Need a hand with the car?</h2>
-      <p>Factory safety recall repairs are free at a franchised dealer. TrueFix Auto in Colorado Springs is here for safety inspections, warning lights, or any other repairs.</p>
+<section class="rc-section rc-next" aria-labelledby="rc-next-heading">
+  <div class="rc-wrap">
+    <div class="rc-next-card">
+      <h2 id="rc-next-heading">What's next?</h2>
+      <ol>
+        <li>Factory recall repairs are 100% free at any franchised dealer.</li>
+        <li>Confirm your exact VIN's open or completed status on <a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener">nhtsa.gov/recalls</a>.</li>
+        <li>Need a safety inspection, warning light check, or non-recall repair in Colorado Springs? TrueFix Auto has your back.</li>
+      </ol>
       <div class="btns">
         <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
-        <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call Now {{ site.data.business.phone_display }}</a>
+        <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call {{ site.data.business.phone_display }}</a>
       </div>
     </div>
   </div>
