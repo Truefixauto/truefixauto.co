@@ -30,6 +30,8 @@ The earlier "one black band per page" rule does not apply.
 
 Logo green is not used for small text on cream. Links and eyebrows use green deep.
 
+`img/logo-transparent-v2.png` and `img/logo.png` stay 1210 by 664 RGBA. Image optimization skips both files. Do not resize them or convert them to a palette PNG.
+
 ## Type
 
 - Headlines: Barlow Condensed 700 and 800, uppercase, `clamp()` sizes.
