@@ -101,9 +101,10 @@ layout: null
 #glovebox .glovebox-cta { display: flex; justify-content: center; }
 @media (max-width: 700px) {
   #glovebox .glovebox-card { padding: 10px 10px 14px; border-radius: 22px; }
-  #glovebox { padding-bottom: 200px; }
+  #glovebox { padding-bottom: 220px; }
   #glovebox h2 { margin-bottom: 4px; }
   #glovebox p { margin-bottom: 8px; }
+  #glovebox .glovebox-cta { padding: 0 58px 96px; }
   #glovebox .tb-tools {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -121,7 +122,13 @@ layout: null
     line-height: 1.1;
     text-align: center;
   }
-  #glovebox .btn-book { width: 100%; }
+  #glovebox .btn-book {
+    width: 100%;
+    padding-left: 10px;
+    padding-right: 10px;
+    font-size: 16px;
+    letter-spacing: 0.03em;
+  }
 }
 #financing-partners { margin-top: 28px; }
 #tfa-home #financing .finance-panel {
@@ -326,9 +333,9 @@ layout: null
     <div class="glovebox-card">
       <span class="eyebrow">DASHBOARD LIGHT ON?</span>
       <h2>TRUEFIX AUTO TOOLBOX</h2>
-      <p>Tap any glowing light below to see what it means and whether it is safe to drive.</p>
+      <p>Tap a tool on the chest to check warning lights, maintenance schedules, and more.</p>
       <div class="tb-stage-card">
-        <a class="tb-stage" id="tb-stage" href="/toolbox.html" aria-label="Open TrueFix Toolbox">
+        <a class="tb-stage" id="tb-stage" href="/toolbox.html" aria-label="Open TrueFix Auto Toolbox">
           <picture>
             <source srcset="img/truefix-toolbox-768.webp 768w, img/truefix-toolbox.webp 1152w" sizes="(max-width: 768px) calc(100vw - 48px), min(1100px, calc(100vw - 80px))" type="image/webp">
             <img src="img/truefix-toolbox.jpg" srcset="img/truefix-toolbox-768.jpg 768w, img/truefix-toolbox.jpg 1152w" sizes="(max-width: 768px) calc(100vw - 48px), min(1100px, calc(100vw - 80px))" width="1152" height="864" alt="TrueFix Auto green rolling tool chest with tools on the open hutch" loading="lazy" decoding="async">
@@ -347,7 +354,7 @@ layout: null
         </ul>
       </nav>
       <div class="glovebox-cta">
-        <a class="btn btn-book" href="/toolbox.html">OPEN TRUEFIX TOOLBOX</a>
+        <a class="btn btn-book" href="/toolbox.html">OPEN TRUEFIX AUTO TOOLBOX</a>
       </div>
     </div>
   </div>
