@@ -78,14 +78,14 @@ html, body { background: #0b0e13; }
 #tfa-toolbox .tb-note a { color: #609848; }
 #tfa-toolbox :focus-visible { outline: 3px solid #609848; outline-offset: 3px; }
 @media (max-width: 767px) {
-  #tfa-toolbox .tb-band { padding-bottom: 240px; }
+  #tfa-toolbox .tb-band { padding-bottom: 72px; }
   #tfa-toolbox .tb-tools {
     display: grid;
     grid-template-columns: 1fr 1fr;
     justify-content: stretch;
     gap: 8px;
     padding: 0 2px 12px;
-    margin: 16px auto 160px;
+    margin: 16px auto 16px;
     max-width: 100%;
   }
   #tfa-toolbox .tb-tools a {
@@ -97,6 +97,10 @@ html, body { background: #0b0e13; }
     text-align: center;
     gap: 4px;
   }
+}
+@media (max-width: 768px) {
+  #tfa-toolbox .tb-band { padding-bottom: 72px; }
+  #tfa-toolbox .tb-tools { margin-bottom: 16px; }
 }
 </style>
 </head>

@@ -184,14 +184,21 @@
   100% { transform: scale(1.85); opacity: 0; }
 }
 @media (max-width: 700px) {
-  .tb-beacon {
-    width: 8px;
-    height: 8px;
-    margin: -4px 0 0 -4px;
-  }
   .tb-tip { font-size: 11px; padding: 2px 6px; }
   .tb-tools a.tb-live::before { width: 7px; height: 7px; }
   .tb-tools a.tb-soon::after { font-size: 9px; }
+}
+@media (max-width: 768px) {
+  .tb-beacon {
+    width: 6.5px;
+    height: 6.5px;
+    margin: -3.25px 0 0 -3.25px;
+    box-shadow: 0 0 0 1.5px rgba(63, 122, 50, 0.95), 0 0 7px rgba(74, 222, 128, 0.85);
+  }
+  .tb-beacon::after {
+    inset: -3px;
+    border-width: 1.5px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .tb-glow,

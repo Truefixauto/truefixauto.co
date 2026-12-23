@@ -99,11 +99,11 @@ layout: null
 #glovebox .btn-book { display: inline-flex; margin: 16px auto 0; }
 #glovebox .glovebox-cta { display: flex; justify-content: center; }
 @media (max-width: 700px) {
-  #glovebox .glovebox-card { padding: 10px 10px 14px; border-radius: 22px; }
-  #glovebox { padding-bottom: 240px; }
+  #glovebox .glovebox-card { padding: 10px 10px 32px; border-radius: 22px; }
+  #glovebox { padding-bottom: 64px; }
   #glovebox h2 { margin-bottom: 4px; }
   #glovebox p { margin-bottom: 8px; }
-  #glovebox .glovebox-cta { padding: 0 58px 108px; }
+  #glovebox .glovebox-cta { padding: 0 58px 0; }
   #glovebox .tb-tools {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -129,6 +129,11 @@ layout: null
     font-size: 16px;
     letter-spacing: 0.03em;
   }
+}
+@media (max-width: 768px) {
+  #glovebox .glovebox-card { padding-bottom: 32px; }
+  #glovebox { padding-bottom: 64px; }
+  #glovebox .glovebox-cta { padding-bottom: 0; }
 }
 #financing-partners { margin-top: 28px; }
 #tfa-home #financing .finance-panel {
