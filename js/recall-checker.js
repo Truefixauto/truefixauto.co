@@ -5,6 +5,8 @@
   var MODELS_URL = "https://api.nhtsa.gov/products/vehicle/models";
   var RECALLS_URL = "https://api.nhtsa.gov/recalls/recallsByVehicle";
   var HIGH_RE = /\b(fire|crash|stall|airbag|brake|steering|loss of control|park outside|park it)\b/i;
+  var STRONG_RE = /\b(fire|stall|airbag|brake|steering|loss of control|park outside|park it)\b/i;
+  var ADMIN_RE = /\b(label|labels|manual|owner'?s manual|certification)\b/i;
   var YEAR_MAP = {
     A: 1980, B: 1981, C: 1982, D: 1983, E: 1984, F: 1985, G: 1986, H: 1987,
     J: 1988, K: 1989, L: 1990, M: 1991, N: 1992, P: 1993, R: 1994, S: 1995,
@@ -259,8 +261,10 @@
   }
 
   function isHigh(item) {
-    var blob = [item.Summary, item.Consequence, item.Component, item.Notes].join(" ");
+    var component = String(item.Component || "");
+    var blob = [item.Summary, item.Consequence, component, item.Notes].join(" ");
     if (item.parkIt || item.parkOutSide) return true;
+    if (ADMIN_RE.test(component)) return STRONG_RE.test(blob);
     return HIGH_RE.test(blob);
   }
 
