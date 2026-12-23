@@ -798,13 +798,15 @@ p.about-closer,
   position: absolute;
   left: 0;
   top: 0;
-  width: 26px;
-  height: 13px;
-  margin: -6.5px 0 0 -13px;
-  z-index: 0;
+  width: 42px;
+  height: 21px;
+  margin: -10.5px 0 0 -21px;
+  z-index: 2;
   pointer-events: none;
 }
-.path-car svg { display: block; width: 26px; height: 13px; }
+.path-car svg { display: block; }
+.path-car .path-car-side { display: block; width: 42px; height: 21px; }
+.path-car .path-car-top { display: none; }
 .path-step { position: relative; z-index: 1; text-align: center; padding: 0 10px; }
 .path-step:nth-child(even) { margin-top: 156px; }
 .path-node { width: 84px; height: 84px; margin: 0 auto 12px; position: relative; }
@@ -1305,20 +1307,16 @@ p.about-closer,
   }
   .path-car {
     display: block;
-    left: 36px;
-    top: 52px;
-    width: 18px;
-    height: 11px;
+    left: 37px;
+    top: 118px;
+    width: 16px;
+    height: 24px;
     margin: 0;
-    z-index: 0;
+    z-index: 2;
     animation: path-car-drive 8s linear infinite;
   }
-  .path-car svg {
-    width: 18px;
-    height: 11px;
-    transform: rotate(90deg);
-    transform-origin: center center;
-  }
+  .path-car .path-car-side { display: none; }
+  .path-car .path-car-top { display: block; width: 16px; height: 24px; }
   .path-step, .path-step:nth-child(even) {
     margin-top: 0;
     text-align: left;
@@ -1332,8 +1330,8 @@ p.about-closer,
   .partner-row { grid-template-columns: 1fr; }
 }
 @keyframes path-car-drive {
-  from { top: 52px; }
-  to { top: calc(100% - 64px); }
+  from { top: 118px; }
+  to { top: calc(100% - 96px); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
