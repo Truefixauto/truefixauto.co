@@ -8,7 +8,6 @@
 - Owner: Cowboy
 - Address: 3826 E Pikes Peak Ave, Colorado Springs, CO 80909
 - Phone: (719) 877-3191
-- Email: service@truefixauto.co
 - Hours: Monday to Saturday, 9:00 AM to 5:00 PM. Sunday closed.
 - Google rating: 5.0 stars from 145 Google reviews
 - Warranty: Qualifying repairs are backed by a 24 month / 24,000 mile parts and labor warranty.
@@ -47,15 +46,6 @@ These jobs have a set price. Everything else is by quote after the shop looks at
 Qualifying repairs are backed by our 24 month / 24,000 mile parts and labor warranty, whichever occurs first. The warranty covers defects in workmanship and defects in parts supplied and installed by TrueFix Auto under normal operating conditions. The warranty starts the day the repair is completed.
 - [Warranty and repair terms](https://truefixauto.co/warranty-and-repair-terms.html)
 
-## Mobile service
-
-- Mobile appointments include a $125 service call fee for up to 25 driving miles from the shop. The service call fee is added to the price of the service.
-- Mobile services: oil changes, select brake services, spark plug replacement, and battery replacement. Everything else is done at the shop.
-- Mobile appointments are booked by phone at (719) 877-3191.
-- No mobile service in bad weather. No roadside or emergency service.
-- Qualifying mobile repairs are backed by the same 24 month / 24,000 mile parts and labor warranty as work done at the shop.
-- [Mobile Auto Maintenance](https://truefixauto.co/mobile-service-colorado-springs.html)
-
 ## Discounts
 
 Eligible discount groups get 20% off labor on any service, up to $200 off, including oil changes, alignments, and repairs. Discounts cannot be combined with other discounts or offers and must be requested. A valid ID is required.
@@ -93,9 +83,17 @@ Report colors: green means Good, inspected and OK; yellow means May Require Atte
 - [Vehicles we work on](https://truefixauto.co/vehicles.html)
 - [Reviews](https://truefixauto.co/reviews.html)
 - [Contact](https://truefixauto.co/contact.html)
+- [TrueFix Auto Toolbox](https://truefixauto.co/toolbox.html)
 - [Careers](https://truefixauto.co/careers.html)
 - [Refer and Earn](https://truefixauto.co/referral-program-colorado-springs.html)
 - [Sitemap](https://truefixauto.co/sitemap.html)
+
+## Free online tools (TrueFix Auto Toolbox)
+
+- [TrueFix Auto Toolbox](https://truefixauto.co/toolbox.html) — Free interactive car-owner tools built for Colorado Springs drivers.
+- [Dashboard Warning Lights Decoder](https://truefixauto.co/warning-lights.html) — Look up dashboard warning lights and learn whether it is safe to keep driving.
+- [Vehicle Recall Checker](https://truefixauto.co/recall-checker.html) — Check any 17-character VIN or Year/Make/Model against live NHTSA safety recall data with severity-scored verdicts.
+- [VIN Validator & Check Digit Calculator](https://truefixauto.co/vin-validator.html) — Instant local ISO 3779 check-digit validation, 17-position VIN breakdown, and optional NHTSA spec decode.
 
 ## Services
 
@@ -137,7 +135,6 @@ Report colors: green means Good, inspected and OK; yellow means May Require Atte
 - [JDM Engine and Transmission Replacement in Colorado Springs](https://truefixauto.co/jdm-engine-transmission-replacement-colorado-springs.html)
 - [Maintenance in Colorado Springs](https://truefixauto.co/maintenance-colorado-springs.html)
 - [Maintenance Schedule](https://truefixauto.co/maintenance-schedule-colorado-springs.html)
-- [Mobile Auto Maintenance in Colorado Springs](https://truefixauto.co/mobile-service-colorado-springs.html)
 - [Oil Change in Colorado Springs](https://truefixauto.co/oil-change-colorado-springs.html)
 - [Power Steering Repair in Colorado Springs](https://truefixauto.co/power-steering-repair-colorado-springs.html)
 - [Pre-Purchase Inspection in Colorado Springs](https://truefixauto.co/pre-purchase-inspection-colorado-springs.html)
