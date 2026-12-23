@@ -1,10 +1,10 @@
 <footer class="footer">
   <div class="tfa-10mm">
-    <button type="button" class="tfa-10mm-btn" aria-label="Mechanic wrench"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></button>
+    <button type="button" class="tfa-10mm-btn" aria-label="{% if include.lang == 'es' %}Llave de mecánico{% else %}Mechanic wrench{% endif %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></button>
     <div class="tfa-10mm-toast" hidden role="status">
       <div class="tfa-wrench-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#609848" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
       <div class="tfa-wrench-card">
-      <button type="button" class="tfa-pop-x" aria-label="Close">Close</button>
+      <button type="button" class="tfa-pop-x" aria-label="{% if include.lang == 'es' %}Cerrar{% else %}Close{% endif %}">{% if include.lang == "es" %}Cerrar{% else %}Close{% endif %}</button>
       <p class="tfa-egg-msg"></p>
       <p class="tfa-crew"></p>
       <div class="tfa-code">
@@ -17,53 +17,54 @@
     </div>
   </div>
   <div class="wrap">
-    <img src="{{ include.prefix }}img/logo-transparent-v2.png?v=6" width="204" height="112" alt="TrueFix Auto in Colorado Springs"{% unless include.eager_logo %} loading="lazy" decoding="async"{% endunless %}>
-    <p>Veteran-owned family auto repair &middot; Where Integrity Drives</p>
+    <img src="{{ include.prefix }}img/logo-transparent-v2.png?v=6" width="204" height="112" alt="{% if include.lang == 'es' %}TrueFix Auto en Colorado Springs{% else %}TrueFix Auto in Colorado Springs{% endif %}"{% unless include.eager_logo %} loading="lazy" decoding="async"{% endunless %}>
+    <p>{% if include.lang == "es" %}Taller familiar de propiedad de un veterano &middot; Donde la integridad conduce{% else %}Veteran-owned family auto repair &middot; Where Integrity Drives{% endif %}</p>
     <p><a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a></p>
     <p><a href="{{ include.prefix }}espanol.html" style="text-decoration:underline">Se habla español.</a></p>
-    <p><span class="tfa-elev" tabindex="0" data-tip="6,035 ft elevation. Thin air, honest repairs.">{{ site.data.business.street }}</span>, {{ site.data.business.city_line }}</p>
-    <p>{{ site.data.business.hours }}</p>
+    <p><span class="tfa-elev" tabindex="0" data-tip="{% if include.lang == 'es' %}6,035 pies de elevación. Aire delgado, reparaciones honestas.{% else %}6,035 ft elevation. Thin air, honest repairs.{% endif %}">{{ site.data.business.street }}</span>, {{ site.data.business.city_line }}</p>
+    <p>{% if include.lang == "es" %}Lunes a sábado, 9:00 AM a 5:00 PM. Domingo cerrado.{% else %}{{ site.data.business.hours }}{% endif %}</p>
+    <p class="tfa-holiday-hours-inline">{% if include.lang == "es" %}Horario de días festivos: Cerrado del jueves 24 al sábado 26 de diciembre. Abierto el jueves 31 de diciembre y el viernes 1 de enero.{% else %}Holiday hours: Closed Thursday, Dec. 24 through Saturday, Dec. 26. Open Thursday, Dec. 31 and Friday, Jan. 1.{% endif %}</p>
     <p><a href="mailto:service@truefixauto.co">service@truefixauto.co</a></p>
-    <div class="footer-links" aria-label="Social">
+    <div class="footer-links" aria-label="{% if include.lang == 'es' %}Redes sociales{% else %}Social{% endif %}">
       <a href="https://www.instagram.com/truefixauto_">Instagram</a>
       <a href="https://www.facebook.com/Truefixauto/">Facebook</a>
-      <a href="https://www.yelp.com/biz/true-fix-auto-colorado-springs" target="_blank" rel="noopener" aria-label="TrueFix Auto on Yelp">Yelp</a>
-      <a href="https://g.page/r/Cf675UIvfS3-EAE/review" target="_blank" rel="noopener">Leave us a review</a>
+      <a href="https://www.yelp.com/biz/true-fix-auto-colorado-springs" target="_blank" rel="noopener" aria-label="{% if include.lang == 'es' %}TrueFix Auto en Yelp{% else %}TrueFix Auto on Yelp{% endif %}">Yelp</a>
+      <a href="https://g.page/r/Cf675UIvfS3-EAE/review" target="_blank" rel="noopener">{% if include.lang == "es" %}Déjenos una reseña{% else %}Leave us a review{% endif %}</a>
       <a href="https://www.tiktok.com/@truefixauto_">TikTok</a>
       <a href="https://www.youtube.com/@TrueFix_Auto">YouTube</a>
       <a href="https://www.linkedin.com/company/truefix-auto">LinkedIn</a>
     </div>
-    <p class="serving">Proudly serving Colorado Springs and surrounding areas.</p>
+    <p class="serving">{% if include.lang == "es" %}Con orgullo servimos a Colorado Springs y las áreas cercanas.{% else %}Proudly serving Colorado Springs and surrounding areas.{% endif %}</p>
     <div class="footer-links">
-      <a href="{{ include.prefix }}services.html">All services</a>
-      <a href="{{ include.prefix }}mobile-service-colorado-springs.html">Mobile Service</a>
-      <a href="{{ include.prefix }}oil-change-colorado-springs.html">Oil Change</a>
-      <a href="{{ include.prefix }}brake-repair-colorado-springs.html">Brakes</a>
-      <a href="{{ include.prefix }}computer-diagnostics-colorado-springs.html">Diagnostics</a>
-      <a href="{{ include.prefix }}alignment-colorado-springs.html">Alignment</a>
-      <a href="{{ include.prefix }}air-conditioning-repair-colorado-springs.html">AC</a>
-      <a href="{{ include.prefix }}maintenance-colorado-springs.html">Maintenance</a>
-      <a href="{{ include.prefix }}suspension-repair-colorado-springs.html">Brakes and Suspension</a>
-      <a href="{{ include.prefix }}engine-repair-colorado-springs.html">Engine and Diagnostics</a>
-      <a href="{{ include.prefix }}ac-recharge-colorado-springs.html">Heating and AC</a>
-      <a href="/diesel/">Diesel</a>
-      <a href="{{ include.prefix }}fleet-auto-repair-colorado-springs.html">Fleet</a>
-      <a href="{{ include.prefix }}pricing.html">Prices</a>
-      <a href="/financing-colorado-springs.html">Financing</a>
-      <a href="{{ include.prefix }}specials.html">Specials</a>
-      <a href="{{ include.prefix }}referral-program-colorado-springs.html">Refer &amp; Earn</a>
-      <a href="{{ include.prefix }}about.html">About</a>
-      <a href="{{ include.prefix }}contact.html">Contact</a>
-      <a href="{{ include.prefix }}careers.html">Careers</a>
-      <a href="{{ include.prefix }}vehicles.html">Vehicles</a>
+      <a href="{{ include.prefix }}services.html">{% if include.lang == "es" %}Todos los servicios{% else %}All services{% endif %}</a>
+      <a href="{{ include.prefix }}mobile-service-colorado-springs.html">{% if include.lang == "es" %}Servicio móvil{% else %}Mobile Service{% endif %}</a>
+      <a href="{{ include.prefix }}oil-change-colorado-springs.html">{% if include.lang == "es" %}Cambio de aceite{% else %}Oil Change{% endif %}</a>
+      <a href="{{ include.prefix }}brake-repair-colorado-springs.html">{% if include.lang == "es" %}Frenos{% else %}Brakes{% endif %}</a>
+      <a href="{{ include.prefix }}computer-diagnostics-colorado-springs.html">{% if include.lang == "es" %}Diagnóstico{% else %}Diagnostics{% endif %}</a>
+      <a href="{{ include.prefix }}alignment-colorado-springs.html">{% if include.lang == "es" %}Alineación{% else %}Alignment{% endif %}</a>
+      <a href="{{ include.prefix }}air-conditioning-repair-colorado-springs.html">{% if include.lang == "es" %}A/C{% else %}AC{% endif %}</a>
+      <a href="{{ include.prefix }}maintenance-colorado-springs.html">{% if include.lang == "es" %}Mantenimiento{% else %}Maintenance{% endif %}</a>
+      <a href="{{ include.prefix }}suspension-repair-colorado-springs.html">{% if include.lang == "es" %}Frenos y suspensión{% else %}Brakes and Suspension{% endif %}</a>
+      <a href="{{ include.prefix }}engine-repair-colorado-springs.html">{% if include.lang == "es" %}Motor y diagnóstico{% else %}Engine and Diagnostics{% endif %}</a>
+      <a href="{{ include.prefix }}ac-recharge-colorado-springs.html">{% if include.lang == "es" %}Calefacción y A/C{% else %}Heating and AC{% endif %}</a>
+      <a href="/diesel/">{% if include.lang == "es" %}Diésel{% else %}Diesel{% endif %}</a>
+      <a href="{{ include.prefix }}fleet-auto-repair-colorado-springs.html">{% if include.lang == "es" %}Flotillas{% else %}Fleet{% endif %}</a>
+      <a href="{{ include.prefix }}pricing.html">{% if include.lang == "es" %}Precios{% else %}Prices{% endif %}</a>
+      <a href="/financing-colorado-springs.html">{% if include.lang == "es" %}Financiamiento{% else %}Financing{% endif %}</a>
+      <a href="{{ include.prefix }}specials.html">{% if include.lang == "es" %}Especiales{% else %}Specials{% endif %}</a>
+      <a href="{{ include.prefix }}referral-program-colorado-springs.html">{% if include.lang == "es" %}Refiere y gana{% else %}Refer &amp; Earn{% endif %}</a>
+      <a href="{{ include.prefix }}about.html">{% if include.lang == "es" %}Nosotros{% else %}About{% endif %}</a>
+      <a href="{{ include.prefix }}contact.html">{% if include.lang == "es" %}Contacto{% else %}Contact{% endif %}</a>
+      <a href="{{ include.prefix }}careers.html">{% if include.lang == "es" %}Empleos{% else %}Careers{% endif %}</a>
+      <a href="{{ include.prefix }}vehicles.html">{% if include.lang == "es" %}Vehículos{% else %}Vehicles{% endif %}</a>
     </div>
     <div class="footer-links">
-      <a href="{{ include.prefix }}sitemap.html">Sitemap</a>
-      <a href="{{ include.prefix }}privacy-policy.html">Privacy Policy</a>
-      <a href="{{ include.prefix }}accessibility.html">Accessibility</a>
-      <a href="{{ include.prefix }}terms.html">Terms of Use</a>
-      <a href="{{ include.prefix }}warranty-and-repair-terms.html">Warranty Terms</a>
-      <a href="{{ include.prefix }}warning-lights.html">TrueFix Toolbox</a>
+      <a href="{{ include.prefix }}sitemap.html">{% if include.lang == "es" %}Mapa del sitio{% else %}Sitemap{% endif %}</a>
+      <a href="{{ include.prefix }}privacy-policy.html">{% if include.lang == "es" %}Política de privacidad{% else %}Privacy Policy{% endif %}</a>
+      <a href="{{ include.prefix }}accessibility.html">{% if include.lang == "es" %}Accesibilidad{% else %}Accessibility{% endif %}</a>
+      <a href="{{ include.prefix }}terms.html">{% if include.lang == "es" %}Términos de uso{% else %}Terms of Use{% endif %}</a>
+      <a href="{{ include.prefix }}warranty-and-repair-terms.html">{% if include.lang == "es" %}Términos de garantía{% else %}Warranty Terms{% endif %}</a>
+      <a href="{{ include.prefix }}warning-lights.html">{% if include.lang == "es" %}Caja de herramientas TrueFix{% else %}TrueFix Toolbox{% endif %}</a>
     </div>
     <div class="tfa-foot-eggs">
       <div class="tfa-cel">
@@ -76,7 +77,7 @@
           <div class="tfa-batt-body">
           <div class="tfa-batt-poles">
             <span class="tfa-batt-neg" aria-hidden="true">-</span>
-            <button type="button" class="tfa-pop-x" aria-label="Close">Close</button>
+            <button type="button" class="tfa-pop-x" aria-label="{% if include.lang == 'es' %}Cerrar{% else %}Close{% endif %}">{% if include.lang == "es" %}Cerrar{% else %}Close{% endif %}</button>
             <span class="tfa-batt-pos" aria-hidden="true">+</span>
           </div>
           <p class="tfa-egg-msg"></p>
@@ -90,19 +91,19 @@
           <button type="button" class="tfa-cel-book">{% if include.lang == "es" %}Agendar servicio{% else %}Schedule Service{% endif %}</button>
           </div>
         </div>
-        <button type="button" class="tfa-cel-btn" aria-label="Car battery" aria-pressed="false">
+        <button type="button" class="tfa-cel-btn" aria-label="{% if include.lang == 'es' %}Batería del auto{% else %}Car battery{% endif %}" aria-pressed="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="1.5"/><path d="M6.5 7V5h3v2M14.5 7V5h3v2"/><path d="M6.5 13h3M15 13h3M16.5 11.5v3"/></svg>
         </button>
       </div>
     </div>
-    <p class="footer-legal">© 2026 TrueFix Auto. All rights reserved. No copying, scraping, reproduction, or unauthorized use of any site content, photos, branding, or tools without prior written permission.</p>
+    <p class="footer-legal">© 2026 TrueFix Auto. {% if include.lang == "es" %}Todos los derechos reservados. No se permite copiar, extraer, reproducir ni usar sin autorización el contenido, las fotos, la marca o las herramientas de este sitio sin permiso previo por escrito.{% else %}All rights reserved. No copying, scraping, reproduction, or unauthorized use of any site content, photos, branding, or tools without prior written permission.{% endif %}</p>
   </div>
 </footer>
 <div class="tfa-insider" hidden>
   <div class="tfa-insider-card" role="dialog" aria-modal="true" aria-labelledby="tfa-insider-title">
     <div class="tfa-insider-head">
-      <p class="tfa-insider-eye">SHOP INSIDER</p>
-      <button type="button" class="tfa-insider-x" aria-label="Close">&times;</button>
+      <p class="tfa-insider-eye">{% if include.lang == "es" %}DATOS DEL TALLER{% else %}SHOP INSIDER{% endif %}</p>
+      <button type="button" class="tfa-insider-x" aria-label="{% if include.lang == 'es' %}Cerrar{% else %}Close{% endif %}">&times;</button>
     </div>
     <h2 id="tfa-insider-title"></h2>
     <p class="tfa-egg-msg"></p>
@@ -115,7 +116,7 @@
     </div>
     <div class="tfa-insider-acts">
       <button type="button" class="btn btn-book tfa-insider-book">{% if include.lang == "es" %}Agendar servicio{% else %}Schedule Service{% endif %}</button>
-      <button type="button" class="tfa-insider-back">Back to site</button>
+      <button type="button" class="tfa-insider-back">{% if include.lang == "es" %}Volver al sitio{% else %}Back to site{% endif %}</button>
     </div>
   </div>
 </div>
@@ -335,14 +336,14 @@
 .footer .tfa-10mm-toast .tfa-code-fine { color: #5A564E; }
 .tfa-10mm-toast[hidden] { display: none !important; }
 </style>
-<script src="{{ include.prefix }}js/eggs.js?v=1" defer></script>
+<script src="{{ include.prefix }}js/eggs.js?v=2" defer></script>
 <script>
 (function () {
   if (window.__tfaHood) return;
   window.__tfaHood = 1;
   if (!window.console || typeof console.log !== "function") return;
   console.log(
-    "%cTRUEFIX AUTO%c | Looking under the hood? We respect that. Veteran-owned, family-run in Colorado Springs. Where Integrity Drives.",
+    {% if include.lang == "es" %}"%cTRUEFIX AUTO%c | ¿Mirando bajo el cofre? Lo respetamos. Taller de propiedad de un veterano, familiar, en Colorado Springs. Donde la integridad conduce.",{% else %}"%cTRUEFIX AUTO%c | Looking under the hood? We respect that. Veteran-owned, family-run in Colorado Springs. Where Integrity Drives.",{% endif %}
     "background:#111;color:#609848;font-weight:700;padding:6px 10px;",
     "background:#111;color:#fff;padding:6px 10px;"
   );
@@ -510,7 +511,7 @@
       stamp.className = 'tfa-stamp';
       stamp.setAttribute('role', 'status');
       stamp.hidden = true;
-      stamp.textContent = 'Backed by real wrenches, not fine print.';
+      stamp.textContent = {% if include.lang == "es" %}'Respaldado por llaves de verdad, no por letra chica.';{% else %}'Backed by real wrenches, not fine print.';{% endif %}
       document.body.appendChild(stamp);
     }
     var r = anchor.getBoundingClientRect();
@@ -611,7 +612,7 @@
       note.className = 'tfa-note';
       note.setAttribute('role', 'status');
       note.hidden = true;
-      note.innerHTML = '<button type="button" class="tfa-note-x" aria-label="Close">Close</button><p></p>';
+      note.innerHTML = '<button type="button" class="tfa-note-x" aria-label="{% if include.lang == "es" %}Cerrar{% else %}Close{% endif %}">{% if include.lang == "es" %}Cerrar{% else %}Close{% endif %}</button><p></p>';
       document.body.appendChild(note);
       note.querySelector('button').addEventListener('click', function (e) {
         e.stopPropagation();
@@ -738,4 +739,4 @@
   });
 })();
 </script>
-{% include safe-drive.html %}
+{% include safe-drive.html lang=include.lang %}
