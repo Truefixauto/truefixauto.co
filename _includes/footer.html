@@ -20,7 +20,7 @@
     <img src="{{ include.prefix }}img/logo-transparent-v2.png?v=6" width="204" height="112" alt="TrueFix Auto in Colorado Springs">
     <p>Veteran-owned family auto repair &middot; Where Integrity Drives</p>
     <p><a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a></p>
-    <p>Se habla español.</p>
+    <p><a href="{{ include.prefix }}espanol.html" style="text-decoration:underline">Se habla español.</a></p>
     <p><span class="tfa-elev" tabindex="0" data-tip="6,035 ft elevation. Thin air, honest repairs.">{{ site.data.business.street }}</span>, {{ site.data.business.city_line }}</p>
     <p>{{ site.data.business.hours }}</p>
     <p><a href="mailto:service@truefixauto.co">service@truefixauto.co</a></p>
@@ -87,7 +87,7 @@
             <p class="tfa-code-value"></p>
             <p class="tfa-code-fine"></p>
           </div>
-          <button type="button" class="tfa-cel-book">Schedule Service</button>
+          <button type="button" class="tfa-cel-book">{% if include.lang == "es" %}Agendar servicio{% else %}Schedule Service{% endif %}</button>
           </div>
         </div>
         <button type="button" class="tfa-cel-btn" aria-label="Car battery" aria-pressed="false">
@@ -114,7 +114,7 @@
       <p class="tfa-code-fine"></p>
     </div>
     <div class="tfa-insider-acts">
-      <button type="button" class="btn btn-book tfa-insider-book">Schedule Service</button>
+      <button type="button" class="btn btn-book tfa-insider-book">{% if include.lang == "es" %}Agendar servicio{% else %}Schedule Service{% endif %}</button>
       <button type="button" class="tfa-insider-back">Back to site</button>
     </div>
   </div>

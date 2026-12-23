@@ -67,8 +67,9 @@ layout: null
       <h2>{{ site.data.business.street }}</h2>
       <p>{{ site.data.business.city_line }}</p>
       <p><a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a></p>
-          <p><a href="mailto:service@truefixauto.co">service@truefixauto.co</a></p>
+          <!--email_off--><p><a href="mailto:service@truefixauto.co">service@truefixauto.co</a></p><!--/email_off-->
       <p data-hours>{{ site.data.business.hours }}</p>
+      <p>After-hours drop-off is available. Call us to arrange it.</p>
       <div class="btns" style="margin-top:22px">
         <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
         <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a>
@@ -76,7 +77,7 @@ layout: null
     </div>
     <noscript><p><a href="https://www.google.com/maps/search/?api=1&amp;query=3826+E+Pikes+Peak+Ave%2C+Colorado+Springs%2C+CO+80909">Map of TrueFix Auto at 3826 E Pikes Peak Ave, Colorado Springs</a></p></noscript>
     <button class="btn btn-call map-show" type="button">Show map</button>
-    <iframe class="map" title="Map of TrueFix Auto at {{ site.data.business.street }}, Colorado Springs" src="https://maps.google.com/maps?q=3826+E+Pikes+Peak+Ave,+Colorado+Springs,+CO+80909&amp;z=15&amp;output=embed" loading="lazy"></iframe>
+    <iframe class="map" title="Map of TrueFix Auto at {{ site.data.business.street }}, Colorado Springs" src="https://maps.google.com/maps?q=3826+E+Pikes+Peak+Ave,+Colorado+Springs,+CO+80909&amp;z=15&amp;output=embed"></iframe>
     <script>document.querySelector(".map-show").addEventListener("click",function(){document.querySelector("iframe.map").classList.add("is-open");this.hidden=true;});</script>
   </div>
 </section>
