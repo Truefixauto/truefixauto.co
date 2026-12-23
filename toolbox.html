@@ -39,6 +39,7 @@ layout: null
 <link rel="preload" as="image" href="img/truefix-toolbox-768.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/truefix-toolbox.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=57">
+<link rel="stylesheet" href="css/toolbox.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"TrueFix Toolbox","url":"https://truefixauto.co/toolbox.html","description":"Open the TrueFix Toolbox and tap a tool for warning lights, maintenance, and other shop helpers from TrueFix Auto in Colorado Springs.","isPartOf":{"@type":"WebSite","name":"TrueFix Auto","url":"https://truefixauto.co/"},"publisher":{"@id":"https://truefixauto.co/#business"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"TrueFix Toolbox","item":"https://truefixauto.co/toolbox.html"}]}</script>
 <style>
@@ -60,13 +61,6 @@ html, body { background: #0b0e13; }
   overflow: hidden;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
 }
-#tfa-toolbox .tb-stage { position: relative; width: 100%; background: #07090d; }
-#tfa-toolbox .tb-stage img { display: block; width: 100%; height: auto; }
-#tfa-toolbox .tb-hit {
-  position: absolute; display: block;
-  border-radius: 8px; background: transparent;
-}
-#tfa-toolbox .tb-hit:focus-visible { outline: 3px solid #609848; outline-offset: 1px; background: rgba(96, 152, 72, 0.12); }
 #tfa-toolbox .tb-hint { margin: 10px 0 0; color: #F3EBDD; font-size: 15px; }
 #tfa-toolbox .tb-tools {
   display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
@@ -80,28 +74,28 @@ html, body { background: #0b0e13; }
   text-decoration: none; font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
   font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
 }
-#tfa-toolbox .tb-tools a:hover, #tfa-toolbox .tb-tools a:focus-visible { border-color: #609848; }
 #tfa-toolbox .tb-note { margin: 14px 0 0; color: #F3EBDD; font-size: 14px; }
 #tfa-toolbox .tb-note a { color: #609848; }
 #tfa-toolbox :focus-visible { outline: 3px solid #609848; outline-offset: 3px; }
 @media (max-width: 767px) {
-  #tfa-toolbox .tb-band { padding-bottom: 220px; }
+  #tfa-toolbox .tb-band { padding-bottom: 240px; }
   #tfa-toolbox .tb-tools {
     display: grid;
     grid-template-columns: 1fr 1fr;
     justify-content: stretch;
     gap: 8px;
     padding: 0 2px 12px;
-    margin: 16px auto 150px;
+    margin: 16px auto 160px;
     max-width: 100%;
   }
   #tfa-toolbox .tb-tools a {
     width: 100%;
-    padding: 8px 6px;
-    font-size: 15px;
+    padding: 7px 4px;
+    font-size: 13px;
     letter-spacing: 0.02em;
     line-height: 1.1;
     text-align: center;
+    gap: 4px;
   }
 }
 </style>
@@ -122,32 +116,10 @@ html, body { background: #0b0e13; }
   <div class="tb-wrap">
     <h2 class="tb-sr" id="tb-heading" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Toolbox tools</h2>
     <div class="tb-stage-card">
-      <div class="tb-stage" id="tb-stage">
-        <picture>
-          <source srcset="img/truefix-toolbox-768.webp 768w, img/truefix-toolbox.webp 1152w" sizes="(max-width: 768px) calc(100vw - 24px), min(1180px, calc(100vw - 24px))" type="image/webp">
-          <img src="img/truefix-toolbox.jpg" srcset="img/truefix-toolbox-768.jpg 768w, img/truefix-toolbox.jpg 1152w" sizes="(max-width: 768px) calc(100vw - 24px), min(1180px, calc(100vw - 24px))" width="1152" height="864" alt="TrueFix Auto green rolling tool chest with Code Lookup, Warning Lights, Sample Inspection, Maintenance Schedule, What's Due, Recall Checker, and Safe to Drive on the open hutch" fetchpriority="high">
-        </picture>
-        <a class="tb-hit" href="code-lookup.html" aria-label="Code Lookup" style="left:12.2%;top:17.5%;width:12.2%;height:28.5%;"></a>
-        <a class="tb-hit" href="warning-lights.html" aria-label="Warning Lights" style="left:23.8%;top:25.5%;width:14.6%;height:20.5%;"></a>
-        <a class="tb-hit" href="sample-inspection.html" aria-label="Sample Inspection" style="left:38%;top:23.5%;width:14.2%;height:22.5%;"></a>
-        <a class="tb-hit" href="maintenance-schedule-colorado-springs.html" aria-label="Maintenance Schedule" style="left:52%;top:19.5%;width:12.4%;height:26.5%;"></a>
-        <a class="tb-hit" href="whats-due.html" aria-label="What's Due" style="left:63.8%;top:26%;width:10.4%;height:20%;"></a>
-        <a class="tb-hit" href="recall-checker.html" aria-label="Recall Checker" style="left:73.6%;top:21.5%;width:10.6%;height:24.5%;"></a>
-        <a class="tb-hit" href="is-it-safe-to-drive.html" aria-label="Safe to Drive" style="left:83.6%;top:28%;width:9.4%;height:18%;"></a>
-      </div>
+      {% include toolbox-chest.html home=false %}
     </div>
     <p class="tb-hint">Tap a tool on the hutch, or use the labels below.</p>
-    <nav aria-label="Toolbox tools">
-      <ul class="tb-tools">
-        <li><a href="code-lookup.html">Code Lookup</a></li>
-        <li><a href="warning-lights.html">Warning Lights</a></li>
-        <li><a href="sample-inspection.html">Sample Inspection</a></li>
-        <li><a href="maintenance-schedule-colorado-springs.html">Maintenance Schedule</a></li>
-        <li><a href="whats-due.html">What's Due</a></li>
-        <li><a href="recall-checker.html">Recall Checker</a></li>
-        <li><a href="is-it-safe-to-drive.html">Safe to Drive</a></li>
-      </ul>
-    </nav>
+    {% include toolbox-tools.html home=false %}
     <p class="tb-note">These helpers are general guides. They do not replace an inspection. <a href="warning-lights.html">Open the Warning Light Decoder</a>.</p>
     <noscript>
       <p>The tool labels above still open each helper.</p>

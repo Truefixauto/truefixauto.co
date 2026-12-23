@@ -40,6 +40,7 @@ layout: null
 <link rel="preload" as="image" href="img/shop-exterior-960.webp" type="image/webp" imagesrcset="img/shop-exterior-640.webp 640w, img/shop-exterior-960.webp 960w, img/shop-exterior-1280.webp 1280w, img/shop-exterior-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" href="css/site.css?v=57" as="style">
 <link rel="stylesheet" href="css/site.css?v=57">
+<link rel="stylesheet" href="css/toolbox.css?v=1">
 <style>
 #top .hero-phone { display: none; }
 @media (min-width: 901px) {
@@ -83,8 +84,6 @@ layout: null
   border-radius: 18px;
   overflow: hidden;
 }
-#glovebox .tb-stage { position: relative; display: block; width: 100%; background: #07090d; }
-#glovebox .tb-stage img { display: block; width: 100%; height: auto; }
 #glovebox .tb-tools {
   display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
   margin: 14px 0 0; padding: 0; list-style: none;
@@ -101,26 +100,27 @@ layout: null
 #glovebox .glovebox-cta { display: flex; justify-content: center; }
 @media (max-width: 700px) {
   #glovebox .glovebox-card { padding: 10px 10px 14px; border-radius: 22px; }
-  #glovebox { padding-bottom: 220px; }
+  #glovebox { padding-bottom: 240px; }
   #glovebox h2 { margin-bottom: 4px; }
   #glovebox p { margin-bottom: 8px; }
-  #glovebox .glovebox-cta { padding: 0 58px 96px; }
+  #glovebox .glovebox-cta { padding: 0 58px 108px; }
   #glovebox .tb-tools {
     display: grid;
     grid-template-columns: 1fr 1fr;
     justify-content: stretch;
     gap: 6px;
     padding: 0;
-    margin: 8px auto 16px;
+    margin: 8px auto 12px;
     max-width: 100%;
   }
   #glovebox .tb-tools a {
     width: 100%;
-    padding: 8px 4px;
-    font-size: 15px;
+    padding: 7px 4px;
+    font-size: 13px;
     letter-spacing: 0.02em;
     line-height: 1.1;
     text-align: center;
+    gap: 4px;
   }
   #glovebox .btn-book {
     width: 100%;
@@ -335,24 +335,9 @@ layout: null
       <h2>TRUEFIX AUTO TOOLBOX</h2>
       <p>Built for our Colorado Springs community. Tap a tool on the chest to check warning lights, maintenance schedules, and more.</p>
       <div class="tb-stage-card">
-        <a class="tb-stage" id="tb-stage" href="/toolbox.html" aria-label="Open TrueFix Auto Toolbox">
-          <picture>
-            <source srcset="img/truefix-toolbox-768.webp 768w, img/truefix-toolbox.webp 1152w" sizes="(max-width: 768px) calc(100vw - 48px), min(1100px, calc(100vw - 80px))" type="image/webp">
-            <img src="img/truefix-toolbox.jpg" srcset="img/truefix-toolbox-768.jpg 768w, img/truefix-toolbox.jpg 1152w" sizes="(max-width: 768px) calc(100vw - 48px), min(1100px, calc(100vw - 80px))" width="1152" height="864" alt="TrueFix Auto green rolling tool chest with tools on the open hutch" loading="lazy" decoding="async">
-          </picture>
-        </a>
+        {% include toolbox-chest.html home=true %}
       </div>
-      <nav aria-label="Toolbox tools">
-        <ul class="tb-tools">
-          <li><a href="/toolbox.html">Code Lookup</a></li>
-          <li><a href="/toolbox.html">Warning Lights</a></li>
-          <li><a href="/toolbox.html">Sample Inspection</a></li>
-          <li><a href="/toolbox.html">Maintenance Schedule</a></li>
-          <li><a href="/toolbox.html">What's Due</a></li>
-          <li><a href="/toolbox.html">Recall Checker</a></li>
-          <li><a href="/toolbox.html">Safe to Drive</a></li>
-        </ul>
-      </nav>
+      {% include toolbox-tools.html home=true %}
       <div class="glovebox-cta">
         <a class="btn btn-book" href="/toolbox.html">OPEN TRUEFIX AUTO TOOLBOX</a>
       </div>
