@@ -38,8 +38,8 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/shop-exterior-960.webp" type="image/webp" imagesrcset="img/shop-exterior-640.webp 640w, img/shop-exterior-960.webp 960w, img/shop-exterior-1280.webp 1280w, img/shop-exterior-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
-<link rel="preload" href="css/site.css?v=53" as="style">
-<link rel="stylesheet" href="css/site.css?v=53">
+<link rel="preload" href="css/site.css?v=54" as="style">
+<link rel="stylesheet" href="css/site.css?v=54">
 <style>
 #top .hero-phone { display: none; }
 @media (min-width: 901px) {
@@ -458,9 +458,19 @@ layout: null
     <p class="lede">We inspect, show you the photos, and wait for a yes.</p>
     <div class="path-board">
       <svg class="path-line path-road" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M125 58 C 250 58, 250 214, 375 214 C 500 214, 500 58, 625 58 C 750 58, 750 214, 875 214" fill="none" stroke="#1a1a1a" stroke-width="12" stroke-linecap="round"/>
-        <path d="M125 58 C 250 58, 250 214, 375 214 C 500 214, 500 58, 625 58 C 750 58, 750 214, 875 214" fill="none" stroke="#F3EBDD" stroke-width="2" stroke-dasharray="10 12" stroke-linecap="round"/>
+        <path id="path-road-track" d="M125 58 C 250 58, 250 214, 375 214 C 500 214, 500 58, 625 58 C 750 58, 750 214, 875 214" fill="none" stroke="#1a1a1a" stroke-width="18" stroke-linecap="round"/>
+        <path d="M125 58 C 250 58, 250 214, 375 214 C 500 214, 500 58, 625 58 C 750 58, 750 214, 875 214" fill="none" stroke="#F5C518" stroke-width="2.4" stroke-dasharray="10 12" stroke-linecap="round"/>
       </svg>
+      <span class="path-car" aria-hidden="true">
+        <svg viewBox="0 0 28 14" width="22" height="11">
+          <rect x="2" y="4" width="24" height="7" rx="2" fill="#F3EBDD"/>
+          <path d="M8 4.2h8.5l2.2 3.2H6.2z" fill="#3F7A32"/>
+          <circle cx="8" cy="11.2" r="2.1" fill="#111"/>
+          <circle cx="20" cy="11.2" r="2.1" fill="#111"/>
+          <circle cx="8" cy="11.2" r="0.8" fill="#fff"/>
+          <circle cx="20" cy="11.2" r="0.8" fill="#fff"/>
+        </svg>
+      </span>
     <ol class="path">
       <li class="path-step">
         <div class="path-node">
@@ -651,6 +661,57 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
 if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();</script>
 <script src="js/site.js?v=19" defer></script>
+<script>
+(function () {
+  var board = document.querySelector("#how .path-board");
+  var track = document.getElementById("path-road-track");
+  var car = document.querySelector("#how .path-car");
+  if (!board || !track || !car) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var mobile = window.matchMedia("(max-width: 640px)");
+  var raf = 0;
+  var started = 0;
+  function place(progress) {
+    if (mobile.matches) {
+      car.style.transform = "";
+      return;
+    }
+    var svg = track.ownerSVGElement;
+    var len = track.getTotalLength();
+    var point = track.getPointAtLength(len * progress);
+    var next = track.getPointAtLength(Math.min(len, len * progress + 2));
+    var svgBox = svg.getBoundingClientRect();
+    var boardBox = board.getBoundingClientRect();
+    var x = (point.x / 1000) * svgBox.width + (svgBox.left - boardBox.left);
+    var y = (point.y / 420) * svgBox.height + (svgBox.top - boardBox.top);
+    var angle = Math.atan2(((next.y - point.y) / 420) * svgBox.height, ((next.x - point.x) / 1000) * svgBox.width) * 180 / Math.PI;
+    car.style.transform = "translate(" + x + "px," + y + "px) rotate(" + angle + "deg)";
+  }
+  function tick(now) {
+    if (reduce.matches || mobile.matches) {
+      place(0.16);
+      raf = 0;
+      return;
+    }
+    if (!started) started = now;
+    place(((now - started) / 9000) % 1);
+    raf = window.requestAnimationFrame(tick);
+  }
+  function start() {
+    if (raf) window.cancelAnimationFrame(raf);
+    started = 0;
+    if (reduce.matches || mobile.matches) {
+      place(0.16);
+      return;
+    }
+    raf = window.requestAnimationFrame(tick);
+  }
+  start();
+  window.addEventListener("resize", start);
+  if (reduce.addEventListener) reduce.addEventListener("change", start);
+  if (mobile.addEventListener) mobile.addEventListener("change", start);
+})();
+</script>
 {% include quick-chat.html %}
 
 </body>
