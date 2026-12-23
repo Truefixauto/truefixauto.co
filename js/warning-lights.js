@@ -702,7 +702,7 @@ function renderMatches(q) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "wl-match";
-      btn.innerHTML = '<img alt="" src="' + iconUrl(item.id) + '"><span><strong></strong><span></span></span>';
+      btn.innerHTML = '<img alt="" src="' + iconUrl(item.id) + '" loading="lazy" decoding="async"><span><strong></strong><span></span></span>';
       btn.querySelector("strong").textContent = item.name;
       btn.querySelector("span span").textContent = item.copy;
       btn.addEventListener("click", () => selectLight(item.id, item.mode, "match"));
@@ -722,7 +722,7 @@ function buildCards() {
     btn.setAttribute("data-tone", info.tone);
     btn.setAttribute("aria-pressed", "false");
     btn.setAttribute("aria-label", info.name);
-    btn.innerHTML = '<img alt="" src="' + iconUrl(info.id) + '"><span class="wl-card-name"></span><span class="wl-card-copy"></span><span class="wl-card-foot"><span class="wl-card-urgency"></span></span>';
+    btn.innerHTML = '<img alt="" src="' + iconUrl(info.id) + '" loading="lazy" decoding="async"><span class="wl-card-name"></span><span class="wl-card-copy"></span><span class="wl-card-foot"><span class="wl-card-urgency"></span></span>';
     btn.querySelector(".wl-card-name").textContent = info.name;
     btn.querySelector(".wl-card-copy").textContent = info.copy;
     btn.querySelector(".wl-card-urgency").textContent = info.urgency;

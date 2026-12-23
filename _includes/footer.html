@@ -17,7 +17,7 @@
     </div>
   </div>
   <div class="wrap">
-    <img src="{{ include.prefix }}img/logo-transparent-v2.png?v=6" width="204" height="112" alt="TrueFix Auto in Colorado Springs">
+    <img src="{{ include.prefix }}img/logo-transparent-v2.png?v=6" width="204" height="112" alt="TrueFix Auto in Colorado Springs"{% unless include.eager_logo %} loading="lazy" decoding="async"{% endunless %}>
     <p>Veteran-owned family auto repair &middot; Where Integrity Drives</p>
     <p><a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a></p>
     <p><a href="{{ include.prefix }}espanol.html" style="text-decoration:underline">Se habla español.</a></p>
