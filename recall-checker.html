@@ -8,54 +8,245 @@ layout: null
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="robots" content="noindex, nofollow">
 <title>Recall Checker | TrueFix Auto</title>
-<meta name="description" content="This Recall Checker tool is coming soon. TrueFix Auto in Colorado Springs.">
+<meta name="description" content="Look up NHTSA safety recalls by VIN or by year, make, and model. TrueFix Auto in Colorado Springs.">
 <link rel="canonical" href="https://truefixauto.co/recall-checker.html">
 <meta property="og:url" content="https://truefixauto.co/recall-checker.html">
 <meta property="og:title" content="Recall Checker | TrueFix Auto">
-<meta property="og:description" content="This Recall Checker tool is coming soon. TrueFix Auto in Colorado Springs.">
+<meta property="og:description" content="Look up NHTSA safety recalls by VIN or by year, make, and model. TrueFix Auto in Colorado Springs.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TrueFix Auto">
 <meta property="og:image" content="https://truefixauto.co/img/shop-exterior.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Recall Checker | TrueFix Auto">
+<meta name="twitter:description" content="Look up NHTSA safety recalls by VIN or by year, make, and model. TrueFix Auto in Colorado Springs.">
+<meta name="twitter:image" content="https://truefixauto.co/img/shop-exterior.jpg">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css?v=58">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/tools-green-768.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/tools-green.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css?v=58">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Recall Checker","url":"https://truefixauto.co/recall-checker.html","description":"Look up NHTSA safety recalls by VIN or by year, make, and model. TrueFix Auto in Colorado Springs.","isPartOf":{"@type":"WebSite","name":"TrueFix Auto","url":"https://truefixauto.co/"},"publisher":{"@id":"https://truefixauto.co/#business"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"TrueFix Toolbox","item":"https://truefixauto.co/toolbox.html"},{"@type":"ListItem","position":3,"name":"Recall Checker","item":"https://truefixauto.co/recall-checker.html"}]}</script>
 <style>
-#tfa-soon .soon-card {
+#tfa-recall { overflow-x: hidden; }
+#tfa-recall [hidden] { display: none !important; }
+#tfa-recall .hero.short { min-height: 0; }
+#tfa-recall .hero.short .hero-inner { padding: 22px 0 28px; }
+#tfa-recall .hero h1 { margin: 0 0 8px; }
+#tfa-recall .hero p { max-width: 38rem; margin: 0; }
+#tfa-recall .band { padding: 36px 0; }
+#tfa-recall .rc-tool,
+#tfa-recall .rc-results,
+#tfa-recall .rc-cta { min-width: 0; }
+#tfa-recall h2 { font-size: clamp(26px, 4vw, 36px); margin: 0 0 12px; }
+#tfa-recall .rc-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+#tfa-recall .rc-tab {
+  min-height: 48px;
+  border: 1px solid #d9cdb6;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--black);
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 16px;
+  cursor: pointer;
+}
+#tfa-recall .rc-tab[aria-selected="true"] {
+  border-color: #3F7A32;
+  box-shadow: inset 0 -3px 0 #3F7A32;
+  background: #f4f8f1;
+}
+#tfa-recall .rc-card-form,
+#tfa-recall .rc-card,
+#tfa-recall .rc-callout,
+#tfa-recall .rc-cta-card {
   background: #fff;
   border: 1px solid #d9cdb6;
   border-radius: 8px;
-  padding: 22px 18px;
+  padding: 16px;
+  min-width: 0;
 }
-#tfa-soon .soon-card h2 { margin: 0 0 8px; }
-#tfa-soon .soon-card p { margin: 0 0 14px; }
+#tfa-recall .band.white .rc-card,
+#tfa-recall .band.white .rc-callout { background: var(--cream); }
+#tfa-recall label {
+  display: block;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0 0 6px;
+}
+#tfa-recall input,
+#tfa-recall select {
+  width: 100%;
+  max-width: 100%;
+  min-height: 48px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid #cbbfa8;
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+  box-sizing: border-box;
+}
+#tfa-recall .rc-ymm {
+  display: grid;
+  gap: 0;
+}
+#tfa-recall .rc-help { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+#tfa-recall .rc-status { margin: 12px 0 0; }
+#tfa-recall .rc-status.is-error { color: #8a1f1f; }
+#tfa-recall .rc-status.is-load { color: #2F5D26; }
+#tfa-recall .rc-summary {
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-weight: 700;
+  font-size: clamp(22px, 4vw, 30px);
+  line-height: 1.15;
+}
+#tfa-recall .rc-summary.is-hit { background: #f4e4c8; color: #3a2a10; }
+#tfa-recall .rc-summary.is-clear { background: #dcead4; color: #1d3b16; }
+#tfa-recall .rc-list { display: grid; gap: 12px; }
+#tfa-recall .rc-card-top { display: grid; gap: 8px; margin: 0 0 10px; }
+#tfa-recall .rc-badge {
+  display: inline-block;
+  justify-self: start;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #3F7A32;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+#tfa-recall .rc-meta { margin: 0; color: var(--muted); font-size: 14px; }
+#tfa-recall .rc-block { margin: 0 0 10px; }
+#tfa-recall .rc-block:last-child { margin-bottom: 0; }
+#tfa-recall .rc-block h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  letter-spacing: 0.03em;
+}
+#tfa-recall .rc-block p,
+#tfa-recall .rc-block summary { margin: 0; overflow-wrap: anywhere; }
+#tfa-recall .rc-block details p { margin-top: 8px; }
+#tfa-recall .rc-block summary { cursor: pointer; }
+#tfa-recall .rc-callout { margin-top: 16px; }
+#tfa-recall .rc-callout p { margin: 0 0 10px; }
+#tfa-recall .rc-callout .btns { margin: 0; }
+#tfa-recall .rc-copy-note { margin: 8px 0 0; }
+#tfa-recall .rc-cta-card p { margin: 0 0 12px; }
+#tfa-recall .btn { min-height: 48px; }
+#tfa-recall #rc-results { scroll-margin-top: 96px; }
+@media (min-width: 720px) {
+  #tfa-recall .rc-ymm { grid-template-columns: 120px 1fr 1fr; gap: 12px; }
+  #tfa-recall .rc-ymm .rc-field { min-width: 0; }
+}
+@media (max-width: 640px) {
+  #tfa-recall .band:last-of-type { padding-bottom: 120px; }
+}
 </style>
 </head>
-<body id="tfa-soon">
+<body id="tfa-recall">
 <a class="skip" href="#content">Skip to content</a>
 {% if site.holiday_bar %}{% include holiday-bar.html %}{% endif %}
-{% include nav.html prefix="" toggle=true current="" financing="/#financing" %}
+{% include nav.html prefix="" toggle=true current="|Toolbox|" financing="/#financing" %}
 <main id="content">
-<header class="hero short">
+<header class="hero short hero-tools">
   <div class="hero-inner">
     <p class="crumbs"><a href="/">Home</a> / <a href="toolbox.html">TrueFix Toolbox</a> / <span>Recall Checker</span></p>
     <p class="eyebrow">TrueFix Auto Toolbox</p>
     <h1>Recall Checker</h1>
-    <p>Check for open recalls.</p>
+    <p>Look up safety recalls by VIN, or by year, make, and model.</p>
   </div>
 </header>
-<section class="band cream">
-  <div class="wrap narrow">
-    <div class="soon-card">
-      <h2>Coming soon</h2>
-      <p>This Recall Checker tool is coming soon.</p>
-      <p>This page does not replace an inspection. If you need help with the car now, call TrueFix Auto.</p>
+<section class="band cream" aria-labelledby="rc-lookup-heading">
+  <div class="wrap narrow rc-tool">
+    <h2 id="rc-lookup-heading">Check a vehicle</h2>
+    <div class="rc-tabs" role="tablist" aria-label="Lookup mode">
+      <button class="rc-tab" type="button" role="tab" id="rc-tab-vin" aria-controls="rc-panel-vin" aria-selected="true">VIN</button>
+      <button class="rc-tab" type="button" role="tab" id="rc-tab-ymm" aria-controls="rc-panel-ymm" aria-selected="false" tabindex="-1">Year / Make / Model</button>
+    </div>
+    <form class="rc-card-form" id="rc-vin-form" novalidate>
+      <div id="rc-panel-vin" role="tabpanel" aria-labelledby="rc-tab-vin">
+        <label for="rc-vin">17-digit VIN</label>
+        <input id="rc-vin" name="vin" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="1HGCM82633A123456">
+        <p class="rc-help">Letters I, O, and Q are not used in a VIN.</p>
+        <button class="btn btn-book" type="submit">Check recalls</button>
+      </div>
+    </form>
+    <form class="rc-card-form" id="rc-ymm-form" novalidate hidden>
+      <div id="rc-panel-ymm" role="tabpanel" aria-labelledby="rc-tab-ymm">
+        <div class="rc-ymm">
+          <div class="rc-field">
+            <label for="rc-year">Year</label>
+            <select id="rc-year" name="year" required></select>
+          </div>
+          <div class="rc-field">
+            <label for="rc-make">Make</label>
+            <select id="rc-make" name="make" required></select>
+            <input id="rc-make-fallback" name="makeFallback" type="text" hidden placeholder="Make">
+          </div>
+          <div class="rc-field">
+            <label for="rc-model">Model</label>
+            <select id="rc-model" name="model" required></select>
+            <input id="rc-model-fallback" name="modelFallback" type="text" hidden placeholder="Model">
+          </div>
+        </div>
+        <button class="btn btn-book" type="submit">Check recalls</button>
+      </div>
+    </form>
+    <p class="rc-status" id="rc-status" hidden aria-live="polite"></p>
+  </div>
+</section>
+<section class="band white" id="rc-results" hidden aria-labelledby="rc-results-heading">
+  <div class="wrap narrow rc-results">
+    <h2 id="rc-results-heading">Recall results</h2>
+    <p class="rc-summary" id="rc-summary"></p>
+    <div class="rc-list" id="rc-list"></div>
+    <div class="rc-callout" id="rc-vin-callout" hidden>
+      <p>NHTSA can confirm whether this exact VIN already had the free dealer repair.</p>
       <div class="btns">
-        <a class="btn btn-book" href="toolbox.html">Back to TrueFix Auto Toolbox</a>
-        <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a>
+        <a class="btn btn-book" href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener">Check VIN status on NHTSA</a>
+        <button class="btn btn-call" type="button" id="rc-copy-vin" hidden>Copy VIN</button>
+      </div>
+      <p class="rc-copy-note" id="rc-copy-note" hidden></p>
+    </div>
+  </div>
+</section>
+<section class="band cream" aria-labelledby="rc-cta-heading">
+  <div class="wrap narrow rc-cta">
+    <div class="rc-cta-card">
+      <h2 id="rc-cta-heading">Need a hand with the car?</h2>
+      <p>Factory safety recall repairs are free at a franchised dealer. TrueFix Auto in Colorado Springs is here for safety inspections, warning lights, or any other repairs.</p>
+      <div class="btns">
+        <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
+        <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call Now {{ site.data.business.phone_display }}</a>
       </div>
     </div>
   </div>
@@ -63,6 +254,17 @@ layout: null
 </main>
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
+<script>(function(){var SHOP='3cb3215a-6490-4fc7-a79a-b58e09e67d48',started=false,tries=0,waiting=null;
+function ready(){return !!document.getElementById('tekmetricBookingModal')&&typeof window.onShowBooking==='function'&&!window.onShowBooking.__tfaStub;}
+function loadTek(){if(started)return;started=true;window.tekmetricBooking={shopId:SHOP,orgId:undefined};var s=document.createElement('script');s.src='https://booking.tekmetric.com/iframe/modal.js?time='+Date.now();s.async=true;s.onerror=function(){started=false;if(waiting){clearTimeout(waiting.timer);var w=waiting;waiting=null;location.href='tel:+17198773191';}};document.body.appendChild(s);}
+function stub(shopId,orgId){loadTek();if(waiting)return;var w={timer:0};waiting=w;w.timer=setTimeout(function tick(){if(waiting!==w)return;if(ready()){waiting=null;window.onShowBooking(shopId,orgId);return;}tries++;if(tries>150){waiting=null;location.href='tel:+17198773191';return;}w.timer=setTimeout(tick,100);},0);}
+stub.__tfaStub=true;window.onShowBooking=stub;
+function later(){setTimeout(loadTek,3000);}
+if(document.readyState==='complete'){later();}else{window.addEventListener('load',later);}
+['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
+if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
+})();</script>
+<script src="js/recall-checker.js" defer></script>
 <script src="js/site.js?v=19" defer></script>
 </body>
 </html>
