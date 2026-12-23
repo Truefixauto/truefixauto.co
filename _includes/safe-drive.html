@@ -1,18 +1,18 @@
 <div class="tfa-drive" id="tfa-drive">
   <div class="tfa-drive-dim" hidden></div>
-  <button class="tfa-drive-launch" type="button" aria-expanded="false" aria-controls="tfa-drive-panel" aria-haspopup="dialog" aria-label="Safe to drive?" aria-describedby="tfa-drive-tip">
+  <button class="tfa-drive-launch" type="button" aria-expanded="false" aria-controls="tfa-drive-panel" aria-haspopup="dialog" aria-label="{% if include.lang == "es" %}¿Es seguro manejar?{% else %}Safe to drive?{% endif %}" aria-describedby="tfa-drive-tip">
     <picture class="tfa-drive-icon">
       <source srcset="/img/safe-drive-launcher.webp" type="image/webp">
       <img src="/img/safe-drive-launcher.jpg" alt="" width="184" height="55" decoding="async">
     </picture>
     <span class="tfa-drive-q" aria-hidden="true">?</span>
   </button>
-  <span class="tfa-drive-tip" id="tfa-drive-tip" role="tooltip">Is my car safe to drive?</span>
+  <span class="tfa-drive-tip" id="tfa-drive-tip" role="tooltip">{% if include.lang == "es" %}¿Es seguro manejar mi auto?{% else %}Is my car safe to drive?{% endif %}</span>
   <div class="tfa-drive-panel" id="tfa-drive-panel" role="dialog" aria-modal="true" aria-labelledby="tfa-drive-title" tabindex="-1" hidden>
-    <button class="tfa-drive-x" type="button" aria-label="Close">Close</button>
+    <button class="tfa-drive-x" type="button" aria-label="{% if include.lang == "es" %}Cerrar{% else %}Close{% endif %}">{% if include.lang == "es" %}Cerrar{% else %}Close{% endif %}</button>
     <div class="tfa-drive-intro">
-      <h2 class="tfa-drive-title" id="tfa-drive-title">Safe to drive?</h2>
-      <p class="tfa-drive-prompt">Choose what your car is doing</p>
+      <h2 class="tfa-drive-title" id="tfa-drive-title">{% if include.lang == "es" %}¿Es seguro manejar?{% else %}Safe to drive?{% endif %}</h2>
+      <p class="tfa-drive-prompt">{% if include.lang == "es" %}Elija lo que está haciendo su auto{% else %}Choose what your car is doing{% endif %}</p>
     </div>
     <div class="tfa-drive-car">
       <div class="tfa-drive-canvas">
@@ -22,69 +22,69 @@
           <source srcset="/img/safe-drive-option-a.webp" type="image/webp">
           <img src="/img/safe-drive-option-a.jpg" alt="" width="960" height="306" decoding="async" loading="lazy">
         </picture>
-        <button class="tfa-spot tfa-spot-above tfa-spot-heat" type="button" data-sym="heat" data-advice="tow" aria-pressed="false" aria-label="Overheating">
+        <button class="tfa-spot tfa-spot-above tfa-spot-heat" type="button" data-sym="heat" data-advice="tow" aria-pressed="false" aria-label="{% if include.lang == "es" %}Sobrecalentamiento{% else %}Overheating{% endif %}">
           <span class="tfa-dot" aria-hidden="true"></span>
-          <span class="tfa-spot-label">Overheating</span>
+          <span class="tfa-spot-label">{% if include.lang == "es" %}Sobrecalentamiento{% else %}Overheating{% endif %}</span>
         </button>
-        <button class="tfa-spot tfa-spot-above tfa-spot-crank" type="button" data-sym="crank" data-advice="visit" aria-pressed="false" aria-label="No-Start">
+        <button class="tfa-spot tfa-spot-above tfa-spot-crank" type="button" data-sym="crank" data-advice="visit" aria-pressed="false" aria-label="{% if include.lang == "es" %}No arranca{% else %}No-Start{% endif %}">
           <span class="tfa-dot" aria-hidden="true"></span>
-          <span class="tfa-spot-label">No-Start</span>
+          <span class="tfa-spot-label">{% if include.lang == "es" %}No arranca{% else %}No-Start{% endif %}</span>
         </button>
-        <button class="tfa-spot tfa-spot-above tfa-spot-flash" type="button" data-sym="flash" data-advice="visit" aria-pressed="false" aria-label="Warning Light">
+        <button class="tfa-spot tfa-spot-above tfa-spot-flash" type="button" data-sym="flash" data-advice="visit" aria-pressed="false" aria-label="{% if include.lang == "es" %}Luz de advertencia{% else %}Warning Light{% endif %}">
           <span class="tfa-dot" aria-hidden="true"></span>
-          <span class="tfa-spot-label">Warning Light</span>
+          <span class="tfa-spot-label">{% if include.lang == "es" %}Luz de advertencia{% else %}Warning Light{% endif %}</span>
         </button>
-        <button class="tfa-spot tfa-spot-below tfa-spot-click" type="button" data-sym="click" data-advice="visit" aria-pressed="false" aria-label="Steering / Tires">
+        <button class="tfa-spot tfa-spot-below tfa-spot-click" type="button" data-sym="click" data-advice="visit" aria-pressed="false" aria-label="{% if include.lang == "es" %}Dirección / llantas{% else %}Steering / Tires{% endif %}">
           <span class="tfa-dot" aria-hidden="true"></span>
-          <span class="tfa-spot-label">Steering / Tires</span>
+          <span class="tfa-spot-label">{% if include.lang == "es" %}Dirección / llantas{% else %}Steering / Tires{% endif %}</span>
         </button>
-        <button class="tfa-spot tfa-spot-below tfa-spot-brakes" type="button" data-sym="brakes" data-advice="tow" aria-pressed="false" aria-label="Brakes">
+        <button class="tfa-spot tfa-spot-below tfa-spot-brakes" type="button" data-sym="brakes" data-advice="tow" aria-pressed="false" aria-label="{% if include.lang == "es" %}Frenos{% else %}Brakes{% endif %}">
           <span class="tfa-dot" aria-hidden="true"></span>
-          <span class="tfa-spot-label">Brakes</span>
+          <span class="tfa-spot-label">{% if include.lang == "es" %}Frenos{% else %}Brakes{% endif %}</span>
         </button>
         </div>
       </div>
       <div class="tfa-drive-readout" hidden>
         <div class="tfa-drive-copy">
             <div class="tfa-drive-result" id="tfa-drive-flash" tabindex="-1" hidden>
-              <h2>Which warning light do you see?</h2>
-              <p>Dashboard lights mean different things. Open the Warning Light Decoder, tap the symbol that matches yours, and see what to do next.</p>
-              <p class="tfa-drive-decoder-wrap"><a class="tfa-drive-decoder" href="/warning-lights.html">Open the Warning Light Decoder</a></p>
-              <p>A flashing check engine light means pull over when you can do it safely and call the shop right away. You can also schedule a visit.</p>
-              <h3>What we check in the shop</h3>
-              <p>We read the stored fault, look at live data, and test the likely cause before we name a part. We explain it in plain words. No work starts until you approve it.</p>
+              <h2>{% if include.lang == "es" %}¿Qué luz de advertencia ve?{% else %}Which warning light do you see?{% endif %}</h2>
+              <p>{% if include.lang == "es" %}Las luces del tablero significan cosas distintas. Abra el decodificador de luces, toque el símbolo que coincide con el suyo y vea qué hacer.{% else %}Dashboard lights mean different things. {% if include.lang == "es" %}Abrir el decodificador de luces{% else %}Open the Warning Light Decoder{% endif %}, tap the symbol that matches yours, and see what to do next.{% endif %}</p>
+              <p class="tfa-drive-decoder-wrap"><a class="tfa-drive-decoder" href="/warning-lights.html">{% if include.lang == "es" %}Abrir el decodificador de luces{% else %}Open the Warning Light Decoder{% endif %}</a></p>
+              <p>{% if include.lang == "es" %}Si la luz de check engine parpadea, oríllese cuando pueda hacerlo con seguridad y llame al taller de inmediato. También puede agendar una visita.{% else %}A flashing check engine light means pull over when you can do it safely and call the shop right away. You can also schedule a visit.{% endif %}</p>
+              <h3>{% if include.lang == "es" %}Lo que revisamos en el taller{% else %}What we check in the shop{% endif %}</h3>
+              <p>{% if include.lang == "es" %}Leemos la falla guardada, revisamos datos en vivo y probamos la causa probable antes de nombrar una pieza. Lo explicamos en palabras claras. No empieza ningún trabajo hasta que usted lo apruebe.{% else %}We read the stored fault, look at live data, and test the likely cause before we name a part. We explain it in plain words. No work starts until you approve it.{% endif %}</p>
             </div>
             <div class="tfa-drive-result" id="tfa-drive-brakes" tabindex="-1" hidden>
-              <h2>Have the car towed.</h2>
-              <p>A soft or spongy pedal, or a grind when you brake, is a reason to stop driving. Have the car towed to the shop. A soft pedal can mean the car needs more distance to stop, and a grind that stays can mean metal is touching metal.</p>
-              <h3>What we check in the shop</h3>
-              <p>A free brake inspection checks the pads, rotors, calipers, and brake fluid. We tell you what we find. There is no obligation, and no work starts until you approve it.</p>
+              <h2>{% if include.lang == "es" %}Haga remolcar el auto.{% else %}Have the car towed.{% endif %}</h2>
+              <p>{% if include.lang == "es" %}Un pedal suave o esponjoso, o un rechinido al frenar, es motivo para dejar de manejar. Haga remolcar el auto al taller. Un pedal suave puede significar que el auto necesita más distancia para detenerse, y un rechinido que no se va puede significar que hay metal con metal.{% else %}A soft or spongy pedal, or a grind when you brake, is a reason to stop driving. Have the car towed to the shop. A soft pedal can mean the car needs more distance to stop, and a grind that stays can mean metal is touching metal.{% endif %}</p>
+              <h3>{% if include.lang == "es" %}Lo que revisamos en el taller{% else %}What we check in the shop{% endif %}</h3>
+              <p>{% if include.lang == "es" %}Una inspección de frenos gratuita revisa las pastillas, los rotores, los cálipers y el líquido de frenos. Le decimos lo que encontramos. No hay obligación, y no empieza ningún trabajo hasta que usted lo apruebe.{% else %}A free brake inspection checks the pads, rotors, calipers, and brake fluid. We tell you what we find. There is no obligation, and no work starts until you approve it.{% endif %}</p>
             </div>
             <div class="tfa-drive-result" id="tfa-drive-click" tabindex="-1" hidden>
-              <h2>Book a shop visit this week.</h2>
-              <p>If the car still drives normally, you can book a shop visit this week. Clicking or popping in a turn can be a worn joint, and it can get worse if it is left alone. If the noise is sudden and the car feels unsafe, pull over and have it towed instead.</p>
-              <h3>What we check in the shop</h3>
-              <p>A torn boot can be a sign the axle needs work. You get pictures and notes in a digital vehicle inspection, and we quote any repair before work starts.</p>
+              <h2>{% if include.lang == "es" %}Agende una visita al taller esta semana.{% else %}Book a shop visit this week.{% endif %}</h2>
+              <p>{% if include.lang == "es" %}Si el auto todavía maneja con normalidad, puede agendar una visita al taller esta semana. Un clic o un golpe al girar puede ser una junta desgastada, y puede empeorar si se deja así. Si el ruido es súbito y el auto se siente inseguro, oríllese y hágalo remolcar.{% else %}If the car still drives normally, you can book a shop visit this week. Clicking or popping in a turn can be a worn joint, and it can get worse if it is left alone. If the noise is sudden and the car feels unsafe, pull over and have it towed instead.{% endif %}</p>
+              <h3>{% if include.lang == "es" %}Lo que revisamos en el taller{% else %}What we check in the shop{% endif %}</h3>
+              <p>{% if include.lang == "es" %}Una bota rota puede ser señal de que la flecha necesita trabajo. Recibe fotos y notas en una inspección digital, y cotizamos cualquier reparación antes de empezar.{% else %}A torn boot can be a sign the axle needs work. You get pictures and notes in a digital vehicle inspection, and we quote any repair before work starts.{% endif %}</p>
             </div>
             <div class="tfa-drive-result" id="tfa-drive-heat" tabindex="-1" hidden>
-              <h2>Have the car towed.</h2>
-              <p>Stop and let the engine cool. Do not keep driving while it is hot. Heat can warp engine parts. After it cools, have the car towed to the shop.</p>
-              <h3>What we check in the shop</h3>
-              <p>We pressure test the cooling system and check the hoses, the cap, and the radiator. We include pictures and notes, and we explain the price before any work.</p>
+              <h2>{% if include.lang == "es" %}Haga remolcar el auto.{% else %}Have the car towed.{% endif %}</h2>
+              <p>{% if include.lang == "es" %}Deténgase y deje que el motor se enfríe. No siga manejando mientras esté caliente. El calor puede deformar piezas del motor. Cuando se enfríe, haga remolcar el auto al taller.{% else %}Stop and let the engine cool. Do not keep driving while it is hot. Heat can warp engine parts. After it cools, have the car towed to the shop.{% endif %}</p>
+              <h3>{% if include.lang == "es" %}Lo que revisamos en el taller{% else %}What we check in the shop{% endif %}</h3>
+              <p>{% if include.lang == "es" %}Hacemos una prueba de presión del sistema de enfriamiento y revisamos las mangueras, la tapa y el radiador. Incluimos fotos y notas, y explicamos el precio antes de cualquier trabajo.{% else %}We pressure test the cooling system and check the hoses, the cap, and the radiator. We include pictures and notes, and we explain the price before any work.{% endif %}</p>
             </div>
             <div class="tfa-drive-result" id="tfa-drive-crank" tabindex="-1" hidden>
-              <h2>Book a shop visit this week.</h2>
-              <p>If the engine still starts, you can book a shop visit this week. A slow crank on a cold morning often points to the battery. If the car will not start, call us instead of repeated tries that drain the battery.</p>
-              <h3>What we check in the shop</h3>
-              <p>We test the battery first, then the charging system, so a weak battery is not confused with the starter or the alternator.</p>
+              <h2>{% if include.lang == "es" %}Agende una visita al taller esta semana.{% else %}Book a shop visit this week.{% endif %}</h2>
+              <p>{% if include.lang == "es" %}Si el motor todavía arranca, puede agendar una visita al taller esta semana. Un arranque lento en una mañana fría a menudo apunta a la batería. Si el auto no arranca, llámenos en lugar de intentos repetidos que descargan la batería.{% else %}If the engine still starts, you can book a shop visit this week. A slow crank on a cold morning often points to the battery. If the car will not start, call us instead of repeated tries that drain the battery.{% endif %}</p>
+              <h3>{% if include.lang == "es" %}Lo que revisamos en el taller{% else %}What we check in the shop{% endif %}</h3>
+              <p>{% if include.lang == "es" %}Probamos primero la batería y luego el sistema de carga, para no confundir una batería débil con la marcha o el alternador.{% else %}We test the battery first, then the charging system, so a weak battery is not confused with the starter or the alternator.{% endif %}</p>
             </div>
           </div>
           <div class="tfa-drive-actions">
             <div class="btns">
-              <button class="btn btn-book tfa-drive-book" type="button" aria-label="Book an inspection" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Book an inspection</button>
-              <a class="btn btn-call tfa-drive-call" href="tel:{{ site.data.business.phone_tel }}" aria-label="Call the shop {{ site.data.business.phone_display }}">Call the shop</a>
+              <button class="btn btn-book tfa-drive-book" type="button" aria-label="{% if include.lang == "es" %}Agendar una inspección{% else %}Book an inspection{% endif %}" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">{% if include.lang == "es" %}Agendar una inspección{% else %}Book an inspection{% endif %}</button>
+              <a class="btn btn-call tfa-drive-call" href="tel:{{ site.data.business.phone_tel }}" aria-label="{% if include.lang == 'es' %}Llamar al taller {{ site.data.business.phone_display }}{% else %}Call the shop {{ site.data.business.phone_display }}{% endif %}">{% if include.lang == "es" %}Llamar al taller{% else %}Call the shop{% endif %}</a>
             </div>
-            <p class="tfa-drive-shop">Shop visit at {{ site.data.business.street }}, {{ site.data.business.city_line }}.</p>
+            <p class="tfa-drive-shop">{% if include.lang == "es" %}Visita al taller en {{ site.data.business.street }}, {{ site.data.business.city_line }}.{% else %}Shop visit at {{ site.data.business.street }}, {{ site.data.business.city_line }}.{% endif %}</p>
         </div>
       </div>
     </div>

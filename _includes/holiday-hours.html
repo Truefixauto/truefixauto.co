@@ -1,0 +1,32 @@
+<!-- Holiday hours notice. Independent of the Christmas greeting banner.
+     Visible through Saturday, Dec. 26, 2026. Hides at Dec. 27, 2026 00:00 Mountain Time. -->
+<style>
+#tfa-holiday-hours{position:relative;z-index:52;box-sizing:border-box;width:100%;margin:0;padding:8px 14px;background:#1a2218;color:#fff8e7;
+  border-bottom:1px solid rgba(232,196,90,.7);font-family:"Barlow","Barlow Fallback",Arial,sans-serif;
+  font-size:15px;font-weight:600;line-height:1.35;text-align:center;white-space:normal;overflow:visible;height:auto}
+#tfa-holiday-hours[hidden]{display:none!important}
+.tfa-holiday-hours-inline{margin:8px 0 0;font-weight:600}
+.tfa-holiday-hours-inline[hidden]{display:none!important}
+@media (max-width:767px){
+  #tfa-holiday-hours{font-size:12.5px;padding:8px 12px;line-height:1.35}
+}
+</style>
+<p id="tfa-holiday-hours" role="status">{% if page.url contains 'espanol' %}Horario de fiestas: Cerrado el jueves 24 de diciembre hasta el sábado 26 de diciembre. Abierto el jueves 31 de diciembre y el viernes 1 de enero.{% else %}Holiday hours: Closed Thursday, Dec. 24 through Saturday, Dec. 26. Open Thursday, Dec. 31 and Friday, Jan. 1.{% endif %}</p>
+<script>
+(function(){
+  // Hide after Saturday, Dec. 26, 2026: Dec. 27, 2026 00:00 America/Denver (MST, UTC-7) = 2026-12-27T07:00:00Z
+  var HIDE_AT=Date.UTC(2026,11,27,7,0,0);
+  function nowMs(){return (typeof window.__tfaNow==='number')?window.__tfaNow:Date.now();}
+  function hideAll(){
+    var nodes=document.querySelectorAll('#tfa-holiday-hours,.tfa-holiday-hours-inline');
+    for(var i=0;i<nodes.length;i++){
+      nodes[i].hidden=true;
+      if(nodes[i].parentNode)nodes[i].parentNode.removeChild(nodes[i]);
+    }
+  }
+  function apply(){if(nowMs()>=HIDE_AT)hideAll();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);
+  else apply();
+  setInterval(apply,30000);
+})();
+</script>
