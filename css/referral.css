@@ -34,7 +34,6 @@
 .rf-copy:focus-visible { outline: 3px solid #111; outline-offset: 2px; }
 .rf-copied { grid-column: 1 / -1; margin: 0; font-weight: 700; color: #2f5d22; min-height: 0; }
 .rf-copied:empty { display: none; }
-.rf-faq details { background: #fff; }
 .rf-faq summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-transform: none; font-family: inherit; font-size: 18px; list-style: none; }
 .rf-faq summary::-webkit-details-marker { display: none; }
 .rf-faq summary::after { content: ""; flex: 0 0 auto; width: 10px; height: 10px; border-right: 3px solid #609848; border-bottom: 3px solid #609848; transform: rotate(45deg); margin-right: 4px; }
