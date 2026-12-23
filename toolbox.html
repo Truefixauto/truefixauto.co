@@ -16,13 +16,13 @@ layout: null
 <meta property="og:description" content="Open the TrueFix Toolbox and tap a tool for warning lights, maintenance, and other shop helpers from TrueFix Auto in Colorado Springs.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TrueFix Auto">
-<meta property="og:image" content="https://truefixauto.co/img/shop-exterior.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://truefixauto.co/img/truefix-toolbox.jpg">
+<meta property="og:image:width" content="1152">
+<meta property="og:image:height" content="864">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="TrueFix Toolbox | TrueFix Auto">
 <meta name="twitter:description" content="Open the TrueFix Toolbox and tap a tool for warning lights, maintenance, and other shop helpers from TrueFix Auto in Colorado Springs.">
-<meta name="twitter:image" content="https://truefixauto.co/img/shop-exterior.jpg">
+<meta name="twitter:image" content="https://truefixauto.co/img/truefix-toolbox.jpg">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
@@ -36,10 +36,9 @@ layout: null
 <link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
-<link rel="modulepreload" href="js/toolbox.js">
-<link rel="modulepreload" href="js/vendor/three.module.min.js" fetchpriority="high">
+<link rel="preload" as="image" href="img/truefix-toolbox-768.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/truefix-toolbox.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=57">
-<script type="module" async src="js/toolbox.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"TrueFix Toolbox","url":"https://truefixauto.co/toolbox.html","description":"Open the TrueFix Toolbox and tap a tool for warning lights, maintenance, and other shop helpers from TrueFix Auto in Colorado Springs.","isPartOf":{"@type":"WebSite","name":"TrueFix Auto","url":"https://truefixauto.co/"},"publisher":{"@id":"https://truefixauto.co/#business"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"TrueFix Toolbox","item":"https://truefixauto.co/toolbox.html"}]}</script>
 <style>
@@ -61,24 +60,18 @@ html, body { background: #0b0e13; }
   overflow: hidden;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
 }
-#tfa-toolbox .tb-stage { position: relative; width: 100%; height: 640px; background: #07090d; }
-#tfa-toolbox #tb-canvas { display: block; width: 100%; height: 100%; }
-#tfa-toolbox .tb-hitlayer { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+#tfa-toolbox .tb-stage { position: relative; width: 100%; background: #07090d; }
+#tfa-toolbox .tb-stage img { display: block; width: 100%; height: auto; }
 #tfa-toolbox .tb-hit {
-  position: absolute; display: block; pointer-events: auto;
-  border-radius: 10px; background: transparent;
+  position: absolute; display: block;
+  border-radius: 8px; background: transparent;
 }
-#tfa-toolbox .tb-hit:focus-visible { outline: 3px solid #609848; outline-offset: 1px; }
-#tfa-toolbox .tb-stage:not(.is-ready)::after {
-  content: "Loading the toolbox";
-  position: absolute; inset: 0; display: grid; place-items: center;
-  color: #fff; font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
-  letter-spacing: 0.08em; text-transform: uppercase;
-}
+#tfa-toolbox .tb-hit:focus-visible { outline: 3px solid #609848; outline-offset: 1px; background: rgba(96, 152, 72, 0.12); }
 #tfa-toolbox .tb-hint { margin: 10px 0 0; color: #F3EBDD; font-size: 15px; }
 #tfa-toolbox .tb-tools {
   display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
   margin: 16px 0 0; padding: 0; list-style: none;
+  scroll-margin-bottom: 160px;
 }
 #tfa-toolbox .tb-tools a {
   display: inline-flex; align-items: center; justify-content: center;
@@ -92,11 +85,15 @@ html, body { background: #0b0e13; }
 #tfa-toolbox .tb-note a { color: #609848; }
 #tfa-toolbox :focus-visible { outline: 3px solid #609848; outline-offset: 3px; }
 @media (max-width: 767px) {
-  #tfa-toolbox .tb-stage { height: 300px; }
-  #tfa-toolbox .tb-band { padding-bottom: 180px; }
-}
-@media (min-width: 980px) {
-  #tfa-toolbox .tb-stage { height: 700px; }
+  #tfa-toolbox .tb-band { padding-bottom: 220px; }
+  #tfa-toolbox .tb-tools {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-content: stretch;
+    padding: 0 8px 12px 156px;
+    margin-bottom: 150px;
+  }
+  #tfa-toolbox .tb-tools a { width: 100%; }
 }
 </style>
 </head>
@@ -116,9 +113,18 @@ html, body { background: #0b0e13; }
   <div class="tb-wrap">
     <h2 class="tb-sr" id="tb-heading" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Toolbox tools</h2>
     <div class="tb-stage-card">
-      <div class="tb-stage" id="tb-stage" data-mode="hub">
-        <canvas id="tb-canvas" aria-hidden="true"></canvas>
-        <div class="tb-hitlayer" id="tb-hitlayer"></div>
+      <div class="tb-stage" id="tb-stage">
+        <picture>
+          <source srcset="img/truefix-toolbox-768.webp 768w, img/truefix-toolbox.webp 1152w" sizes="(max-width: 768px) calc(100vw - 24px), min(1180px, calc(100vw - 24px))" type="image/webp">
+          <img src="img/truefix-toolbox.jpg" srcset="img/truefix-toolbox-768.jpg 768w, img/truefix-toolbox.jpg 1152w" sizes="(max-width: 768px) calc(100vw - 24px), min(1180px, calc(100vw - 24px))" width="1152" height="864" alt="TrueFix Auto green rolling tool chest with Code Lookup, Warning Lights, Sample Inspection, Maintenance Schedule, What's Due, Recall Checker, and Safe to Drive on the open hutch" fetchpriority="high">
+        </picture>
+        <a class="tb-hit" href="code-lookup.html" aria-label="Code Lookup" style="left:12.2%;top:17.5%;width:12.2%;height:28.5%;"></a>
+        <a class="tb-hit" href="warning-lights.html" aria-label="Warning Lights" style="left:23.8%;top:25.5%;width:14.6%;height:20.5%;"></a>
+        <a class="tb-hit" href="sample-inspection.html" aria-label="Sample Inspection" style="left:38%;top:23.5%;width:14.2%;height:22.5%;"></a>
+        <a class="tb-hit" href="maintenance-schedule-colorado-springs.html" aria-label="Maintenance Schedule" style="left:52%;top:19.5%;width:12.4%;height:26.5%;"></a>
+        <a class="tb-hit" href="whats-due.html" aria-label="What's Due" style="left:63.8%;top:26%;width:10.4%;height:20%;"></a>
+        <a class="tb-hit" href="recall-checker.html" aria-label="Recall Checker" style="left:73.6%;top:21.5%;width:10.6%;height:24.5%;"></a>
+        <a class="tb-hit" href="is-it-safe-to-drive.html" aria-label="Safe to Drive" style="left:83.6%;top:28%;width:9.4%;height:18%;"></a>
       </div>
     </div>
     <p class="tb-hint">Tap a tool on the hutch, or use the labels below.</p>
@@ -134,11 +140,8 @@ html, body { background: #0b0e13; }
       </ul>
     </nav>
     <p class="tb-note">These helpers are general guides. They do not replace an inspection. <a href="warning-lights.html">Open the Warning Light Decoder</a>.</p>
-    <div id="tb-fallback" hidden>
-      <p>This browser cannot show the 3D toolbox. Use the tool labels above.</p>
-    </div>
     <noscript>
-      <p>Turn on JavaScript to use the 3D toolbox. The tool labels above still open each helper.</p>
+      <p>The tool labels above still open each helper.</p>
     </noscript>
   </div>
 </section>
