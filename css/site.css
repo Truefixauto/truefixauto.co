@@ -210,6 +210,19 @@ p, li, label, summary { color: inherit; background: transparent; }
   font-size: 13px;
 }
 .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+.nav-links a.nav-toolbox {
+  color: #609848;
+  text-decoration: underline;
+  text-decoration-color: rgba(96, 152, 72, 0.85);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  white-space: nowrap;
+}
+.nav-links a.nav-toolbox:hover,
+.nav-links a.nav-toolbox[aria-current="page"] {
+  color: #7dba5c;
+  text-decoration-color: #7dba5c;
+}
 .nav-drop { position: relative; }
 .nav-drop-btn {
   background: transparent;
@@ -2029,9 +2042,9 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
   .nav .wrap > .sat-cel { width: 76px; height: 48px; margin: 0 0 0 6px; }
   .sat-cel .sat-cel-txt span { font-size: 10.5px; }
 }
-@media (min-width: 901px) and (max-width: 959px) {
+@media (min-width: 901px) and (max-width: 989px) {
   .nav .wrap { gap: 4px; }
-  .nav-links { gap: 6px 4px; }
+  .nav-links { gap: 6px 2px; }
   .nav-links a, .nav-drop-btn, .nav-links a.nav-drop-btn { letter-spacing: 0.01em; }
   .nav .wrap > .sat-cel { width: 64px; height: 41px; margin: 0 0 0 4px; }
   .sat-cel .sat-cel-txt span { font-size: 9px; }
@@ -2043,7 +2056,7 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 @media (max-width: 374px) { .sat-cel .sat-cel-txt span { font-size: 8px; } }
 @media (min-width: 901px) { .sat-cel .sat-cel-txt span { font-size: 11.5px; } }
 @media (min-width: 901px) and (max-width: 1239px) { .sat-cel .sat-cel-txt span { font-size: 9.5px; } }
-@media (min-width: 901px) and (max-width: 959px) { .sat-cel .sat-cel-txt span { font-size: 8px; } }
+@media (min-width: 901px) and (max-width: 989px) { .sat-cel .sat-cel-txt span { font-size: 8px; } }
 
 /* Veteran owned sticker badge (all pages) */
 .vet-badge { position: absolute; z-index: 3; width: 60px; height: 60px; pointer-events: none; right: 12px; top: calc(100% + 10px); filter: drop-shadow(0 3px 8px rgba(0,0,0,.45)); }
@@ -2053,6 +2066,7 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 .vet-badge .vet-pic-t, .vet-badge .vet-pic-d { display: none; }
 @media (min-width: 901px) { .vet-badge { width: 73px; height: 73px; right: 40px; top: calc(var(--nav-h) + 22px); } .vet-badge .vet-pic-m { display: none; } .vet-badge .vet-pic-t { display: block; } }
 @media (min-width: 1240px) {
+  .nav-links { gap: 8px 11px; }
   .nav .vet-badge { position: relative; right: auto; top: auto; width: 70px; height: 70px; margin: 0 auto; flex: 0 0 auto; }
   .nav .wrap > .sat-cel { margin-left: 0; }
   .vet-badge .vet-pic-t { display: none; } .vet-badge .vet-pic-d { display: block; }
