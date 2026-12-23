@@ -100,16 +100,27 @@ layout: null
 #glovebox .btn-book { display: inline-flex; margin: 16px auto 0; }
 #glovebox .glovebox-cta { display: flex; justify-content: center; }
 @media (max-width: 700px) {
-  #glovebox .glovebox-card { padding: 18px 12px 14px; border-radius: 22px; }
-  #glovebox { padding-bottom: 180px; }
+  #glovebox .glovebox-card { padding: 10px 10px 14px; border-radius: 22px; }
+  #glovebox { padding-bottom: 200px; }
+  #glovebox h2 { margin-bottom: 4px; }
+  #glovebox p { margin-bottom: 8px; }
   #glovebox .tb-tools {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
     justify-content: stretch;
-    padding: 0 8px 12px 156px;
-    margin-bottom: 24px;
+    gap: 6px;
+    padding: 0;
+    margin: 8px auto 16px;
+    max-width: 100%;
   }
-  #glovebox .tb-tools a { width: 100%; }
+  #glovebox .tb-tools a {
+    width: 100%;
+    padding: 8px 4px;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    text-align: center;
+  }
   #glovebox .btn-book { width: 100%; }
 }
 #financing-partners { margin-top: 28px; }
@@ -313,8 +324,8 @@ layout: null
 <section class="band black" id="glovebox">
   <div class="wrap">
     <div class="glovebox-card">
-      <span class="eyebrow">TRUEFIX TOOLBOX</span>
-      <h2>DASHBOARD LIGHT ON?</h2>
+      <span class="eyebrow">DASHBOARD LIGHT ON?</span>
+      <h2>TRUEFIX TOOLBOX</h2>
       <p>Tap any glowing light below to see what it means and whether it is safe to drive.</p>
       <div class="tb-stage-card">
         <a class="tb-stage" id="tb-stage" href="/toolbox.html" aria-label="Open TrueFix Toolbox">

@@ -88,12 +88,21 @@ html, body { background: #0b0e13; }
   #tfa-toolbox .tb-band { padding-bottom: 220px; }
   #tfa-toolbox .tb-tools {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
     justify-content: stretch;
-    padding: 0 8px 12px 156px;
-    margin-bottom: 150px;
+    gap: 8px;
+    padding: 0 2px 12px;
+    margin: 16px auto 150px;
+    max-width: 100%;
   }
-  #tfa-toolbox .tb-tools a { width: 100%; }
+  #tfa-toolbox .tb-tools a {
+    width: 100%;
+    padding: 8px 6px;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    text-align: center;
+  }
 }
 </style>
 </head>
