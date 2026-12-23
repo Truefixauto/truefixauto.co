@@ -6,7 +6,6 @@
 - Owner: Cowboy
 - Address: 3826 E Pikes Peak Ave, Colorado Springs, CO 80909
 - Phone: (719) 877-3191
-- Email: service@truefixauto.co
 - Hours: Monday to Saturday, 9:00 AM to 5:00 PM. Sunday closed.
 - Google rating: 5.0 stars from 145 Google reviews
 - Warranty: Qualifying repairs are backed by a 24 month / 24,000 mile parts and labor warranty.
@@ -18,13 +17,13 @@
 - [All services](https://truefixauto.co/services.html)
 - [Prices](https://truefixauto.co/pricing.html)
 - [Coupons and discounts](https://truefixauto.co/coupons.html)
-- [Mobile auto maintenance](https://truefixauto.co/mobile-service-colorado-springs.html)
 - [Digital vehicle inspection](https://truefixauto.co/digital-vehicle-inspection-colorado-springs.html)
 - [Financing](https://truefixauto.co/financing-colorado-springs.html)
 - [Warranty and repair terms](https://truefixauto.co/warranty-and-repair-terms.html)
 - [About TrueFix Auto](https://truefixauto.co/about.html)
 - [Reviews](https://truefixauto.co/reviews.html)
 - [Contact](https://truefixauto.co/contact.html)
+- [TrueFix Auto Toolbox](https://truefixauto.co/toolbox.html)
 - [Blog](https://truefixauto.co/blog/)
 
 ## Popular services
@@ -37,6 +36,13 @@
 - [Pre-Purchase Inspection](https://truefixauto.co/pre-purchase-inspection-colorado-springs.html)
 - [Battery Replacement](https://truefixauto.co/battery-replacement-colorado-springs.html)
 - [Transmission Repair](https://truefixauto.co/transmission-repair-colorado-springs.html)
+
+## Free online tools (TrueFix Auto Toolbox)
+
+- [TrueFix Auto Toolbox](https://truefixauto.co/toolbox.html) — Free interactive car-owner tools built for Colorado Springs drivers.
+- [Dashboard Warning Lights Decoder](https://truefixauto.co/warning-lights.html) — Look up dashboard warning lights and learn whether it is safe to keep driving.
+- [Vehicle Recall Checker](https://truefixauto.co/recall-checker.html) — Check any 17-character VIN or Year/Make/Model against live NHTSA safety recall data with severity-scored verdicts.
+- [VIN Validator & Check Digit Calculator](https://truefixauto.co/vin-validator.html) — Instant local ISO 3779 check-digit validation, 17-position VIN breakdown, and optional NHTSA spec decode.
 
 ## More
 
