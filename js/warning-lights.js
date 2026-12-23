@@ -1,3 +1,5 @@
+import * as ThreeNS from "./vendor/three.module.min.js";
+
 const TONES = {
   red: "#ff3b30",
   amber: "#ffb020",
@@ -130,55 +132,107 @@ const ALIASES = {
   "tire-pressure": "tire"
 };
 
-const canvas = document.getElementById("wl-canvas");
-const stage = document.getElementById("wl-stage");
-const screenOverlay = document.getElementById("wl-screen-overlay");
-const screenIdle = document.getElementById("wl-screen-idle");
-const screenSelected = document.getElementById("wl-screen-selected");
-const screenIconEl = document.getElementById("wl-screen-icon");
-const screenUrgencyEl = document.getElementById("wl-screen-urgency");
-const screenNameEl = document.getElementById("wl-screen-name");
-const resetBtn = document.getElementById("wl-reset");
-const result = document.getElementById("wl-result");
-const idle = document.getElementById("wl-idle");
-const resultTitle = document.getElementById("wl-title");
-const resultCopy = document.getElementById("wl-copy");
-const resultIcon = document.getElementById("wl-icon");
-const resultUrgency = document.getElementById("wl-urgency");
-const resultColor = document.getElementById("wl-color");
-const resultMarks = document.getElementById("wl-marks");
-const resultMarkNote = document.getElementById("wl-mark-note");
-const resultMarksWrap = document.getElementById("wl-marks-wrap");
-const resultDrive = document.getElementById("wl-drive");
-const resultDriveBox = document.getElementById("wl-drive-box");
-const resultSteps = document.getElementById("wl-steps");
-const resultCauses = document.getElementById("wl-causes");
-const resultService = document.getElementById("wl-service");
-const modeBox = document.getElementById("wl-mode-box");
-const modeToggle = document.getElementById("wl-mode-toggle");
-const copyBtn = document.getElementById("wl-copy-link");
-const copyStatus = document.getElementById("wl-copy-status");
-const closeBtn = document.getElementById("wl-close");
-const sheetBack = document.getElementById("wl-sheet-back");
-const tip = document.getElementById("wl-tip");
-const live = document.getElementById("wl-status");
-const fallback = document.getElementById("wl-fallback");
-const cardGrid = document.getElementById("wl-cards");
-const emptyBox = document.getElementById("wl-empty");
-const emptyMsg = document.getElementById("wl-empty-msg");
-const emptyFilter = document.getElementById("wl-empty-filter");
-const clearSearchBtn = document.getElementById("wl-clear-search");
-const showAllBtn = document.getElementById("wl-show-all");
-const hitLayer = document.getElementById("wl-hitlayer");
-const searchInput = document.getElementById("wl-search");
-const searchTop = document.getElementById("wl-search-top");
-const matchesBox = document.getElementById("wl-matches");
-const matchesTop = document.getElementById("wl-matches-top");
-const filterButtons = document.querySelectorAll("[data-filter]");
-const urgencyButtons = document.querySelectorAll("[data-urgency-filter]");
-const countEl = document.getElementById("wl-count");
-const side = document.getElementById("wl-side");
-const mobileSlot = document.getElementById("wl-mobile-slot");
+let canvas = null;
+let stage = null;
+let screenOverlay = null;
+let screenIdle = null;
+let screenSelected = null;
+let screenIconEl = null;
+let screenUrgencyEl = null;
+let screenNameEl = null;
+let resetBtn = null;
+let result = null;
+let idle = null;
+let resultTitle = null;
+let resultCopy = null;
+let resultIcon = null;
+let resultUrgency = null;
+let resultColor = null;
+let resultMarks = null;
+let resultMarkNote = null;
+let resultMarksWrap = null;
+let resultDrive = null;
+let resultDriveBox = null;
+let resultSteps = null;
+let resultCauses = null;
+let resultService = null;
+let modeBox = null;
+let modeToggle = null;
+let copyBtn = null;
+let copyStatus = null;
+let closeBtn = null;
+let sheetBack = null;
+let tip = null;
+let live = null;
+let fallback = null;
+let cardGrid = null;
+let emptyBox = null;
+let emptyMsg = null;
+let emptyFilter = null;
+let clearSearchBtn = null;
+let showAllBtn = null;
+let hitLayer = null;
+let searchInput = null;
+let searchTop = null;
+let matchesBox = null;
+let matchesTop = null;
+let filterButtons = [];
+let urgencyButtons = [];
+let countEl = null;
+let side = null;
+let mobileSlot = null;
+
+function bindDom() {
+  canvas = document.getElementById("wl-canvas");
+  stage = document.getElementById("wl-stage");
+  screenOverlay = document.getElementById("wl-screen-overlay");
+  screenIdle = document.getElementById("wl-screen-idle");
+  screenSelected = document.getElementById("wl-screen-selected");
+  screenIconEl = document.getElementById("wl-screen-icon");
+  screenUrgencyEl = document.getElementById("wl-screen-urgency");
+  screenNameEl = document.getElementById("wl-screen-name");
+  resetBtn = document.getElementById("wl-reset");
+  result = document.getElementById("wl-result");
+  idle = document.getElementById("wl-idle");
+  resultTitle = document.getElementById("wl-title");
+  resultCopy = document.getElementById("wl-copy");
+  resultIcon = document.getElementById("wl-icon");
+  resultUrgency = document.getElementById("wl-urgency");
+  resultColor = document.getElementById("wl-color");
+  resultMarks = document.getElementById("wl-marks");
+  resultMarkNote = document.getElementById("wl-mark-note");
+  resultMarksWrap = document.getElementById("wl-marks-wrap");
+  resultDrive = document.getElementById("wl-drive");
+  resultDriveBox = document.getElementById("wl-drive-box");
+  resultSteps = document.getElementById("wl-steps");
+  resultCauses = document.getElementById("wl-causes");
+  resultService = document.getElementById("wl-service");
+  modeBox = document.getElementById("wl-mode-box");
+  modeToggle = document.getElementById("wl-mode-toggle");
+  copyBtn = document.getElementById("wl-copy-link");
+  copyStatus = document.getElementById("wl-copy-status");
+  closeBtn = document.getElementById("wl-close");
+  sheetBack = document.getElementById("wl-sheet-back");
+  tip = document.getElementById("wl-tip");
+  live = document.getElementById("wl-status");
+  fallback = document.getElementById("wl-fallback");
+  cardGrid = document.getElementById("wl-cards");
+  emptyBox = document.getElementById("wl-empty");
+  emptyMsg = document.getElementById("wl-empty-msg");
+  emptyFilter = document.getElementById("wl-empty-filter");
+  clearSearchBtn = document.getElementById("wl-clear-search");
+  showAllBtn = document.getElementById("wl-show-all");
+  hitLayer = document.getElementById("wl-hitlayer");
+  searchInput = document.getElementById("wl-search");
+  searchTop = document.getElementById("wl-search-top");
+  matchesBox = document.getElementById("wl-matches");
+  matchesTop = document.getElementById("wl-matches-top");
+  filterButtons = document.querySelectorAll("[data-filter]");
+  urgencyButtons = document.querySelectorAll("[data-urgency-filter]");
+  countEl = document.getElementById("wl-count");
+  side = document.getElementById("wl-side");
+  mobileSlot = document.getElementById("wl-mobile-slot");
+}
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const iconCache = {};
@@ -724,6 +778,8 @@ function readStart() {
   return { id, mode };
 }
 
+function startUi() {
+bindDom();
 buildCards();
 if (searchInput) searchInput.addEventListener("input", () => syncSearch(searchInput, searchTop));
 if (searchTop) searchTop.addEventListener("input", () => syncSearch(searchTop, searchInput));
@@ -804,18 +860,17 @@ window.__tfaDash = {
 if (!canvas || !window.WebGLRenderingContext) {
   if (fallback) fallback.hidden = false;
 } else {
-  import("./vendor/three.module.min.js").then((mod) => {
-    THREE = mod;
-    const boot = () => {
-      Promise.resolve(startScene()).catch(() => {
-        if (fallback) fallback.hidden = false;
-      });
-    };
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(boot).catch(boot);
-    else boot();
-  }).catch(() => {
+  THREE = ThreeNS;
+  Promise.resolve(startScene()).catch(() => {
     if (fallback) fallback.hidden = false;
   });
+}
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", startUi);
+} else {
+  startUi();
 }
 
 async function startScene() {
@@ -830,7 +885,7 @@ async function startScene() {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.18;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   maxAnisotropy = renderer.capabilities.getMaxAnisotropy() || 8;
 
   const scene = new THREE.Scene();
@@ -843,7 +898,7 @@ async function startScene() {
   const key = new THREE.DirectionalLight(0xfff4e4, 1.72);
   key.position.set(-2.6, 4.6, 5.6);
   key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.mapSize.set(1024, 1024);
   scene.add(key);
   const fill = new THREE.DirectionalLight(0x9ec4ea, 0.62);
   fill.position.set(3.6, 1.6, 3.2);
@@ -945,20 +1000,25 @@ async function startScene() {
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
 
-  try {
-    const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all([
+  let bloomReady = Promise.resolve();
+  function loadBloom() {
+    bloomReady = Promise.all([
       import("./vendor/addons/postprocessing/EffectComposer.js"),
       import("./vendor/addons/postprocessing/RenderPass.js"),
       import("./vendor/addons/postprocessing/UnrealBloomPass.js"),
       import("./vendor/addons/postprocessing/OutputPass.js")
-    ]);
-    composer = new EffectComposer(renderer);
-    composer.addPass(new RenderPass(scene, camera));
-    const bloomPass = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.14, 0.22, 0.94);
-    composer.addPass(bloomPass);
-    composer.addPass(new OutputPass());
-  } catch (err) {
-    composer = null;
+    ]).then(([{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }]) => {
+      composer = new EffectComposer(renderer);
+      composer.addPass(new RenderPass(scene, camera));
+      const bloomPass = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.14, 0.22, 0.94);
+      composer.addPass(bloomPass);
+      composer.addPass(new OutputPass());
+      composer.setPixelRatio(renderer.getPixelRatio());
+      composer.setSize(Math.max(1, stage.clientWidth), Math.max(1, stage.clientHeight));
+    }).catch(() => {
+      composer = null;
+    });
+    return bloomReady;
   }
 
   function fitDistance(compact) {
@@ -1023,6 +1083,7 @@ async function startScene() {
     targetRotX = 0.04;
     targetRotY = THREE.MathUtils.clamp(-world.x * 0.03, -0.08, 0.08);
     if (animate) animating = true;
+    requestRender();
   }
 
   function paintLights(activeId) {
@@ -1058,6 +1119,7 @@ async function startScene() {
     targetRotX = defaultView.rotX;
     targetRotY = defaultView.rotY;
     animating = true;
+    requestRender();
   }
 
   function setScreen(view) {
@@ -1288,6 +1350,7 @@ async function startScene() {
     cluster.rotation.y = targetRotY;
     cluster.rotation.x = targetRotX;
     animating = false;
+    requestRender();
   });
 
   function endPointer(event) {
@@ -1318,15 +1381,18 @@ async function startScene() {
     paintLights(selectedId);
     if (id) showHoverTip(id);
     else if (tip) tip.hidden = true;
+    requestRender();
   });
   canvas.addEventListener("pointerleave", () => {
     hoverId = "";
     paintLights(selectedId);
     if (tip) tip.hidden = true;
+    requestRender();
   });
   window.addEventListener("resize", () => {
     resize();
     if (selectedId) placePanel(sheetOpen);
+    requestRender();
   });
   if (hitLayer) {
     hitLayer.innerHTML = "";
@@ -1346,9 +1412,18 @@ async function startScene() {
   applyCamera();
   if (selectedId) highlight(selectedId);
 
+  let frameQueued = false;
+  function requestRender() {
+    if (frameQueued) return;
+    frameQueued = true;
+    requestAnimationFrame(tick);
+  }
+
   function tick() {
+    frameQueued = false;
     const dt = Math.min(clock.getDelta(), 0.05);
     const cel = lightNodes.cel;
+    const flashing = Boolean(cel && selectedId === "cel" && selectedMode === "flashing" && !reduceMotion);
     if (cel && selectedId === "cel" && selectedMode === "flashing") {
       const on = reduceMotion ? true : Math.sin(clock.elapsedTime * 8) > 0;
       cel.glow.material.opacity = on ? 0.42 : 0.1;
@@ -1398,9 +1473,17 @@ async function startScene() {
       ready = true;
       stage.classList.add("is-ready");
     }
-    requestAnimationFrame(tick);
+    if (animating || dragging || flashing) requestRender();
   }
-  requestAnimationFrame(tick);
+  requestRender();
+  const startBloom = () => {
+    loadBloom().then(() => requestRender());
+  };
+  if (typeof window.requestIdleCallback === "function") {
+    window.requestIdleCallback(startBloom, { timeout: 400 });
+  } else {
+    window.setTimeout(startBloom, 0);
+  }
 
   sceneApi = {
     get ready() { return ready; },
