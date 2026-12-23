@@ -40,6 +40,10 @@ layout: null
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Starter Repair","serviceType":"Starter Repair","areaServed":{"@type":"City","name":"Colorado Springs"},"provider":{"@id":"https://truefixauto.co/#business"},"url":"https://truefixauto.co/starter-repair-colorado-springs.html","offers":{"@type":"Offer","priceCurrency":"USD","description":"By quote"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://truefixauto.co/services.html"},{"@type":"ListItem","position":3,"name":"Starter Repair","item":"https://truefixauto.co/starter-repair-colorado-springs.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it my battery or my starter?","acceptedAnswer":{"@type":"Answer","text":"A failing starter usually acts the same on a warm restart as on a cold one. A slow crank only on the first cold start points to the battery. We test the battery first."}},{"@type":"Question","name":"What does starter repair cost?","acceptedAnswer":{"@type":"Answer","text":"The price is a quote, and we explain it before any work."}},{"@type":"Question","name":"What is the warranty?","acceptedAnswer":{"@type":"Answer","text":"Your warranty starts the day your repair is completed. If something isn't right, call us at {{ site.data.business.phone_display }} and we'll take care of it."}},{"@type":"Question","name":"How do I book?","acceptedAnswer":{"@type":"Answer","text":"Tap Schedule Service, or call {{ site.data.business.phone_display }}."}}]}</script>
+
+<style id="info-sharp">
+.make-intro .make-photo.info-charging img { max-width: 100%; height: auto; object-fit: contain; }
+</style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -54,8 +58,8 @@ layout: null
     <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
   </div>
 </header>
-<section class="band cream intro-lift">
-  <div class="wrap narrow">
+<section class="band cream">
+  <div class="wrap make-intro">
     <div class="intro-card">
       <svg class="intro-card-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6.4 6.1L3 17.7 6.3 21l5.3-5.3a4.5 4.5 0 0 0 6.1-6.4L15 12l-3-3 2.7-2.7z"/></svg>
       <p class="lede">The starter needs work when the car cranks slowly.</p>
@@ -65,6 +69,9 @@ layout: null
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 6.4H21l-5.2 3.9 2 6.3L12 16.2 6.2 19.6l2-6.3L3 9.4h6.6z"/></svg>{{ site.data.business.rating }} on Google, {{ site.data.business.review_count }} Reviews</li>
       </ul>
     </div>
+    <figure class="make-photo info-charging">
+      <img src="img/services/charging-starting-system-1x.webp" srcset="img/services/charging-starting-system-1x.webp 1x, img/services/charging-starting-system-2x.webp 2x" width="1024" height="736" alt="TrueFix Auto Under the Hood 3D charging and starting system diagram with 12V battery, alternator, drive pulley, starter motor, starter solenoid, and battery cables labeled" style="object-fit: contain;" decoding="async">
+    </figure>
 </div>
   </section>
 <section class="band white">
