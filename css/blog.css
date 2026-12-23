@@ -24,4 +24,4 @@
 @media (min-width: 900px) { .hl-row { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; } .hl-label { font-size: 15px; } }
 @media (min-width: 1100px) { .post-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-.author-bio { margin: 10px auto 0; max-width: 46ch; font-size: 16px; line-height: 1.45; }
+.author-bio { margin: 8px 0 0; max-width: 52ch; font-size: 16px; line-height: 1.45; text-align: left; }
