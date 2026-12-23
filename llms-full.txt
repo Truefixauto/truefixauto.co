@@ -66,7 +66,7 @@ Eligible discount groups get 20% off labor on any service, up to $200 off, inclu
 - Healthcare worker discount: 20% off labor on any service, up to $200 off.
 - Senior discount: 20% off labor on any service, up to $200 off.
 - Student discount: 20% off labor on any service, up to $200 off.
-- Rideshare driver discount: 10% off labor on repairs, up to $200. It does not apply to the rideshare inspection.
+- Rideshare driver discount: 10% off labor on repairs, up to $200 off. It does not apply to the rideshare inspection.
 - Free brake inspection. We check your brake pads, rotors, calipers, and brake fluid and tell you exactly what we find. No obligation.
 - Every oil change includes a complimentary windshield washer fluid top off.
 - Free tire rotation with every oil change. Just ask for your free tire rotation!
@@ -81,8 +81,8 @@ Eligible discount groups get 20% off labor on any service, up to $200 off, inclu
 
 ## Digital vehicle inspection (DVI)
 
-A Digital Vehicle Inspection is how TrueFix Auto documents the condition of a vehicle. Technicians inspect key systems and record what they find with photos and notes, then send the report to the customer's phone or email. The customer sees exactly what the technicians see, and no work begins until the customer approves it.
-How it works: technicians inspect the vehicle and document it with photos and notes; the customer gets a digital report by text or email with photos and recommendations; the customer reviews the findings and approves services from their phone.
+A Digital Vehicle Inspection is how TrueFix Auto documents the condition of a vehicle. Technicians inspect key systems and record what they find with photos and notes. The customer sees exactly what the technicians see, and no work begins until the customer approves it.
+How it works: technicians inspect the vehicle and document it with photos and notes; the customer gets a digital report with photos and recommendations; the customer reviews the findings and approves services from their phone.
 Report colors: green means Good, inspected and OK; yellow means May Require Attention Soon; red means Requires Immediate Attention; gray means Incomplete.
 - [Digital Vehicle Inspection](https://truefixauto.co/digital-vehicle-inspection-colorado-springs.html)
 
