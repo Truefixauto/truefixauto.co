@@ -2074,6 +2074,35 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 }
 .tfa-make-shop-copy h2 { margin-bottom: 14px; }
 .tfa-make-shop-copy p:last-child { margin-bottom: 0; }
+#team.band { padding-top: 36px; padding-bottom: 36px; }
+#team h2 { margin-bottom: 14px; }
+.tfa-team {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.tfa-team-card {
+  background: #fff;
+  border: 1px solid var(--cream-2);
+  border-radius: 12px;
+  padding: 14px 12px;
+}
+.tfa-team-card h3 {
+  margin: 0 0 4px;
+  font-size: 22px;
+  line-height: 1.1;
+}
+.tfa-team-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.3;
+}
+@media (max-width: 900px) {
+  .tfa-team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tfa-team-card { padding: 10px; }
+  .tfa-team-card h3 { font-size: 18px; }
+}
 @media (max-width: 900px) {
   .tfa-make-shop {
     grid-template-columns: 175px minmax(0, 1fr);
