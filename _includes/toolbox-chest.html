@@ -1,0 +1,50 @@
+{%- assign tb_home = include.home -%}
+{%- if tb_home -%}
+  {%- assign tb_code = "/toolbox.html" -%}
+  {%- assign tb_warn = "/toolbox.html" -%}
+  {%- assign tb_sample = "/toolbox.html" -%}
+  {%- assign tb_maint = "/toolbox.html" -%}
+  {%- assign tb_due = "/toolbox.html" -%}
+  {%- assign tb_recall = "/toolbox.html" -%}
+  {%- assign tb_safe = "/toolbox.html" -%}
+  {%- assign tb_sizes = "(max-width: 768px) calc(100vw - 48px), min(1100px, calc(100vw - 80px))" -%}
+{%- else -%}
+  {%- assign tb_code = "code-lookup.html" -%}
+  {%- assign tb_warn = "warning-lights.html" -%}
+  {%- assign tb_sample = "sample-inspection.html" -%}
+  {%- assign tb_maint = "maintenance-schedule-colorado-springs.html" -%}
+  {%- assign tb_due = "whats-due.html" -%}
+  {%- assign tb_recall = "recall-checker.html" -%}
+  {%- assign tb_safe = "is-it-safe-to-drive.html" -%}
+  {%- assign tb_sizes = "(max-width: 768px) calc(100vw - 24px), min(1180px, calc(100vw - 24px))" -%}
+{%- endif -%}
+<div class="tb-stage" id="tb-stage">
+  <picture>
+    <source srcset="img/truefix-toolbox-768.webp 768w, img/truefix-toolbox.webp 1152w" sizes="{{ tb_sizes }}" type="image/webp">
+    {%- if tb_home -%}
+    <img src="img/truefix-toolbox.jpg" srcset="img/truefix-toolbox-768.jpg 768w, img/truefix-toolbox.jpg 1152w" sizes="{{ tb_sizes }}" width="1152" height="864" alt="TrueFix Auto green rolling tool chest with tools on the open hutch" loading="lazy" decoding="async">
+    {%- else -%}
+    <img src="img/truefix-toolbox.jpg" srcset="img/truefix-toolbox-768.jpg 768w, img/truefix-toolbox.jpg 1152w" sizes="{{ tb_sizes }}" width="1152" height="864" alt="TrueFix Auto green rolling tool chest with Code Lookup, Warning Lights, Sample Inspection, Maintenance Schedule, What's Due, Recall Checker, and Safe to Drive on the open hutch" fetchpriority="high">
+    {%- endif -%}
+  </picture>
+  {%- if tb_home -%}
+  <a class="tb-stage-hitall" href="/toolbox.html" tabindex="-1" aria-hidden="true"></a>
+  {%- endif -%}
+  <span class="tb-glow tb-glow-scan" aria-hidden="true"></span>
+  <span class="tb-glow tb-glow-dash" aria-hidden="true"></span>
+  <span class="tb-glow tb-glow-tablet" aria-hidden="true"></span>
+  <span class="tb-beacon tb-beacon-1" aria-hidden="true"></span>
+  <span class="tb-beacon tb-beacon-2" aria-hidden="true"></span>
+  <span class="tb-beacon tb-beacon-3" aria-hidden="true"></span>
+  <span class="tb-beacon tb-beacon-4" aria-hidden="true"></span>
+  <span class="tb-beacon tb-beacon-5" aria-hidden="true"></span>
+  <span class="tb-beacon tb-beacon-6" aria-hidden="true"></span>
+  <span class="tb-beacon tb-beacon-7" aria-hidden="true"></span>
+  <a class="tb-hit" href="{{ tb_code }}" aria-label="Code Lookup" style="left:12.2%;top:17.5%;width:12.2%;height:28.5%;"><span class="tb-tip">Code Lookup</span></a>
+  <a class="tb-hit" href="{{ tb_warn }}" aria-label="Warning Lights" style="left:23.8%;top:25.5%;width:14.6%;height:20.5%;"><span class="tb-tip">Warning Lights</span></a>
+  <a class="tb-hit" href="{{ tb_sample }}" aria-label="Sample Inspection" style="left:38%;top:23.5%;width:14.2%;height:22.5%;"><span class="tb-tip">Sample Inspection</span></a>
+  <a class="tb-hit" href="{{ tb_maint }}" aria-label="Maintenance Schedule" style="left:52%;top:19.5%;width:12.4%;height:26.5%;"><span class="tb-tip">Maintenance Schedule</span></a>
+  <a class="tb-hit" href="{{ tb_due }}" aria-label="What's Due" style="left:63.8%;top:26%;width:10.4%;height:20%;"><span class="tb-tip">What's Due</span></a>
+  <a class="tb-hit" href="{{ tb_recall }}" aria-label="Recall Checker" style="left:73.6%;top:21.5%;width:10.6%;height:24.5%;"><span class="tb-tip">Recall Checker</span></a>
+  <a class="tb-hit" href="{{ tb_safe }}" aria-label="Safe to Drive" style="left:83.6%;top:28%;width:9.4%;height:18%;"><span class="tb-tip">Safe to Drive</span></a>
+</div>

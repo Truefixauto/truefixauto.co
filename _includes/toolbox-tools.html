@@ -1,0 +1,29 @@
+{%- assign tb_home = include.home -%}
+{%- if tb_home -%}
+  {%- assign tb_code = "/toolbox.html" -%}
+  {%- assign tb_warn = "/toolbox.html" -%}
+  {%- assign tb_sample = "/toolbox.html" -%}
+  {%- assign tb_maint = "/toolbox.html" -%}
+  {%- assign tb_due = "/toolbox.html" -%}
+  {%- assign tb_recall = "/toolbox.html" -%}
+  {%- assign tb_safe = "/toolbox.html" -%}
+{%- else -%}
+  {%- assign tb_code = "code-lookup.html" -%}
+  {%- assign tb_warn = "warning-lights.html" -%}
+  {%- assign tb_sample = "sample-inspection.html" -%}
+  {%- assign tb_maint = "maintenance-schedule-colorado-springs.html" -%}
+  {%- assign tb_due = "whats-due.html" -%}
+  {%- assign tb_recall = "recall-checker.html" -%}
+  {%- assign tb_safe = "is-it-safe-to-drive.html" -%}
+{%- endif -%}
+<nav aria-label="Toolbox tools">
+  <ul class="tb-tools">
+    <li><a class="tb-soon" href="{{ tb_code }}">Code Lookup</a></li>
+    <li><a class="tb-live" href="{{ tb_warn }}">Warning Lights</a></li>
+    <li><a class="tb-soon" href="{{ tb_sample }}">Sample Inspection</a></li>
+    <li><a class="tb-live" href="{{ tb_maint }}">Maintenance Schedule</a></li>
+    <li><a class="tb-soon" href="{{ tb_due }}">What's Due</a></li>
+    <li><a class="tb-soon" href="{{ tb_recall }}">Recall Checker</a></li>
+    <li><a class="tb-live" href="{{ tb_safe }}">Safe to Drive</a></li>
+  </ul>
+</nav>
