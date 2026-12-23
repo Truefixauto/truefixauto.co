@@ -320,7 +320,7 @@ p, li, label, summary { color: inherit; background: transparent; }
   justify-content: center;
   text-align: center;
   color: #fff;
-  background: #111 url("../img/car-front.jpg") center/cover no-repeat;
+  background: #111;
 }
 .hero.hero-tools {
   background-image: url("../img/tools-green.jpg");
