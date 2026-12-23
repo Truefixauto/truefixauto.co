@@ -169,7 +169,10 @@
     flashcel: { text: 'A flashing check engine light means pull over safely and call the shop right away. This is not the same as a steady check engine light. Open the Warning Light Decoder, or call (719) 877-3191.', actions: ['cel', 'call'] },
     unsafe: { text: 'Pull over safely and call the shop before driving further. Smoke, a burning smell, or a steering failure is not safe to keep driving with. Call (719) 877-3191.', actions: ['call', 'inspect'] },
     sunday: { text: 'We are closed on Sundays. Our shop hours are Monday to Saturday, 9:00 AM to 5:00 PM.', actions: ['book', 'call'] },
-    fallback: { text: 'For a specific quote or question about your vehicle, give us a call at (719) 877-3191 or book online.', actions: ['call', 'book'], send: true }
+    fallback: { text: 'For a specific quote or question about your vehicle, give us a call at (719) 877-3191 or book online.', actions: ['call', 'book'], send: true },
+    referral: { text: 'Yes. The referral program gives your friend $25 off and gives you a $25 credit. A $100 minimum service purchase is required on both sides. One $25 credit per visit. Referral credits cannot be combined with other discounts.', actions: ['referral'] },
+    brakelight: { text: 'A brake light that is out is a lighting issue. Other drivers may not see you stop. Check the brake lights, and have a failed bulb replaced. If the bulbs look fine, have the circuit checked. Open the Warning Light Decoder, or call (719) 877-3191.', actions: ['bulb', 'call'] },
+    abs: { text: 'If the ABS light is on by itself, the regular hydraulic brakes still stop the car, though anti-lock pulsing will not engage in a hard stop or on slick Colorado roads. Schedule an inspection soon. If the ABS light is on with a red brake warning light, or if pedal feel or braking changes, do not drive it. Pull over safely and have it towed or inspected right away. Open the Warning Light Decoder, or call (719) 877-3191.', actions: ['abs', 'abspage', 'call'] }
   };
 
   function bookNow() {
@@ -202,7 +205,11 @@
       rideshare: ['/rideshare-driver-discount.html', 'Rideshare driver discount'],
       oillight: ['/warning-lights.html?light=oil', 'Warning Light Decoder'],
       cel: ['/warning-lights.html?light=cel', 'Warning Light Decoder'],
-      brakespage: ['/brake-repair-colorado-springs.html', 'Brake repair']
+      brakespage: ['/brake-repair-colorado-springs.html', 'Brake repair'],
+      referral: ['/referral-program-colorado-springs.html', 'Referral program'],
+      bulb: ['/warning-lights.html?light=bulb', 'Warning Light Decoder'],
+      abs: ['/warning-lights.html?light=abs', 'Warning Light Decoder'],
+      abspage: ['/abs-repair-colorado-springs.html', 'ABS repair']
     };
     var spec = map[kind];
     var a = document.createElement('a');
@@ -372,9 +379,12 @@
     if (/firefighter|fire fighter|\bems\b|\bemt\b|paramedic|first responder/.test(s)) return 'fireems';
     if (/rideshare|ride share|\buber\b|\blyft\b/.test(s)) return 'rideshare';
     if (/militar|veteran|national guard|\breserves?\b|\breservists?\b|retiree|spouse|\barmy\b|\bnavy\b|air force|marines/.test(s)) return 'military';
+    if (/referr?al|refer a friend|refer friend/.test(s)) return 'referral';
     if (/discount|coupon|deal/.test(s)) return 'discounts';
     if (/mobile|come to me|come to my|my house|my home|to my door/.test(s)) return 'mobile';
     if (/financ/.test(s)) return 'financing';
+    if (/brake lights?/.test(s) && /\b(?:out|bulb|burn(?:ed|t)?|not working|failed|replace)\b/.test(s)) return 'brakelight';
+    if (/\babs\b/.test(s)) return 'abs';
     if (/brake/.test(s)) return 'brakes';
     if (/oil/.test(s)) return 'oil';
     if (/wheel alignment|alignment|\balign\b|pulling|crooked steering|camber|\btoe\b/.test(s)) return 'alignment';
