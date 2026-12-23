@@ -793,6 +793,7 @@ p.about-closer,
   z-index: 0;
   pointer-events: none;
 }
+.path-road { overflow: visible; }
 .path-step { position: relative; z-index: 1; text-align: center; padding: 0 10px; }
 .path-step:nth-child(even) { margin-top: 156px; }
 .path-node { width: 84px; height: 84px; margin: 0 auto 12px; position: relative; }
@@ -1276,10 +1277,20 @@ p.about-closer,
   .path::before {
     content: "";
     position: absolute;
-    left: 49px;
+    left: 40px;
     top: 42px;
     bottom: 42px;
-    border-left: 2px dashed var(--green-btn);
+    width: 10px;
+    background: #1a1a1a;
+    border-radius: 6px;
+  }
+  .path::after {
+    content: "";
+    position: absolute;
+    left: 44px;
+    top: 48px;
+    bottom: 48px;
+    border-left: 2px dashed #F3EBDD;
   }
   .path-step, .path-step:nth-child(even) {
     margin-top: 0;
