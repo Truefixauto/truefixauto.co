@@ -1,0 +1,427 @@
+/* VIN Validator: dark Toolbox hero matching Recall Checker. */
+#tfa-vin {
+  --vv-green: #44822e;
+  --vv-green-dark: #2e6b1e;
+  --vv-ink: #111827;
+  --vv-muted: #4b5563;
+  --vv-line: #e5e7eb;
+  --vv-soft: #f5f7f5;
+  --vv-white: #ffffff;
+  --vv-dark: #0e130f;
+  --vv-dark-2: #121914;
+  background: var(--vv-soft);
+  color: var(--vv-ink);
+  overflow-x: hidden;
+}
+#tfa-vin [hidden] { display: none !important; }
+#tfa-vin main { background: var(--vv-soft); }
+#tfa-vin .vv-hero {
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(96, 152, 72, 0.22), transparent 46%),
+    linear-gradient(180deg, #121914 0%, #0e130f 100%);
+  border-bottom: 1px solid rgba(79, 154, 53, 0.28);
+  padding: 28px 0 10px;
+  text-align: center;
+  color: #fff;
+}
+#tfa-vin .vv-hero-inner,
+#tfa-vin .vv-wrap {
+  width: min(880px, calc(100% - 24px));
+  margin: 0 auto;
+}
+#tfa-vin .vv-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+#tfa-vin .vv-back,
+#tfa-vin .vv-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+#tfa-vin .vv-back {
+  border: 1px solid rgba(125, 186, 92, 0.45);
+  background: rgba(68, 130, 46, 0.18);
+  color: #b7e3a4;
+}
+#tfa-vin .vv-back:hover { color: #fff; border-color: #7dba5c; }
+#tfa-vin .vv-pill {
+  border: 1px solid rgba(125, 186, 92, 0.35);
+  background: rgba(14, 19, 15, 0.55);
+  color: #d9f5cc;
+}
+#tfa-vin .vv-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.16);
+}
+#tfa-vin .vv-hero h1 {
+  margin: 0 0 12px;
+  color: #fff;
+  font-size: clamp(34px, 6vw, 56px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+#tfa-vin .vv-sub {
+  max-width: 40rem;
+  margin: 0 auto 22px;
+  color: #cbd5e1;
+  font-size: 17px;
+  line-height: 1.45;
+}
+#tfa-vin .vv-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 auto;
+  padding: 6px 14px;
+  background: #fff;
+  border: 1px solid var(--vv-line);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+}
+#tfa-vin .vv-search svg { flex: none; color: #9ca3af; }
+#tfa-vin .vv-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  border: 0;
+  background: transparent;
+  color: var(--vv-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  outline: none;
+  text-transform: uppercase;
+}
+#tfa-vin .vv-search input::placeholder { color: #6b7280; text-transform: none; letter-spacing: 0; }
+#tfa-vin .vv-input-actions,
+#tfa-vin .vv-samples,
+#tfa-vin .vv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0 0;
+}
+#tfa-vin .vv-ghost,
+#tfa-vin .vv-sample,
+#tfa-vin .vv-recall {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+#tfa-vin .vv-ghost {
+  border: 1px solid rgba(125, 186, 92, 0.4);
+  background: rgba(14, 19, 15, 0.45);
+  color: #d9f5cc;
+}
+#tfa-vin .vv-sample {
+  border: 1px solid rgba(125, 186, 92, 0.28);
+  background: transparent;
+  color: #b7e3a4;
+}
+#tfa-vin .vv-ghost:hover,
+#tfa-vin .vv-sample:hover { color: #fff; border-color: #7dba5c; }
+#tfa-vin .vv-copy-note { margin: 8px 0 0; color: #bbf7d0; font-size: 13px; }
+#tfa-vin .vv-decode {
+  margin: 16px auto 0;
+  padding: 14px 12px 12px;
+  background: #161f18;
+  border: 1px solid rgba(79, 154, 53, 0.28);
+  border-radius: 18px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+}
+#tfa-vin .vv-tiles,
+#tfa-vin .vv-groups {
+  display: grid;
+  grid-template-columns: repeat(17, minmax(0, 1fr));
+  gap: 4px;
+}
+#tfa-vin .vv-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1.12;
+  min-width: 0;
+  border: 1px solid #4b5b50;
+  border-radius: 8px;
+  background: #1c261f;
+  color: #94a3b8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(10px, 2.4vw, 18px);
+  font-weight: 700;
+  line-height: 1;
+}
+#tfa-vin .vv-tile.is-on { color: #fff; border-color: transparent; }
+#tfa-vin .vv-tile.is-wmi.is-on { background: var(--vv-green); }
+#tfa-vin .vv-tile.is-desc.is-on { background: #0b1220; border-color: #64748b; }
+#tfa-vin .vv-tile.is-check.is-ok { background: #16a34a; color: #fff; border-color: transparent; }
+#tfa-vin .vv-tile.is-check.is-bad { background: #dc2626; color: #fff; border-color: transparent; }
+#tfa-vin .vv-tile.is-year.is-on { background: #10b981; }
+#tfa-vin .vv-tile.is-plant.is-on { background: #334155; }
+#tfa-vin .vv-tile.is-serial.is-on {
+  background: #fff;
+  color: #111827;
+  border-color: #e5e7eb;
+}
+#tfa-vin .vv-tile.is-badchar {
+  background: #7f1d1d;
+  color: #fecaca;
+  border-color: #f87171;
+}
+#tfa-vin .vv-groups {
+  margin-top: 6px;
+  color: #d1d5db;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+#tfa-vin .vv-groups span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#tfa-vin .vv-short { display: none; }
+#tfa-vin .vv-g-wmi { grid-column: 1 / 4; }
+#tfa-vin .vv-g-desc { grid-column: 4 / 9; }
+#tfa-vin .vv-g-check { grid-column: 9 / 10; }
+#tfa-vin .vv-g-year { grid-column: 10 / 11; }
+#tfa-vin .vv-g-plant { grid-column: 11 / 12; }
+#tfa-vin .vv-g-serial { grid-column: 12 / 18; }
+#tfa-vin .vv-legend {
+  margin: 10px 0 0;
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.4;
+}
+#tfa-vin .vv-verdict,
+#tfa-vin .vv-break,
+#tfa-vin .vv-specs {
+  margin-top: 14px;
+  padding: 14px;
+  background: #161f18;
+  border: 1px solid rgba(79, 154, 53, 0.28);
+  border-radius: 16px;
+  text-align: left;
+}
+#tfa-vin .vv-verdict.is-ok {
+  background: linear-gradient(180deg, #14532d 0%, #161f18 70%);
+  border-color: #22c55e;
+}
+#tfa-vin .vv-verdict.is-bad {
+  background: linear-gradient(180deg, #7f1d1d 0%, #161f18 70%);
+  border-color: #f87171;
+}
+#tfa-vin .vv-verdict.is-warn {
+  background: linear-gradient(180deg, #78350f 0%, #161f18 70%);
+  border-color: #fbbf24;
+}
+#tfa-vin .vv-verdict-kicker {
+  margin: 0 0 4px;
+  color: #86efac;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+#tfa-vin .vv-verdict.is-bad .vv-verdict-kicker { color: #fecaca; }
+#tfa-vin .vv-verdict.is-warn .vv-verdict-kicker { color: #fde68a; }
+#tfa-vin .vv-verdict h2 {
+  margin: 0 0 6px;
+  color: #fff;
+  font-size: clamp(22px, 4vw, 30px);
+  line-height: 1.1;
+  text-transform: none;
+}
+#tfa-vin .vv-verdict p,
+#tfa-vin .vv-break p,
+#tfa-vin .vv-specs p { margin: 0; color: #cbd5e1; }
+#tfa-vin .vv-verdict-note { margin-top: 8px !important; color: #fde68a !important; }
+#tfa-vin .vv-math { margin-top: 12px; }
+#tfa-vin .vv-math summary {
+  cursor: pointer;
+  color: #bbf7d0;
+  font-weight: 700;
+}
+#tfa-vin .vv-math-wrap { overflow-x: auto; margin-top: 10px; }
+#tfa-vin .vv-math table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+#tfa-vin .vv-math th,
+#tfa-vin .vv-math td {
+  padding: 6px 8px;
+  border-bottom: 1px solid rgba(125, 186, 92, 0.2);
+  text-align: left;
+  color: #e5e7eb;
+}
+#tfa-vin .vv-math-sum { margin: 10px 0 0; color: #d9f5cc; font-weight: 700; }
+#tfa-vin .vv-breaks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+#tfa-vin .vv-break { margin-top: 0; padding: 12px; }
+#tfa-vin .vv-break-label {
+  margin: 0 0 4px !important;
+  color: #86efac !important;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+#tfa-vin .vv-break strong {
+  display: block;
+  margin: 0 0 6px;
+  color: #fff;
+  font-size: 18px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+#tfa-vin .vv-go {
+  min-height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--vv-green);
+  color: #fff;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+#tfa-vin .vv-go:hover { background: var(--vv-green-dark); }
+#tfa-vin .vv-recall {
+  border: 1px solid rgba(125, 186, 92, 0.45);
+  background: rgba(68, 130, 46, 0.18);
+  color: #b7e3a4;
+}
+#tfa-vin .vv-status { margin: 12px 0 0; font-size: 14px; }
+#tfa-vin .vv-status.is-error { color: #fecaca; }
+#tfa-vin .vv-status.is-load { color: #bbf7d0; }
+#tfa-vin .vv-specs h2 {
+  margin: 0 0 6px;
+  color: #fff;
+  font-size: 22px;
+  text-transform: none;
+}
+#tfa-vin .vv-specs-name { margin: 0 0 12px !important; color: #fff !important; font-weight: 700; }
+#tfa-vin .vv-spec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+#tfa-vin .vv-spec {
+  padding: 10px;
+  background: #1c261f;
+  border-radius: 10px;
+}
+#tfa-vin .vv-spec span {
+  display: block;
+  color: #86efac;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+#tfa-vin .vv-spec strong { color: #fff; font-size: 14px; }
+#tfa-vin .vv-section { padding: 16px 0; }
+#tfa-vin .vv-guide { background: #f5f7f5; }
+#tfa-vin .vv-faq {
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(96, 152, 72, 0.16), transparent 46%),
+    #111713;
+  color: #fff;
+}
+#tfa-vin .vv-cta { background: #f5f7f5; }
+#tfa-vin .vv-guide h2,
+#tfa-vin .vv-faq h2,
+#tfa-vin .vv-cta h2 {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 4vw, 34px);
+  text-align: center;
+  text-transform: none;
+}
+#tfa-vin .vv-guide h2,
+#tfa-vin .vv-cta h2 { color: var(--vv-ink); }
+#tfa-vin .vv-faq h2 { color: #fff; }
+#tfa-vin .vv-guide-grid {
+  display: grid;
+  gap: 8px;
+}
+#tfa-vin .vv-guide-card,
+#tfa-vin .vv-cta-card {
+  padding: 18px;
+  background: #fff;
+  border: 1px solid var(--vv-line);
+  border-radius: 16px;
+}
+#tfa-vin .vv-guide-card { padding: 10px 12px; }
+#tfa-vin .vv-guide-card h3 {
+  margin: 0 0 6px;
+  color: var(--vv-ink);
+  font-size: 18px;
+  text-transform: none;
+}
+#tfa-vin .vv-guide-card p,
+#tfa-vin .vv-cta-card p { margin: 0; color: var(--vv-muted); font-size: 14px; line-height: 1.4; }
+#tfa-vin .vv-faq-list { display: grid; gap: 10px; }
+#tfa-vin .vv-faq details {
+  padding: 14px 16px;
+  background: #18211a;
+  border: 1px solid rgba(79, 154, 53, 0.28);
+  border-radius: 14px;
+}
+#tfa-vin .vv-faq summary {
+  cursor: pointer;
+  color: #fff;
+  font-weight: 700;
+}
+#tfa-vin .vv-faq details p { margin: 10px 0 0; color: #cbd5e1; }
+#tfa-vin .vv-cta-card .btns { margin: 16px 0 0; }
+#tfa-vin .vv-cta .btn-book {
+  background: var(--vv-green);
+  border-color: var(--vv-green);
+}
+#tfa-vin .vv-cta .btn-book:hover {
+  background: var(--vv-green-dark);
+  border-color: var(--vv-green-dark);
+}
+@media (min-width: 760px) {
+  #tfa-vin .vv-breaks { grid-template-columns: repeat(4, 1fr); }
+  #tfa-vin .vv-guide-grid { grid-template-columns: repeat(3, 1fr); }
+  #tfa-vin .vv-spec-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 430px) {
+  #tfa-vin .vv-tiles,
+  #tfa-vin .vv-groups { gap: 2px; }
+  #tfa-vin .vv-tile { border-radius: 5px; font-size: 10px; }
+  #tfa-vin .vv-groups { font-size: 8px; letter-spacing: 0.02em; }
+  #tfa-vin .vv-long { display: none; }
+  #tfa-vin .vv-short { display: inline; }
+  #tfa-vin .vv-legend { font-size: 11px; }
+  #tfa-vin .vv-search { padding-left: 10px; padding-right: 10px; }
+  #tfa-vin .vv-hero { padding-bottom: 88px; }
+  #tfa-vin .vv-section:last-of-type { padding-bottom: 120px; }
+}

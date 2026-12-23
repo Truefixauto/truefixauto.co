@@ -489,4 +489,13 @@
   makeSel.disabled = true;
   modelSel.disabled = true;
   renderTiles("");
+
+  (function bootFromQuery() {
+    var params = new URLSearchParams(window.location.search);
+    var vin = cleanVin(params.get("vin") || "");
+    if (vin.length !== 17) return;
+    vinInput.value = vin;
+    renderTiles(vin);
+    runVin();
+  })();
 })();
