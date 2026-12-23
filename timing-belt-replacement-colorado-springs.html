@@ -43,6 +43,19 @@ layout: null
 
 <style id="info-sharp">
 .make-intro .make-photo.info-timingbelt img { max-width: 100%; height: auto; object-fit: contain; }
+.belt-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+.belt-compare-grid .card { min-width: 0; }
+.belt-compare-grid .card h3 { margin: 0 0 12px; }
+.belt-compare-grid .card p { margin: 0 0 12px; }
+.belt-compare-grid .card p:last-child { margin-bottom: 0; }
+@media (max-width: 640px) {
+  .belt-compare-grid { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
@@ -76,6 +89,22 @@ layout: null
     </figure>
 </div>
   </section>
+<section class="band white">
+  <div class="wrap">
+    <h2>Timing Belt vs. Serpentine Belt: What's the Difference?</h2>
+    <div class="belt-compare-grid">
+      <article class="card">
+        <h3>Timing Belt</h3>
+        <p>A toothed belt hidden behind an engine cover that keeps your camshaft and crankshaft spinning in exact sync (and often drives the water pump). It shows little warning before failing, and on interference engines, a snapped timing belt can cause major engine damage.</p>
+      </article>
+      <article class="card">
+        <h3>Serpentine Belt</h3>
+        <p>A long, ribbed belt on the outside of the engine that powers accessories like your alternator, power steering pump, and A/C compressor. You can usually see cracks or hear squealing when it wears out, and replacing it is a much faster, lower-cost job.</p>
+        <p><a href="serpentine-belt-colorado-springs.html">Learn about serpentine belt service</a></p>
+      </article>
+    </div>
+  </div>
+</section>
 <section class="band white">
   <div class="wrap">
     <h2>Signs to watch</h2>
