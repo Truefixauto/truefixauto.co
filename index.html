@@ -38,8 +38,8 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/shop-exterior-960.webp" type="image/webp" imagesrcset="img/shop-exterior-640.webp 640w, img/shop-exterior-960.webp 960w, img/shop-exterior-1280.webp 1280w, img/shop-exterior-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
-<link rel="preload" href="css/site.css?v=57" as="style">
-<link rel="stylesheet" href="css/site.css?v=57">
+<link rel="preload" href="css/site.css?v=58" as="style">
+<link rel="stylesheet" href="css/site.css?v=58">
 <link rel="stylesheet" href="css/toolbox.css?v=1">
 <style>
 #top .hero-phone { display: none; }
@@ -48,6 +48,42 @@ layout: null
   #top .hero-phone { display: inline; margin-left: 6px; }
 }
 #top .hero-addr { margin: 8px 0 0; color: #F3EBDD; font-size: 16px; }
+#top .btn-toolbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(17, 17, 17, 0.55);
+  color: #fff;
+  border: 2px solid #609848;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+#top .btn-toolbox:hover {
+  background: rgba(17, 17, 17, 0.72);
+  border-color: #7dba5c;
+  color: #fff;
+}
+#top .hero-toolbox-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #609848;
+  box-shadow: 0 0 8px 2px rgba(96, 152, 72, 0.9);
+  flex: 0 0 auto;
+  animation: hero-toolbox-pulse 1.8s ease-in-out infinite;
+}
+@keyframes hero-toolbox-pulse {
+  0%, 100% { box-shadow: 0 0 6px 1px rgba(96, 152, 72, 0.7); }
+  50% { box-shadow: 0 0 12px 3px rgba(96, 152, 72, 0.98); }
+}
+@media (max-width: 700px) {
+  #top .btns .btn-toolbox {
+    flex: 1 1 100%;
+    max-width: min(320px, 100%);
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
 #contact .visit-map {
   margin-top: 22px;
   border-radius: 16px;
@@ -232,6 +268,7 @@ layout: null
     <div class="btns">
       <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
       <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now <span class="hero-phone">{{ site.data.business.phone_display }}</span></a>
+      <a class="btn btn-toolbox" href="/toolbox.html"><span class="hero-toolbox-dot" aria-hidden="true"></span>TRUEFIX AUTO TOOLBOX</a>
     </div>
     <p class="hero-meta"><strong>{{ site.data.business.rating }}</strong> from {{ site.data.business.review_count }} Google reviews &middot; Colorado Springs</p>
     <p class="hero-addr">{{ site.data.business.street }}, {{ site.data.business.city_line }}</p>
