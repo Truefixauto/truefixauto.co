@@ -1,3 +1,21 @@
+{%- comment -%}
+  Hide the bottom-left Safe to Drive launcher on Toolbox pages.
+  Skip the markup entirely so it cannot flash on load.
+  A page can also set toolbox: true in front matter.
+{%- endcomment -%}
+{%- assign tfa_hide_drive = false -%}
+{%- if page.toolbox or page.hide_safe_drive -%}
+  {%- assign tfa_hide_drive = true -%}
+{%- endif -%}
+{%- assign tfa_toolbox_urls = "/toolbox.html|/toolbox|/toolbox/|/whats-due.html|/warning-lights.html|/is-it-safe-to-drive.html|/vin-validator.html|/recall-checker.html|/code-lookup.html|/sample-inspection.html" | split: "|" -%}
+{%- if tfa_toolbox_urls contains page.url -%}
+  {%- assign tfa_hide_drive = true -%}
+{%- endif -%}
+{%- assign tfa_toolbox_paths = "toolbox.html|whats-due.html|warning-lights.html|is-it-safe-to-drive.html|vin-validator.html|recall-checker.html|code-lookup.html|sample-inspection.html" | split: "|" -%}
+{%- if tfa_toolbox_paths contains page.path -%}
+  {%- assign tfa_hide_drive = true -%}
+{%- endif -%}
+{%- unless tfa_hide_drive -%}
 <div class="tfa-drive" id="tfa-drive">
   <div class="tfa-drive-dim" hidden></div>
   <button class="tfa-drive-launch" type="button" aria-expanded="false" aria-controls="tfa-drive-panel" aria-haspopup="dialog" aria-label="{% if include.lang == "es" %}¿Es seguro manejar?{% else %}Safe to drive?{% endif %}" aria-describedby="tfa-drive-tip">
@@ -794,3 +812,4 @@
   else boot();
 })();
 </script>
+{%- endunless -%}
