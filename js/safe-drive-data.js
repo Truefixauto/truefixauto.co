@@ -96,10 +96,16 @@ window.TFA_SAFE_DRIVE = {
   },
   flagTake: "If a red flag is on, stop treating this like a maybe. Get the car safe, then let a shop prove the cause before anyone talks parts.",
   overrideCopy: "How the car feels always beats a single symptom — stop safely and call for a tow.",
+  gradeNotes: {
+    brakes: "Colorado Springs grades change the brake story. Coming down Ute Pass on Highway 24, or dropping off a Pikes Peak road, thin pads and tired fluid heat up fast. If the pedal already feels long or a wheel smells hot, do not keep riding the brakes down the hill.",
+    cooling: "A marginal cooling system can look fine on the flats and then climb on a grade. Highway 24 up Ute Pass and the Pikes Peak roads put extra heat into the engine. If the gauge is rising on a climb, pull over safely and let it cool."
+  },
   scenarios: [
     {
       id: "grind-brake",
       title: "Grinding when braking",
+      keywords: ["grinding", "grind", "brakes", "metal on metal", "stopping"],
+      gradeNote: "Colorado Springs grades change the brake story. Coming down Ute Pass on Highway 24, or dropping off a Pikes Peak road, thin pads and tired fluid heat up fast. If the pedal already feels long or a wheel smells hot, do not keep riding the brakes down the hill.",
       zone: "front",
       sense: "hear",
       when: ["brake"],
@@ -117,6 +123,8 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "squeal-brake",
       title: "Squeal when braking",
+      keywords: ["squeal", "squeak", "brakes", "chirp", "wear tab"],
+      gradeNote: "Colorado Springs grades change the brake story. Coming down Ute Pass on Highway 24, or dropping off a Pikes Peak road, thin pads and tired fluid heat up fast. If the pedal already feels long or a wheel smells hot, do not keep riding the brakes down the hill.",
       zone: "front",
       sense: "hear",
       when: ["brake"],
@@ -134,6 +142,7 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "click-turn",
       title: "Clicking or popping in a turn",
+      keywords: ["clicking", "click", "popping", "turn", "cv axle", "cv joint"],
       zone: "front",
       sense: "hear",
       when: ["turn"],
@@ -151,6 +160,7 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "hum-speed",
       title: "Hum or roar that rises with speed",
+      keywords: ["hum", "roar", "bearing", "highway", "wheel noise"],
       zone: "rear",
       sense: "hear",
       when: ["highway"],
@@ -168,6 +178,7 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "clunk-bump",
       title: "Clunk over bumps",
+      keywords: ["clunk", "bump", "knock", "suspension"],
       zone: "rear",
       sense: "hear",
       when: ["bump"],
@@ -185,6 +196,7 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "belt-squeal",
       title: "Belt squeal on a cold start",
+      keywords: ["belt squeal", "squeal", "cold start", "serpentine"],
       zone: "hood",
       sense: "hear",
       when: ["idle"],
@@ -202,6 +214,7 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "knock-tick",
       title: "Engine knock or tick",
+      keywords: ["knock", "tick", "engine noise", "lifter"],
       zone: "hood",
       sense: "hear",
       when: ["idle", "any"],
@@ -219,6 +232,8 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "hiss-hood",
       title: "Hissing under the hood",
+      keywords: ["hiss", "hissing", "vacuum", "coolant"],
+      gradeNote: "A marginal cooling system can look fine on the flats and then climb on a grade. Highway 24 up Ute Pass and the Pikes Peak roads put extra heat into the engine. If the gauge is rising on a climb, pull over safely and let it cool.",
       zone: "hood",
       sense: "hear",
       when: ["idle"],
@@ -236,6 +251,7 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "exhaust-roar",
       title: "Loud exhaust roar",
+      keywords: ["exhaust", "roar", "loud muffler", "fumes"],
       zone: "under",
       sense: "hear",
       when: ["any", "idle"],
@@ -253,6 +269,7 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "cabin-rattle",
       title: "Rattle inside the cabin over bumps",
+      keywords: ["rattle", "cabin", "trim", "bumps"],
       zone: "cabin",
       sense: "hear",
       when: ["bump"],
@@ -270,6 +287,8 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "spongy-pedal",
       title: "Soft or spongy brake pedal",
+      keywords: ["soft pedal", "spongy", "brake pedal", "sinking pedal"],
+      gradeNote: "Colorado Springs grades change the brake story. Coming down Ute Pass on Highway 24, or dropping off a Pikes Peak road, thin pads and tired fluid heat up fast. If the pedal already feels long or a wheel smells hot, do not keep riding the brakes down the hill.",
       zone: "front",
       sense: "feel",
       when: ["brake"],
@@ -287,6 +306,7 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "shake-highway",
       title: "Steering wheel shakes at highway speed",
+      keywords: ["steering shake", "shake", "vibration", "shimmy", "highway"],
       zone: "front",
       sense: "feel",
       when: ["highway"],
@@ -304,6 +324,7 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "pull-drive",
       title: "Car pulls while driving",
+      keywords: ["pulls", "pulling", "drift", "alignment"],
       zone: "front",
       sense: "feel",
       when: ["highway", "brake"],
@@ -321,6 +342,7 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "rough-idle",
       title: "Rough idle or stalling",
+      keywords: ["rough idle", "stall", "shaking", "misfire"],
       zone: "hood",
       sense: "feel",
       when: ["idle"],
@@ -338,6 +360,7 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "slow-crank",
       title: "Slow crank on a cold morning",
+      keywords: ["battery", "wont start", "won't start", "slow crank", "dead battery", "no start", "clicking starter"],
       zone: "hood",
       sense: "feel",
       when: ["idle"],
@@ -355,6 +378,8 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "vibe-brake",
       title: "Shake or pulse when braking",
+      keywords: ["shake when braking", "pulse", "vibration", "rotors"],
+      gradeNote: "Colorado Springs grades change the brake story. Coming down Ute Pass on Highway 24, or dropping off a Pikes Peak road, thin pads and tired fluid heat up fast. If the pedal already feels long or a wheel smells hot, do not keep riding the brakes down the hill.",
       zone: "front",
       sense: "feel",
       when: ["brake"],
@@ -372,6 +397,7 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "rear-hop",
       title: "Rear feels loose or hops over bumps",
+      keywords: ["rear bounce", "hops", "loose rear", "shocks"],
       zone: "rear",
       sense: "feel",
       when: ["bump"],
@@ -389,6 +415,8 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "sweet-smell",
       title: "Sweet or maple-syrup smell",
+      keywords: ["sweet smell", "maple", "coolant", "antifreeze", "burning smell"],
+      gradeNote: "A marginal cooling system can look fine on the flats and then climb on a grade. Highway 24 up Ute Pass and the Pikes Peak roads put extra heat into the engine. If the gauge is rising on a climb, pull over safely and let it cool.",
       zone: "hood",
       sense: "smell",
       when: ["any", "idle"],
@@ -406,6 +434,7 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "rotten-egg",
       title: "Rotten-egg or sulfur smell",
+      keywords: ["rotten egg", "sulfur", "converter"],
       zone: "under",
       sense: "smell",
       when: ["any"],
@@ -423,6 +452,7 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "burn-oil",
       title: "Burning oil or rubber smell",
+      keywords: ["burning smell", "burning oil", "rubber smell", "hot oil"],
       zone: "hood",
       sense: "smell",
       when: ["any", "idle"],
@@ -440,6 +470,8 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "steam-hot",
       title: "Steam or a climbing temp gauge",
+      keywords: ["overheating", "overheat", "steam", "temp gauge", "hot engine"],
+      gradeNote: "A marginal cooling system can look fine on the flats and then climb on a grade. Highway 24 up Ute Pass and the Pikes Peak roads put extra heat into the engine. If the gauge is rising on a climb, pull over safely and let it cool.",
       zone: "hood",
       sense: "smell",
       when: ["any", "idle"],
@@ -457,6 +489,7 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "puddle",
       title: "Fluid puddle underneath",
+      keywords: ["puddle", "leak", "fluid", "dripping"],
       zone: "under",
       sense: "smell",
       when: ["any"],
@@ -474,6 +507,7 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "smoke-hood",
       title: "Smoke from under the hood",
+      keywords: ["smoke", "smoking", "fire", "hood smoke"],
       zone: "hood",
       sense: "smell",
       when: ["any"],
@@ -491,6 +525,7 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "cabin-fuel",
       title: "Fuel smell inside the cabin",
+      keywords: ["fuel smell", "gas smell", "gasoline"],
       zone: "cabin",
       sense: "smell",
       when: ["any"],
@@ -508,6 +543,7 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "flash-cel",
       title: "Flashing check engine light",
+      keywords: ["flashing check engine", "flashing cel", "check engine light", "flashing light"],
       zone: "dash",
       sense: "dash",
       when: ["any"],
@@ -525,6 +561,7 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "oil-light",
       title: "Red oil pressure light",
+      keywords: ["oil light", "oil pressure", "oil can", "red oil"],
       zone: "dash",
       sense: "dash",
       when: ["any", "idle"],
@@ -542,6 +579,7 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "battery-light",
       title: "Red battery light",
+      keywords: ["battery light", "charging", "alternator"],
       zone: "dash",
       sense: "dash",
       when: ["any"],
@@ -559,6 +597,8 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "temp-light",
       title: "Temperature warning on the dash",
+      keywords: ["temperature warning", "temp light", "overheating", "hot"],
+      gradeNote: "A marginal cooling system can look fine on the flats and then climb on a grade. Highway 24 up Ute Pass and the Pikes Peak roads put extra heat into the engine. If the gauge is rising on a climb, pull over safely and let it cool.",
       zone: "dash",
       sense: "dash",
       when: ["any", "idle"],
@@ -576,6 +616,8 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "abs-light",
       title: "ABS light is on",
+      keywords: ["abs light", "abs", "anti lock"],
+      gradeNote: "Colorado Springs grades change the brake story. Coming down Ute Pass on Highway 24, or dropping off a Pikes Peak road, thin pads and tired fluid heat up fast. If the pedal already feels long or a wheel smells hot, do not keep riding the brakes down the hill.",
       zone: "dash",
       sense: "dash",
       when: ["brake", "any"],
@@ -593,6 +635,7 @@ window.TFA_SAFE_DRIVE = {
     {
       id: "steady-cel",
       title: "Steady check engine light",
+      keywords: ["check engine", "steady light", "cel", "service engine"],
       zone: "dash",
       sense: "dash",
       when: ["any"],
