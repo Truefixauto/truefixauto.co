@@ -1,0 +1,54 @@
+{%- assign tb_kind = include.kind | default: "maintenance" -%}
+<aside class="tb-callout" aria-label="TrueFix Toolbox">
+  <div class="tb-callout-wrap">
+    {%- if tb_kind == "diagnostics" -%}
+    <p>Have a dash light on? Decode it with <a href="/warning-lights.html">Warning Lights</a>, or tap the symptom in <a href="/is-it-safe-to-drive.html">Safe to Drive</a>.</p>
+    {%- elsif tb_kind == "inspection" -%}
+    <p>Buying or checking a vehicle? See <a href="/whats-due.html">What's Due</a> by mileage, decode the <a href="/vin-validator.html">VIN Validator</a>, and run the <a href="/recall-checker.html">Recall Checker</a>.</p>
+    {%- elsif tb_kind == "fluids" -%}
+    <p>Not sure when fluids or other service are due? Check <a href="/whats-due.html">What's Due</a> by mileage, or open the <a href="/maintenance-schedule-colorado-springs.html">Maintenance Schedule</a>.</p>
+    {%- elsif tb_kind == "brakes" -%}
+    <p>Soft pedal, grind, or a brake light on? Check <a href="/is-it-safe-to-drive.html">Safe to Drive</a>, or decode the dash light with <a href="/warning-lights.html">Warning Lights</a>.</p>
+    {%- elsif tb_kind == "battery" -%}
+    <p>Slow crank or a battery light on? Check <a href="/is-it-safe-to-drive.html">Safe to Drive</a>, or decode the dash light with <a href="/warning-lights.html">Warning Lights</a>.</p>
+    {%- elsif tb_kind == "engine" -%}
+    <p>Car acting up or a dash light on? Check <a href="/is-it-safe-to-drive.html">Safe to Drive</a>, or decode it with <a href="/warning-lights.html">Warning Lights</a>.</p>
+    {%- elsif tb_kind == "cooling" -%}
+    <p>Running hot or a temperature light on? Check <a href="/is-it-safe-to-drive.html">Safe to Drive</a>, or decode the dash light with <a href="/warning-lights.html">Warning Lights</a>.</p>
+    {%- elsif tb_kind == "chassis" -%}
+    <p>Not sure if it is safe to keep driving? Tap the symptom in <a href="/is-it-safe-to-drive.html">Safe to Drive</a>.</p>
+    {%- else -%}
+    <p>Not sure what's due at your mileage? Check <a href="/whats-due.html">What's Due</a>, or open the <a href="/maintenance-schedule-colorado-springs.html">Maintenance Schedule</a>.</p>
+    {%- endif -%}
+  </div>
+</aside>
+<style>
+.tb-callout {
+  background: #F3EBDD;
+  padding: 14px 0 0;
+}
+.tb-callout-wrap {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+}
+.tb-callout p {
+  margin: 0;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid #d9cdb6;
+  border-left: 5px solid #3F7A32;
+  border-radius: 10px;
+  color: #1A1A1A;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.tb-callout a {
+  color: #2F5D26;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.tb-callout a:hover,
+.tb-callout a:focus-visible { color: #111; }
+.tb-callout :focus-visible { outline: 3px solid #609848; outline-offset: 3px; }
+</style>
