@@ -62,16 +62,6 @@
   height: 100%;
 }
 #tfa-due .wd-lift-frame { position: absolute; inset: 0; }
-#tfa-due .wd-lift-car {
-  position: absolute;
-  left: 13.6%;
-  bottom: 4.2%;
-  width: 72.8%;
-  height: auto;
-  max-width: none;
-  z-index: 2;
-}
-#tfa-due .wd-lift-move { position: relative; z-index: 1; }
 #tfa-due .wd-lift-rig {
   position: absolute;
   inset: 0;
@@ -85,7 +75,7 @@
 }
 @keyframes wd-lift-cycle {
   0%, 9% { transform: translateY(0); }
-  40%, 55% { transform: translateY(-26%); }
+  40%, 55% { transform: translateY(-15px); }
   86%, 100% { transform: translateY(0); }
 }
 @keyframes wd-lift-glow {
@@ -106,7 +96,7 @@
 @media (prefers-reduced-motion: reduce) {
   #tfa-due .wd-lift-rig {
     animation: none;
-    transform: translateY(-13%);
+    transform: translateY(-7.5px);
   }
   #tfa-due .wd-lift-glow {
     animation: none;
