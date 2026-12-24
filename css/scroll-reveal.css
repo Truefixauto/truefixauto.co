@@ -1,0 +1,53 @@
+/* Homepage-only scroll reveal. Loaded by index.html.
+   Elements stay visible unless JS adds html.has-scroll-reveal. */
+
+html.has-scroll-reveal .hero {
+  opacity: 1;
+}
+
+html.has-scroll-reveal .tfa-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--tfa-reveal-delay, 0ms);
+}
+
+html.has-scroll-reveal .tfa-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.has-scroll-reveal .tfa-reveal.is-instant {
+  transition: none;
+  transition-delay: 0ms;
+}
+
+html.has-scroll-reveal .tfa-reveal.is-settled {
+  opacity: 1;
+  transform: none;
+  transition: none;
+  transition-delay: 0ms;
+}
+
+/* Keep existing card hover lift after the reveal finishes. */
+html.has-scroll-reveal a.why-card.tfa-reveal.is-settled:hover,
+html.has-scroll-reveal .tile.tfa-reveal.is-settled:hover {
+  transform: translateY(-2px);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.has-scroll-reveal .tfa-reveal,
+  html.has-scroll-reveal .tfa-reveal.is-revealed,
+  html.has-scroll-reveal .tfa-reveal.is-instant,
+  html.has-scroll-reveal .tfa-reveal.is-settled,
+  html.has-scroll-reveal a.why-card.tfa-reveal.is-settled:hover,
+  html.has-scroll-reveal .tile.tfa-reveal.is-settled:hover {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    transition-delay: 0ms;
+  }
+}

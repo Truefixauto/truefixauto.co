@@ -41,6 +41,21 @@ layout: null
 <link rel="preload" href="css/site.css?v=58" as="style">
 <link rel="stylesheet" href="css/site.css?v=58">
 <link rel="stylesheet" href="css/toolbox.css?v=3">
+<link rel="stylesheet" href="css/scroll-reveal.css">
+<script>
+(function () {
+  try {
+    if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("has-scroll-reveal");
+    }
+  } catch (e) {}
+  window.setTimeout(function () {
+    if (!window.__tfaScrollRevealReady) {
+      document.documentElement.classList.remove("has-scroll-reveal");
+    }
+  }, 2500);
+})();
+</script>
 <style>
 #top .hero-phone { display: none; }
 @media (min-width: 901px) {
@@ -670,6 +685,7 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
 if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();</script>
 <script src="js/site.js?v=19" defer></script>
+<script src="js/scroll-reveal.js"></script>
 <script>
 (function () {
   var board = document.querySelector("#how .path-board");
