@@ -138,14 +138,16 @@ html:has(#tfa-fluids) { background: #0b0e13; }
 }
 #tfa-fluids .fc-pin-label {
   position: absolute;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: rgba(11, 14, 19, 0.9);
+  max-width: 108px;
+  padding: 3px 7px;
+  border-radius: 10px;
+  background: rgba(11, 14, 19, 0.92);
   border: 1px solid rgba(245, 184, 0, 0.55);
   color: #fff;
   font-size: 11px;
-  line-height: 1.2;
-  white-space: nowrap;
+  line-height: 1.15;
+  text-align: center;
+  white-space: normal;
   pointer-events: none;
 }
 #tfa-fluids .fc-pin.is-on .fc-pin-label {
@@ -430,7 +432,7 @@ html:has(#tfa-fluids) { background: #0b0e13; }
 }
 @media (max-width: 979px) {
   #tfa-fluids .fc-band { padding-bottom: 88px; }
-  #tfa-fluids .fc-pin-label { font-size: 10px; padding: 2px 6px; }
+  #tfa-fluids .fc-pin-label { font-size: 9px; padding: 2px 5px; max-width: 78px; }
   #tfa-fluids .fc-swatches { grid-template-columns: 1fr; }
 }
 @media (min-width: 980px) {

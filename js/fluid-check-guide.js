@@ -172,14 +172,14 @@ const FLUIDS = [
 ];
 
 const PINS = {
-  brake: { x: 26.5, y: 21.0, side: "below" },
-  air: { x: 14.5, y: 57.0, side: "right" },
-  oil: { x: 62.5, y: 41.5, side: "left" },
-  trans: { x: 62.0, y: 20.5, side: "below" },
-  cabin: { x: 45.0, y: 8.0, side: "below" },
-  coolant: { x: 76.5, y: 22.0, side: "below" },
-  steer: { x: 84.5, y: 48.5, side: "below" },
-  washer: { x: 89.0, y: 68.0, side: "left" }
+  brake: { x: 26.5, y: 21.0, side: "below", label: "Brake Fluid" },
+  air: { x: 14.5, y: 57.0, side: "right", label: "Engine<br>Air Filter" },
+  oil: { x: 62.5, y: 41.5, side: "left", label: "Engine Oil" },
+  trans: { x: 62.0, y: 20.5, side: "above", label: "Automatic<br>Transmission Fluid" },
+  cabin: { x: 45.0, y: 8.0, side: "below", label: "Cabin Air Filter" },
+  coolant: { x: 76.5, y: 22.0, side: "below", label: "Coolant<br>(Antifreeze)" },
+  steer: { x: 84.5, y: 48.5, side: "left", label: "Power Steering<br>Fluid" },
+  washer: { x: 89.0, y: 68.0, side: "left", label: "Windshield<br>Washer Fluid" }
 };
 
 const LEAKS = {
@@ -412,7 +412,7 @@ function buildPins() {
     btn.setAttribute("aria-pressed", "false");
     btn.style.left = pin.x + "%";
     btn.style.top = pin.y + "%";
-    btn.innerHTML = '<span class="fc-pin-dot" aria-hidden="true"></span><span class="fc-pin-label">' + info.short + "</span>";
+    btn.innerHTML = '<span class="fc-pin-dot" aria-hidden="true"></span><span class="fc-pin-label">' + (pin.label || info.name) + "</span>";
     btn.addEventListener("click", () => selectFluid(info.id, "pin"));
     layer.appendChild(btn);
   });
