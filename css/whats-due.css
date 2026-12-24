@@ -188,6 +188,12 @@
 #tfa-due .wd-count { margin: 2px 0 0; color: #86efac; font-size: 13px; font-weight: 700; }
 #tfa-due .wd-utils { display: flex; gap: 6px; }
 #tfa-due .wd-copy-note { margin: 0 0 8px; color: #bbf7d0; font-size: 12px; }
+#tfa-due .wd-manual {
+  margin: 0 0 8px;
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.35;
+}
 #tfa-due .wd-telemetry {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

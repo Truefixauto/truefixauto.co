@@ -97,168 +97,168 @@
 
   var MAKE_SPEC = {
     Mazda: {
-      oil: "Full synthetic 0W-20 (Skyactiv). 7.5k normal, 5k severe per Mazda.",
+      oil: "Full synthetic 0W-20 on most non-turbo Skyactiv engines (turbo trims may use 5W-30 — verified by VIN).",
       oilMi: 7500, oilSevere: 5000,
       trans: "Mazda FZ fluid — replace ~60k under mountain/severe service.",
       transMi: 60000,
       coolant: "Mazda FL22 (green) coolant. First at 120,000 mi, then every 60,000 mi.",
       coolFirst: 120000, coolThen: 60000,
-      plugs: "Iridium spark plugs at 75,000 mi per Mazda.",
-      diff: "Mazda AWD rear differential gear oil."
+      plugs: "Iridium spark plugs around 75,000 mi on most non-turbo models (sooner on turbo trims).",
+      diff: "Mazda AWD rear differential / PTU gear oil, verified by VIN."
     },
     Subaru: {
-      oil: "Full synthetic 0W-20 (Boxer).",
+      oil: "Full synthetic 0W-20 on most Subaru Boxer engines (some turbo or older trims differ — verified by VIN).",
       oilMi: 6000, oilSevere: 3750,
       trans: "Subaru Lineartronic CVT fluid.",
       transMi: 30000,
       coolant: "Subaru Super Coolant (blue). First at 137,500 mi, then every 75,000 mi.",
       coolFirst: 137500, coolThen: 75000,
-      plugs: "Iridium spark plugs at 60,000 mi per Subaru.",
+      plugs: "Iridium spark plugs around 60,000 mi on most Subaru models (confirm by VIN).",
       diff: "Subaru front and rear differential gear oil."
     },
     Toyota: {
-      oil: "Full synthetic 0W-20. Toyota severe service shortens the oil interval.",
+      oil: "Full synthetic 0W-20 on most late Toyota gas engines (some trucks and older trims differ — verified by VIN).",
       oilMi: 10000, oilSevere: 5000,
       trans: "Toyota WS automatic transmission fluid.",
       cvt: "Toyota CVT / hybrid transaxle fluid.",
       transMi: 60000,
       coolant: "Toyota Super Long Life Coolant (pink). First at 100,000 mi, then every 50,000 mi.",
       coolFirst: 100000, coolThen: 50000,
-      plugs: "Iridium spark plugs at 120,000 mi per Toyota.",
-      diff: "Toyota hypoid gear oil for the differentials."
+      plugs: "Iridium spark plugs around 120,000 mi on most Toyota models (sooner on some turbo or older engines).",
+      diff: "Toyota hypoid gear oil for differentials and transfer units."
     },
     Honda: {
-      oil: "Full synthetic 0W-20. Follow the Honda oil-life monitor; severe service is sooner.",
+      oil: "Full synthetic 0W-20 on most late Honda gas engines (some turbo or older trims differ — verified by VIN).",
       oilMi: 7500, oilSevere: 5000,
       trans: "Honda ATF DW-1.",
       cvt: "Honda HCF-2 CVT fluid.",
       transMi: 30000,
       coolant: "Honda Type 2 coolant (blue). First at 120,000 mi, then every 60,000 mi.",
       coolFirst: 120000, coolThen: 60000,
-      plugs: "Iridium spark plugs around 100,000–105,000 mi per Honda.",
-      diff: "Honda Dual Pump AWD rear differential fluid."
+      plugs: "Iridium spark plugs around 100,000–105,000 mi on most Honda models (confirm by VIN).",
+      diff: "Honda AWD rear differential / transfer unit fluid, verified by VIN."
     },
     Ford: {
-      oil: "Full synthetic 5W-30 on most EcoBoost engines; 5W-20 on some older gas engines.",
+      oil: "Full synthetic 5W-30 on most EcoBoost engines; 5W-20 on some older or non-turbo gas engines — verified by VIN.",
       oilMi: 10000, oilSevere: 5000,
       trans: "Ford Mercon ULV or Mercon LV, depending on the transmission.",
       transMi: 60000,
       coolant: "Motorcraft Orange or Yellow coolant, per the under-hood cap.",
       coolFirst: 100000, coolThen: 50000,
-      plugs: "Iridium spark plugs at 100,000 mi on most late Ford gas engines.",
-      diff: "Ford hypoid gear oil for axles and transfer case."
+      plugs: "Iridium spark plugs around 100,000 mi on most late Ford gas engines (sooner on some turbo trims).",
+      diff: "Ford hypoid gear oil for axles, PTU, and transfer case."
     },
     Chevrolet: {
-      oil: "dexos full synthetic 0W-20 on most late gas engines.",
+      oil: "dexos full synthetic 0W-20 on most late Chevy gas engines (some turbo or truck trims differ — verified by VIN).",
       oilMi: 7500, oilSevere: 5000,
       trans: "DEXRON HP or DEXRON VI, depending on the transmission.",
       transMi: 45000,
       coolant: "DEX-COOL (orange).",
       coolFirst: 150000, coolThen: 50000,
-      plugs: "Iridium spark plugs at 100,000 mi per GM.",
-      diff: "GM hypoid gear oil for axles and transfer case."
+      plugs: "Iridium spark plugs around 100,000 mi on most GM gas engines (confirm by VIN).",
+      diff: "GM hypoid gear oil for axles, PTU, and transfer case."
     },
     GMC: {
-      oil: "dexos full synthetic 0W-20 on most late gas engines.",
+      oil: "dexos full synthetic 0W-20 on most late GMC gas engines (some turbo or truck trims differ — verified by VIN).",
       oilMi: 7500, oilSevere: 5000,
       trans: "DEXRON HP or DEXRON VI, depending on the transmission.",
       transMi: 45000,
       coolant: "DEX-COOL (orange).",
       coolFirst: 150000, coolThen: 50000,
-      plugs: "Iridium spark plugs at 100,000 mi per GM.",
-      diff: "GM hypoid gear oil for axles and transfer case."
+      plugs: "Iridium spark plugs around 100,000 mi on most GM gas engines (confirm by VIN).",
+      diff: "GM hypoid gear oil for axles, PTU, and transfer case."
     },
     Ram: {
-      oil: "Full synthetic 0W-20 or 5W-20 on gas Rams; 5W-40 on many Cummins diesels.",
+      oil: "Full synthetic 0W-20 or 5W-20 on most gas Rams; 5W-40 on many Cummins diesels — verified by VIN.",
       oilMi: 10000, oilSevere: 5000,
       trans: "Mopar ATF+4 or the specified 8-speed fluid.",
       transMi: 60000,
       coolant: "Mopar OAT coolant.",
       coolFirst: 100000, coolThen: 50000,
-      plugs: "Iridium spark plugs at 100,000 mi on gas Rams.",
+      plugs: "Iridium spark plugs around 100,000 mi on most gas Rams (confirm by VIN).",
       diff: "Mopar hypoid gear oil for axles and transfer case."
     },
     Jeep: {
-      oil: "Full synthetic 0W-20 on most late Jeep gas engines.",
+      oil: "Full synthetic 0W-20 on most late Jeep gas engines (some turbo or older trims differ — verified by VIN).",
       oilMi: 10000, oilSevere: 5000,
       trans: "Mopar ATF or the specified 8/9-speed fluid.",
       transMi: 60000,
       coolant: "Mopar OAT coolant.",
       coolFirst: 100000, coolThen: 50000,
-      plugs: "Iridium spark plugs at 100,000 mi per Jeep.",
+      plugs: "Iridium spark plugs around 100,000 mi on most Jeep models (confirm by VIN).",
       diff: "Mopar hypoid gear oil for axles and transfer case."
     },
     Nissan: {
-      oil: "Full synthetic 0W-20 on most late Nissan gas engines.",
+      oil: "Full synthetic 0W-20 on most late Nissan gas engines (some turbo or older trims differ — verified by VIN).",
       oilMi: 7500, oilSevere: 5000,
       trans: "Nissan Matic S or Matic K automatic fluid.",
       cvt: "Nissan NS-3 CVT fluid.",
       transMi: 30000,
       coolant: "Nissan blue long-life coolant.",
       coolFirst: 105000, coolThen: 75000,
-      plugs: "Iridium spark plugs at 105,000 mi per Nissan.",
-      diff: "Nissan gear oil for the rear differential."
+      plugs: "Iridium spark plugs around 105,000 mi on most Nissan models (confirm by VIN).",
+      diff: "Nissan gear oil for the rear differential / transfer unit."
     },
     Hyundai: {
-      oil: "Full synthetic 0W-20 or 5W-30, per the oil cap.",
+      oil: "Full synthetic 0W-20 or 5W-30, per the oil cap. Turbo and non-turbo trims can differ — verified by VIN.",
       oilMi: 7500, oilSevere: 5000,
       trans: "Hyundai SP-IV automatic fluid.",
       cvt: "Hyundai CVT fluid.",
       transMi: 60000,
       coolant: "Hyundai long-life coolant.",
       coolFirst: 120000, coolThen: 30000,
-      plugs: "Iridium spark plugs around 97,500 mi per Hyundai.",
-      diff: "Hyundai gear oil for the rear differential."
+      plugs: "Iridium spark plugs around 97,500 mi on most Hyundai models (sooner on some turbo trims).",
+      diff: "Hyundai gear oil for the rear differential / transfer unit."
     },
     Kia: {
-      oil: "Full synthetic 0W-20 or 5W-30, per the oil cap.",
+      oil: "Full synthetic 0W-20 or 5W-30, per the oil cap. Turbo and non-turbo trims can differ — verified by VIN.",
       oilMi: 7500, oilSevere: 5000,
       trans: "Kia SP-IV automatic fluid.",
       transMi: 60000,
       coolant: "Kia long-life coolant.",
       coolFirst: 120000, coolThen: 30000,
-      plugs: "Iridium spark plugs around 97,500 mi per Kia.",
-      diff: "Kia gear oil for the rear differential."
+      plugs: "Iridium spark plugs around 97,500 mi on most Kia models (sooner on some turbo trims).",
+      diff: "Kia gear oil for the rear differential / transfer unit."
     },
     Volkswagen: {
-      oil: "VW 508 00 / 509 00 0W-20 or the viscosity on the oil cap. Euro synthetic interval.",
+      oil: "VW 508 00 / 509 00 0W-20 or the viscosity on the oil cap. Turbo and non-turbo trims can differ — verified by VIN.",
       oilMi: 10000, oilSevere: 5000,
       trans: "VW automatic or DSG fluid, per the transmission code.",
       transMi: 40000,
       coolant: "VW G13 coolant.",
       coolFirst: 100000, coolThen: 50000,
-      plugs: "Spark plugs at 60,000 mi on most turbo VW engines.",
-      diff: "VW gear oil for the rear differential."
+      plugs: "Spark plugs around 60,000 mi on most turbo VW engines (confirm by VIN).",
+      diff: "VW gear oil for the rear differential / transfer unit."
     },
     Audi: {
-      oil: "Audi / VW 508 00 0W-20 or the viscosity on the oil cap. Euro synthetic interval.",
+      oil: "Audi / VW 508 00 0W-20 or the viscosity on the oil cap. Turbo trims can differ — verified by VIN.",
       oilMi: 10000, oilSevere: 5000,
       trans: "Audi automatic or S tronic fluid, per the transmission code.",
       transMi: 40000,
       coolant: "Audi G13 coolant.",
       coolFirst: 100000, coolThen: 50000,
-      plugs: "Spark plugs around 55,000 mi on most turbo Audi engines.",
-      diff: "Audi gear oil for the rear differential."
+      plugs: "Spark plugs around 55,000 mi on most turbo Audi engines (confirm by VIN).",
+      diff: "Audi gear oil for the rear differential / transfer unit."
     },
     BMW: {
-      oil: "BMW Longlife-01 or Longlife-17 FE, per the oil cap. Euro synthetic interval.",
+      oil: "BMW Longlife-01 or Longlife-17 FE, per the oil cap. Engine trims can differ — verified by VIN.",
       oilMi: 10000, oilSevere: 5000,
       trans: "BMW automatic transmission fluid.",
       transMi: 50000,
       coolant: "BMW coolant.",
       coolFirst: 100000, coolThen: 50000,
-      plugs: "Spark plugs at 60,000 mi on most turbo BMW engines.",
-      diff: "BMW gear oil for the rear differential."
+      plugs: "Spark plugs around 60,000 mi on most turbo BMW engines (confirm by VIN).",
+      diff: "BMW gear oil for the rear differential / transfer unit."
     },
     "Mercedes-Benz": {
-      oil: "Mercedes 229.5 / 229.51 or 229.71, per the oil cap. Euro synthetic interval.",
+      oil: "Mercedes 229.5 / 229.51 or 229.71, per the oil cap. Engine trims can differ — verified by VIN.",
       oilMi: 10000, oilSevere: 5000,
       trans: "Mercedes automatic transmission fluid.",
       transMi: 60000,
       coolant: "Mercedes coolant.",
       coolFirst: 100000, coolThen: 50000,
-      plugs: "Spark plugs at 60,000 mi on most turbo Mercedes engines.",
-      diff: "Mercedes gear oil for the rear differential."
+      plugs: "Spark plugs around 60,000 mi on most turbo Mercedes engines (confirm by VIN).",
+      diff: "Mercedes gear oil for the rear differential / transfer unit."
     }
   };
 
@@ -629,7 +629,7 @@
         id: "chain", name: "Timing chain, guides and tensioner check", kind: "mile",
         first: 120000, then: 30000, interval: 30000, next: chainNext,
         status: firstThenStatus(miles, chainNext, 30000), moved: false, priority: "repair",
-        spec: "High-mileage chain engines still need a check for cold-start rattle, VVT and oil-control health, and front-cover seepage.",
+        spec: "Check cold-start rattle, VVT and oil-control health, and front-cover seepage. Exact belt vs. chain configuration is verified by VIN.",
         href: PAGES.engine
       });
     }
@@ -663,7 +663,7 @@
       var diffInt = (state.chips.tow || state.chips.mountain) ? 30000 : 30000;
       var diffNext = nextMileage(miles, diffInt);
       addItem(items, {
-        id: "diff", name: "Front and rear differential fluid", kind: "mile", interval: diffInt, next: diffNext,
+        id: "diff", name: "Differential & transfer unit fluid", kind: "mile", interval: diffInt, next: diffNext,
         status: statusFor(miles, diffNext, diffInt), moved: false, priority: "repair",
         spec: spec.diff, href: PAGES.diff
       });
