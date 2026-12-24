@@ -93,7 +93,7 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
 if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();</script>
 <script>(function(){var K="tfa_careers_sent";var f=document.getElementById("form-thanks");var fm=f?f.parentNode.querySelector("form"):document.querySelector("form");if(fm)fm.addEventListener("submit",function(){try{sessionStorage.setItem(K,"1");}catch(e){}});if(new URLSearchParams(location.search).get("sent")==="1"){var ok=false;try{ok=sessionStorage.getItem(K)==="1";sessionStorage.removeItem(K);}catch(e){}if(ok&&f)f.hidden=false;try{var u=new URL(location.href);u.searchParams.delete("sent");history.replaceState(null,"",u.pathname+u.search+u.hash);}catch(e){}}})();</script>
-<script src="js/site.js?v=20" defer></script>
+<script src="js/site.js?v=21" defer></script>
 
 </body>
 </html>

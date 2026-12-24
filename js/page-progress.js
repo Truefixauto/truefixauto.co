@@ -9,10 +9,21 @@
     return el ? String(el.textContent || "").replace(/\s+/g, " ").trim() : "";
   }
 
-  function shortLabel(text) {
+  function shortLabel(text, index) {
     var clean = String(text || "").replace(/\s+/g, " ").trim();
-    if (clean.length <= 22) return clean;
-    return clean.slice(0, 20).replace(/\s+\S*$/, "") + "…";
+    var lower = clean.toLowerCase();
+    if (/sign/.test(lower)) return "Signs";
+    if (/includ/.test(lower)) return "Included";
+    if (/why/.test(lower)) return "Why TrueFix";
+    if (/warrant/.test(lower)) return "Warranty";
+    if (/before you|faq|question/.test(lower)) return "FAQ";
+    if (/other work|related/.test(lower)) return "Related";
+    if (/happy|review/.test(lower)) return "Reviews";
+    if (/check/.test(lower)) return "Checks";
+    if (/overview|intro/.test(lower)) return "Overview";
+    if (index === 0) return "Overview";
+    var words = clean.split(" ").filter(Boolean);
+    return words.slice(0, 2).join(" ");
   }
 
   function isServicePage() {
@@ -37,7 +48,7 @@
       var heading = section.querySelector("h2");
       if (!heading) return;
       if (!section.id) section.id = "tfa-sec-" + (index + 1);
-      out.push({ el: section, label: shortLabel(textOf(heading)) });
+      out.push({ el: section, label: shortLabel(textOf(heading), out.length - 1) });
     });
     return out.slice(0, 8);
   }
@@ -72,9 +83,17 @@
 
   function setActive(id) {
     if (!track) return;
-    track.querySelectorAll(".tfa-progress-btn").forEach(function (btn) {
-      btn.classList.toggle("is-active", btn.getAttribute("data-target") === id);
+    var buttons = track.querySelectorAll(".tfa-progress-btn");
+    var activeIndex = 0;
+    buttons.forEach(function (btn, index) {
+      var on = btn.getAttribute("data-target") === id;
+      btn.classList.toggle("is-active", on);
+      if (on) activeIndex = index;
     });
+    var fill = track.querySelector(".tfa-progress-fill > span");
+    if (fill && buttons.length) {
+      fill.style.width = (((activeIndex + 1) / buttons.length) * 100) + "%";
+    }
   }
 
   function jumpTo(el) {
@@ -92,6 +111,8 @@
     track = document.createElement("nav");
     track.className = "tfa-progress";
     track.setAttribute("aria-label", "Page sections");
+    var steps = document.createElement("div");
+    steps.className = "tfa-progress-steps";
     items.forEach(function (item) {
       var btn = document.createElement("button");
       btn.type = "button";
@@ -99,8 +120,14 @@
       btn.setAttribute("data-target", item.el.id);
       btn.textContent = item.label;
       btn.addEventListener("click", function () { jumpTo(item.el); });
-      track.appendChild(btn);
+      steps.appendChild(btn);
     });
+    var fill = document.createElement("div");
+    fill.className = "tfa-progress-fill";
+    fill.setAttribute("aria-hidden", "true");
+    fill.appendChild(document.createElement("span"));
+    track.appendChild(steps);
+    track.appendChild(fill);
     if (host.firstChild) host.insertBefore(track, host.firstChild);
     else host.appendChild(track);
 
