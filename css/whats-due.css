@@ -148,10 +148,16 @@
 }
 #tfa-due .wd-recall-pill.is-clear { color: #86efac; border-color: #22c55e; }
 #tfa-due .wd-recall-pill.is-open { color: #fecaca; border-color: #f87171; }
+#tfa-due .wd-privacy {
+  margin: 10px 0 0;
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.4;
+}
+#tfa-due .wd-empty .wd-privacy { margin-top: 8px; }
 #tfa-due .wd-empty,
 #tfa-due .wd-notice,
-#tfa-due .wd-how,
-#tfa-due .wd-faq-list details {
+#tfa-due .wd-faq-card {
   padding: 12px;
   background: var(--wd-card);
   border: 1px solid var(--wd-line);
@@ -159,10 +165,9 @@
 }
 #tfa-due .wd-empty p,
 #tfa-due .wd-notice p,
-#tfa-due .wd-how p,
-#tfa-due .wd-faq-list p { margin: 0; color: var(--wd-muted); }
+#tfa-due .wd-faq-card p { margin: 0; color: var(--wd-muted); }
 #tfa-due .wd-notice h2,
-#tfa-due .wd-how h2,
+#tfa-due .wd-about-head h2,
 #tfa-due .wd-headstrip h2 {
   margin: 0;
   color: #fff;
@@ -324,12 +329,39 @@
 #tfa-due .wd-mile strong { color: #86efac; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
 #tfa-due .wd-mile p { margin: 2px 0 0; color: #fff; font-weight: 700; }
 #tfa-due .wd-mile ul { margin: 4px 0 0; padding-left: 18px; color: var(--wd-muted); }
-#tfa-due .wd-below { padding: 0 0 28px; }
-#tfa-due .wd-how { margin-bottom: 10px; }
-#tfa-due .wd-how h2 { margin-bottom: 6px; font-size: 18px; }
-#tfa-due .wd-faq-list { display: grid; gap: 8px; }
-#tfa-due .wd-faq-list summary { cursor: pointer; color: #fff; font-weight: 700; }
-#tfa-due .wd-faq-list p { margin-top: 8px; }
+#tfa-due .wd-below { padding: 4px 0 28px; }
+#tfa-due .wd-about-head { margin: 0 0 12px; }
+#tfa-due .wd-about-head h2 { font-size: 22px; line-height: 1.15; }
+#tfa-due .wd-faq-list {
+  display: grid;
+  gap: 8px;
+}
+#tfa-due .wd-faq-card h3 {
+  margin: 0 0 6px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: none;
+}
+#tfa-due .wd-faq-card p { line-height: 1.45; }
+#tfa-due .wd-faq-card strong { color: #e5e7eb; }
+#tfa-due .wd-about-links {
+  margin: 12px 0 0;
+  color: var(--wd-muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+#tfa-due .wd-about-links a {
+  display: inline;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  color: #b7e3a4;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 #tfa-due .wd-notice .btns { margin-top: 10px; }
 @media (min-width: 960px) {
   #tfa-due .wd-workspace {
@@ -340,16 +372,26 @@
     position: sticky;
     top: 96px;
   }
+  #tfa-due .wd-faq-list {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
 }
 @media (max-width: 959px) {
   #tfa-due .wd-telemetry { grid-template-columns: 1fr; }
   #tfa-due .wd-tele { max-height: none; }
   #tfa-due .wd-row { grid-template-columns: 1fr; }
   #tfa-due .wd-row-actions { flex-direction: row; justify-content: space-between; align-items: center; }
-  #tfa-due .wd-below { padding-bottom: 110px; }
+  #tfa-due .wd-below { padding-bottom: 128px; }
+}
+@media (max-width: 640px) {
+  #tfa-due .wd-side .wd-privacy,
+  #tfa-due .wd-empty .wd-privacy,
+  #tfa-due .wd-manual {
+    padding-left: 56px;
+  }
 }
 @media print {
-  #tfa-due .nav, #tfa-due .callbar, #tfa-due .wd-side, #tfa-due .wd-views, #tfa-due .wd-utils, #tfa-due .wd-below, #tfa-due footer, #tfa-holiday, #tfa-holiday-hours { display: none !important; }
+  #tfa-due .nav, #tfa-due .callbar, #tfa-due .wd-side, #tfa-due .wd-views, #tfa-due .wd-utils, #tfa-due .wd-below, #tfa-due .wd-privacy, #tfa-due .wd-empty, #tfa-due footer, #tfa-holiday, #tfa-holiday-hours { display: none !important; }
   #tfa-due, #tfa-due main { background: #fff; color: #111; }
   #tfa-due .wd-row { border-color: #ccc; }
   #tfa-due .wd-name, #tfa-due .wd-math, #tfa-due .wd-headstrip h2 { color: #111; }
