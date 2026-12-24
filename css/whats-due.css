@@ -41,6 +41,68 @@
   text-transform: none;
 }
 #tfa-due .wd-top p { margin: 4px 0 0; color: var(--wd-muted); font-size: 14px; }
+#tfa-due .wd-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 22px;
+}
+#tfa-due .wd-top-copy { min-width: 0; flex: 0 1 auto; }
+#tfa-due .wd-lift {
+  position: relative;
+  flex: 0 0 auto;
+  width: 208px;
+  height: 98px;
+  pointer-events: none;
+}
+#tfa-due .wd-lift-frame,
+#tfa-due .wd-lift-move {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#tfa-due .wd-lift-frame { position: absolute; inset: 0; }
+#tfa-due .wd-lift-rig {
+  position: absolute;
+  inset: 0;
+  transform: translateY(0);
+  will-change: transform;
+  animation: wd-lift-cycle 6.6s ease-in-out infinite;
+}
+#tfa-due .wd-lift-glow {
+  opacity: 0;
+  animation: wd-lift-glow 6.6s ease-in-out infinite;
+}
+@keyframes wd-lift-cycle {
+  0%, 9% { transform: translateY(0); }
+  40%, 55% { transform: translateY(-26%); }
+  86%, 100% { transform: translateY(0); }
+}
+@keyframes wd-lift-glow {
+  0%, 28% { opacity: 0; }
+  40%, 55% { opacity: 1; }
+  68%, 100% { opacity: 0; }
+}
+@media (max-width: 640px) {
+  #tfa-due .wd-top-row { gap: 10px; }
+  #tfa-due .wd-lift { width: 148px; height: 78px; }
+}
+@media (max-width: 420px) {
+  #tfa-due .wd-top-row { gap: 10px; align-items: flex-end; }
+  #tfa-due .wd-top-copy { flex: 1 1 auto; }
+  #tfa-due .wd-lift { width: 126px; height: 70px; }
+  #tfa-due .wd-top p { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #tfa-due .wd-lift-rig {
+    animation: none;
+    transform: translateY(-13%);
+  }
+  #tfa-due .wd-lift-glow {
+    animation: none;
+    opacity: 0.55;
+  }
+}
 #tfa-due .wd-workspace {
   display: grid;
   gap: 14px;
@@ -349,7 +411,7 @@
   #tfa-due .wd-below { padding-bottom: 110px; }
 }
 @media print {
-  #tfa-due .nav, #tfa-due .callbar, #tfa-due .wd-side, #tfa-due .wd-views, #tfa-due .wd-utils, #tfa-due .wd-below, #tfa-due footer, #tfa-holiday, #tfa-holiday-hours { display: none !important; }
+  #tfa-due .nav, #tfa-due .callbar, #tfa-due .wd-side, #tfa-due .wd-views, #tfa-due .wd-utils, #tfa-due .wd-below, #tfa-due .wd-lift, #tfa-due footer, #tfa-holiday, #tfa-holiday-hours { display: none !important; }
   #tfa-due, #tfa-due main { background: #fff; color: #111; }
   #tfa-due .wd-row { border-color: #ccc; }
   #tfa-due .wd-name, #tfa-due .wd-math, #tfa-due .wd-headstrip h2 { color: #111; }
