@@ -39,10 +39,11 @@
 
 ## Free online tools (TrueFix Auto Toolbox)
 
-- [TrueFix Auto Toolbox](https://truefixauto.co/toolbox.html) — Free interactive car-owner tools built for Colorado Springs drivers. The bench has 7 tools plus Warning Lights on the pegboard.
+- [TrueFix Auto Toolbox](https://truefixauto.co/toolbox.html) — Free interactive car-owner tools built for Colorado Springs drivers. The bench has 8 tools plus Warning Lights on the pegboard.
 - [Code Lookup](https://truefixauto.co/code-lookup.html) — Type one to three OBD-II codes for a short readout: what the code means, how urgent it is, and what a shop checks first.
 - [Dashboard Warning Lights Decoder](https://truefixauto.co/warning-lights.html) — Look up dashboard warning lights and learn whether it is safe to keep driving.
 - [Sample Digital Inspection](https://truefixauto.co/sample-inspection.html) — Open a sample TrueFix Auto digital inspection from Colorado Springs. Review 27 points, try Approve or Decline, and jump to a finding. Demo only.
+- [Fluid Check Guide](https://truefixauto.co/fluid-check-guide.html) — Tap a 3D open-hood engine bay, match a fluid color, or identify a puddle under the car.
 - [Vehicle Recall Checker](https://truefixauto.co/recall-checker.html) — Check any 17-character VIN or Year/Make/Model against live NHTSA safety recall data with severity-scored verdicts.
 - [VIN Validator](https://truefixauto.co/vin-validator.html) — Type a 17-character VIN to check the ISO 3779 check digit, decode the vehicle with NHTSA, and open a recall check.
 - [What's Due](https://truefixauto.co/whats-due.html) — What's due on my car? Enter a vehicle or VIN and mileage for a checklist of what needs attention today, what's coming up next, and what is not on that car. Covers 65 models from 16 makes. The 30k / 60k / 90k milestone guide is at https://truefixauto.co/maintenance-schedule-colorado-springs.html.
