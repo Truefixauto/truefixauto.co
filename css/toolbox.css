@@ -92,10 +92,10 @@ button.tb-hit {
 .tb-hit:hover,
 .tb-hit:focus-visible {
   z-index: 7;
-  background: rgba(255, 236, 179, 0.16);
+  background: rgba(255, 236, 179, 0.07);
   box-shadow:
-    inset 0 0 22px rgba(255, 214, 120, 0.22),
-    0 0 24px rgba(255, 214, 120, 0.18);
+    inset 0 0 16px rgba(255, 214, 120, 0.10),
+    0 0 14px rgba(255, 214, 120, 0.08);
   outline: none;
 }
 .tb-hit.is-press,
@@ -114,8 +114,8 @@ button.tb-hit {
   opacity: 0;
   background: radial-gradient(
     180px 140px at var(--tb-sheen-x, 50%) var(--tb-sheen-y, 40%),
-    rgba(255, 244, 214, 0.22) 0%,
-    rgba(255, 214, 140, 0.08) 38%,
+    rgba(255, 244, 214, 0.12) 0%,
+    rgba(255, 214, 140, 0.05) 38%,
     rgba(255, 214, 140, 0) 72%
   );
   mix-blend-mode: screen;
@@ -125,15 +125,15 @@ button.tb-hit {
 .tb-spot {
   opacity: 0;
   background: radial-gradient(
-    ellipse calc(var(--tb-spot-w, 22%) + 8%) calc(var(--tb-spot-h, 24%) + 10%) at var(--tb-spot-x, 50%) var(--tb-spot-y, 40%),
-    rgba(255, 248, 220, 0.82) 0%,
-    rgba(255, 214, 130, 0.38) 42%,
-    rgba(255, 206, 120, 0) 74%
+    ellipse calc(var(--tb-spot-w, 22%) + 4%) calc(var(--tb-spot-h, 24%) + 6%) at var(--tb-spot-x, 50%) var(--tb-spot-y, 40%),
+    rgba(255, 236, 196, 0.28) 0%,
+    rgba(255, 214, 140, 0.12) 46%,
+    rgba(255, 206, 120, 0) 76%
   );
   mix-blend-mode: screen;
   transition: opacity 0.16s ease;
 }
-.tb-spot.is-on { opacity: 1; }
+.tb-spot.is-on { opacity: 0.72; }
 .tb-readout {
   position: absolute;
   left: 0;
@@ -551,7 +551,7 @@ body.tb-modal-open { overflow: hidden; }
 .tb-dock-rail {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   background: linear-gradient(180deg, #16351c 0%, #102616 100%);
   border-color: rgba(96, 152, 72, 0.55);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -565,7 +565,7 @@ body.tb-modal-open { overflow: hidden; }
   flex: 1 1 0;
   min-width: 0;
   min-height: 44px;
-  padding: 4px;
+  padding: 2px;
   border: 0;
   border-radius: 12px;
   background: transparent;
@@ -578,9 +578,14 @@ body.tb-modal-open { overflow: hidden; }
 }
 .tb-dock-btn svg {
   display: block;
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+}
+#tfa-toolbox.tb-docked .vv-back,
+#tfa-toolbox.tb-docked .rc-back {
+  display: inline-flex !important;
+  visibility: visible;
 }
 .tb-dock-label {
   position: absolute;
@@ -659,10 +664,14 @@ body.tb-modal-open { overflow: hidden; }
     position: sticky;
     top: var(--tb-chrome-h, var(--nav-h, 73px));
     height: 82px;
-    padding: 8px 6px;
+    padding: 6px 4px;
     border-bottom: 1px solid rgba(96, 152, 72, 0.55);
-    overflow-x: auto;
+    overflow-x: hidden;
     overflow-y: hidden;
+  }
+  #tfa-toolbox.tb-docked .tb-dock-btn svg {
+    width: 36px;
+    height: 36px;
   }
   #tfa-toolbox.tb-docked #tb-tool-host.is-enter {
     animation-name: tb-tool-up;
@@ -691,8 +700,8 @@ body.tb-modal-open { overflow: hidden; }
     height: 56px;
   }
   #tfa-toolbox.tb-docked .tb-dock-btn svg {
-    width: 38px;
-    height: 38px;
+    width: 46px;
+    height: 46px;
   }
   #tfa-toolbox.tb-docked .tb-dock-btn:hover,
   #tfa-toolbox.tb-docked .tb-dock-btn:focus-visible {
