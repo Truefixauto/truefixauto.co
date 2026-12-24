@@ -990,6 +990,7 @@
 
   function showVehicle(vehicle, miles) {
     state.vehicle = vehicle;
+    rememberDueVehicle(vehicle);
     state.miles = miles;
     state.done = {};
     state.view = "all";
@@ -1318,7 +1319,70 @@
     });
   }
 
+  function vehicleApi() {
+    return window.TFAVehicle || null;
+  }
+
+  function showSavedChip() {
+    var api = vehicleApi();
+    var data = api && api.get();
+    var box = document.getElementById("wd-saved");
+    var label = document.getElementById("wd-saved-label");
+    if (!box) return;
+    var text = api && data ? api.label(data) : "";
+    if (text) {
+      box.hidden = false;
+      if (label) label.textContent = text;
+    } else {
+      box.hidden = true;
+    }
+  }
+
+  function applySavedVehicle() {
+    var api = vehicleApi();
+    var data = api && api.get();
+    showSavedChip();
+    if (!data) return;
+    if (data.vin && vinInput) vinInput.value = data.vin;
+    if (data.make && data.model) {
+      var row = findCatalog(data.make, data.model);
+      if (row) {
+        makeSel.value = row[0];
+        fillSelect(modelSel, modelsFor(row[0]), "Model");
+        modelSel.value = row[1];
+        if (data.year) yearSel.value = data.year;
+        updateExtras();
+        setMode(false);
+        return;
+      }
+    }
+    if (data.vin) setMode(true);
+  }
+
+  function rememberDueVehicle(vehicle) {
+    var api = vehicleApi();
+    if (!api || !vehicle) return;
+    api.set({
+      vin: vehicle.vin || "",
+      year: vehicle.year || "",
+      make: vehicle.make || "",
+      model: vehicle.model || ""
+    });
+    showSavedChip();
+  }
+
+  var savedClear = document.getElementById("wd-saved-clear");
+  if (savedClear) {
+    savedClear.addEventListener("click", function () {
+      var api = vehicleApi();
+      if (api) api.clear();
+      showSavedChip();
+    });
+  }
+
   fillSelect(makeSel, makes(), "Make");
   fillSelect(modelSel, [], "Model");
   fillYears();
+  applySavedVehicle();
+  window.TFAWhatsDueRemember = rememberDueVehicle;
 })();

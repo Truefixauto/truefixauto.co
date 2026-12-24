@@ -594,9 +594,25 @@ body.tb-modal-open { overflow: hidden; }
   filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
 }
 #tfa-toolbox.tb-docked .vv-back,
-#tfa-toolbox.tb-docked .rc-back {
+#tfa-toolbox.tb-docked .rc-back,
+#tfa-toolbox.tb-docked .wd-back,
+#tfa-toolbox.tb-docked .tb-back {
   display: inline-flex !important;
   visibility: visible;
+}
+#tfa-toolbox.tb-docked .tb-tool-scope {
+  min-height: 100%;
+}
+#tfa-toolbox.tb-docked #tfa-lights,
+#tfa-toolbox.tb-docked #tfa-sample,
+#tfa-toolbox.tb-docked #tfa-fluids,
+#tfa-toolbox.tb-docked #tfa-due,
+#tfa-toolbox.tb-docked #tfa-safe,
+#tfa-toolbox.tb-docked #tfa-codes,
+#tfa-toolbox.tb-docked #tfa-vin,
+#tfa-toolbox.tb-docked #tfa-recall {
+  display: block;
+  min-height: 100%;
 }
 .tb-dock-label {
   display: block;

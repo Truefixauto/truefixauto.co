@@ -1,3 +1,4 @@
+(function () {
 const FLUIDS = [
   {
     id: "oil",
@@ -718,3 +719,5 @@ if (document.readyState === "loading") {
 } else {
   startUi();
 }
+
+})();

@@ -183,6 +183,7 @@ let side = null;
 let mobileSlot = null;
 
 function bindDom() {
+  liveDisposed = false;
   canvas = document.getElementById("wl-canvas");
   stage = document.getElementById("wl-stage");
   screenOverlay = document.getElementById("wl-screen-overlay");
@@ -244,6 +245,8 @@ let sheetOpen = false;
 let lastTrigger = null;
 let lastAutoQuery = "";
 let maxAnisotropy = 8;
+let liveRenderer = null;
+let liveDisposed = false;
 
 function trackEvent(name, params) {
   if (typeof window.gtag === "function") {
@@ -876,6 +879,13 @@ window.__tfaDash = {
   reset: resetSelection
 };
 
+window.__tfaLightsDispose = function () {
+  liveDisposed = true;
+  try { if (liveRenderer) liveRenderer.dispose(); } catch (err) {}
+  liveRenderer = null;
+  sceneApi = null;
+};
+
 if (!canvas || !window.WebGLRenderingContext) {
   if (fallback) fallback.hidden = false;
 } else {
@@ -906,6 +916,7 @@ async function startScene() {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   maxAnisotropy = renderer.capabilities.getMaxAnisotropy() || 8;
+  liveRenderer = renderer;
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x030508);
@@ -1462,6 +1473,14 @@ async function startScene() {
     if (selectedId) placePanel(sheetOpen);
     requestRender();
   });
+  if (typeof ResizeObserver === "function" && stage) {
+    const stageWatch = new ResizeObserver(() => {
+      resize();
+      if (selectedId) placePanel(sheetOpen);
+      requestRender();
+    });
+    stageWatch.observe(stage);
+  }
   if (hitLayer) {
     hitLayer.innerHTML = "";
     LIGHTS.forEach((info) => {
@@ -1488,6 +1507,7 @@ async function startScene() {
   }
 
   function tick() {
+    if (liveDisposed) return;
     frameQueued = false;
     const dt = Math.min(clock.getDelta(), 0.05);
     const cel = lightNodes.cel;
