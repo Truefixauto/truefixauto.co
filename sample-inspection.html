@@ -38,11 +38,11 @@ toolbox: true
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css?v=58">
-<link rel="stylesheet" href="css/sample-inspection.css?v=6">
+<link rel="stylesheet" href="css/sample-inspection.css?v=7">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Sample Digital Inspection","url":"https://truefixauto.co/sample-inspection.html","description":"Inside a TrueFix Auto digital inspection from Colorado Springs. Sample report with measurements, gauges, and Approve or Decline. Demo only.","isPartOf":{"@type":"WebSite","name":"TrueFix Auto","url":"https://truefixauto.co/"},"publisher":{"@id":"https://truefixauto.co/#business"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sample Digital Inspection","url":"https://truefixauto.co/sample-inspection.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript for filters and Approve or Decline demo buttons","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Interactive sample digital vehicle inspection from TrueFix Auto in Colorado Springs. Illustrative vehicle, not a real customer.","isPartOf":{"@type":"WebSite","name":"TrueFix Auto","url":"https://truefixauto.co/"},"publisher":{"@id":"https://truefixauto.co/#business"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"TrueFix Toolbox","item":"https://truefixauto.co/toolbox.html"},{"@type":"ListItem","position":3,"name":"Sample Digital Inspection","item":"https://truefixauto.co/sample-inspection.html"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does every oil change include a digital inspection?","acceptedAnswer":{"@type":"Answer","text":"Every oil change includes a complimentary 18-point digital inspection."}},{"@type":"Question","name":"Is a standalone inspection the same as a diagnostic?","acceptedAnswer":{"@type":"Answer","text":"A standalone inspection is a paid service. A DVI is a visual inspection only. A paid diagnostic is a different service. A vehicle diagnostic is $159.99, or $87.99 the first time, and the fee is waived if you approve the repair."}},{"@type":"Question","name":"What warranty covers qualifying repairs?","acceptedAnswer":{"@type":"Answer","text":"Qualifying repairs are backed by TrueFix Auto's 24-month / 24,000-mile parts and labor warranty."}},{"@type":"Question","name":"Will you pressure me on yellow or red items?","acceptedAnswer":{"@type":"Answer","text":"No. Yellow and red items are findings with photos and notes. You approve or decline each recommendation. There is no pressure, and we never start work without your OK."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this a real customer's report?","acceptedAnswer":{"@type":"Answer","text":"No. This is a sample built to show how a real TrueFix Tekmetric report works. The vehicle, plate, VIN, readings, and notes are illustrative."}},{"@type":"Question","name":"Does every visit include a digital inspection?","acceptedAnswer":{"@type":"Answer","text":"Every oil change includes a complimentary 18-point digital inspection. A standalone inspection is a paid service. A DVI is a visual inspection only. A paid diagnostic is a separate service."}},{"@type":"Question","name":"What do the colors mean?","acceptedAnswer":{"@type":"Answer","text":"Green means Good. Amber means Monitor. Red means Needs attention."}},{"@type":"Question","name":"Will you pressure me on yellow or red items?","acceptedAnswer":{"@type":"Answer","text":"Never. Declining is one tap and never changes how we treat you."}}]}</script>
 </head>
 <body id="tfa-sample">
 <a class="skip" href="#content">Skip to content</a>
@@ -92,7 +92,13 @@ toolbox: true
         </section>
         <section class="si-panel si-decisions" aria-live="polite">
           <h2>Your decisions</h2>
+          <div class="si-decision-counts">
+            <span class="is-approved"><strong id="si-approved-count">0</strong>Approved</span>
+            <span class="is-declined"><strong id="si-declined-count">0</strong>Declined</span>
+            <span><strong id="si-open-count">3</strong>Open</span>
+          </div>
           <p id="si-choices-copy">Nothing decided yet. Demo only — nothing is sent. In the shop, we never turn a wrench without your OK.</p>
+          <button class="si-reset" type="button" id="si-reset" hidden>Reset choices</button>
         </section>
         <section class="si-panel">
           <h2>Book this visit</h2>
@@ -106,38 +112,42 @@ toolbox: true
 
       <div class="si-main">
         <section aria-labelledby="si-recs-heading">
-          <h2 id="si-recs-heading">Items needing your call</h2>
+          <h2 id="si-recs-heading">What Your Advisor Would Ask You About</h2>
+          <p class="si-advisor-lead">Tap Approve or Decline on each. This is a demo, nothing is sent.</p>
           <div class="si-recs">
-            <article class="si-card is-attention" data-rec="Front brake pads">
+            <article class="si-card is-attention" data-rec="Replace front brake pads" data-choice="">
               <span class="si-badge is-attention">Needs attention</span>
-              <h3>Front brake pads at 3 mm</h3>
+              <p class="si-card-state" data-choice-state hidden></p>
+              <h3>Replace front brake pads</h3>
               <p class="si-finding">Measured 3 mm inner / 4 mm outer. The light squeak on Highway 24 matches a wear tab starting to kiss the rotor.</p>
               <p class="si-why"><strong>Why it matters:</strong> Front Range grades and winter stops eat pad faster than a flat commute. At 3 mm the next stretch of I-25 or Highway 24 can turn a pad job into pads plus rotors.</p>
-              <p><a class="si-jump" href="#item-front-pads" data-jump="item-front-pads">Jump to item ↓</a></p>
+              <p><a class="si-jump" href="#item-front-brake-pads" data-jump="item-front-brake-pads">See inspection item →</a></p>
               <p class="si-estimate">Written estimate sent by your advisor</p>
               <div class="si-choice-btns">
                 <button class="si-approve" type="button" data-choice-btn="approve" aria-pressed="false">Approve</button>
                 <button class="si-decline" type="button" data-choice-btn="decline" aria-pressed="false">Decline</button>
               </div>
             </article>
-            <article class="si-card is-attention" data-rec="Cabin air filter">
+            <article class="si-card is-attention" data-rec="Replace cabin air filter" data-choice="">
               <span class="si-badge is-attention">Needs attention</span>
-              <h3>Cabin air filter packed with dust</h3>
+              <p class="si-card-state" data-choice-state hidden></p>
+              <h3>Replace cabin air filter</h3>
               <p class="si-finding">Filter media packed with Front Range dust and pine needles. Dash airflow is weak on high blower.</p>
               <p class="si-why"><strong>Why it matters:</strong> Colorado Springs dust and pollen ride in through the cowl. A packed cabin filter makes the heater and A/C feel weak, and grit keeps moving through the vents you breathe.</p>
-              <p><a class="si-jump" href="#item-cabin-filter" data-jump="item-cabin-filter">Jump to item ↓</a></p>
+              <p><a class="si-jump" href="#item-cabin-air-filter" data-jump="item-cabin-air-filter">See inspection item →</a></p>
               <p class="si-estimate">Written estimate sent by your advisor</p>
               <div class="si-choice-btns">
                 <button class="si-approve" type="button" data-choice-btn="approve" aria-pressed="false">Approve</button>
                 <button class="si-decline" type="button" data-choice-btn="decline" aria-pressed="false">Decline</button>
               </div>
             </article>
-            <article class="si-card is-monitor" data-rec="Battery">
+            <article class="si-card is-monitor" data-rec="Replace battery — or re-test before the next cold snap" data-choice="">
               <span class="si-badge is-monitor">Monitor</span>
-              <h3>Battery at 395 of 550 CCA</h3>
+              <p class="si-card-state" data-choice-state hidden></p>
+              <h3>Replace battery — or re-test before the next cold snap</h3>
               <p class="si-finding">Load test: 395 CCA measured / 550 CCA rated. Resting 12.3 V.</p>
               <p class="si-why"><strong>Why it matters:</strong> Cold Colorado Springs mornings pull hard on a battery already down to about 72% of rated cranking amps. It starts today. A 10-degree morning can leave you clicking in the driveway.</p>
-              <p><a class="si-jump" href="#item-battery" data-jump="item-battery">Jump to item ↓</a></p>
+              <p><a class="si-jump" href="#item-battery-test" data-jump="item-battery-test">See inspection item →</a></p>
               <p class="si-estimate">Written estimate sent by your advisor</p>
               <div class="si-choice-btns">
                 <button class="si-approve" type="button" data-choice-btn="approve" aria-pressed="false">Approve</button>
@@ -181,17 +191,17 @@ toolbox: true
                 <p class="si-measure">Ribs intact · no glazing or cracks</p>
                 <p class="si-note"><strong>Tech note:</strong> Belt and tensioner are quiet. Recheck at the next oil change.</p>
               </article>
-              <article class="si-item" id="item-battery" data-status="monitor" data-category="under-hood" tabindex="-1">
+              <article class="si-item" id="item-battery-test" data-status="monitor" data-category="under-hood" tabindex="-1">
                 <span class="si-badge is-monitor">Monitor</span>
                 <h4>Battery test</h4>
                 <p class="si-measure">395 CCA measured / 550 CCA rated · 12.3 V resting</p>
                 <p class="si-note"><strong>Tech note:</strong> Terminals cleaned. The battery still cranks, but 395 CCA is thin for a cold start off Powers or downtown.</p>
                 <div class="si-gauge" aria-hidden="true">
                   <svg viewBox="0 0 220 54" role="img">
-                    <rect x="4" y="10" width="176" height="34" rx="5" fill="none" stroke="#b7791f" stroke-width="2"/>
-                    <rect x="182" y="20" width="10" height="14" rx="2" fill="#b7791f"/>
-                    <rect x="10" y="16" width="118" height="22" rx="3" fill="#d4a017"/>
-                    <text x="70" y="32" text-anchor="middle" fill="#162018" font-size="12" font-weight="700">72%</text>
+                    <rect x="4" y="10" width="176" height="34" rx="5" fill="#1c2420" stroke="#fbbf24" stroke-width="2"/>
+                    <rect x="182" y="20" width="10" height="14" rx="2" fill="#fbbf24"/>
+                    <rect x="10" y="16" width="118" height="22" rx="3" fill="#fbbf24"/>
+                    <text x="70" y="32" text-anchor="middle" fill="#111613" font-size="12" font-weight="700">72%</text>
                   </svg>
                   <p class="si-gauge-cap">395 / 550 CCA · 12.3 V</p>
                 </div>
@@ -202,15 +212,15 @@ toolbox: true
                 <p class="si-measure">Light dust · still flowing</p>
                 <p class="si-note"><strong>Tech note:</strong> Some Front Range dust on the dirty side. Not restricting airflow today.</p>
               </article>
-              <article class="si-item" id="item-cabin-filter" data-status="attention" data-category="under-hood" tabindex="-1">
+              <article class="si-item" id="item-cabin-air-filter" data-status="attention" data-category="under-hood" tabindex="-1">
                 <span class="si-badge is-attention">Needs attention</span>
                 <h4>Cabin air filter</h4>
                 <p class="si-measure">Packed with Front Range dust and pine needles</p>
                 <p class="si-note"><strong>Tech note:</strong> This matches the weak dash airflow. The blower is working; the filter is choking it.</p>
                 <div class="si-gauge" aria-hidden="true">
                   <svg viewBox="0 0 240 28" role="img">
-                    <rect x="0" y="8" width="240" height="12" rx="6" fill="#e5e0d5"/>
-                    <rect x="0" y="8" width="36" height="12" rx="6" fill="#c24141"/>
+                    <rect x="0" y="8" width="240" height="12" rx="6" fill="#1c2420"/>
+                    <rect x="0" y="8" width="36" height="12" rx="6" fill="#f87171"/>
                   </svg>
                   <p class="si-gauge-cap">15% airflow · 0 = blocked / bad · 100 = like new</p>
                 </div>
@@ -257,21 +267,21 @@ toolbox: true
           <section class="si-section" data-section data-category="brakes">
             <h3>Brakes</h3>
             <div class="si-grid">
-              <article class="si-item" id="item-front-pads" data-status="attention" data-category="brakes" tabindex="-1">
+              <article class="si-item" id="item-front-brake-pads" data-status="attention" data-category="brakes" tabindex="-1">
                 <span class="si-badge is-attention">Needs attention</span>
                 <h4>Front brake pads</h4>
                 <p class="si-measure">3 mm inner / 4 mm outer</p>
                 <p class="si-note"><strong>Tech note:</strong> Inner pads are at 3 mm. That is the light squeak on the downhill into town. Rotors still measure in spec.</p>
                 <div class="si-gauge" aria-hidden="true">
                   <svg viewBox="0 0 240 42" role="img">
-                    <rect x="0" y="8" width="240" height="16" rx="3" fill="none" stroke="#8a8478" stroke-dasharray="4 3"/>
-                    <rect x="2" y="10" width="58" height="12" rx="2" fill="#c24141"/>
-                    <line x1="60" y1="6" x2="60" y2="28" stroke="#c24141" stroke-width="1.5"/>
-                    <text x="0" y="40" fill="#5a564e" font-size="10">0</text>
-                    <text x="54" y="40" fill="#5a564e" font-size="10">3</text>
-                    <text x="114" y="40" fill="#5a564e" font-size="10">6</text>
-                    <text x="174" y="40" fill="#5a564e" font-size="10">9</text>
-                    <text x="226" y="40" fill="#5a564e" font-size="10">12</text>
+                    <rect x="0" y="8" width="240" height="16" rx="3" fill="#1c2420" stroke="#4b5a50" stroke-dasharray="4 3"/>
+                    <rect x="2" y="10" width="58" height="12" rx="2" fill="#f87171"/>
+                    <line x1="60" y1="6" x2="60" y2="28" stroke="#f87171" stroke-width="1.5"/>
+                    <text x="0" y="40" fill="#b7c4b8" font-size="10">0</text>
+                    <text x="54" y="40" fill="#b7c4b8" font-size="10">3</text>
+                    <text x="114" y="40" fill="#b7c4b8" font-size="10">6</text>
+                    <text x="174" y="40" fill="#b7c4b8" font-size="10">9</text>
+                    <text x="226" y="40" fill="#b7c4b8" font-size="10">12</text>
                   </svg>
                   <p class="si-gauge-cap">3 mm pad · 0 · 3 · 6 · 9 · 12 mm</p>
                 </div>
@@ -283,13 +293,13 @@ toolbox: true
                 <p class="si-note"><strong>Tech note:</strong> Rear pads still have useful life. Recheck at the next rotation.</p>
                 <div class="si-gauge" aria-hidden="true">
                   <svg viewBox="0 0 240 42" role="img">
-                    <rect x="0" y="8" width="240" height="16" rx="3" fill="none" stroke="#8a8478" stroke-dasharray="4 3"/>
-                    <rect x="2" y="10" width="136" height="12" rx="2" fill="#3e9642"/>
-                    <text x="0" y="40" fill="#5a564e" font-size="10">0</text>
-                    <text x="54" y="40" fill="#5a564e" font-size="10">3</text>
-                    <text x="114" y="40" fill="#5a564e" font-size="10">6</text>
-                    <text x="174" y="40" fill="#5a564e" font-size="10">9</text>
-                    <text x="226" y="40" fill="#5a564e" font-size="10">12</text>
+                    <rect x="0" y="8" width="240" height="16" rx="3" fill="#1c2420" stroke="#4b5a50" stroke-dasharray="4 3"/>
+                    <rect x="2" y="10" width="136" height="12" rx="2" fill="#4ade80"/>
+                    <text x="0" y="40" fill="#b7c4b8" font-size="10">0</text>
+                    <text x="54" y="40" fill="#b7c4b8" font-size="10">3</text>
+                    <text x="114" y="40" fill="#b7c4b8" font-size="10">6</text>
+                    <text x="174" y="40" fill="#b7c4b8" font-size="10">9</text>
+                    <text x="226" y="40" fill="#b7c4b8" font-size="10">12</text>
                   </svg>
                   <p class="si-gauge-cap">7 mm pad · 0 · 3 · 6 · 9 · 12 mm</p>
                 </div>
@@ -307,8 +317,8 @@ toolbox: true
                 <p class="si-note"><strong>Tech note:</strong> Pedal is firm today. Plan a fluid exchange at a coming visit so high-altitude heat and winter moisture do not soften the pedal later.</p>
                 <div class="si-gauge" aria-hidden="true">
                   <svg viewBox="0 0 240 28" role="img">
-                    <rect x="0" y="8" width="240" height="12" rx="6" fill="#e5e0d5"/>
-                    <rect x="0" y="8" width="48" height="12" rx="6" fill="#d4a017"/>
+                    <rect x="0" y="8" width="240" height="12" rx="6" fill="#1c2420"/>
+                    <rect x="0" y="8" width="48" height="12" rx="6" fill="#fbbf24"/>
                   </svg>
                   <p class="si-gauge-cap">~2% moisture · amber test strip</p>
                 </div>
@@ -414,53 +424,59 @@ toolbox: true
 
 <section class="si-after">
   <div class="si-wrap">
-    <h2>How TrueFix inspections work</h2>
+    <h2>Three Steps, No Surprises</h2>
     <div class="si-steps">
       <article class="si-step">
         <p class="si-step-num">01</p>
-        <h3>We inspect your vehicle</h3>
-        <p>Technicians check the car and document the condition with photos and notes.</p>
+        <h3>We inspect and document</h3>
+        <p>Every oil change includes a complimentary 18-point digital inspection, and standalone inspections are available anytime.</p>
       </article>
       <article class="si-step">
         <p class="si-step-num">02</p>
-        <h3>We share the findings</h3>
-        <p>You get a digital report with photos and recommendations.</p>
+        <h3>You get a link, not a lecture</h3>
+        <p>Real measurements, clear notes, and color-coded status straight to your phone.</p>
       </article>
       <article class="si-step">
         <p class="si-step-num">03</p>
-        <h3>You decide what to approve</h3>
-        <p>Review the findings, choose the services you want, and approve them from your phone.</p>
+        <h3>You approve or decline each item</h3>
+        <p>One tap, zero pressure. We only do the work you approve, backed by our 24-month / 24,000-mile warranty.</p>
       </article>
     </div>
 
-    <h2 style="margin-top:28px">Questions about this sample</h2>
+    <h2 style="margin-top:28px">About This Sample</h2>
     <div class="si-faq">
       <article>
-        <h3>Does every oil change include a digital inspection?</h3>
-        <p>Every oil change includes a complimentary 18-point digital inspection.</p>
+        <h3>Is this a real customer's report?</h3>
+        <p>No. This sample is built to show how a real TrueFix Tekmetric report works. The vehicle, plate, VIN, readings, and notes are illustrative.</p>
       </article>
       <article>
-        <h3>Is a standalone inspection the same as a diagnostic?</h3>
-        <p>A standalone inspection is a paid service. A DVI is a visual inspection only. A paid diagnostic is a different service. A vehicle diagnostic is {{ site.data.business.diagnostic_price }}, or {{ site.data.business.diagnostic_first_price }} the first time, and the fee is waived if you approve the repair.</p>
+        <h3>Does every visit include a digital inspection?</h3>
+        <p>Every oil change includes a complimentary 18-point digital inspection. A standalone inspection is a paid service, and a DVI is a visual inspection only — a paid diagnostic is a separate service.</p>
       </article>
       <article>
-        <h3>What warranty covers qualifying repairs?</h3>
-        <p>Qualifying repairs are backed by TrueFix Auto's 24-month / 24,000-mile parts and labor warranty.</p>
+        <h3>What do the colors mean?</h3>
+        <p>Green means Good. Amber means Monitor. Red means Needs attention.</p>
       </article>
       <article>
         <h3>Will you pressure me on yellow or red items?</h3>
-        <p>No. Yellow and red items are findings with photos and notes. You approve or decline each recommendation. There is no pressure, and we never start work without your OK.</p>
+        <p>Never. Declining is one tap and never changes how we treat you.</p>
       </article>
     </div>
-    <p class="si-links">Wondering what maintenance is coming up? Try <a href="/whats-due.html">What's due on my car?</a> or browse <a href="/services.html">all services</a>.</p>
+    <p class="si-links">See what maintenance is coming up on <a href="/whats-due.html">What's Due on My Car?</a>, or open the <a href="/toolbox.html">TrueFix Toolbox</a>.</p>
 
     <div class="si-close">
-      <h2>Get your own report at your next visit</h2>
+      <h2>Get Your Own Digital Inspection at Your Next Visit</h2>
       <p>Every oil change includes a complimentary 18-point digital inspection. Where Integrity Drives.</p>
       <div class="btns">
         <a class="btn btn-book" href="https://booking.tekmetric.com/?shop=3cb3215a-6490-4fc7-a79a-b58e09e67d48" onclick="if (typeof onShowBooking==='function'){event.preventDefault();onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')}">Schedule Service</a>
         <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call (719) 877-3191</a>
       </div>
+      <ul class="si-trust">
+        <li>Veteran-owned, family-run in Colorado Springs</li>
+        <li>24-month / 24,000-mile warranty</li>
+        <li>{{ site.data.business.rating }} stars / {{ site.data.business.review_count }} Google reviews</li>
+        <li>Financing via Affirm, Klarna, Sunbit, Synchrony Car Care</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -477,7 +493,7 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
 ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
 if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();</script>
-<script src="js/sample-inspection.js?v=3" defer></script>
+<script src="js/sample-inspection.js?v=5" defer></script>
 <script src="js/site.js?v=19" defer></script>
 </body>
 </html>

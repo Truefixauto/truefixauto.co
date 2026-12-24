@@ -9,12 +9,17 @@
   var empty = document.getElementById("si-empty");
   var totalEl = document.getElementById("si-total");
   var choicesEl = document.getElementById("si-choices-copy");
+  var approvedCountEl = document.getElementById("si-approved-count");
+  var declinedCountEl = document.getElementById("si-declined-count");
+  var openCountEl = document.getElementById("si-open-count");
+  var resetBtn = document.getElementById("si-reset");
   var recs = Array.prototype.slice.call(root.querySelectorAll("[data-rec]"));
   var barGood = root.querySelector("[data-bar='good']");
   var barMonitor = root.querySelector("[data-bar='monitor']");
   var barAttention = root.querySelector("[data-bar='attention']");
   var currentStatus = "all";
   var currentCategory = "all";
+  var flashTimer = 0;
 
   function counts() {
     var tally = { all: items.length, good: 0, monitor: 0, attention: 0 };
@@ -64,8 +69,34 @@
     if (empty) empty.hidden = visible !== 0;
   }
 
+  function paintChoice(card) {
+    var value = card.getAttribute("data-choice") || "";
+    var approve = card.querySelector("[data-choice-btn='approve']");
+    var decline = card.querySelector("[data-choice-btn='decline']");
+    var state = card.querySelector("[data-choice-state]");
+    if (approve) {
+      approve.setAttribute("aria-pressed", value === "approve" ? "true" : "false");
+      approve.textContent = value === "approve" ? "Approved" : "Approve";
+    }
+    if (decline) {
+      decline.setAttribute("aria-pressed", value === "decline" ? "true" : "false");
+      decline.textContent = value === "decline" ? "Declined" : "Decline";
+    }
+    if (state) {
+      if (value === "approve") {
+        state.hidden = false;
+        state.textContent = "Approved";
+      } else if (value === "decline") {
+        state.hidden = false;
+        state.textContent = "Declined";
+      } else {
+        state.hidden = true;
+        state.textContent = "";
+      }
+    }
+  }
+
   function choiceSummary() {
-    if (!choicesEl) return;
     var approved = [];
     var declined = [];
     recs.forEach(function (card) {
@@ -74,7 +105,13 @@
       if (state === "approve") approved.push(name);
       if (state === "decline") declined.push(name);
     });
-    if (!approved.length && !declined.length) {
+    var decided = approved.length + declined.length;
+    if (approvedCountEl) approvedCountEl.textContent = String(approved.length);
+    if (declinedCountEl) declinedCountEl.textContent = String(declined.length);
+    if (openCountEl) openCountEl.textContent = String(recs.length - decided);
+    if (resetBtn) resetBtn.hidden = decided === 0;
+    if (!choicesEl) return;
+    if (!decided) {
       choicesEl.textContent = "Nothing decided yet. Demo only — nothing is sent. In the shop, we never turn a wrench without your OK.";
       return;
     }
@@ -88,11 +125,71 @@
     var current = card.getAttribute("data-choice") || "";
     var value = current === next ? "" : next;
     card.setAttribute("data-choice", value);
-    var approve = card.querySelector("[data-choice-btn='approve']");
-    var decline = card.querySelector("[data-choice-btn='decline']");
-    if (approve) approve.setAttribute("aria-pressed", value === "approve" ? "true" : "false");
-    if (decline) decline.setAttribute("aria-pressed", value === "decline" ? "true" : "false");
+    paintChoice(card);
     choiceSummary();
+  }
+
+  function resetChoices() {
+    recs.forEach(function (card) {
+      card.setAttribute("data-choice", "");
+      paintChoice(card);
+    });
+    choiceSummary();
+  }
+
+  function headerOffset() {
+    var nav = document.querySelector(".nav");
+    var holiday = document.getElementById("tfa-holiday") || document.querySelector(".holiday-bar, #holiday-bar");
+    var hours = document.getElementById("tfa-holiday-hours");
+    var offset = 12;
+    if (nav) offset += nav.getBoundingClientRect().height;
+    if (holiday) offset += holiday.getBoundingClientRect().height;
+    if (hours) offset += hours.getBoundingClientRect().height;
+    return offset;
+  }
+
+  function flashItem(target) {
+    items.forEach(function (item) { item.classList.remove("is-flash"); });
+    target.classList.add("is-flash");
+    if (flashTimer) window.clearTimeout(flashTimer);
+    flashTimer = window.setTimeout(function () {
+      target.classList.remove("is-flash");
+    }, 2200);
+  }
+
+  function resolveItem(id) {
+    if (!id) return null;
+    var aliases = {
+      "item-front-pads": "item-front-brake-pads",
+      "item-cabin-filter": "item-cabin-air-filter",
+      "item-battery": "item-battery-test"
+    };
+    return document.getElementById(id) || document.getElementById(aliases[id] || "");
+  }
+
+  function landOnItem(id, updateHash) {
+    var target = resolveItem(id);
+    if (!target) return false;
+    currentStatus = "all";
+    currentCategory = "all";
+    applyFilters();
+    var top = target.getBoundingClientRect().top + window.pageYOffset - headerOffset();
+    window.scrollTo({
+      top: Math.max(0, top),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+    });
+    if (typeof target.focus === "function") target.focus({ preventScroll: true });
+    flashItem(target);
+    if (updateHash && history.replaceState) {
+      history.replaceState(null, "", "#" + target.id);
+    }
+    return true;
+  }
+
+  function landFromHash() {
+    var hash = (location.hash || "").replace(/^#/, "");
+    if (!hash) return;
+    window.setTimeout(function () { landOnItem(hash, false); }, 40);
   }
 
   statusFilters.forEach(function (btn) {
@@ -116,26 +213,22 @@
     if (decline) decline.addEventListener("click", function () { setChoice(card, "decline"); });
   });
 
+  if (resetBtn) resetBtn.addEventListener("click", resetChoices);
+
   root.querySelectorAll("[data-jump]").forEach(function (link) {
     link.addEventListener("click", function (event) {
       var id = link.getAttribute("data-jump");
-      var target = id ? document.getElementById(id) : null;
-      if (!target) return;
+      if (!resolveItem(id)) return;
       event.preventDefault();
-      if (target.hidden || (target.closest("[data-section]") && target.closest("[data-section]").hidden)) {
-        currentStatus = "all";
-        currentCategory = "all";
-        applyFilters();
-      }
-      target.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-        block: "start"
-      });
-      if (typeof target.focus === "function") target.focus({ preventScroll: true });
+      landOnItem(id, true);
     });
   });
 
+  window.addEventListener("hashchange", landFromHash);
+
+  recs.forEach(paintChoice);
   paintCounts();
   applyFilters();
   choiceSummary();
+  landFromHash();
 })();
