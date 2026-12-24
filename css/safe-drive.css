@@ -113,17 +113,30 @@ html:has(#tfa-safe) { background: #07090d; }
 #tfa-safe .sd-svg-wrap {
   position: relative;
   margin: 0 auto;
-  width: min(220px, 100%);
+  width: 100%;
+  max-width: 100%;
 }
+#tfa-safe .sd-car-art,
 #tfa-safe .sd-car {
   display: block;
   width: 100%;
   height: auto;
 }
+#tfa-safe .sd-car-art {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0b1220;
+}
+#tfa-safe .sd-car-zones {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
 #tfa-safe .sd-zone-hit {
-  fill: rgba(34, 197, 94, 0.08);
-  stroke: rgba(74, 222, 128, 0.35);
-  stroke-width: 1.5;
+  fill: rgba(34, 197, 94, 0.04);
+  stroke: rgba(74, 222, 128, 0.18);
+  stroke-width: 2;
   cursor: pointer;
   transition: fill 0.15s ease, stroke 0.15s ease, filter 0.15s ease;
 }
@@ -427,7 +440,7 @@ html:has(#tfa-safe) { background: #07090d; }
 }
 @media (min-width: 900px) {
   #tfa-safe .sd-layout { grid-template-columns: 1.05fr 0.95fr; align-items: start; }
-  #tfa-safe .sd-map-stage { grid-template-columns: 200px 1fr; align-items: center; }
+  #tfa-safe .sd-map-stage { grid-template-columns: 1fr; }
 }
 @media (max-width: 899px) {
   #tfa-safe .sd-layout { display: flex; flex-direction: column; }
@@ -436,7 +449,7 @@ html:has(#tfa-safe) { background: #07090d; }
   #tfa-safe .sd-result { order: 2; }
   #tfa-safe .sd-picks { order: 3; }
   #tfa-safe .sd-flags { order: 4; }
-  #tfa-safe .sd-svg-wrap { width: min(132px, 46%); }
+  #tfa-safe .sd-svg-wrap { width: 100%; }
   #tfa-safe .sd-map-card,
   #tfa-safe .sd-result { padding: 10px; }
 }
