@@ -32,6 +32,9 @@
   {%- if tb_home -%}
   <a class="tb-stage-hitall" href="/toolbox.html" tabindex="-1" aria-hidden="true"></a>
   {%- endif -%}
+  {%- unless tb_home -%}
+  <span class="tb-badge">Where Integrity Drives</span>
+  {%- endunless -%}
   <span class="tb-glow tb-glow-scan" aria-hidden="true"></span>
   <span class="tb-glow tb-glow-mph" aria-hidden="true"></span>
   <span class="tb-glow tb-glow-rpm" aria-hidden="true"></span>

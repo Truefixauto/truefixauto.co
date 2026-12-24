@@ -1,0 +1,53 @@
+.tfa-copy-notes-wrap {
+  margin: 14px 0 0;
+  padding-bottom: 8px;
+}
+@media (max-width: 767px) {
+  .tfa-copy-notes-wrap { padding-bottom: 88px; }
+}
+.tfa-copy-notes {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(96, 152, 72, 0.7);
+  background: #1a2a18;
+  color: #fff;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.tfa-copy-notes:hover,
+.tfa-copy-notes:focus-visible {
+  border-color: #4ade80;
+  box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.4), 0 0 12px rgba(74, 222, 128, 0.28);
+}
+.tfa-copy-notes.is-copied {
+  background: #3F7A32;
+  border-color: #3F7A32;
+}
+.tfa-copy-notes-status {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.35;
+  color: #bbf7d0;
+}
+#tfa-safe .tfa-copy-notes {
+  background: #3F7A32;
+  border-color: #3F7A32;
+}
+#tfa-safe .tfa-copy-notes-status { color: #245c1c; }
+#tfa-recall .tfa-copy-notes {
+  background: #1f6b2c;
+  border-color: #1f6b2c;
+}
+#tfa-recall .tfa-copy-notes-status { color: #166534; }
+#tfa-due .tfa-copy-notes-wrap { margin-top: 12px; }
+@media print {
+  .tfa-copy-notes-wrap { display: none !important; }
+}
