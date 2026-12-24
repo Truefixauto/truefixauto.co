@@ -285,9 +285,11 @@
   var evBox = document.getElementById("wd-ev");
   var vehicleName = document.getElementById("wd-vehicle-name");
   var countEl = document.getElementById("wd-count");
-  var copyBtn = document.getElementById("wd-copy");
+  var copyFullBtn = document.getElementById("wd-copy-full");
   var printBtn = document.getElementById("wd-print");
-  var copyNote = document.getElementById("wd-copy-note");
+  var scheduleBtn = document.getElementById("wd-schedule");
+  var funnelStatus = document.getElementById("wd-funnel-status");
+  var copyStatus = document.getElementById("wd-copy-status");
   var rowsEl = document.getElementById("wd-rows");
   var roadEl = document.getElementById("wd-road");
   var recallPill = document.getElementById("wd-recall-pill");
@@ -301,12 +303,7 @@
   var driveSevere = document.getElementById("wd-drive-severe");
   var notOn = document.getElementById("wd-not-on");
   var notOnList = document.getElementById("wd-not-on-list");
-  var printChecklistBtn = document.getElementById("wd-print-checklist");
-  var addCalBtn = document.getElementById("wd-add-cal");
-  var calStatus = document.getElementById("wd-cal-status");
   var EXAMPLE = { make: "Subaru", model: "Outback", year: "2018", miles: "60000" };
-  var SHOP_ADDRESS = "3826 E Pikes Peak Ave, Colorado Springs, CO 80909";
-  var SHOP_PHONE = "(719) 877-3191";
 
   var state = {
     vehicle: null,
@@ -1057,89 +1054,18 @@
     empty.hidden = false;
     if (notOn) notOn.hidden = true;
     if (clearExampleBtn) clearExampleBtn.hidden = true;
-    if (calStatus) {
-      calStatus.hidden = true;
-      calStatus.textContent = "";
+    if (funnelStatus) {
+      funnelStatus.hidden = true;
+      funnelStatus.textContent = "";
+    }
+    if (copyStatus) {
+      copyStatus.hidden = true;
+      copyStatus.textContent = "";
     }
     recallPill.className = "wd-recall-pill is-idle";
     recallPill.href = "recall-checker.html";
     recallPill.textContent = "Live NHTSA recalls · run a lookup";
     setStatus("", "");
-  }
-
-  function icsEscape(value) {
-    return String(value || "")
-      .replace(/\\/g, "\\\\")
-      .replace(/\n/g, "\\n")
-      .replace(/,/g, "\\,")
-      .replace(/;/g, "\\;");
-  }
-
-  function pad2(n) { return (n < 10 ? "0" : "") + n; }
-
-  function icsStamp(date) {
-    return date.getUTCFullYear() + pad2(date.getUTCMonth() + 1) + pad2(date.getUTCDate()) +
-      "T" + pad2(date.getUTCHours()) + pad2(date.getUTCMinutes()) + pad2(date.getUTCSeconds()) + "Z";
-  }
-
-  function icsDay(date) {
-    return date.getFullYear() + pad2(date.getMonth() + 1) + pad2(date.getDate());
-  }
-
-  function reminderDate() {
-    var when = new Date();
-    var dueNow = state.items.some(function (item) {
-      return !state.done[item.id] && item.status === "now";
-    });
-    when.setMonth(when.getMonth() + (dueNow ? 1 : 3));
-    return when;
-  }
-
-  function addToCalendar() {
-    if (!state.vehicle) return;
-    var vehicleLabel = state.vehicle.year + " " + state.vehicle.make + " " + state.vehicle.model;
-    var start = reminderDate();
-    var end = new Date(start.getTime());
-    end.setDate(end.getDate() + 1);
-    var dueItems = state.items.filter(function (item) {
-      return !state.done[item.id] && (item.status === "now" || item.status === "soon");
-    }).map(function (item) { return item.name; });
-    var desc = [
-      "TrueFix Auto service reminder for your " + vehicleLabel + " at " + fmt(state.miles) + " miles.",
-      dueItems.length ? "Due or coming up: " + dueItems.join(", ") + "." : "Check in on the next maintenance items from your What's Due list.",
-      "Shop: TrueFix Auto, " + SHOP_ADDRESS + ".",
-      "Call " + SHOP_PHONE + " to schedule."
-    ].join("\n");
-    var ics = [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//TrueFix Auto//Whats Due//EN",
-      "CALSCALE:GREGORIAN",
-      "METHOD:PUBLISH",
-      "BEGIN:VEVENT",
-      "UID:whats-due-" + Date.now() + "@truefixauto.co",
-      "DTSTAMP:" + icsStamp(new Date()),
-      "DTSTART;VALUE=DATE:" + icsDay(start),
-      "DTEND;VALUE=DATE:" + icsDay(end),
-      "SUMMARY:" + icsEscape("TrueFix Auto — Service Reminder (" + vehicleLabel + ")"),
-      "DESCRIPTION:" + icsEscape(desc),
-      "LOCATION:" + icsEscape(SHOP_ADDRESS),
-      "END:VEVENT",
-      "END:VCALENDAR"
-    ].join("\r\n") + "\r\n";
-    var blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-    var url = URL.createObjectURL(blob);
-    var link = document.createElement("a");
-    link.href = url;
-    link.download = "truefix-auto-service-reminder.ics";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-    if (calStatus) {
-      calStatus.hidden = false;
-      calStatus.textContent = "Calendar file downloaded. Open it to add the reminder.";
-    }
   }
 
   function loadRecalls(vehicle) {
@@ -1262,37 +1188,81 @@
     setStatus("", "");
   }
 
-  function copyList() {
-    if (!state.vehicle) return;
-    var lines = [
-      "TrueFix Auto What's Due",
-      state.vehicle.year + " " + state.vehicle.make + " " + state.vehicle.model + " · " + fmt(state.miles) + " mi"
-    ];
+  function drivingModeLabel() {
+    if (!severeOn()) return "Normal";
     var cond = [];
     if (state.chips.mountain) cond.push("Mountain Grades");
     if (state.chips.short) cond.push("Short Cold Trips");
     if (state.chips.tow) cond.push("Towing / Hauling");
     if (state.chips.dust) cond.push("Dusty / Gravel");
-    lines.push("Driving: " + (cond.length ? cond.join(", ") : "Normal"));
-    state.items.filter(function (item) {
-      return !state.done[item.id] && (item.status === "now" || item.status === "soon");
-    }).forEach(function (item) {
-      lines.push("- " + item.name + " · " + mathLine(item, state.miles));
+    return "Severe / Colorado Springs" + (cond.length ? " (" + cond.join(", ") + ")" : "");
+  }
+
+  function checklistText() {
+    if (!state.vehicle) return "";
+    var lines = [
+      "TrueFix Auto What's Due",
+      "Vehicle: " + state.vehicle.year + " " + state.vehicle.make + " " + state.vehicle.model
+    ];
+    if (state.vehicle.vin) lines.push("VIN: " + state.vehicle.vin);
+    lines.push("Mileage: " + fmt(state.miles) + " mi");
+    lines.push("Driving: " + drivingModeLabel());
+    var nowItems = state.items.filter(function (item) {
+      return !state.done[item.id] && item.status === "now";
     });
-    var text = lines.join("\n");
-    var done = function () {
-      copyNote.hidden = false;
-      copyNote.textContent = "Service list copied.";
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(function () {
-        copyNote.hidden = false;
-        copyNote.textContent = text;
+    var soonItems = state.items.filter(function (item) {
+      return !state.done[item.id] && item.status === "soon";
+    });
+    lines.push("Due Now:");
+    if (nowItems.length) {
+      nowItems.forEach(function (item) {
+        lines.push("- " + item.name + " · " + mathLine(item, state.miles));
       });
     } else {
-      copyNote.hidden = false;
-      copyNote.textContent = "Copy is not available in this browser.";
+      lines.push("- None");
     }
+    lines.push("Coming Up Soon:");
+    if (soonItems.length) {
+      soonItems.forEach(function (item) {
+        lines.push("- " + item.name + " · " + mathLine(item, state.miles));
+      });
+    } else {
+      lines.push("- None");
+    }
+    return lines.join("\n");
+  }
+
+  function fallbackCopy(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.top = "0";
+    area.style.left = "-9999px";
+    document.body.appendChild(area);
+    area.focus();
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    area.remove();
+    return ok;
+  }
+
+  function copyChecklist() {
+    var text = checklistText();
+    if (!text) return Promise.reject(new Error("empty"));
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        if (!fallbackCopy(text)) throw new Error("copy");
+      });
+    }
+    return fallbackCopy(text) ? Promise.resolve() : Promise.reject(new Error("copy"));
+  }
+
+  function showStatus(el, msg) {
+    if (!el) return;
+    el.hidden = !msg;
+    el.textContent = msg || "";
   }
 
   tabYmm.addEventListener("click", function () { setMode(false); });
@@ -1318,8 +1288,6 @@
   if (exampleBtn) exampleBtn.addEventListener("click", loadExample);
   if (exampleEmptyBtn) exampleEmptyBtn.addEventListener("click", loadExample);
   if (clearExampleBtn) clearExampleBtn.addEventListener("click", clearExample);
-  if (printChecklistBtn) printChecklistBtn.addEventListener("click", function () { window.print(); });
-  if (addCalBtn) addCalBtn.addEventListener("click", addToCalendar);
   views.forEach(function (btn) {
     btn.addEventListener("click", function () {
       setView(btn.getAttribute("data-view"));
@@ -1330,8 +1298,25 @@
       setView(card.getAttribute("data-view"));
     });
   });
-  copyBtn.addEventListener("click", copyList);
-  printBtn.addEventListener("click", function () { window.print(); });
+  if (copyFullBtn) {
+    copyFullBtn.addEventListener("click", function () {
+      copyChecklist().then(function () {
+        showStatus(copyStatus, "Copied!");
+      }).catch(function () {
+        showStatus(copyStatus, checklistText() || "Copy is not available in this browser.");
+      });
+    });
+  }
+  if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
+  if (scheduleBtn) {
+    scheduleBtn.addEventListener("click", function () {
+      copyChecklist().then(function () {
+        showStatus(funnelStatus, "Checklist copied — paste it into the notes box when booking.");
+      }).catch(function () {
+        showStatus(funnelStatus, "");
+      });
+    });
+  }
 
   fillSelect(makeSel, makes(), "Make");
   fillSelect(modelSel, [], "Model");

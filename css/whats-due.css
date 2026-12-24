@@ -119,8 +119,7 @@
 #tfa-due .wd-tabs { display: flex; gap: 6px; margin: 0 0 10px; }
 #tfa-due .wd-tab,
 #tfa-due .wd-view,
-#tfa-due .wd-chip,
-#tfa-due .wd-utils button {
+#tfa-due .wd-chip {
   min-height: 34px;
   padding: 0 10px;
   border: 1px solid var(--wd-line);
@@ -346,42 +345,104 @@
 }
 #tfa-due .wd-not-on li + li { margin-top: 4px; }
 #tfa-due .wd-not-on strong { color: #fff; }
-#tfa-due .wd-save-row {
+#tfa-due .wd-funnel {
+  margin: 14px 0 0;
+  padding: 14px 14px 12px;
+  border: 1px solid rgba(78, 168, 50, 0.42);
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, rgba(78, 168, 50, 0.12), transparent 48%),
+    #121914;
+}
+#tfa-due .wd-funnel-title {
+  margin: 0;
+  color: #fff;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: none;
+}
+#tfa-due .wd-funnel-copy {
+  margin: 6px 0 0;
+  color: var(--wd-muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+#tfa-due .wd-funnel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+#tfa-due .wd-funnel-book,
+#tfa-due .wd-funnel-call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+#tfa-due .wd-funnel-book {
+  flex: 1 1 180px;
+  background: var(--wd-green);
+  color: #fff;
+  border: 2px solid var(--wd-green);
+}
+#tfa-due .wd-funnel-book:hover,
+#tfa-due .wd-funnel-book:focus-visible {
+  background: var(--wd-green-dark);
+  border-color: var(--wd-green-dark);
+  color: #fff;
+}
+#tfa-due .wd-funnel-call {
+  flex: 1 1 160px;
+  background: transparent;
+  color: #e5e7eb;
+  border: 2px solid rgba(229, 231, 235, 0.45);
+}
+#tfa-due .wd-funnel-call:hover,
+#tfa-due .wd-funnel-call:focus-visible {
+  border-color: #fff;
+  color: #fff;
+}
+#tfa-due .wd-funnel-status,
+#tfa-due .wd-funnel-copied {
+  margin: 8px 0 0;
+  color: #bbf7d0;
+  font-size: 13px;
+  line-height: 1.35;
+}
+#tfa-due .wd-funnel-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+  margin: 10px 0 0;
+  color: #94a3b8;
+  font-size: 13px;
 }
-#tfa-due .wd-save-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(96, 152, 72, 0.7);
-  background: #1a2a18;
-  color: #fff;
-  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
-  font-size: 16px;
+#tfa-due .wd-funnel-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #b7e3a4;
+  font: inherit;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 2px;
   cursor: pointer;
 }
-#tfa-due .wd-save-btn:hover,
-#tfa-due .wd-save-btn:focus-visible {
-  border-color: #4ade80;
-  box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.4), 0 0 12px rgba(74, 222, 128, 0.28);
-}
-#tfa-due .wd-cal-status {
-  flex: 1 0 100%;
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.35;
-  color: #bbf7d0;
-}
-#tfa-due .tfa-copy-notes-status { flex: 1 0 100%; }
+#tfa-due .wd-funnel-link:hover,
+#tfa-due .wd-funnel-link:focus-visible { color: #fff; }
 #tfa-due .wd-notice h2,
 #tfa-due .wd-about-head h2,
 #tfa-due .wd-headstrip h2 {
@@ -407,8 +468,6 @@
 }
 #tfa-due .wd-headstrip h2 { font-size: 20px; }
 #tfa-due .wd-count { margin: 2px 0 0; color: #86efac; font-size: 13px; font-weight: 700; }
-#tfa-due .wd-utils { display: flex; gap: 6px; }
-#tfa-due .wd-copy-note { margin: 0 0 8px; color: #bbf7d0; font-size: 12px; }
 #tfa-due .wd-manual {
   margin: 0 0 8px;
   color: #94a3b8;
@@ -597,6 +656,8 @@
   #tfa-due .wd-tele { max-height: none; }
   #tfa-due .wd-row { grid-template-columns: 1fr; }
   #tfa-due .wd-row-actions { flex-direction: row; justify-content: space-between; align-items: center; }
+  #tfa-due .wd-funnel { margin-bottom: 8px; }
+  #tfa-due #wd-results { padding-bottom: 88px; }
   #tfa-due .wd-below { padding-bottom: 128px; }
 }
 @media (max-width: 640px) {
@@ -612,7 +673,7 @@
   #tfa-due aside[aria-label="Call"],
   #tfa-due .wd-side,
   #tfa-due .wd-views,
-  #tfa-due .wd-utils,
+  #tfa-due .wd-funnel,
   #tfa-due .wd-below,
   #tfa-due .wd-privacy,
   #tfa-due .wd-empty,
@@ -623,7 +684,6 @@
   #tfa-due .wd-manual,
   #tfa-due .wd-recall-pill,
   #tfa-due .wd-row-actions,
-  #tfa-due .tfa-copy-notes-wrap,
   #tfa-due .skip,
   #tfa-due footer,
   #tfa-due .footer,
