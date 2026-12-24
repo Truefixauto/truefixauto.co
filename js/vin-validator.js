@@ -7,9 +7,30 @@
   };
   var WEIGHTS = [8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2];
   var NA_PREFIX = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1 };
+  var YEAR_MAP = {
+    A: 1980, B: 1981, C: 1982, D: 1983, E: 1984, F: 1985, G: 1986, H: 1987,
+    J: 1988, K: 1989, L: 1990, M: 1991, N: 1992, P: 1993, R: 1994, S: 1995,
+    T: 1996, V: 1997, W: 1998, X: 1999, Y: 2000, 1: 2001, 2: 2002, 3: 2003,
+    4: 2004, 5: 2005, 6: 2006, 7: 2007, 8: 2008, 9: 2009
+  };
+  var REGION = {
+    1: "United States", 4: "United States", 5: "United States", 7: "United States",
+    2: "Canada", 3: "Mexico", 6: "Australia", 8: "South America", 9: "Brazil",
+    A: "South Africa", B: "Angola", C: "Benin", D: "Egypt", E: "Ethiopia",
+    F: "Ghana", G: "Madagascar", H: "Africa",
+    J: "Japan", K: "South Korea", L: "China", M: "India", N: "Turkey",
+    P: "Philippines", R: "Taiwan",
+    S: "United Kingdom", T: "Switzerland", U: "Romania", V: "France/Spain",
+    W: "Germany", X: "Russia", Y: "Sweden/Finland", Z: "Italy"
+  };
 
   var vinInput = document.getElementById("vv-vin");
   var tiles = document.querySelectorAll(".vv-tile");
+  var legendItems = document.querySelectorAll(".vv-legend-item");
+  var live = document.getElementById("vv-live");
+  var builtEl = document.getElementById("vv-built");
+  var yearEl = document.getElementById("vv-year");
+  var serialEl = document.getElementById("vv-serial");
   var results = document.getElementById("vv-results");
   var verdict = document.getElementById("vv-verdict");
   var verdictKicker = document.getElementById("vv-verdict-kicker");
@@ -76,6 +97,57 @@
     return "is-serial";
   }
 
+  function groupForLength(len) {
+    if (len <= 0) return "";
+    if (len <= 3) return "wmi";
+    if (len <= 8) return "desc";
+    if (len === 9) return "check";
+    if (len === 10) return "year";
+    if (len === 11) return "plant";
+    return "serial";
+  }
+
+  function decodeYear(vin) {
+    if (vin.length < 10) return "";
+    var base = YEAR_MAP[vin.charAt(9)];
+    if (!base) return "Not encoded";
+    var pos7 = vin.charAt(6);
+    if (/[A-HJ-NPR-Z]/.test(pos7)) return String(base + 30);
+    if (/[0-9]/.test(pos7)) return String(base);
+    return String(base);
+  }
+
+  function regionOf(vin) {
+    var ch = vin.charAt(0);
+    if (!ch) return "";
+    return REGION[ch] || ("Region " + ch);
+  }
+
+  function renderLegend(vin) {
+    var group = groupForLength(vin.length);
+    for (var i = 0; i < legendItems.length; i++) {
+      var item = legendItems[i];
+      if (item.getAttribute("data-group") === group) item.classList.add("is-active");
+      else item.classList.remove("is-active");
+    }
+  }
+
+  function renderLive(vin) {
+    if (!vin) {
+      live.hidden = true;
+      builtEl.textContent = "—";
+      yearEl.textContent = "—";
+      serialEl.textContent = "—";
+      renderLegend("");
+      return;
+    }
+    live.hidden = false;
+    builtEl.textContent = regionOf(vin);
+    yearEl.textContent = vin.length >= 10 ? decodeYear(vin) : "—";
+    serialEl.textContent = vin.length >= 12 ? vin.slice(11) : "—";
+    renderLegend(vin);
+  }
+
   function setStatus(msg, kind) {
     statusEl.textContent = msg || "";
     statusEl.className = "vv-status" + (kind ? " is-" + kind : "");
@@ -133,10 +205,12 @@
     if (!vin) {
       results.hidden = true;
       renderTiles("", state);
+      renderLive("");
       return state;
     }
 
     results.hidden = false;
+    renderLive(vin);
 
     if (hits.length) {
       verdict.className = "vv-verdict is-bad";
