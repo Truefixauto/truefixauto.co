@@ -231,8 +231,20 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  line-height: 1.1;
+  line-height: 1.15;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
+#tfa-toolbox .tb-tools a.tb-tile-due {
+  max-width: 240px;
+}
+#tfa-toolbox .tb-tools a.tb-tile-due .tb-tool-name {
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+}
+#tfa-toolbox .tb-tools li { display: flex; }
+#tfa-toolbox .tb-tools a.tb-tile { width: 100%; }
 #tfa-toolbox .tb-tools a.tb-tile .tb-tool-sub {
   color: #d7e8c8;
   font-family: "Barlow", "Barlow Fallback", sans-serif;
@@ -404,10 +416,12 @@ body.tb-modal-open { overflow: hidden; }
   #tfa-toolbox .tb-tools a.tb-tile {
     justify-content: center;
     text-align: left;
-    min-height: 64px;
+    min-height: 68px;
     padding: 8px 6px;
+    height: 100%;
   }
   #tfa-toolbox .tb-tools a.tb-tile .tb-tool-name { font-size: 13px; }
+  #tfa-toolbox .tb-tools a.tb-tile-due .tb-tool-name { font-size: 12px; }
   #tfa-toolbox .tb-tools a.tb-tile .tb-tool-sub { font-size: 11px; }
 }
 @media (max-width: 768px) {
