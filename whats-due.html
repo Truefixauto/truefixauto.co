@@ -37,48 +37,38 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css?v=58">
-<link rel="stylesheet" href="css/whats-due.css?v=1">
+<link rel="stylesheet" href="css/whats-due.css?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"What's Due Vehicle Maintenance Planner","url":"https://truefixauto.co/whats-due.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"See what maintenance may be due by year, make, and model or by VIN. Live NHTSA recalls, Colorado Springs driving chips, and a 30,000-mile roadmap. Free TrueFix Auto Toolbox tool.","isPartOf":{"@type":"WebSite","name":"TrueFix Auto","url":"https://truefixauto.co/"},"publisher":{"@id":"https://truefixauto.co/#business"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"TrueFix Toolbox","item":"https://truefixauto.co/toolbox.html"},{"@type":"ListItem","position":3,"name":"What's Due","item":"https://truefixauto.co/whats-due.html"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this the exact factory schedule for my VIN?","acceptedAnswer":{"@type":"Answer","text":"No. What's Due uses typical published factory intervals for gas, diesel, and hybrid vehicles. TrueFix Auto verifies the exact factory schedule by VIN in the shop before any work."}},{"@type":"Question","name":"Can I look up a vehicle that is not in the Year / Make / Model list?","acceptedAnswer":{"@type":"Answer","text":"Yes. Switch to By VIN and enter the 17-character VIN. NHTSA decode covers gas, diesel, and hybrid vehicles. TrueFix Auto does not service full electric vehicles."}},{"@type":"Question","name":"Why do the Colorado Springs driving chips change the list?","acceptedAnswer":{"@type":"Answer","text":"Mountain grades, short cold-start trips, towing, and dusty roads count as severe service. Those chips shorten the affected fluid, filter, and brake intervals and badge the items that moved up."}},{"@type":"Question","name":"Does a recall on this page mean TrueFix Auto can complete the recall repair?","acceptedAnswer":{"@type":"Answer","text":"Factory recall repairs are completed at a franchised dealer. Use the Recall Checker for the full NHTSA notice, then schedule TrueFix Auto for maintenance, inspection, or non-recall repair."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this the exact factory schedule for my VIN?","acceptedAnswer":{"@type":"Answer","text":"No. What's Due uses typical published factory intervals and OEM fluid notes for gas, diesel, and hybrid vehicles. TrueFix Auto verifies the exact factory schedule by VIN in the shop."}},{"@type":"Question","name":"Can I look up a vehicle that is not in the Make / Model list?","acceptedAnswer":{"@type":"Answer","text":"Yes. Switch to By VIN and enter the 17-character VIN. NHTSA decode covers gas, diesel, and hybrid vehicles. TrueFix Auto does not service full electric vehicles."}},{"@type":"Question","name":"Why do the Colorado driving chips change the list?","acceptedAnswer":{"@type":"Answer","text":"Mountain grades, short cold trips, towing, and dusty roads count as severe service. Those chips shorten the affected intervals and mark the items that moved up."}}]}</script>
 </head>
 <body id="tfa-due">
 <a class="skip" href="#content">Skip to content</a>
 {% if site.holiday_bar %}{% include holiday-bar.html %}{% endif %}
 {% include nav.html prefix="" toggle=true current="|Toolbox|" financing="/#financing" %}
 <main id="content">
-<section class="wd-hero" aria-labelledby="wd-heading">
-  <div class="wd-hero-inner">
-    <div class="wd-pills">
-      <a class="wd-back" href="toolbox.html">← TrueFix Auto Toolbox</a>
-      <p class="wd-pill"><span class="wd-live-dot" aria-hidden="true"></span>Factory-style intervals · Live NHTSA recalls · Free</p>
-    </div>
-    <h1 id="wd-heading">What's Due</h1>
-    <p class="wd-sub">See what maintenance may be due on a gas, diesel, or hybrid vehicle. Look up by year, make, and model, or decode any 17-character VIN.</p>
+<section class="wd-top">
+  <div class="wd-top-inner">
+    <a class="wd-back" href="toolbox.html">← TrueFix Auto Toolbox</a>
+    <h1>What's Due</h1>
+    <p>Scan what may be due on a gas, diesel, or hybrid vehicle. Gas, diesel, and hybrid only.</p>
+  </div>
+</section>
+
+<section class="wd-workspace" id="wd-workspace">
+  <aside class="wd-side" id="wd-side">
     <div class="wd-tabs" role="tablist" aria-label="Lookup mode">
       <button class="wd-tab is-on" type="button" role="tab" id="wd-tab-ymm" aria-selected="true" aria-controls="wd-panel-ymm">By Vehicle</button>
       <button class="wd-tab" type="button" role="tab" id="wd-tab-vin" aria-selected="false" aria-controls="wd-panel-vin">By VIN</button>
     </div>
-    <form class="wd-panel" id="wd-panel-ymm" role="tabpanel" aria-labelledby="wd-tab-ymm" novalidate>
-      <div class="wd-grid">
-        <div>
-          <label for="wd-year">Year</label>
-          <select id="wd-year" name="year"></select>
-        </div>
-        <div>
-          <label for="wd-make">Make</label>
-          <select id="wd-make" name="make"></select>
-        </div>
-        <div>
-          <label for="wd-model">Model</label>
-          <select id="wd-model" name="model"></select>
-        </div>
-        <div>
-          <label for="wd-miles">Mileage</label>
-          <input id="wd-miles" name="miles" type="number" inputmode="numeric" min="0" max="500000" step="1" placeholder="e.g. 60000">
-        </div>
-      </div>
-      <div class="wd-grid wd-grid-extra" id="wd-extra" hidden>
+    <form id="wd-panel-ymm" role="tabpanel" aria-labelledby="wd-tab-ymm" novalidate>
+      <label for="wd-make">Make</label>
+      <select id="wd-make" name="make"></select>
+      <label for="wd-model">Model</label>
+      <select id="wd-model" name="model"></select>
+      <label for="wd-year">Year</label>
+      <select id="wd-year" name="year"></select>
+      <div id="wd-extra" hidden>
         <div id="wd-engine-wrap" hidden>
           <label for="wd-engine">Engine</label>
           <select id="wd-engine" name="engine"></select>
@@ -98,133 +88,85 @@ layout: null
           </select>
         </div>
       </div>
-      <button class="wd-go" type="submit">See what's due →</button>
+      <label for="wd-miles">Current mileage</label>
+      <input id="wd-miles" name="miles" type="number" inputmode="numeric" min="0" max="500000" step="1" placeholder="e.g. 60000">
+      <button class="wd-go" type="submit">Show what's due</button>
     </form>
-    <form class="wd-panel" id="wd-panel-vin" role="tabpanel" aria-labelledby="wd-tab-vin" hidden novalidate>
-      <label class="wd-vin-label" for="wd-vin">17-character VIN</label>
-      <div class="wd-vin-row">
-        <input id="wd-vin" name="vin" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="Type or paste a 17-character VIN">
-        <button class="wd-go" type="submit">Decode VIN →</button>
-      </div>
-      <div class="wd-grid wd-vin-miles">
-        <div>
-          <label for="wd-vin-miles">Mileage</label>
-          <input id="wd-vin-miles" name="vinMiles" type="number" inputmode="numeric" min="0" max="500000" step="1" placeholder="e.g. 60000">
-        </div>
-      </div>
-      <p class="wd-help">The VIN is on the driver-side dash, door jamb, or registration. We do not store it.</p>
+    <form id="wd-panel-vin" role="tabpanel" aria-labelledby="wd-tab-vin" hidden novalidate>
+      <label for="wd-vin">17-character VIN</label>
+      <input id="wd-vin" name="vin" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="Type or paste a VIN">
+      <label for="wd-vin-miles">Current mileage</label>
+      <input id="wd-vin-miles" name="vinMiles" type="number" inputmode="numeric" min="0" max="500000" step="1" placeholder="e.g. 60000">
+      <button class="wd-go" type="submit">Show what's due</button>
     </form>
     <p class="wd-status" id="wd-status" hidden aria-live="polite"></p>
-  </div>
-</section>
+    <div class="wd-chips" role="group" aria-label="Colorado driving">
+      <p class="wd-chips-label">Colorado Driving</p>
+      <button class="wd-chip" type="button" data-chip="mountain" aria-pressed="false">Mountain Grades</button>
+      <button class="wd-chip" type="button" data-chip="short" aria-pressed="false">Short Cold Trips</button>
+      <button class="wd-chip" type="button" data-chip="tow" aria-pressed="false">Towing / Hauling</button>
+      <button class="wd-chip" type="button" data-chip="dust" aria-pressed="false">Dusty / Gravel</button>
+    </div>
+    <a class="wd-recall-pill is-idle" id="wd-recall-pill" href="recall-checker.html">Live NHTSA recalls · run a lookup</a>
+  </aside>
 
-<section class="wd-section" id="wd-ev" hidden aria-labelledby="wd-ev-heading">
-  <div class="wd-wrap">
-    <article class="wd-notice">
+  <div class="wd-main">
+    <div class="wd-empty" id="wd-empty">
+      <p>Pick a vehicle or VIN and mileage to see the due list.</p>
+    </div>
+    <article class="wd-notice" id="wd-ev" hidden>
       <p class="wd-kicker">Shop notice</p>
-      <h2 id="wd-ev-heading">TrueFix Auto services gas, diesel, and hybrid vehicles</h2>
+      <h2>TrueFix Auto services gas, diesel, and hybrid vehicles</h2>
       <p>This VIN decoded as a full electric vehicle. TrueFix Auto does not work on battery-electric vehicles. We can still help with your other gas, diesel, or hybrid vehicles.</p>
       <div class="btns">
-        <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='https://booking.tekmetric.com/?shop=3cb3215a-6490-4fc7-a79a-b58e09e67d48'}">Schedule Service</button>
+        <a class="btn btn-book" href="https://booking.tekmetric.com/?shop=3cb3215a-6490-4fc7-a79a-b58e09e67d48" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48'); return false;}">Schedule Service</a>
         <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call {{ site.data.business.phone_display }}</a>
       </div>
     </article>
+    <div id="wd-results" hidden>
+      <div class="wd-headstrip">
+        <div>
+          <h2 id="wd-vehicle-name">Vehicle</h2>
+          <p class="wd-count" id="wd-count">0 remaining</p>
+        </div>
+        <div class="wd-utils">
+          <button type="button" id="wd-copy">Copy List</button>
+          <button type="button" id="wd-print">Print</button>
+        </div>
+      </div>
+      <p class="wd-copy-note" id="wd-copy-note" hidden></p>
+      <div class="wd-views" role="tablist" aria-label="List filters">
+        <button class="wd-view is-on" type="button" data-view="all">All</button>
+        <button class="wd-view" type="button" data-view="now">Due Now (<span id="wd-n-now">0</span>)</button>
+        <button class="wd-view" type="button" data-view="soon">Due Soon (<span id="wd-n-soon">0</span>)</button>
+        <button class="wd-view" type="button" data-view="time">Time-Based</button>
+        <button class="wd-view" type="button" data-view="ok">OK</button>
+        <button class="wd-view" type="button" data-view="road">30k Roadmap</button>
+      </div>
+      <div class="wd-rows" id="wd-rows"></div>
+      <div class="wd-road" id="wd-road" hidden></div>
+    </div>
   </div>
 </section>
 
-<section class="wd-section wd-work" id="wd-results" hidden>
-  <div class="wd-wrap wd-wrap-wide">
-    <article class="wd-summary" aria-live="polite">
-      <div>
-        <p class="wd-kicker">Vehicle</p>
-        <h2 id="wd-vehicle-name">Vehicle</h2>
-        <p class="wd-vehicle-meta" id="wd-vehicle-meta"></p>
-      </div>
-      <p class="wd-count" id="wd-count">0 items still need attention</p>
-    </article>
-
-    <div class="wd-chips" role="group" aria-label="Colorado Springs driving conditions">
-      <p class="wd-chips-label">Colorado Springs driving profile</p>
-      <button class="wd-chip" type="button" data-chip="mountain" aria-pressed="false">Mountain / Highway Grades</button>
-      <button class="wd-chip" type="button" data-chip="short" aria-pressed="false">Short Cold-Start Trips</button>
-      <button class="wd-chip" type="button" data-chip="tow" aria-pressed="false">Towing / Hauling</button>
-      <button class="wd-chip" type="button" data-chip="dust" aria-pressed="false">Dusty / Gravel Roads</button>
-    </div>
-
-    <div class="wd-actions">
-      <button class="wd-action" type="button" id="wd-copy">Copy My Service List</button>
-      <button class="wd-action" type="button" id="wd-print">Print My Plan</button>
-      <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='https://booking.tekmetric.com/?shop=3cb3215a-6490-4fc7-a79a-b58e09e67d48'}">Schedule Service</button>
-    </div>
-    <p class="wd-copy-note" id="wd-copy-note" hidden></p>
-    <p class="wd-honest">Schedules are based on typical published factory intervals. TrueFix Auto verifies the exact factory schedule by VIN in-shop.</p>
-
-    <section class="wd-road" aria-labelledby="wd-road-heading">
-      <h2 id="wd-road-heading">Next 30,000-mile roadmap</h2>
-      <div class="wd-road-strip" id="wd-road-strip"></div>
-    </section>
-
-    <section class="wd-bucket" aria-labelledby="wd-now-heading">
-      <h2 id="wd-now-heading">Due Now</h2>
-      <div class="wd-list" id="wd-now"></div>
-    </section>
-    <section class="wd-bucket" aria-labelledby="wd-soon-heading">
-      <h2 id="wd-soon-heading">Coming Up Soon</h2>
-      <div class="wd-list" id="wd-soon"></div>
-    </section>
-    <section class="wd-bucket" aria-labelledby="wd-good-heading">
-      <h2 id="wd-good-heading">Good for Now</h2>
-      <div class="wd-list" id="wd-good"></div>
-    </section>
-    <section class="wd-bucket" id="wd-done-wrap" hidden aria-labelledby="wd-done-heading">
-      <h2 id="wd-done-heading">Already done</h2>
-      <div class="wd-list" id="wd-done"></div>
-    </section>
-
-    <section class="wd-recalls" aria-labelledby="wd-recall-heading">
-      <div class="wd-recall-head">
-        <h2 id="wd-recall-heading">Live NHTSA safety recalls</h2>
-        <a class="wd-recall-link" id="wd-recall-link" href="recall-checker.html">Open full Recall Checker</a>
-      </div>
-      <p class="wd-recall-status" id="wd-recall-status">Checking NHTSA…</p>
-      <div class="wd-recall-list" id="wd-recall-list"></div>
-    </section>
-  </div>
-</section>
-
-<section class="wd-section wd-faq" aria-labelledby="wd-faq-heading">
-  <div class="wd-wrap">
-    <h2 id="wd-faq-heading">What's Due questions</h2>
-    <div class="wd-faq-list">
-      <details>
-        <summary>Is this the exact factory schedule for my VIN?</summary>
-        <p>No. What's Due uses typical published factory intervals for gas, diesel, and hybrid vehicles. TrueFix Auto verifies the exact factory schedule by VIN in the shop before any work.</p>
-      </details>
-      <details>
-        <summary>Can I look up a vehicle that is not in the Year / Make / Model list?</summary>
-        <p>Yes. Switch to By VIN and enter the 17-character VIN. NHTSA decode covers gas, diesel, and hybrid vehicles. TrueFix Auto does not service full electric vehicles.</p>
-      </details>
-      <details>
-        <summary>Why do the Colorado Springs driving chips change the list?</summary>
-        <p>Mountain grades, short cold-start trips, towing, and dusty roads count as severe service. Those chips shorten the affected fluid, filter, and brake intervals and badge the items that moved up.</p>
-      </details>
-      <details>
-        <summary>Does a recall on this page mean TrueFix Auto can complete the recall repair?</summary>
-        <p>Factory recall repairs are completed at a franchised dealer. Use the Recall Checker for the full NHTSA notice, then schedule TrueFix Auto for maintenance, inspection, or non-recall repair.</p>
-      </details>
-    </div>
-  </div>
-</section>
-<section class="wd-section wd-cta" aria-labelledby="wd-cta-heading">
-  <div class="wd-wrap">
-    <div class="wd-cta-card">
-      <h2 id="wd-cta-heading">Want the exact factory list checked in person?</h2>
-      <p>TrueFix Auto can verify the schedule by VIN at {{ site.data.business.street }}, {{ site.data.business.city_line }}.</p>
-      <div class="btns">
-        <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='https://booking.tekmetric.com/?shop=3cb3215a-6490-4fc7-a79a-b58e09e67d48'}">Schedule Service</button>
-        <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call {{ site.data.business.phone_display }}</a>
-      </div>
-    </div>
+<section class="wd-below">
+  <article class="wd-how">
+    <h2>How to read this</h2>
+    <p><strong>Due now</strong> means the published interval lands at this mileage. <strong>Due soon</strong> means it lands inside the next few thousand miles. Colorado severe-service chips shorten oil, fluid, filter, and brake intervals and mark those rows Moved up. TrueFix Auto verifies the exact factory schedule by VIN in-shop. This planner does not list prices.</p>
+  </article>
+  <div class="wd-faq-list">
+    <details>
+      <summary>Is this the exact factory schedule for my VIN?</summary>
+      <p>No. What's Due uses typical published factory intervals and OEM fluid notes for gas, diesel, and hybrid vehicles. TrueFix Auto verifies the exact factory schedule by VIN in the shop.</p>
+    </details>
+    <details>
+      <summary>Can I look up a vehicle that is not in the Make / Model list?</summary>
+      <p>Yes. Switch to By VIN and enter the 17-character VIN. NHTSA decode covers gas, diesel, and hybrid vehicles. TrueFix Auto does not service full electric vehicles.</p>
+    </details>
+    <details>
+      <summary>Why do the Colorado driving chips change the list?</summary>
+      <p>Mountain grades, short cold trips, towing, and dusty roads count as severe service. Those chips shorten the affected intervals and mark the items that moved up.</p>
+    </details>
   </div>
 </section>
 </main>
@@ -240,7 +182,7 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
 ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
 if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();</script>
-<script src="js/whats-due.js?v=1" defer></script>
+<script src="js/whats-due.js?v=2" defer></script>
 <script src="js/site.js?v=19" defer></script>
 </body>
 </html>
