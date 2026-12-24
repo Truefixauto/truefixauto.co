@@ -62,6 +62,12 @@ Eligible discount groups get 20% off labor on any service, up to $200 off, inclu
 - Free tire rotation with every oil change. Just ask for your free tire rotation!
 - [Coupons and discounts](https://truefixauto.co/coupons.html)
 - [Military discount](https://truefixauto.co/military-discount.html)
+- [Educator discount](https://truefixauto.co/educator-discount.html) — Educators get 20% off labor on any service, up to $200 off, with a valid educator ID. The discount must be requested and cannot be combined with other discounts or offers.
+- [Firefighter and EMS discount](https://truefixauto.co/firefighter-ems-discount.html) — Firefighters and EMS get 20% off labor on any service, up to $200 off, with ID. The discount must be requested and cannot be combined with other discounts or offers.
+- [Healthcare worker discount](https://truefixauto.co/healthcare-worker-discount.html) — Healthcare workers get 20% off labor on any service, up to $200 off, when requested. The discount cannot be combined with other discounts or offers.
+- [Senior discount](https://truefixauto.co/senior-discount.html) — Ages 60 and up get 20% off labor on any service, up to $200 off, with a valid ID. The discount must be requested and cannot be combined with other discounts or offers.
+- [Student discount](https://truefixauto.co/student-discount.html) — Students get 20% off labor on any service, up to $200 off, with a valid student ID. The discount must be requested and cannot be combined with other discounts or offers.
+- [Rideshare driver discount](https://truefixauto.co/rideshare-driver-discount.html) — Rideshare drivers get 10% off labor on repairs, up to $200 off. It does not apply to the rideshare inspection.
 
 ## Financing
 
@@ -74,7 +80,7 @@ Eligible discount groups get 20% off labor on any service, up to $200 off, inclu
 A Digital Vehicle Inspection is how TrueFix Auto documents the condition of a vehicle. Technicians inspect key systems and record what they find with photos and notes. The customer sees exactly what the technicians see, and no work begins until the customer approves it.
 How it works: technicians inspect the vehicle and document it with photos and notes; the customer gets a digital report with photos and recommendations; the customer reviews the findings and approves services from their phone.
 Report colors: green means Good, inspected and OK; yellow means May Require Attention Soon; red means Requires Immediate Attention; gray means Incomplete.
-- [Digital Vehicle Inspection](https://truefixauto.co/digital-vehicle-inspection-colorado-springs.html)
+- [Digital Vehicle Inspection](https://truefixauto.co/digital-vehicle-inspection-colorado-springs.html) — Try a live sample digital inspection at https://truefixauto.co/sample-inspection.html.
 
 ## Main pages
 
@@ -86,15 +92,21 @@ Report colors: green means Good, inspected and OK; yellow means May Require Atte
 - [TrueFix Auto Toolbox](https://truefixauto.co/toolbox.html)
 - [Careers](https://truefixauto.co/careers.html)
 - [Refer and Earn](https://truefixauto.co/referral-program-colorado-springs.html)
+- [Se habla español](https://truefixauto.co/espanol.html) — TrueFix Auto habla español. Shop at 3826 E Pikes Peak Ave, Colorado Springs. Call (719) 877-3191. Monday to Saturday, 9:00 AM to 5:00 PM. Sunday closed.
+- [Emissions rules in Colorado Springs](https://truefixauto.co/emissions-test-colorado-springs.html) — El Paso County gas cars are not in Colorado's gas emissions program. TrueFix Auto does not perform emissions tests.
 - [Sitemap](https://truefixauto.co/sitemap.html)
 
 ## Free online tools (TrueFix Auto Toolbox)
 
-- [TrueFix Auto Toolbox](https://truefixauto.co/toolbox.html) — Free interactive car-owner tools built for Colorado Springs drivers.
+- [TrueFix Auto Toolbox](https://truefixauto.co/toolbox.html) — Free interactive car-owner tools built for Colorado Springs drivers. The bench has 8 tools plus Warning Lights on the pegboard.
+- [Code Lookup](https://truefixauto.co/code-lookup.html) — Type one to three OBD-II codes for a short readout: what the code means, how urgent it is, and what a shop checks first. Combo checks cover common pairs such as a lean code with a misfire.
 - [Dashboard Warning Lights Decoder](https://truefixauto.co/warning-lights.html) — Look up dashboard warning lights and learn whether it is safe to keep driving.
+- [Sample Digital Inspection](https://truefixauto.co/sample-inspection.html) — Open a sample TrueFix Auto digital inspection for a 2022 Mazda CX-5 from Colorado Springs. Review 27 points, try Approve or Decline, and jump to a finding. Demo only.
+- [Fluid Check Guide](https://truefixauto.co/fluid-check-guide.html) — Tap a glowing pin on an open-hood engine bay photo, match a fluid color for a Looks Good, Service Soon, or Don't Drive It verdict, or identify a puddle under the car.
 - [Vehicle Recall Checker](https://truefixauto.co/recall-checker.html) — Check any 17-character VIN or Year/Make/Model against live NHTSA safety recall data with severity-scored verdicts.
 - [VIN Validator](https://truefixauto.co/vin-validator.html) — Type a 17-character VIN to check the ISO 3779 check digit, decode the vehicle with NHTSA, and open a recall check.
-- [What's Due](https://truefixauto.co/whats-due.html) — See typical factory maintenance that may be due by year, make, and model or by VIN, with live NHTSA recalls.
+- [What's Due](https://truefixauto.co/whats-due.html) — What's due on my car? Enter a vehicle or VIN and mileage for a checklist of what needs attention today, what's coming up next, and what is not on that car. Covers 65 models from 16 makes. The 30k / 60k / 90k milestone guide is at https://truefixauto.co/maintenance-schedule-colorado-springs.html.
+- [Is It Safe to Drive?](https://truefixauto.co/is-it-safe-to-drive.html) — Start with what's happening, check for danger signs, then get one red, amber, or green next step. Covers both Safe to Drive and Noises.
 
 ## Services
 
@@ -244,6 +256,12 @@ Report colors: green means Good, inspected and OK; yellow means May Require Atte
 - [Clicking When You Turn? What a Bad CV Axle Sounds Like](https://truefixauto.co/blog/clicking-when-you-turn-bad-cv-axle.html)
 - [Battery or Alternator? How to Tell Which One Failed](https://truefixauto.co/blog/battery-or-alternator-how-to-tell-which-one-failed.html)
 - [Blog feed (RSS)](https://truefixauto.co/feed.xml)
+
+## Policies
+
+- [Privacy policy](https://truefixauto.co/privacy-policy.html) — How TrueFix Auto handles online booking, analytics, and contact information.
+- [Terms of use](https://truefixauto.co/terms.html) — Terms of use for truefixauto.co, including website information, shop prices, booking, and the posted warranty.
+- [Accessibility](https://truefixauto.co/accessibility.html) — TrueFix Auto wants everyone to be able to use this website and aims to follow WCAG 2.1 AA. Call (719) 877-3191 if anything is hard to use.
 
 ## Machine-readable files
 

@@ -3,6 +3,8 @@
   window.__tfaScrollRevealReady = true;
   var ROOT = document.documentElement;
   var PARALLAX_PX = 22;
+  var PARALLAX_SCALE = 1.08;
+  var PARALLAX_SAFETY_PX = 2;
   var SETTLE_FROM_BOTTOM = 0.3;
   var GLOW_MS = 420;
   var SAFETY_MS = 4000;
@@ -191,6 +193,13 @@
       bar.style.transform = "scaleX(" + progress.toFixed(4) + ")";
     }
 
+    function layerTravelLimit(layer) {
+      var height = layer.offsetHeight || 0;
+      var overscan = ((PARALLAX_SCALE - 1) / 2) * height;
+      var maxTravel = Math.max(0, overscan - PARALLAX_SAFETY_PX);
+      return Math.min(PARALLAX_PX, maxTravel);
+    }
+
     function updateParallax() {
       var vh = viewportHeight();
       for (var i = 0; i < layers.length; i++) {
@@ -199,7 +208,8 @@
         var rect = host.getBoundingClientRect();
         var mid = rect.top + rect.height / 2;
         var delta = (vh / 2 - mid) / vh;
-        var shift = clamp(delta * PARALLAX_PX, -PARALLAX_PX, PARALLAX_PX);
+        var travel = layerTravelLimit(layer);
+        var shift = clamp(delta * travel, -travel, travel);
         layer.style.setProperty("--tfa-parallax", shift.toFixed(2) + "px");
       }
     }
@@ -261,6 +271,13 @@
 
     window.addEventListener("scroll", requestTick, { passive: true });
     window.addEventListener("resize", requestTick);
+
+    for (var li = 0; li < layers.length; li++) {
+      var layerImg = layers[li].matches("img") ? layers[li] : layers[li].querySelector("img");
+      if (layerImg && !layerImg.complete) {
+        layerImg.addEventListener("load", requestTick);
+      }
+    }
 
     window.setTimeout(function () {
       var vh = viewportHeight();

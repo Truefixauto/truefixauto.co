@@ -1,32 +1,32 @@
 {%- assign tb_home = include.home -%}
 {%- if tb_home -%}
-  {%- assign tb_code = "/toolbox.html" -%}
+  {%- assign tb_code = "/code-lookup.html" -%}
   {%- assign tb_warn = "/warning-lights.html" -%}
-  {%- assign tb_sample = "/toolbox.html" -%}
-  {%- assign tb_maint = "/toolbox.html" -%}
+  {%- assign tb_sample = "/sample-inspection.html" -%}
   {%- assign tb_due = "/whats-due.html" -%}
   {%- assign tb_recall = "/recall-checker.html" -%}
   {%- assign tb_vin = "/vin-validator.html" -%}
-  {%- assign tb_safe = "/toolbox.html" -%}
+  {%- assign tb_safe = "/is-it-safe-to-drive.html" -%}
+  {%- assign tb_fluid = "/fluid-check-guide.html" -%}
 {%- else -%}
   {%- assign tb_code = "code-lookup.html" -%}
   {%- assign tb_warn = "warning-lights.html" -%}
   {%- assign tb_sample = "sample-inspection.html" -%}
-  {%- assign tb_maint = "maintenance-schedule-colorado-springs.html" -%}
   {%- assign tb_due = "whats-due.html" -%}
   {%- assign tb_recall = "recall-checker.html" -%}
   {%- assign tb_vin = "vin-validator.html" -%}
   {%- assign tb_safe = "is-it-safe-to-drive.html" -%}
+  {%- assign tb_fluid = "fluid-check-guide.html" -%}
 {%- endif -%}
 <nav aria-label="Toolbox tools">
   <ul class="tb-tools">
-    <li><a class="tb-soon" href="{{ tb_code }}">Code Lookup</a></li>
-    <li><a class="tb-live" href="{{ tb_warn }}">Warning Lights</a></li>
-    <li><a class="tb-soon" href="{{ tb_sample }}">Sample Inspection</a></li>
-    <li><a class="tb-live" href="{{ tb_maint }}">Maintenance Schedule</a></li>
-    <li><a class="tb-live" href="{{ tb_due }}">What's Due</a></li>
-    <li><a class="tb-live" href="{{ tb_recall }}">Recall Checker</a></li>
-    <li><a class="tb-live" href="{{ tb_vin }}">VIN Validator</a></li>
-    <li><a class="tb-live" href="{{ tb_safe }}">Safe to Drive</a></li>
+    <li><a class="tb-live tb-tile" href="{{ tb_code }}"><span class="tb-tool-name">Code Lookup</span><span class="tb-tool-sub">Look up a code</span></a></li>
+    <li><a class="tb-live tb-tile" href="{{ tb_warn }}"><span class="tb-tool-name">Warning Lights</span><span class="tb-tool-sub">What's this light?</span></a></li>
+    <li><a class="tb-live tb-tile" href="{{ tb_sample }}"><span class="tb-tool-name">Sample Inspection</span><span class="tb-tool-sub">See a report</span></a></li>
+    <li><a class="tb-live tb-tile" href="{{ tb_fluid }}"><span class="tb-tool-name">Fluid Check Guide</span><span class="tb-tool-sub">Check my fluids</span></a></li>
+    <li><a class="tb-live tb-tile tb-tile-due" href="{{ tb_due }}"><span class="tb-tool-name">What's due on my car?</span><span class="tb-tool-sub">What's due now?</span></a></li>
+    <li><a class="tb-live tb-tile" href="{{ tb_recall }}"><span class="tb-tool-name">Recall Checker</span><span class="tb-tool-sub">Check open recalls</span></a></li>
+    <li><a class="tb-live tb-tile" href="{{ tb_vin }}"><span class="tb-tool-name">VIN Validator</span><span class="tb-tool-sub">Decode my VIN</span></a></li>
+    <li><a class="tb-live tb-tile tb-tile-safe" href="{{ tb_safe }}"><span class="tb-tool-name">Is It Safe to Drive?</span><span class="tb-tool-sub">Noises?</span></a></li>
   </ul>
 </nav>

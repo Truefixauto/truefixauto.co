@@ -285,14 +285,25 @@
   var evBox = document.getElementById("wd-ev");
   var vehicleName = document.getElementById("wd-vehicle-name");
   var countEl = document.getElementById("wd-count");
-  var copyBtn = document.getElementById("wd-copy");
+  var copyFullBtn = document.getElementById("wd-copy-full");
   var printBtn = document.getElementById("wd-print");
-  var copyNote = document.getElementById("wd-copy-note");
+  var scheduleBtn = document.getElementById("wd-schedule");
+  var funnelStatus = document.getElementById("wd-funnel-status");
+  var copyStatus = document.getElementById("wd-copy-status");
   var rowsEl = document.getElementById("wd-rows");
   var roadEl = document.getElementById("wd-road");
   var recallPill = document.getElementById("wd-recall-pill");
   var chips = document.querySelectorAll(".wd-chip");
+  var chipsWrap = document.getElementById("wd-chips");
   var views = document.querySelectorAll(".wd-view");
+  var exampleBtn = document.getElementById("wd-example");
+  var exampleEmptyBtn = document.getElementById("wd-example-empty");
+  var clearExampleBtn = document.getElementById("wd-clear-example");
+  var driveNormal = document.getElementById("wd-drive-normal");
+  var driveSevere = document.getElementById("wd-drive-severe");
+  var notOn = document.getElementById("wd-not-on");
+  var notOnList = document.getElementById("wd-not-on-list");
+  var EXAMPLE = { make: "Subaru", model: "Outback", year: "2018", miles: "60000" };
 
   var state = {
     vehicle: null,
@@ -300,7 +311,8 @@
     chips: { mountain: false, short: false, tow: false, dust: false },
     done: {},
     items: [],
-    view: "all"
+    view: "all",
+    example: false
   };
 
   function setStatus(msg, kind) {
@@ -418,6 +430,83 @@
 
   function severeOn() {
     return state.chips.mountain || state.chips.short || state.chips.tow || state.chips.dust;
+  }
+
+  function syncDriveUi() {
+    var severe = severeOn();
+    if (driveNormal) {
+      driveNormal.classList.toggle("is-on", !severe);
+      driveNormal.setAttribute("aria-pressed", severe ? "false" : "true");
+    }
+    if (driveSevere) {
+      driveSevere.classList.toggle("is-on", severe);
+      driveSevere.setAttribute("aria-pressed", severe ? "true" : "false");
+    }
+    if (chipsWrap) chipsWrap.hidden = !severe;
+    chips.forEach(function (chip) {
+      var key = chip.getAttribute("data-chip");
+      chip.setAttribute("aria-pressed", state.chips[key] ? "true" : "false");
+    });
+  }
+
+  function setDriveMode(severe) {
+    state.chips.mountain = !!severe;
+    state.chips.short = !!severe;
+    state.chips.tow = !!severe;
+    state.chips.dust = !!severe;
+    syncDriveUi();
+    if (state.vehicle) renderPlan();
+  }
+
+  function catalogKnown(vehicle) {
+    return !!findCatalog(vehicle.make, vehicle.model);
+  }
+
+  function notOnThisCar(vehicle) {
+    var items = [];
+    if (catalogKnown(vehicle) && !usesTimingBelt(vehicle)) {
+      items.push({
+        name: "Timing belt",
+        why: "This engine uses a timing chain, so there's no scheduled timing belt replacement."
+      });
+    }
+    if (vehicle.fuel === "diesel") {
+      items.push({ name: "Spark plugs", why: "Diesel engine, so there is no spark plug interval." });
+    } else if (vehicle.fuel === "hybrid") {
+      items.push({ name: "Diesel fuel filter / DEF", why: "Hybrid engine." });
+    } else {
+      items.push({ name: "Diesel fuel filter / DEF", why: "Gas engine." });
+    }
+    if (!isAwdFamily(vehicle.drive)) {
+      items.push({ name: "AWD/4WD differential fluid", why: "Not applicable on 2WD models." });
+      if (items.length < 3) {
+        items.push({ name: "Transfer case fluid", why: "Not applicable on 2WD models." });
+      }
+    }
+    return items.slice(0, 3);
+  }
+
+  function renderNotOn() {
+    if (!notOn || !notOnList) return;
+    notOnList.innerHTML = "";
+    if (!state.vehicle) {
+      notOn.hidden = true;
+      return;
+    }
+    var items = notOnThisCar(state.vehicle);
+    if (!items.length) {
+      notOn.hidden = true;
+      return;
+    }
+    items.forEach(function (item) {
+      var li = document.createElement("li");
+      var strong = document.createElement("strong");
+      strong.textContent = item.name;
+      li.appendChild(strong);
+      li.appendChild(document.createTextNode(" — " + item.why));
+      notOnList.appendChild(li);
+    });
+    notOn.hidden = false;
   }
 
   function isFullEv(row) {
@@ -890,6 +979,7 @@
     var road = state.view === "road";
     rowsEl.hidden = road;
     roadEl.hidden = !road;
+    renderNotOn();
     if (road) {
       renderRoadmap();
       return;
@@ -917,12 +1007,64 @@
     document.getElementById("wd-tele-recall").className = "wd-tele is-recall is-idle";
     renderPlan();
     loadRecalls(vehicle);
+    if (clearExampleBtn) clearExampleBtn.hidden = !state.example;
+    if (results && typeof results.scrollIntoView === "function") {
+      results.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
 
   function showEv() {
     results.hidden = true;
     empty.hidden = true;
     evBox.hidden = false;
+    setStatus("", "");
+  }
+
+  function loadExample() {
+    setMode(false);
+    makeSel.value = EXAMPLE.make;
+    fillSelect(modelSel, modelsFor(EXAMPLE.make), "Model");
+    modelSel.value = EXAMPLE.model;
+    yearSel.value = EXAMPLE.year;
+    milesInput.value = EXAMPLE.miles;
+    updateExtras();
+    state.example = true;
+    runYmm();
+    if (clearExampleBtn) clearExampleBtn.hidden = false;
+  }
+
+  function clearExample() {
+    state.example = false;
+    state.vehicle = null;
+    state.miles = 0;
+    state.done = {};
+    state.items = [];
+    makeSel.value = "";
+    fillSelect(modelSel, [], "Model");
+    yearSel.value = "";
+    milesInput.value = "";
+    vinInput.value = "";
+    vinMiles.value = "";
+    extra.hidden = true;
+    engineWrap.hidden = true;
+    fuelWrap.hidden = true;
+    driveWrap.hidden = true;
+    results.hidden = true;
+    evBox.hidden = true;
+    empty.hidden = false;
+    if (notOn) notOn.hidden = true;
+    if (clearExampleBtn) clearExampleBtn.hidden = true;
+    if (funnelStatus) {
+      funnelStatus.hidden = true;
+      funnelStatus.textContent = "";
+    }
+    if (copyStatus) {
+      copyStatus.hidden = true;
+      copyStatus.textContent = "";
+    }
+    recallPill.className = "wd-recall-pill is-idle";
+    recallPill.href = "recall-checker.html";
+    recallPill.textContent = "Live NHTSA recalls · run a lookup";
     setStatus("", "");
   }
 
@@ -986,6 +1128,9 @@
     var drive = row[4];
     if (extras.drivePick) drive = driveSel.value === "2wd" ? (row[4] === "rwd" ? "rwd" : "fwd") : (row[4] === "awd" ? "awd" : "4wd");
     setStatus("", "");
+    if (!(state.example && make === EXAMPLE.make && model === EXAMPLE.model && String(year) === EXAMPLE.year && String(miles) === EXAMPLE.miles)) {
+      state.example = false;
+    }
     showVehicle({
       year: year, make: row[0], model: row[1], nhtsaMake: row[2], nhtsaModel: row[3],
       drive: drive, trans: row[5], fuel: extras.dieselOk ? fuelSel.value : row[6],
@@ -1043,37 +1188,81 @@
     setStatus("", "");
   }
 
-  function copyList() {
-    if (!state.vehicle) return;
-    var lines = [
-      "TrueFix Auto What's Due",
-      state.vehicle.year + " " + state.vehicle.make + " " + state.vehicle.model + " · " + fmt(state.miles) + " mi"
-    ];
+  function drivingModeLabel() {
+    if (!severeOn()) return "Normal";
     var cond = [];
     if (state.chips.mountain) cond.push("Mountain Grades");
     if (state.chips.short) cond.push("Short Cold Trips");
     if (state.chips.tow) cond.push("Towing / Hauling");
     if (state.chips.dust) cond.push("Dusty / Gravel");
-    lines.push("Driving: " + (cond.length ? cond.join(", ") : "Normal"));
-    state.items.filter(function (item) {
-      return !state.done[item.id] && (item.status === "now" || item.status === "soon");
-    }).forEach(function (item) {
-      lines.push("- " + item.name + " · " + mathLine(item, state.miles));
+    return "Severe / Colorado Springs" + (cond.length ? " (" + cond.join(", ") + ")" : "");
+  }
+
+  function checklistText() {
+    if (!state.vehicle) return "";
+    var lines = [
+      "TrueFix Auto What's Due",
+      "Vehicle: " + state.vehicle.year + " " + state.vehicle.make + " " + state.vehicle.model
+    ];
+    if (state.vehicle.vin) lines.push("VIN: " + state.vehicle.vin);
+    lines.push("Mileage: " + fmt(state.miles) + " mi");
+    lines.push("Driving: " + drivingModeLabel());
+    var nowItems = state.items.filter(function (item) {
+      return !state.done[item.id] && item.status === "now";
     });
-    var text = lines.join("\n");
-    var done = function () {
-      copyNote.hidden = false;
-      copyNote.textContent = "Service list copied.";
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(function () {
-        copyNote.hidden = false;
-        copyNote.textContent = text;
+    var soonItems = state.items.filter(function (item) {
+      return !state.done[item.id] && item.status === "soon";
+    });
+    lines.push("Due Now:");
+    if (nowItems.length) {
+      nowItems.forEach(function (item) {
+        lines.push("- " + item.name + " · " + mathLine(item, state.miles));
       });
     } else {
-      copyNote.hidden = false;
-      copyNote.textContent = "Copy is not available in this browser.";
+      lines.push("- None");
     }
+    lines.push("Coming Up Soon:");
+    if (soonItems.length) {
+      soonItems.forEach(function (item) {
+        lines.push("- " + item.name + " · " + mathLine(item, state.miles));
+      });
+    } else {
+      lines.push("- None");
+    }
+    return lines.join("\n");
+  }
+
+  function fallbackCopy(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.top = "0";
+    area.style.left = "-9999px";
+    document.body.appendChild(area);
+    area.focus();
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    area.remove();
+    return ok;
+  }
+
+  function copyChecklist() {
+    var text = checklistText();
+    if (!text) return Promise.reject(new Error("empty"));
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        if (!fallbackCopy(text)) throw new Error("copy");
+      });
+    }
+    return fallbackCopy(text) ? Promise.resolve() : Promise.reject(new Error("copy"));
+  }
+
+  function showStatus(el, msg) {
+    if (!el) return;
+    el.hidden = !msg;
+    el.textContent = msg || "";
   }
 
   tabYmm.addEventListener("click", function () { setMode(false); });
@@ -1090,10 +1279,15 @@
     chip.addEventListener("click", function () {
       var key = chip.getAttribute("data-chip");
       state.chips[key] = !state.chips[key];
-      chip.setAttribute("aria-pressed", state.chips[key] ? "true" : "false");
+      syncDriveUi();
       if (state.vehicle) renderPlan();
     });
   });
+  if (driveNormal) driveNormal.addEventListener("click", function () { setDriveMode(false); });
+  if (driveSevere) driveSevere.addEventListener("click", function () { setDriveMode(true); });
+  if (exampleBtn) exampleBtn.addEventListener("click", loadExample);
+  if (exampleEmptyBtn) exampleEmptyBtn.addEventListener("click", loadExample);
+  if (clearExampleBtn) clearExampleBtn.addEventListener("click", clearExample);
   views.forEach(function (btn) {
     btn.addEventListener("click", function () {
       setView(btn.getAttribute("data-view"));
@@ -1104,8 +1298,25 @@
       setView(card.getAttribute("data-view"));
     });
   });
-  copyBtn.addEventListener("click", copyList);
-  printBtn.addEventListener("click", function () { window.print(); });
+  if (copyFullBtn) {
+    copyFullBtn.addEventListener("click", function () {
+      copyChecklist().then(function () {
+        showStatus(copyStatus, "Copied!");
+      }).catch(function () {
+        showStatus(copyStatus, checklistText() || "Copy is not available in this browser.");
+      });
+    });
+  }
+  if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
+  if (scheduleBtn) {
+    scheduleBtn.addEventListener("click", function () {
+      copyChecklist().then(function () {
+        showStatus(funnelStatus, "Checklist copied — paste it into the notes box when booking.");
+      }).catch(function () {
+        showStatus(funnelStatus, "");
+      });
+    });
+  }
 
   fillSelect(makeSel, makes(), "Make");
   fillSelect(modelSel, [], "Model");
