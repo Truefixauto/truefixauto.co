@@ -51,8 +51,8 @@
 #tfa-due .wd-lift {
   position: relative;
   flex: 0 0 auto;
-  width: 208px;
-  height: 98px;
+  width: 236px;
+  height: 108px;
   pointer-events: none;
 }
 #tfa-due .wd-lift-frame,
@@ -62,6 +62,16 @@
   height: 100%;
 }
 #tfa-due .wd-lift-frame { position: absolute; inset: 0; }
+#tfa-due .wd-lift-car {
+  position: absolute;
+  left: 13.6%;
+  bottom: 5.2%;
+  width: 72.8%;
+  height: auto;
+  max-width: none;
+  z-index: 2;
+}
+#tfa-due .wd-lift-move { position: relative; z-index: 1; }
 #tfa-due .wd-lift-rig {
   position: absolute;
   inset: 0;
@@ -85,12 +95,12 @@
 }
 @media (max-width: 640px) {
   #tfa-due .wd-top-row { gap: 10px; }
-  #tfa-due .wd-lift { width: 148px; height: 78px; }
+  #tfa-due .wd-lift { width: 168px; height: 82px; }
 }
 @media (max-width: 420px) {
-  #tfa-due .wd-top-row { gap: 10px; align-items: flex-end; }
+  #tfa-due .wd-top-row { gap: 8px; align-items: flex-end; }
   #tfa-due .wd-top-copy { flex: 1 1 auto; }
-  #tfa-due .wd-lift { width: 126px; height: 70px; }
+  #tfa-due .wd-lift { width: 148px; height: 74px; }
   #tfa-due .wd-top p { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {

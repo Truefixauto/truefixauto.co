@@ -37,7 +37,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css?v=58">
-<link rel="stylesheet" href="css/whats-due.css?v=9">
+<link rel="stylesheet" href="css/whats-due.css?v=10">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"What's Due Vehicle Maintenance Planner","url":"https://truefixauto.co/whats-due.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"See what maintenance may be due by year, make, and model or by VIN. Live NHTSA recalls, Colorado Springs driving chips, and a 30,000-mile roadmap. Free TrueFix Auto Toolbox tool.","isPartOf":{"@type":"WebSite","name":"TrueFix Auto","url":"https://truefixauto.co/"},"publisher":{"@id":"https://truefixauto.co/#business"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"TrueFix Toolbox","item":"https://truefixauto.co/toolbox.html"},{"@type":"ListItem","position":3,"name":"What's Due","item":"https://truefixauto.co/whats-due.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where do these intervals come from?","acceptedAnswer":{"@type":"Answer","text":"They are typical published automaker schedules for normal service, grouped by make, engine type, and model year. Your vehicle's owner's manual or in-dash maintenance reminder is always the final word, and we confirm the exact factory schedule for your VIN when you come in."}},{"@type":"Question","name":"What counts as severe service in Colorado Springs?","acceptedAnswer":{"@type":"Answer","text":"Steep mountain grades, cold winter starts and repeated short trips where the engine never fully warms up, towing or hauling, and dusty or gravel roads. Automakers shorten oil, fluid, filter, and brake intervals under those conditions — toggle the Colorado Driving chips above to see what moves up."}},{"@type":"Question","name":"Do you show prices here?","acceptedAnswer":{"@type":"Answer","text":"No. This planner only shows what is typically due. When you book or stop by, TrueFix Auto gives you a clear written estimate before any work begins, and nothing is ever done without your approval."}},{"@type":"Question","name":"My vehicle isn't listed. What now?","acceptedAnswer":{"@type":"Answer","text":"Switch to the By VIN tab to look up any gas, diesel, or hybrid vehicle, or call/book with us and we'll pull the exact factory maintenance schedule for your VIN in the shop. (TrueFix Auto does not service full electric vehicles.)"}},{"@type":"Question","name":"Will skipping the dealership void my factory warranty?","acceptedAnswer":{"@type":"Answer","text":"No. Having your scheduled maintenance done at an independent shop like TrueFix Auto does not void your factory warranty. We use quality parts and fluids that meet OEM specs, provide clear service records, and back our work with our 24-month / 24,000-mile warranty."}},{"@type":"Question","name":"Do I have to do everything listed as due at once?","acceptedAnswer":{"@type":"Answer","text":"No. When you bring your vehicle in, we inspect it first, show you what actually needs attention now versus what can safely wait, and help you prioritize around your budget — nothing is ever done without your approval."}}]}</script>
@@ -56,7 +56,7 @@ layout: null
         <p>Check what's due by mileage or VIN for gas, diesel, and hybrid vehicles.</p>
       </div>
       <div class="wd-lift" aria-hidden="true">
-        <svg class="wd-lift-frame" viewBox="0 0 220 104" focusable="false">
+        <svg class="wd-lift-frame" viewBox="0 0 236 108" focusable="false">
           <defs>
             <linearGradient id="wd-post-steel" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0" stop-color="#171c20"/>
@@ -69,105 +69,41 @@ layout: null
               <stop offset="1" stop-color="#e08a28" stop-opacity="0"/>
             </radialGradient>
           </defs>
-          <ellipse class="wd-lift-glow" cx="110" cy="58" rx="50" ry="15" fill="url(#wd-inspect-glow)"/>
-          <rect x="10" y="98.4" width="200" height="2.2" rx="1" fill="#243028"/>
-          <rect x="10" y="98.4" width="200" height="0.65" fill="#58a846" opacity="0.4"/>
-          <rect x="11" y="94.6" width="28" height="4.4" rx="1.1" fill="#2a3138"/>
-          <rect x="181" y="94.6" width="28" height="4.4" rx="1.1" fill="#2a3138"/>
-          <rect x="17.2" y="8.2" width="14.6" height="87.2" rx="1.5" fill="url(#wd-post-steel)"/>
-          <rect x="188.2" y="8.2" width="14.6" height="87.2" rx="1.5" fill="url(#wd-post-steel)"/>
-          <rect x="15.4" y="5" width="18.2" height="4.8" rx="1.1" fill="#313940"/>
-          <rect x="186.4" y="5" width="18.2" height="4.8" rx="1.1" fill="#313940"/>
-          <rect x="33.4" y="6.2" width="153.2" height="2.8" rx="1.1" fill="#2c343b"/>
-          <rect x="20.4" y="15" width="2.4" height="72.5" rx="1" fill="#58a846"/>
-          <rect x="197.2" y="15" width="2.4" height="72.5" rx="1" fill="#58a846"/>
-          <rect x="30.4" y="13.2" width="2.2" height="79.2" rx="0.7" fill="#73808a"/>
-          <rect x="187.4" y="13.2" width="2.2" height="79.2" rx="0.7" fill="#73808a"/>
+          <ellipse class="wd-lift-glow" cx="118" cy="60" rx="54" ry="16" fill="url(#wd-inspect-glow)"/>
+          <rect x="8" y="102.6" width="220" height="2.2" rx="1" fill="#243028"/>
+          <rect x="8" y="102.6" width="220" height="0.65" fill="#58a846" opacity="0.4"/>
+          <rect x="8" y="98.6" width="30" height="4.6" rx="1.1" fill="#2a3138"/>
+          <rect x="198" y="98.6" width="30" height="4.6" rx="1.1" fill="#2a3138"/>
+          <rect x="14.4" y="8.4" width="15.2" height="91" rx="1.5" fill="url(#wd-post-steel)"/>
+          <rect x="206.4" y="8.4" width="15.2" height="91" rx="1.5" fill="url(#wd-post-steel)"/>
+          <rect x="12.4" y="5" width="19.2" height="5" rx="1.1" fill="#313940"/>
+          <rect x="204.4" y="5" width="19.2" height="5" rx="1.1" fill="#313940"/>
+          <rect x="31.4" y="6.2" width="173.2" height="2.8" rx="1.1" fill="#2c343b"/>
+          <rect x="17.8" y="15.4" width="2.5" height="76" rx="1" fill="#58a846"/>
+          <rect x="215.7" y="15.4" width="2.5" height="76" rx="1" fill="#58a846"/>
+          <rect x="28.2" y="13.6" width="2.3" height="82.6" rx="0.7" fill="#73808a"/>
+          <rect x="205.5" y="13.6" width="2.3" height="82.6" rx="0.7" fill="#73808a"/>
         </svg>
         <div class="wd-lift-rig">
-          <svg class="wd-lift-move" viewBox="0 0 220 104" focusable="false">
+          <svg class="wd-lift-move" viewBox="0 0 236 108" focusable="false">
             <defs>
-              <linearGradient id="wd-car-body" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#e4eaee"/>
-                <stop offset="0.28" stop-color="#c5ced6"/>
-                <stop offset="0.62" stop-color="#8d99a3"/>
-                <stop offset="1" stop-color="#5c6770"/>
-              </linearGradient>
-              <linearGradient id="wd-car-glass" x1="0" y1="0" x2="0.15" y2="1">
-                <stop offset="0" stop-color="#f3fbff"/>
-                <stop offset="0.45" stop-color="#b7cdd8"/>
-                <stop offset="1" stop-color="#6f8b99"/>
-              </linearGradient>
-              <linearGradient id="wd-car-clad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#4a545c"/>
-                <stop offset="1" stop-color="#2b3238"/>
-              </linearGradient>
-              <linearGradient id="wd-rim" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#e8eef2"/>
-                <stop offset="0.5" stop-color="#9aa6af"/>
-                <stop offset="1" stop-color="#5d6870"/>
-              </linearGradient>
               <linearGradient id="wd-arm-steel" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stop-color="#7b868f"/>
                 <stop offset="1" stop-color="#2f373e"/>
               </linearGradient>
             </defs>
-            <rect x="29.6" y="68.8" width="12.2" height="20.4" rx="1.5" fill="#262d33"/>
-            <rect x="178.2" y="68.8" width="12.2" height="20.4" rx="1.5" fill="#262d33"/>
-            <rect x="32.2" y="72.2" width="2.1" height="13.4" rx="0.8" fill="#58a846"/>
-            <rect x="185.7" y="72.2" width="2.1" height="13.4" rx="0.8" fill="#58a846"/>
-            <path d="M47.8 79.4V71.2c0-3.4 2.4-5.8 5.8-6.3l9.6-1.1c2.2-.3 4.1-1.6 5.1-3.6l6.6-12.2c2.4-4.4 7.2-7.1 12.4-7.3l34.6-.5c6.4-.1 12.2 3.2 15.2 8.6l7.4 13.2c1.2 2.1 3.3 3.5 5.7 3.8l9.2 1.1c3.8.5 6.4 3.6 6.4 7.4v5.1h-18.6a12.4 12.4 0 0 0-24.8 0H90.8a12.4 12.4 0 0 0-24.8 0H47.8z" fill="url(#wd-car-body)"/>
-            <path d="M49.4 79.4h16.6a12.4 12.4 0 0 1 24.8 0h46.8a12.4 12.4 0 0 1 24.8 0h16.4v1.8c0 1.3-1 2.3-2.3 2.3H51.6c-1.3 0-2.2-1-2.2-2.3v-1.8z" fill="url(#wd-car-clad)"/>
-            <path d="M86.2 61.2l8.8-16.4c1.2-2.2 3.6-3.5 6.2-3.5h28.4c2.8 0 5.4 1.5 6.7 3.9l7.6 14.2c.3.6-.1 1.3-.8 1.4l-9.2.8H95.6c-3.6 0-7-1.2-9.4-3.4z" fill="url(#wd-car-glass)"/>
-            <path d="M116.8 41.6v19.4" fill="none" stroke="#e4f0f6" stroke-width="1.4"/>
-            <path d="M133.6 42.2l6.6 18.4" fill="none" stroke="#d3e3eb" stroke-width="1.2"/>
-            <path d="M103.6 42.8h22.8" fill="none" stroke="#ffffff" stroke-width="1.05" stroke-linecap="round" opacity="0.5"/>
-            <path d="M68.8 64.2h28.4" fill="none" stroke="#f7fbfd" stroke-width="1" stroke-linecap="round" opacity="0.34"/>
-            <path d="M136.4 63.6h22.6" fill="none" stroke="#e8eef2" stroke-width="1" stroke-linecap="round" opacity="0.3"/>
-            <path d="M88.6 56.6c-4.1.1-6.1 1.7-5.8 3.9.2 1.6 2.2 2.5 4.8 2.3l2.4-.2.2-5.8z" fill="#8f9aa3"/>
-            <path d="M89.2 57.5c-2.5.1-3.6 1.1-3.4 2.4.1 1 1.4 1.5 3.1 1.4" fill="none" stroke="#dce4e9" stroke-width="0.6"/>
-            <path d="M48.6 66.4c0-2 1.6-3.4 3.7-3.5l3.5-.2v7.1l-3.6.2c-2.1.1-3.6-1.4-3.6-3.6z" fill="#c73b3b"/>
-            <path d="M49.8 67.1h4.4" fill="none" stroke="#f3c0c0" stroke-width="0.6" opacity="0.75"/>
-            <path d="M173.2 66.8c3.2.3 5.8 2.1 6.2 4.6.2 1.3-.7 2.3-2.2 2.4l-5.2.2v-7z" fill="#f2f8fc"/>
-            <path d="M174.2 68.2h3.8" fill="none" stroke="#8fb8cc" stroke-width="0.75"/>
-            <path d="M175.1 70.4h3.2" fill="none" stroke="#c5dcea" stroke-width="0.55"/>
-            <path d="M40.8 80.8h54.2c1.3 0 2.2.8 2.2 2v2.1H40.8z" fill="url(#wd-arm-steel)"/>
-            <path d="M179.2 80.8h-54.2c-1.3 0-2.2.8-2.2 2v2.1h54.2z" fill="url(#wd-arm-steel)"/>
-            <rect x="97.2" y="78.5" width="14.6" height="4.6" rx="1.2" fill="#14171a"/>
-            <rect x="118.4" y="78.5" width="14.6" height="4.6" rx="1.2" fill="#14171a"/>
-            <rect x="98.8" y="77.5" width="11.4" height="2.1" rx="0.8" fill="#58a846"/>
-            <rect x="120" y="77.5" width="11.4" height="2.1" rx="0.8" fill="#58a846"/>
-            <g transform="translate(78.4 85.8)">
-              <circle r="10.9" fill="#101418"/>
-              <circle r="10.9" fill="none" stroke="#2a3238" stroke-width="0.5"/>
-              <circle r="6.95" fill="url(#wd-rim)"/>
-              <g fill="#3a444b">
-                <path d="M0-6.3 L1.35-2.05 L-1.35-2.05 Z"/>
-                <path d="M0-6.3 L1.35-2.05 L-1.35-2.05 Z" transform="rotate(72)"/>
-                <path d="M0-6.3 L1.35-2.05 L-1.35-2.05 Z" transform="rotate(144)"/>
-                <path d="M0-6.3 L1.35-2.05 L-1.35-2.05 Z" transform="rotate(216)"/>
-                <path d="M0-6.3 L1.35-2.05 L-1.35-2.05 Z" transform="rotate(288)"/>
-              </g>
-              <circle r="6.95" fill="none" stroke="#6d7880" stroke-width="0.4"/>
-              <circle r="1.9" fill="#2b3238"/>
-              <circle r="0.72" fill="#d5dee4"/>
-            </g>
-            <g transform="translate(150.2 85.8)">
-              <circle r="10.9" fill="#101418"/>
-              <circle r="10.9" fill="none" stroke="#2a3238" stroke-width="0.5"/>
-              <circle r="6.95" fill="url(#wd-rim)"/>
-              <g fill="#3a444b">
-                <path d="M0-6.3 L1.35-2.05 L-1.35-2.05 Z"/>
-                <path d="M0-6.3 L1.35-2.05 L-1.35-2.05 Z" transform="rotate(72)"/>
-                <path d="M0-6.3 L1.35-2.05 L-1.35-2.05 Z" transform="rotate(144)"/>
-                <path d="M0-6.3 L1.35-2.05 L-1.35-2.05 Z" transform="rotate(216)"/>
-                <path d="M0-6.3 L1.35-2.05 L-1.35-2.05 Z" transform="rotate(288)"/>
-              </g>
-              <circle r="6.95" fill="none" stroke="#6d7880" stroke-width="0.4"/>
-              <circle r="1.9" fill="#2b3238"/>
-              <circle r="0.72" fill="#d5dee4"/>
-            </g>
+            <rect x="27.4" y="76.8" width="12.6" height="20.4" rx="1.5" fill="#262d33"/>
+            <rect x="196" y="76.8" width="12.6" height="20.4" rx="1.5" fill="#262d33"/>
+            <rect x="30.2" y="80.4" width="2.2" height="13.2" rx="0.8" fill="#58a846"/>
+            <rect x="203.6" y="80.4" width="2.2" height="13.2" rx="0.8" fill="#58a846"/>
+            <path d="M39.2 88.2h58.8c1.4 0 2.3.9 2.3 2.1v2.2H39.2z" fill="url(#wd-arm-steel)"/>
+            <path d="M196.8 88.2h-58.8c-1.4 0-2.3.9-2.3 2.1v2.2h58.8z" fill="url(#wd-arm-steel)"/>
+            <rect x="95.6" y="86.8" width="16.8" height="5" rx="1.2" fill="#14171a"/>
+            <rect x="123.6" y="86.8" width="16.8" height="5" rx="1.2" fill="#14171a"/>
+            <rect x="97.6" y="85.7" width="12.8" height="2.3" rx="0.8" fill="#58a846"/>
+            <rect x="125.6" y="85.7" width="12.8" height="2.3" rx="0.8" fill="#58a846"/>
           </svg>
+          <img class="wd-lift-car" src="/images/whats-due-lift-car.webp" alt="" width="480" height="177" loading="eager" aria-hidden="true">
         </div>
       </div>
     </div>
