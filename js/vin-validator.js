@@ -1,23 +1,6 @@
 (function () {
   var VIN_OK = /^[A-HJ-NPR-Z0-9]{17}$/;
   var DECODE_URL = "https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValuesExtended/";
-  var YEAR_MAP = {
-    A: 1980, B: 1981, C: 1982, D: 1983, E: 1984, F: 1985, G: 1986, H: 1987,
-    J: 1988, K: 1989, L: 1990, M: 1991, N: 1992, P: 1993, R: 1994, S: 1995,
-    T: 1996, V: 1997, W: 1998, X: 1999, Y: 2000, 1: 2001, 2: 2002, 3: 2003,
-    4: 2004, 5: 2005, 6: 2006, 7: 2007, 8: 2008, 9: 2009
-  };
-  var WMI = {
-    1: ["USA", "United States"], 4: ["USA", "United States"], 5: ["USA", "United States"],
-    2: ["Canada", "Canada"], 3: ["Mexico", "Mexico"],
-    6: ["Australia", "Australia"], 7: ["New Zealand", "New Zealand"],
-    8: ["South America", "South America"], 9: ["Brazil", "Brazil"],
-    J: ["Japan", "Japan"], K: ["South Korea", "South Korea"], L: ["China", "China"],
-    M: ["India", "India"], S: ["UK", "United Kingdom"], W: ["Germany", "Germany"],
-    Y: ["Sweden", "Sweden"], Z: ["Italy", "Italy"], V: ["France", "France"],
-    T: ["Switzerland", "Switzerland"], N: ["Turkey", "Turkey"],
-    R: ["Taiwan", "Taiwan"], P: ["Philippines", "Philippines"]
-  };
   var TRANS = {
     A: 1, B: 2, C: 3, D: 4, E: 5, F: 6, G: 7, H: 8, J: 1, K: 2, L: 3, M: 4,
     N: 5, P: 7, R: 9, S: 2, T: 3, U: 4, V: 5, W: 6, X: 7, Y: 8, Z: 9
@@ -27,31 +10,22 @@
 
   var vinInput = document.getElementById("vv-vin");
   var tiles = document.querySelectorAll(".vv-tile");
+  var results = document.getElementById("vv-results");
   var verdict = document.getElementById("vv-verdict");
   var verdictKicker = document.getElementById("vv-verdict-kicker");
   var verdictTitle = document.getElementById("vv-verdict-title");
-  var verdictSub = document.getElementById("vv-verdict-sub");
   var verdictNote = document.getElementById("vv-verdict-note");
   var mathBox = document.getElementById("vv-math");
   var mathBody = document.getElementById("vv-math-body");
   var mathSum = document.getElementById("vv-math-sum");
-  var breaks = document.getElementById("vv-breaks");
-  var builtEl = document.getElementById("vv-built");
-  var builtSub = document.getElementById("vv-built-sub");
-  var yearEl = document.getElementById("vv-year");
-  var yearSub = document.getElementById("vv-year-sub");
-  var checkEl = document.getElementById("vv-check");
-  var checkSub = document.getElementById("vv-check-sub");
-  var serialEl = document.getElementById("vv-serial");
-  var serialSub = document.getElementById("vv-serial-sub");
-  var actions = document.getElementById("vv-actions");
+  var handoff = document.getElementById("vv-handoff");
   var decodeBtn = document.getElementById("vv-decode");
   var recallLink = document.getElementById("vv-recall");
   var statusEl = document.getElementById("vv-status");
   var specs = document.getElementById("vv-specs");
   var specsName = document.getElementById("vv-specs-name");
   var specGrid = document.getElementById("vv-spec-grid");
-  var copyBtn = document.getElementById("vv-copy");
+  var pasteBtn = document.getElementById("vv-paste");
   var clearBtn = document.getElementById("vv-clear");
   var copyNote = document.getElementById("vv-copy-note");
   var busy = false;
@@ -78,20 +52,6 @@
     }
     var rem = sum % 11;
     return { rows: rows, sum: sum, rem: rem, expected: rem === 10 ? "X" : String(rem) };
-  }
-
-  function decodeYear(ch) {
-    if (!ch) return "";
-    var base = YEAR_MAP[ch];
-    if (!base) return "";
-    var now = new Date().getFullYear();
-    var next = base + 30;
-    if (next <= now + 1) return String(next);
-    return String(base);
-  }
-
-  function regionOf(vin) {
-    return WMI[vin.charAt(0)] || null;
   }
 
   function isNorthAmerica(vin) {
@@ -146,39 +106,18 @@
         tile.classList.add("is-badchar");
       }
       if (i === 8 && vin.length === 17 && state.ready) {
-        tile.classList.remove("is-on");
         tile.classList.add(state.valid ? "is-ok" : "is-bad");
-        tile.textContent = state.valid ? "✓" : "✗";
       }
     }
   }
 
-  function renderBreaks(vin, state) {
-    if (!vin) {
-      breaks.hidden = true;
-      return;
-    }
-    breaks.hidden = false;
-    var region = regionOf(vin);
-    var wmi = vin.slice(0, 3);
-    builtEl.textContent = region ? region[1] : (vin.charAt(0) ? "Region " + vin.charAt(0) : "—");
-    builtSub.textContent = wmi ? "WMI " + wmi + (region ? " · " + region[0] : "") : "Position 1 country / region + WMI";
-    var year = vin.length >= 10 ? decodeYear(vin.charAt(9)) : "";
-    yearEl.textContent = year || (vin.length >= 10 ? "Not encoded" : "—");
-    yearSub.textContent = vin.length >= 10
-      ? "Position 10 is " + vin.charAt(9) + (isNorthAmerica(vin) ? " · 30-year cycle" : " · optional outside North America")
-      : "Position 10 · 30-year cycle";
-    if (vin.length === 17 && state.expected) {
-      checkEl.textContent = state.valid ? "Pass · " + vin.charAt(8) : "Fail · " + vin.charAt(8);
-      checkSub.textContent = state.valid
-        ? "Calculated " + state.expected
-        : "Position 9 is " + vin.charAt(8) + " · calculated " + state.expected;
+  function setHandoff(vin, ready) {
+    handoff.hidden = !ready;
+    if (ready) {
+      recallLink.href = "recall-checker.html?vin=" + encodeURIComponent(vin);
     } else {
-      checkEl.textContent = vin.length >= 9 ? vin.charAt(8) : "—";
-      checkSub.textContent = "Position 9 · ISO 3779";
+      recallLink.href = "recall-checker.html";
     }
-    serialEl.textContent = vin.length >= 12 ? vin.slice(11) : "—";
-    serialSub.textContent = "Positions 12–17";
   }
 
   function renderVerdict(vin) {
@@ -187,36 +126,31 @@
     verdictNote.hidden = true;
     mathBox.hidden = true;
     mathBox.open = false;
-    actions.hidden = true;
     specs.hidden = true;
     setStatus("", "");
+    setHandoff(vin, false);
 
     if (!vin) {
-      verdict.hidden = true;
-      breaks.hidden = true;
+      results.hidden = true;
       renderTiles("", state);
       return state;
     }
 
-    verdict.hidden = false;
+    results.hidden = false;
+
     if (hits.length) {
-      var labels = hits.map(function (hit) { return hit.ch + " at position " + hit.pos; }).join(", ");
       verdict.className = "vv-verdict is-bad";
-      verdictKicker.textContent = "Forbidden letters";
-      verdictTitle.textContent = "I, O, and Q never appear in a VIN";
-      verdictSub.textContent = "Found " + labels + ". Those letters are never used in VINs, to avoid confusion with 1 and 0.";
+      verdictKicker.textContent = "Check digit";
+      verdictTitle.textContent = "I, O, and Q are not used in VINs";
       renderTiles(vin, state);
-      renderBreaks(vin, state);
       return state;
     }
 
     if (vin.length < 17) {
       verdict.className = "vv-verdict is-warn";
-      verdictKicker.textContent = "Wrong length";
+      verdictKicker.textContent = "Typing";
       verdictTitle.textContent = vin.length + " of 17 characters";
-      verdictSub.textContent = "A modern VIN is 17 characters. Vehicles built before 1981 used shorter VINs with no check digit.";
       renderTiles(vin, state);
-      renderBreaks(vin, state);
       return state;
     }
 
@@ -229,26 +163,20 @@
 
     if (state.valid) {
       verdict.className = "vv-verdict is-ok";
-      verdictKicker.textContent = "VALID VIN";
-      verdictTitle.textContent = "Check digit verified · Position 9 matches ISO 3779 checksum";
-      verdictSub.textContent = "Position 9 is " + vin.charAt(8) + ". The weighted sum mod 11 matches.";
+      verdictKicker.textContent = "Check digit";
+      verdictTitle.textContent = "Valid VIN · Check digit " + vin.charAt(8) + " matches";
     } else {
       verdict.className = "vv-verdict is-bad";
-      verdictKicker.textContent = "INVALID CHECK DIGIT";
-      verdictTitle.textContent = "Position 9 is " + vin.charAt(8) + " — ISO 3779 checksum expects " + info.expected;
-      verdictSub.textContent = "The other 16 characters produce check digit " + info.expected + ".";
+      verdictKicker.textContent = "Check digit";
+      verdictTitle.textContent = "Invalid VIN · Check digit " + vin.charAt(8) + " should be " + info.expected;
       if (!isNorthAmerica(vin)) {
         verdictNote.hidden = false;
-        verdictNote.textContent = "Position 1 is " + vin.charAt(0) + ", a European / non-North America region where the ISO 3779 check digit is optional.";
+        verdictNote.textContent = "This region does not always use the North American check digit.";
       }
     }
 
     renderTiles(vin, state);
-    renderBreaks(vin, state);
-    if (VIN_OK.test(vin)) {
-      actions.hidden = false;
-      recallLink.href = "recall-checker.html?vin=" + encodeURIComponent(vin);
-    }
+    if (VIN_OK.test(vin)) setHandoff(vin, true);
     return state;
   }
 
@@ -273,17 +201,15 @@
 
   function fillSpecs(row) {
     specGrid.innerHTML = "";
-    var engine = [row.EngineCylinders ? row.EngineCylinders + " cyl" : "", row.DisplacementL ? row.DisplacementL + "L" : "", row.EngineModel || ""]
+    var liters = row.DisplacementL ? (Math.round(Number(row.DisplacementL) * 10) / 10) + "L" : "";
+    var engine = [row.EngineCylinders ? row.EngineCylinders + " cyl" : "", liters, row.EngineModel || ""]
       .filter(Boolean).join(" · ");
     var specsList = [
       ["Year", row.ModelYear],
       ["Make", row.Make],
       ["Model", row.Model],
-      ["Trim", row.Trim],
       ["Body", row.BodyClass],
       ["Engine", engine],
-      ["Fuel", row.FuelTypePrimary],
-      ["Drive", row.DriveType],
       ["Plant", [row.PlantCity, row.PlantState, row.PlantCountry].filter(Boolean).join(", ")]
     ];
     for (var i = 0; i < specsList.length; i++) {
@@ -318,21 +244,19 @@
     });
   });
 
-  copyBtn.addEventListener("click", function () {
-    var vin = cleanVin(vinInput.value);
-    if (!vin) return;
-    var done = function () {
-      copyNote.hidden = false;
-      copyNote.textContent = "VIN copied.";
+  pasteBtn.addEventListener("click", function () {
+    var done = function (text) {
+      applyVin(text);
+      vinInput.focus();
     };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(vin).then(done).catch(function () {
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      navigator.clipboard.readText().then(done).catch(function () {
         copyNote.hidden = false;
-        copyNote.textContent = vin;
+        copyNote.textContent = "Clipboard access was blocked. Paste into the plate instead.";
       });
     } else {
       copyNote.hidden = false;
-      copyNote.textContent = vin;
+      copyNote.textContent = "Paste into the plate with your keyboard.";
     }
   });
 
@@ -366,5 +290,5 @@
       .finally(function () { busy = false; });
   });
 
-  applyVin(vinInput.value);
+  applyVin("");
 })();
