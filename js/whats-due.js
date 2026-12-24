@@ -292,7 +292,21 @@
   var roadEl = document.getElementById("wd-road");
   var recallPill = document.getElementById("wd-recall-pill");
   var chips = document.querySelectorAll(".wd-chip");
+  var chipsWrap = document.getElementById("wd-chips");
   var views = document.querySelectorAll(".wd-view");
+  var exampleBtn = document.getElementById("wd-example");
+  var exampleEmptyBtn = document.getElementById("wd-example-empty");
+  var clearExampleBtn = document.getElementById("wd-clear-example");
+  var driveNormal = document.getElementById("wd-drive-normal");
+  var driveSevere = document.getElementById("wd-drive-severe");
+  var notOn = document.getElementById("wd-not-on");
+  var notOnList = document.getElementById("wd-not-on-list");
+  var printChecklistBtn = document.getElementById("wd-print-checklist");
+  var addCalBtn = document.getElementById("wd-add-cal");
+  var calStatus = document.getElementById("wd-cal-status");
+  var EXAMPLE = { make: "Subaru", model: "Outback", year: "2018", miles: "60000" };
+  var SHOP_ADDRESS = "3826 E Pikes Peak Ave, Colorado Springs, CO 80909";
+  var SHOP_PHONE = "(719) 877-3191";
 
   var state = {
     vehicle: null,
@@ -300,7 +314,8 @@
     chips: { mountain: false, short: false, tow: false, dust: false },
     done: {},
     items: [],
-    view: "all"
+    view: "all",
+    example: false
   };
 
   function setStatus(msg, kind) {
@@ -418,6 +433,83 @@
 
   function severeOn() {
     return state.chips.mountain || state.chips.short || state.chips.tow || state.chips.dust;
+  }
+
+  function syncDriveUi() {
+    var severe = severeOn();
+    if (driveNormal) {
+      driveNormal.classList.toggle("is-on", !severe);
+      driveNormal.setAttribute("aria-pressed", severe ? "false" : "true");
+    }
+    if (driveSevere) {
+      driveSevere.classList.toggle("is-on", severe);
+      driveSevere.setAttribute("aria-pressed", severe ? "true" : "false");
+    }
+    if (chipsWrap) chipsWrap.hidden = !severe;
+    chips.forEach(function (chip) {
+      var key = chip.getAttribute("data-chip");
+      chip.setAttribute("aria-pressed", state.chips[key] ? "true" : "false");
+    });
+  }
+
+  function setDriveMode(severe) {
+    state.chips.mountain = !!severe;
+    state.chips.short = !!severe;
+    state.chips.tow = !!severe;
+    state.chips.dust = !!severe;
+    syncDriveUi();
+    if (state.vehicle) renderPlan();
+  }
+
+  function catalogKnown(vehicle) {
+    return !!findCatalog(vehicle.make, vehicle.model);
+  }
+
+  function notOnThisCar(vehicle) {
+    var items = [];
+    if (catalogKnown(vehicle) && !usesTimingBelt(vehicle)) {
+      items.push({
+        name: "Timing belt",
+        why: "This engine uses a timing chain, so there's no scheduled timing belt replacement."
+      });
+    }
+    if (vehicle.fuel === "diesel") {
+      items.push({ name: "Spark plugs", why: "Diesel engine, so there is no spark plug interval." });
+    } else if (vehicle.fuel === "hybrid") {
+      items.push({ name: "Diesel fuel filter / DEF", why: "Hybrid engine." });
+    } else {
+      items.push({ name: "Diesel fuel filter / DEF", why: "Gas engine." });
+    }
+    if (!isAwdFamily(vehicle.drive)) {
+      items.push({ name: "AWD/4WD differential fluid", why: "Not applicable on 2WD models." });
+      if (items.length < 3) {
+        items.push({ name: "Transfer case fluid", why: "Not applicable on 2WD models." });
+      }
+    }
+    return items.slice(0, 3);
+  }
+
+  function renderNotOn() {
+    if (!notOn || !notOnList) return;
+    notOnList.innerHTML = "";
+    if (!state.vehicle) {
+      notOn.hidden = true;
+      return;
+    }
+    var items = notOnThisCar(state.vehicle);
+    if (!items.length) {
+      notOn.hidden = true;
+      return;
+    }
+    items.forEach(function (item) {
+      var li = document.createElement("li");
+      var strong = document.createElement("strong");
+      strong.textContent = item.name;
+      li.appendChild(strong);
+      li.appendChild(document.createTextNode(" — " + item.why));
+      notOnList.appendChild(li);
+    });
+    notOn.hidden = false;
   }
 
   function isFullEv(row) {
@@ -890,6 +982,7 @@
     var road = state.view === "road";
     rowsEl.hidden = road;
     roadEl.hidden = !road;
+    renderNotOn();
     if (road) {
       renderRoadmap();
       return;
@@ -917,6 +1010,10 @@
     document.getElementById("wd-tele-recall").className = "wd-tele is-recall is-idle";
     renderPlan();
     loadRecalls(vehicle);
+    if (clearExampleBtn) clearExampleBtn.hidden = !state.example;
+    if (results && typeof results.scrollIntoView === "function") {
+      results.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
 
   function showEv() {
@@ -924,6 +1021,125 @@
     empty.hidden = true;
     evBox.hidden = false;
     setStatus("", "");
+  }
+
+  function loadExample() {
+    setMode(false);
+    makeSel.value = EXAMPLE.make;
+    fillSelect(modelSel, modelsFor(EXAMPLE.make), "Model");
+    modelSel.value = EXAMPLE.model;
+    yearSel.value = EXAMPLE.year;
+    milesInput.value = EXAMPLE.miles;
+    updateExtras();
+    state.example = true;
+    runYmm();
+    if (clearExampleBtn) clearExampleBtn.hidden = false;
+  }
+
+  function clearExample() {
+    state.example = false;
+    state.vehicle = null;
+    state.miles = 0;
+    state.done = {};
+    state.items = [];
+    makeSel.value = "";
+    fillSelect(modelSel, [], "Model");
+    yearSel.value = "";
+    milesInput.value = "";
+    vinInput.value = "";
+    vinMiles.value = "";
+    extra.hidden = true;
+    engineWrap.hidden = true;
+    fuelWrap.hidden = true;
+    driveWrap.hidden = true;
+    results.hidden = true;
+    evBox.hidden = true;
+    empty.hidden = false;
+    if (notOn) notOn.hidden = true;
+    if (clearExampleBtn) clearExampleBtn.hidden = true;
+    if (calStatus) {
+      calStatus.hidden = true;
+      calStatus.textContent = "";
+    }
+    recallPill.className = "wd-recall-pill is-idle";
+    recallPill.href = "recall-checker.html";
+    recallPill.textContent = "Live NHTSA recalls · run a lookup";
+    setStatus("", "");
+  }
+
+  function icsEscape(value) {
+    return String(value || "")
+      .replace(/\\/g, "\\\\")
+      .replace(/\n/g, "\\n")
+      .replace(/,/g, "\\,")
+      .replace(/;/g, "\\;");
+  }
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  function icsStamp(date) {
+    return date.getUTCFullYear() + pad2(date.getUTCMonth() + 1) + pad2(date.getUTCDate()) +
+      "T" + pad2(date.getUTCHours()) + pad2(date.getUTCMinutes()) + pad2(date.getUTCSeconds()) + "Z";
+  }
+
+  function icsDay(date) {
+    return date.getFullYear() + pad2(date.getMonth() + 1) + pad2(date.getDate());
+  }
+
+  function reminderDate() {
+    var when = new Date();
+    var dueNow = state.items.some(function (item) {
+      return !state.done[item.id] && item.status === "now";
+    });
+    when.setMonth(when.getMonth() + (dueNow ? 1 : 3));
+    return when;
+  }
+
+  function addToCalendar() {
+    if (!state.vehicle) return;
+    var vehicleLabel = state.vehicle.year + " " + state.vehicle.make + " " + state.vehicle.model;
+    var start = reminderDate();
+    var end = new Date(start.getTime());
+    end.setDate(end.getDate() + 1);
+    var dueItems = state.items.filter(function (item) {
+      return !state.done[item.id] && (item.status === "now" || item.status === "soon");
+    }).map(function (item) { return item.name; });
+    var desc = [
+      "TrueFix Auto service reminder for your " + vehicleLabel + " at " + fmt(state.miles) + " miles.",
+      dueItems.length ? "Due or coming up: " + dueItems.join(", ") + "." : "Check in on the next maintenance items from your What's Due list.",
+      "Shop: TrueFix Auto, " + SHOP_ADDRESS + ".",
+      "Call " + SHOP_PHONE + " to schedule."
+    ].join("\n");
+    var ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//TrueFix Auto//Whats Due//EN",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+      "BEGIN:VEVENT",
+      "UID:whats-due-" + Date.now() + "@truefixauto.co",
+      "DTSTAMP:" + icsStamp(new Date()),
+      "DTSTART;VALUE=DATE:" + icsDay(start),
+      "DTEND;VALUE=DATE:" + icsDay(end),
+      "SUMMARY:" + icsEscape("TrueFix Auto — Service Reminder (" + vehicleLabel + ")"),
+      "DESCRIPTION:" + icsEscape(desc),
+      "LOCATION:" + icsEscape(SHOP_ADDRESS),
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n") + "\r\n";
+    var blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = "truefix-auto-service-reminder.ics";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    if (calStatus) {
+      calStatus.hidden = false;
+      calStatus.textContent = "Calendar file downloaded. Open it to add the reminder.";
+    }
   }
 
   function loadRecalls(vehicle) {
@@ -986,6 +1202,9 @@
     var drive = row[4];
     if (extras.drivePick) drive = driveSel.value === "2wd" ? (row[4] === "rwd" ? "rwd" : "fwd") : (row[4] === "awd" ? "awd" : "4wd");
     setStatus("", "");
+    if (!(state.example && make === EXAMPLE.make && model === EXAMPLE.model && String(year) === EXAMPLE.year && String(miles) === EXAMPLE.miles)) {
+      state.example = false;
+    }
     showVehicle({
       year: year, make: row[0], model: row[1], nhtsaMake: row[2], nhtsaModel: row[3],
       drive: drive, trans: row[5], fuel: extras.dieselOk ? fuelSel.value : row[6],
@@ -1090,10 +1309,17 @@
     chip.addEventListener("click", function () {
       var key = chip.getAttribute("data-chip");
       state.chips[key] = !state.chips[key];
-      chip.setAttribute("aria-pressed", state.chips[key] ? "true" : "false");
+      syncDriveUi();
       if (state.vehicle) renderPlan();
     });
   });
+  if (driveNormal) driveNormal.addEventListener("click", function () { setDriveMode(false); });
+  if (driveSevere) driveSevere.addEventListener("click", function () { setDriveMode(true); });
+  if (exampleBtn) exampleBtn.addEventListener("click", loadExample);
+  if (exampleEmptyBtn) exampleEmptyBtn.addEventListener("click", loadExample);
+  if (clearExampleBtn) clearExampleBtn.addEventListener("click", clearExample);
+  if (printChecklistBtn) printChecklistBtn.addEventListener("click", function () { window.print(); });
+  if (addCalBtn) addCalBtn.addEventListener("click", addToCalendar);
   views.forEach(function (btn) {
     btn.addEventListener("click", function () {
       setView(btn.getAttribute("data-view"));
