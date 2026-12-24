@@ -1,4 +1,5 @@
 (function () {
+  if (!document.getElementById("rc-vin")) return;
   var VIN_RE = /^[A-HJ-NPR-Z0-9]{17}$/;
   var DECODE_URL = "https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/";
   var MAKES_URL = "https://api.nhtsa.gov/products/vehicle/makes";
@@ -56,6 +57,60 @@
   var lastVin = "";
   var lastDecode = null;
   var busy = false;
+  var countEl = document.getElementById("rc-count");
+  var warnEl = document.getElementById("rc-char-warn");
+  var savedBox = document.getElementById("rc-saved");
+  var savedLabel = document.getElementById("rc-saved-label");
+  var savedClear = document.getElementById("rc-saved-clear");
+
+  function vehicleApi() {
+    return window.TFAVehicle || null;
+  }
+
+  function forbiddenHits(vin) {
+    var hits = [];
+    for (var i = 0; i < vin.length; i++) {
+      var ch = vin.charAt(i);
+      if (ch === "I" || ch === "O" || ch === "Q") hits.push(i + 1);
+    }
+    return hits;
+  }
+
+  function renderCount(vin) {
+    if (!countEl) return;
+    var hits = forbiddenHits(vin);
+    countEl.textContent = vin.length + " / 17";
+    countEl.classList.toggle("is-full", vin.length === 17 && !hits.length && VIN_RE.test(vin));
+    if (warnEl) {
+      if (hits.length) {
+        warnEl.hidden = false;
+        warnEl.textContent = "VINs never use the letters I, O, or Q. Check character" + (hits.length > 1 ? "s " : " ") + hits.join(", ") + ".";
+      } else {
+        warnEl.hidden = true;
+        warnEl.textContent = "";
+      }
+    }
+  }
+
+  function showSavedChip() {
+    var api = vehicleApi();
+    var data = api && api.get();
+    if (!savedBox) return;
+    var text = api && data ? api.label(data) : "";
+    if (text) {
+      savedBox.hidden = false;
+      if (savedLabel) savedLabel.textContent = text;
+    } else {
+      savedBox.hidden = true;
+    }
+  }
+
+  function rememberVehicle(vin, year, make, model) {
+    var api = vehicleApi();
+    if (!api) return;
+    api.set({ vin: vin || "", year: year || "", make: make || "", model: model || "" });
+    showSavedChip();
+  }
 
   function setStatus(msg, kind) {
     statusEl.textContent = msg || "";
@@ -421,6 +476,7 @@
         var make = String(row.Make || "").trim();
         var model = String(row.Model || "").trim();
         if (!year || !make || !model) throw new Error("decode");
+        rememberVehicle(vin, year, make, model);
         return loadRecalls(year, make, model, vin, row);
       })
       .catch(function (err) {
@@ -443,6 +499,7 @@
     busy = true;
     results.hidden = true;
     setStatus("Checking NHTSA recalls…", "load");
+    rememberVehicle("", year, make, model);
     loadRecalls(year, make, model, "", null)
       .catch(failNhtsa)
       .finally(function () { busy = false; });
@@ -452,6 +509,8 @@
     var next = cleanVin(vinInput.value);
     vinInput.value = next;
     renderTiles(next);
+    renderCount(next);
+    if (next.length === 17 && VIN_RE.test(next)) rememberVehicle(next);
   });
   vinInput.addEventListener("focus", function () { renderTiles(cleanVin(vinInput.value)); });
   document.getElementById("rc-tiles").addEventListener("click", function () { vinInput.focus(); });
@@ -489,13 +548,43 @@
   makeSel.disabled = true;
   modelSel.disabled = true;
   renderTiles("");
+  renderCount("");
+  showSavedChip();
+
+  if (savedClear) {
+    savedClear.addEventListener("click", function () {
+      var api = vehicleApi();
+      if (api) api.clear();
+      showSavedChip();
+      vinInput.value = "";
+      renderTiles("");
+      renderCount("");
+      results.hidden = true;
+      vinInput.focus();
+    });
+  }
 
   (function bootFromQuery() {
     var params = new URLSearchParams(window.location.search);
+    var host = document.getElementById("tb-tool-host");
+    var extra = host && host.getAttribute("data-tool-search");
+    if (extra) params = new URLSearchParams(extra);
     var vin = cleanVin(params.get("vin") || "");
-    if (vin.length !== 17) return;
-    vinInput.value = vin;
-    renderTiles(vin);
-    runVin();
+    if (vin.length === 17) {
+      vinInput.value = vin;
+      renderTiles(vin);
+      renderCount(vin);
+      showSavedChip();
+      runVin();
+      return;
+    }
+    var api = vehicleApi();
+    var saved = api && api.get();
+    if (saved && saved.vin && saved.vin.length === 17) {
+      vinInput.value = saved.vin;
+      renderTiles(saved.vin);
+      renderCount(saved.vin);
+      showSavedChip();
+    }
   })();
 })();

@@ -1,4 +1,5 @@
 (function () {
+  if (!document.getElementById("vv-vin")) return;
   var VIN_OK = /^[A-HJ-NPR-Z0-9]{17}$/;
   var DECODE_URL = "https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValuesExtended/";
   var TRANS = {
@@ -49,7 +50,58 @@
   var pasteBtn = document.getElementById("vv-paste");
   var clearBtn = document.getElementById("vv-clear");
   var copyNote = document.getElementById("vv-copy-note");
+  var countEl = document.getElementById("vv-count");
+  var warnEl = document.getElementById("vv-char-warn");
+  var savedBox = document.getElementById("vv-saved");
+  var savedLabel = document.getElementById("vv-saved-label");
+  var savedClear = document.getElementById("vv-saved-clear");
   var busy = false;
+
+  function vehicleApi() {
+    return window.TFAVehicle || null;
+  }
+
+  function renderCount(vin) {
+    if (!countEl) return;
+    var hits = forbiddenHits(vin);
+    countEl.textContent = vin.length + " / 17";
+    countEl.classList.toggle("is-full", vin.length === 17 && !hits.length && VIN_OK.test(vin));
+    if (warnEl) {
+      if (hits.length) {
+        warnEl.hidden = false;
+        warnEl.textContent = "VINs never use the letters I, O, or Q. Check character" + (hits.length > 1 ? "s " : " ") + hits.map(function (hit) { return hit.pos; }).join(", ") + ".";
+      } else {
+        warnEl.hidden = true;
+        warnEl.textContent = "";
+      }
+    }
+  }
+
+  function showSavedChip() {
+    var api = vehicleApi();
+    var data = api && api.get();
+    if (!savedBox) return;
+    var text = api && data ? api.label(data) : "";
+    if (text) {
+      savedBox.hidden = false;
+      if (savedLabel) savedLabel.textContent = text;
+    } else {
+      savedBox.hidden = true;
+    }
+  }
+
+  function rememberVin(vin, extra) {
+    var api = vehicleApi();
+    if (!api) return;
+    if (!vin) return;
+    api.set({
+      vin: vin,
+      year: extra && extra.year,
+      make: extra && extra.make,
+      model: extra && extra.model
+    });
+    showSavedChip();
+  }
 
   function cleanVin(raw) {
     return String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 17);
@@ -202,6 +254,8 @@
     setStatus("", "");
     setHandoff(vin, false);
 
+    renderCount(vin);
+
     if (!vin) {
       results.hidden = true;
       renderTiles("", state);
@@ -259,6 +313,7 @@
     vinInput.value = vin;
     copyNote.hidden = true;
     renderVerdict(vin);
+    if (vin.length === 17 && VIN_OK.test(vin)) rememberVin(vin);
     return vin;
   }
 
@@ -339,6 +394,16 @@
     vinInput.focus();
   });
 
+  if (savedClear) {
+    savedClear.addEventListener("click", function () {
+      var api = vehicleApi();
+      if (api) api.clear();
+      showSavedChip();
+      applyVin("");
+      vinInput.focus();
+    });
+  }
+
   decodeBtn.addEventListener("click", function () {
     var vin = cleanVin(vinInput.value);
     if (!VIN_OK.test(vin) || busy) return;
@@ -355,6 +420,7 @@
         specsName.textContent = [year, String(make).toUpperCase(), model].filter(Boolean).join(" ");
         fillSpecs(row);
         specs.hidden = false;
+        rememberVin(vin, { year: year, make: make, model: model });
         setStatus("", "");
       })
       .catch(function (err) {
@@ -364,5 +430,11 @@
       .finally(function () { busy = false; });
   });
 
-  applyVin("");
+  (function bootSaved() {
+    var api = vehicleApi();
+    var data = api && api.get();
+    showSavedChip();
+    if (data && data.vin) applyVin(data.vin);
+    else applyVin("");
+  })();
 })();

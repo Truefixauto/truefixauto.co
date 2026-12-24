@@ -514,6 +514,50 @@
   border-color: var(--rc-green-dark);
 }
 #tfa-recall .rc-copy-note { margin: 8px 0 0; color: var(--rc-green-dark); font-size: 13px; }
+#tfa-recall .rc-count {
+  margin: 8px 0 0;
+  color: #d9f5cc;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+#tfa-recall .rc-count.is-full { color: #4ade80; }
+#tfa-recall .rc-char-warn {
+  margin: 6px 0 0;
+  color: #fecaca;
+  font-size: 13px;
+  font-weight: 700;
+}
+#tfa-recall .rc-status.is-load { animation: rc-load-pulse 1s ease-in-out infinite; }
+#tfa-recall .tb-saved-vehicle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #16351c;
+  color: #d9f5cc;
+  font-size: 14px;
+  font-weight: 700;
+}
+#tfa-recall .tb-saved-vehicle[hidden] { display: none !important; }
+#tfa-recall .tb-saved-vehicle button {
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid rgba(183, 227, 164, 0.45);
+  border-radius: 999px;
+  background: transparent;
+  color: #f3ebdd;
+  font-weight: 700;
+  cursor: pointer;
+}
+@keyframes rc-load-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
 @media (min-width: 760px) {
   #tfa-recall .rc-ymm { grid-template-columns: 120px 1fr 1fr auto; align-items: end; }
   #tfa-recall .rc-ymm .rc-go { width: auto; }

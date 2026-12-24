@@ -47,8 +47,14 @@
     return el ? String(el.textContent || "").replace(/\s+/g, " ").trim() : "";
   }
 
+  function activeToolId() {
+    var host = document.getElementById("tb-tool-host");
+    if (host && host.getAttribute("data-tool-id")) return host.getAttribute("data-tool-id");
+    return document.body && document.body.id;
+  }
+
   function pageMeta() {
-    return TOOLS[document.body && document.body.id] || {
+    return TOOLS[activeToolId()] || {
       title: document.title || "TrueFix Auto Toolbox",
       blurb: "TrueFix Auto Toolbox"
     };
@@ -252,7 +258,7 @@
   }
 
   function resultSummary() {
-    var id = document.body && document.body.id;
+    var id = activeToolId();
     if (id === "tfa-due") return dueSummary();
     if (id === "tfa-lights") return lightSummary();
     if (id === "tfa-codes") return codeSummary();

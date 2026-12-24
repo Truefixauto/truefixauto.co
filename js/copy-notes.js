@@ -123,7 +123,8 @@
 
   function bind() {
     var btn = document.getElementById("tfa-copy-notes");
-    if (!btn) return;
+    if (!btn || btn.getAttribute("data-bound") === "1") return;
+    btn.setAttribute("data-bound", "1");
     var status = document.getElementById("tfa-copy-notes-status");
     btn.addEventListener("click", function () {
       var text = notesForPage();

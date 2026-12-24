@@ -381,8 +381,10 @@
   }
 
   function hideSuggest() {
-    $("cl-suggest-list").hidden = true;
-    $("cl-suggest-list").innerHTML = "";
+    var list = $("cl-suggest-list");
+    if (!list) return;
+    list.hidden = true;
+    list.innerHTML = "";
   }
 
   function showSuggest(q) {
@@ -460,15 +462,23 @@
     if (codes.length) runLookup(codes);
   }
 
+  function tidyCodeInput(value) {
+    return String(value || "").toUpperCase().replace(/\s+/g, "");
+  }
+
   function bind() {
     var form = $("cl-form");
+    if (!form || form.getAttribute("data-bound") === "1") return;
+    form.setAttribute("data-bound", "1");
+    window.__tfaCodeLookupGen = (window.__tfaCodeLookupGen || 0) + 1;
+    var gen = window.__tfaCodeLookupGen;
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       runLookup(currentInputCodes());
     });
     $("cl-input").addEventListener("input", function () {
-      this.value = this.value.toUpperCase();
-      showSuggest(this.value.split(/[\s,;+/]+/).pop());
+      this.value = tidyCodeInput(this.value);
+      showSuggest(this.value);
     });
     $("cl-input").addEventListener("keydown", function (e) {
       if (e.key === "Enter") {
@@ -485,6 +495,8 @@
       setQuery([]);
     });
     document.addEventListener("click", function (e) {
+      if (gen !== window.__tfaCodeLookupGen) return;
+      if (!document.getElementById("cl-form")) return;
       var t = e.target.closest("[data-open-code], [data-pick], [data-combo], [data-copy-link], [data-symptom], [data-urgency-filter], [data-system-filter]");
       if (!t) {
         if (!e.target.closest(".cl-suggest")) hideSuggest();
