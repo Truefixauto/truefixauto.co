@@ -9,54 +9,212 @@ toolbox: true
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="robots" content="noindex, nofollow">
-<title>Code Lookup | TrueFix Auto</title>
-<meta name="description" content="This Code Lookup tool is coming soon. TrueFix Auto in Colorado Springs.">
+<title>Look Up an OBD-II Code | TrueFix Auto Colorado Springs</title>
+<meta name="description" content="Type one to three OBD-II codes for a short TrueFix readout: what the code means, how urgent it is, and what a shop checks first. Free Toolbox tool from TrueFix Auto in Colorado Springs.">
 <link rel="canonical" href="https://truefixauto.co/code-lookup.html">
 <meta property="og:url" content="https://truefixauto.co/code-lookup.html">
-<meta property="og:title" content="Code Lookup | TrueFix Auto">
-<meta property="og:description" content="This Code Lookup tool is coming soon. TrueFix Auto in Colorado Springs.">
+<meta property="og:title" content="Look Up an OBD-II Code | TrueFix Auto Colorado Springs">
+<meta property="og:description" content="Type one to three OBD-II codes for a short TrueFix readout: what the code means, how urgent it is, and what a shop checks first. Free Toolbox tool from TrueFix Auto in Colorado Springs.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TrueFix Auto">
 <meta property="og:image" content="https://truefixauto.co/img/shop-exterior.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Look Up an OBD-II Code | TrueFix Auto Colorado Springs">
+<meta name="twitter:description" content="Type one to three OBD-II codes for a short TrueFix readout: what the code means, how urgent it is, and what a shop checks first. Free Toolbox tool from TrueFix Auto in Colorado Springs.">
+<meta name="twitter:image" content="https://truefixauto.co/img/shop-exterior.jpg">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css?v=58">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=2">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-#tfa-soon .soon-card {
-  background: #fff;
-  border: 1px solid #d9cdb6;
-  border-radius: 8px;
-  padding: 22px 18px;
-}
-#tfa-soon .soon-card h2 { margin: 0 0 8px; }
-#tfa-soon .soon-card p { margin: 0 0 14px; }
-</style>
+<link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=58">
+<link rel="stylesheet" href="css/code-lookup.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Look Up an OBD-II Code","url":"https://truefixauto.co/code-lookup.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Type one to three OBD-II codes for a short TrueFix readout: what the code means, how urgent it is, and what a shop checks first. Free Toolbox tool from TrueFix Auto in Colorado Springs.","isPartOf":{"@type":"WebSite","name":"TrueFix Auto","url":"https://truefixauto.co/"},"publisher":{"@id":"https://truefixauto.co/#business"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"TrueFix Toolbox","item":"https://truefixauto.co/toolbox.html"},{"@type":"ListItem","position":3,"name":"Code Lookup","item":"https://truefixauto.co/code-lookup.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"If the light is steady, can I finish today's errands?","acceptedAnswer":{"@type":"Answer","text":"If the car drives normally and the light is steady, keep trips gentle and get it checked soon. If the light starts flashing, the engine shakes hard, or the car feels unsafe, pull over."}},{"@type":"Question","name":"Should I clear the code before I come in?","acceptedAnswer":{"@type":"Answer","text":"Leave the code stored. Clearing it wipes the freeze-frame snapshot and resets emissions readiness monitors, which makes the visit harder."}},{"@type":"Question","name":"Does the code name the part I need to buy?","acceptedAnswer":{"@type":"Answer","text":"No. A code names a failed test. The same code can come from a leak, a sensor, wiring, or a mechanical fault. TrueFix tests the cause before quoting a part."}},{"@type":"Question","name":"Why would a parts-store reader miss some faults?","acceptedAnswer":{"@type":"Answer","text":"A basic reader usually pulls generic engine codes. A shop scanner also reads live sensor data, fuel trims, and ABS, airbag, and transmission modules."}}]}</script>
 </head>
-<body id="tfa-soon">
+<body id="tfa-codes">
 <a class="skip" href="#content">Skip to content</a>
 {% if site.holiday_bar %}{% include holiday-bar.html %}{% endif %}
-{% include nav.html prefix="" toggle=true current="" financing="/#financing" %}
+{% include nav.html prefix="" toggle=true current="|Toolbox|" financing="/#financing" %}
 <main id="content">
-<header class="hero short">
-  <div class="hero-inner">
-    <p class="crumbs"><a href="/">Home</a> / <a href="toolbox.html">TrueFix Toolbox</a> / <span>Code Lookup</span></p>
-    <p class="eyebrow">TrueFix Auto Toolbox</p>
-    <h1>Code Lookup</h1>
-    <p>Look up an OBD-II code.</p>
+<header class="cl-hero">
+  <div class="cl-wrap">
+    <p class="cl-crumbs"><a href="toolbox.html">TrueFix Toolbox</a> / Code Lookup</p>
+    <h1>Look up the code, then take the next step</h1>
+    <p class="cl-lead">Type the OBD-II code from your reader. TrueFix turns it into a short readout you can actually use.</p>
+    <p class="cl-safety">A fault code is a starting point, not a full diagnosis — if the light is flashing, the engine is overheating, or the vehicle feels unsafe, pull over.</p>
+    <div class="cl-strip">
+      <article>
+        <h2>Steady light</h2>
+        <p>A fault code is stored. If the car drives normally, keep trips gentle and get it checked soon.</p>
+      </article>
+      <article class="is-flash">
+        <h2>Flashing light</h2>
+        <p>That usually means an active heavy misfire that can overheat and ruin the catalytic converter. Ease off, pull over safely, and shut the engine off.</p>
+      </article>
+    </div>
   </div>
 </header>
-<section class="band cream">
-  <div class="wrap narrow">
-    <div class="soon-card">
-      <h2>Coming soon</h2>
-      <p>This Code Lookup tool is coming soon.</p>
-      <p>This page does not replace an inspection. If you need help with the car now, call TrueFix Auto.</p>
+
+<section class="cl-band cl-lookup" aria-labelledby="cl-lookup-heading">
+  <div class="cl-wrap">
+    <p class="cl-kicker">Scanner input</p>
+    <h2 id="cl-lookup-heading">Enter one code, or up to three together</h2>
+    <p class="cl-help">Type P0420, or add a second and third code such as P0171 and P0300. Four digits like 0420 become P0420. Press Enter to look them up.</p>
+    <form class="cl-scan" id="cl-form" novalidate>
+      <label class="skip" for="cl-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">OBD-II code or codes</label>
+      <div class="cl-scan-row">
+        <input id="cl-input" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="P0420 or P0171 P0300">
+        <button class="cl-go" type="submit">Look up</button>
+      </div>
+      <div class="cl-suggest">
+        <ul class="cl-suggest-list" id="cl-suggest-list" hidden></ul>
+      </div>
+      <div class="cl-tools">
+        <button class="cl-ghost" type="button" id="cl-clear">Clear</button>
+        <button class="cl-ghost" type="button" id="cl-copy">Copy link</button>
+      </div>
+      <p class="cl-help" style="margin-top:12px;">Quick single codes</p>
+      <div class="cl-tools">
+        <button class="cl-chip" type="button" data-open-code="P0420">P0420</button>
+        <button class="cl-chip" type="button" data-open-code="P0300">P0300</button>
+        <button class="cl-chip" type="button" data-open-code="P0171">P0171</button>
+        <button class="cl-chip" type="button" data-open-code="P0442">P0442</button>
+        <button class="cl-chip" type="button" data-open-code="P0455">P0455</button>
+        <button class="cl-chip" type="button" data-open-code="P0128">P0128</button>
+        <button class="cl-chip" type="button" data-open-code="P0301">P0301</button>
+        <button class="cl-chip" type="button" data-open-code="U0100">U0100</button>
+      </div>
+      <p class="cl-help" style="margin-top:12px;">Try a combo</p>
+      <div class="cl-tools">
+        <button class="cl-chip is-combo" type="button" data-combo="P0171,P0300">P0171 + P0300</button>
+        <button class="cl-chip is-combo" type="button" data-combo="P0171,P0174">P0171 + P0174</button>
+        <button class="cl-chip is-combo" type="button" data-combo="P0442,P0455">P0442 + P0455</button>
+      </div>
+      <p class="cl-status" id="cl-status" hidden></p>
+      <p class="cl-copy-note" id="cl-copy-note" hidden></p>
+    </form>
+    <div class="cl-result" id="cl-result" hidden></div>
+  </div>
+</section>
+
+<section class="cl-band cl-symptom" aria-labelledby="cl-symptom-heading">
+  <div class="cl-wrap">
+    <p class="cl-kicker">No code yet</p>
+    <h2 id="cl-symptom-heading">Don't have your code yet? Start with a symptom</h2>
+    <p class="cl-help">Tap what the car is doing. We'll highlight common codes tied to that symptom.</p>
+    <div class="cl-tools">
+      <button class="cl-chip" type="button" data-symptom="idle">Rough idle</button>
+      <button class="cl-chip" type="button" data-symptom="smell">Gas smell</button>
+      <button class="cl-chip" type="button" data-symptom="stall">Stalling</button>
+      <button class="cl-chip" type="button" data-symptom="mpg">Poor gas mileage</button>
+      <button class="cl-chip" type="button" data-symptom="start">Hard start</button>
+      <button class="cl-chip" type="button" data-symptom="power">Losing power</button>
+      <button class="cl-chip" type="button" data-symptom="heat">Overheating</button>
+      <button class="cl-chip" type="button" data-symptom="flash">Light is flashing</button>
+    </div>
+    <div class="cl-symptom-hit" id="cl-symptom-hit" hidden></div>
+  </div>
+</section>
+
+<section class="cl-band cl-browse" aria-labelledby="cl-browse-heading">
+  <div class="cl-wrap">
+    <p class="cl-kicker">Common codes</p>
+    <h2 id="cl-browse-heading">Browse by urgency or system</h2>
+    <p class="cl-help">Filter the TrueFix short list, then tap a card to open the full readout.</p>
+    <p class="cl-help">Urgency</p>
+    <div class="cl-tools">
+      <button class="cl-filter is-on" type="button" data-urgency-filter="all">All</button>
+      <button class="cl-filter" type="button" data-urgency-filter="stop">Stop / Urgent</button>
+      <button class="cl-filter" type="button" data-urgency-filter="soon">Check Soon</button>
+      <button class="cl-filter" type="button" data-urgency-filter="low">Low</button>
+    </div>
+    <p class="cl-help" style="margin-top:12px;">System</p>
+    <div class="cl-tools">
+      <button class="cl-filter is-on" type="button" data-system-filter="all">All Systems</button>
+      <button class="cl-filter" type="button" data-system-filter="emissions">Emissions</button>
+      <button class="cl-filter" type="button" data-system-filter="misfire">Misfires</button>
+      <button class="cl-filter" type="button" data-system-filter="fuel">Fuel &amp; Air</button>
+      <button class="cl-filter" type="button" data-system-filter="evap">EVAP / Gas Cap</button>
+      <button class="cl-filter" type="button" data-system-filter="cooling">Cooling</button>
+      <button class="cl-filter" type="button" data-system-filter="o2">O2 Sensors</button>
+      <button class="cl-filter" type="button" data-system-filter="trans">Transmission</button>
+      <button class="cl-filter" type="button" data-system-filter="abs">ABS &amp; Network</button>
+    </div>
+    <div class="cl-grid" id="cl-grid" style="margin-top:14px;"></div>
+  </div>
+</section>
+
+<section class="cl-after" aria-labelledby="cl-read-heading">
+  <div class="cl-wrap">
+    <h2 id="cl-read-heading">How to read any 5-character OBD-II code</h2>
+    <div class="cl-decode" aria-label="P0420 broken into four tiles">
+      <div class="cl-tile"><strong>P</strong><span>System letter. P is powertrain, B is body, C is chassis, U is network.</span></div>
+      <div class="cl-tile"><strong>0</strong><span>0 or 2 is a generic SAE code. 1 or 3 is manufacturer-specific.</span></div>
+      <div class="cl-tile"><strong>4</strong><span>Subsystem. On a P-code, 4 points to auxiliary emissions.</span></div>
+      <div class="cl-tile"><strong>20</strong><span>The specific fault inside that subsystem. Here, catalyst efficiency.</span></div>
+    </div>
+    <div class="cl-callouts">
+      <article>
+        <h3>Bank 1 vs. Bank 2</h3>
+        <p>Bank 1 is the side of the engine that holds cylinder 1. Bank 2 is the other side on a V engine. A Bank 2 code is not automatically the same repair as Bank 1.</p>
+      </article>
+      <article>
+        <h3>Sensor 1 vs. Sensor 2</h3>
+        <p>Sensor 1 sits before the catalytic converter and helps set the fuel mixture. Sensor 2 sits after the converter and watches whether the converter is cleaning the exhaust.</p>
+      </article>
+    </div>
+    <h2>Three shop truths worth keeping</h2>
+    <div class="cl-truth">
+      <article>
+        <h3>A code is a clue, not a parts list</h3>
+        <p>The code names a test the car failed. It does not prove which part caused the fail. A leak, a wire, or a tired sensor can share the same code.</p>
+      </article>
+      <article>
+        <h3>Don't clear codes before your shop visit</h3>
+        <p>Clearing wipes freeze-frame data — speed, temperature, and RPM when the fault tripped — and resets emissions readiness monitors.</p>
+      </article>
+      <article>
+        <h3>Parts-store reader vs. shop diagnostic scanner</h3>
+        <p>A basic reader usually pulls generic engine codes. A shop tool also reads live sensor data, fuel trims, and ABS, airbag, and transmission modules.</p>
+      </article>
+    </div>
+    <h2>Code questions we hear at the counter</h2>
+    <div class="cl-faq">
+      <article>
+        <h3>If the light is steady, can I finish today's errands?</h3>
+        <p>If the car drives normally and the light is steady, keep trips gentle and get it checked soon. If the light starts flashing, the engine shakes hard, or the car feels unsafe, pull over.</p>
+      </article>
+      <article>
+        <h3>Should I clear the code before I come in?</h3>
+        <p>Leave the code stored. Clearing it wipes the freeze-frame snapshot and resets emissions readiness monitors, which makes the visit harder.</p>
+      </article>
+      <article>
+        <h3>Does the code name the part I need to buy?</h3>
+        <p>No. A code names a failed test. The same code can come from a leak, a sensor, wiring, or a mechanical fault. TrueFix tests the cause before quoting a part.</p>
+      </article>
+      <article>
+        <h3>Why would a parts-store reader miss some faults?</h3>
+        <p>A basic reader usually pulls generic engine codes. A shop scanner also reads live sensor data, fuel trims, and ABS, airbag, and transmission modules.</p>
+      </article>
+    </div>
+    <div class="cl-close">
+      <h2>Want the code checked in person?</h2>
+      <p>TrueFix Auto can scan it at {{ site.data.business.street }}, {{ site.data.business.city_line }}. Where Integrity Drives.</p>
       <div class="btns">
-        <a class="btn btn-book" href="toolbox.html">Back to TrueFix Auto Toolbox</a>
-        <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a>
+        <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
+        <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call (719) 877-3191</a>
       </div>
     </div>
   </div>
@@ -64,6 +222,18 @@ toolbox: true
 </main>
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
+<script>(function(){var SHOP='3cb3215a-6490-4fc7-a79a-b58e09e67d48',started=false,tries=0,waiting=null;
+function ready(){return !!document.getElementById('tekmetricBookingModal')&&typeof window.onShowBooking==='function'&&!window.onShowBooking.__tfaStub;}
+function loadTek(){if(started)return;started=true;window.tekmetricBooking={shopId:SHOP,orgId:undefined};var s=document.createElement('script');s.src='https://booking.tekmetric.com/iframe/modal.js?time='+Date.now();s.async=true;s.onerror=function(){started=false;if(waiting){clearTimeout(waiting.timer);var w=waiting;waiting=null;location.href='tel:+17198773191';}};document.body.appendChild(s);}
+function stub(shopId,orgId){loadTek();if(waiting)return;var w={timer:0};waiting=w;w.timer=setTimeout(function tick(){if(waiting!==w)return;if(ready()){waiting=null;window.onShowBooking(shopId,orgId);return;}tries++;if(tries>150){waiting=null;location.href='tel:+17198773191';return;}w.timer=setTimeout(tick,100);},0);}
+stub.__tfaStub=true;window.onShowBooking=stub;
+function later(){setTimeout(loadTek,3000);}
+if(document.readyState==='complete'){later();}else{window.addEventListener('load',later);}
+['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
+if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
+})();</script>
+<script src="js/code-lookup-data.js?v=1" defer></script>
+<script src="js/code-lookup.js?v=1" defer></script>
 <script src="js/site.js?v=19" defer></script>
 </body>
 </html>

@@ -91,6 +91,7 @@ Report colors: green means Good, inspected and OK; yellow means May Require Atte
 ## Free online tools (TrueFix Auto Toolbox)
 
 - [TrueFix Auto Toolbox](https://truefixauto.co/toolbox.html) — Free interactive car-owner tools built for Colorado Springs drivers. The bench has 7 tools plus Warning Lights on the pegboard.
+- [Code Lookup](https://truefixauto.co/code-lookup.html) — Type one to three OBD-II codes for a short readout: what the code means, how urgent it is, and what a shop checks first. Combo checks cover common pairs such as a lean code with a misfire.
 - [Dashboard Warning Lights Decoder](https://truefixauto.co/warning-lights.html) — Look up dashboard warning lights and learn whether it is safe to keep driving.
 - [Sample Digital Inspection](https://truefixauto.co/sample-inspection.html) — Open a sample TrueFix Auto digital inspection for a 2022 Mazda CX-5 from Colorado Springs. Review 27 points, try Approve or Decline, and jump to a finding. Demo only.
 - [Vehicle Recall Checker](https://truefixauto.co/recall-checker.html) — Check any 17-character VIN or Year/Make/Model against live NHTSA safety recall data with severity-scored verdicts.
