@@ -113,6 +113,32 @@
 .tb-hit:focus-visible .tb-tip {
   opacity: 1;
 }
+.tb-plate {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 1px 2px;
+  background: #f4f4f2;
+  color: #1a1a1a;
+  border: 1px solid #d7d7d2;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.18);
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.05;
+}
+.tb-plate-due {
+  left: 63.85%;
+  top: 39.7%;
+  width: 8.55%;
+  height: 5.35%;
+  font-size: clamp(6px, 0.72vw, 10px);
+}
 .tb-beacon {
   width: 10px;
   height: 10px;
@@ -133,7 +159,6 @@
 .tb-beacon-2 { left: 17.0%; top: 23.2%; }
 .tb-beacon-3 { left: 29.4%; top: 29.6%; }
 .tb-beacon-4 { left: 44.6%; top: 29.2%; }
-.tb-beacon-5 { left: 58.2%; top: 32.2%; }
 .tb-beacon-6 { left: 67.5%; top: 29.4%; }
 .tb-beacon-7 { left: 76.1%; top: 23.8%; }
 .tb-beacon-8 { left: 83.9%; top: 29.8%; }
@@ -145,7 +170,6 @@
 .tb-beacon-2::after { animation-delay: 0.28s; }
 .tb-beacon-3::after { animation-delay: 0.56s; }
 .tb-beacon-4::after { animation-delay: 0.84s; }
-.tb-beacon-5::after { animation-delay: 1.12s; }
 .tb-beacon-6::after { animation-delay: 1.4s; }
 .tb-beacon-7::after { animation-delay: 1.68s; }
 .tb-beacon-8::after { animation-delay: 1.96s; }
@@ -391,7 +415,22 @@ body.tb-modal-open { overflow: hidden; }
   100% { transform: scale(1.85); opacity: 0; }
 }
 @media (max-width: 700px) {
-  .tb-tip { font-size: 11px; padding: 2px 6px; }
+  .tb-tip { font-size: 11px; padding: 2px 6px; white-space: normal; max-width: 9.5em; text-align: center; }
+  .tb-plate-due {
+    left: 63.7%;
+    top: 39.65%;
+    width: 8.8%;
+    height: 5.6%;
+    font-size: 5.4px;
+    letter-spacing: -0.02em;
+    padding: 0 1px;
+  }
+  #glovebox .tb-plate-due {
+    left: 63.45%;
+    width: 9.15%;
+    font-size: 4.7px;
+    letter-spacing: -0.03em;
+  }
   .tb-tools a.tb-live::before { width: 7px; height: 7px; }
   .tb-tools a.tb-soon::after { font-size: 9px; }
   .tb-badge {
