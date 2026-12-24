@@ -519,7 +519,8 @@
         renderLibrary();
       }
     });
-    $("cl-copy").addEventListener("click", copyLink);
+    var copyBtn = $("cl-copy");
+    if (copyBtn) copyBtn.addEventListener("click", copyLink);
     renderLibrary();
     bootFromUrl();
   }

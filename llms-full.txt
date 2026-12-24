@@ -62,6 +62,12 @@ Eligible discount groups get 20% off labor on any service, up to $200 off, inclu
 - Free tire rotation with every oil change. Just ask for your free tire rotation!
 - [Coupons and discounts](https://truefixauto.co/coupons.html)
 - [Military discount](https://truefixauto.co/military-discount.html)
+- [Educator discount](https://truefixauto.co/educator-discount.html) — Educators get 20% off labor on any service, up to $200 off, with a valid educator ID. The discount must be requested and cannot be combined with other discounts or offers.
+- [Firefighter and EMS discount](https://truefixauto.co/firefighter-ems-discount.html) — Firefighters and EMS get 20% off labor on any service, up to $200 off, with ID. The discount must be requested and cannot be combined with other discounts or offers.
+- [Healthcare worker discount](https://truefixauto.co/healthcare-worker-discount.html) — Healthcare workers get 20% off labor on any service, up to $200 off, when requested. The discount cannot be combined with other discounts or offers.
+- [Senior discount](https://truefixauto.co/senior-discount.html) — Ages 60 and up get 20% off labor on any service, up to $200 off, with a valid ID. The discount must be requested and cannot be combined with other discounts or offers.
+- [Student discount](https://truefixauto.co/student-discount.html) — Students get 20% off labor on any service, up to $200 off, with a valid student ID. The discount must be requested and cannot be combined with other discounts or offers.
+- [Rideshare driver discount](https://truefixauto.co/rideshare-driver-discount.html) — Rideshare drivers get 10% off labor on repairs, up to $200 off. It does not apply to the rideshare inspection.
 
 ## Financing
 
@@ -86,6 +92,8 @@ Report colors: green means Good, inspected and OK; yellow means May Require Atte
 - [TrueFix Auto Toolbox](https://truefixauto.co/toolbox.html)
 - [Careers](https://truefixauto.co/careers.html)
 - [Refer and Earn](https://truefixauto.co/referral-program-colorado-springs.html)
+- [Se habla español](https://truefixauto.co/espanol.html) — TrueFix Auto habla español. Shop at 3826 E Pikes Peak Ave, Colorado Springs. Call (719) 877-3191. Monday to Saturday, 9:00 AM to 5:00 PM. Sunday closed.
+- [Emissions rules in Colorado Springs](https://truefixauto.co/emissions-test-colorado-springs.html) — El Paso County gas cars are not in Colorado's gas emissions program. TrueFix Auto does not perform emissions tests.
 - [Sitemap](https://truefixauto.co/sitemap.html)
 
 ## Free online tools (TrueFix Auto Toolbox)
@@ -248,6 +256,12 @@ Report colors: green means Good, inspected and OK; yellow means May Require Atte
 - [Clicking When You Turn? What a Bad CV Axle Sounds Like](https://truefixauto.co/blog/clicking-when-you-turn-bad-cv-axle.html)
 - [Battery or Alternator? How to Tell Which One Failed](https://truefixauto.co/blog/battery-or-alternator-how-to-tell-which-one-failed.html)
 - [Blog feed (RSS)](https://truefixauto.co/feed.xml)
+
+## Policies
+
+- [Privacy policy](https://truefixauto.co/privacy-policy.html) — How TrueFix Auto handles online booking, analytics, and contact information.
+- [Terms of use](https://truefixauto.co/terms.html) — Terms of use for truefixauto.co, including website information, shop prices, booking, and the posted warranty.
+- [Accessibility](https://truefixauto.co/accessibility.html) — TrueFix Auto wants everyone to be able to use this website and aims to follow WCAG 2.1 AA. Call (719) 877-3191 if anything is hard to use.
 
 ## Machine-readable files
 
