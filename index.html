@@ -273,7 +273,8 @@ layout: null
   width: 100%;
   max-width: 100%;
   margin-left: auto;
-  padding: 12px 12px 10px;
+  padding: 0;
+  overflow: hidden;
   border: 1px solid rgba(74, 222, 128, 0.45);
   border-radius: 14px;
   background: #07090d;
@@ -281,12 +282,37 @@ layout: null
   text-decoration: none;
   box-shadow: 0 10px 24px rgba(17, 17, 17, 0.14);
 }
+#dvi .dvi-home-sample-photo {
+  display: block;
+  width: 100%;
+  height: 150px;
+  overflow: hidden;
+  background: #111613;
+}
+#dvi .dvi-home-sample-photo picture,
+#dvi .dvi-home-sample-photo img,
+#dvi.band .dvi-home img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 150px;
+  margin: 0;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: 82% 80%;
+}
+#dvi .dvi-home-sample-body {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px 10px;
+}
 #dvi .dvi-home-sample:hover,
 #dvi .dvi-home-sample:focus-visible {
   border-color: #4ade80;
   box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.4), 0 10px 24px rgba(17, 17, 17, 0.16);
 }
 #dvi .dvi-home-sample-kicker {
+  display: block;
   margin: 0 0 2px;
   color: #4ade80;
   font-size: 11px;
@@ -295,10 +321,11 @@ layout: null
   text-transform: uppercase;
 }
 #dvi .dvi-home-sample-vehicle {
-  margin: 0 0 8px;
+  display: block;
+  margin: 0 0 6px;
   color: #fff;
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 800;
   letter-spacing: 0.02em;
   line-height: 1.05;
@@ -308,7 +335,7 @@ layout: null
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin: 0 0 10px;
+  margin: 0 0 8px;
 }
 #dvi .dvi-home-sample-pills span,
 #dvi .dvi-home-sample-status {
@@ -330,17 +357,17 @@ layout: null
 #dvi .dvi-home-sample-status.is-attention { color: #f87171; background: rgba(248, 113, 113, 0.12); }
 #dvi .dvi-home-sample-rows {
   display: grid;
-  gap: 6px;
+  gap: 5px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 #dvi .dvi-home-sample-row {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 2px 8px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px;
   align-items: center;
-  padding: 7px 8px;
+  padding: 6px 8px;
   border: 1px solid rgba(74, 222, 128, 0.22);
   border-radius: 10px;
   background: #141a16;
@@ -352,18 +379,18 @@ layout: null
   line-height: 1.2;
 }
 #dvi .dvi-home-sample-note {
-  grid-column: 2;
   color: #b7c4b8;
   font-size: 12px;
   line-height: 1.25;
+  text-align: right;
 }
 #dvi .dvi-home-sample-cta {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
-  margin-top: 10px;
-  padding: 8px 12px;
+  min-height: 36px;
+  margin-top: 8px;
+  padding: 7px 12px;
   border-radius: 8px;
   background: #22c55e;
   color: #052e16;
@@ -399,7 +426,11 @@ layout: null
   #dvi h2 { font-size: 28px; line-height: 1.05; }
   #dvi .btns { gap: 8px; }
   #dvi .btns .btn { padding: 11px 12px; font-size: 14px; letter-spacing: 0.04em; }
-  #dvi .dvi-home-sample { padding: 9px 9px 8px; }
+  #dvi .dvi-home-sample { padding: 0; }
+  #dvi .dvi-home-sample-photo,
+  #dvi .dvi-home-sample-photo img,
+  #dvi.band .dvi-home img { height: 140px; }
+  #dvi .dvi-home-sample-body { padding: 8px 9px 8px; }
   #dvi .dvi-home-sample-vehicle { margin-bottom: 6px; font-size: 18px; }
   #dvi .dvi-home-sample-pills { margin-bottom: 7px; }
   #dvi .dvi-home-sample-rows { gap: 4px; }
@@ -408,7 +439,11 @@ layout: null
     padding: 5px 7px;
   }
   #dvi .dvi-home-sample-row strong { font-size: 13px; }
-  #dvi .dvi-home-sample-note { font-size: 11px; }
+  #dvi .dvi-home-sample-note {
+    grid-column: 2;
+    font-size: 11px;
+    text-align: left;
+  }
   #dvi .dvi-home-sample-cta { min-height: 34px; margin-top: 7px; font-size: 14px; }
 }
 </style>
@@ -585,31 +620,39 @@ layout: null
       </div>
     </div>
     <a class="dvi-home-sample" href="/sample-inspection.html" aria-label="Open the full interactive sample inspection for a 2022 Mazda CX-5 2.5 S AWD">
-      <p class="dvi-home-sample-kicker">Sample report</p>
-      <p class="dvi-home-sample-vehicle">2022 Mazda CX-5 2.5 S AWD</p>
-      <div class="dvi-home-sample-pills" aria-label="Sample inspection totals">
-        <span class="is-good">21 Good</span>
-        <span class="is-monitor">4 Monitor</span>
-        <span class="is-attention">2 Needs attention</span>
-      </div>
-      <ul class="dvi-home-sample-rows">
-        <li class="dvi-home-sample-row">
-          <span class="dvi-home-sample-status is-attention">Needs attention</span>
-          <strong>Front brake pads</strong>
-          <span class="dvi-home-sample-note">3 mm inner / 4 mm outer</span>
-        </li>
-        <li class="dvi-home-sample-row">
-          <span class="dvi-home-sample-status is-monitor">Monitor Soon</span>
-          <strong>Battery test</strong>
-          <span class="dvi-home-sample-note">395 / 550 CCA · 12.3 V</span>
-        </li>
-        <li class="dvi-home-sample-row">
-          <span class="dvi-home-sample-status is-good">Good</span>
-          <strong>Engine oil and filter</strong>
-          <span class="dvi-home-sample-note">Full synthetic service completed · level at the full mark</span>
-        </li>
-      </ul>
-      <span class="dvi-home-sample-cta">Open full interactive sample →</span>
+      <span class="dvi-home-sample-photo">
+        <picture>
+          <source srcset="img/digital-vehicle-inspection-780.webp 780w, img/digital-vehicle-inspection-1200.webp 1200w, img/digital-vehicle-inspection.webp 1555w" sizes="(max-width: 900px) calc(100vw - 40px), 550px" type="image/webp">
+          <img src="img/digital-vehicle-inspection.jpg" width="1200" height="781" alt="TrueFix Auto technician holding a tablet with a digital vehicle inspection report" loading="lazy" decoding="async">
+        </picture>
+      </span>
+      <span class="dvi-home-sample-body">
+        <span class="dvi-home-sample-kicker">Sample report</span>
+        <span class="dvi-home-sample-vehicle">2022 Mazda CX-5 2.5 S AWD</span>
+        <span class="dvi-home-sample-pills" aria-label="Sample inspection totals">
+          <span class="is-good">21 Good</span>
+          <span class="is-monitor">4 Monitor</span>
+          <span class="is-attention">2 Needs attention</span>
+        </span>
+        <span class="dvi-home-sample-rows">
+          <span class="dvi-home-sample-row">
+            <span class="dvi-home-sample-status is-attention">Needs attention</span>
+            <strong>Front brake pads</strong>
+            <span class="dvi-home-sample-note">3 mm inner / 4 mm outer</span>
+          </span>
+          <span class="dvi-home-sample-row">
+            <span class="dvi-home-sample-status is-monitor">Monitor Soon</span>
+            <strong>Battery test</strong>
+            <span class="dvi-home-sample-note">395 / 550 CCA · 12.3 V</span>
+          </span>
+          <span class="dvi-home-sample-row">
+            <span class="dvi-home-sample-status is-good">Good</span>
+            <strong>Engine oil and filter</strong>
+            <span class="dvi-home-sample-note">Full synthetic service completed · level at the full mark</span>
+          </span>
+        </span>
+        <span class="dvi-home-sample-cta">Open full interactive sample →</span>
+      </span>
     </a>
   </div>
 </section>
