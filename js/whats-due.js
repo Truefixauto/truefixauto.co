@@ -20,7 +20,11 @@
     wipers: "windshield-wipers-colorado-springs.html",
     align: "alignment-colorado-springs.html",
     diesel: "diesel/",
-    emissions: "emissions-test-colorado-springs.html"
+    emissions: "emissions-test-colorado-springs.html",
+    cooling: "water-pump-colorado-springs.html",
+    suspension: "suspension-repair-colorado-springs.html",
+    engine: "engine-repair-colorado-springs.html",
+    injectors: "injector-services-colorado-springs.html"
   };
 
   var CATALOG = [
@@ -107,8 +111,8 @@
       oilMi: 6000, oilSevere: 3750,
       trans: "Subaru Lineartronic CVT fluid.",
       transMi: 30000,
-      coolant: "Subaru Super Coolant (blue).",
-      coolFirst: 137500, coolThen: 68500,
+      coolant: "Subaru Super Coolant (blue). First at 137,500 mi, then every 75,000 mi.",
+      coolFirst: 137500, coolThen: 75000,
       plugs: "Iridium spark plugs at 60,000 mi per Subaru.",
       diff: "Subaru front and rear differential gear oil."
     },
@@ -129,7 +133,7 @@
       trans: "Honda ATF DW-1.",
       cvt: "Honda HCF-2 CVT fluid.",
       transMi: 30000,
-      coolant: "Honda Type 2 coolant (blue).",
+      coolant: "Honda Type 2 coolant (blue). First at 120,000 mi, then every 60,000 mi.",
       coolFirst: 120000, coolThen: 60000,
       plugs: "Iridium spark plugs around 100,000–105,000 mi per Honda.",
       diff: "Honda Dual Pump AWD rear differential fluid."
@@ -495,13 +499,26 @@
     return "ok";
   }
 
+  function firstThenNext(miles, first, then) {
+    if (miles < first) return first;
+    var last = first + Math.floor((miles - first) / then) * then;
+    if (miles - last <= 15000) return last;
+    return last + then;
+  }
+
+  function firstThenStatus(miles, next, then) {
+    if (next <= miles) return "now";
+    if (next - miles <= 10000) return "soon";
+    return statusFor(miles, next, then);
+  }
+
   function mathLine(item, miles) {
     if (item.kind === "time") return item.timeLabel;
     if (item.first) {
       var next = item.next;
       var toGo = Math.max(0, next - miles);
       var head = "First " + fmt(item.first) + " mi, then every " + fmt(item.then) + " mi";
-      if (item.status === "now") return head + " · Due now · " + fmt(next) + " mi service";
+      if (item.status === "now") return head + " · Due now · " + fmt(next) + " mi milestone";
       return head + " · Next at " + fmt(next) + " mi · " + fmt(toGo) + " mi to go";
     }
     var line = "Every " + fmt(item.interval) + " mi";
@@ -589,18 +606,57 @@
         spec: spec.plugs, href: PAGES.plugs
       });
     }
-    var serpNext = nextMileage(miles, 60000);
+    var serpNext = firstThenNext(miles, 100000, 60000);
     addItem(items, {
-      id: "serp", name: "Serpentine belt inspection", kind: "mile", interval: 60000, next: serpNext,
-      status: statusFor(miles, serpNext, 60000), moved: false, priority: "repair",
-      spec: "A cracked belt can leave you without charging or cooling.", href: PAGES.serp
+      id: "serp", name: "Serpentine belt, tensioner and pulleys", kind: "mile",
+      first: 100000, then: 60000, interval: 60000, next: serpNext,
+      status: firstThenStatus(miles, serpNext, 60000), moved: false, priority: "repair",
+      spec: "Inspect at 60,000 mi. Replace the belt, tensioner, and pulleys around 90,000–100,000 mi.",
+      href: PAGES.serp
     });
     if (usesTimingBelt(vehicle)) {
-      var beltNext = nextMileage(miles, 105000);
+      var beltNext = firstThenNext(miles, 105000, 105000);
       addItem(items, {
-        id: "timing", name: "Timing belt", kind: "mile", interval: 105000, next: beltNext,
-        status: statusFor(miles, beltNext, 105000), moved: false, priority: "repair",
-        spec: "This engine uses a belt. A snapped belt can bend valves.", href: PAGES.timing
+        id: "timing", name: "Timing belt replacement", kind: "mile",
+        first: 105000, then: 105000, interval: 105000, next: beltNext,
+        status: firstThenStatus(miles, beltNext, 105000), moved: false, priority: "repair",
+        spec: "This engine uses a timing belt. Replace it around 90,000–105,000 mi before it can snap and bend valves.",
+        href: PAGES.timing
+      });
+    } else {
+      var chainNext = firstThenNext(miles, 120000, 30000);
+      addItem(items, {
+        id: "chain", name: "Timing chain, guides and tensioner check", kind: "mile",
+        first: 120000, then: 30000, interval: 30000, next: chainNext,
+        status: firstThenStatus(miles, chainNext, 30000), moved: false, priority: "repair",
+        spec: "High-mileage chain engines still need a check for cold-start rattle, VVT and oil-control health, and front-cover seepage.",
+        href: PAGES.engine
+      });
+    }
+    var coolInspectNext = firstThenNext(miles, 100000, 30000);
+    addItem(items, {
+      id: "coolInspect", name: "Radiator hoses, water pump and thermostat inspection", kind: "mile",
+      first: 100000, then: 30000, interval: 30000, next: coolInspectNext,
+      status: firstThenStatus(miles, coolInspectNext, 30000), moved: false, priority: "repair",
+      spec: "At 100,000 mi and up, check hose swelling, pump seepage, and a sticking thermostat before a roadside overheat.",
+      href: PAGES.cooling
+    });
+    var suspNext = firstThenNext(miles, 100000, 30000);
+    addItem(items, {
+      id: "suspension", name: "Suspension, steering and wheel bearing inspection", kind: "mile",
+      first: 100000, then: 30000, interval: 30000, next: suspNext,
+      status: firstThenStatus(miles, suspNext, 30000), moved: false, priority: "safety",
+      spec: "Colorado potholes and mountain miles wear struts, shocks, ball joints, control-arm bushings, and tie rods.",
+      href: PAGES.suspension
+    });
+    if (vehicle.fuel !== "diesel") {
+      var fuelNext = firstThenNext(miles, 100000, 30000);
+      addItem(items, {
+        id: "fuel", name: "Fuel injection, throttle body and PCV check", kind: "mile",
+        first: 100000, then: 30000, interval: 30000, next: fuelNext,
+        status: firstThenStatus(miles, fuelNext, 30000), moved: false, priority: "repair",
+        spec: "Carboned injectors, a dirty throttle body, or a stuck PCV valve show up as rough idle and oil use after 90,000–100,000 mi.",
+        href: PAGES.injectors
       });
     }
     if (isAwdFamily(vehicle.drive)) {

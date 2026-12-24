@@ -87,12 +87,24 @@
   width: 100%;
   min-height: 40px;
   padding: 6px 8px;
-  border: 1px solid #334155;
+  border: 1px solid rgba(78, 168, 50, 0.35);
   border-radius: 8px;
-  background: #fff;
-  color: #111827;
+  background: #121914;
+  color: #f8fafc;
   font: inherit;
+  color-scheme: dark;
 }
+#tfa-due .wd-side select:focus,
+#tfa-due .wd-side input:focus {
+  outline: none;
+  border-color: #5ac93c;
+  box-shadow: 0 0 0 2px rgba(90, 201, 60, 0.28);
+}
+#tfa-due .wd-side select option {
+  background: #121914;
+  color: #f8fafc;
+}
+#tfa-due .wd-side input::placeholder { color: #94a3b8; }
 #tfa-due #wd-vin { text-transform: uppercase; letter-spacing: 0.04em; }
 #tfa-due .wd-go {
   width: 100%;
