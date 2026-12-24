@@ -306,6 +306,25 @@ function writeLightParam(id, mode) {
   }
 }
 
+const ICON_SHIFT = {
+  temp: [0.5, 8.5],
+  oil: [-8, 2.5],
+  trans: [-6, -1.5],
+  airbag: [-10.5, 3.5],
+  steer: [0.5, 2],
+  tire: [0.5, 7.5],
+  pads: [0.5, -4.5],
+  esc: [-10.5, -27],
+  bulb: [-11, 1],
+  maint: [1.5, -2],
+  fuel: [1.5, -5.5],
+  door: [0.5, -3.5],
+  washer: [0.5, 3.5],
+  glow: [-13.5, -13.5],
+  lamps: [-7.5, 0.5],
+  highbeam: [-10.5, 0.5]
+};
+
 function iconUrl(id) {
   if (!iconCache[id]) iconCache[id] = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(symbolSvg(lightById(id)));
   return iconCache[id];
@@ -1250,16 +1269,58 @@ async function startScene() {
     }
   }
 
+  function canvasPoint(world) {
+    const rect = canvas.getBoundingClientRect();
+    const projected = world.clone().project(camera);
+    return {
+      x: rect.left + (projected.x * 0.5 + 0.5) * rect.width,
+      y: rect.top + (-projected.y * 0.5 + 0.5) * rect.height
+    };
+  }
+
   function projectLight(id) {
     const node = lightNodes[id];
     if (!node) return null;
     const world = new THREE.Vector3();
     node.group.getWorldPosition(world);
-    world.project(camera);
-    const rect = canvas.getBoundingClientRect();
+    return canvasPoint(world);
+  }
+
+  function projectLightBox(id) {
+    const node = lightNodes[id];
+    if (!node || !canvas) return null;
+    node.group.updateWorldMatrix(true, false);
+    const scale = node.group.scale.x || 1;
+    const half = 0.19 * scale;
+    const corners = [
+      new THREE.Vector3(-half, half, 0),
+      new THREE.Vector3(half, half, 0),
+      new THREE.Vector3(-half, -half, 0),
+      new THREE.Vector3(half, -half, 0)
+    ];
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    corners.forEach((corner) => {
+      node.group.localToWorld(corner);
+      const point = canvasPoint(corner);
+      minX = Math.min(minX, point.x);
+      minY = Math.min(minY, point.y);
+      maxX = Math.max(maxX, point.x);
+      maxY = Math.max(maxY, point.y);
+    });
+    if (!Number.isFinite(minX) || maxX - minX < 4 || maxY - minY < 4) {
+      const point = projectLight(id);
+      if (!point) return null;
+      return { x: point.x, y: point.y, w: 18, h: 18 };
+    }
+    const pad = 3;
     return {
-      x: rect.left + (world.x * 0.5 + 0.5) * rect.width,
-      y: rect.top + (-world.y * 0.5 + 0.5) * rect.height
+      x: (minX + maxX) / 2,
+      y: (minY + maxY) / 2,
+      w: maxX - minX + pad * 2,
+      h: maxY - minY + pad * 2
     };
   }
 
@@ -1275,19 +1336,22 @@ async function startScene() {
 
   function pickAt(clientX, clientY) {
     const mobile = window.innerWidth <= 767;
-    const maxDist = mobile ? 22 : 18;
     let best = "";
     let bestDist = Infinity;
+    let bestLimit = mobile ? 22 : 18;
     LIGHTS.forEach((info) => {
-      const point = projectLight(info.id);
+      const box = projectLightBox(info.id);
+      const point = box || projectLight(info.id);
       if (!point) return;
       const dist = Math.hypot(clientX - point.x, clientY - point.y);
       if (dist < bestDist) {
         bestDist = dist;
         best = info.id;
+        const span = box ? Math.max(box.w, box.h) : 0;
+        bestLimit = Math.max(mobile ? 22 : 18, span * 0.62);
       }
     });
-    if (best && bestDist <= maxDist) return best;
+    if (best && bestDist <= bestLimit) return best;
     const rect = canvas.getBoundingClientRect();
     pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
     pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
@@ -1297,17 +1361,21 @@ async function startScene() {
   }
 
   function syncHitLayer() {
-    if (!hitLayer) return;
-    const rect = stage.getBoundingClientRect();
-    const mobile = window.innerWidth <= 767;
+    if (!hitLayer || !canvas || !stage) return;
+    const stageRect = stage.getBoundingClientRect();
+    const canvasRect = canvas.getBoundingClientRect();
+    hitLayer.style.left = canvasRect.left - stageRect.left + "px";
+    hitLayer.style.top = canvasRect.top - stageRect.top + "px";
+    hitLayer.style.width = canvasRect.width + "px";
+    hitLayer.style.height = canvasRect.height + "px";
     LIGHTS.forEach((info) => {
       const btn = hitLayer.querySelector('.wl-hit[data-light="' + info.id + '"]');
-      const point = projectLight(info.id);
-      if (!btn || !point) return;
-      btn.style.left = point.x - rect.left + "px";
-      btn.style.top = point.y - rect.top + "px";
-      btn.style.width = (mobile ? 44 : 36) + "px";
-      btn.style.height = (mobile ? 44 : 36) + "px";
+      const box = projectLightBox(info.id);
+      if (!btn || !box) return;
+      btn.style.left = box.x - canvasRect.left + "px";
+      btn.style.top = box.y - canvasRect.top + "px";
+      btn.style.width = box.w + "px";
+      btn.style.height = box.h + "px";
     });
   }
 
@@ -1891,7 +1959,7 @@ function symbolSvg(info) {
   const color = TONES[info.tone];
   const paths = {
     brake: '<circle cx="128" cy="128" r="30"/><path d="M78 78a70 70 0 0 0 0 100"/><path d="M178 78a70 70 0 0 1 0 100"/><text x="128" y="140" text-anchor="middle" font-size="44" font-family="Arial" font-weight="700" fill="' + color + '" stroke="none">!</text>',
-    temp: '<path d="M116 46v92a30 30 0 1 0 24 0V46a12 12 0 0 0-24 0z"/><path d="M128 78v78"/><circle cx="128" cy="168" r="12" fill="' + color + '"/><path d="M62 206c20-16 40 0 60 0s40-16 60 0 40 16 60 0"/>',
+    temp: '<path d="M116 46v92a30 30 0 1 0 24 0V46a12 12 0 0 0-24 0z"/><path d="M128 78v78"/><circle cx="128" cy="168" r="12" fill="' + color + '"/><path d="M73 206c18-14 37 0 55 0s37-14 55 0"/>',
     oil: '<path d="M40 118h108l20-20h40v72h-40l-20-16H40z"/><path d="M74 118V96h46v22"/><path d="M86 96V82h22v14"/><path d="M226 126c16 22 0 44-16 22 0-10 7-18 16-22z"/>',
     trans: '<circle cx="118" cy="118" r="46"/><circle cx="118" cy="118" r="16"/><path d="M118 62v16M118 158v16M62 118h16M158 118h16M80 80l12 12M144 144l12 12M80 156l12-12M144 92l12-12"/><path d="M176 86v70a22 22 0 1 0 18 0V86a9 9 0 0 0-18 0z"/><path d="M185 108v52"/>',
     cel: '<path d="M48 120h22V94h108v16h28l16 18v38h-22v18H94L72 168H48z"/><path d="M36 106v74"/><path d="M114 94V74h36v20"/>',
@@ -1914,5 +1982,9 @@ function symbolSvg(info) {
     cruise: '<circle cx="128" cy="128" r="70"/><path d="M128 128l48-32"/><circle cx="128" cy="128" r="10" fill="' + color + '"/><path d="M128 58v16M198 128h-16M128 198v-16M58 128h16"/>'
   };
   const body = paths[info.id] || paths.cel;
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none" stroke="' + color + '" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">' + body + "</svg>";
+  const shift = ICON_SHIFT[info.id] || [0, 0];
+  const inner = shift[0] || shift[1]
+    ? '<g transform="translate(' + shift[0] + " " + shift[1] + ')">' + body + "</g>"
+    : body;
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none" stroke="' + color + '" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">' + inner + "</svg>";
 }
