@@ -37,7 +37,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css?v=58">
-<link rel="stylesheet" href="css/vin-validator.css?v=4">
+<link rel="stylesheet" href="css/vin-validator.css?v=5">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Check a VIN Before You Buy or Book","url":"https://truefixauto.co/vin-validator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Type a 17-character VIN to check every digit and decode the vehicle. Free TrueFix Auto Toolbox tool for Colorado Springs drivers.","isPartOf":{"@type":"WebSite","name":"TrueFix Auto","url":"https://truefixauto.co/"},"publisher":{"@id":"https://truefixauto.co/#business"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"TrueFix Toolbox","item":"https://truefixauto.co/toolbox.html"},{"@type":"ListItem","position":3,"name":"VIN Check","item":"https://truefixauto.co/vin-validator.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where do I find my VIN?","acceptedAnswer":{"@type":"Answer","text":"Look at the lower driver's-side windshield, the driver's door jamb sticker, or the top of your title or registration paperwork. Match those three before you buy or book."}},{"@type":"Question","name":"Does a valid VIN mean a used car has a clean history?","acceptedAnswer":{"@type":"Answer","text":"No. A passing check digit only means the 17 characters add up. Decode it, check recalls, and have TrueFix Auto inspect the car in Colorado Springs before you buy."}},{"@type":"Question","name":"What if a VIN fails the check digit?","acceptedAnswer":{"@type":"Answer","text":"Re-read the stamp. A fail usually means a mistype or a mismatched dash, door, and paperwork VIN. Do not send a deposit until those numbers match."}}]}</script>
@@ -71,6 +71,31 @@ layout: null
         <span class="vv-tile is-plant">·</span>
         <span class="vv-tile is-serial">·</span><span class="vv-tile is-serial">·</span><span class="vv-tile is-serial">·</span><span class="vv-tile is-serial">·</span><span class="vv-tile is-serial">·</span><span class="vv-tile is-serial">·</span>
       </div>
+      <ul class="vv-legend" id="vv-legend" aria-label="VIN character groups">
+        <li class="vv-legend-item is-wmi" data-group="wmi"><span class="vv-dot" aria-hidden="true"></span>1–3 Maker (WMI)</li>
+        <li class="vv-legend-item is-desc" data-group="desc"><span class="vv-dot" aria-hidden="true"></span>4–8 Vehicle Specs</li>
+        <li class="vv-legend-item is-check" data-group="check"><span class="vv-dot" aria-hidden="true"></span>9 Check Digit</li>
+        <li class="vv-legend-item is-year" data-group="year"><span class="vv-dot" aria-hidden="true"></span>10 Model Year</li>
+        <li class="vv-legend-item is-plant" data-group="plant"><span class="vv-dot" aria-hidden="true"></span>11 Plant</li>
+        <li class="vv-legend-item is-serial" data-group="serial"><span class="vv-dot" aria-hidden="true"></span>12–17 Serial</li>
+      </ul>
+    </div>
+    <div class="vv-live" id="vv-live" hidden>
+      <article class="vv-live-card">
+        <p class="vv-live-label">Built In</p>
+        <strong id="vv-built">—</strong>
+        <p class="vv-live-sub">from digit 1</p>
+      </article>
+      <article class="vv-live-card">
+        <p class="vv-live-label">Model Year</p>
+        <strong id="vv-year">—</strong>
+        <p class="vv-live-sub">from digit 10</p>
+      </article>
+      <article class="vv-live-card">
+        <p class="vv-live-label">Production Serial</p>
+        <strong id="vv-serial">—</strong>
+        <p class="vv-live-sub">digits 12–17</p>
+      </article>
     </div>
     <div class="vv-results" id="vv-results" hidden>
       <article class="vv-verdict is-idle" id="vv-verdict" aria-live="polite">
@@ -163,7 +188,7 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
 ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
 if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();</script>
-<script src="js/vin-validator.js?v=3" defer></script>
+<script src="js/vin-validator.js?v=4" defer></script>
 <script src="js/site.js?v=19" defer></script>
 </body>
 </html>

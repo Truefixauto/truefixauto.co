@@ -161,6 +161,7 @@
 #tfa-vin .vv-tile.is-on { color: #fff; border-color: transparent; }
 #tfa-vin .vv-tile.is-wmi.is-on { background: var(--vv-green); }
 #tfa-vin .vv-tile.is-desc.is-on { background: #0b1220; border-color: #64748b; }
+#tfa-vin .vv-tile.is-check.is-on { background: #d97706; }
 #tfa-vin .vv-tile.is-check.is-ok { background: #16a34a; color: #fff; border-color: transparent; }
 #tfa-vin .vv-tile.is-check.is-bad { background: #dc2626; color: #fff; border-color: transparent; }
 #tfa-vin .vv-tile.is-year.is-on { background: #10b981; }
@@ -174,6 +175,92 @@
   background: #7f1d1d;
   color: #fecaca;
   border-color: #f87171;
+}
+#tfa-vin .vv-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+#tfa-vin .vv-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 3px 9px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+  background: rgba(15, 23, 18, 0.72);
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+}
+#tfa-vin .vv-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+#tfa-vin .vv-legend-item.is-wmi .vv-dot { background: var(--vv-green); }
+#tfa-vin .vv-legend-item.is-desc .vv-dot { background: #64748b; }
+#tfa-vin .vv-legend-item.is-check .vv-dot { background: #d97706; }
+#tfa-vin .vv-legend-item.is-year .vv-dot { background: #10b981; }
+#tfa-vin .vv-legend-item.is-plant .vv-dot { background: #64748b; }
+#tfa-vin .vv-legend-item.is-serial .vv-dot { background: #f8fafc; }
+#tfa-vin .vv-legend-item.is-active {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 14px rgba(90, 201, 60, 0.18);
+}
+#tfa-vin .vv-legend-item.is-wmi.is-active { border-color: rgba(90, 201, 60, 0.7); background: rgba(78, 168, 50, 0.22); }
+#tfa-vin .vv-legend-item.is-desc.is-active { border-color: rgba(148, 163, 184, 0.7); background: rgba(100, 116, 139, 0.22); }
+#tfa-vin .vv-legend-item.is-check.is-active { border-color: rgba(251, 191, 36, 0.7); background: rgba(217, 119, 6, 0.22); }
+#tfa-vin .vv-legend-item.is-year.is-active { border-color: rgba(52, 211, 153, 0.7); background: rgba(16, 185, 129, 0.22); }
+#tfa-vin .vv-legend-item.is-plant.is-active { border-color: rgba(148, 163, 184, 0.7); background: rgba(51, 65, 85, 0.55); }
+#tfa-vin .vv-legend-item.is-serial.is-active { border-color: rgba(248, 250, 252, 0.7); background: rgba(248, 250, 252, 0.14); }
+#tfa-vin .vv-live {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+#tfa-vin .vv-live-card {
+  min-width: 0;
+  padding: 10px 10px 9px;
+  background: #161f18;
+  border: 1px solid rgba(78, 168, 50, 0.32);
+  border-radius: 14px;
+  text-align: left;
+}
+#tfa-vin .vv-live-label {
+  margin: 0 0 4px;
+  color: #86efac;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+#tfa-vin .vv-live-card strong {
+  display: block;
+  color: #fff;
+  font-size: clamp(14px, 2.2vw, 18px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+#tfa-vin .vv-live-sub {
+  margin: 4px 0 0;
+  color: #94a3b8;
+  font-size: 11px;
+  line-height: 1.3;
 }
 #tfa-vin .vv-results { margin-top: 12px; }
 #tfa-vin .vv-verdict,
@@ -400,9 +487,17 @@
   #tfa-vin .vv-tiles { gap: 2px; }
   #tfa-vin .vv-decode { padding: 8px 6px 6px; }
   #tfa-vin .vv-tile { border-radius: 4px; font-size: 10px; }
+  #tfa-vin .vv-legend { gap: 4px; margin-top: 8px; }
+  #tfa-vin .vv-legend-item { min-height: 24px; padding: 2px 7px; font-size: 10px; }
+  #tfa-vin .vv-live { gap: 6px; }
+  #tfa-vin .vv-live-card { padding: 8px 7px; border-radius: 12px; }
+  #tfa-vin .vv-live-label { font-size: 10px; letter-spacing: 0.05em; }
+  #tfa-vin .vv-live-card strong { font-size: 13px; }
+  #tfa-vin .vv-live-sub { font-size: 10px; }
   #tfa-vin .vv-section { padding: 20px 0; }
   #tfa-vin .vv-section:last-of-type { padding-bottom: 120px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #tfa-vin .vv-tile { transition: none; }
+  #tfa-vin .vv-tile,
+  #tfa-vin .vv-legend-item { transition: none; }
 }
