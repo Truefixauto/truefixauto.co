@@ -422,15 +422,17 @@ function startUi() {
   });
   bindPuddle();
   setTab("hood");
+  selectFluid("oil", "url");
+  selectSwatch("honey");
   const zoomIn = document.getElementById("fc-zoom-in");
   const zoomOut = document.getElementById("fc-zoom-out");
   const resetBtn = document.getElementById("fc-reset");
   if (zoomIn) zoomIn.addEventListener("click", () => sceneApi && sceneApi.zoom(1));
   if (zoomOut) zoomOut.addEventListener("click", () => sceneApi && sceneApi.zoom(-1));
   if (resetBtn) resetBtn.addEventListener("click", () => {
-    selectedId = "";
-    renderPanel("");
     if (sceneApi) sceneApi.reset();
+    selectFluid("oil", "url");
+    selectSwatch("honey");
   });
 
   window.__tfaFluids = {
@@ -475,6 +477,44 @@ function mat(color, opts) {
     roughness: 0.55,
     metalness: 0.18
   }, opts || {}));
+}
+
+function phys(color, opts) {
+  return new THREE.MeshPhysicalMaterial(Object.assign({
+    color,
+    roughness: 0.28,
+    metalness: 0.08,
+    transmission: 0.42,
+    thickness: 0.35,
+    transparent: true,
+    opacity: 0.72,
+    clearcoat: 0.35
+  }, opts || {}));
+}
+
+function oilCapTexture() {
+  const c = document.createElement("canvas");
+  c.width = 256;
+  c.height = 256;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#d4a017";
+  ctx.beginPath();
+  ctx.arc(128, 128, 120, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = "#8a6a10";
+  ctx.lineWidth = 10;
+  ctx.stroke();
+  ctx.fillStyle = "#1a1406";
+  ctx.font = "700 54px sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("OIL", 128, 118);
+  ctx.beginPath();
+  ctx.ellipse(128, 168, 28, 16, 0, 0, Math.PI * 2);
+  ctx.fill();
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
 }
 
 function addBox(parent, w, h, d, x, y, z, material) {
@@ -552,7 +592,7 @@ async function startScene() {
   renderer.setClearColor(0x10161c, 1);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.38;
+  renderer.toneMappingExposure = 1.22;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
 
@@ -562,95 +602,203 @@ async function startScene() {
   const bay = new THREE.Group();
   scene.add(bay);
 
-  scene.add(new THREE.HemisphereLight(0xe8f0f8, 0x2a3330, 1.15));
-  const key = new THREE.DirectionalLight(0xfff4e4, 2.05);
-  key.position.set(-2.4, 5.2, 3.8);
+  scene.add(new THREE.HemisphereLight(0xd7e4f2, 0x2c3330, 0.92));
+  const key = new THREE.DirectionalLight(0xcfe4ff, 1.35);
+  key.position.set(-2.8, 4.6, 3.4);
   key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024);
   scene.add(key);
-  const fill = new THREE.DirectionalLight(0x9ec4ea, 0.85);
-  fill.position.set(3.2, 1.8, 2.4);
+  const fill = new THREE.DirectionalLight(0x9ec4ea, 0.55);
+  fill.position.set(3.4, 1.6, 2.2);
   scene.add(fill);
-  const rim = new THREE.DirectionalLight(0xf5b800, 0.28);
-  rim.position.set(0.2, 1.4, -3.2);
+  const rim = new THREE.DirectionalLight(0xe8f1ff, 0.72);
+  rim.position.set(0.1, 2.2, -3.4);
   scene.add(rim);
-  const bayLamp = new THREE.PointLight(0xfff1d2, 1.35, 8, 2);
-  bayLamp.position.set(0.1, 2.1, 0.4);
-  scene.add(bayLamp);
+  const shop = new THREE.SpotLight(0xffe2b0, 1.85, 12, 0.72, 0.38, 1.1);
+  shop.position.set(0.15, 3.4, 0.6);
+  shop.target.position.set(0, 0.3, 0);
+  scene.add(shop);
+  scene.add(shop.target);
 
-  const plastic = mat(0x2a333c, { roughness: 0.68, metalness: 0.1 });
-  const metal = mat(0x6d7682, { roughness: 0.36, metalness: 0.58 });
-  const dark = mat(0x2a3138, { roughness: 0.58, metalness: 0.22 });
-  const rubber = mat(0x1a1d22, { roughness: 0.82, metalness: 0.04 });
-  const aluminum = mat(0xb7c0c8, { roughness: 0.3, metalness: 0.68 });
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envScene = new THREE.Scene();
+  envScene.background = new THREE.Color(0x6d7c8c);
+  const envLight = new THREE.HemisphereLight(0xfff4e0, 0x243040, 1.2);
+  envScene.add(envLight);
+  scene.environment = pmrem.fromScene(envScene, 0.06).texture;
+  pmrem.dispose();
 
-  addBox(bay, 3.4, 0.08, 2.7, 0, 0.02, 0.05, dark);
-  addBox(bay, 0.1, 0.72, 2.5, -1.62, 0.38, 0.02, plastic);
-  addBox(bay, 0.1, 0.72, 2.5, 1.62, 0.38, 0.02, plastic);
-  addBox(bay, 3.3, 0.78, 0.1, 0, 0.42, -1.28, plastic);
-  addBox(bay, 3.2, 0.12, 0.42, 0, 0.86, -1.12, dark);
-  addCyl(bay, 0.22, 0.26, 0.28, -1.18, 0.42, -0.72, metal);
-  addCyl(bay, 0.22, 0.26, 0.28, 1.18, 0.42, -0.72, metal);
+  const paintBody = mat(0x2a3138, { roughness: 0.34, metalness: 0.62 });
+  const paintDark = mat(0x1c2228, { roughness: 0.4, metalness: 0.55 });
+  const plastic = mat(0x1a1f26, { roughness: 0.72, metalness: 0.08 });
+  const metal = mat(0x8b949e, { roughness: 0.32, metalness: 0.72 });
+  const dark = mat(0x171b20, { roughness: 0.62, metalness: 0.18 });
+  const rubber = mat(0x121417, { roughness: 0.86, metalness: 0.04 });
+  const aluminum = mat(0xc5ced6, { roughness: 0.28, metalness: 0.78 });
+  const coverMat = mat(0x0d1014, { roughness: 0.72, metalness: 0.12 });
+  const chrome = mat(0xd5dde4, { roughness: 0.18, metalness: 0.9 });
 
-  const hood = addBox(bay, 3.15, 0.05, 1.55, 0, 1.42, -0.42, mat(0x1a2420, { roughness: 0.48, metalness: 0.28 }));
-  hood.rotation.x = -0.92;
+  addBox(bay, 3.55, 0.07, 2.85, 0, 0.02, 0.02, dark);
 
-  addBox(bay, 2.15, 0.72, 0.12, 0, 0.48, 1.18, aluminum);
-  for (let i = 0; i < 9; i++) {
-    addBox(bay, 2.05, 0.62, 0.012, 0, 0.48, 1.12 + i * 0.012, mat(0x6d7680, { metalness: 0.55, roughness: 0.4 }));
+  function addFender(side) {
+    const group = new THREE.Group();
+    const wall = addBox(group, 0.16, 0.78, 2.55, 0, 0.42, 0.02, paintBody);
+    wall.rotation.z = side * 0.04;
+    addBox(group, 0.42, 0.12, 2.35, side * -0.12, 0.84, 0.04, paintBody);
+    addBox(group, 0.22, 0.18, 0.55, side * -0.08, 0.72, 1.12, paintDark);
+    group.position.x = side * 1.68;
+    bay.add(group);
   }
-  addHose(bay, [[-0.7, 0.62, 1.05], [-0.55, 0.7, 0.72], [-0.28, 0.58, 0.42]], 0.045, rubber);
-  addHose(bay, [[0.72, 0.38, 1.05], [0.58, 0.32, 0.7], [0.3, 0.28, 0.4]], 0.04, rubber);
+  addFender(-1);
+  addFender(1);
 
-  addBox(bay, 1.15, 0.52, 0.95, 0.02, 0.4, 0.02, metal);
-  addBox(bay, 1.05, 0.16, 0.82, 0.02, 0.72, 0.02, dark);
-  addCyl(bay, 0.09, 0.09, 0.05, 0.28, 0.82, 0.18, mat(0xd4a017, { roughness: 0.4, metalness: 0.3 }));
-  const dipstick = addCyl(bay, 0.012, 0.012, 0.28, -0.22, 0.62, 0.28, mat(0xe0b423, { metalness: 0.4 }));
-  dipstick.rotation.z = 0.35;
-  const loop = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.01, 8, 16), mat(0xe0b423, { metalness: 0.45 }));
-  loop.position.set(-0.28, 0.76, 0.3);
+  addBox(bay, 3.35, 0.16, 0.18, 0, 0.22, 1.38, paintDark);
+  addBox(bay, 3.15, 0.08, 0.12, 0, 0.34, 1.28, metal);
+
+  const hood = new THREE.Group();
+  addBox(hood, 3.2, 0.045, 1.62, 0, 0, 0, paintBody);
+  addBox(hood, 2.7, 0.03, 1.15, 0, -0.04, 0.02, mat(0x2c241c, { roughness: 0.9, metalness: 0.04 }));
+  for (let i = 0; i < 6; i++) {
+    addBox(hood, 2.85, 0.018, 0.035, 0, -0.03, -0.62 + i * 0.24, paintDark);
+  }
+  hood.position.set(0, 1.48, -0.38);
+  hood.rotation.x = -0.98;
+  bay.add(hood);
+  const prop = addCyl(bay, 0.018, 0.018, 1.05, 1.28, 0.95, 0.15, chrome);
+  prop.rotation.z = 0.55;
+  prop.rotation.x = 0.35;
+
+  addBox(bay, 3.25, 0.1, 0.38, 0, 0.9, -1.18, plastic);
+  for (let i = 0; i < 11; i++) {
+    addBox(bay, 0.08, 0.03, 0.28, -1.3 + i * 0.26, 0.96, -1.18, dark);
+  }
+  const wiperL = addBox(bay, 0.7, 0.02, 0.035, -0.55, 1.0, -1.08, dark);
+  wiperL.rotation.y = 0.18;
+  const wiperR = addBox(bay, 0.7, 0.02, 0.035, 0.55, 1.0, -1.08, dark);
+  wiperR.rotation.y = -0.18;
+
+  function addStrut(x) {
+    addCyl(bay, 0.24, 0.28, 0.3, x, 0.4, -0.74, metal);
+    addCyl(bay, 0.16, 0.16, 0.05, x, 0.57, -0.74, aluminum);
+    for (let i = 0; i < 3; i++) {
+      const ang = (i / 3) * Math.PI * 2;
+      addCyl(bay, 0.018, 0.018, 0.04, x + Math.cos(ang) * 0.1, 0.61, -0.74 + Math.sin(ang) * 0.1, chrome);
+    }
+  }
+  addStrut(-1.18);
+  addStrut(1.18);
+
+  addBox(bay, 2.2, 0.78, 0.1, 0, 0.5, 1.16, aluminum);
+  for (let i = 0; i < 14; i++) {
+    addBox(bay, 2.08, 0.68, 0.01, 0, 0.5, 1.1 + i * 0.01, mat(0x4e5962, { metalness: 0.7, roughness: 0.34 }));
+  }
+  addCyl(bay, 0.07, 0.07, 0.05, 0.72, 0.92, 1.16, chrome);
+  addHose(bay, [[-0.62, 0.78, 1.08], [-0.5, 0.86, 0.78], [-0.28, 0.7, 0.46], [-0.12, 0.62, 0.28]], 0.048, rubber);
+  addHose(bay, [[0.7, 0.34, 1.08], [0.58, 0.28, 0.74], [0.34, 0.26, 0.42]], 0.042, rubber);
+  addCyl(bay, 0.055, 0.055, 0.03, -0.58, 0.8, 1.02, chrome, Math.PI / 2);
+  addCyl(bay, 0.05, 0.05, 0.03, 0.64, 0.32, 1.0, chrome, Math.PI / 2);
+
+  addBox(bay, 1.18, 0.5, 0.92, 0.02, 0.38, 0.02, aluminum);
+  addBox(bay, 1.08, 0.14, 0.84, 0.02, 0.7, 0.02, coverMat);
+  for (let i = 0; i < 5; i++) {
+    addBox(bay, 0.92, 0.02, 0.04, 0.02, 0.78, -0.28 + i * 0.14, metal);
+  }
+  addBox(bay, 0.72, 0.012, 0.06, 0.02, 0.775, 0.02, chrome);
+  for (let i = 0; i < 4; i++) {
+    addHose(bay, [
+      [-0.28 + i * 0.18, 0.62, 0.42],
+      [-0.28 + i * 0.18, 0.78, 0.28],
+      [-0.22 + i * 0.16, 0.74, 0.08]
+    ], 0.035, mat(0x2a3138, { roughness: 0.45, metalness: 0.35 }));
+  }
+
+  const oilCap = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.09, 0.09, 0.045, 24),
+    new THREE.MeshStandardMaterial({ map: oilCapTexture(), roughness: 0.38, metalness: 0.28 })
+  );
+  oilCap.position.set(0.3, 0.82, 0.2);
+  oilCap.castShadow = true;
+  bay.add(oilCap);
+
+  const dipstick = addCyl(bay, 0.012, 0.012, 0.34, -0.26, 0.66, 0.3, mat(0xe0b423, { metalness: 0.45, roughness: 0.32 }));
+  dipstick.rotation.z = 0.22;
+  const loop = new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.012, 10, 20), mat(0xf0c42a, { metalness: 0.5, roughness: 0.28 }));
+  loop.position.set(-0.3, 0.84, 0.32);
   bay.add(loop);
 
-  addBox(bay, 0.52, 0.28, 0.42, 0.78, 0.42, 0.52, mat(0x11151a, { roughness: 0.7 }));
-  addBox(bay, 0.5, 0.04, 0.4, 0.78, 0.58, 0.52, mat(0x1a2028));
-  addBox(bay, 0.08, 0.05, 0.08, 0.58, 0.58, 0.7, aluminum);
-  addBox(bay, 0.08, 0.05, 0.08, 0.98, 0.58, 0.7, aluminum);
-  addHose(bay, [[0.78, 0.5, 0.32], [0.48, 0.58, 0.18], [0.22, 0.62, 0.08]], 0.05, rubber);
+  addCyl(bay, 0.13, 0.13, 0.05, 0.52, 0.42, 0.48, aluminum, Math.PI / 2);
+  addCyl(bay, 0.1, 0.1, 0.05, 0.52, 0.28, 0.48, aluminum, Math.PI / 2);
+  addCyl(bay, 0.16, 0.16, 0.18, 0.62, 0.4, 0.22, metal);
+  const belt = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.018, 8, 28), rubber);
+  belt.position.set(0.52, 0.36, 0.5);
+  belt.rotation.y = Math.PI / 2;
+  bay.add(belt);
+  addBox(bay, 0.08, 0.28, 0.42, -0.58, 0.34, 0.18, chrome);
 
-  addBox(bay, 0.42, 0.28, 0.28, -0.95, 0.32, 0.78, dark);
-  addBox(bay, 0.08, 0.06, 0.08, -1.08, 0.48, 0.78, mat(0xc0c4c8, { metalness: 0.8 }));
-  addBox(bay, 0.08, 0.06, 0.08, -0.82, 0.48, 0.78, mat(0xc0c4c8, { metalness: 0.8 }));
+  addBox(bay, 0.5, 0.3, 0.4, 0.92, 0.4, 0.38, mat(0x11151a, { roughness: 0.7 }));
+  addBox(bay, 0.48, 0.035, 0.38, 0.92, 0.57, 0.38, mat(0x1c2228));
+  addBox(bay, 0.07, 0.045, 0.07, 0.74, 0.59, 0.54, aluminum);
+  addBox(bay, 0.07, 0.045, 0.07, 1.1, 0.59, 0.54, aluminum);
+  const snorkel = addHose(bay, [[0.92, 0.5, 0.18], [0.62, 0.62, 0.08], [0.28, 0.68, 0.02]], 0.055, rubber);
+  for (let i = 0; i < 6; i++) {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.058, 0.008, 6, 12), rubber);
+    ring.position.set(0.84 - i * 0.1, 0.52 + i * 0.025, 0.16 - i * 0.025);
+    ring.rotation.y = 0.6;
+    bay.add(ring);
+  }
+  void snorkel;
 
-  const coolant = addBox(bay, 0.28, 0.34, 0.22, 0.95, 0.42, 0.95, mat(0x7dcea0, { transparent: true, opacity: 0.55, roughness: 0.2 }));
-  coolant.castShadow = false;
-  addCyl(bay, 0.05, 0.05, 0.04, 0.95, 0.61, 0.95, mat(0x1f8a4c));
+  addBox(bay, 0.4, 0.28, 0.26, -1.02, 0.32, 0.72, dark);
+  addCyl(bay, 0.035, 0.035, 0.05, -1.14, 0.48, 0.72, mat(0xc4282d, { roughness: 0.4 }));
+  addCyl(bay, 0.035, 0.035, 0.05, -0.9, 0.48, 0.72, mat(0x1a1d22, { roughness: 0.5 }));
+  addHose(bay, [[-1.14, 0.5, 0.72], [-1.05, 0.42, 0.4], [-0.7, 0.36, 0.1]], 0.016, mat(0x8b1e1e, { roughness: 0.6 }));
+  addHose(bay, [[-0.9, 0.5, 0.72], [-0.82, 0.4, 0.42], [-0.4, 0.32, 0.12]], 0.016, rubber);
+  addBox(bay, 0.22, 0.12, 0.18, -0.78, 0.52, 0.78, plastic);
 
-  addBox(bay, 0.22, 0.16, 0.16, -0.72, 0.62, -0.95, mat(0xe8e2d0, { transparent: true, opacity: 0.7, roughness: 0.25 }));
-  addCyl(bay, 0.045, 0.045, 0.03, -0.72, 0.72, -0.95, mat(0x22262c));
+  const booster = addCyl(bay, 0.2, 0.2, 0.16, -0.78, 0.58, -0.98, mat(0x1a1d22, { roughness: 0.55, metalness: 0.2 }), Math.PI / 2);
+  void booster;
+  const brakeShell = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.16, 0.16), phys(0xf4f0e4, { opacity: 0.55 }));
+  brakeShell.position.set(-0.78, 0.74, -0.98);
+  bay.add(brakeShell);
+  addBox(bay, 0.16, 0.08, 0.12, -0.78, 0.72, -0.98, mat(0xf0e2a8, { roughness: 0.25, metalness: 0.05, transparent: true, opacity: 0.85 }));
+  addCyl(bay, 0.045, 0.045, 0.03, -0.78, 0.84, -0.98, dark);
 
-  const transStick = addCyl(bay, 0.012, 0.012, 0.26, -0.18, 0.5, -0.42, mat(0xb4232a, { metalness: 0.35 }));
-  transStick.rotation.z = -0.25;
-  const transLoop = new THREE.Mesh(new THREE.TorusGeometry(0.04, 0.01, 8, 16), mat(0xb4232a));
-  transLoop.position.set(-0.22, 0.64, -0.44);
+  const coolantShell = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.36, 0.24), phys(0xe8f6ee, { opacity: 0.5 }));
+  coolantShell.position.set(0.78, 0.44, 0.92);
+  bay.add(coolantShell);
+  addBox(bay, 0.22, 0.2, 0.16, 0.78, 0.4, 0.92, mat(0x2fbf71, { roughness: 0.22, metalness: 0.04, transparent: true, opacity: 0.88 }));
+  addCyl(bay, 0.055, 0.055, 0.04, 0.78, 0.64, 0.92, mat(0x1f8a4c));
+
+  const washerShell = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.34, 0.24), phys(0xeaf3fb, { opacity: 0.48 }));
+  washerShell.position.set(1.28, 0.32, 1.12);
+  bay.add(washerShell);
+  addBox(bay, 0.18, 0.18, 0.16, 1.28, 0.28, 1.12, mat(0x2f7dff, { roughness: 0.25, transparent: true, opacity: 0.8 }));
+  addCyl(bay, 0.05, 0.05, 0.08, 1.28, 0.52, 1.12, mat(0x1d6fe0));
+
+  const steerShell = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.1, 0.2, 18), phys(0xf3efe4, { opacity: 0.55 }));
+  steerShell.position.set(-0.58, 0.52, 0.18);
+  bay.add(steerShell);
+  addCyl(bay, 0.07, 0.07, 0.12, -0.58, 0.5, 0.18, mat(0xc9a24a, { transparent: true, opacity: 0.85, roughness: 0.25 }));
+  addCyl(bay, 0.04, 0.04, 0.03, -0.58, 0.64, 0.18, dark);
+
+  const transStick = addCyl(bay, 0.012, 0.012, 0.28, -0.16, 0.52, -0.46, mat(0xb4232a, { metalness: 0.35 }));
+  transStick.rotation.z = -0.2;
+  const transLoop = new THREE.Mesh(new THREE.TorusGeometry(0.048, 0.012, 8, 16), mat(0xd32f2f, { roughness: 0.35 }));
+  transLoop.position.set(-0.2, 0.68, -0.48);
   bay.add(transLoop);
 
-  addBox(bay, 0.16, 0.18, 0.16, -0.62, 0.5, 0.22, mat(0xd8d2c4, { transparent: true, opacity: 0.72 }));
-  addCyl(bay, 0.035, 0.035, 0.03, -0.62, 0.61, 0.22, mat(0x2a2e34));
-
-  addBox(bay, 0.26, 0.32, 0.24, 1.22, 0.3, 1.02, mat(0xdfe7ef, { transparent: true, opacity: 0.5, roughness: 0.22 }));
-  addCyl(bay, 0.055, 0.055, 0.04, 1.22, 0.48, 1.02, mat(0x1d6fe0));
-
-  addBox(bay, 0.28, 0.08, 0.18, 1.05, 0.78, -1.02, mat(0x2a313a));
+  addBox(bay, 0.3, 0.07, 0.2, 1.08, 0.8, -0.92, plastic);
+  addBox(bay, 0.22, 0.02, 0.14, 1.08, 0.85, -0.92, mat(0x3a342c, { roughness: 0.8 }));
 
   const spots = {
-    oil: [ -0.05, 0.86, 0.22 ],
-    coolant: [ 0.95, 0.68, 0.95 ],
-    brake: [ -0.72, 0.8, -0.95 ],
-    trans: [ -0.22, 0.72, -0.44 ],
-    steer: [ -0.62, 0.68, 0.22 ],
-    washer: [ 1.22, 0.56, 1.02 ],
-    air: [ 0.78, 0.68, 0.52 ],
-    cabin: [ 1.02, 0.78, -0.88 ]
+    oil: [ -0.08, 0.92, 0.26 ],
+    coolant: [ 0.78, 0.74, 0.92 ],
+    brake: [ -0.78, 0.92, -0.98 ],
+    trans: [ -0.2, 0.78, -0.48 ],
+    steer: [ -0.58, 0.74, 0.18 ],
+    washer: [ 1.28, 0.64, 1.12 ],
+    air: [ 0.92, 0.7, 0.38 ],
+    cabin: [ 1.08, 0.94, -0.92 ]
   };
   const colors = {
     oil: 0xf5b800,
@@ -832,20 +980,37 @@ async function startScene() {
     });
     if (labelLayer) {
       const labels = [...labelLayer.querySelectorAll(".fc-label")].filter((el) => !el.hidden);
-      labels.sort((a, b) => parseFloat(a.style.top) - parseFloat(b.style.top));
-      for (let i = 0; i < labels.length; i++) {
-        for (let j = i + 1; j < labels.length; j++) {
-          const a = labels[i].getBoundingClientRect();
-          const b = labels[j].getBoundingClientRect();
-          const overlap = !(a.right < b.left + 4 || a.left > b.right - 4 || a.bottom < b.top + 2 || a.top > b.bottom - 2);
-          if (overlap) {
-            const shift = (parseFloat(labels[j].style.left) >= parseFloat(labels[i].style.left) ? 1 : -1) * 28;
-            const nextLeft = Math.max(48, Math.min(stageRect.width - 48, parseFloat(labels[j].style.left) + shift));
-            const nextTop = Math.max(18, parseFloat(labels[j].style.top) - 14);
-            labels[j].style.left = nextLeft + "px";
-            labels[j].style.top = nextTop + "px";
+      const pad = 8;
+      for (let iter = 0; iter < 28; iter++) {
+        let moved = false;
+        for (let i = 0; i < labels.length; i++) {
+          for (let j = i + 1; j < labels.length; j++) {
+            const a = labels[i].getBoundingClientRect();
+            const b = labels[j].getBoundingClientRect();
+            const gapX = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+            const gapY = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+            if (gapX > -pad && gapY > -pad) {
+              const ax = parseFloat(labels[i].style.left);
+              const ay = parseFloat(labels[i].style.top);
+              const bx = parseFloat(labels[j].style.left);
+              const by = parseFloat(labels[j].style.top);
+              let dx = bx - ax;
+              let dy = by - ay;
+              if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) {
+                dx = 1;
+                dy = -1;
+              }
+              const len = Math.hypot(dx, dy) || 1;
+              const push = Math.max(gapX, gapY, 0) + pad + 2;
+              labels[i].style.left = Math.max(46, Math.min(stageRect.width - 46, ax - (dx / len) * push * 0.5)) + "px";
+              labels[i].style.top = Math.max(20, Math.min(stageRect.height - 10, ay - (dy / len) * push * 0.5)) + "px";
+              labels[j].style.left = Math.max(46, Math.min(stageRect.width - 46, bx + (dx / len) * push * 0.5)) + "px";
+              labels[j].style.top = Math.max(20, Math.min(stageRect.height - 10, by + (dy / len) * push * 0.5)) + "px";
+              moved = true;
+            }
           }
         }
+        if (!moved) break;
       }
     }
   }
