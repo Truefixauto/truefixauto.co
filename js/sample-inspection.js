@@ -3,7 +3,8 @@
   if (!root) return;
 
   var items = Array.prototype.slice.call(root.querySelectorAll("[data-status]"));
-  var filters = Array.prototype.slice.call(root.querySelectorAll("[data-filter]"));
+  var statusFilters = Array.prototype.slice.call(root.querySelectorAll("[data-filter]"));
+  var categoryFilters = Array.prototype.slice.call(root.querySelectorAll("[data-category-filter]"));
   var sections = Array.prototype.slice.call(root.querySelectorAll("[data-section]"));
   var empty = document.getElementById("si-empty");
   var totalEl = document.getElementById("si-total");
@@ -12,7 +13,8 @@
   var barGood = root.querySelector("[data-bar='good']");
   var barMonitor = root.querySelector("[data-bar='monitor']");
   var barAttention = root.querySelector("[data-bar='attention']");
-  var currentFilter = "all";
+  var currentStatus = "all";
+  var currentCategory = "all";
 
   function counts() {
     var tally = { all: items.length, good: 0, monitor: 0, attention: 0 };
@@ -25,8 +27,8 @@
 
   function paintCounts() {
     var tally = counts();
-    if (totalEl) totalEl.textContent = tally.all + " items inspected";
-    filters.forEach(function (btn) {
+    if (totalEl) totalEl.textContent = tally.all + " Points Checked";
+    statusFilters.forEach(function (btn) {
       var key = btn.getAttribute("data-filter");
       var countNode = btn.querySelector("[data-count]");
       if (countNode && tally[key] != null) countNode.textContent = String(tally[key]);
@@ -36,34 +38,20 @@
       if (barMonitor) barMonitor.style.width = (tally.monitor / tally.all) * 100 + "%";
       if (barAttention) barAttention.style.width = (tally.attention / tally.all) * 100 + "%";
     }
-    sections.forEach(function (section) {
-      var sectionItems = Array.prototype.slice.call(section.querySelectorAll("[data-status]"));
-      var good = 0;
-      var monitor = 0;
-      var attention = 0;
-      sectionItems.forEach(function (item) {
-        var status = item.getAttribute("data-status");
-        if (status === "good") good += 1;
-        if (status === "monitor") monitor += 1;
-        if (status === "attention") attention += 1;
-      });
-      var goodNode = section.querySelector("[data-dot='good']");
-      var monitorNode = section.querySelector("[data-dot='monitor']");
-      var attentionNode = section.querySelector("[data-dot='attention']");
-      if (goodNode) goodNode.textContent = "• " + good;
-      if (monitorNode) monitorNode.textContent = "• " + monitor;
-      if (attentionNode) attentionNode.textContent = "• " + attention;
-    });
   }
 
-  function applyFilter(next) {
-    currentFilter = next || "all";
-    filters.forEach(function (btn) {
-      btn.setAttribute("aria-pressed", btn.getAttribute("data-filter") === currentFilter ? "true" : "false");
+  function applyFilters() {
+    statusFilters.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-filter") === currentStatus ? "true" : "false");
+    });
+    categoryFilters.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-category-filter") === currentCategory ? "true" : "false");
     });
     var visible = 0;
     items.forEach(function (item) {
-      var show = currentFilter === "all" || item.getAttribute("data-status") === currentFilter;
+      var statusOk = currentStatus === "all" || item.getAttribute("data-status") === currentStatus;
+      var categoryOk = currentCategory === "all" || item.getAttribute("data-category") === currentCategory;
+      var show = statusOk && categoryOk;
       item.hidden = !show;
       if (show) visible += 1;
     });
@@ -87,13 +75,13 @@
       if (state === "decline") declined.push(name);
     });
     if (!approved.length && !declined.length) {
-      choicesEl.textContent = "Nothing decided yet. Demo only — nothing is sent. On a real visit, we never touch a bolt without your OK.";
+      choicesEl.textContent = "Nothing decided yet. Demo only — nothing is sent. In the shop, we never turn a wrench without your OK.";
       return;
     }
     var parts = [];
     if (approved.length) parts.push("Approved: " + approved.join(", "));
     if (declined.length) parts.push("Declined: " + declined.join(", "));
-    choicesEl.textContent = parts.join(". ") + ". Demo only — nothing is sent. On a real visit, we never touch a bolt without your OK.";
+    choicesEl.textContent = parts.join(". ") + ". Demo only — nothing is sent. In the shop, we never turn a wrench without your OK.";
   }
 
   function setChoice(card, next) {
@@ -107,9 +95,17 @@
     choiceSummary();
   }
 
-  filters.forEach(function (btn) {
+  statusFilters.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      applyFilter(btn.getAttribute("data-filter"));
+      currentStatus = btn.getAttribute("data-filter") || "all";
+      applyFilters();
+    });
+  });
+
+  categoryFilters.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      currentCategory = btn.getAttribute("data-category-filter") || "all";
+      applyFilters();
     });
   });
 
@@ -127,7 +123,9 @@
       if (!target) return;
       event.preventDefault();
       if (target.hidden || (target.closest("[data-section]") && target.closest("[data-section]").hidden)) {
-        applyFilter("all");
+        currentStatus = "all";
+        currentCategory = "all";
+        applyFilters();
       }
       target.scrollIntoView({
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
@@ -138,6 +136,6 @@
   });
 
   paintCounts();
-  applyFilter("all");
+  applyFilters();
   choiceSummary();
 })();
