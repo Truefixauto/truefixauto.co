@@ -631,7 +631,7 @@
         showCopyStatus("Copied! Paste into Schedule Service or read it on the phone.");
         window.setTimeout(function () {
           $("sd-copy").classList.remove("is-copied");
-          $("sd-copy").textContent = "Copy";
+          $("sd-copy").textContent = "Copy Results";
         }, 1600);
       }).catch(function () {
         showCopyStatus(text);

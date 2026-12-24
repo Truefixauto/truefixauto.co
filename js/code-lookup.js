@@ -280,8 +280,7 @@
         '<a class="cl-service" href="' + escapeHtml(item.href) + '">' + escapeHtml(item.label) + "</a>" +
         '<button class="btn btn-book" type="button" onclick="if (typeof onShowBooking===\'function\'){onShowBooking(\'3cb3215a-6490-4fc7-a79a-b58e09e67d48\')} else {location.href=\'tel:+17198773191\'}">Schedule Service</button>' +
         '<a class="btn btn-call" href="tel:+17198773191">Call (719) 877-3191</a>' +
-        '<button class="cl-ghost" type="button" data-copy-link>Copy link</button>' +
-        '<button class="tfa-share-btn" type="button" data-tfa-copy="result">Copy</button>' +
+        '<button class="tfa-share-btn" type="button" data-tfa-copy="result">Copy Results</button>' +
         '<button class="tfa-share-btn tfa-share-btn-share" type="button" data-tfa-share="result">Share</button>' +
       "</div>"
     );

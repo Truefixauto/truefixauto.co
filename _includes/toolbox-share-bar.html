@@ -1,4 +1,4 @@
-{%- assign share_label = include.label | default: "Share this tool" -%}
+{%- assign share_label = include.label | default: "Share" -%}
 <div class="tfa-share-row{% if include.light %} is-light{% endif %}" data-tfa-share-bar>
   <button class="tfa-share-btn tfa-share-btn-share" type="button" data-tfa-share="tool">{{ share_label }}</button>
   <button class="tfa-share-btn" type="button" data-tfa-copy="link">Copy Link</button>
