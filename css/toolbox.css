@@ -30,8 +30,8 @@
 }
 .tb-glow-mph,
 .tb-glow-rpm {
-  width: 5.04%;
-  height: 6.72%;
+  width: 5.21%;
+  height: 6.94%;
   border-radius: 50%;
   opacity: 0.74;
   background: radial-gradient(circle at 50% 50%,
@@ -43,28 +43,28 @@
   animation: tb-pulse-gauge 2.8s ease-in-out infinite;
 }
 .tb-glow-mph {
-  left: 43.14%;
-  top: 16.78%;
+  left: 43.23%;
+  top: 15.97%;
 }
 .tb-glow-rpm {
-  left: 50.73%;
-  top: 16.66%;
+  left: 50.52%;
+  top: 15.97%;
 }
 .tb-glow-scan {
-  left: 14.9%;
-  top: 26.2%;
-  width: 3.7%;
-  height: 3.2%;
+  left: 14.06%;
+  top: 26.16%;
+  width: 3.99%;
+  height: 4.17%;
   border-radius: 4px;
   opacity: 0.92;
   background: radial-gradient(ellipse at 50% 50%, rgba(110, 198, 255, 0.92) 0%, rgba(48, 140, 255, 0.46) 56%, rgba(24, 96, 220, 0) 82%);
   animation: tb-pulse-blue 3.1s ease-in-out infinite;
 }
 .tb-glow-tablet {
-  left: 41.2%;
-  top: 31.6%;
-  width: 7.0%;
-  height: 5.8%;
+  left: 35.42%;
+  top: 31.02%;
+  width: 6.94%;
+  height: 6.48%;
   border-radius: 8px;
   opacity: 0.55;
   background: radial-gradient(ellipse at 50% 48%, rgba(132, 214, 96, 0.34) 0%, rgba(255, 176, 48, 0.16) 52%, rgba(80, 160, 70, 0) 78%);
@@ -78,6 +78,13 @@
   background: transparent;
   text-decoration: none;
   transition: box-shadow 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+button.tb-hit {
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
 }
 .tb-hit:hover,
 .tb-hit:focus-visible {
@@ -113,32 +120,6 @@
 .tb-hit:focus-visible .tb-tip {
   opacity: 1;
 }
-.tb-plate {
-  position: absolute;
-  z-index: 4;
-  pointer-events: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  overflow: hidden;
-  padding: 1px 2px;
-  background: #f4f4f2;
-  color: #1a1a1a;
-  border: 1px solid #d7d7d2;
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.18);
-  font-family: Arial, Helvetica, sans-serif;
-  font-weight: 700;
-  text-align: center;
-  line-height: 1.05;
-}
-.tb-plate-due {
-  left: 63.85%;
-  top: 39.7%;
-  width: 8.55%;
-  height: 5.35%;
-  font-size: clamp(6px, 0.72vw, 10px);
-}
 .tb-beacon {
   width: 10px;
   height: 10px;
@@ -155,13 +136,15 @@
   border: 2px solid rgba(74, 222, 128, 0.85);
   animation: tb-beacon-ring 2.4s ease-out infinite;
 }
-.tb-beacon-1 { left: 49.4%; top: 17.4%; }
-.tb-beacon-2 { left: 17.0%; top: 23.2%; }
-.tb-beacon-3 { left: 29.4%; top: 29.6%; }
-.tb-beacon-4 { left: 44.6%; top: 29.2%; }
-.tb-beacon-6 { left: 67.5%; top: 29.4%; }
-.tb-beacon-7 { left: 76.1%; top: 23.8%; }
-.tb-beacon-8 { left: 83.9%; top: 29.8%; }
+.tb-beacon-1 { left: 49.74%; top: 14.81%; }
+.tb-beacon-2 { left: 17.01%; top: 24.54%; }
+.tb-beacon-3 { left: 26.65%; top: 31.25%; }
+.tb-beacon-4 { left: 38.54%; top: 28.94%; }
+.tb-beacon-5 { left: 49.65%; top: 28.94%; }
+.tb-beacon-6 { left: 59.20%; top: 34.72%; }
+.tb-beacon-7 { left: 68.06%; top: 29.63%; }
+.tb-beacon-8 { left: 76.74%; top: 23.84%; }
+.tb-beacon-9 { left: 84.20%; top: 31.25%; }
 #tfa-toolbox .tb-hit:focus-visible,
 #glovebox .tb-hit:focus-visible {
   outline: none;
@@ -170,11 +153,14 @@
 .tb-beacon-2::after { animation-delay: 0.28s; }
 .tb-beacon-3::after { animation-delay: 0.56s; }
 .tb-beacon-4::after { animation-delay: 0.84s; }
+.tb-beacon-5::after { animation-delay: 1.12s; }
 .tb-beacon-6::after { animation-delay: 1.4s; }
 .tb-beacon-7::after { animation-delay: 1.68s; }
 .tb-beacon-8::after { animation-delay: 1.96s; }
+.tb-beacon-9::after { animation-delay: 2.24s; }
 .tb-tools a.tb-live,
-.tb-tools a.tb-soon {
+.tb-tools a.tb-soon,
+.tb-tools button.tb-soon {
   gap: 6px;
 }
 .tb-tools a.tb-live::before {
@@ -189,12 +175,14 @@
 .tb-tools a.tb-live {
   border-color: rgba(74, 222, 128, 0.85);
 }
-.tb-tools a.tb-soon {
+.tb-tools a.tb-soon,
+.tb-tools button.tb-soon {
   border-style: dashed;
   border-color: rgba(243, 235, 221, 0.38);
   color: #d9d3c6;
 }
-.tb-tools a.tb-soon::after {
+.tb-tools a.tb-soon::after,
+.tb-tools button.tb-soon::after {
   content: "Soon";
   font-size: 11px;
   letter-spacing: 0.06em;
@@ -202,36 +190,14 @@
   font-weight: 700;
 }
 .tb-tools a:hover,
-.tb-tools a:focus-visible {
+.tb-tools a:focus-visible,
+.tb-tools button.tb-soon:hover,
+.tb-tools button.tb-soon:focus-visible {
   border-color: #4ade80;
   box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.45), 0 0 14px rgba(74, 222, 128, 0.28);
 }
-.tb-badge {
-  position: absolute;
-  right: 2.4%;
-  top: 3.6%;
-  z-index: 4;
-  pointer-events: none;
-  padding: 3px 8px 2px;
-  border-radius: 3px;
-  color: #dceccb;
-  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
-  font-size: clamp(8px, 1.2vw, 13px);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1.15;
-  text-transform: uppercase;
-  white-space: nowrap;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 38%),
-    linear-gradient(135deg, #4a6740 0%, #2a4326 42%, #1b2e1a 100%);
-  border: 1px solid rgba(198, 214, 176, 0.5);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.4),
-    0 1px 2px rgba(0, 0, 0, 0.5);
-}
-#tfa-toolbox .tb-tools a.tb-tile {
+#tfa-toolbox .tb-tools a.tb-tile,
+#glovebox .tb-tools a.tb-tile {
   display: grid;
   grid-template-columns: auto 1fr;
   grid-template-rows: auto auto;
@@ -247,10 +213,12 @@
   letter-spacing: 0.02em;
   transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
 }
-#tfa-toolbox .tb-tools a.tb-tile::before {
+#tfa-toolbox .tb-tools a.tb-tile::before,
+#glovebox .tb-tools a.tb-tile::before {
   grid-row: 1 / span 2;
 }
-#tfa-toolbox .tb-tools a.tb-tile .tb-tool-name {
+#tfa-toolbox .tb-tools a.tb-tile .tb-tool-name,
+#glovebox .tb-tools a.tb-tile .tb-tool-name {
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -259,17 +227,24 @@
   white-space: normal;
   overflow-wrap: break-word;
 }
-#tfa-toolbox .tb-tools a.tb-tile-due {
-  max-width: 240px;
+#tfa-toolbox .tb-tools a.tb-tile-due,
+#glovebox .tb-tools a.tb-tile-due {
+  max-width: none;
 }
-#tfa-toolbox .tb-tools a.tb-tile-due .tb-tool-name {
+#tfa-toolbox .tb-tools a.tb-tile-due .tb-tool-name,
+#glovebox .tb-tools a.tb-tile-due .tb-tool-name {
   font-size: 14px;
   letter-spacing: 0.03em;
   line-height: 1.15;
 }
-#tfa-toolbox .tb-tools li { display: flex; }
-#tfa-toolbox .tb-tools a.tb-tile { width: 100%; }
-#tfa-toolbox .tb-tools a.tb-tile .tb-tool-sub {
+#tfa-toolbox .tb-tools li,
+#glovebox .tb-tools li { display: flex; }
+#tfa-toolbox .tb-tools a.tb-tile,
+#glovebox .tb-tools a.tb-tile,
+#tfa-toolbox .tb-tools button.tb-soon,
+#glovebox .tb-tools button.tb-soon { width: 100%; }
+#tfa-toolbox .tb-tools a.tb-tile .tb-tool-sub,
+#glovebox .tb-tools a.tb-tile .tb-tool-sub {
   color: #d7e8c8;
   font-family: "Barlow", "Barlow Fallback", sans-serif;
   font-size: 12px;
@@ -278,19 +253,26 @@
   text-transform: none;
   line-height: 1.2;
 }
-#tfa-toolbox .tb-tools a.tb-live::before {
+#tfa-toolbox .tb-tools a.tb-live::before,
+#glovebox .tb-tools a.tb-live::before {
   transition: transform 150ms ease;
 }
 #tfa-toolbox .tb-tools a.tb-tile:hover,
 #tfa-toolbox .tb-tools a.tb-tile:focus-visible,
-#tfa-toolbox .tb-tools a.tb-tile:active {
+#tfa-toolbox .tb-tools a.tb-tile:active,
+#glovebox .tb-tools a.tb-tile:hover,
+#glovebox .tb-tools a.tb-tile:focus-visible,
+#glovebox .tb-tools a.tb-tile:active {
   transform: translateY(-2px);
   border-color: #4ade80;
   box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.5), 0 0 16px rgba(74, 222, 128, 0.38);
 }
 #tfa-toolbox .tb-tools a.tb-tile:hover::before,
 #tfa-toolbox .tb-tools a.tb-tile:focus-visible::before,
-#tfa-toolbox .tb-tools a.tb-tile:active::before {
+#tfa-toolbox .tb-tools a.tb-tile:active::before,
+#glovebox .tb-tools a.tb-tile:hover::before,
+#glovebox .tb-tools a.tb-tile:focus-visible::before,
+#glovebox .tb-tools a.tb-tile:active::before {
   transform: translateY(-1px) scale(1.18);
 }
 #tfa-toolbox .tb-suggest {
@@ -416,30 +398,9 @@ body.tb-modal-open { overflow: hidden; }
 }
 @media (max-width: 700px) {
   .tb-tip { font-size: 11px; padding: 2px 6px; white-space: normal; max-width: 9.5em; text-align: center; }
-  .tb-plate-due {
-    left: 63.7%;
-    top: 39.65%;
-    width: 8.8%;
-    height: 5.6%;
-    font-size: 5.4px;
-    letter-spacing: -0.02em;
-    padding: 0 1px;
-  }
-  #glovebox .tb-plate-due {
-    left: 63.45%;
-    width: 9.15%;
-    font-size: 4.7px;
-    letter-spacing: -0.03em;
-  }
   .tb-tools a.tb-live::before { width: 7px; height: 7px; }
-  .tb-tools a.tb-soon::after { font-size: 9px; }
-  .tb-badge {
-    right: 2.2%;
-    top: 3.4%;
-    padding: 2px 5px 1px;
-    font-size: 8px;
-    letter-spacing: 0.04em;
-  }
+  .tb-tools a.tb-soon::after,
+  .tb-tools button.tb-soon::after { font-size: 9px; }
 }
 @media (max-width: 767px) {
   #tfa-toolbox .tb-stage-card { padding-top: 46px; }
@@ -452,16 +413,21 @@ body.tb-modal-open { overflow: hidden; }
     min-height: 32px;
     padding: 6px 10px;
   }
-  #tfa-toolbox .tb-tools a.tb-tile {
+  #tfa-toolbox .tb-tools a.tb-tile,
+  #glovebox .tb-tools a.tb-tile {
     justify-content: center;
     text-align: left;
     min-height: 68px;
     padding: 8px 6px;
     height: 100%;
   }
-  #tfa-toolbox .tb-tools a.tb-tile .tb-tool-name { font-size: 13px; }
-  #tfa-toolbox .tb-tools a.tb-tile-due .tb-tool-name { font-size: 12px; }
-  #tfa-toolbox .tb-tools a.tb-tile .tb-tool-sub { font-size: 11px; }
+  #tfa-toolbox .tb-tools a.tb-tile .tb-tool-name,
+  #glovebox .tb-tools a.tb-tile .tb-tool-name { font-size: 13px; }
+  #tfa-toolbox .tb-tools a.tb-tile-due .tb-tool-name,
+  #glovebox .tb-tools a.tb-tile-due .tb-tool-name { font-size: 12px; }
+  #tfa-toolbox .tb-tools a.tb-tile .tb-tool-sub,
+  #glovebox .tb-tools a.tb-tile .tb-tool-sub { font-size: 11px; }
+  #glovebox .tb-tools a.tb-tile-due { max-width: none; }
 }
 @media (max-width: 768px) {
   .tb-beacon {
@@ -499,12 +465,17 @@ body.tb-modal-open { overflow: hidden; }
     transform: none;
   }
   #tfa-toolbox .tb-tools a.tb-tile,
-  #tfa-toolbox .tb-tools a.tb-live::before {
+  #glovebox .tb-tools a.tb-tile,
+  #tfa-toolbox .tb-tools a.tb-live::before,
+  #glovebox .tb-tools a.tb-live::before {
     transition: none;
   }
   #tfa-toolbox .tb-tools a.tb-tile:hover,
   #tfa-toolbox .tb-tools a.tb-tile:focus-visible,
-  #tfa-toolbox .tb-tools a.tb-tile:active {
+  #tfa-toolbox .tb-tools a.tb-tile:active,
+  #glovebox .tb-tools a.tb-tile:hover,
+  #glovebox .tb-tools a.tb-tile:focus-visible,
+  #glovebox .tb-tools a.tb-tile:active {
     transform: none;
   }
 }

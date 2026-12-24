@@ -40,7 +40,7 @@ layout: null
 <link rel="preload" as="image" href="img/shop-exterior-960.webp" type="image/webp" imagesrcset="img/shop-exterior-640.webp 640w, img/shop-exterior-960.webp 960w, img/shop-exterior-1280.webp 1280w, img/shop-exterior-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" href="css/site.css?v=58" as="style">
 <link rel="stylesheet" href="css/site.css?v=58">
-<link rel="stylesheet" href="css/toolbox.css?v=7">
+<link rel="stylesheet" href="css/toolbox.css?v=8">
 <link rel="stylesheet" href="css/scroll-reveal.css">
 <script>
 (function () {
@@ -136,16 +136,19 @@ layout: null
   overflow: hidden;
 }
 #glovebox .tb-tools {
-  display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
   margin: 14px 0 0; padding: 0; list-style: none;
   scroll-margin-bottom: 160px;
 }
-#glovebox .tb-tools a {
+#glovebox .tb-tools a,
+#glovebox .tb-tools button {
   display: inline-flex; align-items: center; justify-content: center;
+  width: 100%;
   min-height: 44px; padding: 8px 12px; border-radius: 999px;
   border: 1px solid rgba(96, 152, 72, 0.55); background: #12181f; color: #fff;
   text-decoration: none; font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
   font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  cursor: pointer;
 }
 #glovebox .btn-book { display: inline-flex; margin: 16px auto 0; }
 #glovebox .glovebox-cta { display: flex; justify-content: center; }
@@ -160,11 +163,12 @@ layout: null
     grid-template-columns: 1fr 1fr;
     justify-content: stretch;
     gap: 6px;
-    padding: 0;
+    padding: 0 0 112px;
     margin: 8px auto 12px;
     max-width: 100%;
   }
-  #glovebox .tb-tools a {
+  #glovebox .tb-tools a,
+  #glovebox .tb-tools button {
     width: 100%;
     padding: 7px 4px;
     font-size: 13px;
@@ -390,7 +394,7 @@ layout: null
     <div class="glovebox-card">
       <span class="eyebrow">DASHBOARD LIGHT ON?</span>
       <h2>TRUEFIX AUTO TOOLBOX</h2>
-      <p>Built for our Colorado Springs community. Tap any tool on the chest or below to check warning lights, maintenance schedules, and more.</p>
+      <p>Built for our Colorado Springs community. Tap any tool on the chest or below to check warning lights, what's due on your car, open recalls, and more.</p>
       <div class="tb-stage-card">
         {% include toolbox-chest.html home=true %}
       </div>
