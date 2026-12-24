@@ -1,6 +1,6 @@
 {%- assign tb_home = include.home -%}
 {%- if tb_home -%}
-  {%- assign tb_code = "/toolbox.html" -%}
+  {%- assign tb_code = "/code-lookup.html" -%}
   {%- assign tb_warn = "/warning-lights.html" -%}
   {%- assign tb_sample = "/sample-inspection.html" -%}
   {%- assign tb_due = "/whats-due.html" -%}
@@ -18,7 +18,7 @@
 {%- endif -%}
 <nav aria-label="Toolbox tools">
   <ul class="tb-tools">
-    <li><a class="tb-soon" href="{{ tb_code }}">Code Lookup</a></li>
+    <li><a class="tb-live tb-tile" href="{{ tb_code }}"><span class="tb-tool-name">Code Lookup</span><span class="tb-tool-sub">Look up a code</span></a></li>
     <li><a class="tb-live tb-tile" href="{{ tb_warn }}"><span class="tb-tool-name">Warning Lights</span><span class="tb-tool-sub">What's this light?</span></a></li>
     <li><a class="tb-live tb-tile" href="{{ tb_sample }}"><span class="tb-tool-name">Sample Inspection</span><span class="tb-tool-sub">See a report</span></a></li>
     <li><button class="tb-soon" type="button">Fluid Check Guide</button></li>
