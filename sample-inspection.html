@@ -39,6 +39,7 @@ toolbox: true
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css?v=58">
 <link rel="stylesheet" href="css/sample-inspection.css?v=9">
+<link rel="stylesheet" href="css/toolbox-share.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Sample Digital Inspection","url":"https://truefixauto.co/sample-inspection.html","description":"Inside a TrueFix Auto digital inspection from Colorado Springs. Sample report with measurements, gauges, and Approve or Decline. Demo only.","isPartOf":{"@type":"WebSite","name":"TrueFix Auto","url":"https://truefixauto.co/"},"publisher":{"@id":"https://truefixauto.co/#business"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sample Digital Inspection","url":"https://truefixauto.co/sample-inspection.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript for filters and Approve or Decline demo buttons","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Interactive sample digital vehicle inspection from TrueFix Auto in Colorado Springs. Practice vehicle for this demo, not a customer car.","isPartOf":{"@type":"WebSite","name":"TrueFix Auto","url":"https://truefixauto.co/"},"publisher":{"@id":"https://truefixauto.co/#business"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"TrueFix Toolbox","item":"https://truefixauto.co/toolbox.html"},{"@type":"ListItem","position":3,"name":"Sample Digital Inspection","item":"https://truefixauto.co/sample-inspection.html"}]}</script>
@@ -55,6 +56,7 @@ toolbox: true
     <h1>Inside a TrueFix digital inspection</h1>
     <p>Every TrueFix oil change includes a complimentary 18-point digital inspection sent straight to your phone—real measurements, plain-English tech notes, and one-tap Approve or Decline before any work starts.</p>
     <p class="si-pill-tag">Where Integrity Drives</p>
+    {% include toolbox-share-bar.html %}
   </div>
 </header>
 
@@ -72,6 +74,7 @@ toolbox: true
         <div><dt>Inspected</dt><dd>Dec 24, 2026</dd></div>
       </dl>
       <p class="si-reason"><strong>Reason for visit:</strong> Full synthetic oil change + complimentary 18-point inspection and tire rotation; customer noticed a light squeak coming down Highway 24 and weak dash airflow.</p>
+      {% include toolbox-share-result.html %}
     </article>
 
     <div class="si-layout">
@@ -498,6 +501,7 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
 ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
 if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();</script>
+<script src="js/toolbox-share.js?v=1" defer></script>
 <script src="js/sample-inspection.js?v=6" defer></script>
 <script src="js/site.js?v=19" defer></script>
 </body>
