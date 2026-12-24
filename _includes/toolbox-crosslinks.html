@@ -1,0 +1,76 @@
+{%- assign tb_current = include.current | default: "" -%}
+{%- assign tb_tone = include.tone | default: "light" -%}
+<aside class="tb-next{% if tb_tone == 'dark' %} is-dark{% endif %}" aria-label="Related TrueFix Toolbox tools">
+  <div class="tb-next-wrap">
+    {%- if tb_current == "warning-lights" -%}
+    <p>Hearing or feeling something with the light? Check <a href="/is-it-safe-to-drive.html">Safe to Drive</a>. Want to know if it ties to an open safety recall? Run the <a href="/recall-checker.html">Recall Checker</a>.</p>
+    {%- elsif tb_current == "whats-due" -%}
+    <p>Need the shop interval chart? Open the <a href="/maintenance-schedule-colorado-springs.html">Maintenance Schedule</a>. Dashboard light already on? Decode it with <a href="/warning-lights.html">Warning Lights</a>.</p>
+    {%- elsif tb_current == "vin-validator" -%}
+    <p>VIN checks out? See open safety recalls with the <a href="/recall-checker.html">Recall Checker</a>, or check typical maintenance due at your mileage with <a href="/whats-due.html">What's Due</a>.</p>
+    {%- elsif tb_current == "recall-checker" -%}
+    <p>Need the VIN details behind this vehicle? Use the <a href="/vin-validator.html">VIN Validator</a>. While you are here, see what maintenance is due with <a href="/whats-due.html">What's Due</a>.</p>
+    {%- elsif tb_current == "safe-to-drive" -%}
+    <p>Dash light on with the symptom? Decode it with <a href="/warning-lights.html">Warning Lights</a>.</p>
+    {%- elsif tb_current == "maintenance-schedule" -%}
+    <p>Want this matched to your mileage or VIN? Open <a href="/whats-due.html">What's Due</a>.</p>
+    {%- endif -%}
+    <p class="tb-next-back"><a href="/toolbox.html">Back to TrueFix Toolbox</a></p>
+  </div>
+</aside>
+<style>
+.tb-next {
+  background: #F3EBDD;
+  padding: 18px 0 22px;
+  border-top: 1px solid #e0d4c0;
+}
+.tb-next-wrap {
+  width: min(880px, calc(100% - 32px));
+  margin: 0 auto;
+}
+.tb-next p {
+  margin: 0;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid #d9cdb6;
+  border-left: 5px solid #3F7A32;
+  border-radius: 10px;
+  color: #1A1A1A;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.tb-next a {
+  color: #2F5D26;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.tb-next a:hover,
+.tb-next a:focus-visible { color: #111; }
+.tb-next-back {
+  margin-top: 8px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  text-align: right;
+  font-size: 14px !important;
+}
+.tb-next-back a { font-weight: 600; }
+.tb-next.is-dark {
+  background: #12181f;
+  border-top: 1px solid rgba(96, 152, 72, 0.38);
+  border-bottom: 1px solid #2a2a2a;
+}
+.tb-next.is-dark p {
+  background: #0b0e13;
+  border-color: rgba(96, 152, 72, 0.38);
+  color: #F3EBDD;
+}
+.tb-next.is-dark a { color: #b7e3a4; }
+.tb-next.is-dark a:hover,
+.tb-next.is-dark a:focus-visible { color: #fff; }
+.tb-next :focus-visible { outline: 3px solid #609848; outline-offset: 3px; }
+@media print {
+  .tb-next { display: none !important; }
+}
+</style>
