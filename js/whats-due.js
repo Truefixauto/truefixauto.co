@@ -696,9 +696,10 @@
       spec: "Streaked blades hide ice, wildlife, and brake lights.", href: PAGES.wipers
     });
     addItem(items, {
-      id: "emissions", name: "Colorado emissions / pre-winter check", kind: "time", status: "time",
-      timeLabel: "Every 12 months", moved: false, priority: "routine",
-      spec: "A yearly check catches leaks, worn plugs, and a weak battery before winter.", href: PAGES.emissions
+      id: "winter", name: "Pre-winter & antifreeze / battery check", kind: "time", status: "time",
+      timeLabel: "Every 12 months, before freeze season", moved: false, priority: "safety",
+      spec: "Colorado Springs does not require annual gas emissions testing. Check freeze protection, battery cold-cranking amps, and heater/defrost readiness.",
+      href: PAGES.battery
     });
     var alignInt = state.chips.dust ? 10000 : 15000;
     var alignNext = nextMileage(miles, alignInt);
@@ -716,15 +717,42 @@
     }).length;
   }
 
+  function statusRank(status) {
+    if (status === "now") return 0;
+    if (status === "soon") return 1;
+    if (status === "time") return 2;
+    return 3;
+  }
+
+  function priorityRank(priority) {
+    if (priority === "safety") return 0;
+    if (priority === "repair") return 1;
+    return 2;
+  }
+
+  function sortItems(items) {
+    return items.slice().sort(function (a, b) {
+      var statusDiff = statusRank(a.status) - statusRank(b.status);
+      if (statusDiff) return statusDiff;
+      return priorityRank(a.priority) - priorityRank(b.priority);
+    });
+  }
+
   function visibleItems() {
-    return state.items.filter(function (item) {
+    return sortItems(state.items.filter(function (item) {
       if (state.view === "all") return true;
       if (state.view === "now") return item.status === "now";
       if (state.view === "soon") return item.status === "soon";
       if (state.view === "time") return item.status === "time";
       if (state.view === "ok") return item.status === "ok";
       return true;
-    });
+    }));
+  }
+
+  function setView(view) {
+    state.view = view;
+    views.forEach(function (btn) { btn.classList.toggle("is-on", btn.getAttribute("data-view") === view); });
+    renderPlan();
   }
 
   function pillLabel(status) {
@@ -856,6 +884,8 @@
     var soonN = state.items.filter(function (i) { return i.status === "soon" && !state.done[i.id]; }).length;
     document.getElementById("wd-n-now").textContent = String(nowN);
     document.getElementById("wd-n-soon").textContent = String(soonN);
+    document.getElementById("wd-tele-now").textContent = String(nowN);
+    document.getElementById("wd-tele-soon").textContent = String(soonN);
     countEl.textContent = remainingCount() + " remaining";
     var road = state.view === "road";
     rowsEl.hidden = road;
@@ -882,6 +912,9 @@
     if (vehicle.vin) href += "?vin=" + encodeURIComponent(vehicle.vin);
     else href += "?year=" + encodeURIComponent(vehicle.year);
     recallPill.href = href;
+    document.getElementById("wd-tele-recall").href = href;
+    document.getElementById("wd-tele-recalls").textContent = "—";
+    document.getElementById("wd-tele-recall").className = "wd-tele is-recall is-idle";
     renderPlan();
     loadRecalls(vehicle);
   }
@@ -911,17 +944,25 @@
         return rows;
       })
       .then(function (rows) {
+        var tele = document.getElementById("wd-tele-recall");
+        var teleCount = document.getElementById("wd-tele-recalls");
         if (!rows.length) {
           recallPill.className = "wd-recall-pill is-clear";
           recallPill.textContent = "0 open recalls";
+          tele.className = "wd-tele is-recall is-clear";
+          teleCount.textContent = "0";
           return;
         }
         recallPill.className = "wd-recall-pill is-open";
         recallPill.textContent = rows.length + " open recalls → View details";
+        tele.className = "wd-tele is-recall is-open";
+        teleCount.textContent = String(rows.length);
       })
       .catch(function () {
         recallPill.className = "wd-recall-pill is-idle";
         recallPill.textContent = "NHTSA recalls did not load → View details";
+        document.getElementById("wd-tele-recall").className = "wd-tele is-recall is-idle";
+        document.getElementById("wd-tele-recalls").textContent = "—";
       });
   }
 
@@ -1055,9 +1096,12 @@
   });
   views.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      state.view = btn.getAttribute("data-view");
-      views.forEach(function (other) { other.classList.toggle("is-on", other === btn); });
-      renderPlan();
+      setView(btn.getAttribute("data-view"));
+    });
+  });
+  document.querySelectorAll(".wd-tele[data-view]").forEach(function (card) {
+    card.addEventListener("click", function () {
+      setView(card.getAttribute("data-view"));
     });
   });
   copyBtn.addEventListener("click", copyList);

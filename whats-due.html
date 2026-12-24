@@ -37,7 +37,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css?v=58">
-<link rel="stylesheet" href="css/whats-due.css?v=3">
+<link rel="stylesheet" href="css/whats-due.css?v=4">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"What's Due Vehicle Maintenance Planner","url":"https://truefixauto.co/whats-due.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"See what maintenance may be due by year, make, and model or by VIN. Live NHTSA recalls, Colorado Springs driving chips, and a 30,000-mile roadmap. Free TrueFix Auto Toolbox tool.","isPartOf":{"@type":"WebSite","name":"TrueFix Auto","url":"https://truefixauto.co/"},"publisher":{"@id":"https://truefixauto.co/#business"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"TrueFix Toolbox","item":"https://truefixauto.co/toolbox.html"},{"@type":"ListItem","position":3,"name":"What's Due","item":"https://truefixauto.co/whats-due.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this the exact factory schedule for my VIN?","acceptedAnswer":{"@type":"Answer","text":"No. What's Due uses typical published factory intervals and OEM fluid notes for gas, diesel, and hybrid vehicles. TrueFix Auto verifies the exact factory schedule by VIN in the shop."}},{"@type":"Question","name":"Can I look up a vehicle that is not in the Make / Model list?","acceptedAnswer":{"@type":"Answer","text":"Yes. Switch to By VIN and enter the 17-character VIN. NHTSA decode covers gas, diesel, and hybrid vehicles. TrueFix Auto does not service full electric vehicles."}},{"@type":"Question","name":"Why do the Colorado driving chips change the list?","acceptedAnswer":{"@type":"Answer","text":"Mountain grades, short cold trips, towing, and dusty roads count as severe service. Those chips shorten the affected intervals and mark the items that moved up."}}]}</script>
@@ -135,6 +135,20 @@ layout: null
         </div>
       </div>
       <p class="wd-copy-note" id="wd-copy-note" hidden></p>
+      <div class="wd-telemetry" aria-label="TrueFix telemetry">
+        <button class="wd-tele is-now" type="button" data-view="now">
+          <span>Due Now</span>
+          <strong id="wd-tele-now">0</strong>
+        </button>
+        <button class="wd-tele is-soon" type="button" data-view="soon">
+          <span>Coming Up Soon</span>
+          <strong id="wd-tele-soon">0</strong>
+        </button>
+        <a class="wd-tele is-recall is-idle" id="wd-tele-recall" href="recall-checker.html">
+          <span>Safety Recalls</span>
+          <strong id="wd-tele-recalls">—</strong>
+        </a>
+      </div>
       <div class="wd-views" role="tablist" aria-label="List filters">
         <button class="wd-view is-on" type="button" data-view="all">All</button>
         <button class="wd-view" type="button" data-view="now">Due Now (<span id="wd-n-now">0</span>)</button>
@@ -182,7 +196,7 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
 ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
 if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();</script>
-<script src="js/whats-due.js?v=3" defer></script>
+<script src="js/whats-due.js?v=4" defer></script>
 <script src="js/site.js?v=19" defer></script>
 </body>
 </html>

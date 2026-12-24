@@ -188,6 +188,51 @@
 #tfa-due .wd-count { margin: 2px 0 0; color: #86efac; font-size: 13px; font-weight: 700; }
 #tfa-due .wd-utils { display: flex; gap: 6px; }
 #tfa-due .wd-copy-note { margin: 0 0 8px; color: #bbf7d0; font-size: 12px; }
+#tfa-due .wd-telemetry {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 8px;
+}
+#tfa-due .wd-tele {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  max-height: 60px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(78, 168, 50, 0.32);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.04), transparent 42%),
+    #161f18;
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: left;
+}
+#tfa-due .wd-tele span {
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+#tfa-due .wd-tele strong {
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-size: 28px;
+  line-height: 1;
+}
+#tfa-due .wd-tele.is-now { border-color: #f87171; box-shadow: inset 3px 0 0 #ef4444; }
+#tfa-due .wd-tele.is-now strong { color: #fecaca; }
+#tfa-due .wd-tele.is-soon { border-color: #fbbf24; box-shadow: inset 3px 0 0 #f59e0b; }
+#tfa-due .wd-tele.is-soon strong { color: #fde68a; }
+#tfa-due .wd-tele.is-recall.is-clear,
+#tfa-due .wd-tele.is-recall.is-idle { border-color: #22c55e; box-shadow: inset 3px 0 0 #22c55e; }
+#tfa-due .wd-tele.is-recall.is-clear strong,
+#tfa-due .wd-tele.is-recall.is-idle strong { color: #86efac; }
+#tfa-due .wd-tele.is-recall.is-open { border-color: #f87171; box-shadow: inset 3px 0 0 #ef4444; }
+#tfa-due .wd-tele.is-recall.is-open strong { color: #fecaca; }
 #tfa-due .wd-views { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
 #tfa-due .wd-view { font-size: 12px; }
 #tfa-due .wd-rows { border-top: 1px solid #243028; }
@@ -291,6 +336,8 @@
   }
 }
 @media (max-width: 959px) {
+  #tfa-due .wd-telemetry { grid-template-columns: 1fr; }
+  #tfa-due .wd-tele { max-height: none; }
   #tfa-due .wd-row { grid-template-columns: 1fr; }
   #tfa-due .wd-row-actions { flex-direction: row; justify-content: space-between; align-items: center; }
   #tfa-due .wd-below { padding-bottom: 110px; }
