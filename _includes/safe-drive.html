@@ -7,11 +7,11 @@
 {%- if page.toolbox or page.hide_safe_drive -%}
   {%- assign tfa_hide_drive = true -%}
 {%- endif -%}
-{%- assign tfa_toolbox_urls = "/toolbox.html|/toolbox|/toolbox/|/whats-due.html|/warning-lights.html|/is-it-safe-to-drive.html|/vin-validator.html|/recall-checker.html|/code-lookup.html|/sample-inspection.html" | split: "|" -%}
+{%- assign tfa_toolbox_urls = "/toolbox.html|/toolbox|/toolbox/|/whats-due.html|/warning-lights.html|/is-it-safe-to-drive.html|/vin-validator.html|/recall-checker.html|/code-lookup.html|/sample-inspection.html|/fluid-check-guide.html" | split: "|" -%}
 {%- if tfa_toolbox_urls contains page.url -%}
   {%- assign tfa_hide_drive = true -%}
 {%- endif -%}
-{%- assign tfa_toolbox_paths = "toolbox.html|whats-due.html|warning-lights.html|is-it-safe-to-drive.html|vin-validator.html|recall-checker.html|code-lookup.html|sample-inspection.html" | split: "|" -%}
+{%- assign tfa_toolbox_paths = "toolbox.html|whats-due.html|warning-lights.html|is-it-safe-to-drive.html|vin-validator.html|recall-checker.html|code-lookup.html|sample-inspection.html|fluid-check-guide.html" | split: "|" -%}
 {%- if tfa_toolbox_paths contains page.path -%}
   {%- assign tfa_hide_drive = true -%}
 {%- endif -%}
