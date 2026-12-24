@@ -37,10 +37,11 @@
   margin: 0;
   color: #fff;
   font-size: clamp(24px, 3vw, 32px);
-  line-height: 1;
+  line-height: 1.05;
   text-transform: none;
 }
-#tfa-due .wd-top p { margin: 4px 0 0; color: var(--wd-muted); font-size: 14px; }
+#tfa-due .wd-top .wd-kicker { margin: 0 0 4px; }
+#tfa-due .wd-top p { margin: 4px 0 0; color: var(--wd-muted); font-size: 14px; line-height: 1.4; max-width: 42rem; }
 #tfa-due .wd-top-row {
   display: flex;
   align-items: center;
@@ -92,6 +93,7 @@
   #tfa-due .wd-top-copy { flex: 1 1 auto; }
   #tfa-due .wd-lift { width: 148px; height: 74px; }
   #tfa-due .wd-top p { font-size: 13px; }
+  #tfa-due .wd-top-row { flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   #tfa-due .wd-lift-rig {

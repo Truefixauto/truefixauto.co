@@ -40,6 +40,7 @@ layout: null
 <link rel="preload" as="image" href="img/tools-green-768.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/tools-green.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=58">
+<link rel="stylesheet" href="css/copy-notes.css?v=1">
 <style>
 #tfa-safe .safe-tool { display: grid; gap: 18px; }
 #tfa-safe .safe-choices {
@@ -131,6 +132,8 @@ layout: null
 #tfa-safe .safe-actions .btns { margin-top: 14px; }
 #tfa-safe .safe-actions .btn { min-height: 48px; min-width: 140px; }
 #tfa-safe .safe-shop { margin: 12px 0 0; }
+#tfa-safe .tfa-copy-notes-wrap { display: none; }
+#tfa-safe:has(input[name="symptom"]:checked) .tfa-copy-notes-wrap { display: block; }
 #tfa-safe .safe-sr {
   position: absolute;
   width: 1px;
@@ -222,6 +225,10 @@ layout: null
           </div>
           <p class="safe-shop">Shop visit at {{ site.data.business.street }}, {{ site.data.business.city_line }}.</p>
         </div>
+        <div class="tfa-copy-notes-wrap">
+          <button class="tfa-copy-notes" type="button" id="tfa-copy-notes">Copy My Notes</button>
+          <p class="tfa-copy-notes-status" id="tfa-copy-notes-status" hidden></p>
+        </div>
         <p class="safe-sr" id="safe-status" aria-live="polite"></p>
       </div>
     </div>
@@ -278,6 +285,7 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
 ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
 if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();</script>
+<script src="js/copy-notes.js?v=1" defer></script>
 <script src="js/site.js?v=19" defer></script>
 </body>
 </html>
