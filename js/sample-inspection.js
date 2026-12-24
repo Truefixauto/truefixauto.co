@@ -3,12 +3,15 @@
   if (!root) return;
 
   var items = Array.prototype.slice.call(root.querySelectorAll("[data-status]"));
-  var pills = Array.prototype.slice.call(root.querySelectorAll("[data-filter]"));
+  var filters = Array.prototype.slice.call(root.querySelectorAll("[data-filter]"));
   var sections = Array.prototype.slice.call(root.querySelectorAll("[data-section]"));
   var empty = document.getElementById("si-empty");
   var totalEl = document.getElementById("si-total");
   var choicesEl = document.getElementById("si-choices-copy");
   var recs = Array.prototype.slice.call(root.querySelectorAll("[data-rec]"));
+  var barGood = root.querySelector("[data-bar='good']");
+  var barMonitor = root.querySelector("[data-bar='monitor']");
+  var barAttention = root.querySelector("[data-bar='attention']");
   var currentFilter = "all";
 
   function counts() {
@@ -22,14 +25,17 @@
 
   function paintCounts() {
     var tally = counts();
-    if (totalEl) {
-      totalEl.textContent = tally.all + " items inspected";
-    }
-    pills.forEach(function (pill) {
-      var key = pill.getAttribute("data-filter");
-      var countNode = pill.querySelector("[data-count]");
+    if (totalEl) totalEl.textContent = tally.all + " items inspected";
+    filters.forEach(function (btn) {
+      var key = btn.getAttribute("data-filter");
+      var countNode = btn.querySelector("[data-count]");
       if (countNode && tally[key] != null) countNode.textContent = String(tally[key]);
     });
+    if (tally.all) {
+      if (barGood) barGood.style.width = (tally.good / tally.all) * 100 + "%";
+      if (barMonitor) barMonitor.style.width = (tally.monitor / tally.all) * 100 + "%";
+      if (barAttention) barAttention.style.width = (tally.attention / tally.all) * 100 + "%";
+    }
     sections.forEach(function (section) {
       var sectionItems = Array.prototype.slice.call(section.querySelectorAll("[data-status]"));
       var good = 0;
@@ -41,18 +47,19 @@
         if (status === "monitor") monitor += 1;
         if (status === "attention") attention += 1;
       });
-      var tallyNode = section.querySelector("[data-tally]");
-      if (tallyNode) {
-        tallyNode.textContent = good + " good · " + monitor + " monitor · " + attention + " needs attention";
-      }
+      var goodNode = section.querySelector("[data-dot='good']");
+      var monitorNode = section.querySelector("[data-dot='monitor']");
+      var attentionNode = section.querySelector("[data-dot='attention']");
+      if (goodNode) goodNode.textContent = "• " + good;
+      if (monitorNode) monitorNode.textContent = "• " + monitor;
+      if (attentionNode) attentionNode.textContent = "• " + attention;
     });
   }
 
   function applyFilter(next) {
     currentFilter = next || "all";
-    pills.forEach(function (pill) {
-      var on = pill.getAttribute("data-filter") === currentFilter;
-      pill.setAttribute("aria-pressed", on ? "true" : "false");
+    filters.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-filter") === currentFilter ? "true" : "false");
     });
     var visible = 0;
     items.forEach(function (item) {
@@ -100,25 +107,17 @@
     choiceSummary();
   }
 
-  pills.forEach(function (pill) {
-    pill.addEventListener("click", function () {
-      applyFilter(pill.getAttribute("data-filter"));
+  filters.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      applyFilter(btn.getAttribute("data-filter"));
     });
   });
 
   recs.forEach(function (card) {
     var approve = card.querySelector("[data-choice-btn='approve']");
     var decline = card.querySelector("[data-choice-btn='decline']");
-    if (approve) {
-      approve.addEventListener("click", function () {
-        setChoice(card, "approve");
-      });
-    }
-    if (decline) {
-      decline.addEventListener("click", function () {
-        setChoice(card, "decline");
-      });
-    }
+    if (approve) approve.addEventListener("click", function () { setChoice(card, "approve"); });
+    if (decline) decline.addEventListener("click", function () { setChoice(card, "decline"); });
   });
 
   root.querySelectorAll("[data-jump]").forEach(function (link) {
@@ -130,7 +129,10 @@
       if (target.hidden || (target.closest("[data-section]") && target.closest("[data-section]").hidden)) {
         applyFilter("all");
       }
-      target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      target.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "start"
+      });
       if (typeof target.focus === "function") target.focus({ preventScroll: true });
     });
   });
