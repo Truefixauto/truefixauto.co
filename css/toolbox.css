@@ -30,8 +30,8 @@
 }
 .tb-glow-mph,
 .tb-glow-rpm {
-  width: 5.21%;
-  height: 6.94%;
+  width: 5.00%;
+  height: 8.89%;
   border-radius: 50%;
   opacity: 0.74;
   background: radial-gradient(circle at 50% 50%,
@@ -43,12 +43,12 @@
   animation: tb-pulse-gauge 2.8s ease-in-out infinite;
 }
 .tb-glow-mph {
-  left: 42.87%;
-  top: 15.21%;
+  left: 42.93%;
+  top: 16.04%;
 }
 .tb-glow-rpm {
-  left: 50.33%;
-  top: 15.63%;
+  left: 49.92%;
+  top: 16.04%;
 }
 .tb-glow-scan {
   left: 16.56%;
@@ -159,14 +159,14 @@ button.tb-hit {
   border: 2px solid rgba(74, 222, 128, 0.85);
   animation: tb-beacon-ring 2.4s ease-out infinite;
 }
-.tb-beacon-1 { left: 50.05%; top: 16.80%; }
+.tb-beacon-1 { left: 48.67%; top: 20.56%; }
 .tb-beacon-2 { left: 17.80%; top: 28.50%; }
 .tb-beacon-3 { left: 27.30%; top: 36.00%; }
 .tb-beacon-4 { left: 38.40%; top: 34.50%; }
 .tb-beacon-5 { left: 52.60%; top: 37.50%; }
 .tb-beacon-6 { left: 65.90%; top: 34.00%; }
 .tb-beacon-7 { left: 73.90%; top: 28.50%; }
-.tb-beacon-8 { left: 81.50%; top: 34.50%; }
+.tb-beacon-8 { left: 81.17%; top: 35.42%; }
 #tfa-toolbox .tb-hit:focus-visible,
 #glovebox .tb-hit:focus-visible {
   outline: none;
