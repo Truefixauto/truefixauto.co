@@ -1,0 +1,470 @@
+/* What's Due: TrueFix Toolbox maintenance planner. */
+#tfa-due {
+  --wd-green: #4ea832;
+  --wd-green-bright: #5ac93c;
+  --wd-green-dark: #2e6b1e;
+  --wd-ink: #111827;
+  --wd-muted: #4b5563;
+  --wd-line: #e5e7eb;
+  --wd-soft: #f5f7f5;
+  --wd-white: #ffffff;
+  background: var(--wd-soft);
+  color: var(--wd-ink);
+  overflow-x: hidden;
+}
+#tfa-due *,
+#tfa-due *::before,
+#tfa-due *::after { box-sizing: border-box; }
+#tfa-due [hidden] { display: none !important; }
+#tfa-due main { background: var(--wd-soft); }
+#tfa-due .wd-hero {
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(90, 201, 60, 0.2), transparent 46%),
+    linear-gradient(180deg, #121914 0%, #0e130f 100%);
+  border-bottom: 1px solid rgba(78, 168, 50, 0.32);
+  padding: 18px 0 24px;
+  color: #fff;
+  text-align: center;
+}
+#tfa-due .wd-hero-inner,
+#tfa-due .wd-wrap {
+  width: min(760px, calc(100% - 20px));
+  margin: 0 auto;
+}
+#tfa-due .wd-wrap-wide { width: min(980px, calc(100% - 20px)); }
+#tfa-due .wd-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+#tfa-due .wd-back,
+#tfa-due .wd-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+#tfa-due .wd-back {
+  border: 1px solid rgba(90, 201, 60, 0.45);
+  background: rgba(78, 168, 50, 0.18);
+  color: #b7e3a4;
+}
+#tfa-due .wd-back:hover { color: #fff; border-color: var(--wd-green-bright); }
+#tfa-due .wd-pill {
+  border: 1px solid rgba(125, 186, 92, 0.35);
+  background: rgba(14, 19, 15, 0.55);
+  color: #d9f5cc;
+}
+#tfa-due .wd-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.16);
+}
+#tfa-due .wd-hero h1 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: clamp(28px, 4.6vw, 44px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+#tfa-due .wd-sub {
+  margin: 0 auto 16px;
+  max-width: 40rem;
+  color: #cbd5e1;
+  font-size: 16px;
+  line-height: 1.4;
+}
+#tfa-due .wd-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+#tfa-due .wd-tab {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid rgba(90, 201, 60, 0.4);
+  border-radius: 999px;
+  background: #161f18;
+  color: #d9f5cc;
+  font-weight: 700;
+  cursor: pointer;
+}
+#tfa-due .wd-tab.is-on {
+  background: var(--wd-green);
+  border-color: var(--wd-green);
+  color: #fff;
+}
+#tfa-due .wd-panel {
+  padding: 14px;
+  background: #161f18;
+  border: 1px solid rgba(78, 168, 50, 0.32);
+  border-radius: 16px;
+  text-align: left;
+}
+#tfa-due .wd-grid {
+  display: grid;
+  gap: 10px;
+}
+#tfa-due .wd-panel label,
+#tfa-due .wd-vin-label {
+  display: block;
+  margin: 0 0 4px;
+  color: #e5e7eb;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+#tfa-due .wd-panel select,
+#tfa-due .wd-panel input {
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 10px;
+  border: 1px solid var(--wd-line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--wd-ink);
+  font: inherit;
+}
+#tfa-due .wd-vin-row {
+  display: grid;
+  gap: 8px;
+}
+#tfa-due .wd-vin-row input {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+#tfa-due .wd-vin-miles { margin-top: 10px; }
+#tfa-due .wd-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 12px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--wd-green);
+  color: #fff;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+#tfa-due .wd-go:hover { background: var(--wd-green-dark); }
+#tfa-due .wd-help,
+#tfa-due .wd-status {
+  margin: 10px 0 0;
+  color: #cbd5e1;
+  font-size: 14px;
+}
+#tfa-due .wd-status.is-error { color: #fecaca; }
+#tfa-due .wd-status.is-load { color: #bbf7d0; }
+#tfa-due .wd-section { padding: 28px 0; }
+#tfa-due .wd-work { background: #0e130f; color: #fff; }
+#tfa-due .wd-faq {
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(90, 201, 60, 0.16), transparent 46%),
+    #111713;
+  color: #fff;
+}
+#tfa-due .wd-cta { background: #f5f7f5; }
+#tfa-due .wd-notice,
+#tfa-due .wd-summary,
+#tfa-due .wd-cta-card {
+  padding: 18px;
+  border-radius: 16px;
+}
+#tfa-due .wd-notice {
+  background: #161f18;
+  border: 1px solid rgba(78, 168, 50, 0.32);
+  color: #fff;
+  text-align: center;
+}
+#tfa-due .wd-notice h2,
+#tfa-due .wd-summary h2,
+#tfa-due .wd-faq h2,
+#tfa-due .wd-cta h2,
+#tfa-due .wd-road h2,
+#tfa-due .wd-bucket h2,
+#tfa-due .wd-recalls h2 {
+  margin: 0 0 8px;
+  text-transform: none;
+}
+#tfa-due .wd-notice p { margin: 0 0 14px; color: #cbd5e1; }
+#tfa-due .wd-notice .btns,
+#tfa-due .wd-cta-card .btns { justify-content: center; }
+#tfa-due .wd-kicker {
+  margin: 0 0 4px;
+  color: #86efac;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+#tfa-due .wd-summary {
+  display: grid;
+  gap: 10px;
+  background: #161f18;
+  border: 1px solid rgba(78, 168, 50, 0.32);
+}
+#tfa-due .wd-summary h2 { color: #fff; font-size: clamp(22px, 3vw, 30px); }
+#tfa-due .wd-vehicle-meta { margin: 0; color: #cbd5e1; }
+#tfa-due .wd-count {
+  margin: 0;
+  color: #d9f5cc;
+  font-weight: 700;
+}
+#tfa-due .wd-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+#tfa-due .wd-chips-label {
+  flex: 1 0 100%;
+  margin: 0;
+  color: #86efac;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+#tfa-due .wd-chip {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid rgba(90, 201, 60, 0.4);
+  border-radius: 999px;
+  background: #161f18;
+  color: #e5e7eb;
+  font-weight: 700;
+  cursor: pointer;
+}
+#tfa-due .wd-chip[aria-pressed="true"] {
+  background: var(--wd-green);
+  border-color: var(--wd-green);
+  color: #fff;
+}
+#tfa-due .wd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+#tfa-due .wd-action,
+#tfa-due .wd-recall-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(90, 201, 60, 0.55);
+  background: rgba(78, 168, 50, 0.2);
+  color: #d9f5cc;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+#tfa-due .wd-copy-note { margin: 8px 0 0; color: #bbf7d0; font-size: 13px; }
+#tfa-due .wd-honest {
+  margin: 12px 0 0;
+  color: #cbd5e1;
+  font-size: 14px;
+}
+#tfa-due .wd-road,
+#tfa-due .wd-bucket,
+#tfa-due .wd-recalls { margin-top: 22px; }
+#tfa-due .wd-road h2,
+#tfa-due .wd-bucket h2,
+#tfa-due .wd-recalls h2 { color: #fff; font-size: clamp(22px, 3vw, 28px); }
+#tfa-due .wd-road-strip {
+  display: grid;
+  gap: 10px;
+}
+#tfa-due .wd-mile {
+  padding: 12px;
+  background: #161f18;
+  border: 1px solid rgba(78, 168, 50, 0.32);
+  border-radius: 14px;
+}
+#tfa-due .wd-mile strong {
+  display: block;
+  color: #86efac;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+#tfa-due .wd-mile span {
+  display: block;
+  margin-top: 4px;
+  color: #fff;
+  font-weight: 700;
+}
+#tfa-due .wd-mile ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: #cbd5e1;
+}
+#tfa-due .wd-list { display: grid; gap: 10px; }
+#tfa-due .wd-item {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  background: #161f18;
+  border: 1px solid rgba(78, 168, 50, 0.28);
+  border-radius: 14px;
+}
+#tfa-due .wd-item.is-done { opacity: 0.55; }
+#tfa-due .wd-item-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+#tfa-due .wd-item h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 18px;
+  text-transform: none;
+}
+#tfa-due .wd-badge,
+#tfa-due .wd-moved {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+#tfa-due .wd-badge.is-safety { background: #7f1d1d; color: #fecaca; }
+#tfa-due .wd-badge.is-repair { background: #78350f; color: #fde68a; }
+#tfa-due .wd-badge.is-routine { background: #14532d; color: #bbf7d0; }
+#tfa-due .wd-moved { background: #1e3a5f; color: #bfdbfe; }
+#tfa-due .wd-item p { margin: 0; color: #cbd5e1; }
+#tfa-due .wd-item a { color: #86efac; font-weight: 700; }
+#tfa-due .wd-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #e5e7eb;
+  font-weight: 700;
+  cursor: pointer;
+}
+#tfa-due .wd-check input { width: 18px; height: 18px; }
+#tfa-due .wd-empty { margin: 0; color: #94a3b8; }
+#tfa-due .wd-recall-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+#tfa-due .wd-recall-status { margin: 0 0 10px; color: #cbd5e1; }
+#tfa-due .wd-recall-card {
+  padding: 14px;
+  margin: 0 0 10px;
+  background: #161f18;
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  border-radius: 14px;
+}
+#tfa-due .wd-recall-card h3 {
+  margin: 0 0 6px;
+  color: #fff;
+  font-size: 16px;
+  text-transform: none;
+}
+#tfa-due .wd-recall-card p { margin: 0; color: #cbd5e1; }
+#tfa-due .wd-faq h2,
+#tfa-due .wd-cta h2 {
+  font-size: clamp(26px, 4vw, 34px);
+  text-align: center;
+}
+#tfa-due .wd-faq h2 { color: #fff; }
+#tfa-due .wd-cta h2 { color: var(--wd-ink); }
+#tfa-due .wd-faq-list { display: grid; gap: 10px; }
+#tfa-due .wd-faq details {
+  padding: 14px 16px;
+  background: #18211a;
+  border: 1px solid rgba(78, 168, 50, 0.32);
+  border-radius: 14px;
+}
+#tfa-due .wd-faq summary {
+  cursor: pointer;
+  color: #fff;
+  font-weight: 700;
+}
+#tfa-due .wd-faq details p { margin: 10px 0 0; color: #cbd5e1; }
+#tfa-due .wd-cta-card {
+  background: #fff;
+  border: 1px solid var(--wd-line);
+  text-align: center;
+}
+#tfa-due .wd-cta-card p { margin: 0; color: var(--wd-muted); }
+#tfa-due .wd-cta .btn-book,
+#tfa-due .wd-work .btn-book,
+#tfa-due .wd-notice .btn-book {
+  background: var(--wd-green);
+  border-color: var(--wd-green);
+}
+#tfa-due .wd-cta .btn-book:hover,
+#tfa-due .wd-work .btn-book:hover,
+#tfa-due .wd-notice .btn-book:hover {
+  background: var(--wd-green-dark);
+  border-color: var(--wd-green-dark);
+}
+@media (min-width: 760px) {
+  #tfa-due .wd-grid { grid-template-columns: 1fr 1fr; }
+  #tfa-due .wd-vin-row { grid-template-columns: 1fr auto; align-items: end; }
+  #tfa-due .wd-vin-row .wd-go { width: auto; margin-top: 0; }
+  #tfa-due .wd-summary { grid-template-columns: 1fr auto; align-items: end; }
+  #tfa-due .wd-road-strip { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 430px) {
+  #tfa-due .wd-hero { padding: 10px 0 18px; }
+  #tfa-due .wd-hero-inner,
+  #tfa-due .wd-wrap,
+  #tfa-due .wd-wrap-wide { width: calc(100% - 16px); }
+  #tfa-due .wd-hero h1 { font-size: 26px; }
+  #tfa-due .wd-sub { font-size: 14px; }
+  #tfa-due .wd-section:last-of-type { padding-bottom: 120px; }
+}
+@media print {
+  #tfa-due .nav,
+  #tfa-due .callbar,
+  #tfa-due .wd-hero,
+  #tfa-due .wd-faq,
+  #tfa-due .wd-cta,
+  #tfa-due .wd-actions,
+  #tfa-due .wd-chips,
+  #tfa-holiday,
+  #tfa-holiday-hours,
+  #tfa-due footer { display: none !important; }
+  #tfa-due,
+  #tfa-due main,
+  #tfa-due .wd-work { background: #fff; color: #111; }
+  #tfa-due .wd-item,
+  #tfa-due .wd-summary,
+  #tfa-due .wd-mile,
+  #tfa-due .wd-recall-card { background: #fff; border-color: #ccc; color: #111; }
+  #tfa-due .wd-item h3,
+  #tfa-due .wd-summary h2,
+  #tfa-due .wd-bucket h2 { color: #111; }
+}
