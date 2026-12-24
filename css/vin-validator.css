@@ -1,4 +1,4 @@
-/* VIN Validator: dark TrueFix Toolbox workspace with a 2-column desktop split. */
+/* VIN Validator: centered TrueFix Toolbox tool with live VIN tiles. */
 #tfa-vin {
   --vv-green: #4ea832;
   --vv-green-bright: #5ac93c;
@@ -8,8 +8,6 @@
   --vv-line: #e5e7eb;
   --vv-soft: #f5f7f5;
   --vv-white: #ffffff;
-  --vv-dark: #0e130f;
-  --vv-dark-2: #121914;
   background: var(--vv-soft);
   color: var(--vv-ink);
   overflow-x: hidden;
@@ -24,73 +22,45 @@
     radial-gradient(120% 80% at 50% 0%, rgba(90, 201, 60, 0.2), transparent 46%),
     linear-gradient(180deg, #121914 0%, #0e130f 100%);
   border-bottom: 1px solid rgba(78, 168, 50, 0.32);
-  padding: 14px 0 22px;
+  padding: 18px 0 24px;
   color: #fff;
+  text-align: center;
 }
 #tfa-vin .vv-hero-inner,
 #tfa-vin .vv-wrap {
-  width: min(1180px, calc(100% - 20px));
+  width: min(760px, calc(100% - 20px));
   margin: 0 auto;
 }
-#tfa-vin .vv-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 10px;
-}
-#tfa-vin .vv-back,
-#tfa-vin .vv-pill {
+#tfa-vin .vv-back {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin: 0;
+  margin: 0 0 12px;
   padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  text-decoration: none;
-}
-#tfa-vin .vv-back {
   border: 1px solid rgba(90, 201, 60, 0.45);
+  border-radius: 999px;
   background: rgba(78, 168, 50, 0.18);
   color: #b7e3a4;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
 }
 #tfa-vin .vv-back:hover { color: #fff; border-color: var(--vv-green-bright); }
-#tfa-vin .vv-pill {
-  border: 1px solid rgba(90, 201, 60, 0.35);
-  background: rgba(14, 19, 15, 0.55);
-  color: #d9f5cc;
-}
-#tfa-vin .vv-live-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--vv-green-bright);
-  box-shadow: 0 0 0 4px rgba(90, 201, 60, 0.16);
-}
 #tfa-vin .vv-hero h1 {
   margin: 0 0 8px;
   color: #fff;
-  font-size: clamp(28px, 4.6vw, 48px);
+  font-size: clamp(28px, 4.6vw, 44px);
   line-height: 0.98;
   letter-spacing: -0.02em;
   text-transform: none;
 }
 #tfa-vin .vv-sub {
-  max-width: 46rem;
   margin: 0 0 16px;
   color: #cbd5e1;
   font-size: 16px;
-  line-height: 1.45;
+  line-height: 1.4;
 }
-#tfa-vin .vv-workspace {
-  display: grid;
-  gap: 14px;
-}
-#tfa-vin .vv-col { min-width: 0; }
 #tfa-vin .vv-plate {
-  padding: 12px 12px 10px;
+  padding: 12px;
   border: 2px solid #8b939e;
   border-radius: 10px;
   background:
@@ -100,14 +70,7 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.75),
     inset 0 -2px 4px rgba(55, 65, 81, 0.28),
     0 10px 24px rgba(0, 0, 0, 0.32);
-}
-#tfa-vin .vv-plate-kicker {
-  margin: 0 0 6px;
-  color: #374151;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  text-align: left;
 }
 #tfa-vin .vv-plate input {
   display: block;
@@ -127,12 +90,13 @@
 }
 #tfa-vin .vv-plate input::placeholder {
   color: #6b7280;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   font-weight: 600;
+  text-transform: none;
 }
 #tfa-vin .vv-plate-actions,
-#tfa-vin .vv-shop .btns,
-#tfa-vin .vv-cta-card .btns {
+#tfa-vin .vv-cta-card .btns,
+#tfa-vin .vv-handoff {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -144,8 +108,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
-  padding: 0 14px;
+  min-height: 36px;
+  padding: 0 12px;
   border-radius: 999px;
   font-size: 13px;
   font-weight: 700;
@@ -173,8 +137,7 @@
   border-radius: 16px;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
 }
-#tfa-vin .vv-tiles,
-#tfa-vin .vv-groups {
+#tfa-vin .vv-tiles {
   display: grid;
   grid-template-columns: repeat(17, minmax(0, 1fr));
   gap: 3px;
@@ -190,9 +153,10 @@
   background: #1c261f;
   color: #94a3b8;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: clamp(9px, 1.7vw, 16px);
+  font-size: clamp(10px, 2.2vw, 18px);
   font-weight: 700;
   line-height: 1;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
 }
 #tfa-vin .vv-tile.is-on { color: #fff; border-color: transparent; }
 #tfa-vin .vv-tile.is-wmi.is-on { background: var(--vv-green); }
@@ -211,33 +175,15 @@
   color: #fecaca;
   border-color: #f87171;
 }
-#tfa-vin .vv-groups {
-  margin-top: 6px;
-  color: #d1d5db;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-#tfa-vin .vv-groups span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#tfa-vin .vv-short { display: none; }
-#tfa-vin .vv-g-wmi { grid-column: 1 / 4; }
-#tfa-vin .vv-g-desc { grid-column: 4 / 9; }
-#tfa-vin .vv-g-check { grid-column: 9 / 10; }
-#tfa-vin .vv-g-year { grid-column: 10 / 11; }
-#tfa-vin .vv-g-plant { grid-column: 11 / 12; }
-#tfa-vin .vv-g-serial { grid-column: 12 / 18; }
+#tfa-vin .vv-results { margin-top: 12px; }
 #tfa-vin .vv-verdict,
-#tfa-vin .vv-specs,
-#tfa-vin .vv-shop {
-  margin-top: 12px;
-  padding: 14px;
+#tfa-vin .vv-specs {
+  padding: 12px 14px;
   background: #161f18;
   border: 1px solid rgba(78, 168, 50, 0.32);
   border-radius: 16px;
   text-align: left;
 }
-#tfa-vin .vv-col-right .vv-specs { margin-top: 0; }
 #tfa-vin .vv-verdict.is-ok {
   background: linear-gradient(180deg, #14532d 0%, #161f18 70%);
   border-color: #22c55e;
@@ -250,8 +196,7 @@
   background: linear-gradient(180deg, #78350f 0%, #161f18 70%);
   border-color: #fbbf24;
 }
-#tfa-vin .vv-verdict-kicker,
-#tfa-vin .vv-panel-kicker {
+#tfa-vin .vv-verdict-kicker {
   margin: 0 0 4px;
   color: #86efac;
   font-size: 12px;
@@ -262,19 +207,15 @@
 #tfa-vin .vv-verdict.is-bad .vv-verdict-kicker { color: #fecaca; }
 #tfa-vin .vv-verdict.is-warn .vv-verdict-kicker { color: #fde68a; }
 #tfa-vin .vv-verdict h2,
-#tfa-vin .vv-specs h2,
-#tfa-vin .vv-shop h2 {
-  margin: 0 0 6px;
+#tfa-vin .vv-specs-name {
+  margin: 0;
   color: #fff;
   font-size: clamp(20px, 3vw, 26px);
-  line-height: 1.1;
+  line-height: 1.15;
   text-transform: none;
 }
-#tfa-vin .vv-verdict p,
-#tfa-vin .vv-specs p,
-#tfa-vin .vv-shop p { margin: 0; color: #cbd5e1; }
-#tfa-vin .vv-verdict-note { margin-top: 8px !important; color: #fde68a !important; }
-#tfa-vin .vv-math { margin-top: 12px; }
+#tfa-vin .vv-verdict-note { margin: 8px 0 0; color: #fde68a; }
+#tfa-vin .vv-math { margin-top: 10px; }
 #tfa-vin .vv-math summary {
   cursor: pointer;
   color: #bbf7d0;
@@ -294,7 +235,36 @@
   color: #e5e7eb;
 }
 #tfa-vin .vv-math-sum { margin: 10px 0 0; color: #d9f5cc; font-weight: 700; }
-#tfa-vin .vv-specs-name { margin: 0 0 12px !important; color: #fff !important; font-weight: 700; }
+#tfa-vin .vv-handoff { margin-top: 10px; }
+#tfa-vin .vv-go,
+#tfa-vin .vv-recall {
+  flex: 1 1 220px;
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+#tfa-vin .vv-go {
+  border: 0;
+  background: var(--vv-green);
+  color: #fff;
+  cursor: pointer;
+}
+#tfa-vin .vv-go:hover { background: var(--vv-green-dark); }
+#tfa-vin .vv-recall {
+  border: 1px solid rgba(90, 201, 60, 0.55);
+  background: rgba(78, 168, 50, 0.2);
+  color: #d9f5cc;
+}
+#tfa-vin .vv-recall:hover { color: #fff; border-color: var(--vv-green-bright); }
+#tfa-vin .vv-status { margin: 10px 0 0; font-size: 14px; }
+#tfa-vin .vv-status.is-error { color: #fecaca; }
+#tfa-vin .vv-status.is-load { color: #bbf7d0; }
+#tfa-vin .vv-specs { margin-top: 10px; }
+#tfa-vin .vv-specs-name { margin: 0 0 10px; }
 #tfa-vin .vv-spec-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -314,62 +284,9 @@
   text-transform: uppercase;
 }
 #tfa-vin .vv-spec strong { color: #fff; font-size: 14px; overflow-wrap: anywhere; }
-#tfa-vin .vv-go {
-  width: 100%;
-  min-height: 48px;
-  margin-top: 12px;
-  padding: 0 18px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--vv-green);
-  color: #fff;
-  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-}
-#tfa-vin .vv-go:hover { background: var(--vv-green-dark); }
-#tfa-vin .vv-go:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-#tfa-vin .vv-recall {
-  width: 100%;
-  margin-top: 12px;
-  min-height: 48px;
-  border: 1px solid rgba(90, 201, 60, 0.55);
-  background: rgba(78, 168, 50, 0.2);
-  color: #d9f5cc;
-  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
-  font-size: 18px;
-  letter-spacing: 0.03em;
-}
-#tfa-vin .vv-recall:hover { color: #fff; border-color: var(--vv-green-bright); }
-#tfa-vin .vv-recall.is-disabled {
-  opacity: 0.45;
-  pointer-events: none;
-}
-#tfa-vin .vv-status { margin: 12px 0 0; font-size: 14px; }
-#tfa-vin .vv-status.is-error { color: #fecaca; }
-#tfa-vin .vv-status.is-load { color: #bbf7d0; }
-#tfa-vin .vv-shop .btn-book,
-#tfa-vin .vv-cta .btn-book {
-  background: var(--vv-green);
-  border-color: var(--vv-green);
-}
-#tfa-vin .vv-shop .btn-book:hover,
-#tfa-vin .vv-cta .btn-book:hover {
-  background: var(--vv-green-dark);
-  border-color: var(--vv-green-dark);
-}
-#tfa-vin .vv-shop .btn-call {
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.45);
-}
 #tfa-vin .vv-section { padding: 28px 0; }
 #tfa-vin .vv-find { background: #f5f7f5; }
-#tfa-vin .vv-guide {
+#tfa-vin .vv-faq {
   background:
     radial-gradient(120% 80% at 50% 0%, rgba(90, 201, 60, 0.16), transparent 46%),
     #111713;
@@ -377,103 +294,72 @@
 }
 #tfa-vin .vv-cta { background: #f5f7f5; }
 #tfa-vin .vv-find h2,
-#tfa-vin .vv-guide h2,
-#tfa-vin .vv-cta h2,
-#tfa-vin .vv-faq h2 {
-  margin: 0 0 10px;
+#tfa-vin .vv-faq h2,
+#tfa-vin .vv-cta h2 {
+  margin: 0 0 14px;
   font-size: clamp(26px, 4vw, 34px);
+  text-align: center;
   text-transform: none;
 }
 #tfa-vin .vv-find h2,
 #tfa-vin .vv-cta h2 { color: var(--vv-ink); }
-#tfa-vin .vv-guide h2,
 #tfa-vin .vv-faq h2 { color: #fff; }
-#tfa-vin .vv-lead {
-  max-width: 44rem;
-  margin: 0 0 18px;
-  color: var(--vv-muted);
-  font-size: 16px;
-  line-height: 1.45;
-}
-#tfa-vin .vv-guide .vv-lead { color: #cbd5e1; }
-#tfa-vin .vv-find-grid {
-  display: grid;
-  gap: 16px;
-}
 #tfa-vin .vv-diagram {
-  margin: 0;
+  margin: 0 0 12px;
   overflow: hidden;
   border: 1px solid #d1d5db;
   border-radius: 16px;
   background: #101612;
 }
 #tfa-vin .vv-diagram svg { display: block; width: 100%; height: auto; }
-#tfa-vin .vv-find-list {
+#tfa-vin .vv-chips {
   display: grid;
-  gap: 10px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-#tfa-vin .vv-find-list li {
-  display: grid;
-  grid-template-columns: 36px 1fr;
+#tfa-vin .vv-chips li {
+  display: flex;
+  align-items: center;
   gap: 10px;
-  padding: 12px;
+  padding: 10px 12px;
   background: #fff;
   border: 1px solid var(--vv-line);
-  border-radius: 14px;
+  border-radius: 999px;
+  color: var(--vv-ink);
+  font-size: 14px;
+  font-weight: 700;
 }
-#tfa-vin .vv-find-list span {
+#tfa-vin .vv-chips span {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: var(--vv-green);
   color: #fff;
-  font-weight: 800;
+  font-size: 13px;
+  flex: none;
 }
-#tfa-vin .vv-find-list h3 {
-  margin: 0 0 4px;
-  color: var(--vv-ink);
-  font-size: 18px;
-  text-transform: none;
-}
-#tfa-vin .vv-find-list p { margin: 0; color: var(--vv-muted); font-size: 14px; line-height: 1.4; }
-#tfa-vin .vv-guide-grid {
-  display: grid;
-  gap: 12px;
-}
-#tfa-vin .vv-guide-card,
 #tfa-vin .vv-cta-card {
   padding: 18px;
   background: #fff;
   border: 1px solid var(--vv-line);
   border-radius: 16px;
+  text-align: center;
 }
-#tfa-vin .vv-guide-card {
-  background: #18211a;
-  border-color: rgba(78, 168, 50, 0.32);
+#tfa-vin .vv-cta-card p { margin: 0; color: var(--vv-muted); }
+#tfa-vin .vv-cta-card .btns { justify-content: center; margin: 16px 0 0; }
+#tfa-vin .vv-cta .btn-book {
+  background: var(--vv-green);
+  border-color: var(--vv-green);
 }
-#tfa-vin .vv-guide-num {
-  margin: 0 0 8px;
-  color: var(--vv-green-bright);
-  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
-  font-size: 22px;
-  font-weight: 800;
+#tfa-vin .vv-cta .btn-book:hover {
+  background: var(--vv-green-dark);
+  border-color: var(--vv-green-dark);
 }
-#tfa-vin .vv-guide-card h3 {
-  margin: 0 0 6px;
-  color: #fff;
-  font-size: 20px;
-  text-transform: none;
-}
-#tfa-vin .vv-guide-card p,
-#tfa-vin .vv-cta-card p { margin: 0; color: #cbd5e1; font-size: 15px; line-height: 1.45; }
-#tfa-vin .vv-cta-card p { color: var(--vv-muted); }
-#tfa-vin .vv-faq { margin-top: 28px; }
 #tfa-vin .vv-faq-list { display: grid; gap: 10px; }
 #tfa-vin .vv-faq details {
   padding: 14px 16px;
@@ -487,33 +373,25 @@
   font-weight: 700;
 }
 #tfa-vin .vv-faq details p { margin: 10px 0 0; color: #cbd5e1; }
-#tfa-vin .vv-cta-card .btns { margin: 16px 0 0; }
-@media (min-width: 960px) {
-  #tfa-vin .vv-workspace {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    align-items: start;
-    gap: 18px;
-  }
-  #tfa-vin .vv-find-grid { grid-template-columns: 1.15fr 0.85fr; align-items: center; }
-  #tfa-vin .vv-guide-grid { grid-template-columns: repeat(3, 1fr); }
+@media (min-width: 760px) {
+  #tfa-vin .vv-chips { grid-template-columns: repeat(3, 1fr); }
+  #tfa-vin .vv-chips li { border-radius: 14px; }
   #tfa-vin .vv-spec-grid { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 430px) {
-  #tfa-vin .vv-hero { padding: 8px 0 16px; }
+  #tfa-vin .vv-hero { padding: 10px 0 18px; }
   #tfa-vin .vv-hero-inner,
   #tfa-vin .vv-wrap { width: calc(100% - 16px); }
-  #tfa-vin .vv-pills { margin-bottom: 6px; }
-  #tfa-vin .vv-hero h1 { font-size: 26px; margin-bottom: 8px; }
-  #tfa-vin .vv-sub { display: none; }
+  #tfa-vin .vv-hero h1 { font-size: 26px; }
+  #tfa-vin .vv-sub { font-size: 14px; margin-bottom: 12px; }
   #tfa-vin .vv-plate { padding: 8px; }
   #tfa-vin .vv-plate input { font-size: 16px; letter-spacing: 0.04em; min-height: 44px; }
-  #tfa-vin .vv-tiles,
-  #tfa-vin .vv-groups { gap: 2px; }
+  #tfa-vin .vv-tiles { gap: 2px; }
   #tfa-vin .vv-decode { padding: 8px 6px 6px; }
   #tfa-vin .vv-tile { border-radius: 4px; font-size: 10px; }
-  #tfa-vin .vv-groups { font-size: 8px; letter-spacing: 0.02em; }
-  #tfa-vin .vv-long { display: none; }
-  #tfa-vin .vv-short { display: inline; }
   #tfa-vin .vv-section { padding: 20px 0; }
   #tfa-vin .vv-section:last-of-type { padding-bottom: 120px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #tfa-vin .vv-tile { transition: none; }
 }
