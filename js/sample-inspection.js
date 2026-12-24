@@ -112,13 +112,13 @@
     if (resetBtn) resetBtn.hidden = decided === 0;
     if (!choicesEl) return;
     if (!decided) {
-      choicesEl.textContent = "Nothing decided yet. Demo only — nothing is sent. In the shop, we never turn a wrench without your OK.";
+      choicesEl.textContent = "No picks yet. This practice report stays on your screen. At TrueFix, we only start approved work.";
       return;
     }
     var parts = [];
     if (approved.length) parts.push("Approved: " + approved.join(", "));
     if (declined.length) parts.push("Declined: " + declined.join(", "));
-    choicesEl.textContent = parts.join(". ") + ". Demo only — nothing is sent. In the shop, we never turn a wrench without your OK.";
+    choicesEl.textContent = parts.join(". ") + ". This practice report stays on your screen. At TrueFix, we only start approved work.";
   }
 
   function setChoice(card, next) {

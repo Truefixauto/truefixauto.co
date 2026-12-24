@@ -38,11 +38,11 @@ toolbox: true
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css?v=58">
-<link rel="stylesheet" href="css/sample-inspection.css?v=7">
+<link rel="stylesheet" href="css/sample-inspection.css?v=8">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Sample Digital Inspection","url":"https://truefixauto.co/sample-inspection.html","description":"Inside a TrueFix Auto digital inspection from Colorado Springs. Sample report with measurements, gauges, and Approve or Decline. Demo only.","isPartOf":{"@type":"WebSite","name":"TrueFix Auto","url":"https://truefixauto.co/"},"publisher":{"@id":"https://truefixauto.co/#business"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sample Digital Inspection","url":"https://truefixauto.co/sample-inspection.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript for filters and Approve or Decline demo buttons","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Interactive sample digital vehicle inspection from TrueFix Auto in Colorado Springs. Illustrative vehicle, not a real customer.","isPartOf":{"@type":"WebSite","name":"TrueFix Auto","url":"https://truefixauto.co/"},"publisher":{"@id":"https://truefixauto.co/#business"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sample Digital Inspection","url":"https://truefixauto.co/sample-inspection.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript for filters and Approve or Decline demo buttons","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Interactive sample digital vehicle inspection from TrueFix Auto in Colorado Springs. Practice vehicle for this demo, not a customer car.","isPartOf":{"@type":"WebSite","name":"TrueFix Auto","url":"https://truefixauto.co/"},"publisher":{"@id":"https://truefixauto.co/#business"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"TrueFix Toolbox","item":"https://truefixauto.co/toolbox.html"},{"@type":"ListItem","position":3,"name":"Sample Digital Inspection","item":"https://truefixauto.co/sample-inspection.html"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this a real customer's report?","acceptedAnswer":{"@type":"Answer","text":"No. This is a sample built to show how a real TrueFix Tekmetric report works. The vehicle, plate, VIN, readings, and notes are illustrative."}},{"@type":"Question","name":"Does every visit include a digital inspection?","acceptedAnswer":{"@type":"Answer","text":"Every oil change includes a complimentary 18-point digital inspection. A standalone inspection is a paid service. A DVI is a visual inspection only. A paid diagnostic is a separate service."}},{"@type":"Question","name":"What do the colors mean?","acceptedAnswer":{"@type":"Answer","text":"Green means Good. Amber means Monitor. Red means Needs attention."}},{"@type":"Question","name":"Will you pressure me on yellow or red items?","acceptedAnswer":{"@type":"Answer","text":"Never. Declining is one tap and never changes how we treat you."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I get a digital inspection at TrueFix?","acceptedAnswer":{"@type":"Answer","text":"Every full synthetic oil change comes with a complimentary 18-point digital inspection. Need a standalone check before a road trip or used-car purchase? We offer paid standalone inspections too."}},{"@type":"Question","name":"How is a digital inspection different from a diagnostic?","acceptedAnswer":{"@type":"Answer","text":"A digital inspection is a visual check of wear items, fluids, and safety parts. Tracking down a check-engine light, electrical fault, or drivability issue is a separate paid diagnostic service."}},{"@type":"Question","name":"How do the red, amber, and green ratings work?","acceptedAnswer":{"@type":"Answer","text":"Green passes today, amber is something to keep an eye on over coming visits, and red flags wear or safety items we recommend addressing soon."}},{"@type":"Question","name":"What happens if I skip a recommended repair?","acceptedAnswer":{"@type":"Answer","text":"Nothing changes. Tap Decline on anything you want to hold off on, and we will only perform the work you approve—never a hard sell."}}]}</script>
 </head>
 <body id="tfa-sample">
 <a class="skip" href="#content">Skip to content</a>
@@ -60,11 +60,11 @@ toolbox: true
 
 <section class="si-stage">
   <div class="si-wrap">
-    <p class="si-report-bar">Sample digital report · Illustrative vehicle, not a real customer</p>
+    <p class="si-report-bar">TrueFix sample report · Practice vehicle for this demo, not a customer car</p>
     <article class="si-ticket">
       <p class="si-ro">RO 24819</p>
-      <h2 class="si-vehicle-title">2020 Subaru Outback 2.5i AWD</h2>
-      <p class="si-spec">2.5L 4-cylinder · CVT · 62,380 mi · Plate CO · ••• 8K4 · Sample VIN 4S4BTACC•••••4920</p>
+      <h2 class="si-vehicle-title">2022 Mazda CX-5 2.5 S AWD</h2>
+      <p class="si-spec">2.5L 4-cylinder · 6-speed automatic · AWD · 48,420 mi · Plate CO · ••• 8K4 · Sample VIN JM3KFBCM•••••4920</p>
       <dl class="si-meta">
         <div><dt>Shop</dt><dd>TrueFix Auto — Colorado Springs</dd></div>
         <div><dt>Advisor</dt><dd>Cowboy</dd></div>
@@ -91,13 +91,13 @@ toolbox: true
           <button class="si-all" type="button" data-filter="all" aria-pressed="true">All <span data-count>27</span></button>
         </section>
         <section class="si-panel si-decisions" aria-live="polite">
-          <h2>Your decisions</h2>
+          <h2>Your approve and decline picks</h2>
           <div class="si-decision-counts">
             <span class="is-approved"><strong id="si-approved-count">0</strong>Approved</span>
             <span class="is-declined"><strong id="si-declined-count">0</strong>Declined</span>
             <span><strong id="si-open-count">3</strong>Open</span>
           </div>
-          <p id="si-choices-copy">Nothing decided yet. Demo only — nothing is sent. In the shop, we never turn a wrench without your OK.</p>
+          <p id="si-choices-copy">No picks yet. This practice report stays on your screen. At TrueFix, we only start approved work.</p>
           <button class="si-reset" type="button" id="si-reset" hidden>Reset choices</button>
         </section>
         <section class="si-panel">
@@ -112,17 +112,17 @@ toolbox: true
 
       <div class="si-main">
         <section aria-labelledby="si-recs-heading">
-          <h2 id="si-recs-heading">What Your Advisor Would Ask You About</h2>
-          <p class="si-advisor-lead">Tap Approve or Decline on each. This is a demo, nothing is sent.</p>
+          <h2 id="si-recs-heading">Recommendations for your call</h2>
+          <p class="si-advisor-lead">Use Approve or Decline to try the same choice you would make on a real TrueFix report. Nothing is sent from this page.</p>
           <div class="si-recs">
             <article class="si-card is-attention" data-rec="Replace front brake pads" data-choice="">
               <span class="si-badge is-attention">Needs attention</span>
               <p class="si-card-state" data-choice-state hidden></p>
               <h3>Replace front brake pads</h3>
               <p class="si-finding">Measured 3 mm inner / 4 mm outer. The light squeak on Highway 24 matches a wear tab starting to kiss the rotor.</p>
-              <p class="si-why"><strong>Why it matters:</strong> Front Range grades and winter stops eat pad faster than a flat commute. At 3 mm the next stretch of I-25 or Highway 24 can turn a pad job into pads plus rotors.</p>
-              <p><a class="si-jump" href="#item-front-brake-pads" data-jump="item-front-brake-pads">See inspection item →</a></p>
-              <p class="si-estimate">Written estimate sent by your advisor</p>
+              <p class="si-why"><strong>Why TrueFix flags this:</strong> Front Range grades and winter stops eat pad faster than a flat commute. At 3 mm the next stretch of I-25 or Highway 24 can turn a pad job into pads plus rotors.</p>
+              <p><a class="si-jump" href="#item-front-brake-pads" data-jump="item-front-brake-pads">View the checklist finding →</a></p>
+              <p class="si-estimate">Your TrueFix advisor prices this after you review the finding</p>
               <div class="si-choice-btns">
                 <button class="si-approve" type="button" data-choice-btn="approve" aria-pressed="false">Approve</button>
                 <button class="si-decline" type="button" data-choice-btn="decline" aria-pressed="false">Decline</button>
@@ -133,9 +133,9 @@ toolbox: true
               <p class="si-card-state" data-choice-state hidden></p>
               <h3>Replace cabin air filter</h3>
               <p class="si-finding">Filter media packed with Front Range dust and pine needles. Dash airflow is weak on high blower.</p>
-              <p class="si-why"><strong>Why it matters:</strong> Colorado Springs dust and pollen ride in through the cowl. A packed cabin filter makes the heater and A/C feel weak, and grit keeps moving through the vents you breathe.</p>
-              <p><a class="si-jump" href="#item-cabin-air-filter" data-jump="item-cabin-air-filter">See inspection item →</a></p>
-              <p class="si-estimate">Written estimate sent by your advisor</p>
+              <p class="si-why"><strong>Why TrueFix flags this:</strong> Colorado Springs dust and pollen ride in through the cowl. A packed cabin filter makes the heater and A/C feel weak, and grit keeps moving through the vents you breathe.</p>
+              <p><a class="si-jump" href="#item-cabin-air-filter" data-jump="item-cabin-air-filter">View the checklist finding →</a></p>
+              <p class="si-estimate">Your TrueFix advisor prices this after you review the finding</p>
               <div class="si-choice-btns">
                 <button class="si-approve" type="button" data-choice-btn="approve" aria-pressed="false">Approve</button>
                 <button class="si-decline" type="button" data-choice-btn="decline" aria-pressed="false">Decline</button>
@@ -146,9 +146,9 @@ toolbox: true
               <p class="si-card-state" data-choice-state hidden></p>
               <h3>Replace battery — or re-test before the next cold snap</h3>
               <p class="si-finding">Load test: 395 CCA measured / 550 CCA rated. Resting 12.3 V.</p>
-              <p class="si-why"><strong>Why it matters:</strong> Cold Colorado Springs mornings pull hard on a battery already down to about 72% of rated cranking amps. It starts today. A 10-degree morning can leave you clicking in the driveway.</p>
-              <p><a class="si-jump" href="#item-battery-test" data-jump="item-battery-test">See inspection item →</a></p>
-              <p class="si-estimate">Written estimate sent by your advisor</p>
+              <p class="si-why"><strong>Why TrueFix flags this:</strong> Cold Colorado Springs mornings pull hard on a battery already down to about 72% of rated cranking amps. It starts today. A 10-degree morning can leave you clicking in the driveway.</p>
+              <p><a class="si-jump" href="#item-battery-test" data-jump="item-battery-test">View the checklist finding →</a></p>
+              <p class="si-estimate">Your TrueFix advisor prices this after you review the finding</p>
               <div class="si-choice-btns">
                 <button class="si-approve" type="button" data-choice-btn="approve" aria-pressed="false">Approve</button>
                 <button class="si-decline" type="button" data-choice-btn="decline" aria-pressed="false">Decline</button>
@@ -177,13 +177,13 @@ toolbox: true
                 <span class="si-badge is-good">Good</span>
                 <h4>Engine oil and filter</h4>
                 <p class="si-measure">Full synthetic service completed · level at the full mark</p>
-                <p class="si-note"><strong>Tech note:</strong> Drained the 2.5L, fitted a new filter, and filled 0W-20 full synthetic. Next reminder set for 67,380 miles or six months.</p>
+                <p class="si-note"><strong>Tech note:</strong> Drained the 2.5L, fitted a new filter, and filled 0W-20 full synthetic. Next reminder set for 53,420 miles or six months.</p>
               </article>
               <article class="si-item" id="item-coolant" data-status="good" data-category="under-hood" tabindex="-1">
                 <span class="si-badge is-good">Good</span>
                 <h4>Coolant level and freeze protection</h4>
                 <p class="si-measure">Reservoir at the full line · winter mix holding</p>
-                <p class="si-note"><strong>Tech note:</strong> Super coolant looks clean. Overnight lows here can sit well below freezing, and this mix still has the margin we want.</p>
+                <p class="si-note"><strong>Tech note:</strong> Coolant looks clean. Overnight lows here can sit well below freezing, and this mix still has the margin we want.</p>
               </article>
               <article class="si-item" id="item-belt" data-status="good" data-category="under-hood" tabindex="-1">
                 <span class="si-badge is-good">Good</span>
@@ -247,7 +247,7 @@ toolbox: true
                 <span class="si-badge is-good">Good</span>
                 <h4>Alignment check</h4>
                 <p class="si-measure">Steering wheel centered · no pull noted</p>
-                <p class="si-note"><strong>Tech note:</strong> The Outback tracked straight on the lot. No pull reported on Highway 24 today.</p>
+                <p class="si-note"><strong>Tech note:</strong> The CX-5 tracked straight on the lot. No pull reported on Highway 24 today.</p>
               </article>
               <article class="si-item" id="item-spare" data-status="good" data-category="driveline" tabindex="-1">
                 <span class="si-badge is-good">Good</span>
@@ -327,7 +327,7 @@ toolbox: true
                 <span class="si-badge is-good">Good</span>
                 <h4>Parking brake</h4>
                 <p class="si-measure">Holds on the lift</p>
-                <p class="si-note"><strong>Tech note:</strong> Cable travel is normal. Holds the Outback on the rack.</p>
+                <p class="si-note"><strong>Tech note:</strong> Cable travel is normal. Holds the CX-5 on the rack.</p>
               </article>
             </div>
           </section>
@@ -367,9 +367,9 @@ toolbox: true
             <div class="si-grid">
               <article class="si-item" id="item-cvt" data-status="monitor" data-category="fluids" tabindex="-1">
                 <span class="si-badge is-monitor">Monitor</span>
-                <h4>CVT fluid</h4>
-                <p class="si-measure">No leaks · 62,380 miles on the current fill</p>
-                <p class="si-note"><strong>Tech note:</strong> Shifts smoothly today. Subaru CVT fluid is a scheduled service as miles climb, especially with mountain grades.</p>
+                <h4>Transmission fluid</h4>
+                <p class="si-measure">No leaks · 48,420 miles on the current fill</p>
+                <p class="si-note"><strong>Tech note:</strong> Shifts smoothly today. The 6-speed automatic fluid is a scheduled service as miles climb, especially with mountain grades.</p>
               </article>
               <article class="si-item" id="item-diffs" data-status="good" data-category="fluids" tabindex="-1">
                 <span class="si-badge is-good">Good</span>
@@ -381,7 +381,7 @@ toolbox: true
                 <span class="si-badge is-good">Good</span>
                 <h4>Power steering</h4>
                 <p class="si-measure">Electric assist · no fluid to service</p>
-                <p class="si-note"><strong>Tech note:</strong> This Outback uses electric power steering. Assist is even lock to lock.</p>
+                <p class="si-note"><strong>Tech note:</strong> This CX-5 uses electric power steering. Assist is even lock to lock.</p>
               </article>
             </div>
           </section>
@@ -405,7 +405,7 @@ toolbox: true
                 <span class="si-badge is-good">Good</span>
                 <h4>Fluid leaks</h4>
                 <p class="si-measure">None found</p>
-                <p class="si-note"><strong>Tech note:</strong> Oil pan, valve covers, and CVT case are dry after the lift inspection.</p>
+                <p class="si-note"><strong>Tech note:</strong> Oil pan, valve covers, and transmission case are dry after the lift inspection.</p>
               </article>
               <article class="si-item" id="item-underbody" data-status="good" data-category="under-vehicle" tabindex="-1">
                 <span class="si-badge is-good">Good</span>
@@ -415,7 +415,7 @@ toolbox: true
               </article>
             </div>
           </section>
-          <p class="si-disclaimer">Illustrative sample. Readings, notes, plate, and VIN are a composite written to show a TrueFix Auto digital inspection.</p>
+          <p class="si-disclaimer">Practice sample only. The readings, notes, plate, and VIN are written to show how a TrueFix Auto digital inspection looks on your phone.</p>
         </section>
       </div>
     </div>
@@ -424,48 +424,53 @@ toolbox: true
 
 <section class="si-after">
   <div class="si-wrap">
-    <h2>Three Steps, No Surprises</h2>
+    <h2>How TrueFix runs every visit</h2>
     <div class="si-steps">
       <article class="si-step">
         <p class="si-step-num">01</p>
-        <h3>We inspect and document</h3>
-        <p>Every oil change includes a complimentary 18-point digital inspection, and standalone inspections are available anytime.</p>
+        <h3>Digital Vehicle Inspection (DVI)</h3>
+        <p>The DVI reaches your phone before the quote.</p>
       </article>
       <article class="si-step">
         <p class="si-step-num">02</p>
-        <h3>You get a link, not a lecture</h3>
-        <p>Real measurements, clear notes, and color-coded status straight to your phone.</p>
+        <h3>Clear quote</h3>
+        <p>We send you a clear quote with the price for each repair.</p>
       </article>
       <article class="si-step">
         <p class="si-step-num">03</p>
-        <h3>You approve or decline each item</h3>
-        <p>One tap, zero pressure. We only do the work you approve, backed by our 24-month / 24,000-mile warranty.</p>
+        <h3>Discuss Options</h3>
+        <p>Nothing gets fixed without your okay.</p>
+      </article>
+      <article class="si-step">
+        <p class="si-step-num">04</p>
+        <h3>Repair Vehicle</h3>
+        <p>Qualifying repairs are backed by our warranty.</p>
       </article>
     </div>
 
-    <h2 style="margin-top:28px">About This Sample</h2>
+    <h2 style="margin-top:28px">Common questions about our digital reports</h2>
     <div class="si-faq">
       <article>
-        <h3>Is this a real customer's report?</h3>
-        <p>No. This sample is built to show how a real TrueFix Tekmetric report works. The vehicle, plate, VIN, readings, and notes are illustrative.</p>
+        <h3>How do I get a digital inspection at TrueFix?</h3>
+        <p>Every full synthetic oil change comes with a complimentary 18-point digital inspection. Need a standalone check before a road trip or used-car purchase? We offer paid standalone inspections too.</p>
       </article>
       <article>
-        <h3>Does every visit include a digital inspection?</h3>
-        <p>Every oil change includes a complimentary 18-point digital inspection. A standalone inspection is a paid service, and a DVI is a visual inspection only — a paid diagnostic is a separate service.</p>
+        <h3>How is a digital inspection different from a diagnostic?</h3>
+        <p>A digital inspection is a visual check of wear items, fluids, and safety parts. Tracking down a check-engine light, electrical fault, or drivability issue is a separate paid diagnostic service.</p>
       </article>
       <article>
-        <h3>What do the colors mean?</h3>
-        <p>Green means Good. Amber means Monitor. Red means Needs attention.</p>
+        <h3>How do the red, amber, and green ratings work?</h3>
+        <p>Green passes today, amber is something to keep an eye on over coming visits, and red flags wear or safety items we recommend addressing soon.</p>
       </article>
       <article>
-        <h3>Will you pressure me on yellow or red items?</h3>
-        <p>Never. Declining is one tap and never changes how we treat you.</p>
+        <h3>What happens if I skip a recommended repair?</h3>
+        <p>Nothing changes. Tap Decline on anything you want to hold off on, and we will only perform the work you approve—never a hard sell.</p>
       </article>
     </div>
     <p class="si-links">See what maintenance is coming up on <a href="/whats-due.html">What's Due on My Car?</a>, or open the <a href="/toolbox.html">TrueFix Toolbox</a>.</p>
 
     <div class="si-close">
-      <h2>Get Your Own Digital Inspection at Your Next Visit</h2>
+      <h2>See your own car's report on your next visit</h2>
       <p>Every oil change includes a complimentary 18-point digital inspection. Where Integrity Drives.</p>
       <div class="btns">
         <a class="btn btn-book" href="https://booking.tekmetric.com/?shop=3cb3215a-6490-4fc7-a79a-b58e09e67d48" onclick="if (typeof onShowBooking==='function'){event.preventDefault();onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')}">Schedule Service</a>
@@ -493,7 +498,7 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
 ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
 if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();</script>
-<script src="js/sample-inspection.js?v=5" defer></script>
+<script src="js/sample-inspection.js?v=6" defer></script>
 <script src="js/site.js?v=19" defer></script>
 </body>
 </html>

@@ -494,8 +494,11 @@ html:has(#tfa-sample) { scroll-behavior: smooth; background: #07090d; }
     top: calc(var(--nav-h, 73px) + 12px);
   }
   #tfa-sample .si-grid { grid-template-columns: 1fr 1fr; }
-  #tfa-sample .si-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #tfa-sample .si-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   #tfa-sample .si-faq { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 700px) and (max-width: 959px) {
+  #tfa-sample .si-steps { grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
