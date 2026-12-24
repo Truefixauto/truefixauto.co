@@ -20,6 +20,7 @@
     <img src="{{ include.prefix }}img/logo-transparent-v2.png?v=6" width="204" height="112" alt="{% if include.lang == 'es' %}TrueFix Auto en Colorado Springs{% else %}TrueFix Auto in Colorado Springs{% endif %}"{% unless include.eager_logo %} loading="lazy" decoding="async"{% endunless %}>
     <p>{% if include.lang == "es" %}Taller familiar de propiedad de un veterano &middot; Donde la integridad conduce{% else %}Veteran-owned family auto repair &middot; Where Integrity Drives{% endif %}</p>
     <p><a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a></p>
+    <p class="tfa-foot-estimate"><a class="btn btn-book" href="https://booking.tekmetric.com/?shop=3cb3215a-6490-4fc7-a79a-b58e09e67d48" onclick="if (typeof onShowBooking==='function'){event.preventDefault();onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')}">{% if include.lang == "es" %}Pedir un estimado{% else %}Get an Estimate{% endif %}</a></p>
     <p><a href="{{ include.prefix }}espanol.html" style="text-decoration:underline">Se habla español.</a></p>
     <p><span class="tfa-elev" tabindex="0" data-tip="{% if include.lang == 'es' %}6,035 pies de elevación. Aire delgado, reparaciones honestas.{% else %}6,035 ft elevation. Thin air, honest repairs.{% endif %}">{{ site.data.business.street }}</span>, {{ site.data.business.city_line }}</p>
     <p>{% if include.lang == "es" %}Lunes a sábado, 9:00 AM a 5:00 PM. Domingo cerrado.{% else %}{{ site.data.business.hours }}{% endif %}</p>
@@ -205,6 +206,8 @@
 }
 .footer > .tfa-10mm { position: absolute; top: 10px; right: 12px; z-index: 4; }
 .footer .wrap { box-sizing: border-box; padding-right: 52px; }
+.footer .tfa-foot-estimate { width: 100%; margin: 2px 0 0; }
+.footer .tfa-foot-estimate .btn { display: inline-flex; align-items: center; justify-content: center; }
 .footer { padding-bottom: 84px; }
 .footer p.footer-legal {
   flex: 1 0 100%;
