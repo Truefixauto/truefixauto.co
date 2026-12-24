@@ -884,3 +884,29 @@ tfaReady(function () {
     });
   });
 })();
+
+(function () {
+  function prefix() {
+    var path = window.location.pathname || "";
+    if (/\/(blog|vehicles|diesel|en|es)\//.test(path)) return "../";
+    return "";
+  }
+  function loadExperience() {
+    var root = prefix();
+    if (!document.querySelector('link[data-tfa-progress-css]')) {
+      var css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = root + "css/page-progress.css?v=2";
+      css.setAttribute("data-tfa-progress-css", "1");
+      document.head.appendChild(css);
+    }
+    if (document.querySelector('script[data-tfa-progress-js]')) return;
+    var script = document.createElement("script");
+    script.src = root + "js/page-progress.js?v=2";
+    script.defer = true;
+    script.setAttribute("data-tfa-progress-js", "1");
+    document.body.appendChild(script);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loadExperience);
+  else loadExperience();
+})();

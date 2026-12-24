@@ -9,6 +9,14 @@
       css: ["css/code-lookup.css?v=2"],
       js: ["js/code-lookup-data.js?v=1", "js/code-lookup.js?v=5"]
     },
+    lights: {
+      id: "lights",
+      path: "warning-lights.html",
+      bodyId: "tfa-lights",
+      css: ["css/warning-lights.css?v=1", "css/copy-notes.css?v=1"],
+      js: ["js/copy-notes.js?v=2"],
+      modules: ["js/warning-lights.js?v=3"]
+    },
     vin: {
       id: "vin",
       path: "vin-validator.html",
@@ -16,19 +24,52 @@
       css: ["css/vin-validator.css?v=6", "css/copy-notes.css?v=1"],
       js: ["js/vin-validator.js?v=5", "js/copy-notes.js?v=2"]
     },
+    sample: {
+      id: "sample",
+      path: "sample-inspection.html",
+      bodyId: "tfa-sample",
+      css: ["css/sample-inspection.css?v=10"],
+      js: ["js/sample-inspection.js?v=7"]
+    },
+    fluids: {
+      id: "fluids",
+      path: "fluid-check-guide.html",
+      bodyId: "tfa-fluids",
+      css: ["css/fluid-check-guide.css?v=6"],
+      js: ["js/fluid-check-guide.js?v=7"]
+    },
+    due: {
+      id: "due",
+      path: "whats-due.html",
+      bodyId: "tfa-due",
+      css: ["css/whats-due.css?v=16"],
+      js: ["js/toolbox-vehicle.js?v=1", "js/whats-due.js?v=8"]
+    },
     recall: {
       id: "recall",
       path: "recall-checker.html",
       bodyId: "tfa-recall",
       css: ["css/recall-checker.css?v=3", "css/copy-notes.css?v=1"],
       js: ["js/recall-checker.js?v=2", "js/copy-notes.js?v=2"]
+    },
+    safe: {
+      id: "safe",
+      path: "is-it-safe-to-drive.html",
+      bodyId: "tfa-safe",
+      css: ["css/safe-drive.css?v=7"],
+      js: ["js/safe-drive-data.js?v=3", "js/safe-drive.js?v=8"]
     }
   };
 
   var PATH_TO_ID = {
     "code-lookup.html": "code",
+    "warning-lights.html": "lights",
     "vin-validator.html": "vin",
-    "recall-checker.html": "recall"
+    "sample-inspection.html": "sample",
+    "fluid-check-guide.html": "fluids",
+    "whats-due.html": "due",
+    "recall-checker.html": "recall",
+    "is-it-safe-to-drive.html": "safe"
   };
 
   var workspace = document.getElementById("tb-workspace");
@@ -42,6 +83,7 @@
   var cssLoaded = {};
   var active = "";
   var opening = false;
+  var moduleNonce = 0;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var saveData = navigator.connection && navigator.connection.saveData;
 
@@ -78,7 +120,7 @@
     }).catch(function () {});
     var id = toolFromHref(href);
     if (id && TOOLS[id]) {
-      TOOLS[id].css.concat(TOOLS[id].js).forEach(function (src) {
+      TOOLS[id].css.concat(TOOLS[id].js || []).concat(TOOLS[id].modules || []).forEach(function (src) {
         var link = document.createElement("link");
         link.rel = "prefetch";
         link.href = src;
@@ -103,11 +145,12 @@
     return cssLoaded[href];
   }
 
-  function loadScript(src) {
+  function loadScript(src, asModule) {
     return new Promise(function (resolve, reject) {
       var script = document.createElement("script");
       script.src = src;
       script.async = false;
+      if (asModule) script.type = "module";
       script.onload = function () {
         script.remove();
         resolve();
@@ -173,7 +216,14 @@
     if (hero) hero.hidden = true;
   }
 
+  function disposeActive() {
+    if (typeof window.__tfaLightsDispose === "function") {
+      try { window.__tfaLightsDispose(); } catch (err) {}
+    }
+  }
+
   function hideWorkspace() {
+    disposeActive();
     document.body.classList.remove("tb-docked");
     workspace.hidden = true;
     host.innerHTML = "";
@@ -191,6 +241,7 @@
     var tool = TOOLS[id];
     if (!tool) return Promise.reject(new Error("tool"));
     opening = true;
+    disposeActive();
     host.classList.add("is-loading");
     return fetchHtml(tool.path).then(function (html) {
       return Promise.all(tool.css.map(loadCss)).then(function () { return html; });
@@ -200,15 +251,24 @@
       host.setAttribute("data-tool", id);
       if (search) host.setAttribute("data-tool-search", search);
       else host.removeAttribute("data-tool-search");
+      showWorkspace();
       var chain = Promise.resolve();
-      tool.js.forEach(function (src) {
-        chain = chain.then(function () { return loadScript(src); });
+      (tool.js || []).forEach(function (src) {
+        chain = chain.then(function () { return loadScript(src, false); });
+      });
+      (tool.modules || []).forEach(function (src) {
+        chain = chain.then(function () {
+          moduleNonce += 1;
+          var join = src.indexOf("?") === -1 ? "?" : "&";
+          return loadScript(src + join + "dock=" + moduleNonce, true);
+        });
       });
       return chain;
     }).then(function () {
       active = id;
       setActiveRail(id);
       showWorkspace();
+      window.dispatchEvent(new Event("resize"));
       host.classList.remove("is-loading");
       host.classList.remove("is-enter");
       if (!reduce) {
@@ -222,6 +282,9 @@
       requestAnimationFrame(function () {
         window.scrollTo(0, 0);
         if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
+        if (window.TFAExperience && typeof window.TFAExperience.refresh === "function") {
+          window.TFAExperience.refresh();
+        }
       });
     }).catch(function () {
       opening = false;

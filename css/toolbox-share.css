@@ -1,3 +1,19 @@
+.tb-back {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 12px;
+  padding: 6px 12px;
+  border: 1px solid rgba(90, 201, 60, 0.45);
+  border-radius: 999px;
+  background: rgba(78, 168, 50, 0.18);
+  color: #b7e3a4;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+.tb-back:hover,
+.tb-back:focus-visible { color: #fff; border-color: #7dba5c; }
 .tfa-share-row {
   display: flex;
   flex-wrap: wrap;

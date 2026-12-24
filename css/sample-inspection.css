@@ -141,7 +141,9 @@ html:has(#tfa-sample) { scroll-behavior: smooth; background: #07090d; }
   text-transform: uppercase;
 }
 #tfa-sample .si-meta dd { margin: 1px 0 0; font-weight: 700; color: var(--si-ink); }
-#tfa-sample .si-layout { display: grid; gap: 16px; }
+#tfa-sample .si-layout { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+#tfa-sample .si-main,
+#tfa-sample .si-rail { min-width: 0; max-width: 100%; }
 #tfa-sample .si-rail { display: grid; gap: 12px; }
 #tfa-sample .si-panel,
 #tfa-sample .si-card,
