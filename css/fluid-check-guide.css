@@ -90,76 +90,96 @@ html:has(#tfa-fluids) { background: #0b0e13; }
 #tfa-fluids .fc-stage {
   position: relative;
   width: 100%;
-  height: 420px;
+  aspect-ratio: 4 / 3;
+  height: auto;
   background: #10161c;
-  touch-action: pan-y;
+  overflow: hidden;
 }
-#tfa-fluids #fc-canvas {
+#tfa-fluids .fc-bay-photo,
+#tfa-fluids .fc-bay-photo img {
   display: block;
   width: 100%;
   height: 100%;
-  touch-action: pan-y;
-  cursor: grab;
+  object-fit: cover;
 }
-#tfa-fluids #fc-canvas:active { cursor: grabbing; }
-#tfa-fluids .fc-stage:not(.is-ready)::after {
-  content: "Loading the engine bay";
+#tfa-fluids .fc-pins {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-#tfa-fluids .fc-hitlayer {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
   z-index: 2;
-  pointer-events: none;
 }
-#tfa-fluids .fc-hit {
+#tfa-fluids .fc-pin {
   position: absolute;
-  transform: translate(-50%, -50%);
   width: 44px;
   height: 44px;
   padding: 0;
   margin: 0;
   border: 0;
-  border-radius: 50%;
   background: transparent;
-  pointer-events: none;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
 }
-#tfa-fluids .fc-hit:focus-visible { outline: 3px solid #609848; outline-offset: 1px; }
-#tfa-fluids .fc-labels {
+#tfa-fluids .fc-pin-dot {
   position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
+  left: 50%;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #F5B800;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 4px rgba(245, 184, 0, 0.35), 0 0 14px rgba(245, 184, 0, 0.85);
+  transform: translate(-50%, -50%);
+  animation: fc-pulse 1.8s ease-out infinite;
 }
-#tfa-fluids .fc-label {
+#tfa-fluids .fc-pin.is-on .fc-pin-dot {
+  width: 18px;
+  height: 18px;
+  box-shadow: 0 0 0 5px rgba(245, 184, 0, 0.55), 0 0 18px rgba(245, 184, 0, 1);
+}
+#tfa-fluids .fc-pin-label {
   position: absolute;
-  transform: translate(-50%, calc(-100% - 10px));
-  max-width: 132px;
   padding: 3px 8px;
   border-radius: 999px;
-  background: rgba(11, 14, 19, 0.88);
-  border: 1px solid rgba(245, 184, 0, 0.45);
+  background: rgba(11, 14, 19, 0.9);
+  border: 1px solid rgba(245, 184, 0, 0.55);
   color: #fff;
   font-size: 11px;
   line-height: 1.2;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  pointer-events: none;
 }
-#tfa-fluids .fc-label.is-on {
-  border-color: #F5B800;
+#tfa-fluids .fc-pin.is-on .fc-pin-label {
   background: #1a1608;
+  border-color: #F5B800;
   color: #F5B800;
+}
+#tfa-fluids .fc-pin[data-side="below"] .fc-pin-label {
+  left: 50%;
+  top: calc(50% + 14px);
+  transform: translateX(-50%);
+}
+#tfa-fluids .fc-pin[data-side="above"] .fc-pin-label {
+  left: 50%;
+  bottom: calc(50% + 14px);
+  transform: translateX(-50%);
+}
+#tfa-fluids .fc-pin[data-side="left"] .fc-pin-label {
+  right: calc(50% + 14px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+#tfa-fluids .fc-pin[data-side="right"] .fc-pin-label {
+  left: calc(50% + 14px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+@keyframes fc-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(245, 184, 0, 0.7), 0 0 12px rgba(245, 184, 0, 0.8); }
+  70% { box-shadow: 0 0 0 10px rgba(245, 184, 0, 0), 0 0 12px rgba(245, 184, 0, 0.8); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 184, 0, 0), 0 0 12px rgba(245, 184, 0, 0.8); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #tfa-fluids .fc-pin-dot { animation: none; }
 }
 #tfa-fluids .fc-tip {
   position: absolute;
@@ -409,13 +429,11 @@ html:has(#tfa-fluids) { background: #0b0e13; }
   border: 0;
 }
 @media (max-width: 979px) {
-  #tfa-fluids .fc-stage { height: 360px; }
   #tfa-fluids .fc-band { padding-bottom: 88px; }
-  #tfa-fluids .fc-label { font-size: 10px; max-width: 108px; }
+  #tfa-fluids .fc-pin-label { font-size: 10px; padding: 2px 6px; }
   #tfa-fluids .fc-swatches { grid-template-columns: 1fr; }
 }
 @media (min-width: 980px) {
   #tfa-fluids .fc-layout { grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.8fr); align-items: start; }
   #tfa-fluids .fc-side { position: sticky; top: 88px; }
-  #tfa-fluids .fc-stage { height: 460px; }
 }
