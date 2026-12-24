@@ -303,6 +303,16 @@ html:has(#tfa-safe) { background: #07090d; }
   text-transform: none;
   letter-spacing: 0.04em;
 }
+#tfa-safe .sd-take {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #132016;
+  border: 1px solid rgba(74, 222, 128, 0.45);
+}
+#tfa-safe .sd-take p { margin: 0; }
+#tfa-safe .sd-take .sd-kicker { margin-bottom: 6px; }
+#tfa-safe .sd-take-video { margin-top: 10px; }
 #tfa-safe .sd-note {
   margin: 14px 0 0;
   padding: 12px;
@@ -311,6 +321,18 @@ html:has(#tfa-safe) { background: #07090d; }
   border: 1px solid var(--sd-line);
 }
 #tfa-safe .sd-note p { margin: 0; }
+#tfa-safe .sd-questions { margin-top: 12px; }
+#tfa-safe .sd-questions-lead {
+  margin: 4px 0 8px !important;
+  color: var(--sd-muted);
+  font-size: 14px;
+}
+#tfa-safe .sd-questions ol {
+  margin: 0;
+  padding-left: 18px;
+}
+#tfa-safe .sd-questions li { margin: 0 0 4px; }
+#tfa-safe .sd-note-copy { margin-top: 12px; }
 #tfa-safe .sd-actions {
   display: flex;
   flex-wrap: wrap;

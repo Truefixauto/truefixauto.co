@@ -48,6 +48,53 @@ window.TFA_SAFE_DRIVE = {
       blurb: "Usually safe for normal local driving right now. Don't let it get worse."
     }
   },
+
+  questions: {
+    brakes: [
+      "What did you measure on the pads and rotors?",
+      "Is the pedal firm, and did you check for leaks?",
+      "What happens if I wait?"
+    ],
+    engine: [
+      "Did you confirm the misfire or noise with a test, not just a code?",
+      "What failed first: spark, fuel, air, or compression?",
+      "Is it safe to drive until the repair?"
+    ],
+    cooling: [
+      "Did you pressure-test the cooling system?",
+      "Are the fan, thermostat, and water pump actually working?",
+      "Can I drive it, or does it need a tow?"
+    ],
+    suspension: [
+      "Which part is loose, and did you check it on a lift?",
+      "Is it safe at highway speed?",
+      "Will this wear the tires if I wait?"
+    ],
+    electrical: [
+      "Did you test the battery and the charging system separately?",
+      "Are the cables and belt in good shape?",
+      "Will it leave me stranded if I wait?"
+    ],
+    exhaust: [
+      "Where is the leak or converter problem?",
+      "Are fumes getting into the cabin?",
+      "Did you scan for a misfire that could be cooking the converter?"
+    ],
+    fluids: [
+      "What fluid is it, and where is it coming from?",
+      "How fast is it leaking?",
+      "Is it safe to drive, or should it be towed?"
+    ]
+  },
+  flagSystems: {
+    flash: "engine",
+    pedal: "brakes",
+    temp: "cooling",
+    smoke: "fluids",
+    steer: "suspension",
+    pour: "fluids"
+  },
+  flagTake: "If a red flag is on, stop treating this like a maybe. Get the car safe, then let a shop prove the cause before anyone talks parts.",
   overrideCopy: "How the car feels always beats a single symptom — stop safely and call for a tow.",
   scenarios: [
     {
@@ -61,6 +108,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Worn-through brake pads", "Scored rotors", "A stuck caliper", "A stone caught in the dust shield"],
       check: "Park on level ground, set the parking brake, and look through the wheel spokes. If the pad looks paper-thin or you see shiny metal, leave the car parked.",
       shop: "A free brake inspection checks pads, rotors, calipers, and fluid. You see photos before any quote.",
+      system: "brakes",
+      take: "If it grinds on every stop, park it. Metal on metal can eat the rotor and stretch your stopping distance before you feel it in the pedal.",
       codes: [],
       lights: false,
       service: { href: "/brake-repair-colorado-springs.html", label: "Brake repair" }
@@ -76,6 +125,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Pad wear indicator", "Glazed pads or rotors", "Dust or light rust after sitting", "Hardware that needs a clean and lube"],
       check: "With the car parked, look at the outer pad through the wheel. Note whether the squeal is only on the first stops of the day.",
       shop: "A free brake inspection measures pad thickness and rotor condition, then we show you the photos.",
+      system: "brakes",
+      take: "A squeal is usually the pad telling you it is getting thin. Get it measured soon so a pad job does not turn into rotors.",
       codes: [],
       lights: false,
       service: { href: "/brake-pads-colorado-springs.html", label: "Brake pads" }
@@ -91,6 +142,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Worn outer CV joint", "Torn CV boot", "Loose axle nut", "A dry ball joint"],
       check: "Park, turn the wheel fully, and look behind the front wheel for a split rubber boot or slung grease. Do not crawl under a car on a jack.",
       shop: "We inspect the boots, joints, and play on a lift, then send a digital inspection with photos before quoting.",
+      system: "suspension",
+      take: "That click in a turn is often a CV joint losing grease. It can go from noise to a broken axle if the boot stays torn.",
       codes: [],
       lights: false,
       service: { href: "/cv-axle-repair-colorado-springs.html", label: "CV axle repair" }
@@ -106,6 +159,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Wheel bearing", "Uneven tire wear", "Driveshaft or U-joint", "Differential noise"],
       check: "On a safe, empty road, note whether the sound changes when you drift gently left or right. A louder side can point to that wheel.",
       shop: "We road-test, spin the wheels on a lift, and check bearings, tires, and the driveline before naming a part.",
+      system: "suspension",
+      take: "If the noise climbs with road speed, start at the wheels. A bearing can get loud for a long time, then fail with little warning.",
       codes: ["C0035"],
       lights: false,
       service: { href: "/wheel-bearing-repair-colorado-springs.html", label: "Wheel bearing replacement" }
@@ -121,6 +176,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Sway-bar link", "Shock or strut mount", "Control-arm bushing", "Loose heat shield"],
       check: "Park and look behind the rear wheels for a hanging link or a shock that looks wet. Do not bounce the car while someone is underneath.",
       shop: "A lift inspection checks links, bushings, shocks, and mounts. You get photos in the digital inspection.",
+      system: "suspension",
+      take: "A clunk over bumps is usually a worn link or bushing. It may not strand you today, but loose suspension makes the car less predictable.",
       codes: [],
       lights: false,
       service: { href: "/shocks-and-struts-colorado-springs.html", label: "Shocks and struts" }
@@ -136,6 +193,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Worn serpentine belt", "Weak tensioner", "Noisy idler pulley", "A failing water-pump bearing"],
       check: "With the engine off and cool, look at the belt for cracks, glazing, or missing ribs. Do not touch a moving belt.",
       shop: "We inspect the belt, tensioner, and pulleys, and check charging if the squeal comes with a battery light.",
+      system: "engine",
+      take: "A cold-start squeal is often the belt or a pulley. If that belt lets go, you can lose charging and cooling on the same trip.",
       codes: ["P0562"],
       lights: false,
       service: { href: "/serpentine-belt-colorado-springs.html", label: "Serpentine belt" }
@@ -151,6 +210,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Low oil or wrong oil", "Lifter tick", "Exhaust manifold leak", "Spark knock under load"],
       check: "Park on level ground, wait a few minutes after shutdown, and check the oil on the dipstick if you can do it safely.",
       shop: "We check oil level and condition, listen with the engine at temperature, and scan for knock or misfire codes.",
+      system: "engine",
+      take: "Check the oil before you guess. A light tick can wait a short trip. A deep knock with low oil should not.",
       codes: ["P0325", "P0300"],
       lights: true,
       service: { href: "/engine-repair-colorado-springs.html", label: "Engine repair" }
@@ -166,6 +227,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Vacuum hose leak", "Coolant hose seep", "Intake gasket leak", "A loose clamp"],
       check: "With the engine off and cool, look for wet coolant tracks or a split hose. Never open a hot radiator cap.",
       shop: "We pressure-test the cooling system and smoke-test for vacuum leaks when the idle is also rough.",
+      system: "cooling",
+      take: "A hiss can be air or coolant. If the idle is rough or the overflow bottle is dropping, get it pressure-tested before a long drive.",
       codes: ["P0171", "P0507"],
       lights: true,
       service: { href: "/coolant-colorado-springs.html", label: "Coolant service" }
@@ -181,6 +244,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Broken exhaust pipe", "Failed gasket", "Rusted muffler", "Loose hanger letting the pipe drop"],
       check: "Park outside, look under the rear of the car for a hanging pipe, and notice whether you smell exhaust in the cabin.",
       shop: "We inspect the full exhaust path on a lift, including hangers, gaskets, and the converter.",
+      system: "exhaust",
+      take: "A sudden roar usually means a leak. Keep the cabin aired out and get it on a lift so fumes are not riding with you.",
       codes: ["P0420"],
       lights: true,
       service: { href: "/exhaust-repair-colorado-springs.html", label: "Mufflers and exhaust" }
@@ -196,6 +261,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Loose interior panel", "Cargo or a jack shifting", "Heat shield tapping the floor", "A worn dash clip"],
       check: "Park and empty the door pockets and cargo area. Note whether the rattle stops once loose items are out.",
       shop: "We separate trim noise from suspension noise on a road test and a lift inspection.",
+      system: "suspension",
+      take: "Most cabin rattles are trim or cargo. If the steering also feels loose, tell the shop both things so they do not stop at the easy noise.",
       codes: [],
       lights: false,
       service: { href: "/suspension-repair-colorado-springs.html", label: "Suspension repair" }
@@ -211,6 +278,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Low brake fluid", "Air in the lines", "A leaking caliper or hose", "A failing master cylinder"],
       check: "Park, pump the pedal with the engine off, then hold it. If it slowly sinks, do not drive. Check the fluid reservoir only if you can see it without opening hot parts.",
       shop: "A free brake inspection checks fluid level, leaks, pads, and pedal feel before any parts talk.",
+      system: "brakes",
+      take: "A soft pedal is a stop-now issue. If the pedal sinks, the car may not stop in the distance you expect.",
       codes: [],
       lights: true,
       service: { href: "/brake-fluid-colorado-springs.html", label: "Brake fluid" }
@@ -226,6 +295,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Wheel balance", "Bent wheel", "Warped front rotors", "Worn tie-rod ends"],
       check: "Note the speed where the shake starts and whether it gets worse when you brake. That split helps the shop.",
       shop: "We road-test, check balance and runout, and inspect steering and brake parts on a lift.",
+      system: "suspension",
+      take: "A highway shake is often balance, a tire, or a rotor. Note the speed and whether braking makes it worse.",
       codes: [],
       lights: false,
       service: { href: "/alignment-colorado-springs.html", label: "Wheel alignment" }
@@ -241,6 +312,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Uneven tire pressure", "Alignment angles", "Sticking caliper", "Worn suspension bushing"],
       check: "Park and check that all four tires look evenly inflated. Look for one wheel that smells hot after a short drive.",
       shop: "We check pressures, brake drag, and alignment angles, then show you what is actually pulling the car.",
+      system: "suspension",
+      take: "A steady pull is worth checking soon. A sudden hard pull or loose steering is different — stop safely.",
       codes: [],
       lights: false,
       service: { href: "/steering-repair-colorado-springs.html", label: "Steering repair" }
@@ -256,6 +329,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Vacuum leak", "Dirty throttle body", "Weak ignition coil", "Fuel delivery issue"],
       check: "With the car in Park and the parking brake set, watch whether the idle smooths after a minute of warm-up. Do not rev a shaking engine.",
       shop: "We scan codes, watch live idle data, and test the likely cause before quoting a part.",
+      system: "engine",
+      take: "A rough idle is a clue, not a parts list. If the light starts flashing or the car stalls in traffic, stop treating it as a minor shake.",
       codes: ["P0300", "P0505", "P0171"],
       lights: true,
       service: { href: "/computer-diagnostics-colorado-springs.html", label: "Computer diagnostics" }
@@ -271,6 +346,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Aging battery", "Corroded terminals", "Slow starter", "Charging system not keeping up"],
       check: "Look at the battery terminals for white or green crust. If the car will not start, stop cranking and call.",
       shop: "We test the battery first, then the charging system, so a weak battery is not confused with the starter.",
+      system: "electrical",
+      take: "If it still starts, book it. If it will not start, stop cranking. Extra tries can finish a weak battery.",
       codes: ["P0562"],
       lights: true,
       service: { href: "/battery-replacement-colorado-springs.html", label: "Battery replacement" }
@@ -286,6 +363,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Rotor thickness variation", "Uneven pad deposits", "Loose wheel", "Worn suspension bushing"],
       check: "Note whether the pulse is in the pedal, the wheel, or both. Check that the lug nuts look seated. Do not keep hard-stopping to 'see if it clears.'",
       shop: "A free brake inspection measures rotor condition and checks for a sticking caliper.",
+      system: "brakes",
+      take: "A pulse when you stop is often the rotors. The car still stops, but the hardware is already telling on itself.",
       codes: [],
       lights: false,
       service: { href: "/brake-rotors-colorado-springs.html", label: "Brake rotors" }
@@ -301,6 +380,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Worn rear shocks", "Broken spring", "Loose trailing-arm bushing", "Low tire pressure in back"],
       check: "Park and look at the rear tire sidewalls and whether one corner sits lower than the other.",
       shop: "We inspect shocks, springs, and bushings on a lift and road-test how the rear recovers after a bump.",
+      system: "suspension",
+      take: "If the back keeps bouncing, the shocks are not doing their job. Wet roads make that worse.",
       codes: [],
       lights: false,
       service: { href: "/suspension-repair-colorado-springs.html", label: "Suspension repair" }
@@ -316,6 +397,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Coolant hose seep", "Radiator leak", "Water pump weep", "Heater core leak"],
       check: "With the engine cool, look under the front of the car for a green, orange, or pink puddle and check the overflow bottle level.",
       shop: "We pressure-test the cooling system and check hoses, the cap, the radiator, and the water pump.",
+      system: "cooling",
+      take: "Sweet smell usually means coolant. Topping it off without finding the leak just delays the overheat.",
       codes: ["P0128", "P0217"],
       lights: true,
       service: { href: "/radiator-repair-colorado-springs.html", label: "Radiator repair" }
@@ -331,6 +414,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Rich fuel mixture", "Misfire dumping fuel", "Aging catalytic converter", "Exhaust leak ahead of the converter"],
       check: "Note whether the check engine light is on and whether the smell is stronger after highway driving.",
       shop: "We scan for misfire and fuel codes, then check converter temperatures and exhaust leaks.",
+      system: "exhaust",
+      take: "Sulfur smell often means the converter is running hot. If the engine is also missing, ease off and get it scanned.",
       codes: ["P0420", "P0300"],
       lights: true,
       service: { href: "/catalytic-converter-colorado-springs.html", label: "Catalytic converter" }
@@ -346,6 +431,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Valve-cover or oil leak", "Oil on the exhaust", "Slipping belt", "Dragging brake"],
       check: "Park, wait for the engine to cool, and look for wet oil around the engine or a shiny belt. Smell near a wheel only after the car has sat.",
       shop: "We find the leak path, inspect the belt, and check for a hot wheel that points to a dragging brake.",
+      system: "fluids",
+      take: "Burning oil or rubber is a leak or a drag, not a normal hot-engine smell. Find which one before a highway trip.",
       codes: [],
       lights: false,
       service: { href: "/oil-change-colorado-springs.html", label: "Oil change" }
@@ -361,6 +448,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Low coolant", "Stuck thermostat", "Failed water pump", "Cooling fan not running"],
       check: "Pull over safely, shut the engine off, and let it cool. Do not open the hood onto steam, and never remove a hot cap.",
       shop: "We pressure-test the cooling system and check the hoses, cap, radiator, thermostat, and fans.",
+      system: "cooling",
+      take: "Steam means stop. Extra miles on a hot engine can turn a hose leak into head damage.",
       codes: ["P0217", "P0128", "P0480"],
       lights: true,
       service: { href: "/water-pump-colorado-springs.html", label: "Water pump" }
@@ -376,6 +465,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Oil leak", "Coolant leak", "Transmission seep", "Brake fluid leak"],
       check: "Park over clean cardboard and note the color: clear water is often A/C, green or orange is coolant, brown is oil, red is usually transmission fluid.",
       shop: "We identify the fluid, find the leak on a lift, and tell you whether it is safe to drive in.",
+      system: "fluids",
+      take: "Clear water under the car is often A/C. Oil, coolant, fuel, or brake fluid is not. Note the color before you drive off.",
       codes: [],
       lights: false,
       service: { href: "/computer-diagnostics-colorado-springs.html", label: "Computer diagnostics" }
@@ -391,6 +482,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Oil on a hot manifold", "Coolant hitting a hot part", "Electrical short", "Overheated plastic or wiring"],
       check: "Pull over safely, shut the engine off, and get people away from the car. Do not open the hood if flames or heavy smoke are present.",
       shop: "After the car is safe to inspect, we find the heat source, leak, or electrical fault before any restart tests.",
+      system: "fluids",
+      take: "Smoke under the hood is a fire risk. Get people clear and do not open the hood onto flames.",
       codes: ["P0217"],
       lights: true,
       service: { href: "/engine-repair-colorado-springs.html", label: "Engine repair" }
@@ -406,6 +499,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Fuel line leak", "Injector seal leak", "Loose filler neck", "Evap hose leak"],
       check: "If the smell is strong, park outside, shut the engine off, and stay away from sparks. Do not keep driving to air it out.",
       shop: "We inspect fuel lines, injector seals, and the evaporative system before the car goes back on the road.",
+      system: "fluids",
+      take: "Fuel smell in the cabin is not something to air out on the highway. Park outside and shut it down.",
       codes: ["P0455", "P0442"],
       lights: true,
       service: { href: "/fuel-pump-repair-colorado-springs.html", label: "Fuel pump replacement" }
@@ -421,6 +516,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Ignition coil or plug", "Fuel injector fault", "Vacuum leak on one bank", "Low compression on a cylinder"],
       check: "Ease off, pull over safely, and shut the engine off. Note whether the engine was shaking hard.",
       shop: "We read the stored fault, look at live data, and test the misfire cause before naming a part.",
+      system: "engine",
+      take: "A flashing check engine light is not a finish-the-errand light. Unburned fuel can cook the converter.",
       codes: ["P0300", "P0301"],
       lights: true,
       service: { href: "/check-engine-light-colorado-springs.html", label: "Check engine light" }
@@ -436,6 +533,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Low oil level", "Failed oil pump", "Clogged pickup", "Pressure sensor or wiring fault"],
       check: "Pull over safely and shut the engine off. Check the dipstick only after the engine has sat a few minutes on level ground.",
       shop: "We confirm oil level, test actual pressure, and inspect for leaks before the engine is run again.",
+      system: "engine",
+      take: "A red oil light means shut it off. Running it to see if the light goes out can ruin the engine.",
       codes: [],
       lights: true,
       service: { href: "/engine-repair-colorado-springs.html", label: "Engine repair" }
@@ -451,6 +550,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Failed alternator", "Broken serpentine belt", "Loose battery cable", "Weak battery"],
       check: "Turn off extra loads like rear defrost and heated seats. If the belt is gone or the lights dim fast, stop and call.",
       shop: "We test the battery, alternator output, belt, and cable connections.",
+      system: "electrical",
+      take: "The battery light means the charging system is falling behind. You may have a short window before the car dies.",
       codes: ["P0562", "P0620"],
       lights: true,
       service: { href: "/alternator-repair-colorado-springs.html", label: "Alternator repair" }
@@ -466,6 +567,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Low coolant", "Stuck thermostat", "Failed fan", "Water pump or radiator restriction"],
       check: "Pull over, shut the engine off, and wait for it to cool. Watch for steam before you open the hood.",
       shop: "We pressure-test the cooling system and check fans, the thermostat, and coolant flow.",
+      system: "cooling",
+      take: "A temperature warning is the same story as steam. Pull over, shut it off, and let it cool.",
       codes: ["P0217", "P0115", "P0480"],
       lights: true,
       service: { href: "/coolant-colorado-springs.html", label: "Coolant service" }
@@ -481,6 +584,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Wheel-speed sensor", "Damaged sensor wiring", "ABS module fault", "Low brake fluid on some cars"],
       check: "Confirm the regular brake pedal still feels firm. If the red brake light is also on, treat it as urgent.",
       shop: "We scan ABS codes, check wheel-speed sensors, and inspect the brake fluid level.",
+      system: "brakes",
+      take: "ABS help may be off, but the regular brakes often still work. If the red brake light is also on, treat it as urgent.",
       codes: ["C0035", "U0121"],
       lights: true,
       service: { href: "/abs-repair-colorado-springs.html", label: "ABS repair" }
@@ -496,6 +601,8 @@ window.TFA_SAFE_DRIVE = {
       culprits: ["Loose gas cap or EVAP leak", "Oxygen sensor", "Small misfire", "Catalyst efficiency"],
       check: "Tighten the gas cap until it clicks, and note any rough idle, smell, or power loss to tell the shop.",
       shop: "We read the code, check freeze-frame data, and test the cause. Leave the code stored so the snapshot stays.",
+      system: "engine",
+      take: "A steady light with a normal-driving car can wait for a scan. Leave the code stored so the snapshot stays.",
       codes: ["P0457", "P0420", "P0171"],
       lights: true,
       service: { href: "/check-engine-light-colorado-springs.html", label: "Check engine light" }

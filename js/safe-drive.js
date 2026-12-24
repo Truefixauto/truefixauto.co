@@ -59,6 +59,26 @@
     return null;
   }
 
+  function currentSystem() {
+    var item = scenarioById(state.scenarioId);
+    if (item && item.system) return item.system;
+    var flags = activeFlags();
+    if (flags.length && data.flagSystems) return data.flagSystems[flags[0].id] || "fluids";
+    return "";
+  }
+
+  function currentQuestions() {
+    var system = currentSystem();
+    return (system && data.questions && data.questions[system]) ? data.questions[system] : [];
+  }
+
+  function currentTake() {
+    var item = scenarioById(state.scenarioId);
+    if (item && item.take) return item.take;
+    if (activeFlags().length) return data.flagTake || "";
+    return "";
+  }
+
   function shopNote() {
     var parts = [];
     var item = scenarioById(state.scenarioId);
@@ -72,7 +92,18 @@
     if (flags.length) {
       parts.push("Red flag: " + flags.map(function (f) { return f.label; }).join("; "));
     }
-    return parts.join(" • ");
+    var summary = parts.join(" • ");
+    var questions = currentQuestions();
+    if (!summary && !questions.length) return "";
+    var lines = [];
+    if (summary) lines.push(summary);
+    if (questions.length) {
+      lines.push("3 questions to ask any mechanic:");
+      questions.forEach(function (q, i) {
+        lines.push((i + 1) + ". " + q);
+      });
+    }
+    return lines.join("\n");
   }
 
   function setPressed(nodes, attr, value) {
@@ -151,6 +182,8 @@
     var body = $("sd-result-body");
     var note = $("sd-note-text");
     var actions = $("sd-actions");
+    var takeBox = $("sd-take");
+    var questionsBox = $("sd-questions");
 
     renderMeter();
 
@@ -159,6 +192,10 @@
       override.hidden = true;
       body.hidden = true;
       actions.hidden = true;
+      if (takeBox) takeBox.hidden = true;
+      if (questionsBox) questionsBox.hidden = true;
+      var copyWrap = document.querySelector(".sd-note-copy");
+      if (copyWrap) copyWrap.hidden = true;
       $("sd-result-title").textContent = "Waiting on a symptom";
       $("sd-result-lead").hidden = false;
       $("sd-result-lead").textContent = "Tap a zone, pick a sense, then choose the note that matches the car.";
@@ -170,6 +207,8 @@
     $("sd-result-lead").hidden = true;
     body.hidden = false;
     actions.hidden = false;
+    var copyWrapOn = document.querySelector(".sd-note-copy");
+    if (copyWrapOn) copyWrapOn.hidden = false;
     override.hidden = !flags.length;
     if (flags.length) override.textContent = data.overrideCopy;
 
@@ -185,6 +224,10 @@
       });
       $("sd-check").textContent = item.check;
       $("sd-shop").textContent = item.shop;
+      if (takeBox) {
+        takeBox.hidden = false;
+        $("sd-take-text").textContent = currentTake();
+      }
       var links = $("sd-links");
       links.innerHTML = "";
       (item.codes || []).forEach(function (code) {
@@ -198,15 +241,28 @@
       $("sd-culprits").innerHTML = "<li>Stop in a safe spot</li><li>Shut the engine off if it is safe to do so</li><li>Call for a tow</li>";
       $("sd-check").textContent = "Do not keep driving to finish the trip. Get people clear of traffic first.";
       $("sd-shop").textContent = "Call TrueFix and tell us the red flag. We will help you plan the tow and the inspection.";
+      if (takeBox) {
+        takeBox.hidden = false;
+        $("sd-take-text").textContent = currentTake();
+      }
       $("sd-links").innerHTML = "";
       $("sd-links").appendChild(chip("/warning-lights.html", "Warning lights"));
     }
 
-    if (verdict && flags.length) {
-      $("sd-why").textContent = data.overrideCopy + (item ? " " + item.why : "");
+    var questions = currentQuestions();
+    if (questionsBox) {
+      questionsBox.hidden = !questions.length;
+      var list = $("sd-question-list");
+      list.innerHTML = "";
+      questions.forEach(function (q) {
+        var li = document.createElement("li");
+        li.textContent = q;
+        list.appendChild(li);
+      });
     }
 
-    note.textContent = shopNote() || "Shop note will land here once you pick a symptom.";
+    var summary = shopNote().split("\n")[0];
+    note.textContent = summary || "Shop note will land here once you pick a symptom.";
   }
 
   function render() {
