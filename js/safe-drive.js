@@ -172,6 +172,11 @@
     for (var i = 0; i < hits.length; i++) {
       hits[i].classList.toggle("is-on", hits[i].getAttribute("data-zone") === state.zone);
     }
+    var status = $("sd-zone-status");
+    var now = $("sd-zone-now");
+    var picked = state.zone && state.zone !== "all";
+    if (status) status.hidden = !picked;
+    if (now) now.textContent = picked ? zoneLabel(state.zone) : "";
   }
 
   function renderSenses() {
@@ -217,7 +222,7 @@
       empty.hidden = false;
       empty.textContent = state.query
         ? "No notes match those words. Try grinding, smoke, oil light, or sweet smell."
-        : "No notes match this mix. Try All areas, Any time, or another way you notice it.";
+        : "No notes match this mix. Try Show all areas, Any time, or another way you notice it.";
       return;
     }
     empty.hidden = true;
@@ -264,10 +269,34 @@
     return Math.ceil(holH + navH + 12);
   }
 
-  function scrollResultIntoView() {
-    if (!window.matchMedia("(max-width: 959px)").matches) return;
+  function meterComfortablyInView() {
+    var meter = $("sd-meter") || $("sd-result");
+    if (!meter) return false;
+    var rect = meter.getBoundingClientRect();
+    var topMin = headerOffset();
+    var viewH = window.innerHeight || document.documentElement.clientHeight;
+    var visibleTop = Math.max(rect.top, topMin);
+    var visibleBottom = Math.min(rect.bottom, viewH - 12);
+    var visible = visibleBottom - visibleTop;
+    return rect.top >= topMin - 8 && visible >= Math.min(Math.max(rect.height, 1), 140);
+  }
+
+  function pulseMeter() {
     var result = $("sd-result");
     if (!result) return;
+    result.classList.remove("is-just-updated");
+    void result.offsetWidth;
+    result.classList.add("is-just-updated");
+    window.setTimeout(function () {
+      result.classList.remove("is-just-updated");
+    }, 900);
+  }
+
+  function scrollResultIntoView() {
+    var result = $("sd-result");
+    if (!result) return;
+    pulseMeter();
+    if (meterComfortablyInView()) return;
     result.style.scrollMarginTop = headerOffset() + "px";
     result.scrollIntoView({ behavior: "smooth", block: "start" });
   }
