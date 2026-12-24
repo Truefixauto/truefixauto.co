@@ -79,9 +79,18 @@
     var parts = String(text || "").split(/[\s,;+/]+/).filter(Boolean);
     var out = [];
     for (var i = 0; i < parts.length; i++) {
-      var code = normalizeToken(parts[i]);
-      if (!code) continue;
-      if (out.indexOf(code) === -1) out.push(code);
+      var token = normalizeToken(parts[i]);
+      if (!token) continue;
+      var chunks = [token];
+      if (token.length > 5 && token.length % 5 === 0) {
+        chunks = [];
+        for (var c = 0; c < token.length; c += 5) chunks.push(token.slice(c, c + 5));
+      }
+      for (var j = 0; j < chunks.length; j++) {
+        var code = normalizeToken(chunks[j]);
+        if (!code) continue;
+        if (out.indexOf(code) === -1) out.push(code);
+      }
     }
     return out.slice(0, 3);
   }
@@ -375,7 +384,7 @@
 
   function runLookup(codes) {
     state.codes = codes;
-    $("cl-input").value = codes.join(" ");
+    $("cl-input").value = codes.join("");
     renderResults(codes);
     hideSuggest();
   }
@@ -467,7 +476,7 @@
       runLookup(currentInputCodes());
     });
     $("cl-input").addEventListener("input", function () {
-      this.value = this.value.toUpperCase();
+      this.value = this.value.toUpperCase().replace(/\s+/g, "");
       showSuggest(this.value.split(/[\s,;+/]+/).pop());
     });
     $("cl-input").addEventListener("keydown", function (e) {

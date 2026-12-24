@@ -42,6 +42,7 @@ layout: null
 <link rel="stylesheet" href="css/site.css?v=58">
 <link rel="stylesheet" href="css/toolbox.css?v=10">
 <link rel="stylesheet" href="css/scroll-reveal.css">
+<link rel="stylesheet" href="css/toolbox-ux.css?v=1">
 <script>
 (function () {
   try {
@@ -836,6 +837,7 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
 ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
 if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();</script>
+<script src="js/toolbox-ux.js?v=1" defer></script>
 <script src="js/site.js?v=19" defer></script>
 <script src="js/scroll-reveal.js"></script>
 <script>

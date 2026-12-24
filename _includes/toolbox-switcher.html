@@ -1,0 +1,17 @@
+{%- assign tb_current = include.current | default: "" -%}
+{%- assign tb_tone = include.tone | default: "dark" -%}
+<nav class="tb-switcher{% if tb_tone == 'light' %} is-light{% endif %}" aria-label="Toolbox tools">
+  <div class="tb-switcher-inner">
+    <a class="tb-switcher-back" href="/toolbox.html">← Toolbox</a>
+    <div class="tb-switcher-track" data-tb-switcher-track>
+      <a class="tb-switcher-pill" href="/code-lookup.html"{% if tb_current == "code-lookup" %} aria-current="page"{% endif %}>Code Lookup</a>
+      <a class="tb-switcher-pill" href="/warning-lights.html"{% if tb_current == "warning-lights" %} aria-current="page"{% endif %}>Warning Lights</a>
+      <a class="tb-switcher-pill" href="/sample-inspection.html"{% if tb_current == "sample-inspection" %} aria-current="page"{% endif %}>Sample Inspection</a>
+      <a class="tb-switcher-pill" href="/fluid-check-guide.html"{% if tb_current == "fluid-check-guide" %} aria-current="page"{% endif %}>Fluid Check Guide</a>
+      <a class="tb-switcher-pill" href="/whats-due.html"{% if tb_current == "whats-due" %} aria-current="page"{% endif %}>What's Due</a>
+      <a class="tb-switcher-pill" href="/recall-checker.html"{% if tb_current == "recall-checker" %} aria-current="page"{% endif %}>Recall Checker</a>
+      <a class="tb-switcher-pill" href="/vin-validator.html"{% if tb_current == "vin-validator" %} aria-current="page"{% endif %}>VIN Validator</a>
+      <a class="tb-switcher-pill" href="/is-it-safe-to-drive.html"{% if tb_current == "safe-to-drive" %} aria-current="page"{% endif %}>Is It Safe to Drive?</a>
+    </div>
+  </div>
+</nav>
