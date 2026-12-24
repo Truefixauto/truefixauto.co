@@ -8,7 +8,11 @@
     when: "any",
     query: "",
     scenarioId: "",
-    flags: {}
+    flags: {},
+    step: 1,
+    step2Open: false,
+    step2Done: false,
+    pickerOpen: true
   };
 
   function $(id) { return document.getElementById(id); }
@@ -47,6 +51,14 @@
       if (state.flags[data.flags[i].id]) list.push(data.flags[i]);
     }
     return list;
+  }
+
+  function hasVerdict() {
+    return !!(state.scenarioId || activeFlags().length);
+  }
+
+  function step2Unlocked() {
+    return !!(state.scenarioId || state.step2Open || activeFlags().length);
   }
 
   function normalize(text) {
@@ -166,6 +178,80 @@
     }
   }
 
+  function headerOffset() {
+    var nav = document.querySelector(".nav");
+    var holiday = document.getElementById("tfa-holiday");
+    var progress = $("sd-progress");
+    var navH = nav ? nav.getBoundingClientRect().height : 0;
+    var holH = 0;
+    if (holiday && getComputedStyle(holiday).display !== "none") {
+      holH = holiday.getBoundingClientRect().height || 0;
+    }
+    var progH = progress ? progress.getBoundingClientRect().height : 0;
+    return Math.ceil(holH + navH + progH + 12);
+  }
+
+  function scrollToEl(el) {
+    if (!el) return;
+    el.style.scrollMarginTop = headerOffset() + "px";
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function keepVerdictButtonClear() {
+    var btn = $("sd-to-verdict");
+    var call = document.querySelector(".callbar");
+    if (!btn || btn.offsetParent === null) return;
+    var gap = 12;
+    var limit = window.innerHeight - gap;
+    if (call && getComputedStyle(call).display !== "none") {
+      limit = Math.min(limit, call.getBoundingClientRect().top - gap);
+    }
+    var rect = btn.getBoundingClientRect();
+    if (rect.bottom > limit) {
+      window.scrollBy({ top: rect.bottom - limit, behavior: "smooth" });
+    }
+  }
+
+  function renderProgress() {
+    var buttons = document.querySelectorAll("[data-goto]");
+    for (var i = 0; i < buttons.length; i++) {
+      var n = Number(buttons[i].getAttribute("data-goto"));
+      var done = (n === 1 && !!state.scenarioId) || (n === 2 && state.step2Done) || (n === 3 && state.step2Done && hasVerdict());
+      buttons[i].classList.toggle("is-active", n === state.step);
+      buttons[i].classList.toggle("is-done", done && n !== state.step);
+      if (n === state.step) buttons[i].setAttribute("aria-current", "step");
+      else buttons[i].removeAttribute("aria-current");
+    }
+  }
+
+  function renderSteps() {
+    var step1 = $("sd-step-1");
+    var step2 = $("sd-step-2");
+    var step3 = $("sd-step-3");
+    var unlocked = step2Unlocked();
+    var item = scenarioById(state.scenarioId);
+
+    step1.classList.toggle("is-active", state.step === 1);
+    step1.classList.toggle("is-collapsed", !state.pickerOpen && !!item);
+    step2.classList.toggle("is-active", state.step === 2);
+    step2.classList.toggle("is-locked", !unlocked);
+    step3.classList.toggle("is-active", state.step === 3);
+
+    $("sd-step1-body").hidden = !state.pickerOpen;
+    $("sd-picked").hidden = !item;
+    if (item) $("sd-picked-title").textContent = item.title;
+
+    $("sd-step2-lock").hidden = unlocked;
+    $("sd-step2-open").hidden = !unlocked;
+
+    var next = $("sd-to-verdict");
+    if (next) {
+      next.textContent = activeFlags().length
+        ? "See my verdict (Warning sign active)"
+        : "None of these — show my verdict";
+    }
+  }
+
   function renderZones() {
     setPressed(document.querySelectorAll("[data-zone]"), "data-zone", state.zone);
     var hits = document.querySelectorAll(".sd-zone-hit, .sd-pin");
@@ -239,17 +325,6 @@
     });
   }
 
-  function renderMeter() {
-    var verdict = currentVerdict();
-    var rows = document.querySelectorAll("[data-verdict]");
-    for (var i = 0; i < rows.length; i++) {
-      var on = verdict && rows[i].getAttribute("data-verdict") === verdict.key;
-      rows[i].classList.toggle("is-on", !!on);
-    }
-    var live = $("sd-live");
-    if (live) live.textContent = verdict ? verdict.title + ". " + verdict.blurb : "Type what's happening, tap a common issue, or flip a stop-driving warning sign.";
-  }
-
   function chip(href, label) {
     var a = document.createElement("a");
     a.className = "sd-chip";
@@ -258,96 +333,40 @@
     return a;
   }
 
-  function headerOffset() {
-    var nav = document.querySelector(".nav");
-    var holiday = document.getElementById("tfa-holiday");
-    var navH = nav ? nav.getBoundingClientRect().height : 0;
-    var holH = 0;
-    if (holiday && getComputedStyle(holiday).display !== "none") {
-      holH = holiday.getBoundingClientRect().height || 0;
-    }
-    return Math.ceil(holH + navH + 12);
-  }
-
-  function meterComfortablyInView() {
-    var meter = $("sd-meter") || $("sd-result");
-    if (!meter) return false;
-    var rect = meter.getBoundingClientRect();
-    var topMin = headerOffset();
-    var viewH = window.innerHeight || document.documentElement.clientHeight;
-    var visibleTop = Math.max(rect.top, topMin);
-    var visibleBottom = Math.min(rect.bottom, viewH - 12);
-    var visible = visibleBottom - visibleTop;
-    return rect.top >= topMin - 8 && visible >= Math.min(Math.max(rect.height, 1), 140);
-  }
-
-  function pulseMeter() {
-    var result = $("sd-result");
-    if (!result) return;
-    result.classList.remove("is-just-updated");
-    void result.offsetWidth;
-    result.classList.add("is-just-updated");
-    window.setTimeout(function () {
-      result.classList.remove("is-just-updated");
-    }, 900);
-  }
-
-  function scrollResultIntoView() {
-    var result = $("sd-result");
-    if (!result) return;
-    pulseMeter();
-    if (meterComfortablyInView()) return;
-    result.style.scrollMarginTop = headerOffset() + "px";
-    result.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
   function renderResult() {
-    var panel = $("sd-result");
     var item = scenarioById(state.scenarioId);
     var flags = activeFlags();
+    var verdict = currentVerdict();
+    var placeholder = $("sd-placeholder");
+    var wrap = $("sd-verdict-wrap");
+    var banner = $("sd-verdict");
     var override = $("sd-override");
-    var body = $("sd-result-body");
-    var more = $("sd-result-more");
-    var note = $("sd-note-text");
-    var actions = $("sd-actions");
     var takeBox = $("sd-take");
     var questionsBox = $("sd-questions");
     var grade = $("sd-grade");
+    var note = $("sd-note-text");
+    var live = $("sd-live");
+    var copyWrap = document.querySelector(".sd-note-copy");
 
-    renderMeter();
-
-    if (!item && !flags.length) {
-      panel.hidden = false;
-      panel.classList.remove("is-live");
-      override.hidden = true;
-      body.hidden = true;
-      if (more) more.hidden = true;
-      actions.hidden = true;
-      if (takeBox) takeBox.hidden = true;
-      if (questionsBox) questionsBox.hidden = true;
-      if (grade) {
-        grade.hidden = true;
-        grade.textContent = "";
-      }
-      var copyWrap = document.querySelector(".sd-note-copy");
-      if (copyWrap) copyWrap.hidden = true;
-      $("sd-result-title").textContent = "Start with a word or a tap";
-      $("sd-result-lead").hidden = false;
-      $("sd-result-lead").textContent = "Type what's happening, tap a common issue, or flip a stop-driving warning sign. The meter will show the next step.";
-      note.textContent = "Shop note will land here once you pick a symptom.";
+    if (!hasVerdict()) {
+      placeholder.hidden = false;
+      wrap.hidden = true;
+      if (live) live.textContent = "Pick what's happening in Step 1 to see whether you should tow it, drive gently to the shop, or book soon.";
       return;
     }
 
-    panel.hidden = false;
-    panel.classList.add("is-live");
-    $("sd-result-lead").hidden = true;
-    body.hidden = false;
-    if (more) more.hidden = false;
-    actions.hidden = false;
-    var copyWrapOn = document.querySelector(".sd-note-copy");
-    if (copyWrapOn) copyWrapOn.hidden = false;
+    placeholder.hidden = true;
+    wrap.hidden = false;
+    banner.classList.remove("is-red", "is-amber", "is-green");
+    banner.classList.add("is-" + verdict.key);
+    $("sd-verdict-kicker").textContent = verdict.key === "red" ? "Stop now" : verdict.key === "amber" ? "Drive gently" : "Book soon";
+    $("sd-verdict-title").textContent = verdict.title;
+    $("sd-verdict-blurb").textContent = verdict.blurb;
+    if (live) live.textContent = verdict.title + ". " + verdict.blurb;
+
     override.hidden = !flags.length;
     if (flags.length) override.textContent = data.overrideCopy;
+    if (copyWrap) copyWrap.hidden = false;
 
     if (item) {
       $("sd-result-title").textContent = item.title;
@@ -374,7 +393,7 @@
       if (item.service) links.appendChild(chip(item.service.href, item.service.label));
     } else {
       $("sd-result-title").textContent = "Stop-driving warning";
-      $("sd-why").textContent = "A stop-driving warning sign is happening right now, so the meter stays red even before you pick a single symptom.";
+      $("sd-why").textContent = "A stop-driving warning sign is happening right now, so the next step stays red even before you pick a single symptom.";
       $("sd-culprits").innerHTML = "<li>Stop in a safe spot</li><li>Shut the engine off if it is safe to do so</li><li>Call for a tow</li>";
       $("sd-check").textContent = "Do not keep driving to finish the trip. Get people clear of traffic first.";
       $("sd-shop").textContent = "Call TrueFix and tell us the warning sign. We will help you plan the tow and the inspection.";
@@ -409,6 +428,8 @@
   }
 
   function render() {
+    renderProgress();
+    renderSteps();
     renderZones();
     renderSenses();
     renderWhen();
@@ -447,18 +468,62 @@
     return window.matchMedia("(max-width: 959px)").matches || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || "");
   }
 
-  function selectScenario(id, shouldScroll) {
+  function goToStep(n, shouldScroll) {
+    if (n === 2 && !step2Unlocked()) return;
+    if (n === 3 && !hasVerdict() && !state.step2Done) return;
+    state.step = n;
+    if (n === 1) state.pickerOpen = true;
+    render();
+    if (!shouldScroll) return;
+    if (n === 1) scrollToEl($("sd-step-1"));
+    if (n === 2) scrollToEl($("sd-step-2"));
+    if (n === 3) scrollToEl($("sd-step-3"));
+  }
+
+  function selectScenario(id, shouldAdvance) {
     var picked = scenarioById(id);
     if (!picked) return;
     state.scenarioId = picked.id;
     state.zone = picked.zone;
     state.sense = picked.sense;
+    state.query = "";
+    state.pickerOpen = false;
+    state.step2Open = true;
+    state.step = 2;
     render();
-    if (shouldScroll) scrollResultIntoView();
+    if (shouldAdvance) {
+      scrollToEl($("sd-step-2"));
+      window.setTimeout(keepVerdictButtonClear, 280);
+    }
+  }
+
+  function openEmergency() {
+    state.step2Open = true;
+    state.step = 2;
+    render();
+    scrollToEl($("sd-step-2"));
+    window.setTimeout(keepVerdictButtonClear, 280);
+  }
+
+  function changeSymptom() {
+    state.scenarioId = "";
+    state.pickerOpen = true;
+    state.step2Done = false;
+    state.step = 1;
+    if (!activeFlags().length) state.step2Open = false;
+    render();
+    scrollToEl($("sd-step-1"));
+    var search = $("sd-search");
+    if (search) search.focus();
   }
 
   function bind() {
     document.addEventListener("click", function (e) {
+      var gotoBtn = e.target.closest("[data-goto]");
+      if (gotoBtn) {
+        goToStep(Number(gotoBtn.getAttribute("data-goto")), true);
+        return;
+      }
       var zoneBtn = e.target.closest("[data-zone]");
       if (zoneBtn) {
         state.zone = zoneBtn.getAttribute("data-zone");
@@ -483,7 +548,6 @@
       }
       var quick = e.target.closest("[data-quick]");
       if (quick) {
-        state.query = "";
         selectScenario(quick.getAttribute("data-quick"), true);
         return;
       }
@@ -498,8 +562,8 @@
         state.flags[id] = !state.flags[id];
         flag.classList.toggle("is-on", !!state.flags[id]);
         flag.setAttribute("aria-pressed", state.flags[id] ? "true" : "false");
-        renderResult();
-        if (state.flags[id]) scrollResultIntoView();
+        state.step2Open = true;
+        render();
       }
     });
 
@@ -532,19 +596,21 @@
       state.sense = "hear";
       state.when = "any";
       state.query = "";
-      state.scenarioId = "";
-      state.flags = {};
-      document.querySelectorAll("[data-flag]").forEach(function (btn) {
-        btn.classList.remove("is-on");
-        btn.setAttribute("aria-pressed", "false");
-      });
-      $("sd-copy").classList.remove("is-copied");
-      $("sd-copy").textContent = "Copy notes";
-      $("sd-share").classList.remove("is-copied");
-      $("sd-share").textContent = "Share / Text this note";
-      $("sd-copy-status").hidden = true;
-      if ($("sd-when-fold")) $("sd-when-fold").open = false;
       render();
+      if ($("sd-when-fold")) $("sd-when-fold").open = false;
+    });
+
+    $("sd-change").addEventListener("click", changeSymptom);
+    $("sd-emergency").addEventListener("click", openEmergency);
+    $("sd-to-verdict").addEventListener("click", function () {
+      if (!hasVerdict() && !state.scenarioId) {
+        if (!activeFlags().length) {
+          state.step2Done = false;
+        }
+      }
+      if (!hasVerdict()) return;
+      state.step2Done = true;
+      goToStep(3, true);
     });
 
     $("sd-copy").addEventListener("click", function () {
