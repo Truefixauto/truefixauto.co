@@ -37,10 +37,10 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css?v=58">
-<link rel="stylesheet" href="css/vin-validator.css?v=3">
+<link rel="stylesheet" href="css/vin-validator.css?v=4">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Check a VIN Before You Buy or Book","url":"https://truefixauto.co/vin-validator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Type a 17-character VIN to check every digit and decode the vehicle. Free TrueFix Auto Toolbox tool for Colorado Springs drivers.","isPartOf":{"@type":"WebSite","name":"TrueFix Auto","url":"https://truefixauto.co/"},"publisher":{"@id":"https://truefixauto.co/#business"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"TrueFix Toolbox","item":"https://truefixauto.co/toolbox.html"},{"@type":"ListItem","position":3,"name":"VIN Check","item":"https://truefixauto.co/vin-validator.html"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where do I find my VIN?","acceptedAnswer":{"@type":"Answer","text":"Look at the lower driver's-side windshield, the driver's door jamb sticker, or your registration or insurance card. Match those three before you buy or book."}},{"@type":"Question","name":"Does a valid VIN mean a used car has a clean history?","acceptedAnswer":{"@type":"Answer","text":"No. A passing check digit only means the 17 characters add up. Decode it, check recalls, and have TrueFix Auto inspect the car in Colorado Springs before you buy."}},{"@type":"Question","name":"What if a VIN fails the check digit?","acceptedAnswer":{"@type":"Answer","text":"Re-read the stamp. A fail usually means a mistype or a mismatched dash, door, and paperwork VIN. Do not send a deposit until those numbers match."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where do I find my VIN?","acceptedAnswer":{"@type":"Answer","text":"Look at the lower driver's-side windshield, the driver's door jamb sticker, or the top of your title or registration paperwork. Match those three before you buy or book."}},{"@type":"Question","name":"Does a valid VIN mean a used car has a clean history?","acceptedAnswer":{"@type":"Answer","text":"No. A passing check digit only means the 17 characters add up. Decode it, check recalls, and have TrueFix Auto inspect the car in Colorado Springs before you buy."}},{"@type":"Question","name":"What if a VIN fails the check digit?","acceptedAnswer":{"@type":"Answer","text":"Re-read the stamp. A fail usually means a mistype or a mismatched dash, door, and paperwork VIN. Do not send a deposit until those numbers match."}}]}</script>
 </head>
 <body id="tfa-vin">
 <a class="skip" href="#content">Skip to content</a>
@@ -106,40 +106,16 @@ layout: null
   <div class="vv-wrap">
     <h2 id="vv-find-heading">Where to Find Your VIN</h2>
     <figure class="vv-diagram">
-      <svg viewBox="0 0 640 300" role="img" aria-labelledby="vv-diagram-title vv-diagram-desc">
-        <title id="vv-diagram-title">Where to find a VIN on a car</title>
-        <desc id="vv-diagram-desc">Side view of a car with numbered callouts for the windshield dash plate, the driver door jamb sticker, and the registration or insurance card.</desc>
-        <rect width="640" height="300" fill="#101612"/>
-        <ellipse cx="292" cy="248" rx="188" ry="12" fill="#0b100d"/>
-        <path d="M78 176c4-18 16-30 34-36l28-8 36-46c10-12 24-20 42-22h92c22 0 40 8 54 24l28 34h70c22 0 40 10 50 28l8 16c4 10 2 22-6 30H86c-10-6-12-14-8-20z" fill="#1b261e" stroke="#4ea832" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M168 132l30-40c6-8 16-12 28-12h78c14 0 26 6 34 16l24 36H168z" fill="#0f1712" stroke="#5ac93c" stroke-width="2"/>
-        <path d="M176 128h70v-32c-8 0-16 4-22 10l-18 22h-30z" fill="#152018"/>
-        <path d="M254 96h70c10 0 18 4 24 12l16 20H254V96z" fill="#152018"/>
-        <path d="M248 132v52" stroke="#4ea832" stroke-width="2"/>
-        <path d="M318 132v52" stroke="#3d4a40" stroke-width="2"/>
-        <rect x="188" y="148" width="46" height="18" rx="2" fill="#c5ccd4" stroke="#6b7280"/>
-        <text x="211" y="161" text-anchor="middle" fill="#1f2937" font-size="10" font-family="ui-monospace, monospace" font-weight="700">VIN</text>
-        <circle cx="156" cy="214" r="26" fill="#0b100d" stroke="#5ac93c" stroke-width="3"/>
-        <circle cx="156" cy="214" r="11" fill="#1a241c" stroke="#4ea832" stroke-width="2"/>
-        <circle cx="430" cy="214" r="26" fill="#0b100d" stroke="#5ac93c" stroke-width="3"/>
-        <circle cx="430" cy="214" r="11" fill="#1a241c" stroke="#4ea832" stroke-width="2"/>
-        <circle cx="92" cy="78" r="16" fill="#4ea832"/>
-        <text x="92" y="83" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">1</text>
-        <path d="M106 88l78 58" stroke="#5ac93c" stroke-width="2"/>
-        <circle cx="292" cy="42" r="16" fill="#4ea832"/>
-        <text x="292" y="47" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">2</text>
-        <path d="M292 58v70" stroke="#5ac93c" stroke-width="2"/>
-        <circle cx="548" cy="70" r="16" fill="#4ea832"/>
-        <text x="548" y="75" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">3</text>
-        <rect x="500" y="100" width="92" height="58" rx="6" fill="#e8edf2" stroke="#94a3b8"/>
-        <path d="M514 116h64M514 130h50M514 144h58" stroke="#64748b" stroke-width="2"/>
-        <path d="M500 128h-28" stroke="#5ac93c" stroke-width="2"/>
-      </svg>
+      <picture>
+        <source type="image/webp" srcset="img/truefix-vin-locations-768.webp 768w, img/truefix-vin-locations.webp 1280w" sizes="(max-width: 768px) calc(100vw - 16px), 960px">
+        <source type="image/jpeg" srcset="img/truefix-vin-locations-768.jpg 768w, img/truefix-vin-locations.jpg 1280w" sizes="(max-width: 768px) calc(100vw - 16px), 960px">
+        <img src="img/truefix-vin-locations.jpg" width="1280" height="720" alt="Where to find a vehicle VIN: 1 lower driver-side windshield corner, 2 driver door jamb sticker, 3 title or registration paperwork" loading="lazy" decoding="async">
+      </picture>
     </figure>
     <ul class="vv-chips">
       <li><span>1</span> Windshield — lower driver's corner</li>
       <li><span>2</span> Door Jamb — driver's sticker</li>
-      <li><span>3</span> Paperwork — registration or insurance</li>
+      <li><span>3</span> Title / Registration — top of your paperwork</li>
     </ul>
   </div>
 </section>
@@ -149,7 +125,7 @@ layout: null
     <div class="vv-faq-list">
       <details>
         <summary>Where do I find my VIN?</summary>
-        <p>Look at the lower driver's-side windshield, the driver's door jamb sticker, or your registration or insurance card. Match those three before you buy or book.</p>
+        <p>Look at the lower driver's-side windshield, the driver's door jamb sticker, or the top of your title or registration paperwork. Match those three before you buy or book.</p>
       </details>
       <details>
         <summary>Does a valid VIN mean a used car has a clean history?</summary>

@@ -42,7 +42,7 @@
 - [TrueFix Auto Toolbox](https://truefixauto.co/toolbox.html) — Free interactive car-owner tools built for Colorado Springs drivers.
 - [Dashboard Warning Lights Decoder](https://truefixauto.co/warning-lights.html) — Look up dashboard warning lights and learn whether it is safe to keep driving.
 - [Vehicle Recall Checker](https://truefixauto.co/recall-checker.html) — Check any 17-character VIN or Year/Make/Model against live NHTSA safety recall data with severity-scored verdicts.
-- [VIN Validator & Check Digit Calculator](https://truefixauto.co/vin-validator.html) — Instant local ISO 3779 check-digit validation, 17-position VIN breakdown, and optional NHTSA spec decode.
+- [VIN Validator](https://truefixauto.co/vin-validator.html) — Type a 17-character VIN to check the ISO 3779 check digit, decode the vehicle with NHTSA, and open a recall check.
 
 ## More
 
