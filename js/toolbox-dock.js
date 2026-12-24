@@ -149,6 +149,11 @@
         else btn.removeAttribute("aria-current");
       }
     });
+    var activeBtn = rail.querySelector(".tb-dock-btn.is-active");
+    if (activeBtn && window.matchMedia && window.matchMedia("(max-width: 900px)").matches) {
+      var left = activeBtn.offsetLeft - (rail.clientWidth - activeBtn.offsetWidth) / 2;
+      rail.scrollTo({ left: Math.max(0, left), behavior: reduce ? "auto" : "smooth" });
+    }
   }
 
   function syncChrome() {
