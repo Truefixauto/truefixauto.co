@@ -460,24 +460,34 @@ function toneLabel(tone) {
   return tone === "green" ? "Looks Good" : tone === "red" ? "Don't Drive It" : "Service Soon";
 }
 
+function shareUrl() {
+  if (window.TFAShare && TFAShare.pageUrl) return TFAShare.pageUrl();
+  return PAGE_URL + window.location.search;
+}
+
+function packNote(summary) {
+  if (window.TFAShare && TFAShare.pack) return TFAShare.pack(summary, shareUrl());
+  return summary + "\n" + shareUrl() + "\nTrueFix Auto — (719) 877-3191";
+}
+
 function hoodNote() {
   const info = fluidById(selectedId);
   if (!info) return "";
   const swatch = info.swatches.find((item) => item.id === selectedSwatch);
   const detail = swatch ? info.name + " — " + swatch.label + " (" + VERDICT_LABEL[swatch.verdict] + ")" : info.name;
-  return "TrueFix Fluid Check: " + detail + ". " + PAGE_URL + "?fluid=" + info.id;
+  return packNote("TrueFix Fluid Check: " + detail + ".");
 }
 
 function puddleNote() {
   const leak = puddleColor && puddleSpot ? LEAKS[puddleColor + "|" + puddleSpot] : null;
   if (!leak) return "";
-  return "TrueFix Puddle Check: " + PUDDLE_COLOR_LABEL[puddleColor] + " puddle near " + PUDDLE_SPOT_LABEL[puddleSpot] + " — Likely " + leak.fluid + " (" + toneLabel(leak.tone) + ").";
+  return packNote("TrueFix Puddle Check: " + PUDDLE_COLOR_LABEL[puddleColor] + " puddle near " + PUDDLE_SPOT_LABEL[puddleSpot] + " — Likely " + leak.fluid + " (" + toneLabel(leak.tone) + ").");
 }
 
 function smellNote() {
   const smell = SMELLS[selectedSmell];
   if (!smell) return "";
-  return "TrueFix Smell Check: " + smell.label + " — " + smell.title + " (" + toneLabel(smell.tone) + ").";
+  return packNote("TrueFix Smell Check: " + smell.label + " — " + smell.title + " (" + toneLabel(smell.tone) + ").");
 }
 
 function noteFor(kind) {
@@ -486,11 +496,11 @@ function noteFor(kind) {
   return hoodNote();
 }
 
-function flashCopied(btn) {
+function flashCopied(btn, label) {
   if (!btn) return;
   const original = btn.getAttribute("data-label") || btn.textContent;
   btn.setAttribute("data-label", original);
-  btn.textContent = "Copied!";
+  btn.textContent = label || "Copied!";
   btn.classList.add("is-copied");
   window.setTimeout(() => {
     btn.textContent = original;
@@ -498,10 +508,12 @@ function flashCopied(btn) {
   }, 1600);
 }
 
-async function copyNote(text, btn) {
+async function copyNote(text, btn, copiedLabel) {
   if (!text) return false;
   try {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
+    if (window.TFAShare && TFAShare.copyText) {
+      await TFAShare.copyText(text);
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
       await navigator.clipboard.writeText(text);
     } else {
       const area = document.createElement("textarea");
@@ -514,9 +526,9 @@ async function copyNote(text, btn) {
       document.execCommand("copy");
       document.body.removeChild(area);
     }
-    flashCopied(btn);
+    flashCopied(btn, copiedLabel || "Copied!");
     const live = document.getElementById("fc-status");
-    if (live) live.textContent = "Check note copied.";
+    if (live) live.textContent = copiedLabel === "Copied to share!" ? "Copied to share!" : "Check note copied.";
     return true;
   } catch (err) {
     return false;
@@ -527,13 +539,13 @@ async function shareNote(text, btn) {
   if (!text) return;
   if (navigator.share) {
     try {
-      await navigator.share({ title: "TrueFix check note", text: text });
+      await navigator.share({ title: "TrueFix Fluid Check Guide", text: text, url: shareUrl() });
       return;
     } catch (err) {
       if (err && err.name === "AbortError") return;
     }
   }
-  await copyNote(text, btn);
+  await copyNote(text, btn, "Copied to share!");
 }
 
 function bindShare() {

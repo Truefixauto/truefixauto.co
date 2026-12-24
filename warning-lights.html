@@ -41,6 +41,7 @@ toolbox: true
 <link rel="modulepreload" href="js/vendor/three.module.min.js" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=58">
 <link rel="stylesheet" href="css/copy-notes.css?v=1">
+<link rel="stylesheet" href="css/toolbox-share.css?v=1">
 <script type="module" async src="js/warning-lights.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["AutoRepair","LocalBusiness"],"@id":"https://truefixauto.co/#business","name":"TrueFix Auto","alternateName":["True Fix Auto","TrueFix Auto Colorado Springs"],"telephone":"{{ site.data.business.phone_e164 }}","email":"service@truefixauto.co","image":"https://truefixauto.co/img/logo.png","logo":"https://truefixauto.co/img/logo.png","url":"https://truefixauto.co/","sameAs":["https://www.instagram.com/truefixauto_","https://www.tiktok.com/@truefixauto_","https://www.youtube.com/@TrueFix_Auto","https://www.facebook.com/Truefixauto/","https://www.yelp.com/biz/true-fix-auto-colorado-springs","https://www.linkedin.com/company/truefix-auto","https://maps.google.com/?cid=18315432901524962302"],"hasMap":"https://maps.google.com/?cid=18315432901524962302","priceRange":"$$","paymentAccepted":"Cash, Credit Card, Financing","address":{"@type":"PostalAddress","streetAddress":"{{ site.data.business.street }}","addressLocality":"Colorado Springs","addressRegion":"CO","postalCode":"80909","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":38.832315,"longitude":-104.756284},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification",{{ site.data.business.hours_spec }}}],"specialOpeningHoursSpecification":{{ site.data.business.special_hours_spec }},"areaServed":[{"@type":"City","name":"Colorado Springs"},{"@type":"City","name":"Fountain"},{"@type":"City","name":"Security-Widefield"},{"@type":"City","name":"Manitou Springs"},{"@type":"City","name":"Cimarron Hills"},{"@type":"City","name":"Falcon"},{"@type":"City","name":"Monument"},{"@type":"City","name":"Black Forest"},{"@type":"City","name":"Peyton"},{"@type":"City","name":"Woodmoor"},{"@type":"City","name":"Gleneagle"},{"@type":"City","name":"Air Force Academy"},{"@type":"City","name":"Stratmoor"},{"@type":"City","name":"Fort Carson"},{"@type":"City","name":"Peterson SFB"},{"@type":"City","name":"Cheyenne Mountain SFS"},{"@type":"City","name":"Schriever SFB"},{"@type":"City","name":"Ramah"},{"@type":"City","name":"Calhan"},{"@type":"City","name":"Palmer Lake"},{"@type":"City","name":"Crystola"},{"@type":"City","name":"Cascade-Chipita Park"},{"@type":"City","name":"Green Mountain Falls"},{"@type":"City","name":"Woodland Park"},{"@type":"City","name":"Divide"},{"@type":"City","name":"Florissant"},{"@type":"City","name":"Pueblo"},{"@type":"City","name":"Penrose"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Dashboard warning lights","url":"https://truefixauto.co/warning-lights.html","description":"Tap a warning light on a 3D instrument cluster for a short next step from TrueFix Auto in Colorado Springs.","isPartOf":{"@type":"WebSite","name":"TrueFix Auto","url":"https://truefixauto.co/"},"publisher":{"@id":"https://truefixauto.co/#business"}}</script>
@@ -398,6 +399,7 @@ html, body { background: #0b0e13; }
     <p class="eyebrow">TrueFix Auto</p>
     <h1>Dashboard warning lights</h1>
     <p>Tap a light to see what it means and what to do next.</p>
+    {% include toolbox-share-bar.html %}
     <p class="wl-planner"><a href="maintenance-schedule-colorado-springs.html">Maintenance Schedule</a></p>
     <div class="wl-top-search">
       <label class="wl-sr" for="wl-search-top">Search warning lights</label>
@@ -516,6 +518,7 @@ html, body { background: #0b0e13; }
             <button class="wl-copy-btn" id="wl-copy-link" type="button">Copy link</button>
             <span class="wl-copy-status" id="wl-copy-status" hidden>Link copied.</span>
           </div>
+          {% include toolbox-share-result.html %}
           <div class="tfa-copy-notes-wrap">
             <button class="tfa-copy-notes" type="button" id="tfa-copy-notes">Copy My Notes</button>
             <p class="tfa-copy-notes-status" id="tfa-copy-notes-status" hidden></p>
@@ -562,6 +565,7 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
 ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
 if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();</script>
+<script src="js/toolbox-share.js?v=1" defer></script>
 <script src="js/copy-notes.js?v=1" defer></script>
 <script src="js/site.js?v=19" defer></script>
 </body>

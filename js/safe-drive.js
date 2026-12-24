@@ -170,6 +170,18 @@
     return lines.join("\n");
   }
 
+  function shareUrl() {
+    if (window.TFAShare && TFAShare.pageUrl) return TFAShare.pageUrl();
+    return "https://truefixauto.co/is-it-safe-to-drive.html";
+  }
+
+  function packedNote() {
+    var text = shopNote();
+    if (!text) return "";
+    if (window.TFAShare && TFAShare.pack) return TFAShare.pack(text, shareUrl());
+    return text + "\n" + shareUrl() + "\nTrueFix Auto — (719) 877-3191";
+  }
+
   function setPressed(nodes, attr, value) {
     for (var i = 0; i < nodes.length; i++) {
       var on = nodes[i].getAttribute(attr) === value;
@@ -464,10 +476,6 @@
     $("sd-copy-status").textContent = message;
   }
 
-  function isMobileShare() {
-    return window.matchMedia("(max-width: 959px)").matches || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || "");
-  }
-
   function goToStep(n, shouldScroll) {
     if (n === 2 && !step2Unlocked()) return;
     if (n === 3 && !hasVerdict() && !state.step2Done) return;
@@ -614,37 +622,54 @@
     });
 
     $("sd-copy").addEventListener("click", function () {
-      var text = shopNote();
+      var text = packedNote();
       if (!text) return;
-      copyText(text).then(function () {
+      var write = window.TFAShare && TFAShare.copyText ? TFAShare.copyText(text) : copyText(text);
+      write.then(function () {
         $("sd-copy").classList.add("is-copied");
         $("sd-copy").textContent = "Copied!";
         showCopyStatus("Copied! Paste into Schedule Service or read it on the phone.");
+        window.setTimeout(function () {
+          $("sd-copy").classList.remove("is-copied");
+          $("sd-copy").textContent = "Copy";
+        }, 1600);
       }).catch(function () {
         showCopyStatus(text);
       });
     });
 
     $("sd-share").addEventListener("click", function () {
-      var text = shopNote();
+      var text = packedNote();
       if (!text) return;
-      if (isMobileShare() && navigator.share) {
-        navigator.share({ title: "TrueFix shop note", text: text }).then(function () {
+      if (navigator.share) {
+        navigator.share({ title: "Is It Safe to Drive?", text: text, url: shareUrl() }).then(function () {
           showCopyStatus("Shared. You can also paste the note into a text.");
         }).catch(function (err) {
           if (err && err.name === "AbortError") return;
-          window.location.href = "sms:?&body=" + encodeURIComponent(text);
+          var write = window.TFAShare && TFAShare.copyText ? TFAShare.copyText(text) : copyText(text);
+          write.then(function () {
+            $("sd-share").classList.add("is-copied");
+            $("sd-share").textContent = "Copied to share!";
+            showCopyStatus("Copied to share!");
+            window.setTimeout(function () {
+              $("sd-share").classList.remove("is-copied");
+              $("sd-share").textContent = "Share";
+            }, 1600);
+          }).catch(function () {
+            showCopyStatus(text);
+          });
         });
         return;
       }
-      if (isMobileShare()) {
-        window.location.href = "sms:?&body=" + encodeURIComponent(text);
-        return;
-      }
-      copyText(text).then(function () {
+      var write = window.TFAShare && TFAShare.copyText ? TFAShare.copyText(text) : copyText(text);
+      write.then(function () {
         $("sd-share").classList.add("is-copied");
-        $("sd-share").textContent = "Copied to share";
-        showCopyStatus("Copied. Paste the note into a text or email.");
+        $("sd-share").textContent = "Copied to share!";
+        showCopyStatus("Copied to share!");
+        window.setTimeout(function () {
+          $("sd-share").classList.remove("is-copied");
+          $("sd-share").textContent = "Share";
+        }, 1600);
       }).catch(function () {
         showCopyStatus(text);
       });
