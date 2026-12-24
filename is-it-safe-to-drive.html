@@ -62,6 +62,8 @@ toolbox: true
     <p class="sd-kicker">Safe to drive and noises</p>
     <h2 id="sd-tool-heading">What's the car doing?</h2>
 
+    <div class="sd-intro">
+    <div class="sd-door">
     <div class="sd-front">
       <label class="sd-search-label" for="sd-search">Type what's happening</label>
       <div class="sd-search">
@@ -93,9 +95,8 @@ toolbox: true
         <button class="sd-flag" type="button" data-flag="pour" aria-pressed="false">Fluid actively pouring underneath</button>
       </div>
     </div>
+    </div>
 
-    <div class="sd-layout">
-      <div class="sd-col">
         <div class="sd-map-card">
           <div class="sd-map-stage">
             <div class="sd-svg-wrap">
@@ -153,11 +154,12 @@ toolbox: true
             </div>
           </div>
         </div>
+    </div>
 
-        <div class="sd-picks">
-          <div class="sd-cards" id="sd-cards"></div>
-          <p class="sd-empty" id="sd-empty" hidden></p>
-        </div>
+    <div class="sd-layout">
+      <div class="sd-picks">
+        <div class="sd-cards" id="sd-cards"></div>
+        <p class="sd-empty" id="sd-empty" hidden></p>
       </div>
 
       <aside class="sd-result" id="sd-result" aria-live="polite">
@@ -183,19 +185,11 @@ toolbox: true
           <h3>Why it matters</h3>
           <p id="sd-why"></p>
           <p class="sd-grade" id="sd-grade" hidden></p>
-          <h3>Likely culprits</h3>
-          <ul id="sd-culprits"></ul>
-          <h3>One safe quick check</h3>
-          <p id="sd-check"></p>
-          <h3>What TrueFix checks in the shop</h3>
-          <p id="sd-shop"></p>
           <aside class="sd-take" id="sd-take">
             <p class="sd-kicker">Cowboy's Honest Take</p>
             <p id="sd-take-text"></p>
             <div class="sd-take-video" id="sd-take-video" data-video-slot="honest-take" hidden></div>
           </aside>
-          <h3>Related codes and pages</h3>
-          <div class="sd-links" id="sd-links"></div>
         </div>
         <div class="sd-note">
           <p class="sd-kicker">Shop note</p>
@@ -209,6 +203,16 @@ toolbox: true
             <button class="sd-copy" type="button" id="sd-copy">Copy notes</button>
             <button class="sd-share" type="button" id="sd-share">Share / Text this note</button>
           </div>
+        </div>
+        <div id="sd-result-more" hidden>
+          <h3>Likely culprits</h3>
+          <ul id="sd-culprits"></ul>
+          <h3>One safe quick check</h3>
+          <p id="sd-check"></p>
+          <h3>What TrueFix checks in the shop</h3>
+          <p id="sd-shop"></p>
+          <h3>Related codes and pages</h3>
+          <div class="sd-links" id="sd-links"></div>
         </div>
         <div class="sd-actions" id="sd-actions" hidden>
           <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>

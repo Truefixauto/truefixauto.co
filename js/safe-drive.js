@@ -278,6 +278,7 @@
     var flags = activeFlags();
     var override = $("sd-override");
     var body = $("sd-result-body");
+    var more = $("sd-result-more");
     var note = $("sd-note-text");
     var actions = $("sd-actions");
     var takeBox = $("sd-take");
@@ -288,8 +289,10 @@
 
     if (!item && !flags.length) {
       panel.hidden = false;
+      panel.classList.remove("is-live");
       override.hidden = true;
       body.hidden = true;
+      if (more) more.hidden = true;
       actions.hidden = true;
       if (takeBox) takeBox.hidden = true;
       if (questionsBox) questionsBox.hidden = true;
@@ -307,8 +310,10 @@
     }
 
     panel.hidden = false;
+    panel.classList.add("is-live");
     $("sd-result-lead").hidden = true;
     body.hidden = false;
+    if (more) more.hidden = false;
     actions.hidden = false;
     var copyWrapOn = document.querySelector(".sd-note-copy");
     if (copyWrapOn) copyWrapOn.hidden = false;
