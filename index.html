@@ -267,6 +267,139 @@ layout: null
   background: #F3EBDD;
   border: 1px solid #E8DCC8;
 }
+#dvi .dvi-home-sample {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  margin-left: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(74, 222, 128, 0.45);
+  border-radius: 14px;
+  background: #07090d;
+  color: #f4f7f4;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(17, 17, 17, 0.14);
+}
+#dvi .dvi-home-sample-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  background: #111613;
+}
+#dvi .dvi-home-sample-photo picture,
+#dvi .dvi-home-sample-photo img,
+#dvi.band .dvi-home img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 0;
+}
+#dvi .dvi-home-sample-body {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px 8px;
+}
+#dvi .dvi-home-sample:hover,
+#dvi .dvi-home-sample:focus-visible {
+  border-color: #4ade80;
+  box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.4), 0 10px 24px rgba(17, 17, 17, 0.16);
+}
+#dvi .dvi-home-sample-kicker {
+  display: block;
+  margin: 0 0 2px;
+  color: #4ade80;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+#dvi .dvi-home-sample-vehicle {
+  display: block;
+  margin: 0 0 6px;
+  color: #fff;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+#dvi .dvi-home-sample-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 8px;
+}
+#dvi .dvi-home-sample-pills span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+#dvi .dvi-home-sample-pills .is-good { color: #4ade80; background: rgba(74, 222, 128, 0.12); }
+#dvi .dvi-home-sample-pills .is-monitor { color: #fbbf24; background: rgba(251, 191, 36, 0.12); }
+#dvi .dvi-home-sample-pills .is-attention { color: #f87171; background: rgba(248, 113, 113, 0.12); }
+#dvi .dvi-home-sample-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  margin-top: 0;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: #22c55e;
+  color: #052e16;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+#dvi .dvi-home-sample:hover .dvi-home-sample-cta,
+#dvi .dvi-home-sample:focus-visible .dvi-home-sample-cta { background: #4ade80; }
+#dvi .dvi-home-sample-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #386f2d;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+#dvi .dvi-home-sample-more:hover,
+#dvi .dvi-home-sample-more:focus-visible { color: #2F5D26; }
+@media (max-width: 900px) {
+  #dvi.band { padding: 28px 0 24px; }
+  #dvi .dvi-home { gap: 14px; }
+  #dvi h2 { margin-bottom: 8px; }
+  #dvi .dvi-home .check-grid { gap: 8px; margin: 10px 0 12px; }
+  #dvi .dvi-home .check-grid svg { width: 22px; height: 22px; }
+  #dvi .dvi-home .check-grid h3 { font-size: 18px; }
+  #dvi .dvi-home-sample { margin-left: 0; }
+  #dvi .dvi-home-sample-vehicle { font-size: 18px; }
+}
+@media (max-width: 420px) {
+  #dvi h2 { font-size: 28px; line-height: 1.05; }
+  #dvi .btns { gap: 8px; }
+  #dvi .btns .btn { padding: 11px 12px; font-size: 14px; letter-spacing: 0.04em; }
+  #dvi .dvi-home-sample { padding: 0; }
+  #dvi .dvi-home-sample-photo,
+  #dvi .dvi-home-sample-photo img,
+  #dvi.band .dvi-home img { height: auto; }
+  #dvi .dvi-home-sample-body { padding: 8px 9px 8px; }
+  #dvi .dvi-home-sample-vehicle { margin-bottom: 6px; font-size: 17px; }
+  #dvi .dvi-home-sample-pills { margin-bottom: 7px; }
+  #dvi .dvi-home-sample-cta { min-height: 34px; margin-top: 0; font-size: 14px; }
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["AutoRepair","LocalBusiness","Organization"],"@id":"https://truefixauto.co/#business","name":"TrueFix Auto","alternateName":["True Fix Auto","TrueFix Auto Colorado Springs"],"telephone":"{{ site.data.business.phone_e164 }}","email":"service@truefixauto.co","image":"https://truefixauto.co/img/logo.png","logo":"https://truefixauto.co/img/logo.png","url":"https://truefixauto.co/","sameAs":["https://www.instagram.com/truefixauto_","https://www.tiktok.com/@truefixauto_","https://www.youtube.com/@TrueFix_Auto","https://www.facebook.com/Truefixauto/","https://www.yelp.com/biz/true-fix-auto-colorado-springs","https://www.linkedin.com/company/truefix-auto","https://maps.google.com/?cid=18315432901524962302"],"hasMap":"https://maps.google.com/?cid=18315432901524962302","priceRange":"$$","paymentAccepted":"Cash, Credit Card, Financing","address":{"@type":"PostalAddress","streetAddress":"{{ site.data.business.street }}","addressLocality":"Colorado Springs","addressRegion":"CO","postalCode":"80909","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":38.832315,"longitude":-104.756284},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification",{{ site.data.business.hours_spec }}}],"specialOpeningHoursSpecification":{{ site.data.business.special_hours_spec }},"areaServed":[{"@type":"City","name":"Colorado Springs"},{"@type":"City","name":"Fountain"},{"@type":"City","name":"Security-Widefield"},{"@type":"City","name":"Manitou Springs"},{"@type":"City","name":"Cimarron Hills"},{"@type":"City","name":"Falcon"},{"@type":"City","name":"Monument"},{"@type":"City","name":"Black Forest"},{"@type":"City","name":"Peyton"},{"@type":"City","name":"Woodmoor"},{"@type":"City","name":"Gleneagle"},{"@type":"City","name":"Air Force Academy"},{"@type":"City","name":"Stratmoor"},{"@type":"City","name":"Fort Carson"},{"@type":"City","name":"Peterson SFB"},{"@type":"City","name":"Cheyenne Mountain SFS"},{"@type":"City","name":"Schriever SFB"},{"@type":"City","name":"Ramah"},{"@type":"City","name":"Calhan"},{"@type":"City","name":"Palmer Lake"},{"@type":"City","name":"Crystola"},{"@type":"City","name":"Cascade-Chipita Park"},{"@type":"City","name":"Green Mountain Falls"},{"@type":"City","name":"Woodland Park"},{"@type":"City","name":"Divide"},{"@type":"City","name":"Florissant"},{"@type":"City","name":"Pueblo"},{"@type":"City","name":"Penrose"}],"hasOfferCatalog":{"@type":"OfferCatalog","itemListElement":[{"@type":"Offer","price":"74.99","priceCurrency":"USD","itemOffered":{"@type":"Service","name":"Full synthetic oil change"}},{"@type":"Offer","price":"99.99","priceCurrency":"USD","itemOffered":{"@type":"Service","name":"Alignment"}},{"@type":"Offer","price":"159.99","priceCurrency":"USD","description":"{{ site.data.business.diagnostic_first_price }} first-time diagnostic (45% off). The fee is waived if you approve the repair.","itemOffered":{"@type":"Service","name":"Vehicle Diagnostic"}},{"@type":"Offer","price":"99.99","priceCurrency":"USD","itemOffered":{"@type":"Service","name":"Rideshare inspection"}},{"@type":"Offer","priceSpecification":{"@type":"PriceSpecification","minPrice":"99.99","priceCurrency":"USD"},"itemOffered":{"@type":"Service","name":"Pre-purchase inspection"}}]},"slogan":"Where Integrity Drives.","contactPoint":{"@type":"ContactPoint","contactType":"customer service","telephone":"{{ site.data.business.phone_e164 }}","email":"service@truefixauto.co","areaServed":"US","availableLanguage":"English"}}</script>
 
@@ -437,12 +570,27 @@ layout: null
       <div class="btns">
         <a class="btn btn-book" href="digital-vehicle-inspection-colorado-springs.html">See how it works</a>
         <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
+        <a class="dvi-home-sample-more" href="/sample-inspection.html">See a sample report</a>
       </div>
     </div>
-    <picture>
-      <source srcset="img/digital-vehicle-inspection-780.webp 780w, img/digital-vehicle-inspection-1200.webp 1200w, img/digital-vehicle-inspection.webp 1555w" sizes="(max-width: 900px) calc(100vw - 40px), 550px" type="image/webp">
-      <img src="img/digital-vehicle-inspection.jpg" width="1200" height="781" alt="TrueFix Auto technician holding a tablet with a digital vehicle inspection report" loading="lazy" decoding="async" style="aspect-ratio: 1555 / 1012">
-    </picture>
+    <a class="dvi-home-sample" href="/sample-inspection.html" aria-label="Open the full interactive sample inspection for a 2022 Mazda CX-5 2.5 S AWD">
+      <span class="dvi-home-sample-photo">
+        <picture>
+          <source srcset="img/digital-vehicle-inspection-780.webp 780w, img/digital-vehicle-inspection-1200.webp 1200w, img/digital-vehicle-inspection.webp 1555w" sizes="(max-width: 900px) calc(100vw - 40px), 550px" type="image/webp">
+          <img src="img/digital-vehicle-inspection.jpg" width="1200" height="781" alt="TrueFix Auto technician holding a tablet with a digital vehicle inspection report" loading="lazy" decoding="async">
+        </picture>
+      </span>
+      <span class="dvi-home-sample-body">
+        <span class="dvi-home-sample-kicker">Sample report</span>
+        <span class="dvi-home-sample-vehicle">2022 Mazda CX-5 2.5 S AWD</span>
+        <span class="dvi-home-sample-pills" aria-label="Sample inspection totals">
+          <span class="is-good">21 Good</span>
+          <span class="is-monitor">4 Monitor</span>
+          <span class="is-attention">2 Needs attention</span>
+        </span>
+        <span class="dvi-home-sample-cta">Open full interactive sample →</span>
+      </span>
+    </a>
   </div>
 </section>
 <section class="band white" id="about">
