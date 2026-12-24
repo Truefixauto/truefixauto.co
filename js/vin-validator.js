@@ -24,6 +24,10 @@
   };
   var WEIGHTS = [8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2];
   var NA_PREFIX = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1 };
+  var EMPTY_SPECS = [
+    ["Year", "—"], ["Make", "—"], ["Model", "—"],
+    ["Body", "—"], ["Engine", "—"], ["Plant", "—"]
+  ];
 
   var vinInput = document.getElementById("vv-vin");
   var tiles = document.querySelectorAll(".vv-tile");
@@ -35,23 +39,12 @@
   var mathBox = document.getElementById("vv-math");
   var mathBody = document.getElementById("vv-math-body");
   var mathSum = document.getElementById("vv-math-sum");
-  var breaks = document.getElementById("vv-breaks");
-  var builtEl = document.getElementById("vv-built");
-  var builtSub = document.getElementById("vv-built-sub");
-  var yearEl = document.getElementById("vv-year");
-  var yearSub = document.getElementById("vv-year-sub");
-  var checkEl = document.getElementById("vv-check");
-  var checkSub = document.getElementById("vv-check-sub");
-  var serialEl = document.getElementById("vv-serial");
-  var serialSub = document.getElementById("vv-serial-sub");
-  var actions = document.getElementById("vv-actions");
   var decodeBtn = document.getElementById("vv-decode");
   var recallLink = document.getElementById("vv-recall");
   var statusEl = document.getElementById("vv-status");
-  var specs = document.getElementById("vv-specs");
   var specsName = document.getElementById("vv-specs-name");
   var specGrid = document.getElementById("vv-spec-grid");
-  var copyBtn = document.getElementById("vv-copy");
+  var pasteBtn = document.getElementById("vv-paste");
   var clearBtn = document.getElementById("vv-clear");
   var copyNote = document.getElementById("vv-copy-note");
   var busy = false;
@@ -78,20 +71,6 @@
     }
     var rem = sum % 11;
     return { rows: rows, sum: sum, rem: rem, expected: rem === 10 ? "X" : String(rem) };
-  }
-
-  function decodeYear(ch) {
-    if (!ch) return "";
-    var base = YEAR_MAP[ch];
-    if (!base) return "";
-    var now = new Date().getFullYear();
-    var next = base + 30;
-    if (next <= now + 1) return String(next);
-    return String(base);
-  }
-
-  function regionOf(vin) {
-    return WMI[vin.charAt(0)] || null;
   }
 
   function isNorthAmerica(vin) {
@@ -146,39 +125,38 @@
         tile.classList.add("is-badchar");
       }
       if (i === 8 && vin.length === 17 && state.ready) {
-        tile.classList.remove("is-on");
         tile.classList.add(state.valid ? "is-ok" : "is-bad");
-        tile.textContent = state.valid ? "✓" : "✗";
       }
     }
   }
 
-  function renderBreaks(vin, state) {
-    if (!vin) {
-      breaks.hidden = true;
-      return;
+  function renderSpecPlaceholders() {
+    specGrid.innerHTML = "";
+    for (var i = 0; i < EMPTY_SPECS.length; i++) {
+      var box = document.createElement("div");
+      box.className = "vv-spec";
+      var label = document.createElement("span");
+      label.textContent = EMPTY_SPECS[i][0];
+      var value = document.createElement("strong");
+      value.textContent = EMPTY_SPECS[i][1];
+      box.appendChild(label);
+      box.appendChild(value);
+      specGrid.appendChild(box);
     }
-    breaks.hidden = false;
-    var region = regionOf(vin);
-    var wmi = vin.slice(0, 3);
-    builtEl.textContent = region ? region[1] : (vin.charAt(0) ? "Region " + vin.charAt(0) : "—");
-    builtSub.textContent = wmi ? "WMI " + wmi + (region ? " · " + region[0] : "") : "Position 1 country / region + WMI";
-    var year = vin.length >= 10 ? decodeYear(vin.charAt(9)) : "";
-    yearEl.textContent = year || (vin.length >= 10 ? "Not encoded" : "—");
-    yearSub.textContent = vin.length >= 10
-      ? "Position 10 is " + vin.charAt(9) + (isNorthAmerica(vin) ? " · 30-year cycle" : " · optional outside North America")
-      : "Position 10 · 30-year cycle";
-    if (vin.length === 17 && state.expected) {
-      checkEl.textContent = state.valid ? "Pass · " + vin.charAt(8) : "Fail · " + vin.charAt(8);
-      checkSub.textContent = state.valid
-        ? "Calculated " + state.expected
-        : "Position 9 is " + vin.charAt(8) + " · calculated " + state.expected;
+    specsName.textContent = "Year, make, model, body, engine, and plant appear here after a decode.";
+  }
+
+  function setHandoff(vin, ready) {
+    decodeBtn.disabled = !ready;
+    if (ready) {
+      recallLink.href = "recall-checker.html?vin=" + encodeURIComponent(vin);
+      recallLink.classList.remove("is-disabled");
+      recallLink.removeAttribute("aria-disabled");
     } else {
-      checkEl.textContent = vin.length >= 9 ? vin.charAt(8) : "—";
-      checkSub.textContent = "Position 9 · ISO 3779";
+      recallLink.href = "recall-checker.html";
+      recallLink.classList.add("is-disabled");
+      recallLink.setAttribute("aria-disabled", "true");
     }
-    serialEl.textContent = vin.length >= 12 ? vin.slice(11) : "—";
-    serialSub.textContent = "Positions 12–17";
   }
 
   function renderVerdict(vin) {
@@ -187,18 +165,19 @@
     verdictNote.hidden = true;
     mathBox.hidden = true;
     mathBox.open = false;
-    actions.hidden = true;
-    specs.hidden = true;
     setStatus("", "");
+    renderSpecPlaceholders();
+    setHandoff(vin, false);
 
     if (!vin) {
-      verdict.hidden = true;
-      breaks.hidden = true;
+      verdict.className = "vv-verdict is-idle";
+      verdictKicker.textContent = "Check digit";
+      verdictTitle.textContent = "Waiting for 17 characters";
+      verdictSub.textContent = "Type or paste a VIN. The ISO 3779 badge updates as soon as the 17th character lands.";
       renderTiles("", state);
       return state;
     }
 
-    verdict.hidden = false;
     if (hits.length) {
       var labels = hits.map(function (hit) { return hit.ch + " at position " + hit.pos; }).join(", ");
       verdict.className = "vv-verdict is-bad";
@@ -206,17 +185,15 @@
       verdictTitle.textContent = "I, O, and Q never appear in a VIN";
       verdictSub.textContent = "Found " + labels + ". Those letters are never used in VINs, to avoid confusion with 1 and 0.";
       renderTiles(vin, state);
-      renderBreaks(vin, state);
       return state;
     }
 
     if (vin.length < 17) {
       verdict.className = "vv-verdict is-warn";
-      verdictKicker.textContent = "Wrong length";
+      verdictKicker.textContent = "Need more characters";
       verdictTitle.textContent = vin.length + " of 17 characters";
-      verdictSub.textContent = "A modern VIN is 17 characters. Vehicles built before 1981 used shorter VINs with no check digit.";
+      verdictSub.textContent = "A modern VIN is 17 characters. Keep typing or paste the full stamp.";
       renderTiles(vin, state);
-      renderBreaks(vin, state);
       return state;
     }
 
@@ -229,26 +206,22 @@
 
     if (state.valid) {
       verdict.className = "vv-verdict is-ok";
-      verdictKicker.textContent = "VALID VIN";
-      verdictTitle.textContent = "Check digit verified · Position 9 matches ISO 3779 checksum";
-      verdictSub.textContent = "Position 9 is " + vin.charAt(8) + ". The weighted sum mod 11 matches.";
+      verdictKicker.textContent = "Check digit passed";
+      verdictTitle.textContent = "ISO 3779 match · Position 9 is " + vin.charAt(8);
+      verdictSub.textContent = "The weighted sum mod 11 equals the check digit. Decode the VIN next to confirm the vehicle.";
     } else {
       verdict.className = "vv-verdict is-bad";
-      verdictKicker.textContent = "INVALID CHECK DIGIT";
-      verdictTitle.textContent = "Position 9 is " + vin.charAt(8) + " — ISO 3779 checksum expects " + info.expected;
-      verdictSub.textContent = "The other 16 characters produce check digit " + info.expected + ".";
+      verdictKicker.textContent = "Check digit failed";
+      verdictTitle.textContent = "Position 9 is " + vin.charAt(8) + " · expected " + info.expected;
+      verdictSub.textContent = "The other 16 characters produce check digit " + info.expected + ". Re-read the stamp before you trust this VIN.";
       if (!isNorthAmerica(vin)) {
         verdictNote.hidden = false;
-        verdictNote.textContent = "Position 1 is " + vin.charAt(0) + ", a European / non-North America region where the ISO 3779 check digit is optional.";
+        verdictNote.textContent = "Position 1 is " + vin.charAt(0) + ", a region where the ISO 3779 check digit is optional.";
       }
     }
 
     renderTiles(vin, state);
-    renderBreaks(vin, state);
-    if (VIN_OK.test(vin)) {
-      actions.hidden = false;
-      recallLink.href = "recall-checker.html?vin=" + encodeURIComponent(vin);
-    }
+    if (VIN_OK.test(vin)) setHandoff(vin, true);
     return state;
   }
 
@@ -273,17 +246,15 @@
 
   function fillSpecs(row) {
     specGrid.innerHTML = "";
-    var engine = [row.EngineCylinders ? row.EngineCylinders + " cyl" : "", row.DisplacementL ? row.DisplacementL + "L" : "", row.EngineModel || ""]
+    var liters = row.DisplacementL ? (Math.round(Number(row.DisplacementL) * 10) / 10) + "L" : "";
+    var engine = [row.EngineCylinders ? row.EngineCylinders + " cyl" : "", liters, row.EngineModel || ""]
       .filter(Boolean).join(" · ");
     var specsList = [
       ["Year", row.ModelYear],
       ["Make", row.Make],
       ["Model", row.Model],
-      ["Trim", row.Trim],
       ["Body", row.BodyClass],
       ["Engine", engine],
-      ["Fuel", row.FuelTypePrimary],
-      ["Drive", row.DriveType],
       ["Plant", [row.PlantCity, row.PlantState, row.PlantCountry].filter(Boolean).join(", ")]
     ];
     for (var i = 0; i < specsList.length; i++) {
@@ -318,21 +289,19 @@
     });
   });
 
-  copyBtn.addEventListener("click", function () {
-    var vin = cleanVin(vinInput.value);
-    if (!vin) return;
-    var done = function () {
-      copyNote.hidden = false;
-      copyNote.textContent = "VIN copied.";
+  pasteBtn.addEventListener("click", function () {
+    var done = function (text) {
+      applyVin(text);
+      vinInput.focus();
     };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(vin).then(done).catch(function () {
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      navigator.clipboard.readText().then(done).catch(function () {
         copyNote.hidden = false;
-        copyNote.textContent = vin;
+        copyNote.textContent = "Clipboard access was blocked. Paste into the plate instead.";
       });
     } else {
       copyNote.hidden = false;
-      copyNote.textContent = vin;
+      copyNote.textContent = "Paste into the plate with your keyboard.";
     }
   });
 
@@ -345,7 +314,6 @@
     var vin = cleanVin(vinInput.value);
     if (!VIN_OK.test(vin) || busy) return;
     busy = true;
-    specs.hidden = true;
     setStatus("Decoding VIN with NHTSA…", "load");
     fetchJson(DECODE_URL + encodeURIComponent(vin) + "?format=json")
       .then(function (data) {
@@ -356,7 +324,6 @@
         if (!year || !make || !model) throw new Error("decode");
         specsName.textContent = [year, String(make).toUpperCase(), model].filter(Boolean).join(" ");
         fillSpecs(row);
-        specs.hidden = false;
         setStatus("", "");
       })
       .catch(function (err) {
@@ -366,5 +333,6 @@
       .finally(function () { busy = false; });
   });
 
-  applyVin(vinInput.value);
+  var params = new URLSearchParams(window.location.search);
+  applyVin(params.get("vin") || vinInput.value);
 })();

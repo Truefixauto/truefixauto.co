@@ -8,20 +8,20 @@ layout: null
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Free VIN Validator &amp; Check Digit Calculator | TrueFix Auto Colorado Springs</title>
-<meta name="description" content="Validate any 17-character VIN and calculate the ISO 3779 check digit in your browser. Free, no signup. TrueFix Auto in Colorado Springs.">
+<title>Check a VIN Before You Buy or Book | TrueFix Auto Colorado Springs</title>
+<meta name="description" content="Paste a 17-character VIN, confirm the ISO check digit, decode year, make, and model from NHTSA, then check recalls. Free TrueFix Auto Toolbox tool for Colorado Springs drivers.">
 <link rel="canonical" href="https://truefixauto.co/vin-validator.html">
 <meta property="og:url" content="https://truefixauto.co/vin-validator.html">
-<meta property="og:title" content="Free VIN Validator &amp; Check Digit Calculator | TrueFix Auto Colorado Springs">
-<meta property="og:description" content="Validate any 17-character VIN and calculate the ISO 3779 check digit in your browser. Free, no signup. TrueFix Auto in Colorado Springs.">
+<meta property="og:title" content="Check a VIN Before You Buy or Book | TrueFix Auto Colorado Springs">
+<meta property="og:description" content="Paste a 17-character VIN, confirm the ISO check digit, decode year, make, and model from NHTSA, then check recalls. Free TrueFix Auto Toolbox tool for Colorado Springs drivers.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TrueFix Auto">
 <meta property="og:image" content="https://truefixauto.co/img/shop-exterior.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Free VIN Validator &amp; Check Digit Calculator | TrueFix Auto Colorado Springs">
-<meta name="twitter:description" content="Validate any 17-character VIN and calculate the ISO 3779 check digit in your browser. Free, no signup. TrueFix Auto in Colorado Springs.">
+<meta name="twitter:title" content="Check a VIN Before You Buy or Book | TrueFix Auto Colorado Springs">
+<meta name="twitter:description" content="Paste a 17-character VIN, confirm the ISO check digit, decode year, make, and model from NHTSA, then check recalls. Free TrueFix Auto Toolbox tool for Colorado Springs drivers.">
 <meta name="twitter:image" content="https://truefixauto.co/img/shop-exterior.jpg">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
@@ -37,10 +37,10 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css?v=58">
-<link rel="stylesheet" href="css/vin-validator.css?v=1">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Free VIN Validator & Check Digit Calculator","url":"https://truefixauto.co/vin-validator.html","description":"Validate any 17-character VIN and calculate the ISO 3779 check digit in your browser. Free, no signup. TrueFix Auto in Colorado Springs.","isPartOf":{"@type":"WebSite","name":"TrueFix Auto","url":"https://truefixauto.co/"},"publisher":{"@id":"https://truefixauto.co/#business"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"TrueFix Toolbox","item":"https://truefixauto.co/toolbox.html"},{"@type":"ListItem","position":3,"name":"VIN Validator","item":"https://truefixauto.co/vin-validator.html"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is a VIN check digit calculated?","acceptedAnswer":{"@type":"Answer","text":"Each character is transliterated to a number (A=1, B=2, and so on, skipping I, O, and Q), multiplied by a position weight (8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2), and the products are summed. The sum modulo 11 is the check digit. A remainder of 10 is written as X. It must equal position 9."}},{"@type":"Question","name":"Which letters never appear in a VIN?","acceptedAnswer":{"@type":"Answer","text":"I, O, and Q are never used anywhere in a 17-character VIN, to avoid confusion with 1 and 0. If you see one, a character has been misread, often from a photo or a worn stamp."}},{"@type":"Question","name":"Can a VIN pass the check digit and still be wrong?","acceptedAnswer":{"@type":"Answer","text":"Yes. The check digit catches most single-character errors, but not every combination. Decode the VIN against a vehicle database to confirm make, model, and specs."}},{"@type":"Question","name":"Why doesn't my European VIN have a valid check digit?","acceptedAnswer":{"@type":"Answer","text":"The check digit in position 9 is mandatory for vehicles built for North America. Under ISO 3779 it is optional elsewhere, so many European manufacturers put a filler there instead, and some do not encode the model year in position 10."}},{"@type":"Question","name":"My VIN is fewer than 17 characters. Is it invalid?","acceptedAnswer":{"@type":"Answer","text":"Vehicles built before 1981 used shorter, manufacturer-specific VINs with no check digit. This validator covers the standardized 17-character era from 1981 onward."}}]}</script>
+<link rel="stylesheet" href="css/vin-validator.css?v=2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Check a VIN Before You Buy or Book","url":"https://truefixauto.co/vin-validator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Paste a 17-character VIN, confirm the ISO check digit, decode year, make, and model from NHTSA, then check recalls. Free TrueFix Auto Toolbox tool for Colorado Springs drivers.","isPartOf":{"@type":"WebSite","name":"TrueFix Auto","url":"https://truefixauto.co/"},"publisher":{"@id":"https://truefixauto.co/#business"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"TrueFix Toolbox","item":"https://truefixauto.co/toolbox.html"},{"@type":"ListItem","position":3,"name":"VIN Check","item":"https://truefixauto.co/vin-validator.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where do I find the VIN on my vehicle?","acceptedAnswer":{"@type":"Answer","text":"Most cars show the VIN in three places. Look through the windshield at the lower driver's-side corner of the dash. Open the driver's door and read the sticker on the jamb. You can also find it on the registration card and the insurance card. Match all three before you buy or book service."}},{"@type":"Question","name":"Does a valid VIN mean a used car has a clean history?","acceptedAnswer":{"@type":"Answer","text":"No. A passing check digit only means the 17 characters are internally consistent. It does not report accidents, title brands, odometer issues, or open recalls. Decode the VIN, run a recall check, and have the car inspected before money changes hands."}},{"@type":"Question","name":"What should I do if a seller's VIN fails the check digit?","acceptedAnswer":{"@type":"Answer","text":"Stop and re-read the stamp. A failed digit often means a mistyped character, photo glare, or I, O, or Q mixed up with 1 or 0. If the VIN on the dash, door jamb, and paperwork do not match, walk away and do not send a deposit. A mismatched VIN is a paperwork problem, not a small typo to ignore."}},{"@type":"Question","name":"Why doesn't every 17-character VIN pass the North American check digit?","acceptedAnswer":{"@type":"Answer","text":"Position 9 is required on vehicles built for the U.S., Canada, and Mexico. Many European-market VINs use a filler in that slot, so a fail here can still be a real overseas VIN. Confirm the country from the first character and decode the rest of the number before you treat it as fake."}},{"@type":"Question","name":"Should I get a pre-purchase inspection in Colorado Springs before buying?","acceptedAnswer":{"@type":"Answer","text":"Yes, if you are about to buy a used car. A VIN check is a first look. TrueFix Auto can inspect the vehicle in person at 3826 E Pikes Peak Ave. Tap Schedule Service or call the shop, and we will show you what we find before you commit."}}]}</script>
 </head>
 <body id="tfa-vin">
 <a class="skip" href="#content">Skip to content</a>
@@ -51,160 +51,205 @@ layout: null
   <div class="vv-hero-inner">
     <div class="vv-pills">
       <a class="vv-back" href="toolbox.html">← TrueFix Auto Toolbox</a>
-      <p class="vv-pill"><span class="vv-live-dot" aria-hidden="true"></span>Runs locally in your browser · Free · No signup</p>
+      <p class="vv-pill"><span class="vv-live-dot" aria-hidden="true"></span>Local check digit · Free · No signup</p>
     </div>
-    <h1 id="vv-heading">Validate any VIN. See what it means.</h1>
-    <p class="vv-sub">Type a 17-character VIN to verify the ISO 3779 check digit and light up manufacturer, year, plant, and serial.</p>
-    <form id="vv-form" novalidate>
-      <div class="vv-search">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <label class="skip" for="vv-vin" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">17-character VIN</label>
-        <input id="vv-vin" name="vin" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="e.g. 19XFC2F5XJE000001">
-      </div>
-      <div class="vv-input-actions">
-        <button class="vv-ghost" type="button" id="vv-copy">Copy VIN</button>
-        <button class="vv-ghost" type="button" id="vv-clear">Clear</button>
-      </div>
-    </form>
-    <div class="vv-samples">
-      <button class="vv-sample" type="button" data-vin="19XFC2F5XJE000001">Try valid VIN</button>
-      <button class="vv-sample" type="button" data-vin="19XFC2F50JE000001">Try bad check digit</button>
-    </div>
-    <p class="vv-copy-note" id="vv-copy-note" hidden></p>
-    <div class="vv-decode">
-      <div class="vv-tiles" id="vv-tiles" aria-hidden="true">
-        <span class="vv-tile is-wmi">·</span><span class="vv-tile is-wmi">·</span><span class="vv-tile is-wmi">·</span>
-        <span class="vv-tile is-desc">·</span><span class="vv-tile is-desc">·</span><span class="vv-tile is-desc">·</span><span class="vv-tile is-desc">·</span><span class="vv-tile is-desc">·</span>
-        <span class="vv-tile is-check">·</span>
-        <span class="vv-tile is-year">·</span>
-        <span class="vv-tile is-plant">·</span>
-        <span class="vv-tile is-serial">·</span><span class="vv-tile is-serial">·</span><span class="vv-tile is-serial">·</span><span class="vv-tile is-serial">·</span><span class="vv-tile is-serial">·</span><span class="vv-tile is-serial">·</span>
-      </div>
-      <div class="vv-groups" aria-hidden="true">
-        <span class="vv-g-wmi"><span class="vv-long">1–3 WMI</span><span class="vv-short">WMI</span></span>
-        <span class="vv-g-desc"><span class="vv-long">4–8 Attributes</span><span class="vv-short">VDS</span></span>
-        <span class="vv-g-check">9</span>
-        <span class="vv-g-year"><span class="vv-long">Year</span><span class="vv-short">Yr</span></span>
-        <span class="vv-g-plant"><span class="vv-long">Plant</span><span class="vv-short">Pl</span></span>
-        <span class="vv-g-serial"><span class="vv-long">12–17 Serial</span><span class="vv-short">Serial</span></span>
-      </div>
-      <p class="vv-legend">1–3 WMI (Manufacturer / Region) · 4–8 Vehicle attributes (VDS) · 9 Check digit · 10 Model year · 11 Assembly plant · 12–17 Serial number</p>
-    </div>
-    <article class="vv-verdict" id="vv-verdict" hidden aria-live="polite">
-      <p class="vv-verdict-kicker" id="vv-verdict-kicker">VIN check</p>
-      <h2 id="vv-verdict-title">Enter a VIN</h2>
-      <p id="vv-verdict-sub"></p>
-      <p class="vv-verdict-note" id="vv-verdict-note" hidden></p>
-      <details class="vv-math" id="vv-math" hidden>
-        <summary>Show check-digit math</summary>
-        <div class="vv-math-wrap">
-          <table>
-            <thead>
-              <tr><th>Pos</th><th>Char</th><th>Value</th><th>Weight</th><th>Product</th></tr>
-            </thead>
-            <tbody id="vv-math-body"></tbody>
-          </table>
-          <p class="vv-math-sum" id="vv-math-sum"></p>
+    <h1 id="vv-heading">Check a VIN Before You Buy or Book</h1>
+    <p class="vv-sub">Stamp the 17 characters from the windshield, door jamb, or paperwork. We verify the ISO 3779 digit in your browser, then you can pull NHTSA specs and recalls.</p>
+    <div class="vv-workspace">
+      <div class="vv-col vv-col-left">
+        <form id="vv-form" class="vv-plate" novalidate>
+          <p class="vv-plate-kicker">Vehicle identification number</p>
+          <label class="skip" for="vv-vin" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">17-character VIN</label>
+          <input id="vv-vin" name="vin" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="Paste 17-character VIN">
+          <div class="vv-plate-actions">
+            <button class="vv-sample" type="button" data-vin="1HGCM82633A004352">Sample VIN</button>
+            <button class="vv-ghost" type="button" id="vv-paste">Paste</button>
+            <button class="vv-ghost" type="button" id="vv-clear">Clear</button>
+          </div>
+        </form>
+        <p class="vv-copy-note" id="vv-copy-note" hidden></p>
+        <div class="vv-decode">
+          <div class="vv-tiles" id="vv-tiles" aria-hidden="true">
+            <span class="vv-tile is-wmi">·</span><span class="vv-tile is-wmi">·</span><span class="vv-tile is-wmi">·</span>
+            <span class="vv-tile is-desc">·</span><span class="vv-tile is-desc">·</span><span class="vv-tile is-desc">·</span><span class="vv-tile is-desc">·</span><span class="vv-tile is-desc">·</span>
+            <span class="vv-tile is-check">·</span>
+            <span class="vv-tile is-year">·</span>
+            <span class="vv-tile is-plant">·</span>
+            <span class="vv-tile is-serial">·</span><span class="vv-tile is-serial">·</span><span class="vv-tile is-serial">·</span><span class="vv-tile is-serial">·</span><span class="vv-tile is-serial">·</span><span class="vv-tile is-serial">·</span>
+          </div>
+          <div class="vv-groups" aria-hidden="true">
+            <span class="vv-g-wmi"><span class="vv-long">Builder</span><span class="vv-short">WMI</span></span>
+            <span class="vv-g-desc"><span class="vv-long">Vehicle</span><span class="vv-short">Desc</span></span>
+            <span class="vv-g-check">9</span>
+            <span class="vv-g-year"><span class="vv-long">Year</span><span class="vv-short">Yr</span></span>
+            <span class="vv-g-plant"><span class="vv-long">Plant</span><span class="vv-short">Pl</span></span>
+            <span class="vv-g-serial">Serial</span>
+          </div>
         </div>
-      </details>
-    </article>
-    <div class="vv-breaks" id="vv-breaks" hidden>
-      <article class="vv-break">
-        <p class="vv-break-label">Built in</p>
-        <strong id="vv-built">—</strong>
-        <p id="vv-built-sub">Position 1 country / region + WMI</p>
-      </article>
-      <article class="vv-break">
-        <p class="vv-break-label">Model year</p>
-        <strong id="vv-year">—</strong>
-        <p id="vv-year-sub">Position 10 · 30-year cycle</p>
-      </article>
-      <article class="vv-break">
-        <p class="vv-break-label">Check digit</p>
-        <strong id="vv-check">—</strong>
-        <p id="vv-check-sub">Position 9 · ISO 3779</p>
-      </article>
-      <article class="vv-break">
-        <p class="vv-break-label">Serial number</p>
-        <strong id="vv-serial">—</strong>
-        <p id="vv-serial-sub">Positions 12–17</p>
-      </article>
+        <article class="vv-verdict is-idle" id="vv-verdict" aria-live="polite">
+          <p class="vv-verdict-kicker" id="vv-verdict-kicker">Check digit</p>
+          <h2 id="vv-verdict-title">Waiting for 17 characters</h2>
+          <p id="vv-verdict-sub">Type or paste a VIN. The ISO 3779 badge updates as soon as the 17th character lands.</p>
+          <p class="vv-verdict-note" id="vv-verdict-note" hidden></p>
+          <details class="vv-math" id="vv-math" hidden>
+            <summary>Show check-digit math</summary>
+            <div class="vv-math-wrap">
+              <table>
+                <thead>
+                  <tr><th>Pos</th><th>Char</th><th>Value</th><th>Weight</th><th>Product</th></tr>
+                </thead>
+                <tbody id="vv-math-body"></tbody>
+              </table>
+              <p class="vv-math-sum" id="vv-math-sum"></p>
+            </div>
+          </details>
+        </article>
+      </div>
+      <div class="vv-col vv-col-right">
+        <article class="vv-specs" id="vv-specs">
+          <p class="vv-panel-kicker">Live vehicle specs</p>
+          <h2>NHTSA vPIC decode</h2>
+          <p class="vv-specs-name" id="vv-specs-name">Year, make, model, body, engine, and plant appear here after a decode.</p>
+          <div class="vv-spec-grid" id="vv-spec-grid">
+            <div class="vv-spec"><span>Year</span><strong>—</strong></div>
+            <div class="vv-spec"><span>Make</span><strong>—</strong></div>
+            <div class="vv-spec"><span>Model</span><strong>—</strong></div>
+            <div class="vv-spec"><span>Body</span><strong>—</strong></div>
+            <div class="vv-spec"><span>Engine</span><strong>—</strong></div>
+            <div class="vv-spec"><span>Plant</span><strong>—</strong></div>
+          </div>
+          <button class="vv-go" type="button" id="vv-decode" disabled>Decode this VIN with NHTSA</button>
+          <p class="vv-status" id="vv-status" hidden aria-live="polite"></p>
+        </article>
+        <a class="vv-recall is-disabled" id="vv-recall" href="recall-checker.html" aria-disabled="true">Check Recalls for This VIN</a>
+        <article class="vv-shop">
+          <p class="vv-panel-kicker">Colorado Springs shop</p>
+          <h2>Buying used? Get a Pre-Purchase Inspection</h2>
+          <p>A VIN check is a first look. TrueFix Auto can inspect the car in person at {{ site.data.business.street }}, {{ site.data.business.city_line }}. {{ site.data.business.hours }}</p>
+          <div class="btns">
+            <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
+            <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call {{ site.data.business.phone_display }}</a>
+          </div>
+        </article>
+      </div>
     </div>
-    <div class="vv-actions" id="vv-actions" hidden>
-      <button class="vv-go" type="button" id="vv-decode">Decode full vehicle specs (NHTSA)</button>
-      <a class="vv-recall" id="vv-recall" href="recall-checker.html">Check this VIN for recalls →</a>
+  </div>
+</section>
+<section class="vv-section vv-find" aria-labelledby="vv-find-heading">
+  <div class="vv-wrap">
+    <h2 id="vv-find-heading">Where to Find Your VIN</h2>
+    <p class="vv-lead">Three places cover almost every passenger car and light truck. Read the stamp, then type it into the plate above.</p>
+    <div class="vv-find-grid">
+      <figure class="vv-diagram">
+        <svg viewBox="0 0 640 300" role="img" aria-labelledby="vv-diagram-title vv-diagram-desc">
+          <title id="vv-diagram-title">Where to find a VIN on a car</title>
+          <desc id="vv-diagram-desc">Side view of a car with numbered callouts for the windshield dash plate, the driver door jamb sticker, and the registration or insurance card.</desc>
+          <rect width="640" height="300" fill="#101612"/>
+          <ellipse cx="292" cy="248" rx="188" ry="12" fill="#0b100d"/>
+          <path d="M78 176c4-18 16-30 34-36l28-8 36-46c10-12 24-20 42-22h92c22 0 40 8 54 24l28 34h70c22 0 40 10 50 28l8 16c4 10 2 22-6 30H86c-10-6-12-14-8-20z" fill="#1b261e" stroke="#4ea832" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M168 132l30-40c6-8 16-12 28-12h78c14 0 26 6 34 16l24 36H168z" fill="#0f1712" stroke="#5ac93c" stroke-width="2"/>
+          <path d="M176 128h70v-32c-8 0-16 4-22 10l-18 22h-30z" fill="#152018"/>
+          <path d="M254 96h70c10 0 18 4 24 12l16 20H254V96z" fill="#152018"/>
+          <path d="M248 132v52" stroke="#4ea832" stroke-width="2"/>
+          <path d="M318 132v52" stroke="#3d4a40" stroke-width="2"/>
+          <rect x="188" y="148" width="46" height="18" rx="2" fill="#c5ccd4" stroke="#6b7280"/>
+          <text x="211" y="161" text-anchor="middle" fill="#1f2937" font-size="10" font-family="ui-monospace, monospace" font-weight="700">VIN</text>
+          <circle cx="156" cy="214" r="26" fill="#0b100d" stroke="#5ac93c" stroke-width="3"/>
+          <circle cx="156" cy="214" r="11" fill="#1a241c" stroke="#4ea832" stroke-width="2"/>
+          <circle cx="430" cy="214" r="26" fill="#0b100d" stroke="#5ac93c" stroke-width="3"/>
+          <circle cx="430" cy="214" r="11" fill="#1a241c" stroke="#4ea832" stroke-width="2"/>
+          <circle cx="92" cy="78" r="16" fill="#4ea832"/>
+          <text x="92" y="83" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">1</text>
+          <path d="M106 88l78 58" stroke="#5ac93c" stroke-width="2"/>
+          <circle cx="292" cy="42" r="16" fill="#4ea832"/>
+          <text x="292" y="47" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">2</text>
+          <path d="M292 58v70" stroke="#5ac93c" stroke-width="2"/>
+          <circle cx="548" cy="70" r="16" fill="#4ea832"/>
+          <text x="548" y="75" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">3</text>
+          <rect x="500" y="100" width="92" height="58" rx="6" fill="#e8edf2" stroke="#94a3b8"/>
+          <path d="M514 116h64M514 130h50M514 144h58" stroke="#64748b" stroke-width="2"/>
+          <path d="M500 128h-28" stroke="#5ac93c" stroke-width="2"/>
+        </svg>
+      </figure>
+      <ol class="vv-find-list">
+        <li>
+          <span>1</span>
+          <div>
+            <h3>Lower driver's-side windshield corner</h3>
+            <p>Stand outside the car and look through the glass at the dash. The metal or plastic VIN plate sits on the driver's side, closest to the windshield pillar.</p>
+          </div>
+        </li>
+        <li>
+          <span>2</span>
+          <div>
+            <h3>Driver's door jamb sticker</h3>
+            <p>Open the driver's door. The certification label on the jamb lists the VIN, tire pressures, and build date. Match it to the dash plate.</p>
+          </div>
+        </li>
+        <li>
+          <span>3</span>
+          <div>
+            <h3>Registration or insurance card</h3>
+            <p>The paperwork VIN should match the car. If a seller's listing, title, and dash stamp disagree, stop and sort that out before you pay.</p>
+          </div>
+        </li>
+      </ol>
     </div>
-    <p class="vv-status" id="vv-status" hidden aria-live="polite"></p>
-    <article class="vv-specs" id="vv-specs" hidden>
-      <h2>NHTSA vehicle specs</h2>
-      <p class="vv-specs-name" id="vv-specs-name"></p>
-      <div class="vv-spec-grid" id="vv-spec-grid"></div>
-    </article>
   </div>
 </section>
 <section class="vv-section vv-guide" aria-labelledby="vv-guide-heading">
   <div class="vv-wrap">
-    <h2 id="vv-guide-heading">How to read a 17-character VIN</h2>
+    <h2 id="vv-guide-heading">A mechanic's 3-part VIN read</h2>
+    <p class="vv-lead">You do not need the factory code book. Read the 17 characters in three groups, then let the check digit tell you if the stamp was copied cleanly.</p>
     <div class="vv-guide-grid">
       <article class="vv-guide-card">
-        <h3>Positions 1–3 · WMI</h3>
-        <p>World Manufacturer Identifier. Position 1 is the build region (1, 4, 5 = USA; 2 = Canada; 3 = Mexico; J = Japan; W = Germany). Positions 2–3 identify the manufacturer.</p>
+        <p class="vv-guide-num">01</p>
+        <h3>Who Built It (Digits 1–3)</h3>
+        <p>The first three characters are the World Manufacturer Identifier. Digit 1 is the country or region. Digits 2 and 3 name the manufacturer. Together they tell you who built the vehicle and where it was meant to be sold.</p>
       </article>
       <article class="vv-guide-card">
-        <h3>Positions 4–8 · Vehicle attributes</h3>
-        <p>Vehicle Descriptor Section. Each manufacturer encodes model, body, engine, restraints, and drivetrain here.</p>
+        <p class="vv-guide-num">02</p>
+        <h3>What You're Driving (Digits 4–8 &amp; 10)</h3>
+        <p>Digits 4 through 8 are the vehicle descriptor. Makers pack body style, engine, restraints, and model line into this block. Digit 10 is the model year on a 30-year cycle. Decode this stretch when you need to know what you are actually looking at.</p>
       </article>
       <article class="vv-guide-card">
-        <h3>Position 9 · Check digit</h3>
-        <p>ISO 3779 checksum over the other 16 characters. Weighted values sum mod 11 and must equal this digit. 10 is written as X.</p>
-      </article>
-      <article class="vv-guide-card">
-        <h3>Position 10 · Model year</h3>
-        <p>Model year on a 30-year cycle: A = 1980 or 2010, B = 1981 or 2011, and so on. I, O, Q, U, Z, and 0 are never used here.</p>
-      </article>
-      <article class="vv-guide-card">
-        <h3>Position 11 · Assembly plant</h3>
-        <p>A manufacturer-specific code for the factory that assembled the vehicle.</p>
-      </article>
-      <article class="vv-guide-card">
-        <h3>Positions 12–17 · Serial</h3>
-        <p>Sequential production number. Together with the WMI and attributes it makes every VIN unique.</p>
+        <p class="vv-guide-num">03</p>
+        <h3>Authenticity &amp; Production (Digits 9, 11–17)</h3>
+        <p>Digit 9 is the ISO 3779 check digit. It catches most typos and many tampered VINs. Digit 11 is the assembly plant. Digits 12 through 17 are the unique serial for that unit.</p>
       </article>
     </div>
-  </div>
-</section>
-<section class="vv-section vv-faq" aria-labelledby="vv-faq-heading">
-  <div class="vv-wrap">
-    <h2 id="vv-faq-heading">VIN validation FAQ</h2>
-    <div class="vv-faq-list">
-      <details>
-        <summary>How is a VIN check digit calculated?</summary>
-        <p>Each character is transliterated to a number (A=1, B=2 … skipping I, O, and Q), multiplied by a position weight (8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2), and the products are summed. The sum modulo 11 is the check digit — a remainder of 10 is written as X. It must equal position 9.</p>
-      </details>
-      <details>
-        <summary>Which letters never appear in a VIN?</summary>
-        <p>I, O, and Q are never used anywhere in a 17-character VIN, to avoid confusion with 1 and 0. If you see one, a character has been misread — often from a photo or a worn stamp.</p>
-      </details>
-      <details>
-        <summary>Can a VIN pass the check digit and still be wrong?</summary>
-        <p>Yes. The check digit catches most single-character errors, but not every combination. To confirm a VIN belongs to a real vehicle, decode it against a vehicle database, which also returns the exact make, model, and specs.</p>
-      </details>
-      <details>
-        <summary>Why doesn't my European VIN have a valid check digit?</summary>
-        <p>The check digit in position 9 is only mandatory for vehicles built for North America. Under ISO 3779 it is optional elsewhere, so many European manufacturers put a filler there instead (Volkswagen often uses Z), and some don't encode the model year in position 10 either. A European VIN without a matching check digit can still be normal.</p>
-      </details>
-      <details>
-        <summary>My VIN is fewer than 17 characters — is it invalid?</summary>
-        <p>Vehicles built before 1981 used shorter, manufacturer-specific VINs with no check digit. This validator covers the standardized 17-character era from 1981 onward.</p>
-      </details>
+    <div class="vv-faq" aria-labelledby="vv-faq-heading">
+      <h2 id="vv-faq-heading">Colorado Springs VIN questions</h2>
+      <div class="vv-faq-list">
+        <details>
+          <summary>Where do I find the VIN on my vehicle?</summary>
+          <p>Most cars show the VIN in three places. Look through the windshield at the lower driver's-side corner of the dash. Open the driver's door and read the sticker on the jamb. You can also find it on the registration card and the insurance card. Match all three before you buy or book service.</p>
+        </details>
+        <details>
+          <summary>Does a valid VIN mean a used car has a clean history?</summary>
+          <p>No. A passing check digit only means the 17 characters are internally consistent. It does not report accidents, title brands, odometer issues, or open recalls. Decode the VIN, run a recall check, and have the car inspected before money changes hands.</p>
+        </details>
+        <details>
+          <summary>What should I do if a seller's VIN fails the check digit?</summary>
+          <p>Stop and re-read the stamp. A failed digit often means a mistyped character, photo glare, or I, O, or Q mixed up with 1 or 0. If the VIN on the dash, door jamb, and paperwork do not match, walk away and do not send a deposit. A mismatched VIN is a paperwork problem, not a small typo to ignore.</p>
+        </details>
+        <details>
+          <summary>Why doesn't every 17-character VIN pass the North American check digit?</summary>
+          <p>Position 9 is required on vehicles built for the U.S., Canada, and Mexico. Many European-market VINs use a filler in that slot, so a fail here can still be a real overseas VIN. Confirm the country from the first character and decode the rest of the number before you treat it as fake.</p>
+        </details>
+        <details>
+          <summary>Should I get a pre-purchase inspection in Colorado Springs before buying?</summary>
+          <p>Yes, if you are about to buy a used car. A VIN check is a first look. TrueFix Auto can inspect the vehicle in person at 3826 E Pikes Peak Ave. Tap Schedule Service or call the shop, and we will show you what we find before you commit.</p>
+        </details>
+      </div>
     </div>
   </div>
 </section>
 <section class="vv-section vv-cta" aria-labelledby="vv-cta-heading">
   <div class="vv-wrap">
     <div class="vv-cta-card">
-      <h2 id="vv-cta-heading">Buying a used car in Colorado Springs?</h2>
-      <p>A VIN check is a first look. TrueFix Auto can inspect the car in person at 3826 E Pikes Peak Ave, Colorado Springs, CO 80909. Monday to Saturday, 9:00 AM to 5:00 PM.</p>
+      <h2 id="vv-cta-heading">Need the car looked at in person?</h2>
+      <p>Bring the VIN and the vehicle to TrueFix Auto at {{ site.data.business.street }}, {{ site.data.business.city_line }}. {{ site.data.business.hours }} We will inspect what the stamp cannot tell you.</p>
       <div class="btns">
         <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
         <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call {{ site.data.business.phone_display }}</a>
@@ -225,7 +270,7 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
 ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
 if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();</script>
-<script src="js/vin-validator.js" defer></script>
+<script src="js/vin-validator.js?v=2" defer></script>
 <script src="js/site.js?v=19" defer></script>
 </body>
 </html>
