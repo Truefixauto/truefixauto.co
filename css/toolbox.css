@@ -115,13 +115,13 @@
   border: 2px solid rgba(74, 222, 128, 0.85);
   animation: tb-beacon-ring 2.4s ease-out infinite;
 }
-.tb-beacon-1 { left: 17.7%; top: 21.6%; }
-.tb-beacon-2 { left: 31.0%; top: 27.4%; }
+.tb-beacon-1 { left: 17.0%; top: 22.0%; }
+.tb-beacon-2 { left: 30.5%; top: 27.4%; }
 .tb-beacon-3 { left: 47.3%; top: 26.6%; }
 .tb-beacon-4 { left: 58.4%; top: 21.4%; }
-.tb-beacon-5 { left: 69.0%; top: 29.6%; }
-.tb-beacon-6 { left: 79.2%; top: 23.4%; }
-.tb-beacon-7 { left: 87.5%; top: 31.4%; }
+.tb-beacon-5 { left: 67.9%; top: 29.4%; }
+.tb-beacon-6 { left: 76.2%; top: 23.8%; }
+.tb-beacon-7 { left: 84.6%; top: 31.2%; }
 #tfa-toolbox .tb-hit:focus-visible,
 #glovebox .tb-hit:focus-visible {
   outline: none;
