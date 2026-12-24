@@ -285,7 +285,7 @@ layout: null
 #dvi .dvi-home-sample-photo {
   display: block;
   width: 100%;
-  height: 150px;
+  height: auto;
   overflow: hidden;
   background: #111613;
 }
@@ -295,16 +295,14 @@ layout: null
   display: block;
   width: 100%;
   max-width: 100%;
-  height: 150px;
+  height: auto;
   margin: 0;
   border-radius: 0;
-  object-fit: cover;
-  object-position: 82% 80%;
 }
 #dvi .dvi-home-sample-body {
   display: flex;
   flex-direction: column;
-  padding: 10px 12px 10px;
+  padding: 8px 10px 8px;
 }
 #dvi .dvi-home-sample:hover,
 #dvi .dvi-home-sample:focus-visible {
@@ -325,7 +323,7 @@ layout: null
   margin: 0 0 6px;
   color: #fff;
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 800;
   letter-spacing: 0.02em;
   line-height: 1.05;
@@ -337,8 +335,7 @@ layout: null
   gap: 6px;
   margin: 0 0 8px;
 }
-#dvi .dvi-home-sample-pills span,
-#dvi .dvi-home-sample-status {
+#dvi .dvi-home-sample-pills span {
   display: inline-flex;
   align-items: center;
   min-height: 22px;
@@ -349,47 +346,15 @@ layout: null
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
-#dvi .dvi-home-sample-pills .is-good,
-#dvi .dvi-home-sample-status.is-good { color: #4ade80; background: rgba(74, 222, 128, 0.12); }
-#dvi .dvi-home-sample-pills .is-monitor,
-#dvi .dvi-home-sample-status.is-monitor { color: #fbbf24; background: rgba(251, 191, 36, 0.12); }
-#dvi .dvi-home-sample-pills .is-attention,
-#dvi .dvi-home-sample-status.is-attention { color: #f87171; background: rgba(248, 113, 113, 0.12); }
-#dvi .dvi-home-sample-rows {
-  display: grid;
-  gap: 5px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-#dvi .dvi-home-sample-row {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 8px;
-  align-items: center;
-  padding: 6px 8px;
-  border: 1px solid rgba(74, 222, 128, 0.22);
-  border-radius: 10px;
-  background: #141a16;
-}
-#dvi .dvi-home-sample-row strong {
-  color: #fff;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.2;
-}
-#dvi .dvi-home-sample-note {
-  color: #b7c4b8;
-  font-size: 12px;
-  line-height: 1.25;
-  text-align: right;
-}
+#dvi .dvi-home-sample-pills .is-good { color: #4ade80; background: rgba(74, 222, 128, 0.12); }
+#dvi .dvi-home-sample-pills .is-monitor { color: #fbbf24; background: rgba(251, 191, 36, 0.12); }
+#dvi .dvi-home-sample-pills .is-attention { color: #f87171; background: rgba(248, 113, 113, 0.12); }
 #dvi .dvi-home-sample-cta {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 36px;
-  margin-top: 8px;
+  min-height: 34px;
+  margin-top: 0;
   padding: 7px 12px;
   border-radius: 8px;
   background: #22c55e;
@@ -420,7 +385,7 @@ layout: null
   #dvi .dvi-home .check-grid svg { width: 22px; height: 22px; }
   #dvi .dvi-home .check-grid h3 { font-size: 18px; }
   #dvi .dvi-home-sample { margin-left: 0; }
-  #dvi .dvi-home-sample-vehicle { font-size: 20px; }
+  #dvi .dvi-home-sample-vehicle { font-size: 18px; }
 }
 @media (max-width: 420px) {
   #dvi h2 { font-size: 28px; line-height: 1.05; }
@@ -429,22 +394,11 @@ layout: null
   #dvi .dvi-home-sample { padding: 0; }
   #dvi .dvi-home-sample-photo,
   #dvi .dvi-home-sample-photo img,
-  #dvi.band .dvi-home img { height: 140px; }
+  #dvi.band .dvi-home img { height: auto; }
   #dvi .dvi-home-sample-body { padding: 8px 9px 8px; }
-  #dvi .dvi-home-sample-vehicle { margin-bottom: 6px; font-size: 18px; }
+  #dvi .dvi-home-sample-vehicle { margin-bottom: 6px; font-size: 17px; }
   #dvi .dvi-home-sample-pills { margin-bottom: 7px; }
-  #dvi .dvi-home-sample-rows { gap: 4px; }
-  #dvi .dvi-home-sample-row {
-    grid-template-columns: auto minmax(0, 1fr);
-    padding: 5px 7px;
-  }
-  #dvi .dvi-home-sample-row strong { font-size: 13px; }
-  #dvi .dvi-home-sample-note {
-    grid-column: 2;
-    font-size: 11px;
-    text-align: left;
-  }
-  #dvi .dvi-home-sample-cta { min-height: 34px; margin-top: 7px; font-size: 14px; }
+  #dvi .dvi-home-sample-cta { min-height: 34px; margin-top: 0; font-size: 14px; }
 }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["AutoRepair","LocalBusiness","Organization"],"@id":"https://truefixauto.co/#business","name":"TrueFix Auto","alternateName":["True Fix Auto","TrueFix Auto Colorado Springs"],"telephone":"{{ site.data.business.phone_e164 }}","email":"service@truefixauto.co","image":"https://truefixauto.co/img/logo.png","logo":"https://truefixauto.co/img/logo.png","url":"https://truefixauto.co/","sameAs":["https://www.instagram.com/truefixauto_","https://www.tiktok.com/@truefixauto_","https://www.youtube.com/@TrueFix_Auto","https://www.facebook.com/Truefixauto/","https://www.yelp.com/biz/true-fix-auto-colorado-springs","https://www.linkedin.com/company/truefix-auto","https://maps.google.com/?cid=18315432901524962302"],"hasMap":"https://maps.google.com/?cid=18315432901524962302","priceRange":"$$","paymentAccepted":"Cash, Credit Card, Financing","address":{"@type":"PostalAddress","streetAddress":"{{ site.data.business.street }}","addressLocality":"Colorado Springs","addressRegion":"CO","postalCode":"80909","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":38.832315,"longitude":-104.756284},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification",{{ site.data.business.hours_spec }}}],"specialOpeningHoursSpecification":{{ site.data.business.special_hours_spec }},"areaServed":[{"@type":"City","name":"Colorado Springs"},{"@type":"City","name":"Fountain"},{"@type":"City","name":"Security-Widefield"},{"@type":"City","name":"Manitou Springs"},{"@type":"City","name":"Cimarron Hills"},{"@type":"City","name":"Falcon"},{"@type":"City","name":"Monument"},{"@type":"City","name":"Black Forest"},{"@type":"City","name":"Peyton"},{"@type":"City","name":"Woodmoor"},{"@type":"City","name":"Gleneagle"},{"@type":"City","name":"Air Force Academy"},{"@type":"City","name":"Stratmoor"},{"@type":"City","name":"Fort Carson"},{"@type":"City","name":"Peterson SFB"},{"@type":"City","name":"Cheyenne Mountain SFS"},{"@type":"City","name":"Schriever SFB"},{"@type":"City","name":"Ramah"},{"@type":"City","name":"Calhan"},{"@type":"City","name":"Palmer Lake"},{"@type":"City","name":"Crystola"},{"@type":"City","name":"Cascade-Chipita Park"},{"@type":"City","name":"Green Mountain Falls"},{"@type":"City","name":"Woodland Park"},{"@type":"City","name":"Divide"},{"@type":"City","name":"Florissant"},{"@type":"City","name":"Pueblo"},{"@type":"City","name":"Penrose"}],"hasOfferCatalog":{"@type":"OfferCatalog","itemListElement":[{"@type":"Offer","price":"74.99","priceCurrency":"USD","itemOffered":{"@type":"Service","name":"Full synthetic oil change"}},{"@type":"Offer","price":"99.99","priceCurrency":"USD","itemOffered":{"@type":"Service","name":"Alignment"}},{"@type":"Offer","price":"159.99","priceCurrency":"USD","description":"{{ site.data.business.diagnostic_first_price }} first-time diagnostic (45% off). The fee is waived if you approve the repair.","itemOffered":{"@type":"Service","name":"Vehicle Diagnostic"}},{"@type":"Offer","price":"99.99","priceCurrency":"USD","itemOffered":{"@type":"Service","name":"Rideshare inspection"}},{"@type":"Offer","priceSpecification":{"@type":"PriceSpecification","minPrice":"99.99","priceCurrency":"USD"},"itemOffered":{"@type":"Service","name":"Pre-purchase inspection"}}]},"slogan":"Where Integrity Drives.","contactPoint":{"@type":"ContactPoint","contactType":"customer service","telephone":"{{ site.data.business.phone_e164 }}","email":"service@truefixauto.co","areaServed":"US","availableLanguage":"English"}}</script>
@@ -633,23 +587,6 @@ layout: null
           <span class="is-good">21 Good</span>
           <span class="is-monitor">4 Monitor</span>
           <span class="is-attention">2 Needs attention</span>
-        </span>
-        <span class="dvi-home-sample-rows">
-          <span class="dvi-home-sample-row">
-            <span class="dvi-home-sample-status is-attention">Needs attention</span>
-            <strong>Front brake pads</strong>
-            <span class="dvi-home-sample-note">3 mm inner / 4 mm outer</span>
-          </span>
-          <span class="dvi-home-sample-row">
-            <span class="dvi-home-sample-status is-monitor">Monitor Soon</span>
-            <strong>Battery test</strong>
-            <span class="dvi-home-sample-note">395 / 550 CCA · 12.3 V</span>
-          </span>
-          <span class="dvi-home-sample-row">
-            <span class="dvi-home-sample-status is-good">Good</span>
-            <strong>Engine oil and filter</strong>
-            <span class="dvi-home-sample-note">Full synthetic service completed · level at the full mark</span>
-          </span>
         </span>
         <span class="dvi-home-sample-cta">Open full interactive sample →</span>
       </span>
