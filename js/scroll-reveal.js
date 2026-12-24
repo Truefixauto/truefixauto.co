@@ -1,12 +1,11 @@
-/* Homepage-only fade-and-lift. Progressive enhancement for index.html. */
+/* Homepage-only parallax, card glide, and progress bar. */
 (function () {
   window.__tfaScrollRevealReady = true;
   var ROOT = document.documentElement;
-  var READY_FLAG = "__tfaScrollRevealReady";
-  var STAGGER_MS = 60;
-  var STAGGER_CAP_MS = 240;
+  var PARALLAX_PX = 22;
+  var SETTLE_FROM_BOTTOM = 0.3;
+  var GLOW_MS = 420;
   var SAFETY_MS = 4000;
-  var IO_OPTIONS = { threshold: 0.12, rootMargin: "0px 0px -40px 0px" };
 
   var SECTION_SELECTOR = "main#content > section.band";
   var GROUP_SELECTORS = [
@@ -24,58 +23,49 @@
     return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 
+  function clamp(value, min, max) {
+    return Math.min(max, Math.max(min, value));
+  }
+
+  function smoothstep(t) {
+    return t * t * (3 - 2 * t);
+  }
+
   function revealAllNow() {
     ROOT.classList.remove("has-scroll-reveal");
     var nodes = document.querySelectorAll(".tfa-reveal");
     for (var i = 0; i < nodes.length; i++) {
-      nodes[i].classList.add("is-revealed", "is-instant", "is-settled");
-      nodes[i].style.removeProperty("--tfa-reveal-delay");
+      lock(nodes[i], false);
     }
+    var layers = document.querySelectorAll("[data-tfa-parallax]");
+    for (var j = 0; j < layers.length; j++) {
+      layers[j].style.removeProperty("transform");
+      layers[j].style.removeProperty("--tfa-parallax");
+    }
+    var bar = document.querySelector(".tfa-scroll-progress");
+    if (bar) bar.style.transform = "scaleX(0)";
   }
 
-  function isInOrAboveViewport(el) {
-    var rect = el.getBoundingClientRect();
-    return rect.top < (window.innerHeight || document.documentElement.clientHeight);
-  }
-
-  function settle(el) {
+  function lock(el, glow) {
+    if (!el) return;
     el.classList.add("is-settled");
-    el.style.removeProperty("--tfa-reveal-delay");
+    el.style.opacity = "1";
+    el.style.removeProperty("transform");
+    if (glow) {
+      el.classList.add("is-glow");
+      window.setTimeout(function () {
+        el.classList.remove("is-glow");
+      }, GLOW_MS);
+    }
   }
 
-  function reveal(el, instant) {
-    if (!el || el.classList.contains("is-revealed")) return;
-    if (instant) el.classList.add("is-instant");
-    el.classList.add("is-revealed");
-    if (instant) {
-      settle(el);
-      return;
-    }
-    var done = false;
-    function finish() {
-      if (done) return;
-      done = true;
-      el.removeEventListener("transitionend", onEnd);
-      settle(el);
-    }
-    function onEnd(event) {
-      if (event.target !== el) return;
-      if (event.propertyName && event.propertyName !== "opacity" && event.propertyName !== "transform") return;
-      finish();
-    }
-    el.addEventListener("transitionend", onEnd);
-    window.setTimeout(finish, 550 + STAGGER_CAP_MS + 80);
-  }
-
-  function markGroupDelays(group) {
-    var children = [];
-    for (var i = 0; i < group.children.length; i++) {
-      if (group.children[i].classList.contains("tfa-reveal")) children.push(group.children[i]);
-    }
-    for (var j = 0; j < children.length; j++) {
-      var delay = Math.min(j * STAGGER_MS, STAGGER_CAP_MS);
-      children[j].style.setProperty("--tfa-reveal-delay", delay + "ms");
-    }
+  function applyGlide(el, progress) {
+    var p = smoothstep(clamp(progress, 0, 1));
+    var opacity = 0.35 + 0.65 * p;
+    var y = 14 * (1 - p);
+    var scale = 0.97 + 0.03 * p;
+    el.style.opacity = String(opacity);
+    el.style.transform = "translate3d(0," + y.toFixed(2) + "px,0) scale(" + scale.toFixed(4) + ")";
   }
 
   function collectTargets() {
@@ -129,7 +119,6 @@
           var child = container.children[k];
           if (isGroupNode(child)) {
             for (var c = 0; c < child.children.length; c++) add(child.children[c]);
-            markGroupDelays(child);
           } else if (containsGroup(child)) {
             markContainer(child);
           } else if (!isDecorative(child)) {
@@ -144,10 +133,33 @@
     return targets;
   }
 
-  function init() {
-    window[READY_FLAG] = true;
+  function ensureProgressBar() {
+    var bar = document.querySelector(".tfa-scroll-progress");
+    if (bar) return bar;
+    bar = document.createElement("div");
+    bar.className = "tfa-scroll-progress";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+    return bar;
+  }
 
-    if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
+  function markParallaxLayers() {
+    var layers = [];
+    var heroShop = document.querySelector("#top .hero-shop");
+    var toolbox = document.querySelector("#glovebox .tb-stage");
+    if (heroShop) {
+      heroShop.setAttribute("data-tfa-parallax", "hero");
+      layers.push(heroShop);
+    }
+    if (toolbox) {
+      toolbox.setAttribute("data-tfa-parallax", "glovebox");
+      layers.push(toolbox);
+    }
+    return layers;
+  }
+
+  function init() {
+    if (prefersReducedMotion()) {
       revealAllNow();
       return;
     }
@@ -155,74 +167,118 @@
     ROOT.classList.add("has-scroll-reveal");
 
     var targets;
+    var layers;
+    var bar;
     try {
       targets = collectTargets();
+      layers = markParallaxLayers();
+      bar = ensureProgressBar();
     } catch (err) {
       revealAllNow();
       return;
     }
 
-    if (!targets.length) {
-      revealAllNow();
-      return;
+    var ticking = false;
+
+    function viewportHeight() {
+      return window.innerHeight || document.documentElement.clientHeight;
     }
 
-    for (var i = 0; i < targets.length; i++) {
-      if (isInOrAboveViewport(targets[i])) reveal(targets[i], true);
+    function updateProgressBar() {
+      var doc = document.documentElement;
+      var max = Math.max(1, doc.scrollHeight - viewportHeight());
+      var progress = clamp(window.scrollY / max, 0, 1);
+      bar.style.transform = "scaleX(" + progress.toFixed(4) + ")";
     }
 
-    /* Force a style read so in-viewport items never flash hidden. */
-    void document.body.offsetHeight;
-
-    var observer = new IntersectionObserver(function (entries) {
-      for (var e = 0; e < entries.length; e++) {
-        var entry = entries[e];
-        if (!entry.isIntersecting) continue;
-        reveal(entry.target, false);
-        observer.unobserve(entry.target);
+    function updateParallax() {
+      var vh = viewportHeight();
+      for (var i = 0; i < layers.length; i++) {
+        var layer = layers[i];
+        var host = layer.closest("#top, #glovebox, section") || layer.parentElement;
+        var rect = host.getBoundingClientRect();
+        var mid = rect.top + rect.height / 2;
+        var delta = (vh / 2 - mid) / vh;
+        var shift = clamp(delta * PARALLAX_PX, -PARALLAX_PX, PARALLAX_PX);
+        layer.style.setProperty("--tfa-parallax", shift.toFixed(2) + "px");
       }
-    }, IO_OPTIONS);
-
-    for (var t = 0; t < targets.length; t++) {
-      if (!targets[t].classList.contains("is-revealed")) observer.observe(targets[t]);
     }
 
-    function revealVisibleLeftovers(instant) {
-      for (var n = 0; n < targets.length; n++) {
-        var el = targets[n];
-        if (el.classList.contains("is-revealed")) continue;
+    function cardProgress(el) {
+      var rect = el.getBoundingClientRect();
+      var vh = viewportHeight();
+      var start = vh;
+      var end = vh * (1 - SETTLE_FROM_BOTTOM);
+      if (rect.bottom <= 0) return 1;
+      if (rect.top >= start) return 0;
+      if (rect.top <= end) return 1;
+      return (start - rect.top) / (start - end);
+    }
+
+    function updateCards() {
+      var vh = viewportHeight();
+      for (var i = 0; i < targets.length; i++) {
+        var el = targets[i];
+        if (el.classList.contains("is-settled")) continue;
         var rect = el.getBoundingClientRect();
-        var vh = window.innerHeight || document.documentElement.clientHeight;
-        if (rect.top < vh && rect.bottom > 0) reveal(el, instant);
-        else if (rect.bottom <= 0) reveal(el, true);
+        if (rect.top < vh && rect.bottom > 0 && rect.top <= vh * (1 - SETTLE_FROM_BOTTOM)) {
+          lock(el, true);
+          continue;
+        }
+        if (rect.bottom <= 0) {
+          lock(el, false);
+          continue;
+        }
+        applyGlide(el, cardProgress(el));
       }
     }
 
-    function revealIfAtEnd() {
+    function update() {
+      ticking = false;
+      updateProgressBar();
+      updateParallax();
+      updateCards();
+    }
+
+    function requestTick() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+
+    function settleVisibleNow() {
+      var vh = viewportHeight();
+      for (var i = 0; i < targets.length; i++) {
+        var rect = targets[i].getBoundingClientRect();
+        if (rect.top < vh) lock(targets[i], false);
+        else applyGlide(targets[i], 0);
+      }
+    }
+
+    settleVisibleNow();
+    updateProgressBar();
+    updateParallax();
+
+    window.addEventListener("scroll", requestTick, { passive: true });
+    window.addEventListener("resize", requestTick);
+
+    window.setTimeout(function () {
+      var vh = viewportHeight();
+      for (var i = 0; i < targets.length; i++) {
+        if (targets[i].classList.contains("is-settled")) continue;
+        var rect = targets[i].getBoundingClientRect();
+        if (rect.top < vh || rect.bottom <= 0) lock(targets[i], false);
+      }
+    }, SAFETY_MS);
+
+    window.addEventListener("scroll", function () {
       var doc = document.documentElement;
       if (window.innerHeight + window.scrollY >= doc.scrollHeight - 4) {
-        for (var n = 0; n < targets.length; n++) {
-          if (!targets[n].classList.contains("is-revealed")) reveal(targets[n], true);
+        for (var i = 0; i < targets.length; i++) {
+          if (!targets[i].classList.contains("is-settled")) lock(targets[i], false);
         }
       }
-    }
-
-    var fallbackTimer = 0;
-    function scheduleFallback() {
-      if (fallbackTimer) return;
-      fallbackTimer = window.setTimeout(function () {
-        fallbackTimer = 0;
-        revealVisibleLeftovers(true);
-        revealIfAtEnd();
-      }, 900);
-    }
-
-    window.addEventListener("scroll", scheduleFallback, { passive: true });
-    window.addEventListener("resize", scheduleFallback);
-    window.setTimeout(function () {
-      revealVisibleLeftovers(true);
-      revealIfAtEnd();
-    }, SAFETY_MS);
+    }, { passive: true });
 
     if (window.matchMedia) {
       var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
