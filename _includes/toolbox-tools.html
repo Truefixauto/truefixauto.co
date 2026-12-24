@@ -6,7 +6,7 @@
   {%- assign tb_due = "/whats-due.html" -%}
   {%- assign tb_recall = "/recall-checker.html" -%}
   {%- assign tb_vin = "/vin-validator.html" -%}
-  {%- assign tb_safe = "/toolbox.html" -%}
+  {%- assign tb_safe = "/is-it-safe-to-drive.html" -%}
 {%- else -%}
   {%- assign tb_code = "code-lookup.html" -%}
   {%- assign tb_warn = "warning-lights.html" -%}
@@ -19,22 +19,13 @@
 <nav aria-label="Toolbox tools">
   <ul class="tb-tools">
     <li><a class="tb-soon" href="{{ tb_code }}">Code Lookup</a></li>
-    {%- if tb_home -%}
-    <li><a class="tb-live" href="{{ tb_warn }}">Warning Lights</a></li>
-    {%- else -%}
     <li><a class="tb-live tb-tile" href="{{ tb_warn }}"><span class="tb-tool-name">Warning Lights</span><span class="tb-tool-sub">What's this light?</span></a></li>
-    {%- endif -%}
     <li><a class="tb-soon" href="{{ tb_sample }}">Sample Inspection</a></li>
-    {%- if tb_home -%}
-    <li><a class="tb-live" href="{{ tb_due }}">What's Due</a></li>
-    <li><a class="tb-live" href="{{ tb_recall }}">Recall Checker</a></li>
-    <li><a class="tb-live" href="{{ tb_vin }}">VIN Validator</a></li>
-    <li><a class="tb-live" href="{{ tb_safe }}">Safe to Drive</a></li>
-    {%- else -%}
-    <li><a class="tb-live tb-tile tb-tile-due" href="{{ tb_due }}"><span class="tb-tool-name">What's due on my car?</span><span class="tb-tool-sub">Mileage &amp; VIN checklist</span></a></li>
+    <li><button class="tb-soon" type="button">Noise Finder</button></li>
+    <li><button class="tb-soon" type="button">Fluid Check Guide</button></li>
+    <li><a class="tb-live tb-tile tb-tile-due" href="{{ tb_due }}"><span class="tb-tool-name">What's due on my car?</span><span class="tb-tool-sub">What's due now?</span></a></li>
     <li><a class="tb-live tb-tile" href="{{ tb_recall }}"><span class="tb-tool-name">Recall Checker</span><span class="tb-tool-sub">Check open recalls</span></a></li>
     <li><a class="tb-live tb-tile" href="{{ tb_vin }}"><span class="tb-tool-name">VIN Validator</span><span class="tb-tool-sub">Decode my VIN</span></a></li>
     <li><a class="tb-live tb-tile" href="{{ tb_safe }}"><span class="tb-tool-name">Safe to Drive</span><span class="tb-tool-sub">Can I drive it?</span></a></li>
-    {%- endif -%}
   </ul>
 </nav>
