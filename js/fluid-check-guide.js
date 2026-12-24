@@ -3,9 +3,11 @@ const FLUIDS = [
     id: "oil",
     name: "Engine Oil",
     short: "Oil",
+    when: "Engine off, parked level",
+    where: "Yellow dipstick loop and the oil fill cap on the engine cover",
     gauge: "dipstick",
     fill: 0.78,
-    note: "",
+    note: "On most vehicles the gap from ADD to FULL is about 1 quart. Use the oil grade printed on the fill cap or in the owner's manual, and add a little at a time. Overfilling can harm the engine too.",
     swatches: [
       { id: "honey", label: "Honey / Amber", color: "#c48a1a", verdict: "good", note: "That honey film is what healthy oil looks like. Check the level and keep driving." },
       { id: "brown", label: "Dark Brown", color: "#5a3a16", verdict: "soon", note: "Dark oil is due for a change. Look under the car for a slow seep before a long trip." },
@@ -16,7 +18,8 @@ const FLUIDS = [
       "Park on level ground and set the parking brake.",
       "Shut the engine off and wait a few minutes so the oil can drain back.",
       "Pull the dipstick, wipe it, seat it fully, then pull it again.",
-      "Read the film between ADD and FULL. The oil cap is only for adding the oil your car calls for."
+      "Read the film between ADD and FULL. That span is roughly 1 quart on most vehicles.",
+      "If the stick is low, add the grade on the fill cap or in the owner's manual, a little at a time. Too much oil can harm the engine too."
     ],
     local: "Colorado Springs cold starts are hard on oil that is already low. After a freeze, give the engine a moment, then check the stick on level ground before a climb up Ute Pass.",
     cowboy: "If the stick is low, look under the car before you just keep topping it off. Every oil change at TrueFix Auto includes a complimentary 18-point digital vehicle inspection, so we can show you what we find."
@@ -25,11 +28,13 @@ const FLUIDS = [
     id: "coolant",
     name: "Coolant (Antifreeze)",
     short: "Coolant",
+    when: "Engine completely cold — never open hot",
+    where: "Translucent expansion tank beside the radiator",
     gauge: "reservoir",
     fill: 0.7,
-    note: "",
+    note: "Coolant is toxic and tastes sweet to pets. Wipe or rinse a spill right away.",
     swatches: [
-      { id: "bright", label: "Bright matching color", color: "#2fbf71", verdict: "good", note: "Bright coolant that matches the tank is fine if the cold level sits between MIN and MAX." },
+      { id: "bright", label: "Green, orange, pink/red, or blue", color: "#2fbf71", verdict: "good", note: "Healthy coolant is a bright factory color: green, orange, pink/red, or blue. Match your vehicle's spec and do not mix types." },
       { id: "cloudy", label: "Dull / Cloudy", color: "#8a6a32", verdict: "soon", note: "Cloudy coolant is aging. Have the freeze protection checked before the next cold snap." },
       { id: "rusty", label: "Rusty / Muddy", color: "#8a3b22", verdict: "stop", note: "Rusty coolant is eating the system. Do not open a hot cap, and do not ignore a hot engine." },
       { id: "oily", label: "Oily film", color: "#3d4a28", verdict: "stop", note: "Oil in the coolant is a stop-and-check. Keep the engine off until we pressure-test it." }
@@ -38,7 +43,8 @@ const FLUIDS = [
       "Check coolant only when the engine is cold.",
       "Look at the translucent expansion tank beside the radiator. The level should sit between MIN and MAX.",
       "Never twist off a hot radiator cap. Steam and boiling coolant can burn you.",
-      "If the tank is empty or the engine is hot, leave the hood closed after it cools and have the system pressure-tested."
+      "If the tank is empty or the engine is hot, leave the hood closed after it cools and have the system pressure-tested.",
+      "Top off only with the coolant your car calls for. Mix it 50/50 with distilled water unless the bottle is already pre-mixed."
     ],
     local: "Colorado Springs nights need coolant freeze protection, and the altitude already lowers the boiling point. Check the cold tank before a freeze, not after the first no-start morning.",
     cowboy: "A sweet smell or a green, orange, pink, or blue puddle is a cooling leak until we prove otherwise. We pressure-test the system and show you the wet hose, tank, or radiator in the inspection photos."
@@ -47,9 +53,11 @@ const FLUIDS = [
     id: "brake",
     name: "Brake Fluid",
     short: "Brakes",
+    when: "Engine off",
+    where: "Small reservoir on the driver-side firewall",
     gauge: "reservoir",
     fill: 0.74,
-    note: "",
+    note: "The level eases down as brake pads wear. A sudden drop means a leak — don't drive it. Brake fluid damages paint, so wipe any drip off right away.",
     swatches: [
       { id: "pale", label: "Clear / Pale yellow", color: "#f0e2a8", verdict: "good", note: "Clear to pale yellow is the healthy look. Still check the level before a mountain drive." },
       { id: "amber", label: "Darkening amber", color: "#b0893a", verdict: "soon", note: "Darkening brake fluid has taken on moisture. Have it tested before Ute Pass or Pikes Peak." },
@@ -59,15 +67,19 @@ const FLUIDS = [
       "Park on level ground with the engine off.",
       "Find the small reservoir on the driver-side firewall. Wipe the cap before you look.",
       "Read MIN and MAX on the side of the tank. Do not fill it to the brim.",
-      "If the level is low, look for a leak and have the brakes checked before you drive."
+      "A slow drop can follow pad wear. A sudden drop means a leak — don't drive it.",
+      "If you top it off, use only the DOT spec printed on the cap, usually DOT 3 or DOT 4, from a fresh sealed bottle.",
+      "Wipe any drip off the paint right away. Brake fluid damages paint."
     ],
     local: "Check brake fluid before Ute Pass or Pikes Peak. Those grades heat the brakes, and moisture in old fluid is what makes a pedal go long on the way down.",
     cowboy: "Brake fluid that keeps dropping is a leak, not a top-off job. If the pedal feels soft, leave the car parked and call us."
   },
   {
     id: "trans",
-    name: "Transmission Fluid",
+    name: "Automatic Transmission Fluid",
     short: "Trans",
+    when: "Usually engine warm and idling in Park (check manual)",
+    where: "Red dipstick loop toward the rear of the engine, if your car has one",
     gauge: "dipstick",
     fill: 0.72,
     note: "Many newer vehicles use a sealed transmission with no dipstick. If you cannot find a red or dark loop, do not pry covers off. We check those on a lift.",
@@ -80,7 +92,9 @@ const FLUIDS = [
       "Read the owner's manual first. Some cars want the engine running and warm, others want it off.",
       "Park on level ground and set the parking brake.",
       "If your car has a dipstick, it usually sits toward the rear of the engine with a red or dark loop.",
-      "Wipe, reseat, and read the marks. If there is no stick, leave the sealed case alone."
+      "If the manual says to check it warm, leave the engine idling in Park and read the HOT marks.",
+      "Wipe the stick on a paper towel and smell it. A burnt smell means the fluid is cooked.",
+      "If there is no stick, leave the sealed case alone."
     ],
     local: "Stop-and-go on Powers and long grades toward Woodland Park heat the transmission. A burnt smell after that drive is worth a look even if the car still moves.",
     cowboy: "Low or burnt fluid is a clue. We check the level the way that transmission asks, then look for a cooler line or pan leak before anyone talks about a rebuild."
@@ -89,6 +103,8 @@ const FLUIDS = [
     id: "steer",
     name: "Power Steering Fluid",
     short: "Steering",
+    when: "Engine off (check HOT/COLD marks)",
+    where: "Small reservoir near the pump, often with a steering-wheel icon and HOT/COLD marks on the cap or tank",
     gauge: "reservoir",
     fill: 0.68,
     note: "Newer electric power steering vehicles have no fluid. If there is no hydraulic reservoir, there is nothing to top off.",
@@ -100,7 +116,7 @@ const FLUIDS = [
     steps: [
       "Confirm the car uses hydraulic steering. Electric assist has no fluid tank.",
       "Park, shut the engine off, and find the small reservoir near the pump.",
-      "Read MIN and MAX. Use only the fluid listed on the cap.",
+      "Read the HOT or COLD marks that match the engine temperature. Use only the fluid listed on the cap.",
       "If the wheel is hard to turn, do not keep driving just to get it to the shop."
     ],
     local: "Cold mornings in Colorado Springs can make a tired pump groan until the fluid warms. A groan that stays, plus a dropping tank, is a leak check.",
@@ -110,6 +126,8 @@ const FLUIDS = [
     id: "washer",
     name: "Windshield Washer Fluid",
     short: "Washer",
+    when: "Any time",
+    where: "Front-corner tank with the blue snap cap",
     gauge: "reservoir",
     fill: 0.55,
     note: "",
@@ -131,6 +149,8 @@ const FLUIDS = [
     id: "air",
     name: "Engine Air Filter",
     short: "Air filter",
+    when: "Engine off",
+    where: "Black intake airbox with clips, usually off to one side of the engine",
     gauge: "filter",
     fill: 0.4,
     note: "",
@@ -143,7 +163,8 @@ const FLUIDS = [
       "Shut the engine off and let the bay cool enough to touch.",
       "Find the black intake airbox. Release the clips or screws that hold the lid.",
       "Lift the filter and hold it toward light. You should see light through the pleats.",
-      "Seat the new filter fully and close every clip so dirty air cannot sneak past."
+      "Wipe loose leaves and grit out of the bottom of the airbox.",
+      "Drop the filter back in the same direction, seat it fully, and close every clip so dirty air cannot sneak past."
     ],
     local: "Dust from dry Colorado days and grit from winter roads load a filter faster than a mild climate. A packed filter shows up as lazy throttle more often than a warning light.",
     cowboy: "If the filter is dirty we show it to you. We do not sell a new one just because the lid came off."
@@ -152,6 +173,8 @@ const FLUIDS = [
     id: "cabin",
     name: "Cabin Air Filter",
     short: "Cabin",
+    when: "Any time",
+    where: "Behind the glovebox on most vehicles, or under the passenger-side cowl",
     gauge: "filter",
     fill: 0.45,
     note: "On many cars the cabin filter sits under the passenger-side cowl or behind the glovebox, not in the open engine bay.",
@@ -161,7 +184,8 @@ const FLUIDS = [
       { id: "mold", label: "Wet / moldy", color: "#3a342c", verdict: "soon", note: "A wet or moldy cabin filter needs to come out. It is not a don't-drive-it, but the smell will stay." }
     ],
     steps: [
-      "Check the owner's manual for the cabin filter door. It is often behind the glovebox or under the passenger cowl.",
+      "On most vehicles, empty the glovebox and unclip it so the filter door behind it is reachable.",
+      "If the door is not there, check the owner's manual for a cover under the passenger cowl.",
       "Open the cover with the engine off.",
       "Slide the filter out and note which way the airflow arrow points.",
       "Drop the new filter in the same direction and close the cover fully."
@@ -302,6 +326,10 @@ function renderPanel(id) {
   const cowboy = document.getElementById("fc-cowboy");
   const live = document.getElementById("fc-status");
   if (title) title.textContent = info.name;
+  const whenEl = document.getElementById("fc-when");
+  const whereEl = document.getElementById("fc-where");
+  if (whenEl) whenEl.textContent = info.when || "";
+  if (whereEl) whereEl.textContent = info.where || "";
   if (gauge) gauge.innerHTML = gaugeSvg(info.gauge, info.fill);
   if (swatches) {
     swatches.innerHTML = "";
@@ -330,10 +358,54 @@ function renderPanel(id) {
   setQuickState(id);
 }
 
+const FLUID_ALIASES = {
+  oil: "oil",
+  "engine-oil": "oil",
+  coolant: "coolant",
+  antifreeze: "coolant",
+  brake: "brake",
+  "brake-fluid": "brake",
+  trans: "trans",
+  transmission: "trans",
+  "transmission-fluid": "trans",
+  "automatic-transmission-fluid": "trans",
+  steer: "steer",
+  "power-steering": "steer",
+  "power-steering-fluid": "steer",
+  washer: "washer",
+  "washer-fluid": "washer",
+  "windshield-washer-fluid": "washer",
+  air: "air",
+  "air-filter": "air",
+  "engine-air-filter": "air",
+  cabin: "cabin",
+  "cabin-filter": "cabin",
+  "cabin-air-filter": "cabin"
+};
+
+function resolveFluid(raw) {
+  if (!raw) return "";
+  const key = String(raw).trim().toLowerCase();
+  if (fluidById(key)) return key;
+  return FLUID_ALIASES[key] || "";
+}
+
+function writeFluidParam(id) {
+  const url = new URL(window.location.href);
+  if (id) url.searchParams.set("fluid", id);
+  else url.searchParams.delete("fluid");
+  const next = url.pathname + url.search + url.hash;
+  if (next !== window.location.pathname + window.location.search + window.location.hash) {
+    window.history.replaceState({}, "", next);
+  }
+}
+
 function selectFluid(id, source) {
-  if (!fluidById(id)) return;
-  selectedId = id;
-  renderPanel(id);
+  const resolved = resolveFluid(id);
+  if (!resolved) return;
+  selectedId = resolved;
+  renderPanel(resolved);
+  writeFluidParam(resolved);
   if (source !== "url") {
     const panel = document.getElementById("fc-panel");
     if (panel && window.innerWidth < 980) {
@@ -447,8 +519,9 @@ function startUi() {
   bindPuddle();
   buildPins();
   setTab("hood");
-  selectFluid("oil", "url");
-  selectSwatch("honey");
+  const startId = resolveFluid(new URLSearchParams(window.location.search).get("fluid")) || "oil";
+  selectFluid(startId, "url");
+  if (startId === "oil") selectSwatch("honey");
 
   window.__tfaFluids = {
     get ready() { return pinsReady; },

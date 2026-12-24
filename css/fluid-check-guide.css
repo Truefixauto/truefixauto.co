@@ -247,18 +247,43 @@ html:has(#tfa-fluids) { background: #0b0e13; }
   border: 1px solid rgba(96, 152, 72, 0.42);
   border-top: 3px solid #3F7A32;
   border-radius: 18px;
-  padding: 14px 16px;
+  padding: 10px 12px;
 }
 #tfa-fluids .fc-panel h2 {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   color: #fff;
-  font-size: clamp(24px, 3.4vw, 32px);
+  font-size: clamp(22px, 3vw, 28px);
   text-transform: uppercase;
 }
+#tfa-fluids .fc-meta {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 8px;
+}
+#tfa-fluids .fc-meta div {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+#tfa-fluids .fc-meta dt {
+  margin: 0;
+  color: #F5B800;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+#tfa-fluids .fc-meta dd {
+  margin: 0;
+  color: #F3EBDD;
+  font-size: 13px;
+  line-height: 1.3;
+}
 #tfa-fluids .fc-panel h3 {
-  margin: 14px 0 6px;
+  margin: 8px 0 4px;
   color: #fff;
-  font-size: 18px;
+  font-size: 16px;
   text-transform: uppercase;
 }
 #tfa-fluids .fc-panel p,
@@ -275,12 +300,12 @@ html:has(#tfa-fluids) { background: #0b0e13; }
 }
 #tfa-fluids .fc-gauge-wrap {
   display: grid;
-  grid-template-columns: 92px minmax(0, 1fr);
+  grid-template-columns: 68px minmax(0, 1fr);
   gap: 12px;
   align-items: center;
   margin: 8px 0 4px;
 }
-#tfa-fluids .fc-gauge { width: 92px; height: 148px; }
+#tfa-fluids .fc-gauge { width: 68px; height: 108px; }
 #tfa-fluids .fc-swatches { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
 #tfa-fluids .fc-swatch {
   display: grid;
@@ -438,4 +463,13 @@ html:has(#tfa-fluids) { background: #0b0e13; }
 @media (min-width: 980px) {
   #tfa-fluids .fc-layout { grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.8fr); align-items: start; }
   #tfa-fluids .fc-side { position: sticky; top: 88px; }
+  #tfa-fluids .fc-hero { padding: 10px 0 8px; }
+  #tfa-fluids .fc-panel h2 { font-size: 24px; margin-bottom: 4px; }
+  #tfa-fluids .fc-meta { margin-bottom: 6px; gap: 2px; }
+  #tfa-fluids .fc-gauge-wrap { margin: 4px 0 2px; }
+  #tfa-fluids .fc-gauge { width: 62px; height: 96px; }
+  #tfa-fluids .fc-gauge-wrap { grid-template-columns: 62px minmax(0, 1fr); }
+  #tfa-fluids .fc-swatch { min-height: 38px; padding: 4px 8px; }
+  #tfa-fluids .fc-verdict { margin-top: 6px; padding: 8px 10px; }
+  #tfa-fluids .fc-verdict p { margin-top: 4px; }
 }
