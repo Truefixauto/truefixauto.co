@@ -26,7 +26,8 @@ html.has-scroll-reveal #top.hero {
 
 html.has-scroll-reveal .hero-shop,
 html.has-scroll-reveal #glovebox .tb-stage {
-  transform: translate3d(0, var(--tfa-parallax, 0px), 0) scale(1.08);
+  --tfa-parallax-scale: 1.08;
+  transform: translate3d(0, var(--tfa-parallax, 0px), 0) scale(var(--tfa-parallax-scale));
   transform-origin: center center;
   will-change: transform;
 }

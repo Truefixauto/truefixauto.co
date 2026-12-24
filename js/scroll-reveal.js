@@ -3,6 +3,8 @@
   window.__tfaScrollRevealReady = true;
   var ROOT = document.documentElement;
   var PARALLAX_PX = 22;
+  var PARALLAX_SCALE = 1.08;
+  var PARALLAX_SAFETY_PX = 2;
   var SETTLE_FROM_BOTTOM = 0.3;
   var GLOW_MS = 420;
   var SAFETY_MS = 4000;
@@ -158,6 +160,36 @@
     return layers;
   }
 
+  function clipFrameFor(layer) {
+    var kind = layer.getAttribute("data-tfa-parallax");
+    if (kind === "glovebox") {
+      return layer.closest(".tb-stage-card") || layer.parentElement;
+    }
+    if (kind === "hero") {
+      return layer.closest("#top.hero") || layer.parentElement;
+    }
+    return layer.parentElement;
+  }
+
+  function layerScale(layer) {
+    var raw = "";
+    try {
+      raw = window.getComputedStyle(layer).getPropertyValue("--tfa-parallax-scale");
+    } catch (err) {}
+    var scale = parseFloat(raw);
+    return scale > 1 ? scale : PARALLAX_SCALE;
+  }
+
+  function maxParallaxTravel(layer) {
+    var frame = clipFrameFor(layer);
+    if (!frame) return 0;
+    var layerH = layer.offsetHeight;
+    var frameH = frame.offsetHeight;
+    if (!layerH || !frameH) return 0;
+    var overscan = (layerH * layerScale(layer) - frameH) / 2;
+    return Math.max(0, Math.min(PARALLAX_PX, overscan - PARALLAX_SAFETY_PX));
+  }
+
   function init() {
     if (prefersReducedMotion()) {
       revealAllNow();
@@ -199,7 +231,8 @@
         var rect = host.getBoundingClientRect();
         var mid = rect.top + rect.height / 2;
         var delta = (vh / 2 - mid) / vh;
-        var shift = clamp(delta * PARALLAX_PX, -PARALLAX_PX, PARALLAX_PX);
+        var limit = maxParallaxTravel(layer);
+        var shift = clamp(delta * PARALLAX_PX, -limit, limit);
         layer.style.setProperty("--tfa-parallax", shift.toFixed(2) + "px");
       }
     }
@@ -261,6 +294,17 @@
 
     window.addEventListener("scroll", requestTick, { passive: true });
     window.addEventListener("resize", requestTick);
+
+    for (var li = 0; li < layers.length; li++) {
+      var layerImgs = layers[li].matches("img")
+        ? [layers[li]]
+        : layers[li].querySelectorAll("img");
+      for (var lj = 0; lj < layerImgs.length; lj++) {
+        if (!layerImgs[lj].complete) {
+          layerImgs[lj].addEventListener("load", requestTick);
+        }
+      }
+    }
 
     window.setTimeout(function () {
       var vh = viewportHeight();
