@@ -308,26 +308,6 @@ html:has(#tfa-sample) { scroll-behavior: smooth; }
 #tfa-sample .si-gauge { margin: 4px 0 0; }
 #tfa-sample .si-gauge svg { display: block; width: 100%; max-width: 240px; height: auto; }
 #tfa-sample .si-gauge-cap { margin: 4px 0 0; color: var(--si-muted); font-size: 11px; }
-#tfa-sample .si-photo { margin: 0 0 10px; }
-#tfa-sample .si-photo-frame {
-  position: relative;
-  overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid var(--si-line);
-}
-#tfa-sample .si-photo img { display: block; width: 100%; height: auto; }
-#tfa-sample .si-photo-badge {
-  position: absolute;
-  left: 8px;
-  bottom: 8px;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: rgba(15, 31, 20, 0.78);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-}
-#tfa-sample .si-photo figcaption,
 #tfa-sample .si-disclaimer,
 #tfa-sample .si-empty {
   margin: 6px 0 0;
