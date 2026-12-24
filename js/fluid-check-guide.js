@@ -234,8 +234,50 @@ let selectedId = "";
 let selectedSwatch = "";
 let puddleColor = "";
 let puddleSpot = "";
+let selectedSmell = "";
 let activeTab = "hood";
 let pinsReady = false;
+
+const PAGE_URL = "https://truefixauto.co/fluid-check-guide.html";
+const PUDDLE_COLOR_LABEL = {
+  clear: "Clear water",
+  coolant: "Bright green / orange / pink / blue",
+  oil: "Golden / brown / black",
+  red: "Bright or dark red",
+  pale: "Clear-to-pale-yellow oily"
+};
+const PUDDLE_SPOT_LABEL = {
+  front: "Front",
+  middle: "Middle",
+  rear: "Rear",
+  wheel: "Wheel / brakes"
+};
+const SMELLS = {
+  sweet: {
+    label: "Sweet / syrupy",
+    title: "Likely Coolant (Antifreeze) leak",
+    tone: "amber",
+    next: "A sweet smell usually means coolant is landing on hot parts. Check the cold tank, and have the system pressure-tested. If the temperature climbs or steam shows up, park it and call — that is a don't-drive-it."
+  },
+  burnt: {
+    label: "Burnt toast / hot oil",
+    title: "Likely Engine Oil or Automatic Transmission Fluid on hot exhaust",
+    tone: "amber",
+    next: "Hot oil or transmission fluid on the exhaust smells like burnt toast. Check both levels on level ground. If smoke appears, pull over when it is safe and call."
+  },
+  eggs: {
+    label: "Rotten eggs / sulfur",
+    title: "Likely Catalytic Converter or Fuel System issue",
+    tone: "amber",
+    next: "A sulfur smell often means the engine is running rich or the catalytic converter is failing. Book a diagnostic before that heat damages the rest of the exhaust."
+  },
+  acrid: {
+    label: "Sharp burning / acrid",
+    title: "Likely Brakes or Clutch overheating",
+    tone: "red",
+    next: "A sharp burning smell after a grade can be hot brakes or a slipping clutch. If the brake pedal feels soft or a wheel is smoking, do not keep driving — especially after Ute Pass or Pikes Peak."
+  }
+};
 
 const VERDICT_LABEL = { good: "Looks Good", soon: "Service Soon", stop: "Don't Drive It" };
 const VERDICT_TONE = { good: "green", soon: "amber", stop: "red" };
@@ -414,6 +456,117 @@ function selectFluid(id, source) {
   }
 }
 
+function toneLabel(tone) {
+  return tone === "green" ? "Looks Good" : tone === "red" ? "Don't Drive It" : "Service Soon";
+}
+
+function hoodNote() {
+  const info = fluidById(selectedId);
+  if (!info) return "";
+  const swatch = info.swatches.find((item) => item.id === selectedSwatch);
+  const detail = swatch ? info.name + " — " + swatch.label + " (" + VERDICT_LABEL[swatch.verdict] + ")" : info.name;
+  return "TrueFix Fluid Check: " + detail + ". " + PAGE_URL + "?fluid=" + info.id;
+}
+
+function puddleNote() {
+  const leak = puddleColor && puddleSpot ? LEAKS[puddleColor + "|" + puddleSpot] : null;
+  if (!leak) return "";
+  return "TrueFix Puddle Check: " + PUDDLE_COLOR_LABEL[puddleColor] + " puddle near " + PUDDLE_SPOT_LABEL[puddleSpot] + " — Likely " + leak.fluid + " (" + toneLabel(leak.tone) + ").";
+}
+
+function smellNote() {
+  const smell = SMELLS[selectedSmell];
+  if (!smell) return "";
+  return "TrueFix Smell Check: " + smell.label + " — " + smell.title + " (" + toneLabel(smell.tone) + ").";
+}
+
+function noteFor(kind) {
+  if (kind === "puddle") return puddleNote();
+  if (kind === "smell") return smellNote();
+  return hoodNote();
+}
+
+function flashCopied(btn) {
+  if (!btn) return;
+  const original = btn.getAttribute("data-label") || btn.textContent;
+  btn.setAttribute("data-label", original);
+  btn.textContent = "Copied!";
+  btn.classList.add("is-copied");
+  window.setTimeout(() => {
+    btn.textContent = original;
+    btn.classList.remove("is-copied");
+  }, 1600);
+}
+
+async function copyNote(text, btn) {
+  if (!text) return false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.left = "-9999px";
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      document.body.removeChild(area);
+    }
+    flashCopied(btn);
+    const live = document.getElementById("fc-status");
+    if (live) live.textContent = "Check note copied.";
+    return true;
+  } catch (err) {
+    return false;
+  }
+}
+
+async function shareNote(text, btn) {
+  if (!text) return;
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: "TrueFix check note", text: text });
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+  }
+  await copyNote(text, btn);
+}
+
+function bindShare() {
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", () => copyNote(noteFor(btn.getAttribute("data-copy")), btn));
+  });
+  document.querySelectorAll("[data-share]").forEach((btn) => {
+    btn.addEventListener("click", () => shareNote(noteFor(btn.getAttribute("data-share")), btn));
+  });
+}
+
+function renderSmell() {
+  const box = document.getElementById("fc-smell-result");
+  const smell = SMELLS[selectedSmell];
+  if (!box) return;
+  if (!smell) {
+    box.hidden = true;
+    return;
+  }
+  box.hidden = false;
+  const badge = document.getElementById("fc-smell-badge");
+  const title = document.getElementById("fc-smell-title");
+  const next = document.getElementById("fc-smell-next");
+  if (badge) {
+    badge.dataset.tone = smell.tone;
+    badge.textContent = toneLabel(smell.tone);
+  }
+  if (title) title.textContent = smell.title;
+  if (next) next.textContent = smell.next;
+  const live = document.getElementById("fc-status");
+  if (live) live.textContent = smell.title + ". " + toneLabel(smell.tone) + ". " + smell.next;
+}
+
 function renderLeak() {
   const box = document.getElementById("fc-leak");
   if (!box) return;
@@ -432,7 +585,7 @@ function renderLeak() {
   const next = document.getElementById("fc-leak-next");
   if (badge) {
     badge.dataset.tone = leak.tone;
-    badge.textContent = leak.tone === "green" ? "Looks Good" : leak.tone === "red" ? "Don't Drive It" : "Service Soon";
+    badge.textContent = toneLabel(leak.tone);
   }
   if (title) title.textContent = leak.fluid;
   if (next) next.textContent = leak.next;
@@ -464,6 +617,13 @@ function bindPuddle() {
       puddleSpot = btn.getAttribute("data-puddle-spot");
       document.querySelectorAll("[data-puddle-spot]").forEach((item) => item.classList.toggle("is-on", item === btn));
       renderLeak();
+    });
+  });
+  document.querySelectorAll("[data-smell]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectedSmell = btn.getAttribute("data-smell");
+      document.querySelectorAll("[data-smell]").forEach((item) => item.classList.toggle("is-on", item === btn));
+      renderSmell();
     });
   });
 }
@@ -517,6 +677,7 @@ function startUi() {
     btn.addEventListener("click", () => setTab(btn.getAttribute("data-tab")));
   });
   bindPuddle();
+  bindShare();
   buildPins();
   setTab("hood");
   const startId = resolveFluid(new URLSearchParams(window.location.search).get("fluid")) || "oil";
@@ -529,6 +690,8 @@ function startUi() {
     get swatch() { return selectedSwatch; },
     get tab() { return activeTab; },
     get leak() { return puddleColor && puddleSpot ? LEAKS[puddleColor + "|" + puddleSpot] : null; },
+    get smell() { return selectedSmell; },
+    note: (kind) => noteFor(kind),
     select: (id) => selectFluid(id, "api"),
     pickSwatch: (id) => selectSwatch(id),
     showTab: (tab) => setTab(tab),
