@@ -45,13 +45,20 @@
 
   function isWidgetSection(section) {
     if (!section) return false;
-    if (section.classList && (section.classList.contains("tfa-tb-card") || section.classList.contains("tfa-oil-calc"))) return true;
+    if (section.classList && (
+      section.classList.contains("tfa-tb-card")
+      || section.classList.contains("tfa-oil-calc")
+      || section.classList.contains("tfa-cfc")
+      || section.classList.contains("tfa-cwg")
+    )) return true;
     return section.hasAttribute("data-obd-card")
       || section.hasAttribute("data-fluid-card")
       || section.hasAttribute("data-volt-card")
       || section.hasAttribute("data-psi-card")
       || section.hasAttribute("data-vin-card")
-      || section.hasAttribute("data-oil-calc");
+      || section.hasAttribute("data-oil-calc")
+      || section.hasAttribute("data-compact-fluid-checker")
+      || section.hasAttribute("data-compact-wiper-guide");
   }
 
   function isNestedSection(section, main) {
