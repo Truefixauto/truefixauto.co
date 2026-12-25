@@ -787,7 +787,7 @@
   background: #0d1912;
   border-top: 1px solid rgba(46, 204, 113, 0.38);
   border-bottom: 1px solid rgba(46, 204, 113, 0.38);
-  padding: 10px 0 12px;
+  padding: 18px 0;
   margin: 0;
 }
 .tb-callout .tfa-tb-strip-inner,
@@ -875,7 +875,7 @@
 }
 @media (max-width: 767px) {
   .tb-callout.tfa-tb-strip,
-  .tfa-tb-strip.tb-symptom { padding-bottom: 72px; }
+  .tfa-tb-strip.tb-symptom { padding: 16px 0; }
   .tb-callout .tfa-tb-strip-inner,
   .tfa-tb-strip.tb-symptom .tfa-tb-strip-inner {
     width: min(1120px, calc(100% - 24px));

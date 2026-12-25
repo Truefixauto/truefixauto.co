@@ -37,7 +37,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css?v=81">
-<link rel="stylesheet" href="css/site-shared.css?v=3">
+<link rel="stylesheet" href="css/site-shared.css?v=4">
 <link rel="stylesheet" href="css/toolbox-embed.css?v=3">
 <style id="info-sharp">
 .make-intro .make-photo.info-autoelectrical img { max-width: 100%; height: auto; object-fit: contain; }
@@ -79,10 +79,8 @@ layout: null
     </figure>
   </div>
     {% include warning-light-pill.html light="battery" %}
-    {% include battery-voltage-card.html %}
   </div>
 </section>
-{% include toolbox-callout.html kind="battery" %}
 
 <section class="band white">
   <div class="wrap">
@@ -96,6 +94,12 @@ layout: null
     </div>
   </div>
 </section>
+<section class="band white">
+  <div class="wrap">
+    {% include battery-voltage-card.html %}
+  </div>
+</section>
+
 <section class="band cream">
   <div class="wrap">
     <h2>What TrueFix Auto checks</h2>
@@ -144,6 +148,7 @@ layout: null
   </div>
 </section>
 {% include warranty.html prefix="" text="Qualifying repairs are backed by our 24 month / 24,000 mile parts and labor warranty. You approve the work first." %}
+{% include toolbox-callout.html kind="battery" %}
 <section class="band white" id="faq">
   <div class="wrap narrow">
     <span class="eyebrow">Questions</span>
