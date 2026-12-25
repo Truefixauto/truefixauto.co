@@ -281,11 +281,10 @@
   var tabVin = document.getElementById("wd-tab-vin");
   var statusEl = document.getElementById("wd-status");
   var results = document.getElementById("wd-results");
-  var empty = document.getElementById("wd-empty");
+  var resultsHead = document.getElementById("wd-results-head");
   var evBox = document.getElementById("wd-ev");
   var vehicleName = document.getElementById("wd-vehicle-name");
   var countEl = document.getElementById("wd-count");
-  var copyFullBtn = document.getElementById("wd-copy-full");
   var printBtn = document.getElementById("wd-print");
   var scheduleBtn = document.getElementById("wd-schedule");
   var funnelStatus = document.getElementById("wd-funnel-status");
@@ -293,17 +292,16 @@
   var rowsEl = document.getElementById("wd-rows");
   var roadEl = document.getElementById("wd-road");
   var recallPill = document.getElementById("wd-recall-pill");
-  var chips = document.querySelectorAll(".wd-chip");
+  var chips = document.querySelectorAll("[data-chip]");
   var chipsWrap = document.getElementById("wd-chips");
-  var views = document.querySelectorAll(".wd-view");
+  var mileChips = document.querySelectorAll("[data-miles]");
   var exampleBtn = document.getElementById("wd-example");
-  var exampleEmptyBtn = document.getElementById("wd-example-empty");
   var clearExampleBtn = document.getElementById("wd-clear-example");
   var driveNormal = document.getElementById("wd-drive-normal");
   var driveSevere = document.getElementById("wd-drive-severe");
-  var notOn = document.getElementById("wd-not-on");
-  var notOnList = document.getElementById("wd-not-on-list");
+  var lift = document.getElementById("wd-lift");
   var EXAMPLE = { make: "Subaru", model: "Outback", year: "2018", miles: "60000" };
+  var vinMode = false;
 
   var state = {
     vehicle: null,
@@ -458,6 +456,55 @@
     if (state.vehicle) renderPlan();
   }
 
+  function detailsPrompt() {
+    return window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches
+      ? "Hover for details ▾"
+      : "Tap for details ▾";
+  }
+
+  function activeMilesInput() {
+    return vinMode ? vinMiles : milesInput;
+  }
+
+  function setQuickMiles(value) {
+    var input = activeMilesInput();
+    if (input) input.value = String(value);
+    mileChips.forEach(function (chip) {
+      chip.classList.toggle("is-on", chip.getAttribute("data-miles") === String(value));
+    });
+  }
+
+  function scrollToResults() {
+    var target = resultsHead || results;
+    if (!target || typeof target.scrollIntoView !== "function") return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
+  function watchLift() {
+    if (!lift) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+    function setPaused(paused) {
+      lift.classList.toggle("is-paused", !!paused);
+    }
+    if (reduce && reduce.matches) setPaused(true);
+    if (reduce && typeof reduce.addEventListener === "function") {
+      reduce.addEventListener("change", function () {
+        if (reduce.matches) setPaused(true);
+      });
+    }
+    if (!("IntersectionObserver" in window)) return;
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        setPaused(!entry.isIntersecting || (reduce && reduce.matches));
+      });
+    }, { threshold: 0.05 });
+    observer.observe(lift);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) setPaused(true);
+    });
+  }
+
   function catalogKnown(vehicle) {
     return !!findCatalog(vehicle.make, vehicle.model);
   }
@@ -486,27 +533,32 @@
     return items.slice(0, 3);
   }
 
-  function renderNotOn() {
-    if (!notOn || !notOnList) return;
-    notOnList.innerHTML = "";
-    if (!state.vehicle) {
-      notOn.hidden = true;
-      return;
-    }
+  function notOnGroup() {
+    if (!state.vehicle) return null;
     var items = notOnThisCar(state.vehicle);
-    if (!items.length) {
-      notOn.hidden = true;
-      return;
-    }
+    if (!items.length) return null;
+    var group = document.createElement("details");
+    group.className = "wd-group is-na";
+    group.id = "wd-group-na";
+    var summary = document.createElement("summary");
+    summary.innerHTML = "<span>Not on This Car</span>";
+    var badge = document.createElement("span");
+    badge.className = "wd-badge";
+    badge.textContent = String(items.length);
+    summary.appendChild(badge);
+    var list = document.createElement("ul");
+    list.className = "wd-na-list";
     items.forEach(function (item) {
       var li = document.createElement("li");
       var strong = document.createElement("strong");
       strong.textContent = item.name;
       li.appendChild(strong);
       li.appendChild(document.createTextNode(" — " + item.why));
-      notOnList.appendChild(li);
+      list.appendChild(li);
     });
-    notOn.hidden = false;
+    group.appendChild(summary);
+    group.appendChild(list);
+    return group;
   }
 
   function isFullEv(row) {
@@ -827,33 +879,19 @@
     });
   }
 
-  function visibleItems() {
-    return sortItems(state.items.filter(function (item) {
-      if (state.view === "all") return true;
-      if (state.view === "now") return item.status === "now";
-      if (state.view === "soon") return item.status === "soon";
-      if (state.view === "time") return item.status === "time";
-      if (state.view === "ok") return item.status === "ok";
-      return true;
-    }));
-  }
-
-  function setView(view) {
-    state.view = view;
-    views.forEach(function (btn) { btn.classList.toggle("is-on", btn.getAttribute("data-view") === view); });
-    renderPlan();
-  }
-
   function pillLabel(status) {
-    if (status === "now") return "● Due now";
-    if (status === "soon") return "● Due soon";
-    if (status === "time") return "● Time-based";
-    return "● OK";
+    if (status === "now") return "Due now";
+    if (status === "soon") return "Due soon";
+    if (status === "time") return "Time-based";
+    return "Good to go";
   }
 
   function renderRow(item) {
     var row = document.createElement("article");
-    row.className = "wd-row" + (state.done[item.id] ? " is-done" : "");
+    row.className = "wd-row is-" + item.status + (state.done[item.id] ? " is-done" : "");
+    var accent = document.createElement("span");
+    accent.className = "wd-accent";
+    accent.setAttribute("aria-hidden", "true");
     var left = document.createElement("div");
     var line1 = document.createElement("div");
     line1.className = "wd-line1";
@@ -881,14 +919,24 @@
     var math = document.createElement("p");
     math.className = "wd-math";
     math.textContent = mathLine(item, state.miles);
+    var more = document.createElement("button");
+    more.className = "wd-more";
+    more.type = "button";
+    more.setAttribute("aria-expanded", "false");
+    more.textContent = detailsPrompt();
     var spec = document.createElement("p");
     spec.className = "wd-spec";
     spec.textContent = item.spec;
+    more.addEventListener("click", function () {
+      var open = !row.classList.contains("is-open");
+      row.classList.toggle("is-open", open);
+      more.setAttribute("aria-expanded", open ? "true" : "false");
+      more.textContent = open ? "Hide details ▴" : detailsPrompt();
+    });
     left.appendChild(line1);
     left.appendChild(math);
+    left.appendChild(more);
     left.appendChild(spec);
-    var right = document.createElement("div");
-    right.className = "wd-row-actions";
     var label = document.createElement("label");
     label.className = "wd-done";
     var box = document.createElement("input");
@@ -900,39 +948,37 @@
     });
     label.appendChild(box);
     label.appendChild(document.createTextNode("Done"));
-    var book = document.createElement("a");
-    book.className = "wd-book " + (item.status === "now" || item.status === "soon" ? "is-hot" : "is-quiet");
-    book.href = BOOK;
-    book.textContent = "Schedule Service";
-    book.addEventListener("click", function (ev) {
-      if (typeof onShowBooking === "function") {
-        ev.preventDefault();
-        onShowBooking("3cb3215a-6490-4fc7-a79a-b58e09e67d48");
-      }
-    });
-    right.appendChild(label);
-    right.appendChild(book);
+    row.appendChild(accent);
     row.appendChild(left);
-    row.appendChild(right);
+    row.appendChild(label);
     return row;
   }
 
-  function roundMile(n) { return Math.round(n / 5000) * 5000; }
-
-  function landsOn(item, mark) {
-    if (item.kind === "time") return false;
-    if (item.first) {
-      if (mark === item.first) return true;
-      return mark > item.first && item.then && (mark - item.first) % item.then === 0;
+  function upcomingDueMiles(item, miles, end) {
+    var dues = [];
+    if (item.kind === "time") return dues;
+    var step = item.then || item.interval;
+    if (!step) return dues;
+    var next = item.next;
+    if (item.status === "now" && next <= miles) {
+      next += step;
     }
-    return item.interval && mark % item.interval === 0;
+    var guard = 0;
+    while (next <= end && guard < 20) {
+      if (next > miles) dues.push(next);
+      next += step;
+      guard += 1;
+    }
+    return dues;
   }
 
-  function itemsAt(mark, prev) {
+  function namesInWindow(start, end, isNow) {
     return state.items.filter(function (item) {
       if (item.kind === "time" || state.done[item.id]) return false;
-      if (prev == null) return item.status === "now";
-      return landsOn(item, mark) || (item.next > prev && item.next <= mark);
+      if (isNow) return item.status === "now";
+      return upcomingDueMiles(item, state.miles, end).some(function (due) {
+        return due > start && due <= end;
+      });
     }).map(function (item) { return item.name; });
   }
 
@@ -940,12 +986,14 @@
     roadEl.innerHTML = "";
     var miles = state.miles;
     var marks = [
-      { label: "Now", at: miles, prev: null },
-      { label: "Next 10k", at: roundMile(miles + 10000), prev: miles },
-      { label: "Next 20k", at: roundMile(miles + 20000), prev: roundMile(miles + 10000) },
-      { label: "Next 30k", at: roundMile(miles + 30000), prev: roundMile(miles + 20000) }
+      { label: "Now", at: miles, start: miles, end: miles, now: true },
+      { label: "Next 10k", at: miles + 10000, start: miles, end: miles + 10000 },
+      { label: "Next 20k", at: miles + 20000, start: miles + 10000, end: miles + 20000 },
+      { label: "Next 30k", at: miles + 30000, start: miles + 20000, end: miles + 30000 }
     ];
     marks.forEach(function (mark) {
+      var names = namesInWindow(mark.start, mark.end, mark.now);
+      if (!names.length) return;
       var card = document.createElement("article");
       card.className = "wd-mile";
       var kicker = document.createElement("strong");
@@ -953,8 +1001,7 @@
       var at = document.createElement("p");
       at.textContent = fmt(mark.at) + " miles";
       var ul = document.createElement("ul");
-      var names = itemsAt(mark.at, mark.prev);
-      names.slice(0, 6).forEach(function (name) {
+      names.slice(0, 8).forEach(function (name) {
         var li = document.createElement("li");
         li.textContent = name;
         ul.appendChild(li);
@@ -964,6 +1011,71 @@
       card.appendChild(ul);
       roadEl.appendChild(card);
     });
+    if (!roadEl.children.length) {
+      var empty = document.createElement("p");
+      empty.className = "wd-empty-group";
+      empty.textContent = "No mileage services land in the next 30,000 miles.";
+      roadEl.appendChild(empty);
+    }
+  }
+
+  function itemsFor(status) {
+    return sortItems(state.items.filter(function (item) { return item.status === status; }));
+  }
+
+  function renderOpenGroup(status, title, emptyCopy) {
+    var items = itemsFor(status);
+    var group = document.createElement("section");
+    group.className = "wd-group is-" + status;
+    group.id = "wd-group-" + status;
+    var head = document.createElement("div");
+    head.className = "wd-group-head";
+    head.innerHTML = "<span>" + title + "</span>";
+    var badge = document.createElement("span");
+    badge.className = "wd-badge";
+    badge.textContent = String(items.filter(function (item) { return !state.done[item.id]; }).length);
+    head.appendChild(badge);
+    var body = document.createElement("div");
+    body.className = "wd-group-body";
+    if (!items.length) {
+      var empty = document.createElement("p");
+      empty.className = "wd-empty-group";
+      empty.textContent = emptyCopy;
+      body.appendChild(empty);
+    } else {
+      items.forEach(function (item) { body.appendChild(renderRow(item)); });
+    }
+    group.appendChild(head);
+    group.appendChild(body);
+    return group;
+  }
+
+  function renderCollapsedGroup(status, title) {
+    var items = itemsFor(status);
+    if (!items.length) return null;
+    var group = document.createElement("details");
+    group.className = "wd-group is-" + status;
+    group.id = "wd-group-" + status;
+    var summary = document.createElement("summary");
+    summary.innerHTML = "<span>" + title + "</span>";
+    var badge = document.createElement("span");
+    badge.className = "wd-badge";
+    badge.textContent = String(items.filter(function (item) { return !state.done[item.id]; }).length);
+    summary.appendChild(badge);
+    var body = document.createElement("div");
+    body.className = "wd-group-body";
+    items.forEach(function (item) { body.appendChild(renderRow(item)); });
+    group.appendChild(summary);
+    group.appendChild(body);
+    return group;
+  }
+
+  function jumpToGroup(status) {
+    var group = document.getElementById("wd-group-" + status);
+    if (!group) return;
+    if (group.tagName === "DETAILS") group.open = true;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    group.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   }
 
   function renderPlan() {
@@ -971,21 +1083,22 @@
     state.items = buildItems(state.vehicle, state.miles);
     var nowN = state.items.filter(function (i) { return i.status === "now" && !state.done[i.id]; }).length;
     var soonN = state.items.filter(function (i) { return i.status === "soon" && !state.done[i.id]; }).length;
+    var okN = state.items.filter(function (i) { return i.status === "ok" && !state.done[i.id]; }).length;
     document.getElementById("wd-n-now").textContent = String(nowN);
     document.getElementById("wd-n-soon").textContent = String(soonN);
     document.getElementById("wd-tele-now").textContent = String(nowN);
     document.getElementById("wd-tele-soon").textContent = String(soonN);
+    document.getElementById("wd-tele-ok").textContent = String(okN);
     countEl.textContent = remainingCount() + " remaining";
-    var road = state.view === "road";
-    rowsEl.hidden = road;
-    roadEl.hidden = !road;
-    renderNotOn();
-    if (road) {
-      renderRoadmap();
-      return;
-    }
     rowsEl.innerHTML = "";
-    visibleItems().forEach(function (item) { rowsEl.appendChild(renderRow(item)); });
+    rowsEl.appendChild(renderOpenGroup("now", "Due Now", "Nothing is due right now."));
+    if (itemsFor("soon").length) rowsEl.appendChild(renderOpenGroup("soon", "Coming Up Soon", "Nothing is coming up in the next stretch."));
+    if (itemsFor("time").length) rowsEl.appendChild(renderOpenGroup("time", "Time-Based", "No time-based checks on this list."));
+    var okGroup = renderCollapsedGroup("ok", "Good to Go");
+    if (okGroup) rowsEl.appendChild(okGroup);
+    var naGroup = notOnGroup();
+    if (naGroup) rowsEl.appendChild(naGroup);
+    renderRoadmap();
   }
 
   function showVehicle(vehicle, miles) {
@@ -993,30 +1106,23 @@
     rememberDueVehicle(vehicle);
     state.miles = miles;
     state.done = {};
-    state.view = "all";
-    views.forEach(function (btn) { btn.classList.toggle("is-on", btn.getAttribute("data-view") === "all"); });
-    empty.hidden = true;
     evBox.hidden = true;
     results.hidden = false;
     vehicleName.textContent = vehicle.year + " " + vehicle.make + " " + vehicle.model + " · " + fmt(miles) + " mi";
     var href = "recall-checker.html";
     if (vehicle.vin) href += "?vin=" + encodeURIComponent(vehicle.vin);
-    else href += "?year=" + encodeURIComponent(vehicle.year);
+    else href += "?year=" + encodeURIComponent(vehicle.year) + "&make=" + encodeURIComponent(vehicle.make) + "&model=" + encodeURIComponent(vehicle.model);
     recallPill.href = href;
-    document.getElementById("wd-tele-recall").href = href;
-    document.getElementById("wd-tele-recalls").textContent = "—";
-    document.getElementById("wd-tele-recall").className = "wd-tele is-recall is-idle";
+    recallPill.hidden = true;
+    recallPill.textContent = "Safety Recalls";
     renderPlan();
     loadRecalls(vehicle);
     if (clearExampleBtn) clearExampleBtn.hidden = !state.example;
-    if (results && typeof results.scrollIntoView === "function") {
-      results.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    scrollToResults();
   }
 
   function showEv() {
     results.hidden = true;
-    empty.hidden = true;
     evBox.hidden = false;
     setStatus("", "");
   }
@@ -1028,6 +1134,7 @@
     modelSel.value = EXAMPLE.model;
     yearSel.value = EXAMPLE.year;
     milesInput.value = EXAMPLE.miles;
+    setQuickMiles(EXAMPLE.miles);
     updateExtras();
     state.example = true;
     runYmm();
@@ -1052,9 +1159,8 @@
     driveWrap.hidden = true;
     results.hidden = true;
     evBox.hidden = true;
-    empty.hidden = false;
-    if (notOn) notOn.hidden = true;
     if (clearExampleBtn) clearExampleBtn.hidden = true;
+    mileChips.forEach(function (chip) { chip.classList.remove("is-on"); });
     if (funnelStatus) {
       funnelStatus.hidden = true;
       funnelStatus.textContent = "";
@@ -1063,15 +1169,14 @@
       copyStatus.hidden = true;
       copyStatus.textContent = "";
     }
-    recallPill.className = "wd-recall-pill is-idle";
+    recallPill.hidden = true;
     recallPill.href = "recall-checker.html";
-    recallPill.textContent = "Live NHTSA recalls · run a lookup";
+    recallPill.textContent = "Safety Recalls";
     setStatus("", "");
   }
 
   function loadRecalls(vehicle) {
-    recallPill.className = "wd-recall-pill is-idle";
-    recallPill.textContent = "Checking live NHTSA recalls…";
+    recallPill.hidden = true;
     var url = RECALLS_URL + "?make=" + encodeURIComponent(vehicle.nhtsaMake || vehicle.make) +
       "&model=" + encodeURIComponent(vehicle.nhtsaModel || vehicle.model) +
       "&modelYear=" + encodeURIComponent(vehicle.year);
@@ -1087,25 +1192,15 @@
         return rows;
       })
       .then(function (rows) {
-        var tele = document.getElementById("wd-tele-recall");
-        var teleCount = document.getElementById("wd-tele-recalls");
         if (!rows.length) {
-          recallPill.className = "wd-recall-pill is-clear";
-          recallPill.textContent = "0 open recalls";
-          tele.className = "wd-tele is-recall is-clear";
-          teleCount.textContent = "0";
+          recallPill.hidden = true;
           return;
         }
-        recallPill.className = "wd-recall-pill is-open";
-        recallPill.textContent = rows.length + " open recalls → View details";
-        tele.className = "wd-tele is-recall is-open";
-        teleCount.textContent = String(rows.length);
+        recallPill.hidden = false;
+        recallPill.textContent = "Safety Recalls · " + rows.length + " open → View details";
       })
       .catch(function () {
-        recallPill.className = "wd-recall-pill is-idle";
-        recallPill.textContent = "NHTSA recalls did not load → View details";
-        document.getElementById("wd-tele-recall").className = "wd-tele is-recall is-idle";
-        document.getElementById("wd-tele-recalls").textContent = "—";
+        recallPill.hidden = true;
       });
   }
 
@@ -1179,7 +1274,8 @@
       });
   }
 
-  function setMode(vinMode) {
+  function setMode(nextVinMode) {
+    vinMode = !!nextVinMode;
     tabYmm.classList.toggle("is-on", !vinMode);
     tabVin.classList.toggle("is-on", vinMode);
     tabYmm.setAttribute("aria-selected", vinMode ? "false" : "true");
@@ -1287,28 +1383,24 @@
   if (driveNormal) driveNormal.addEventListener("click", function () { setDriveMode(false); });
   if (driveSevere) driveSevere.addEventListener("click", function () { setDriveMode(true); });
   if (exampleBtn) exampleBtn.addEventListener("click", loadExample);
-  if (exampleEmptyBtn) exampleEmptyBtn.addEventListener("click", loadExample);
   if (clearExampleBtn) clearExampleBtn.addEventListener("click", clearExample);
-  views.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      setView(btn.getAttribute("data-view"));
+  mileChips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      setQuickMiles(chip.getAttribute("data-miles"));
     });
   });
-  document.querySelectorAll(".wd-tele[data-view]").forEach(function (card) {
-    card.addEventListener("click", function () {
-      setView(card.getAttribute("data-view"));
+  document.querySelectorAll("[data-jump]").forEach(function (tile) {
+    tile.addEventListener("click", function () {
+      jumpToGroup(tile.getAttribute("data-jump"));
     });
   });
-  if (copyFullBtn) {
-    copyFullBtn.addEventListener("click", function () {
-      copyChecklist().then(function () {
-        showStatus(copyStatus, "Copied!");
-      }).catch(function () {
-        showStatus(copyStatus, checklistText() || "Copy is not available in this browser.");
-      });
+  if (printBtn) {
+    printBtn.addEventListener("click", function () {
+      document.querySelectorAll("#wd-results details").forEach(function (box) { box.open = true; });
+      window.print();
     });
   }
-  if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
+  watchLift();
   if (scheduleBtn) {
     scheduleBtn.addEventListener("click", function () {
       copyChecklist().then(function () {
