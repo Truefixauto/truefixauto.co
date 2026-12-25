@@ -36,8 +36,8 @@ layout: null
 <link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/img/hero/military-discount-mobile.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
-<link rel="preload" as="image" href="/img/hero/military-discount.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
+<link rel="preload" as="image" href="/img/military-branches-salute-780.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" href="/img/military-branches-salute.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=81">
 <link rel="stylesheet" href="css/site-shared.css?v=5">
 <style>
@@ -47,9 +47,74 @@ layout: null
   margin-left: auto;
   margin-right: auto;
 }
-/* Military photo hero: portrait crop so the soldier and flag show on phones */
+.hero.short.hero-service-photo {
+  background-image: none;
+  min-height: 0;
+}
+.hero.short.hero-service-photo picture,
+.hero.short.hero-service-photo .mil-hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero.short.hero-service-photo .mil-hero-photo {
+  object-fit: cover;
+  object-position: 40% 40%;
+  z-index: 0;
+}
+.hero.short.hero-service-photo::before {
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(17,17,17,0.84) 0%, rgba(17,17,17,0.58) 44%, rgba(17,17,17,0.30) 100%);
+}
+.hero.short.hero-service-photo .hero-inner { z-index: 2; }
+.hero.short.hero-service-photo h1,
+.hero.short.hero-service-photo .crumbs,
+.hero.short.hero-service-photo .g-badge {
+  text-shadow: 0 1px 10px rgba(0,0,0,0.55);
+}
+.dod-photo-caption {
+  margin: 0;
+  padding: 10px 20px 0;
+  background: var(--white);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: center;
+}
 @media (max-width: 768px) {
-  .hero.short.hero-service-photo { --hero-bg: url('/img/hero/military-discount-mobile.webp') !important; }
+  .hero.short.hero-service-photo {
+    background-color: #7d848a;
+    background-image: none;
+  }
+  .hero.short.hero-service-photo .hero-inner {
+    padding: 16px 0 132px;
+  }
+  .hero.short.hero-service-photo h1 {
+    font-size: clamp(28px, 8.2vw, 40px);
+    margin-bottom: 12px;
+  }
+  .hero.short.hero-service-photo .mil-hero-photo {
+    object-fit: contain;
+    object-position: center bottom;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(100% - (100vw * 444 / 780)),
+      #000 calc(100% - (100vw * 444 / 780) + 110px),
+      #000 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(100% - (100vw * 444 / 780)),
+      #000 calc(100% - (100vw * 444 / 780) + 110px),
+      #000 100%
+    );
+  }
+  .hero.short.hero-service-photo::before {
+    background: linear-gradient(180deg, rgba(17,17,17,0.62) 0%, rgba(17,17,17,0.50) 55%, rgba(17,17,17,0.42) 100%);
+  }
 }
 #military-discount-offer { scroll-margin-top: 96px; }
 .tfa-mil-float {
@@ -147,7 +212,11 @@ layout: null
 {% if site.holiday_bar %}{% include holiday-bar.html %}{% endif %}
 {% include nav.html prefix="" toggle=true current="|Coupons||Military Discount|" financing="/#financing" %}
 <main id="content">
-<header class="hero short hero-service-photo" style="--hero-bg: url('/img/hero/military-discount.webp'); background-position: center top">
+<header class="hero short hero-service-photo">
+  <picture>
+    <source media="(max-width: 768px)" srcset="/img/military-branches-salute-780.webp" type="image/webp">
+    <img class="mil-hero-photo" src="/img/military-branches-salute.webp" width="1200" height="682" alt="U.S. Army, Marine Corps, Navy, and Air Force service members saluting the American flag" fetchpriority="high" decoding="async">
+  </picture>
   <div class="hero-inner">
     <p class="crumbs"><a href="/">Home</a> / <span>Military Discount</span></p>
     <h1>Military &amp; Veteran Auto Repair in Colorado Springs</h1>
@@ -155,6 +224,7 @@ layout: null
     <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
   </div>
 </header>
+<p class="dod-photo-caption">U.S. Army photo. Appearance of DoD visual information does not imply or constitute DoD endorsement.</p>
 <section class="band white mission-intro">
   <div class="wrap">
     <h2>Your Mission Changes. Our Commitment Doesn't.</h2>
