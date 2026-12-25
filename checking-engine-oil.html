@@ -21,7 +21,7 @@ layout: null
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="css/site.css?v=76">
-<link rel="stylesheet" href="css/jump-start.css?v=3">
+<link rel="stylesheet" href="css/jump-start.css?v=4">
 </head>
 <body id="tfa-guide">
 <a class="skip" href="#content">Skip to content</a>
@@ -51,27 +51,17 @@ layout: null
       </div>
     </div>
 
-    <button class="js-view-all" type="button" data-js-view-all>View all steps</button>
-    <ol class="js-all" data-js-all hidden>
-      <li>Park on level ground, set the parking brake, and shut the engine off.</li>
-      <li>Wait a few minutes so the oil can drain back into the pan.</li>
-      <li>Open the hood, find the dipstick, pull it, and wipe it clean.</li>
-      <li>Seat the stick fully, pull it again, and read the film between ADD and FULL.</li>
-      <li>Healthy oil usually looks like a honey or amber film. Milky, foamy, or glittery oil is a stop-and-check.</li>
-      <li>If the stick is low, add the grade printed on the fill cap or in the owner's manual, a little at a time. Too much oil can harm the engine too.</li>
-    </ol>
-
     <section class="js-calc" aria-labelledby="oil-calc-title">
       <h2 id="oil-calc-title">Oil Change Calculator</h2>
-      <p class="js-calc-lead">Enter the last change and today’s odometer. The result updates as you type.</p>
+      <p class="js-calc-lead">Pick the oil type, enter the last change and today’s odometer, and the result updates as you type. The owner’s manual still governs.</p>
       <label>Oil type
         <select data-oil-type>
           <option value="5000">Full Synthetic — every 5,000 mi</option>
           <option value="4000">Synthetic Blend — every 4,000 mi</option>
           <option value="3000">Conventional — every 3,000 mi</option>
-          <option value="3500">Severe / Colorado Springs mountain &amp; short-trip driving — every 3,500–5,000 mi</option>
         </select>
       </label>
+      <button class="js-calc-severe" type="button" data-oil-severe aria-pressed="false">Severe / Colorado Springs mountain &amp; short-trip driving — every 3,500–5,000 mi</button>
       <label>Last oil change mileage
         <input data-oil-last type="number" inputmode="numeric" min="0" step="1" placeholder="Example: 42000">
       </label>
@@ -81,9 +71,11 @@ layout: null
       <label>Months since last change (optional)
         <input data-oil-months type="number" inputmode="numeric" min="0" step="1" placeholder="Example: 4">
       </label>
-      <div class="js-calc-result" data-oil-result hidden>
+      <div class="js-calc-result" data-oil-result hidden aria-live="polite">
+        <p class="js-calc-kicker" data-oil-kicker>Miles until next oil change</p>
         <p class="js-calc-status" data-oil-status></p>
         <p data-oil-next></p>
+        <p class="js-calc-note" data-oil-note hidden></p>
         <div class="js-share">
           <button type="button" data-oil-copy>Copy Result</button>
           <button type="button" data-oil-share>Share</button>
@@ -91,6 +83,16 @@ layout: null
         <button class="js-calc-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:+17198773191'}">Schedule Service</button>
       </div>
     </section>
+
+    <button class="js-view-all" type="button" data-js-view-all>View all steps</button>
+    <ol class="js-all" data-js-all hidden>
+      <li>Park on level ground, set the parking brake, and shut the engine off.</li>
+      <li>Wait a few minutes so the oil can drain back into the pan.</li>
+      <li>Open the hood, find the dipstick, pull it, and wipe it clean.</li>
+      <li>Seat the stick fully, pull it again, and read the film between ADD and FULL.</li>
+      <li>Healthy oil usually looks like a honey or amber film. Milky, foamy, or glittery oil is a stop-and-check.</li>
+      <li>If the stick is low, add the grade printed on the fill cap or in the owner's manual, a little at a time. Too much oil can harm the engine too.</li>
+    </ol>
 
     <div class="js-help">
       <a class="js-call" href="tel:7198773191">Stuck? Call TrueFix · (719) 877-3191</a>
@@ -126,7 +128,7 @@ if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){
 <script src="js/guide-scene-kit.js?v=1" defer></script>
 <script src="js/engine-oil-scenes.js?v=1" defer></script>
 <script src="js/community-guide.js?v=1" defer></script>
-<script src="js/oil-change-calculator.js?v=1" defer></script>
+<script src="js/oil-change-calculator.js?v=2" defer></script>
 <script src="js/site.js?v=28" defer></script>
 </body>
 </html>
