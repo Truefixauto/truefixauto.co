@@ -39,6 +39,7 @@ layout: null
 <link rel="preload" as="image" href="img/tools-green-768.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/tools-green.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=77">
+<link rel="stylesheet" href="css/toolbox-embed.css?v=3">
 <style id="info-sharp">
 .make-intro .make-photo.info-fuelpump img { max-width: 100%; height: auto; object-fit: contain; }
 </style>
@@ -79,7 +80,10 @@ layout: null
       <img src="img/services/fuel-delivery-system-1x.webp" srcset="img/services/fuel-delivery-system-1x.webp 1x, img/services/fuel-delivery-system-2x.webp 2x" width="1024" height="736" alt="How a modern fuel delivery system works: in-tank low-pressure lift pump, fuel filter and supply line, cam-driven high-pressure fuel pump (HPFP), high-pressure fuel rail, fuel pressure sensor, and direct fuel injectors — TrueFix Auto Under the Hood diagram" style="object-fit: contain;" decoding="async">
     </figure>
 </div>
-  </section>
+  <div class="wrap">
+    {% include obd2-lookup-card.html codes="P0171,P0174,P0087,P0201" %}
+  </div>
+</section>
 <section class="band white">
   <div class="wrap">
     <h2>Signs to watch</h2>
@@ -157,6 +161,8 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
 ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
 if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();</script>
+<script src="js/code-lookup-data.js?v=2" defer></script>
+<script src="js/obd2-lookup-card.js?v=2" defer></script>
 <script src="js/site.js?v=29" defer></script>
 </body>
 </html>

@@ -1,4 +1,6 @@
 {%- assign obd_uid = include.uid | default: "obd-card-title" -%}
+{%- assign obd_codes = include.codes | default: "P0420,P0300,P0171,P0455" | split: "," -%}
+{%- assign obd_placeholder = obd_codes | first | strip -%}
 <section class="tfa-tb-card tfa-tb-card-obd" data-obd-card aria-labelledby="{{ obd_uid }}">
   <h2 id="{{ obd_uid }}">OBD2 Code Lookup</h2>
   <div class="tfa-tb-card-head">
@@ -7,20 +9,20 @@
   </div>
   <div class="tfa-tb-card-strip">
     <label class="tfa-tb-card-field">Code
-      <input data-obd-input type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="P0420">
+      <input data-obd-input type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="{{ obd_placeholder }}">
     </label>
     <div class="tfa-tb-card-pills" role="group" aria-label="Common codes">
-      <button class="tfa-tb-card-chip" type="button" data-obd-chip="P0420">P0420</button>
-      <button class="tfa-tb-card-chip" type="button" data-obd-chip="P0300">P0300</button>
-      <button class="tfa-tb-card-chip" type="button" data-obd-chip="P0171">P0171</button>
-      <button class="tfa-tb-card-chip" type="button" data-obd-chip="P0455">P0455</button>
+      {%- for obd_code in obd_codes -%}
+      {%- assign obd_chip = obd_code | strip -%}
+      <button class="tfa-tb-card-chip" type="button" data-obd-chip="{{ obd_chip }}">{{ obd_chip }}</button>
+      {%- endfor -%}
     </div>
   </div>
   <div class="tfa-tb-card-result" data-obd-result hidden aria-live="polite">
     <p class="tfa-tb-card-kicker">Code readout</p>
     <p class="tfa-tb-card-badge" data-obd-badge>Waiting for a code</p>
     <p class="tfa-tb-card-status" data-obd-status>—</p>
-    <p data-obd-detail>Enter a code such as P0420.</p>
+    <p data-obd-detail>Enter a code such as {{ obd_placeholder }}.</p>
     <p class="tfa-tb-card-note" data-obd-note hidden></p>
     <div class="tfa-tb-card-share">
       <button type="button" data-obd-copy>Copy Result</button>

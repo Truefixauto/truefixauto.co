@@ -39,6 +39,7 @@ layout: null
 <link rel="preload" as="image" href="img/tools-green-768.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/tools-green.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=77">
+<link rel="stylesheet" href="css/toolbox-embed.css?v=3">
 <style id="info-sharp">
 .make-intro .make-photo.info-headlight img { max-width: min(100%, 1024px); height: auto; object-fit: contain; }
 </style>
@@ -77,6 +78,9 @@ layout: null
     <figure class="make-photo info-headlight">
       <img src="img/services/headlight-repair-1x.webp" srcset="img/services/headlight-repair-1x.webp 1x, img/services/headlight-repair-2x.webp 2x" width="1024" height="768" alt="Diagram of a headlight and lighting system showing the polycarbonate lens, reflector housing, headlight bulb, and wiring connector, plus a clear lens versus a cloudy oxidized lens" style="object-fit: contain;" decoding="async">
     </figure>
+  </div>
+  <div class="wrap">
+    {% include warning-light-pill.html light="bulb" %}
   </div>
 </section>
 <section class="band white">
