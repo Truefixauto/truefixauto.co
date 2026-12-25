@@ -2630,7 +2630,7 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
     "holiday holiday"
     "btns btns"
     "map map";
-  column-gap: 14px;
+  column-gap: 10px;
   align-items: center;
 }
 #contact .visit-shop > .eyebrow { grid-area: eyebrow; }
@@ -2642,14 +2642,14 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 #contact .visit-shop-copy {
   grid-area: copy;
   min-width: 0;
-  padding-right: 4px;
+  padding-right: 2px;
 }
 #contact .visit-shop-copy p { margin: 0 0 10px; }
 #contact .visit-shop-copy p:last-child { margin-bottom: 0; }
 #contact .visit-shop-copy a { overflow-wrap: normal; word-break: normal; }
 #contact .visit-bay {
   grid-area: bay;
-  width: 118px;
+  width: 142px;
   justify-self: end;
   align-self: center;
   pointer-events: none;
@@ -2667,6 +2667,16 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
   animation-play-state: paused;
 }
 #contact .visit-shop > [data-hours] { grid-area: hours; margin: 16px 0 0; }
+@media (max-width: 700px) {
+  #contact .visit-shop-copy {
+    font-size: 15.5px;
+    line-height: 1.35;
+  }
+  #contact .visit-shop-copy p,
+  #contact .visit-shop-copy a {
+    white-space: nowrap;
+  }
+}
 #contact .visit-shop > .tfa-holiday-hours-inline { grid-area: holiday; }
 #contact .visit-shop > .btns { grid-area: btns; }
 #contact .visit-shop > .visit-map { grid-area: map; }
