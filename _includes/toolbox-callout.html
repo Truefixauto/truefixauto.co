@@ -1,27 +1,78 @@
 {%- assign tb_kind = include.kind | default: "maintenance" -%}
-<aside class="tb-callout" aria-label="TrueFix Toolbox">
-  <div class="tb-callout-wrap">
+<aside class="tfa-tb-strip tb-callout" aria-label="TrueFix Toolbox">
+  <div class="tfa-tb-strip-wrap">
+    <p class="tfa-tb-strip-kicker">TrueFix Toolbox</p>
     {%- if tb_kind == "diagnostics" -%}
-    <p>Have a dash light on? Decode it with <a href="/warning-lights.html">Warning Lights</a>, or tap the symptom in <a href="/is-it-safe-to-drive.html">Safe to Drive</a>.</p>
+    <p class="tfa-tb-strip-copy">Dash light on? Decode it with our free tools before you decide what to do next.</p>
     {%- elsif tb_kind == "inspection" -%}
-    <p>Buying or checking a vehicle? See <a href="/whats-due.html">What's Due</a> by mileage, decode the <a href="/vin-validator.html">VIN Decoder</a>, and run the <a href="/recall-checker.html">Recall Checker</a>.</p>
+    <p class="tfa-tb-strip-copy">Buying or checking a vehicle? Use mileage, VIN, and recall helpers in one place.</p>
     {%- elsif tb_kind == "fluids" -%}
-    <p>Not sure when fluids or other service are due? Check <a href="/whats-due.html">What's Due</a> by mileage, or open the <a href="/maintenance-schedule-colorado-springs.html">Maintenance Schedule</a>.</p>
+    <p class="tfa-tb-strip-copy">Not sure when fluids or other service are due? Match your mileage to a schedule or check fluid color.</p>
     {%- elsif tb_kind == "brakes" -%}
-    <p>Soft pedal, grind, or a brake light on? Check <a href="/is-it-safe-to-drive.html">Safe to Drive</a>, or decode the dash light with <a href="/warning-lights.html">Warning Lights</a>.</p>
+    <p class="tfa-tb-strip-copy">Soft pedal, grind, or a brake light on? Tap the symptom before you keep driving.</p>
     {%- elsif tb_kind == "battery" -%}
-    <p>Slow crank or a battery light on? Check <a href="/is-it-safe-to-drive.html">Safe to Drive</a>, or decode the dash light with <a href="/warning-lights.html">Warning Lights</a>.</p>
+    <p class="tfa-tb-strip-copy">Slow crank or a battery light on? Check whether it is safe to drive or needs a jump first.</p>
     {%- elsif tb_kind == "engine" -%}
-    <p>Car acting up or a dash light on? Check <a href="/is-it-safe-to-drive.html">Safe to Drive</a>, or decode it with <a href="/warning-lights.html">Warning Lights</a>.</p>
+    <p class="tfa-tb-strip-copy">Car acting up or a dash light on? Use the free helpers to get oriented before you call.</p>
     {%- elsif tb_kind == "cooling" -%}
-    <p>Running hot or a temperature light on? Check <a href="/is-it-safe-to-drive.html">Safe to Drive</a>, or decode the dash light with <a href="/warning-lights.html">Warning Lights</a>.</p>
+    <p class="tfa-tb-strip-copy">Running hot or a temperature light on? Know the safe next step before you open the hood.</p>
     {%- elsif tb_kind == "chassis" -%}
-    <p>Not sure if it is safe to keep driving? Tap the symptom in <a href="/is-it-safe-to-drive.html">Safe to Drive</a>.</p>
+    <p class="tfa-tb-strip-copy">Not sure if it is safe to keep driving? Tap the symptom and see what to do next.</p>
     {%- else -%}
-    <p>Not sure what's due at your mileage? Check <a href="/whats-due.html">What's Due</a>, or open the <a href="/maintenance-schedule-colorado-springs.html">Maintenance Schedule</a>.</p>
+    <p class="tfa-tb-strip-copy">Not sure what is due at your mileage? Check the schedule or match fluid color in the Toolbox.</p>
     {%- endif -%}
-    {%- if include.guide -%}
-    <p class="tb-callout-guide">Try the <a href="/{{ include.guide }}">{{ include.guide_label }}</a>{% if include.guide2 %} and the <a href="/{{ include.guide2 }}">{{ include.guide2_label }}</a>{% endif %}, then open the full <a href="/toolbox.html">TrueFix Toolbox</a>.</p>
-    {%- endif -%}
+    <div class="tfa-tb-strip-links">
+      {%- if tb_kind == "diagnostics" -%}
+      <a class="tfa-tb-strip-link" href="/warning-lights.html">Warning Lights</a>
+      <a class="tfa-tb-strip-link" href="/is-it-safe-to-drive.html">Is It Safe to Drive?</a>
+      <a class="tfa-tb-strip-link" href="/code-lookup.html">Code Lookup</a>
+      {%- elsif tb_kind == "inspection" -%}
+      <a class="tfa-tb-strip-link" href="/whats-due.html">What's Due</a>
+      <a class="tfa-tb-strip-link" href="/vin-validator.html">VIN Decoder</a>
+      <a class="tfa-tb-strip-link" href="/recall-checker.html">Recall Checker</a>
+      <a class="tfa-tb-strip-link" href="/sample-inspection.html">Sample Inspection</a>
+      {%- elsif tb_kind == "fluids" -%}
+      <a class="tfa-tb-strip-link" href="/whats-due.html">What's Due</a>
+      <a class="tfa-tb-strip-link" href="/maintenance-schedule-colorado-springs.html">Maintenance Schedule</a>
+      <a class="tfa-tb-strip-link" href="/fluid-check-guide.html">Fluid Check Guide</a>
+      {%- elsif tb_kind == "brakes" -%}
+      <a class="tfa-tb-strip-link" href="/is-it-safe-to-drive.html">Is It Safe to Drive?</a>
+      <a class="tfa-tb-strip-link" href="/warning-lights.html#brake">Brake Warning Light</a>
+      {%- elsif tb_kind == "battery" -%}
+      <a class="tfa-tb-strip-link" href="/is-it-safe-to-drive.html">Is It Safe to Drive?</a>
+      <a class="tfa-tb-strip-link" href="/warning-lights.html#battery">Battery Warning Light</a>
+      {%- elsif tb_kind == "engine" -%}
+      <a class="tfa-tb-strip-link" href="/is-it-safe-to-drive.html">Is It Safe to Drive?</a>
+      <a class="tfa-tb-strip-link" href="/warning-lights.html">Warning Lights</a>
+      <a class="tfa-tb-strip-link" href="/code-lookup.html">Code Lookup</a>
+      {%- elsif tb_kind == "cooling" -%}
+      <a class="tfa-tb-strip-link" href="/is-it-safe-to-drive.html">Is It Safe to Drive?</a>
+      <a class="tfa-tb-strip-link" href="/checking-coolant.html">Checking Coolant</a>
+      <a class="tfa-tb-strip-link" href="/fluid-check-guide.html#coolant">Fluid Guide: Coolant</a>
+      {%- elsif tb_kind == "chassis" -%}
+      <a class="tfa-tb-strip-link" href="/is-it-safe-to-drive.html">Is It Safe to Drive?</a>
+      <a class="tfa-tb-strip-link" href="/checking-tire-pressure.html">Tire Pressure Guide</a>
+      {%- else -%}
+      <a class="tfa-tb-strip-link" href="/whats-due.html">What's Due</a>
+      <a class="tfa-tb-strip-link" href="/maintenance-schedule-colorado-springs.html">Maintenance Schedule</a>
+      <a class="tfa-tb-strip-link" href="/fluid-check-guide.html">Fluid Check Guide</a>
+      {%- endif -%}
+      {%- if include.guide -%}
+      <a class="tfa-tb-strip-link" href="/{{ include.guide }}">{{ include.guide_label | default: "Community guide" }}</a>
+      {%- endif -%}
+      {%- if include.guide2 -%}
+      <a class="tfa-tb-strip-link" href="/{{ include.guide2 }}">{{ include.guide2_label | default: "Toolbox tool" }}</a>
+      {%- endif -%}
+      {%- if include.fluid -%}
+      <a class="tfa-tb-strip-link" href="/fluid-check-guide.html#{{ include.fluid }}">Fluid Guide: {{ include.fluid_label | default: include.fluid }}</a>
+      {%- endif -%}
+      {%- if include.pill1 -%}
+      <a class="tfa-tb-strip-link" href="/{{ include.pill1 }}">{{ include.pill1_label }}</a>
+      {%- endif -%}
+      {%- if include.pill2 -%}
+      <a class="tfa-tb-strip-link" href="/{{ include.pill2 }}">{{ include.pill2_label }}</a>
+      {%- endif -%}
+      <a class="tfa-tb-strip-link tfa-tb-strip-link-muted" href="/toolbox.html">Full Toolbox</a>
+    </div>
   </div>
 </aside>

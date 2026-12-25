@@ -3,89 +3,23 @@
   <div class="tfa-tb-strip-wrap">
     <p class="tfa-tb-strip-kicker">TrueFix Toolbox</p>
     {%- if strip_kind == "brakes" -%}
-    <p class="tfa-tb-strip-copy">Not sure the car should stay on the road? Open <a href="/is-it-safe-to-drive.html">Is It Safe to Drive?</a> and tap the brake symptom before you decide.</p>
+    <p class="tfa-tb-strip-copy">Not sure the car should stay on the road? Tap the brake symptom before you decide.</p>
     <div class="tfa-tb-strip-links">
       <a class="tfa-tb-strip-link" href="/is-it-safe-to-drive.html">Is It Safe to Drive?</a>
     </div>
     {%- elsif strip_kind == "start" -%}
-    <p class="tfa-tb-strip-copy">A no-start can wait for a jump, or it can wait for a tow. Check <a href="/is-it-safe-to-drive.html">Is It Safe to Drive?</a>, then follow the <a href="/jump-start-a-car.html">Jump-Starting a Car</a> guide if a jump is the right next step.</p>
+    <p class="tfa-tb-strip-copy">A no-start can wait for a jump, or it can wait for a tow. Check safe-to-drive, then follow the jump guide if a jump is the right step.</p>
     <div class="tfa-tb-strip-links">
       <a class="tfa-tb-strip-link" href="/is-it-safe-to-drive.html">Is It Safe to Drive?</a>
       <a class="tfa-tb-strip-link" href="/jump-start-a-car.html">Jump-Starting a Car</a>
     </div>
     {%- elsif strip_kind == "cooling" -%}
-    <p class="tfa-tb-strip-copy">A hot gauge needs a clear next step. Use <a href="/is-it-safe-to-drive.html">Is It Safe to Drive?</a>, read <a href="/checking-coolant.html">Checking Coolant</a> only after the engine is cold, or open the coolant pin on the <a href="/fluid-check-guide.html#coolant">Fluid Check Guide</a>.</p>
+    <p class="tfa-tb-strip-copy">A hot gauge needs a clear next step. Use safe-to-drive, read the coolant guide when the engine is cold, or open the fluid checker.</p>
     <div class="tfa-tb-strip-links">
       <a class="tfa-tb-strip-link" href="/is-it-safe-to-drive.html">Is It Safe to Drive?</a>
       <a class="tfa-tb-strip-link" href="/checking-coolant.html">Checking Coolant</a>
-      <a class="tfa-tb-strip-link" href="/fluid-check-guide.html#coolant">Fluid Check Guide: coolant</a>
+      <a class="tfa-tb-strip-link" href="/fluid-check-guide.html#coolant">Fluid Guide: Coolant</a>
     </div>
     {%- endif -%}
   </div>
 </aside>
-<style>
-.tfa-tb-strip {
-  background: #102016;
-  padding: 16px 0;
-}
-.tfa-tb-strip-wrap {
-  width: min(1120px, calc(100% - 32px));
-  margin: 0 auto;
-  padding: 14px 16px 16px;
-  border: 1px solid #2e7d32;
-  border-radius: 14px;
-  background: linear-gradient(180deg, #17301c 0%, #102016 100%);
-  box-shadow: 0 0 18px rgba(74, 222, 128, 0.14);
-  color: #e8f5e4;
-}
-.tfa-tb-strip-kicker {
-  margin: 0 0 6px;
-  color: #4ade80;
-  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.tfa-tb-strip-copy {
-  margin: 0 0 12px;
-  color: #e8f5e4;
-  font-size: 16px;
-  line-height: 1.45;
-}
-.tfa-tb-strip a {
-  color: #b7f0c4;
-  font-weight: 700;
-  text-underline-offset: 2px;
-}
-.tfa-tb-strip a:hover,
-.tfa-tb-strip a:focus-visible { color: #fff; }
-.tfa-tb-strip-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.tfa-tb-strip-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  padding: 6px 12px;
-  border: 1px solid #4ade80;
-  border-radius: 999px;
-  background: rgba(74, 222, 128, 0.08);
-  color: #fff !important;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 700;
-}
-.tfa-tb-strip-link:hover,
-.tfa-tb-strip-link:focus-visible {
-  background: rgba(74, 222, 128, 0.18);
-}
-.tfa-tb-strip :focus-visible { outline: 3px solid #4ade80; outline-offset: 3px; }
-@media (max-width: 767px) {
-  .tfa-tb-strip { padding-bottom: 72px; }
-  .tfa-tb-strip-wrap { margin-left: 64px; width: calc(100% - 80px); }
-  .tfa-tb-strip-link { min-height: 44px; }
-}
-</style>
