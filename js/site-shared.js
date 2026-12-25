@@ -837,6 +837,52 @@
 
   });
 
+  /* pause off-screen CSS animations sitewide */
+(function(){
+  var STYLE_ID = "tfa-offscreen-anim-style";
+  var SELECTOR = "#tfa-holiday, #glovebox, #dvi, .dvi-scan-stage, .dvi-home-scan, .hero-toolbox-dot, .tfa-cfc, #how";
+  function ensureStyle(){
+    if (document.getElementById(STYLE_ID)) return;
+    var style = document.createElement("style");
+    style.id = STYLE_ID;
+    style.textContent = ".tfa-offscreen,.tfa-offscreen *{animation-play-state:paused!important}";
+    document.head.appendChild(style);
+  }
+  function setPaused(el, paused){
+    if (!el) return;
+    el.classList.toggle("tfa-offscreen", !!paused);
+  }
+  function boot(){
+    ensureStyle();
+    var nodes = Array.prototype.slice.call(document.querySelectorAll(SELECTOR));
+    if (!nodes.length) return;
+    var visible = typeof WeakMap === "function" ? new WeakMap() : null;
+    function apply(el, inView){
+      if (visible) visible.set(el, inView);
+      setPaused(el, document.visibilityState === "hidden" || !inView);
+    }
+    function refresh(){
+      nodes.forEach(function(el){
+        var inView = visible ? visible.get(el) !== false : true;
+        apply(el, inView);
+      });
+    }
+    document.addEventListener("visibilitychange", refresh);
+    if (!("IntersectionObserver" in window)) return;
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        apply(entry.target, entry.isIntersecting);
+      });
+    }, { rootMargin: "100px", threshold: 0 });
+    nodes.forEach(function(el){
+      if (!el.getClientRects || !el.getClientRects().length) return;
+      apply(el, true);
+      observer.observe(el);
+    });
+  }
+  onReady(boot);
+})();
+
   /* tekmetric booking stub */
 (function(){var SHOP='3cb3215a-6490-4fc7-a79a-b58e09e67d48',started=false,tries=0,waiting=null;
 function ready(){return !!document.getElementById('tekmetricBookingModal')&&typeof window.onShowBooking==='function'&&!window.onShowBooking.__tfaStub;}

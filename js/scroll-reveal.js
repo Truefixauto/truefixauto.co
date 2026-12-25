@@ -181,15 +181,20 @@
     }
 
     var ticking = false;
+    var cachedMaxScroll = 1;
+    var layerVisible = [];
+    var targetVisible = [];
 
     function viewportHeight() {
       return window.innerHeight || document.documentElement.clientHeight;
     }
 
+    function refreshScrollRange() {
+      cachedMaxScroll = Math.max(1, ROOT.scrollHeight - viewportHeight());
+    }
+
     function updateProgressBar() {
-      var doc = document.documentElement;
-      var max = Math.max(1, doc.scrollHeight - viewportHeight());
-      var progress = clamp(window.scrollY / max, 0, 1);
+      var progress = clamp(window.scrollY / cachedMaxScroll, 0, 1);
       bar.style.transform = "scaleX(" + progress.toFixed(4) + ")";
     }
 
@@ -203,6 +208,7 @@
     function updateParallax() {
       var vh = viewportHeight();
       for (var i = 0; i < layers.length; i++) {
+        if (layerVisible[i] === false) continue;
         var layer = layers[i];
         var host = layer.closest("#top, #glovebox, section") || layer.parentElement;
         var rect = host.getBoundingClientRect();
@@ -214,9 +220,7 @@
       }
     }
 
-    function cardProgress(el) {
-      var rect = el.getBoundingClientRect();
-      var vh = viewportHeight();
+    function cardProgressFromRect(rect, vh) {
       var start = vh;
       var end = vh * (1 - SETTLE_FROM_BOTTOM);
       if (rect.bottom <= 0) return 1;
@@ -230,6 +234,7 @@
       for (var i = 0; i < targets.length; i++) {
         var el = targets[i];
         if (el.classList.contains("is-settled")) continue;
+        if (targetVisible[i] === false) continue;
         var rect = el.getBoundingClientRect();
         if (rect.top < vh && rect.bottom > 0 && rect.top <= vh * (1 - SETTLE_FROM_BOTTOM)) {
           lock(el, true);
@@ -239,7 +244,13 @@
           lock(el, false);
           continue;
         }
-        applyGlide(el, cardProgress(el));
+        applyGlide(el, cardProgressFromRect(rect, vh));
+      }
+    }
+
+    function settleRemaining() {
+      for (var i = 0; i < targets.length; i++) {
+        if (!targets[i].classList.contains("is-settled")) lock(targets[i], false);
       }
     }
 
@@ -265,17 +276,79 @@
       }
     }
 
+    refreshScrollRange();
     settleVisibleNow();
     updateProgressBar();
     updateParallax();
 
     window.addEventListener("scroll", requestTick, { passive: true });
-    window.addEventListener("resize", requestTick);
+    window.addEventListener("resize", function () {
+      refreshScrollRange();
+      requestTick();
+    });
+
+    if ("IntersectionObserver" in window) {
+      var layerObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var idx = layers.indexOf(entry.target);
+          if (idx === -1) {
+            idx = layers.findIndex(function (layer) {
+              return layer === entry.target || layer.contains(entry.target) || entry.target.contains(layer);
+            });
+          }
+          if (idx !== -1) layerVisible[idx] = entry.isIntersecting;
+        });
+        requestTick();
+      }, { rootMargin: "120px", threshold: 0 });
+      for (var liObs = 0; liObs < layers.length; liObs++) {
+        layerVisible[liObs] = true;
+        var host = layers[liObs].closest("#top, #glovebox, section") || layers[liObs];
+        layerObserver.observe(host);
+      }
+
+      var cardObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var idx = targets.indexOf(entry.target);
+          if (idx === -1) return;
+          targetVisible[idx] = entry.isIntersecting;
+          if (!entry.isIntersecting && entry.boundingClientRect.bottom <= 0) {
+            lock(entry.target, false);
+          }
+        });
+        requestTick();
+      }, { rootMargin: "80px 0px", threshold: 0 });
+      for (var ti = 0; ti < targets.length; ti++) {
+        targetVisible[ti] = true;
+        cardObserver.observe(targets[ti]);
+      }
+
+      var sentinel = document.createElement("div");
+      sentinel.setAttribute("aria-hidden", "true");
+      sentinel.style.cssText = "width:1px;height:1px;pointer-events:none;";
+      document.body.appendChild(sentinel);
+      var bottomObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) settleRemaining();
+        });
+      }, { rootMargin: "0px 0px 8px 0px", threshold: 0 });
+      bottomObserver.observe(sentinel);
+    }
+
+    if (typeof ResizeObserver === "function") {
+      var sizeWatch = new ResizeObserver(function () {
+        refreshScrollRange();
+        requestTick();
+      });
+      sizeWatch.observe(document.body);
+    }
 
     for (var li = 0; li < layers.length; li++) {
       var layerImg = layers[li].matches("img") ? layers[li] : layers[li].querySelector("img");
       if (layerImg && !layerImg.complete) {
-        layerImg.addEventListener("load", requestTick);
+        layerImg.addEventListener("load", function () {
+          refreshScrollRange();
+          requestTick();
+        });
       }
     }
 
@@ -287,15 +360,6 @@
         if (rect.top < vh || rect.bottom <= 0) lock(targets[i], false);
       }
     }, SAFETY_MS);
-
-    window.addEventListener("scroll", function () {
-      var doc = document.documentElement;
-      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 4) {
-        for (var i = 0; i < targets.length; i++) {
-          if (!targets[i].classList.contains("is-settled")) lock(targets[i], false);
-        }
-      }
-    }, { passive: true });
 
     if (window.matchMedia) {
       var mq = window.matchMedia("(prefers-reduced-motion: reduce)");

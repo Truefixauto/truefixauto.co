@@ -473,7 +473,10 @@ function selectLight(id, mode, source, trigger) {
   showCopy(resolved, nextMode);
   const useSheet = source === "card" || source === "match" || (source === "mode" && sheetOpen);
   placePanel(useSheet);
-  if (sceneApi) sceneApi.highlight(resolved, nextMode);
+  if (sceneApi) {
+    if (typeof sceneApi.resume === "function") sceneApi.resume();
+    sceneApi.highlight(resolved, nextMode);
+  }
   if (source !== "url" && source !== "api") {
     const view = viewFor(resolved, nextMode);
     if (view) {
@@ -903,9 +906,16 @@ if (!canvas || !window.WebGLRenderingContext) {
   if (fallback) fallback.hidden = false;
 } else {
   THREE = ThreeNS;
-  Promise.resolve(startScene()).catch(() => {
-    if (fallback) fallback.hidden = false;
-  });
+  const bootScene = () => {
+    Promise.resolve(startScene()).catch(() => {
+      if (fallback) fallback.hidden = false;
+    });
+  };
+  if (typeof window.requestAnimationFrame === "function") {
+    window.requestAnimationFrame(() => window.requestAnimationFrame(bootScene));
+  } else {
+    window.setTimeout(bootScene, 0);
+  }
 }
 }
 
@@ -915,7 +925,18 @@ if (document.readyState === "loading") {
   startUi();
 }
 
+function yieldFrame() {
+  return new Promise((resolve) => {
+    if (typeof window.requestAnimationFrame === "function") {
+      window.requestAnimationFrame(() => resolve());
+    } else {
+      window.setTimeout(resolve, 0);
+    }
+  });
+}
+
 async function startScene() {
+  await yieldFrame();
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,
@@ -930,6 +951,7 @@ async function startScene() {
   renderer.shadowMap.type = THREE.PCFShadowMap;
   maxAnisotropy = renderer.capabilities.getMaxAnisotropy() || 8;
   liveRenderer = renderer;
+  await yieldFrame();
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x030508);
@@ -952,6 +974,7 @@ async function startScene() {
   const edge = new THREE.DirectionalLight(0xf5b800, 0.22);
   edge.position.set(-3.2, 0.4, -2.2);
   scene.add(edge);
+  await yieldFrame();
 
   const housingMat = new THREE.MeshStandardMaterial({ color: 0x1b2430, roughness: 0.5, metalness: 0.3 });
   const hoodMat = new THREE.MeshStandardMaterial({ color: 0x17202b, roughness: 0.48, metalness: 0.28 });
@@ -968,6 +991,7 @@ async function startScene() {
   hood.rotation.x = -0.22;
   hood.castShadow = true;
   cluster.add(hood);
+  await yieldFrame();
 
   const lip = new THREE.Mesh(curvedHousing(5.92, 0.28, 0.42, 0.18), hoodMat);
   lip.position.set(0, -1.62, 0.06);
@@ -985,19 +1009,23 @@ async function startScene() {
   const screen = makeCenterScreen();
   screen.position.set(0, 0.52, 0.3);
   cluster.add(screen);
+  await yieldFrame();
 
   const leftGauge = makeGauge({ label: "MPH", max: 140, major: 20, redFrom: null, needleT: 0 });
   leftGauge.position.set(-1.72, 0.52, 0.28);
   cluster.add(leftGauge);
+  await yieldFrame();
 
   const rightGauge = makeGauge({ label: "RPM", max: 8, major: 1, redFrom: 6, needleT: 0.1, suffix: "x1000" });
   rightGauge.position.set(1.72, 0.52, 0.28);
   cluster.add(rightGauge);
+  await yieldFrame();
 
   const pickables = [];
   const lightNodes = {};
   const cols = 11;
-  LIGHTS.forEach((info, index) => {
+  for (let index = 0; index < LIGHTS.length; index++) {
+    const info = LIGHTS[index];
     const row = index < cols ? 0 : 1;
     const col = index < cols ? index : index - cols;
     const count = row === 0 ? cols : LIGHTS.length - cols;
@@ -1009,7 +1037,9 @@ async function startScene() {
     cluster.add(node.group);
     lightNodes[info.id] = node;
     pickables.push(node.hit);
-  });
+    if (index === 10 || index === 16) await yieldFrame();
+  }
+  await yieldFrame();
 
   const clusterBox = new THREE.Box3().setFromObject(cluster);
   const defaultView = {
@@ -1050,9 +1080,11 @@ async function startScene() {
       import("./vendor/addons/postprocessing/RenderPass.js"),
       import("./vendor/addons/postprocessing/UnrealBloomPass.js"),
       import("./vendor/addons/postprocessing/OutputPass.js")
-    ]).then(([{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }]) => {
+    ]).then(async ([{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }]) => {
+      await yieldFrame();
       composer = new EffectComposer(renderer);
       composer.addPass(new RenderPass(scene, camera));
+      await yieldFrame();
       const bloomPass = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.14, 0.22, 0.94);
       composer.addPass(bloomPass);
       composer.addPass(new OutputPass());
@@ -1482,10 +1514,29 @@ async function startScene() {
     requestRender();
   });
   let frameQueued = false;
+  let canvasVisible = true;
+  function canRender() {
+    return !liveDisposed && canvasVisible && document.visibilityState !== "hidden";
+  }
   function requestRender() {
-    if (frameQueued) return;
+    if (frameQueued || !canRender()) return;
     frameQueued = true;
     requestAnimationFrame(tick);
+  }
+  function resumeRender() {
+    canvasVisible = true;
+    requestRender();
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") return;
+    requestRender();
+  });
+  if (typeof IntersectionObserver === "function") {
+    const visWatch = new IntersectionObserver((entries) => {
+      canvasVisible = entries.some((entry) => entry.isIntersecting);
+      if (canvasVisible) requestRender();
+    }, { rootMargin: "100px", threshold: 0 });
+    visWatch.observe(stage || canvas);
   }
 
   window.addEventListener("resize", () => {
@@ -1522,6 +1573,7 @@ async function startScene() {
   function tick() {
     if (liveDisposed) return;
     frameQueued = false;
+    if (!canRender()) return;
     const dt = Math.min(clock.getDelta(), 0.05);
     const cel = lightNodes.cel;
     const flashing = Boolean(cel && selectedId === "cel" && selectedMode === "flashing" && !reduceMotion);
@@ -1576,6 +1628,7 @@ async function startScene() {
     }
     if (animating || dragging || flashing) requestRender();
   }
+  await yieldFrame();
   requestRender();
   const startBloom = () => {
     loadBloom().then(() => requestRender());
@@ -1591,6 +1644,7 @@ async function startScene() {
     get animating() { return animating; },
     highlight,
     clear: clearHighlight,
+    resume: resumeRender,
     setScreen,
     getState() {
       return {

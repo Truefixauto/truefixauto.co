@@ -97,6 +97,7 @@ layout: null
       <input type="hidden" name="_subject" value="Contact inquiry from truefixauto.co">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://truefixauto.co/contact.html?sent=1">
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
       <label class="field">Name <input name="name" autocomplete="name" required></label>
       <label class="field">Phone <input name="phone" type="tel" autocomplete="tel" required></label>
@@ -126,6 +127,14 @@ layout: null
   var thanks = document.getElementById("form-thanks");
   var err = document.getElementById("form-error");
   if (!form) return;
+  if (window.location.search.indexOf("sent=1") !== -1) {
+    form.hidden = true;
+    if (thanks) {
+      thanks.hidden = false;
+      thanks.setAttribute("tabindex", "-1");
+      thanks.focus();
+    }
+  }
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     if (err) err.hidden = true;
