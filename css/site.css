@@ -312,7 +312,23 @@ p, li, label, summary { color: inherit; background: transparent; }
   font-family: Barlow, "Barlow Fallback", sans-serif;
   font-weight: 500;
 }
-.nav-mega-all { grid-column: 1 / -1; margin-top: 6px; text-transform: uppercase !important; letter-spacing: 0.08em !important; font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif !important; }
+.nav-mega a.nav-mega-all {
+  grid-column: 1 / -1;
+  margin: 0 0 8px;
+  padding: 2px 0 10px;
+  border-top: none;
+  border-bottom: 1px solid #2a2a2a;
+  color: #7dba5c;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif !important;
+}
+.nav-mega a.nav-mega-all:hover,
+.nav-mega a.nav-mega-all:focus-visible,
+.nav-mega a.nav-mega-all:active,
+.nav-mega a.nav-mega-all[aria-current="page"] {
+  color: #fff;
+}
 @media (min-width: 641px) {
   .nav-drop[data-vehicles] { position: static; }
   #veh-menu {
@@ -1286,7 +1302,7 @@ p.about-closer,
     box-shadow: none;
     border: 0;
     border-top: 1px solid #2a2a2a;
-    padding: 8px 0 12px;
+    padding: 0 0 12px;
     background: var(--black);
     z-index: 70;
   }
@@ -1295,6 +1311,12 @@ p.about-closer,
     text-align: center;
     padding: 10px 16px;
     font-size: 15px;
+  }
+  .nav-mega a.nav-mega-all {
+    margin: 0;
+    padding: 12px 16px;
+    border-top: none;
+    border-bottom: 1px solid #2a2a2a;
   }
   .nav-mega-label {
     display: block;
