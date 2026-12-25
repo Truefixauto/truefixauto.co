@@ -825,3 +825,34 @@
 })();
 </script>
 {% include safe-drive.html lang=include.lang %}
+<script>
+(function () {
+  var hide = {
+    "toolbox.html": 1, toolbox: 1,
+    "code-lookup.html": 1, "code-lookup": 1,
+    "obd2-code-lookup.html": 1, "obd2-code-lookup": 1,
+    "warning-lights.html": 1, "warning-lights": 1,
+    "vin-validator.html": 1, "vin-validator": 1,
+    "sample-inspection.html": 1, "sample-inspection": 1,
+    "fluid-check-guide.html": 1, "fluid-check-guide": 1,
+    "fluid-color-checker.html": 1, "fluid-color-checker": 1,
+    "whats-due.html": 1, "whats-due": 1,
+    "recall-checker.html": 1, "recall-checker": 1,
+    "is-it-safe-to-drive.html": 1, "is-it-safe-to-drive": 1,
+    "jump-start-a-car.html": 1, "jump-start-a-car": 1,
+    "changing-a-flat-tire.html": 1, "changing-a-flat-tire": 1,
+    "checking-engine-oil.html": 1, "checking-engine-oil": 1,
+    "checking-tire-pressure.html": 1, "checking-tire-pressure": 1,
+    "checking-coolant.html": 1, "checking-coolant": 1,
+    "replacing-wiper-blades.html": 1, "replacing-wiper-blades": 1,
+    "first-car-checklist.html": 1, "first-car-checklist": 1
+  };
+  var ids = { "tfa-toolbox": 1, "tfa-codes": 1, "tfa-lights": 1, "tfa-vin": 1, "tfa-sample": 1, "tfa-fluids": 1, "tfa-due": 1, "tfa-recall": 1, "tfa-safe": 1, "tfa-jump": 1, "tfa-guide": 1 };
+  var path = String(location.pathname || "").split("?")[0].replace(/\/+$/, "");
+  var file = (path.split("/").pop() || "").toLowerCase();
+  var body = document.body;
+  if (!(body && (body.classList.contains("tfa-hide-drive") || (body.id && ids[body.id]))) && !hide[file] && path.toLowerCase() !== "/toolbox") return;
+  var drive = document.getElementById("tfa-drive");
+  if (drive && drive.parentNode) drive.parentNode.removeChild(drive);
+})();
+</script>
