@@ -260,7 +260,7 @@ Report colors: green means Good, inspected and OK; yellow means May Require Atte
 ## Policies
 
 - [Privacy policy](https://truefixauto.co/privacy-policy.html) — How TrueFix Auto handles online booking, analytics, and contact information.
-- [Terms of use](https://truefixauto.co/terms.html) — Terms of use for truefixauto.co, including website information, shop prices, booking, and the posted warranty.
+- [Terms of use](https://truefixauto.co/terms.html) — Terms of use for truefixauto.co, including website information, shop prices, booking, the posted warranty, and the TrueFix Toolbox, guides, and calculators disclaimer.
 - [Accessibility](https://truefixauto.co/accessibility.html) — TrueFix Auto wants everyone to be able to use this website and aims to follow WCAG 2.1 AA. Call (719) 877-3191 if anything is hard to use.
 
 ## Machine-readable files
