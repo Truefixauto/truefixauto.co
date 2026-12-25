@@ -7,6 +7,23 @@
   var PHONE = "TrueFix Auto — (719) 877-3191";
   var slots = drawer.querySelectorAll(".tb-foam-slot");
   var cards = drawer.querySelectorAll("[data-resource-card]");
+  var SAFE = {
+    jump: {
+      1: "If a battery is cracked, leaking, or frozen, do not jump it. Call for help.",
+      6: "Never clamp the last black cable to the dead battery's negative post."
+    },
+    flat: {
+      1: "Work on level ground, out of traffic.",
+      5: "Never crawl under a car that is only on a jack."
+    },
+    oil: {
+      5: "Milky, foamy, or glittery oil is a stop-and-check."
+    },
+    psi: {
+      2: "The sidewall number is a maximum, not the target.",
+      6: "TrueFix Auto rotates tires and checks alignment. We do not sell or replace tires."
+    }
+  };
 
   function setOpen(open) {
     drawer.classList.toggle("is-open", open);
@@ -19,15 +36,13 @@
     }
   }
 
-  function showCard(id) {
-    slots.forEach(function (slot) {
-      var on = slot.getAttribute("data-resource") === id;
-      slot.classList.toggle("is-active", on);
-      slot.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-    cards.forEach(function (card) {
-      card.hidden = card.getAttribute("data-resource-card") !== id;
-    });
+  function cardOf(id) {
+    return document.getElementById("tb-resource-" + id);
+  }
+
+  function boxesFor(id) {
+    var card = cardOf(id);
+    return card ? card.querySelectorAll("[data-check]") : [];
   }
 
   function readStore() {
@@ -38,60 +53,210 @@
     try { sessionStorage.setItem(STORE, JSON.stringify(saved)); } catch (err) {}
   }
 
-  function boxesFor(id) {
-    var card = document.getElementById("tb-resource-" + id);
-    return card ? card.querySelectorAll("[data-check]") : [];
+  function guideState(id) {
+    var saved = readStore();
+    var raw = saved[id];
+    if (!raw) return { checks: {}, step: 0, mode: "guided", done: false };
+    if (raw.checks) {
+      return {
+        checks: raw.checks || {},
+        step: Math.max(0, parseInt(raw.step, 10) || 0),
+        mode: raw.mode === "all" ? "all" : "guided",
+        done: !!raw.done
+      };
+    }
+    return { checks: raw, step: 0, mode: "guided", done: false };
   }
 
-  function updateGuide(id) {
-    var card = document.getElementById("tb-resource-" + id);
+  function saveState(id, state) {
+    var saved = readStore();
+    saved[id] = state;
+    writeStore(saved);
+  }
+
+  function checkedCount(id) {
+    var n = 0;
+    boxesFor(id).forEach(function (box) { if (box.checked) n += 1; });
+    return n;
+  }
+
+  function applyChecks(id, checks) {
+    boxesFor(id).forEach(function (box) {
+      box.checked = !!checks[box.getAttribute("data-check")];
+    });
+  }
+
+  function collectChecks(id) {
+    var checks = {};
+    boxesFor(id).forEach(function (box) {
+      checks[box.getAttribute("data-check")] = !!box.checked;
+    });
+    return checks;
+  }
+
+  function setMode(id, mode) {
+    var card = cardOf(id);
+    if (!card) return;
+    var state = guideState(id);
+    state.mode = mode === "all" ? "all" : "guided";
+    saveState(id, state);
+    card.querySelectorAll("[data-mode]").forEach(function (btn) {
+      var on = btn.getAttribute("data-mode") === state.mode;
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    var guided = card.querySelector("[data-guided]");
+    var all = card.querySelector("[data-all]");
+    if (guided) guided.hidden = state.mode !== "guided";
+    if (all) all.hidden = state.mode !== "all";
+    renderGuide(id);
+  }
+
+  function renderDots(id, total, current) {
+    var wrap = cardOf(id).querySelector("[data-step-dots]");
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    for (var i = 0; i < total; i++) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tb-step-dot" + (i === current ? " is-active" : "");
+      btn.setAttribute("data-jump-step", String(i));
+      btn.setAttribute("data-guide", id);
+      btn.setAttribute("aria-label", "Go to step " + (i + 1));
+      btn.textContent = String(i + 1);
+      wrap.appendChild(btn);
+    }
+  }
+
+  function renderGuide(id) {
+    var card = cardOf(id);
     if (!card) return;
     var boxes = boxesFor(id);
-    var n = 0;
-    boxes.forEach(function (box) { if (box.checked) n += 1; });
     var total = boxes.length;
+    var state = guideState(id);
+    applyChecks(id, state.checks);
+    if (state.step >= total) state.step = Math.max(0, total - 1);
+    var n = checkedCount(id);
     var countEl = card.querySelector("[data-check-count]");
     var fill = card.querySelector("[data-progress-fill]");
-    var bar = card.querySelector("[role='progressbar']");
-    var reset = card.querySelector("[data-reset]");
+    var bar = card.querySelector("[data-all] [role='progressbar']");
+    card.querySelectorAll("[data-reset]").forEach(function (reset) {
+      reset.hidden = n < 1 && !state.done && state.step < 1;
+    });
     if (countEl) countEl.textContent = n + " of " + total + " steps done";
     if (fill) fill.style.width = (total ? Math.round((n / total) * 100) : 0) + "%";
     if (bar) {
       bar.setAttribute("aria-valuemax", String(total));
       bar.setAttribute("aria-valuenow", String(n));
     }
-    if (reset) reset.hidden = n < 1;
+
+    var stepIndex = state.done ? total - 1 : state.step;
+    var item = card.querySelectorAll(".tb-check-list li")[stepIndex];
+    var text = item ? (item.querySelector(".tb-step-text") || {}).textContent : "";
+    var guidedCount = card.querySelector("[data-guided-count]");
+    var guidedFill = card.querySelector("[data-guided-fill]");
+    var guidedBar = card.querySelector("[data-guided] [role='progressbar']");
+    var kicker = card.querySelector("[data-guided-kicker]");
+    var stepEl = card.querySelector("[data-guided-step]");
+    var safeEl = card.querySelector("[data-guided-safe]");
+    var diagram = card.querySelector("[data-diagram]");
+    var back = card.querySelector("[data-guided-back]");
+    var next = card.querySelector("[data-guided-next]");
+    var doneBox = card.querySelector("[data-guided-done]");
+    var linkWrap = card.querySelector("[data-guided-link]");
+    if (guidedCount) guidedCount.textContent = state.done ? "Step " + total + " of " + total : "Step " + (stepIndex + 1) + " of " + total;
+    if (guidedFill) guidedFill.style.width = (total ? Math.round(((state.done ? total : stepIndex + 1) / total) * 100) : 0) + "%";
+    if (guidedBar) {
+      guidedBar.setAttribute("aria-valuemax", String(total));
+      guidedBar.setAttribute("aria-valuenow", String(state.done ? total : stepIndex + 1));
+    }
+    if (kicker) kicker.textContent = "Step " + (stepIndex + 1);
+    if (stepEl) stepEl.textContent = text || "";
+    var safe = SAFE[id] && SAFE[id][stepIndex + 1];
+    if (safeEl) {
+      safeEl.hidden = !safe || state.done;
+      safeEl.textContent = safe || "";
+    }
+    if (diagram && window.TFACommunityDiagrams) {
+      diagram.innerHTML = window.TFACommunityDiagrams.render(id, stepIndex + 1);
+    }
+    renderDots(id, total, stepIndex);
+    if (back) back.disabled = stepIndex < 1 && !state.done;
+    if (next) next.textContent = stepIndex === total - 1 ? "Done ✓" : "Next Step →";
+    if (doneBox) doneBox.hidden = !state.done;
+    if (linkWrap) {
+      var link = item ? item.querySelector(".tb-step-link") : null;
+      if (link && state.mode === "guided" && !state.done) {
+        linkWrap.hidden = false;
+        linkWrap.innerHTML = "";
+        linkWrap.appendChild(link.cloneNode(true));
+      } else {
+        linkWrap.hidden = true;
+        linkWrap.innerHTML = "";
+      }
+    }
+    card.classList.toggle("is-guided-done", !!state.done);
+  }
+
+  function showCard(id) {
+    slots.forEach(function (slot) {
+      var on = slot.getAttribute("data-resource") === id;
+      slot.classList.toggle("is-active", on);
+      slot.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    cards.forEach(function (card) {
+      card.hidden = card.getAttribute("data-resource-card") !== id;
+    });
+    setMode(id, guideState(id).mode);
   }
 
   function loadChecks() {
-    var saved = readStore();
     cards.forEach(function (card) {
       var id = card.getAttribute("data-resource-card");
-      var guide = saved[id] || {};
-      boxesFor(id).forEach(function (box) {
-        box.checked = !!guide[box.getAttribute("data-check")];
-      });
-      updateGuide(id);
+      var state = guideState(id);
+      applyChecks(id, state.checks);
+      renderGuide(id);
     });
   }
 
-  function saveGuide(id) {
-    var saved = readStore();
-    var guide = {};
-    boxesFor(id).forEach(function (box) {
-      guide[box.getAttribute("data-check")] = !!box.checked;
-    });
-    saved[id] = guide;
-    writeStore(saved);
-    updateGuide(id);
+  function markStep(id, index, checked) {
+    var boxes = boxesFor(id);
+    if (!boxes[index]) return;
+    boxes[index].checked = !!checked;
+    var state = guideState(id);
+    state.checks = collectChecks(id);
+    saveState(id, state);
+  }
+
+  function goStep(id, index) {
+    var total = boxesFor(id).length;
+    var state = guideState(id);
+    state.done = false;
+    state.step = Math.max(0, Math.min(total - 1, index));
+    saveState(id, state);
+    renderGuide(id);
+  }
+
+  function nextStep(id) {
+    var total = boxesFor(id).length;
+    var state = guideState(id);
+    markStep(id, state.step, true);
+    state = guideState(id);
+    if (state.step >= total - 1) {
+      state.done = true;
+      saveState(id, state);
+      renderGuide(id);
+      return;
+    }
+    state.step += 1;
+    saveState(id, state);
+    renderGuide(id);
   }
 
   function resetGuide(id) {
     boxesFor(id).forEach(function (box) { box.checked = false; });
-    var saved = readStore();
-    delete saved[id];
-    writeStore(saved);
-    updateGuide(id);
+    saveState(id, { checks: {}, step: 0, mode: guideState(id).mode, done: false });
+    renderGuide(id);
   }
 
   function textOf(el) {
@@ -99,12 +264,12 @@
   }
 
   function cardText(id) {
-    var card = document.getElementById("tb-resource-" + id);
+    var card = cardOf(id);
     if (!card) return "";
     var lines = [textOf(card.querySelector("h3"))];
     var lead = textOf(card.querySelector(".tb-resource-lead"));
     if (lead) lines.push(lead);
-    lines.push(textOf(card.querySelector("[data-check-count]")));
+    lines.push(checkedCount(id) + " of " + boxesFor(id).length + " steps done");
     card.querySelectorAll(".tb-check-list li").forEach(function (item, i) {
       var box = item.querySelector("input");
       var label = textOf(item.querySelector(".tb-step-text"));
@@ -176,10 +341,46 @@
   drawer.addEventListener("change", function (event) {
     var box = event.target;
     if (!box || !box.matches || !box.matches("[data-check]")) return;
-    saveGuide(box.getAttribute("data-guide"));
+    var id = box.getAttribute("data-guide");
+    var state = guideState(id);
+    state.checks = collectChecks(id);
+    saveState(id, state);
+    renderGuide(id);
   });
 
   drawer.addEventListener("click", function (event) {
+    var modeBtn = event.target.closest("[data-mode]");
+    if (modeBtn) {
+      event.preventDefault();
+      setMode(modeBtn.getAttribute("data-guide"), modeBtn.getAttribute("data-mode"));
+      return;
+    }
+    var dot = event.target.closest("[data-jump-step]");
+    if (dot) {
+      event.preventDefault();
+      goStep(dot.getAttribute("data-guide"), parseInt(dot.getAttribute("data-jump-step"), 10) || 0);
+      return;
+    }
+    var backBtn = event.target.closest("[data-guided-back]");
+    if (backBtn) {
+      event.preventDefault();
+      var backId = backBtn.getAttribute("data-guided-back");
+      var backState = guideState(backId);
+      if (backState.done) {
+        backState.done = false;
+        saveState(backId, backState);
+        renderGuide(backId);
+        return;
+      }
+      goStep(backId, backState.step - 1);
+      return;
+    }
+    var nextBtn = event.target.closest("[data-guided-next]");
+    if (nextBtn) {
+      event.preventDefault();
+      nextStep(nextBtn.getAttribute("data-guided-next"));
+      return;
+    }
     var resetBtn = event.target.closest("[data-reset]");
     if (resetBtn) {
       event.preventDefault();
