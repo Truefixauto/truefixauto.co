@@ -161,38 +161,48 @@
     opts = opts || {};
     var flip = !!opts.flip;
     var s = flip ? -1 : 1;
-    var ox = flip ? x + 250 : x;
+    var ox = flip ? x + 300 : x;
     var lift = opts.lift || 0;
     var out = '<g transform="translate(' + ox + " " + (y - lift) + ") scale(" + s + ' 1)">';
-    out += '<ellipse cx="128" cy="196" rx="112" ry="12" fill="#101418"/>';
-    out += '<path d="M18 148c6-18 16-28 34-34l28-8c10-28 34-50 70-56 38-6 70 8 90 36l22 8c18 6 30 20 34 38 4 14-4 26-18 30H36c-16-2-24-8-18-14z" fill="url(#tfaCar)"/>';
-    out += '<path d="M78 108c12-24 36-38 66-36 24 2 44 14 56 34H86z" fill="url(#tfaGlass)"/>';
-    out += '<path d="M92 78h28v28H86c2-12 4-20 6-28z" fill="#7EABC0"/>';
-    out += '<path d="M168 72h34l16 34h-42z" fill="#7EABC0"/>';
-    out += '<path d="M148 78v34" stroke="#2C3834" stroke-width="3"/>';
-    out += '<rect x="28" y="140" width="214" height="28" rx="8" fill="' + CAR2 + '"/>';
-    out += '<path d="M36 146 H236" stroke="#5A6A64" stroke-width="2"/>';
-    out += '<rect x="118" y="128" width="18" height="6" rx="2" fill="#8A939C"/>';
-    out += '<path d="M214 112 l16 -8 4 8 -14 8z" fill="#4A5852"/>';
+    out += '<ellipse cx="150" cy="176" rx="132" ry="11" fill="#101418"/>';
+    out += '<path d="M10 136 L10 116 Q10 104 24 100 L54 94 L78 90 L98 48 Q108 32 128 30 L172 28 Q196 30 216 50 L236 90 L268 92 Q292 96 300 114 L302 130 Q302 142 286 144 L252 144 A32 32 0 0 0 188 144 L116 144 A32 32 0 0 0 52 144 L24 144 Q10 142 10 136 Z" fill="url(#tfaCar)" stroke="#1C2622" stroke-width="1.6"/>';
+    out += '<path d="M24 104 L66 96 L80 92" fill="none" stroke="#6A7A74" stroke-width="2" stroke-linecap="round"/>';
+    out += '<path d="M238 96 L290 104" fill="none" stroke="#6A7A74" stroke-width="2" stroke-linecap="round"/>';
+    out += '<path d="M52 120 H252" fill="none" stroke="#5A6A64" stroke-width="1.8"/>';
+    out += '<path d="M102 50 L128 34 L172 32 L210 52 L230 88 L102 88 Z" fill="#24302C"/>';
+    out += '<path d="M106 52 L128 38 L146 37 L146 86 L104 86 Z" fill="url(#tfaGlass)"/>';
+    out += '<path d="M154 37 L172 36 L206 54 L222 86 L154 86 Z" fill="url(#tfaGlass)"/>';
+    out += '<rect x="146" y="36" width="8" height="52" fill="#2C3834"/>';
+    out += '<path d="M210 52 L234 88 L224 88 L202 56 Z" fill="#7EABC0"/>';
+    out += '<path d="M222 76 L240 72 L242 80 L224 84 Z" fill="#4A5852" stroke="#2C3834" stroke-width="1"/>';
+    out += '<rect x="124" y="100" width="16" height="5" rx="2" fill="#8A939C"/>';
+    out += '<rect x="174" y="100" width="16" height="5" rx="2" fill="#8A939C"/>';
     if (opts.hoodOpen) {
-      out += '<path d="M176 86 L248 42 L258 54 L188 98 Z" fill="#4E5C57" stroke="#2C3834" stroke-width="2"/>';
+      out += '<path d="M230 90 L290 46 L298 56 L240 98 Z" fill="#4E5C57" stroke="#2C3834" stroke-width="2"/>';
     }
     if (opts.trunkOpen) {
-      out += '<path d="M28 108 L8 48 L28 40 L52 100 Z" fill="#4E5C57" stroke="#2C3834" stroke-width="2"/>';
-      out += '<rect x="34" y="108" width="52" height="34" rx="4" fill="#121816"/>';
-      out += wheel(58, 124, 16, { flat: true, lugs: false });
+      out += '<path d="M26 92 L6 40 L24 32 L54 86 Z" fill="#4E5C57" stroke="#2C3834" stroke-width="2"/>';
     }
-    out += wheelAt(72, 168, 28, !!opts.flatRear);
-    out += wheelAt(196, 168, 28, !!opts.flatFront);
-    out += '<rect x="228" y="128" width="18" height="12" rx="3" fill="#E8C15A"/>';
-    out += '<rect x="22" y="130" width="14" height="12" rx="3" fill="#E03E3E"/>';
+    out += wheelAt(84, 150, 28, !!opts.flatRear);
+    out += wheelAt(220, 150, 28, !!opts.flatFront);
+    if (opts.trunkOpen) {
+      out += '<rect x="18" y="78" width="62" height="34" rx="4" fill="#121816"/>';
+      out += '<ellipse cx="40" cy="92" rx="16" ry="12" fill="#11161A" stroke="#6A7580" stroke-width="2"/>';
+      out += '<ellipse cx="40" cy="92" rx="7" ry="5" fill="#6B7780"/>';
+      out += '<path d="M58 84 L72 74 L80 82 L66 94 Z" fill="#E0B93A" stroke="#8A6A12" stroke-width="1.2"/>';
+      out += '<path d="M62 96 L78 88" stroke="#C5CED6" stroke-width="3" stroke-linecap="round"/>';
+    }
+    out += '<rect x="282" y="108" width="16" height="11" rx="2" fill="#E8C15A" stroke="#8A6A12" stroke-width="1"/>';
+    out += '<rect x="14" y="108" width="12" height="11" rx="2" fill="#E03E3E" stroke="#7A1E1E" stroke-width="1"/>';
+    out += '<rect x="12" y="128" width="18" height="8" rx="2" fill="#2C3834"/>';
+    out += '<rect x="284" y="128" width="16" height="8" rx="2" fill="#2C3834"/>';
     if (opts.hazards) {
-      out += hazard(236, 108);
-      out += hazard(28, 108);
+      out += hazard(286, 96);
+      out += hazard(20, 96);
     }
     if (opts.pinch) {
-      out += '<rect x="124" y="166" width="22" height="8" fill="#C5CED6"/>';
-      out += '<path d="M128 174 H142 L139 182 H131 Z" fill="#E8EEF2"/>';
+      out += '<rect x="140" y="142" width="24" height="7" fill="#C5CED6"/>';
+      out += '<path d="M146 149 H158 L155 158 H149 Z" fill="#E8EEF2" stroke="#8A939C" stroke-width="1"/>';
     }
     out += "</g>";
     return out;
@@ -201,12 +211,16 @@
   function wheelAt(cx, cy, r, flat) {
     var out = "";
     if (flat) {
-      out += '<ellipse cx="' + cx + '" cy="' + (cy + 5) + '" rx="' + r + '" ry="' + (r * 0.7) + '" fill="' + RUBBER + '" stroke="#6A7580" stroke-width="2"/>';
-      out += '<ellipse cx="' + cx + '" cy="' + (cy + 5) + '" rx="' + (r * 0.42) + '" ry="' + (r * 0.28) + '" fill="' + HUB + '"/>';
+      out += '<ellipse cx="' + cx + '" cy="' + (cy + 12) + '" rx="' + (r + 6) + '" ry="' + (r * 0.42) + '" fill="' + RUBBER + '" stroke="#6A7580" stroke-width="2"/>';
+      out += '<ellipse cx="' + cx + '" cy="' + (cy + 12) + '" rx="' + (r * 0.42) + '" ry="' + (r * 0.2) + '" fill="url(#tfaRim)"/>';
+      out += '<ellipse cx="' + cx + '" cy="' + (cy + 12) + '" rx="' + (r * 0.16) + '" ry="' + (r * 0.08) + '" fill="' + HUB + '"/>';
+      out += '<path d="M' + (cx - r - 2) + " " + (cy + 18) + " Q" + cx + " " + (cy + 28) + " " + (cx + r + 2) + " " + (cy + 18) + '" fill="none" stroke="#3A444C" stroke-width="2"/>';
     } else {
-      out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + RUBBER + '" stroke="#6A7580" stroke-width="2"/>';
-      out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.46) + '" fill="url(#tfaRim)"/>';
+      out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + RUBBER + '" stroke="#6A7580" stroke-width="2.2"/>';
+      out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r - 5) + '" fill="#1A2228"/>';
+      out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.52) + '" fill="url(#tfaRim)" stroke="#4A5560" stroke-width="1.4"/>';
       out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.18) + '" fill="' + HUB + '"/>';
+      out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.08) + '" fill="#2A3238"/>';
     }
     return out;
   }
@@ -263,22 +277,27 @@
       '<path d="M28 ' + (y + 9) + ' H612" stroke="#3A4A40" stroke-width="2" stroke-dasharray="16 12"/>';
   }
 
-  function hoodBay() {
+  function hoodBay(opts) {
+    opts = opts || {};
     var out = "";
     out += '<path d="M78 78 L118 42 H522 L562 78 V292 H78 Z" fill="#1A2420" stroke="#3D6E4F" stroke-width="4"/>';
     out += '<path d="M118 42 L148 28 H492 L522 42" fill="#2C3834" stroke="#4A5852" stroke-width="3"/>';
-    out += '<rect x="168" y="96" width="210" height="128" rx="14" fill="#2C3834" stroke="#5A6A64" stroke-width="3"/>';
-    out += '<rect x="186" y="112" width="174" height="22" rx="6" fill="#3D4A46"/>';
-    out += txt(273, 128, "ENGINE", MINT, 12);
-    out += '<circle cx="214" cy="168" r="14" fill="#1A2228" stroke="#6A7580" stroke-width="2"/>';
-    out += '<circle cx="258" cy="168" r="14" fill="#1A2228" stroke="#6A7580" stroke-width="2"/>';
-    out += '<circle cx="302" cy="168" r="14" fill="#1A2228" stroke="#6A7580" stroke-width="2"/>';
-    out += '<circle cx="346" cy="168" r="14" fill="#1A2228" stroke="#6A7580" stroke-width="2"/>';
-    out += '<rect x="196" y="196" width="154" height="14" rx="4" fill="#3A444C"/>';
-    out += '<rect x="404" y="108" width="78" height="58" rx="8" fill="#3E4C48" stroke="#6A7580" stroke-width="2"/>';
-    out += '<rect x="416" y="96" width="18" height="16" rx="4" fill="' + RED + '"/>';
-    out += '<rect x="452" y="96" width="18" height="16" rx="4" fill="' + GRAY + '"/>';
-    out += txt(443, 142, "BATT", WHITE, 12);
+    out += '<rect x="148" y="100" width="200" height="124" rx="14" fill="#2C3834" stroke="#5A6A64" stroke-width="3"/>';
+    out += '<rect x="166" y="116" width="164" height="22" rx="6" fill="#3D4A46"/>';
+    if (!opts.hideEngineLabel) {
+      out += txt(248, 132, "ENGINE", MINT, 12);
+    }
+    out += '<circle cx="188" cy="170" r="13" fill="#1A2228" stroke="#6A7580" stroke-width="2"/>';
+    out += '<circle cx="228" cy="170" r="13" fill="#1A2228" stroke="#6A7580" stroke-width="2"/>';
+    out += '<circle cx="268" cy="170" r="13" fill="#1A2228" stroke="#6A7580" stroke-width="2"/>';
+    out += '<circle cx="308" cy="170" r="13" fill="#1A2228" stroke="#6A7580" stroke-width="2"/>';
+    out += '<rect x="176" y="196" width="144" height="14" rx="4" fill="#3A444C"/>';
+    if (!opts.hideBattery) {
+      out += '<rect x="372" y="112" width="78" height="58" rx="8" fill="#3E4C48" stroke="#6A7580" stroke-width="2"/>';
+      out += '<rect x="384" y="100" width="18" height="16" rx="4" fill="' + RED + '"/>';
+      out += '<rect x="420" y="100" width="18" height="16" rx="4" fill="' + GRAY + '"/>';
+      out += txt(411, 146, "BATT", WHITE, 12);
+    }
     return out;
   }
 
@@ -314,50 +333,59 @@
   }
 
   function valveStem(x, y, capOff) {
-    var out = '<rect x="' + (x - 6) + '" y="' + y + '" width="12" height="36" rx="3" fill="url(#tfaSteel)"/>';
-    out += '<rect x="' + (x - 8) + '" y="' + (y + 32) + '" width="16" height="8" rx="2" fill="#6D7882"/>';
+    var out = '<rect x="' + (x - 7) + '" y="' + y + '" width="14" height="42" rx="3" fill="url(#tfaSteel)" stroke="#4A5560" stroke-width="1.2"/>';
+    out += '<rect x="' + (x - 10) + '" y="' + (y + 38) + '" width="20" height="10" rx="2" fill="#6D7882"/>';
+    out += '<rect x="' + (x - 3) + '" y="' + (y + 4) + '" width="6" height="10" rx="1" fill="#D5DDE3"/>';
     if (capOff) {
-      out += '<rect x="' + (x + 22) + '" y="' + (y - 6) + '" width="14" height="18" rx="4" fill="#8A939C"/>';
+      out += '<rect x="' + (x + 28) + '" y="' + (y - 4) + '" width="16" height="22" rx="4" fill="#8A939C" stroke="#4A5560" stroke-width="1.2"/>';
+      out += '<rect x="' + (x + 32) + '" y="' + y + '" width="8" height="6" rx="1" fill="#C5CED6"/>';
     } else {
-      out += '<rect x="' + (x - 8) + '" y="' + (y - 14) + '" width="16" height="16" rx="4" fill="#8A939C"/>';
+      out += '<rect x="' + (x - 9) + '" y="' + (y - 18) + '" width="18" height="20" rx="4" fill="#8A939C" stroke="#4A5560" stroke-width="1.2"/>';
     }
     return out;
   }
 
-  function gauge(x, y, psi) {
-    return '<g>' +
-      '<rect x="' + x + '" y="' + y + '" width="92" height="118" rx="14" fill="#1A2420" stroke="' + MINT + '" stroke-width="3"/>' +
-      '<circle cx="' + (x + 46) + '" cy="' + (y + 48) + '" r="32" fill="#0D140F" stroke="' + STEEL + '" stroke-width="3"/>' +
-      '<path d="M' + (x + 46) + " " + (y + 48) + " L" + (x + 64) + " " + (y + 30) + '" stroke="' + AMBER + '" stroke-width="3" stroke-linecap="round"/>' +
-      txt(x + 46, y + 100, String(psi) + " PSI", WHITE, 16) +
-      '<rect x="' + (x + 38) + '" y="' + (y + 118) + '" width="16" height="22" rx="3" fill="#8A939C"/>' +
-      "</g>";
+  function gauge(x, y, psi, opts) {
+    opts = opts || {};
+    var out = '<g>' +
+      '<rect x="' + x + '" y="' + y + '" width="100" height="124" rx="14" fill="#1A2420" stroke="' + MINT + '" stroke-width="3"/>' +
+      '<circle cx="' + (x + 50) + '" cy="' + (y + 50) + '" r="32" fill="#0D140F" stroke="' + STEEL + '" stroke-width="3"/>' +
+      '<path d="M' + (x + 50) + " " + (y + 50) + " L" + (x + 70) + " " + (y + 32) + '" stroke="' + AMBER + '" stroke-width="3" stroke-linecap="round"/>' +
+      txt(x + 50, y + 104, String(psi) + " PSI", WHITE, 16);
+    if (opts.side) {
+      out += '<rect x="' + (x - 28) + '" y="' + (y + 70) + '" width="30" height="14" rx="3" fill="#8A939C"/>';
+    } else {
+      out += '<rect x="' + (x + 42) + '" y="' + (y + 124) + '" width="16" height="18" rx="3" fill="#8A939C"/>';
+    }
+    out += "</g>";
+    return out;
   }
 
   function compressor(x, y) {
     return '<g>' +
-      '<rect x="' + x + '" y="' + (y + 28) + '" width="110" height="70" rx="12" fill="#2C3834" stroke="#4A5852" stroke-width="3"/>' +
-      '<circle cx="' + (x + 32) + '" cy="' + (y + 64) + '" r="18" fill="#1A2228" stroke="' + STEEL + '" stroke-width="3"/>' +
-      '<rect x="' + (x + 62) + '" y="' + (y + 48) + '" width="36" height="28" rx="6" fill="#0D140F"/>' +
-      txt(x + 80, y + 68, "32", MINT, 14) +
-      '<path d="M' + (x + 110) + " " + (y + 64) + " C" + (x + 150) + " " + (y + 64) + ", " + (x + 160) + " " + (y + 90) + ", " + (x + 188) + " " + (y + 108) + '" fill="none" stroke="#3A444C" stroke-width="8" stroke-linecap="round"/>' +
-      '<rect x="' + (x + 180) + '" y="' + (y + 100) + '" width="22" height="16" rx="4" fill="' + STEEL + '"/>' +
+      '<rect x="' + x + '" y="' + (y + 28) + '" width="118" height="74" rx="12" fill="#2C3834" stroke="#4A5852" stroke-width="3"/>' +
+      '<circle cx="' + (x + 34) + '" cy="' + (y + 66) + '" r="18" fill="#1A2228" stroke="' + STEEL + '" stroke-width="3"/>' +
+      '<rect x="' + (x + 66) + '" y="' + (y + 50) + '" width="38" height="28" rx="6" fill="#0D140F"/>' +
+      txt(x + 85, y + 70, "32", MINT, 14) +
       "</g>";
   }
 
   function doorJamb() {
     var out = "";
-    out += '<path d="M90 46 H250 L270 310 H70 Z" fill="#2C3834" stroke="#4A5852" stroke-width="4"/>';
-    out += '<rect x="108" y="78" width="132" height="196" rx="8" fill="#1A2420"/>';
-    out += '<rect x="300" y="70" width="250" height="200" rx="10" fill="#F4F1EA" stroke="#C8C0B0" stroke-width="3"/>';
-    out += txt(425, 100, "TIRE AND LOADING", "#2B4D38", 16);
-    out += txt(425, 128, "INFORMATION", "#2B4D38", 16);
-    out += '<path d="M324 142 H526" stroke="#C8C0B0" stroke-width="2"/>';
-    out += txt(360, 172, "FRONT", "#141D18", 16);
-    out += txt(490, 172, "32 PSI", "#2B4D38", 20);
-    out += txt(360, 206, "REAR", "#141D18", 16);
-    out += txt(490, 206, "32 PSI", "#2B4D38", 20);
-    out += txt(425, 246, "COLD  ·  DO NOT USE SIDEWALL MAX", "#E03E3E", 12);
+    out += '<path d="M58 52 H214 L228 300 H44 Z" fill="#3D4A46" stroke="#6A7A74" stroke-width="3"/>';
+    out += '<path d="M78 78 H198 L206 168 H70 Z" fill="#8FB7C9" stroke="#2C3834" stroke-width="2"/>';
+    out += '<rect x="86" y="188" width="108" height="86" rx="6" fill="#2C3834"/>';
+    out += '<rect x="96" y="214" width="28" height="8" rx="3" fill="#8A939C"/>';
+    out += '<rect x="248" y="78" width="18" height="196" rx="3" fill="#4A5852" stroke="#6A7A74" stroke-width="2"/>';
+    out += '<rect x="286" y="70" width="268" height="208" rx="10" fill="#F4F1EA" stroke="#C8C0B0" stroke-width="3"/>';
+    out += txt(420, 102, "TIRE AND LOADING", "#2B4D38", 16);
+    out += txt(420, 128, "INFORMATION", "#2B4D38", 16);
+    out += '<path d="M310 144 H530" stroke="#C8C0B0" stroke-width="2"/>';
+    out += txt(348, 176, "FRONT", "#141D18", 16, "start");
+    out += txt(500, 176, "32 PSI", "#2B4D38", 20);
+    out += txt(348, 210, "REAR", "#141D18", 16, "start");
+    out += txt(500, 210, "32 PSI", "#2B4D38", 20);
+    out += txt(420, 250, "COLD  ·  DO NOT USE SIDEWALL MAX", "#E03E3E", 12);
     return out;
   }
 
@@ -400,7 +428,7 @@
   }
 
   function jHook(x, y) {
-    return '<path d="M' + x + " " + y + " q0 28 22 28 q18 0 18 -16" + '" fill="none" stroke="' + STEEL + '" stroke-width="8" stroke-linecap="round"/>';
+    return '<path d="M' + x + " " + y + " v22 q0 16 16 16 h10 q12 0 12 -12" + '" fill="none" stroke="' + STEEL + '" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>';
   }
 
   function wiperBlade(x, y, len, rot, cracked) {
