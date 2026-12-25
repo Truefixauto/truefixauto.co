@@ -39,6 +39,7 @@ layout: null
 <link rel="preload" as="image" href="img/tools-green-768.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/tools-green.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=77">
+<link rel="stylesheet" href="css/toolbox-embed.css?v=3">
 <style id="info-sharp">
 .make-intro .make-photo.info-exhaust img { max-width: 100%; height: auto; object-fit: contain; }
 </style>
@@ -106,7 +107,11 @@ layout: null
       <img src="img/services/exhaust-catalytic-system-1x.webp" srcset="img/services/exhaust-catalytic-system-1x.webp 1x, img/services/exhaust-catalytic-system-2x.webp 2x" width="1024" height="736" alt="Diagram of a vehicle exhaust and catalytic converter system from exhaust manifold to tailpipe" style="object-fit: contain;" decoding="async">
     </figure>
 </div>
-  </section>
+  
+  <div class="wrap">
+    {% include warning-light-pill.html light="cel" %}
+  </div>
+</section>
 <section class="band white">
   <div class="wrap">
     <span class="eyebrow">What drivers notice</span>
