@@ -2869,6 +2869,24 @@ main h2 {
   }
   .footer .tfa-foot-tagline-full { display: none; }
   .footer .tfa-foot-tagline-short { display: inline; }
+  @media (max-width: 390px) {
+    html[lang="en"] .footer .tfa-foot-tagline {
+      padding: 0 4px;
+    }
+    html[lang="en"] .footer .tfa-foot-tagline-short {
+      white-space: nowrap;
+    }
+  }
+  @media (max-width: 375px) {
+    html[lang="en"] .footer .tfa-foot-brand {
+      gap: 6px 6px;
+      padding-right: 32px;
+    }
+    html[lang="en"] .footer .tfa-foot-tagline {
+      padding: 0 2px;
+      font-size: 12px;
+    }
+  }
   .footer .tfa-foot-cta {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
