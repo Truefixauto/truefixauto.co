@@ -40,6 +40,10 @@
     "tfa-safe": {
       title: "Is It Safe to Drive?",
       blurb: "Get a red, amber, or green next step for a noise or symptom with TrueFix Auto."
+    },
+    "tfa-guide": {
+      title: "TrueFix Driver's Guide",
+      blurb: "First-car checklist and four roadside how-tos from TrueFix Auto in Colorado Springs."
     }
   };
 
@@ -257,6 +261,18 @@
     return lines.join("\n");
   }
 
+  function guideSummary() {
+    var checked = [];
+    document.querySelectorAll("#dg-checklist input[type='checkbox']").forEach(function (box) {
+      if (!box.checked) return;
+      var label = box.closest("label");
+      var name = textOf(label && label.querySelector(".dg-check-name"));
+      if (name) checked.push(name);
+    });
+    if (!checked.length) return "TrueFix Driver's Guide first-car checklist: nothing checked yet.";
+    return "TrueFix Driver's Guide first-car checklist:\n" + checked.join("\n");
+  }
+
   function resultSummary() {
     var id = activeToolId();
     if (id === "tfa-due") return dueSummary();
@@ -267,6 +283,7 @@
     if (id === "tfa-sample") return sampleSummary();
     if (id === "tfa-fluids") return fluidSummary();
     if (id === "tfa-safe") return safeSummary();
+    if (id === "tfa-guide") return guideSummary();
     return "";
   }
 
@@ -358,6 +375,27 @@
       event.preventDefault();
       var sharePack = resultPayload();
       if (sharePack) sharePayload(sharePack, shareResult, SHARE_OK);
+      return;
+    }
+    var copyCard = event.target.closest("[data-tfa-copy='card']");
+    if (copyCard) {
+      event.preventDefault();
+      var card = copyCard.closest("[data-tfa-card]");
+      var cardText = card ? (card.getAttribute("data-tfa-card-text") || textOf(card.querySelector("h2, h3"))) : "";
+      if (cardText) copyPayload(pack(cardText, pageUrl()), copyCard);
+      return;
+    }
+    var shareCard = event.target.closest("[data-tfa-share='card']");
+    if (shareCard) {
+      event.preventDefault();
+      var shareCardEl = shareCard.closest("[data-tfa-card]");
+      var shareCardText = shareCardEl ? (shareCardEl.getAttribute("data-tfa-card-text") || textOf(shareCardEl.querySelector("h2, h3"))) : "";
+      if (!shareCardText) return;
+      sharePayload({
+        title: pageMeta().title,
+        text: pack(shareCardText, pageUrl()),
+        url: pageUrl()
+      }, shareCard, SHARE_OK);
     }
   }
 

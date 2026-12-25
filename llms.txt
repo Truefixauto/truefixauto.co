@@ -39,7 +39,7 @@
 
 ## Free online tools (TrueFix Auto Toolbox)
 
-- [TrueFix Auto Toolbox](https://truefixauto.co/toolbox.html) — Free interactive car-owner tools built for Colorado Springs drivers. All 8 tools open in the docked Toolbox workspace, and each tool also has its own page.
+- [TrueFix Auto Toolbox](https://truefixauto.co/toolbox.html) — Free interactive car-owner tools built for Colorado Springs drivers. All 9 tools open in the docked Toolbox workspace, and each tool also has its own page.
 - [Code Lookup](https://truefixauto.co/code-lookup.html) — Type one to three OBD-II codes for a short readout: what the code means, how urgent it is, and what a shop checks first.
 - [Dashboard Warning Lights Decoder](https://truefixauto.co/warning-lights.html) — Look up dashboard warning lights and learn whether it is safe to keep driving.
 - [Sample Digital Inspection](https://truefixauto.co/sample-inspection.html) — Open a sample TrueFix Auto digital inspection from Colorado Springs. Review 27 points, try Approve or Decline, and jump to a finding. Demo only.
@@ -48,6 +48,7 @@
 - [VIN Validator](https://truefixauto.co/vin-validator.html) — Type a 17-character VIN to check the ISO 3779 check digit, decode the vehicle with NHTSA, and open a recall check.
 - [What's Due](https://truefixauto.co/whats-due.html) — What's due on my car? Enter a vehicle or VIN and mileage for a checklist of what needs attention today, what's coming up next, and what is not on that car. Covers 65 models from 16 makes. The 30k / 60k / 90k milestone guide is at https://truefixauto.co/maintenance-schedule-colorado-springs.html.
 - [Is It Safe to Drive?](https://truefixauto.co/is-it-safe-to-drive.html) — Start with what's happening, check for danger signs, then get one red, amber, or green next step. Covers both Safe to Drive and Noises.
+- [Driver's Guide](https://truefixauto.co/drivers-guide.html) — First-car checklist for parents and new drivers, plus four roadside how-tos: changing a spare, checking engine oil, jump-starting a car, and checking tire pressure. TrueFix Auto does not sell or replace tires.
 
 ## More
 

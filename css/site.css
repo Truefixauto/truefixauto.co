@@ -55,6 +55,12 @@
   src: url("../fonts/barlow-condensed-800.woff2") format("woff2");
 }
 * { box-sizing: border-box; }
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 160ms;
+  animation-timing-function: ease;
+}
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h, 73px) + 44px); }
 html, body {
   margin: 0;
@@ -1349,6 +1355,11 @@ p.about-closer,
   html { scroll-behavior: auto; }
   .tile { transition: none; }
   .path-car { animation: none; }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
 
 .g-badge {

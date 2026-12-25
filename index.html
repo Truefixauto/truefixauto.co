@@ -38,9 +38,9 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/shop-exterior-960.webp" type="image/webp" imagesrcset="img/shop-exterior-640.webp 640w, img/shop-exterior-960.webp 960w, img/shop-exterior-1280.webp 1280w, img/shop-exterior-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
-<link rel="preload" href="css/site.css?v=74" as="style">
-<link rel="stylesheet" href="css/site.css?v=74">
-<link rel="stylesheet" href="css/toolbox.css?v=14">
+<link rel="preload" href="css/site.css?v=75" as="style">
+<link rel="stylesheet" href="css/site.css?v=75">
+<link rel="stylesheet" href="css/toolbox.css?v=15">
 <link rel="stylesheet" href="css/scroll-reveal.css">
 <script>
 (function () {
@@ -383,6 +383,72 @@ layout: null
 }
 #dvi .dvi-home-sample-more:hover,
 #dvi .dvi-home-sample-more:focus-visible { color: #2F5D26; }
+#tfa-home .home-symptoms {
+  margin: 0 0 22px;
+  padding: 12px 12px 10px;
+  border: 1px solid #E8DCC8;
+  border-radius: 16px;
+  background: #fff;
+}
+#tfa-home .home-symptoms-kicker {
+  margin: 0 0 8px;
+  color: #386f2d;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+#tfa-home .home-symptom-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#tfa-home .home-symptom-pill {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #609848;
+  border-radius: 999px;
+  background: #F3EBDD;
+  color: #1A1A1A;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#tfa-home .home-symptom-pill[aria-pressed="true"] {
+  background: #3F7A32;
+  border-color: #3F7A32;
+  color: #fff;
+}
+#tfa-home .home-symptom-answer {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #F3EBDD;
+  color: #1A1A1A;
+}
+#tfa-home .home-symptom-answer[hidden] { display: none !important; }
+#tfa-home .home-symptom-answer p { margin: 0 0 10px; font-size: 16px; line-height: 1.4; }
+#tfa-home .home-symptom-jump {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #3F7A32;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+#tfa-home .home-symptom-jump:hover,
+#tfa-home .home-symptom-jump:focus-visible { background: #2F5D26; color: #fff; }
+@media (max-width: 420px) {
+  #tfa-home .home-symptoms { padding: 10px; }
+  #tfa-home .home-symptom-pill { flex: 1 1 calc(50% - 8px); padding: 8px 8px; font-size: 15px; }
+}
 @media (max-width: 900px) {
   #dvi.band { padding: 28px 0 24px; }
   #dvi .dvi-home { gap: 14px; }
@@ -434,6 +500,19 @@ layout: null
 </header>
 <section class="band cream" id="trust">
   <div class="wrap">
+    <div class="home-symptoms" id="home-symptoms">
+      <p class="home-symptoms-kicker">What is the car doing?</p>
+      <div class="home-symptom-pills" role="group" aria-label="Quick symptoms">
+        <button class="home-symptom-pill" type="button" data-symptom="dash" aria-pressed="false" aria-controls="home-symptom-answer">Dash Light</button>
+        <button class="home-symptom-pill" type="button" data-symptom="brake" aria-pressed="false" aria-controls="home-symptom-answer">Brake Noise</button>
+        <button class="home-symptom-pill" type="button" data-symptom="ac" aria-pressed="false" aria-controls="home-symptom-answer">AC Warm</button>
+        <button class="home-symptom-pill" type="button" data-symptom="start" aria-pressed="false" aria-controls="home-symptom-answer">Won't Start</button>
+      </div>
+      <div class="home-symptom-answer" id="home-symptom-answer" hidden>
+        <p id="home-symptom-copy"></p>
+        <a class="home-symptom-jump" id="home-symptom-jump" href="warning-lights.html">Open Warning Lights</a>
+      </div>
+    </div>
     <span class="eyebrow">Why choose us</span>
     <h2>What you can count on</h2>
     <div class="why-grid">
@@ -852,6 +931,53 @@ if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){
 <script src="js/scroll-reveal.js"></script>
 <script>
 (function () {
+  var root = document.getElementById("home-symptoms");
+  if (!root) return;
+  var answers = {
+    dash: {
+      copy: "A dash light means the car stored a warning, so start with the Warning Lights decoder before you keep guessing.",
+      href: "warning-lights.html",
+      label: "Open Warning Lights"
+    },
+    brake: {
+      copy: "Squeal, grind, or a soft pedal is a brake clue, and TrueFix offers a free brake inspection so you can see what we find.",
+      href: "brakes.html",
+      label: "Open the Brakes page"
+    },
+    ac: {
+      copy: "Warm air from the vents usually means the A/C, heater, or cabin airflow needs a look, not a guess at the refrigerant.",
+      href: "air-conditioning-repair-colorado-springs.html",
+      label: "Open AC and Heating"
+    },
+    start: {
+      copy: "A click, slow crank, or silence can be the battery, starter, or fuel, so check Safe to Drive before you keep trying.",
+      href: "is-it-safe-to-drive.html",
+      label: "Open Safe to Drive"
+    }
+  };
+  var copyEl = document.getElementById("home-symptom-copy");
+  var jumpEl = document.getElementById("home-symptom-jump");
+  var panel = document.getElementById("home-symptom-answer");
+  function show(id) {
+    var item = answers[id];
+    if (!item) return;
+    root.querySelectorAll(".home-symptom-pill").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-symptom") === id ? "true" : "false");
+    });
+    copyEl.textContent = item.copy;
+    jumpEl.href = item.href;
+    jumpEl.textContent = item.label;
+    panel.hidden = false;
+  }
+  root.addEventListener("click", function (event) {
+    var btn = event.target.closest(".home-symptom-pill");
+    if (!btn) return;
+    show(btn.getAttribute("data-symptom"));
+  });
+})();
+</script>
+<script>
+(function () {
   var section = document.getElementById("dvi");
   if (!section) return;
   var counts = Array.prototype.slice.call(section.querySelectorAll(".dvi-count[data-count]"));
@@ -860,7 +986,7 @@ if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var playing = false;
   var raf = 0;
-  var DURATION = 2400;
+  var DURATION = 3600;
 
   function finals() {
     return counts.map(function (el) {
