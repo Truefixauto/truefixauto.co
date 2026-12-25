@@ -1397,6 +1397,7 @@ p.about-closer,
     pointer-events: none;
     overflow: visible;
   }
+  .path-board { overflow: visible; }
   .path-car {
     display: block;
     left: 0;
