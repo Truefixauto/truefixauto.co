@@ -6,8 +6,11 @@
   var PARALLAX_SCALE = 1.08;
   var PARALLAX_SAFETY_PX = 2;
   var SETTLE_FROM_BOTTOM = 0.3;
+  var BOTTOM_SETTLE_FROM_BOTTOM = 0.02;
+  var BOTTOM_ROOT_MARGIN_PX = 250;
   var GLOW_MS = 420;
   var SAFETY_MS = 4000;
+  var BOTTOM_SECTION_SELECTOR = "#reviews, #contact, #service-area, #faq";
 
   var SECTION_SELECTOR = "main#content > section.band";
   var GROUP_SELECTORS = [
@@ -220,9 +223,18 @@
       }
     }
 
-    function cardProgressFromRect(rect, vh) {
-      var start = vh;
-      var end = vh * (1 - SETTLE_FROM_BOTTOM);
+    function isBottomTarget(el) {
+      return !!(el.closest && el.closest(BOTTOM_SECTION_SELECTOR));
+    }
+
+    function settleLine(el, vh) {
+      var fromBottom = isBottomTarget(el) ? BOTTOM_SETTLE_FROM_BOTTOM : SETTLE_FROM_BOTTOM;
+      return vh * (1 - fromBottom);
+    }
+
+    function cardProgressFromRect(rect, vh, el) {
+      var start = isBottomTarget(el) ? vh + BOTTOM_ROOT_MARGIN_PX : vh;
+      var end = settleLine(el, vh);
       if (rect.bottom <= 0) return 1;
       if (rect.top >= start) return 0;
       if (rect.top <= end) return 1;
@@ -234,9 +246,15 @@
       for (var i = 0; i < targets.length; i++) {
         var el = targets[i];
         if (el.classList.contains("is-settled")) continue;
-        if (targetVisible[i] === false) continue;
         var rect = el.getBoundingClientRect();
-        if (rect.top < vh && rect.bottom > 0 && rect.top <= vh * (1 - SETTLE_FROM_BOTTOM)) {
+        var bottomTarget = isBottomTarget(el);
+        var lead = bottomTarget ? BOTTOM_ROOT_MARGIN_PX : 0;
+        if (targetVisible[i] === false && !(bottomTarget && rect.top < vh + lead && rect.bottom > -lead)) continue;
+        if (bottomTarget && rect.top < vh + lead && rect.bottom > -lead) {
+          lock(el, true);
+          continue;
+        }
+        if (rect.top < vh && rect.bottom > 0 && rect.top <= settleLine(el, vh)) {
           lock(el, true);
           continue;
         }
@@ -244,7 +262,7 @@
           lock(el, false);
           continue;
         }
-        applyGlide(el, cardProgressFromRect(rect, vh));
+        applyGlide(el, cardProgressFromRect(rect, vh, el));
       }
     }
 
@@ -316,7 +334,7 @@
           }
         });
         requestTick();
-      }, { rootMargin: "80px 0px", threshold: 0 });
+      }, { rootMargin: "250px 0px", threshold: 0 });
       for (var ti = 0; ti < targets.length; ti++) {
         targetVisible[ti] = true;
         cardObserver.observe(targets[ti]);
