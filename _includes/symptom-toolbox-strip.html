@@ -1,25 +1,20 @@
 {%- assign strip_kind = include.kind | default: "brakes" -%}
-<aside class="tfa-tb-strip" aria-label="TrueFix Toolbox">
-  <div class="tfa-tb-strip-wrap">
+<aside class="tfa-tb-strip tb-symptom" aria-label="TrueFix Toolbox">
+  <div class="tfa-tb-strip-inner">
     <p class="tfa-tb-strip-kicker">TrueFix Toolbox</p>
-    {%- if strip_kind == "brakes" -%}
-    <p class="tfa-tb-strip-copy">Not sure the car should stay on the road? Tap the brake symptom before you decide.</p>
-    <div class="tfa-tb-strip-links">
-      <a class="tfa-tb-strip-link" href="/is-it-safe-to-drive.html">Is It Safe to Drive?</a>
+    <div class="tfa-tb-strip-items" role="list">
+      {%- if strip_kind == "brakes" -%}
+      <a class="tfa-tb-strip-item" role="listitem" href="/is-it-safe-to-drive.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="shield" %}</span><span>Is It Safe to Drive?</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/toolbox.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="toolbox" %}</span><span>Open Toolbox</span></a>
+      {%- elsif strip_kind == "start" -%}
+      <a class="tfa-tb-strip-item" role="listitem" href="/is-it-safe-to-drive.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="shield" %}</span><span>Is It Safe to Drive?</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/jump-start-a-car.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="battery" %}</span><span>Jump-Starting Guide</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/toolbox.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="toolbox" %}</span><span>Open Toolbox</span></a>
+      {%- elsif strip_kind == "cooling" -%}
+      <a class="tfa-tb-strip-item" role="listitem" href="/is-it-safe-to-drive.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="shield" %}</span><span>Is It Safe to Drive?</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/fluid-check-guide.html#coolant"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="fluid" %}</span><span>Coolant Color Check</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/toolbox.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="toolbox" %}</span><span>Open Toolbox</span></a>
+      {%- endif -%}
     </div>
-    {%- elsif strip_kind == "start" -%}
-    <p class="tfa-tb-strip-copy">A no-start can wait for a jump, or it can wait for a tow. Check safe-to-drive, then follow the jump guide if a jump is the right step.</p>
-    <div class="tfa-tb-strip-links">
-      <a class="tfa-tb-strip-link" href="/is-it-safe-to-drive.html">Is It Safe to Drive?</a>
-      <a class="tfa-tb-strip-link" href="/jump-start-a-car.html">Jump-Starting a Car</a>
-    </div>
-    {%- elsif strip_kind == "cooling" -%}
-    <p class="tfa-tb-strip-copy">A hot gauge needs a clear next step. Use safe-to-drive, read the coolant guide when the engine is cold, or open the fluid checker.</p>
-    <div class="tfa-tb-strip-links">
-      <a class="tfa-tb-strip-link" href="/is-it-safe-to-drive.html">Is It Safe to Drive?</a>
-      <a class="tfa-tb-strip-link" href="/checking-coolant.html">Checking Coolant</a>
-      <a class="tfa-tb-strip-link" href="/fluid-check-guide.html#coolant">Fluid Guide: Coolant</a>
-    </div>
-    {%- endif -%}
   </div>
 </aside>

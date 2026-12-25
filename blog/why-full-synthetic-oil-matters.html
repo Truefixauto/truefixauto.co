@@ -38,7 +38,7 @@ layout: null
 <link rel="preload" href="../fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/site.css?v=81">
-<link rel="stylesheet" href="../css/site-shared.css?v=2">
+<link rel="stylesheet" href="../css/site-shared.css?v=3">
 <link rel="stylesheet" href="../css/blog.css?v=4">
 <link rel="stylesheet" href="/css/oil-change-calculator.css?v=4">
 <link rel="stylesheet" href="../css/toolbox-embed.css?v=3">
@@ -84,7 +84,7 @@ layout: null
     <div class="btns end"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
   </div>
 </section>
-{% include toolbox-callout.html kind="maintenance" fluid="oil" fluid_label="Engine oil" %}
+{% include toolbox-callout.html profile="oil" %}
 </main>
 {% include footer.html prefix="../" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
