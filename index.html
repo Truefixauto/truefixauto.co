@@ -958,12 +958,12 @@ layout: null
     <p class="lede">We inspect, show you the photos, and wait for a yes.</p>
     <div class="path-board">
       <svg class="path-line path-road" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
-        <path id="path-road-track" d="M125 58 C 250 58, 250 214, 375 214 C 500 214, 500 58, 625 58 C 750 58, 750 214, 875 214" fill="none" stroke="#1a1a1a" stroke-width="18" stroke-linecap="round"/>
-        <path d="M125 58 C 250 58, 250 214, 375 214 C 500 214, 500 58, 625 58 C 750 58, 750 214, 875 214" fill="none" stroke="#F5C518" stroke-width="2.4" stroke-dasharray="10 12" stroke-linecap="round"/>
+        <path id="path-road-track" d="M125 58 C 250 58, 250 214, 375 214 C 500 214, 500 58, 625 58 C 750 58, 750 214, 875 214" fill="none" stroke="#1a1a1a" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M125 58 C 250 58, 250 214, 375 214 C 500 214, 500 58, 625 58 C 750 58, 750 214, 875 214" fill="none" stroke="#F5C518" stroke-width="2.4" stroke-dasharray="10 12" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <svg class="path-road-mobile" aria-hidden="true">
         <path class="path-road-mobile-track" fill="none" stroke="#1a1a1a" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-        <path class="path-road-mobile-center" fill="none" stroke="#F5C518" stroke-width="2.2" stroke-dasharray="8 10" stroke-linecap="round"/>
+        <path class="path-road-mobile-center" fill="none" stroke="#F5C518" stroke-width="2.2" stroke-dasharray="8 10" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <span class="path-car" aria-hidden="true">
         <svg class="path-car-side" viewBox="0 0 44 22" width="42" height="21">
@@ -1373,15 +1373,27 @@ layout: null
   var mobile = window.matchMedia("(max-width: 640px)");
   var raf = 0;
   var started = 0;
+  function fmt(n) {
+    return (Math.round(n * 10) / 10).toFixed(1);
+  }
+  function curve(c1x, c1y, c2x, c2y, x, y) {
+    return " C" + fmt(c1x) + " " + fmt(c1y) + ", " + fmt(c2x) + " " + fmt(c2y) + ", " + fmt(x) + " " + fmt(y);
+  }
   function buildMobileRoad() {
     if (!mobileSvg || !mobileTrack || !mobileCenter) return;
     var boardBox = board.getBoundingClientRect();
     var width = Math.max(1, Math.round(boardBox.width));
     var height = Math.max(1, Math.round(boardBox.height));
-    mobileSvg.setAttribute("viewBox", "0 0 " + width + " " + height);
+    var pad = 16;
+    mobileSvg.setAttribute("viewBox", (-pad) + " " + (-pad) + " " + (width + pad * 2) + " " + (height + pad * 2));
+    mobileSvg.setAttribute("preserveAspectRatio", "none");
+    mobileSvg.style.left = (-pad) + "px";
+    mobileSvg.style.top = (-pad) + "px";
+    mobileSvg.style.width = (width + pad * 2) + "px";
+    mobileSvg.style.height = (height + pad * 2) + "px";
     var nodes = Array.prototype.slice.call(board.querySelectorAll(".path-node"));
     var labels = Array.prototype.slice.call(board.querySelectorAll(".path-step h3"));
-    if (!nodes.length) return;
+    if (nodes.length < 2) return;
     var circles = nodes.map(function (node) {
       var box = node.getBoundingClientRect();
       return {
@@ -1393,21 +1405,28 @@ layout: null
     var labelLeft = labels.reduce(function (min, label) {
       return Math.min(min, label.getBoundingClientRect().left - boardBox.left);
     }, width);
-    var parts = [];
-    var first = circles[0];
-    parts.push("M" + first.cx.toFixed(1) + " " + (first.cy - first.r - 10).toFixed(1));
-    circles.forEach(function (circle, index) {
+    var strokeClear = 12;
+    var minX = Math.max(-pad + strokeClear, strokeClear - boardBox.left + 4);
+    var maxX = Math.min(width - strokeClear, labelLeft - 20);
+    var outer = circles.map(function (circle, index) {
       var side = index % 2 === 0 ? 1 : -1;
-      var bulge = circle.r + 14;
-      var outX = circle.cx + side * bulge;
-      if (side > 0) outX = Math.min(outX, labelLeft - 14);
-      if (side < 0) outX = Math.max(outX, 10);
-      var topY = circle.cy - circle.r - 2;
-      var botY = circle.cy + circle.r + 2;
-      parts.push("C" + circle.cx.toFixed(1) + " " + topY.toFixed(1) + ", " + outX.toFixed(1) + " " + (circle.cy - circle.r * 0.35).toFixed(1) + ", " + outX.toFixed(1) + " " + circle.cy.toFixed(1));
-      parts.push("C" + outX.toFixed(1) + " " + (circle.cy + circle.r * 0.35).toFixed(1) + ", " + circle.cx.toFixed(1) + " " + botY.toFixed(1) + ", " + circle.cx.toFixed(1) + " " + botY.toFixed(1));
+      var outX = circle.cx + side * (circle.r + 12);
+      if (side > 0) outX = Math.min(outX, maxX);
+      else outX = Math.max(outX, minX);
+      return { x: outX, y: circle.cy };
     });
-    var d = parts.join(" ");
+    var first = circles[0];
+    var last = circles[circles.length - 1];
+    var lead = 14;
+    var d = "M" + fmt(first.cx) + " " + fmt(first.cy);
+    d += curve(first.cx + lead, first.cy, outer[0].x, outer[0].y - lead, outer[0].x, outer[0].y);
+    for (var i = 0; i < outer.length - 1; i++) {
+      var from = outer[i];
+      var to = outer[i + 1];
+      var dy = Math.max(22, Math.abs(to.y - from.y) * 0.5);
+      d += curve(from.x, from.y + dy, to.x, to.y - dy, to.x, to.y);
+    }
+    d += curve(outer[outer.length - 1].x, last.cy + 8, last.cx - 8, last.cy, last.cx, last.cy);
     mobileTrack.setAttribute("d", d);
     mobileCenter.setAttribute("d", d);
   }
@@ -1419,15 +1438,25 @@ layout: null
     var svg = path.ownerSVGElement;
     var len = path.getTotalLength();
     if (!len) return;
-    var point = path.getPointAtLength(len * progress);
-    var next = path.getPointAtLength(Math.min(len, len * progress + 2));
+    var dist = len * progress;
+    var point = path.getPointAtLength(dist);
+    var look = 3;
+    var ahead = Math.min(len, dist + look);
+    var behind = Math.max(0, ahead - look);
+    if (ahead - behind < 0.5) {
+      ahead = len;
+      behind = Math.max(0, len - look);
+    }
+    var next = path.getPointAtLength(ahead);
+    var prev = path.getPointAtLength(behind);
     var svgBox = svg.getBoundingClientRect();
     var boardBox = board.getBoundingClientRect();
-    var scaleX = svg.viewBox.baseVal.width ? svgBox.width / svg.viewBox.baseVal.width : 1;
-    var scaleY = svg.viewBox.baseVal.height ? svgBox.height / svg.viewBox.baseVal.height : 1;
-    var x = point.x * scaleX + (svgBox.left - boardBox.left);
-    var y = point.y * scaleY + (svgBox.top - boardBox.top);
-    var angle = Math.atan2((next.y - point.y) * scaleY, (next.x - point.x) * scaleX) * 180 / Math.PI;
+    var vb = svg.viewBox.baseVal;
+    var scaleX = vb.width ? svgBox.width / vb.width : 1;
+    var scaleY = vb.height ? svgBox.height / vb.height : 1;
+    var x = (point.x - vb.x) * scaleX + (svgBox.left - boardBox.left);
+    var y = (point.y - vb.y) * scaleY + (svgBox.top - boardBox.top);
+    var angle = Math.atan2((next.y - prev.y) * scaleY, (next.x - prev.x) * scaleX) * 180 / Math.PI;
     car.style.transform = "translate(" + x + "px," + y + "px) rotate(" + angle + "deg)";
   }
   var section = document.getElementById("how") || board;
@@ -1471,7 +1500,9 @@ layout: null
     else place((elapsed / 9000) % 1);
   }
   start();
+  window.addEventListener("load", start);
   window.addEventListener("resize", start);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
   if (reduce.addEventListener) reduce.addEventListener("change", start);
   if (mobile.addEventListener) mobile.addEventListener("change", start);
   document.addEventListener("visibilitychange", function () {
