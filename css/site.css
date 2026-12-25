@@ -2706,3 +2706,115 @@ main h2 {
   .tfa-bay.is-open .tfa-bay-door { transform: translateY(-154px); }
   .tfa-bay-hex { animation: none; opacity: 1; }
 }
+
+.footer .tfa-foot-cta,
+.footer .tfa-foot-brand { display: contents; }
+.footer .tfa-foot-tagline-short { display: none; }
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 20px 0 26px;
+  }
+  .footer .wrap {
+    gap: 6px 10px;
+    align-items: flex-start;
+    padding-right: 36px;
+  }
+  .footer img { height: 40px; }
+  .footer p {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .footer .tfa-holiday-hours-inline {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .footer .tfa-foot-brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    width: 100%;
+    padding-right: 28px;
+    box-sizing: border-box;
+  }
+  .footer .tfa-foot-brand img {
+    flex: 0 0 auto;
+    height: 40px;
+  }
+  .footer .tfa-foot-tagline {
+    flex: 1 1 140px;
+    min-width: 0;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .footer .tfa-foot-tagline-full { display: none; }
+  .footer .tfa-foot-tagline-short { display: inline; }
+  .footer .tfa-foot-cta {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px 8px;
+    width: calc(100% + 36px);
+    max-width: none;
+  }
+  .footer .tfa-foot-cta p,
+  .footer .tfa-foot-estimate {
+    width: auto;
+    margin: 0;
+    flex: 0 0 auto;
+  }
+  .footer .tfa-foot-cta a,
+  .footer .tfa-foot-cta a[href^="tel:"] {
+    min-height: 40px;
+    min-width: 0;
+    padding: 8px 0;
+  }
+  .footer .tfa-foot-estimate .btn {
+    min-height: 40px;
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+  .footer .footer-social {
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-top: 2px;
+    margin-bottom: 10px;
+    width: calc(100% + 36px);
+    max-width: none;
+  }
+  .footer .footer-links:not(.footer-social) {
+    gap: 4px 10px;
+    row-gap: 4px;
+    column-gap: 10px;
+    padding-top: 0;
+    padding-right: 0;
+    flex: 0 0 auto;
+    width: calc(100% + 36px);
+    max-width: none;
+  }
+  .footer .footer-links:not(.footer-social) a,
+  .footer .footer-links:not(.footer-social) a:link {
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    min-height: auto;
+    min-width: 0;
+    padding: 3px 0;
+  }
+  .footer p.serving {
+    flex: 0 0 auto;
+    width: calc(100% + 36px);
+    max-width: none;
+    font-size: 12.5px;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .footer p.footer-legal {
+    margin-top: 0;
+    padding-top: 6px;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .footer .tfa-foot-eggs { margin-top: 0; }
+}
