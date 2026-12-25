@@ -1,0 +1,852 @@
+/* Shared sitewide behavior extracted from repeated inline scripts. */
+(function () {
+  if (window.__tfaSiteShared) return;
+  window.__tfaSiteShared = 1;
+  function onReady(fn) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
+    else fn();
+  }
+
+  /* holiday hours timer */
+(function(){
+  // Hide after Saturday, Dec. 26, 2026: Dec. 27, 2026 00:00 America/Denver (MST, UTC-7) = 2026-12-27T07:00:00Z
+  var HIDE_AT=Date.UTC(2026,11,27,7,0,0);
+  function nowMs(){return (typeof window.__tfaNow==='number')?window.__tfaNow:Date.now();}
+  function hideAll(){
+    var nodes=document.querySelectorAll('#tfa-holiday-hours,.tfa-holiday-hours-inline');
+    for(var i=0;i<nodes.length;i++){
+      nodes[i].hidden=true;
+      if(nodes[i].parentNode)nodes[i].parentNode.removeChild(nodes[i]);
+    }
+  }
+  function apply(){if(nowMs()>=HIDE_AT)hideAll();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);
+  else apply();
+  setInterval(apply,30000);
+})();
+
+
+  /* holiday banner timer */
+(function(){
+  var bar=document.getElementById('tfa-holiday');
+  if(!bar)return;
+  // Dec 26, 2026 00:00:00 America/Denver (MST, UTC-7) = 2026-12-26T07:00:00Z
+  var HIDE_AT=Date.UTC(2026,11,26,7,0,0);
+  // 5:00 PM Dec 23, 2026 America/Denver (MST, UTC-7) = 2026-12-24T00:00:00Z
+  var DEAL_ENDS=Date.UTC(2026,11,24,0,0,0);
+  var ES=document.documentElement.lang==='es';
+  var GREETING=ES?'¡Feliz Navidad de TrueFix Auto! Que sus fiestas estén llenas de amor, alegría y las bendiciones de Dios.':'Merry Christmas from TrueFix Auto! May your holidays be filled with love, joy, and God\'s blessings.';
+  var DEAL=ES?'Oferta de Navidad: 50% de descuento en su próximo cambio de aceite o alineación. Termina hoy a las 5 PM. ':'Christmas Deal: 50% off your next oil change or alignment. Ends today at 5 PM. ';
+  var LEFT=ES?' restante. ':' remaining. ';
+  function nowMs(){return (typeof window.__tfaNow==='number')?window.__tfaNow:Date.now();}
+  function pad(n){return (n<10?'0':'')+n;}
+  function remainText(ms){
+    if(ms<0)ms=0;
+    var totalSec=Math.floor(ms/1000);
+    var days=Math.floor(totalSec/86400);
+    var hours=Math.floor((totalSec%86400)/3600);
+    var mins=Math.floor((totalSec%3600)/60);
+    return days+'d '+pad(hours)+'h '+pad(mins)+'m';
+  }
+  function hideBar(){if(bar.parentNode)bar.parentNode.removeChild(bar);}
+  function setText(el,next){if(el&&el.textContent!==next)el.textContent=next;}
+  function applyDeal(){
+    var now=nowMs();
+    if(now>=HIDE_AT){hideBar();return;}
+    var active=now<DEAL_ENDS;
+    bar.classList.toggle('deal-on',active);
+    bar.classList.toggle('deal-over',!active);
+    var sr=bar.querySelector('.hb-sr');
+    if(active){
+      var left=remainText(DEAL_ENDS-now);
+      var counts=bar.querySelectorAll('.hb-count');
+      for(var i=0;i<counts.length;i++)setText(counts[i],left);
+      setText(sr,DEAL+left+LEFT+GREETING);
+    }else{
+      setText(sr,GREETING);
+    }
+  }
+  if(nowMs()>=HIDE_AT){hideBar();return;}
+  applyDeal();
+  setInterval(applyDeal,30000);
+  var paused=false;
+  function toggle(){paused=!paused;bar.classList.toggle('is-paused',paused);bar.setAttribute('aria-pressed',paused?'true':'false');}
+  bar.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'||e.code==='Space'){e.preventDefault();toggle();}});
+  var lastTouch=0;
+  bar.addEventListener('touchend',function(e){lastTouch=Date.now();toggle();},{passive:true});
+  bar.addEventListener('click',function(){if(Date.now()-lastTouch<700)return;toggle();});
+})();
+
+
+  /* console greeting */
+(function () {
+  if (window.__tfaHood) return;
+  window.__tfaHood = 1;
+  if (!window.console || typeof console.log !== "function") return;
+  console.log(
+    (document.documentElement.lang === "es"
+      ? "%cTRUEFIX AUTO%c | ¿Mirando bajo el cofre? Lo respetamos. Taller de propiedad de un veterano, familiar, en Colorado Springs. Donde la integridad conduce."
+      : "%cTRUEFIX AUTO%c | Looking under the hood? We respect that. Veteran-owned, family-run in Colorado Springs. Where Integrity Drives."),
+    "background:#111;color:#609848;font-weight:700;padding:6px 10px;",
+    "background:#111;color:#fff;padding:6px 10px;"
+  );
+})();
+
+
+  /* footer interactions */
+  onReady(function () {
+  (function () {
+  var SHOP = '3cb3215a-6490-4fc7-a79a-b58e09e67d48';
+  function book() {
+    if (typeof onShowBooking === 'function') onShowBooking(SHOP);
+    else location.href = 'tel:+17198773191';
+  }
+
+  var cel = document.querySelector('.tfa-cel');
+  if (cel) {
+    var btn = cel.querySelector('.tfa-cel-btn');
+    var toast = cel.querySelector('.tfa-cel-toast');
+    function hideToast() { toast.hidden = true; }
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      btn.classList.add('is-clear');
+      btn.setAttribute('aria-pressed', 'true');
+      var other = document.querySelector('.tfa-10mm-toast');
+      if (other) {
+        other.hidden = true;
+        var wrench = other.closest('.tfa-10mm');
+        if (wrench) wrench.classList.remove('is-open');
+      }
+      if (typeof window.tfaFillEgg === "function") window.tfaFillEgg("battery", toast);
+      toast.hidden = false;
+      var body = toast.querySelector('.tfa-batt-body');
+      if (body) {
+        body.style.maxHeight = '';
+        body.style.overflowY = '';
+        var top = toast.getBoundingClientRect().top;
+        if (top < 8) {
+          var room = Math.max(120, Math.floor(body.getBoundingClientRect().height - (8 - top)));
+          body.style.maxHeight = room + 'px';
+          body.style.overflowY = 'auto';
+        }
+      }
+    });
+    cel.querySelector('.tfa-pop-x').addEventListener('click', function (e) {
+      e.stopPropagation();
+      hideToast();
+    });
+    cel.querySelector('.tfa-cel-book').addEventListener('click', function (e) {
+      e.stopPropagation();
+      hideToast();
+      book();
+    });
+    function celOutside(e) {
+      if (toast.hidden) return;
+      if (!e.target || cel.contains(e.target)) return;
+      hideToast();
+    }
+    document.addEventListener('click', celOutside);
+    document.addEventListener('touchend', celOutside);
+    document.addEventListener('pointerup', celOutside);
+    btn.addEventListener('touchend', function (e) { e.stopPropagation(); });
+    btn.addEventListener('pointerup', function (e) { e.stopPropagation(); });
+    toast.addEventListener('touchend', function (e) { e.stopPropagation(); });
+    toast.addEventListener('pointerup', function (e) { e.stopPropagation(); });
+  }
+
+  var elev = document.querySelector('.tfa-elev');
+  if (elev) {
+    elev.addEventListener('click', function (e) {
+      e.preventDefault();
+      elev.classList.toggle('is-open');
+    });
+    document.addEventListener('click', function (e) {
+      if (!elev.contains(e.target)) elev.classList.remove('is-open');
+    });
+  }
+
+  var socketBtn = document.querySelector('.tfa-10mm-btn');
+  if (socketBtn) {
+    var socketToast = document.querySelector('.tfa-10mm-toast');
+    var socketRoot = socketBtn.closest('.tfa-10mm');
+    function socketShown(on) {
+      if (!socketToast) return;
+      socketToast.hidden = !on;
+      if (socketRoot) socketRoot.classList.toggle('is-open', !!on);
+    }
+    function footBar() {
+      var bar = document.querySelector('.callbar');
+      if (!bar) return 0;
+      var s = window.getComputedStyle(bar);
+      if (s.display === 'none' || s.visibility === 'hidden') return 0;
+      return bar.getBoundingClientRect().height || 0;
+    }
+    function fitSocket() {
+      var card = socketToast.querySelector('.tfa-wrench-card');
+      socketToast.style.maxHeight = 'none';
+      socketToast.style.overflow = 'visible';
+      socketToast.style.transform = '';
+      if (card) {
+        card.style.maxHeight = 'none';
+        card.style.overflowY = 'visible';
+      }
+      var box = socketToast.getBoundingClientRect();
+      var limit = window.innerHeight - footBar() - 8;
+      if (window.innerWidth <= 640) limit = Math.min(limit, window.innerHeight - 128);
+      var shift = box.bottom - limit;
+      if (shift > 0) {
+        var nextTop = box.top - shift;
+        if (nextTop < 8) {
+          var room = Math.max(140, Math.floor(limit - 8 - 24));
+          if (card) {
+            card.style.maxHeight = room + 'px';
+            card.style.overflowY = 'auto';
+          }
+          socketToast.style.transform = 'translateY(' + (8 - box.top) + 'px)';
+        } else {
+          socketToast.style.transform = 'translateY(' + (-shift) + 'px)';
+        }
+      }
+    }
+    socketBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (!socketToast) return;
+      var other = document.querySelector('.tfa-cel-toast');
+      if (other) other.hidden = true;
+      if (typeof window.tfaFillEgg === "function") window.tfaFillEgg("wrench", socketToast);
+      socketShown(true);
+      fitSocket();
+      requestAnimationFrame(function () {
+        if (!socketToast.hidden) fitSocket();
+      });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () {
+          if (!socketToast.hidden) fitSocket();
+        });
+      }
+    });
+    var socketClose = socketToast && socketToast.querySelector('.tfa-pop-x');
+    if (socketClose) {
+      socketClose.addEventListener('click', function (e) {
+        e.stopPropagation();
+        socketShown(false);
+      });
+    }
+    function socketOutside(e) {
+      if (!socketToast || socketToast.hidden) return;
+      var t = e.target;
+      if (!t) return;
+      if (socketToast.contains(t) || socketBtn.contains(t)) return;
+      socketShown(false);
+    }
+    document.addEventListener('click', socketOutside);
+    document.addEventListener('touchend', socketOutside);
+    document.addEventListener('pointerup', socketOutside);
+    socketBtn.addEventListener('touchend', function (e) { e.stopPropagation(); });
+    socketBtn.addEventListener('pointerup', function (e) { e.stopPropagation(); });
+    socketToast.addEventListener('touchend', function (e) { e.stopPropagation(); });
+    socketToast.addEventListener('pointerup', function (e) { e.stopPropagation(); });
+  }
+
+  var stamp;
+  var stampTimer = 0;
+  function showStamp(anchor) {
+    if (!stamp) {
+      stamp = document.createElement('div');
+      stamp.className = 'tfa-stamp';
+      stamp.setAttribute('role', 'status');
+      stamp.hidden = true;
+      stamp.textContent = document.documentElement.lang === "es" ? 'Respaldado por llaves de verdad, no por letra chica.' : 'Backed by real wrenches, not fine print.';
+      document.body.appendChild(stamp);
+    }
+    var r = anchor.getBoundingClientRect();
+    stamp.style.left = Math.max(12, Math.min(r.left, window.innerWidth - 272)) + 'px';
+    stamp.style.top = Math.max(12, r.top - 56) + 'px';
+    stamp.hidden = false;
+    if (stampTimer) clearTimeout(stampTimer);
+    stampTimer = setTimeout(function () { stamp.hidden = true; }, 3200);
+  }
+  var warrantyRe = /24\s*-?\s*mo(nth)?s?\s*\/\s*24[,.]?000\s*-?\s*mi(le)?s?/i;
+  var armed = [];
+  function armWarranty(el) {
+    if (!el || armed.indexOf(el) !== -1) return;
+    armed.push(el);
+    var link = el.tagName === 'A' ? el : (el.closest ? el.closest('a') : null);
+    if (!link) {
+      el.addEventListener('dblclick', function (e) {
+        e.preventDefault();
+        showStamp(el);
+      });
+      var tap = 0;
+      el.addEventListener('touchend', function (e) {
+        var now = Date.now();
+        if (now - tap < 450) {
+          e.preventDefault();
+          tap = 0;
+          showStamp(el);
+          return;
+        }
+        tap = now;
+      });
+      return;
+    }
+    var wait = 0;
+    link.addEventListener('click', function (e) {
+      if (link.getAttribute('data-tfa-go') === '1') {
+        link.removeAttribute('data-tfa-go');
+        return;
+      }
+      e.preventDefault();
+      if (wait) {
+        clearTimeout(wait);
+        wait = 0;
+        showStamp(link);
+        return;
+      }
+      wait = setTimeout(function () {
+        wait = 0;
+        link.setAttribute('data-tfa-go', '1');
+        link.click();
+      }, 300);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('h2, h3, a'), function (el) {
+    var sample = (el.textContent || '').replace(/\s+/g, ' ').trim();
+    if (sample.length > 90) {
+      var heading = el.querySelector && el.querySelector('h2, h3');
+      sample = heading ? (heading.textContent || '').replace(/\s+/g, ' ').trim() : '';
+    }
+    if (!warrantyRe.test(sample)) return;
+    armWarranty((el.closest && el.closest('a')) || el);
+  });
+
+  var note;
+  var noteTimer = 0;
+  var noteAnchor = null;
+  var noteOpened = 0;
+  var noteMode = '';
+  function hideNote() {
+    if (!note) return;
+    note.hidden = true;
+    if (noteTimer) { clearTimeout(noteTimer); noteTimer = 0; }
+  }
+  function placeNote(anchor, mode) {
+    var r = anchor.getBoundingClientRect();
+    note.style.left = '12px';
+    note.style.top = '12px';
+    var w = note.offsetWidth;
+    var h = note.offsetHeight;
+    var left;
+    var top;
+    if (mode === 'below') {
+      left = r.left + (r.width - w) / 2;
+      left = Math.max(12, Math.min(left, window.innerWidth - w - 12));
+      top = r.bottom + 8;
+    } else {
+      left = Math.max(12, Math.min(r.left, window.innerWidth - w - 12));
+      top = r.top - h - 8;
+      if (top < 12) top = r.bottom + 8;
+      if (top + h > window.innerHeight - 12) top = Math.max(12, window.innerHeight - h - 12);
+    }
+    note.style.left = left + 'px';
+    note.style.top = top + 'px';
+  }
+  function showNote(anchor, text, mode) {
+    if (!note) {
+      note = document.createElement('div');
+      note.className = 'tfa-note';
+      note.setAttribute('role', 'status');
+      note.hidden = true;
+      note.innerHTML = '<button type="button" class="tfa-note-x" aria-label="' + (document.documentElement.lang === "es" ? 'Cerrar' : 'Close') + '">' + (document.documentElement.lang === "es" ? 'Cerrar' : 'Close') + '</button><p></p>';
+      document.body.appendChild(note);
+      note.querySelector('button').addEventListener('click', function (e) {
+        e.stopPropagation();
+        hideNote();
+      });
+      note.addEventListener('touchend', function (e) { e.stopPropagation(); });
+      note.addEventListener('pointerup', function (e) { e.stopPropagation(); });
+      document.addEventListener('click', noteOutside);
+      document.addEventListener('touchend', noteOutside);
+      document.addEventListener('pointerup', noteOutside);
+      window.addEventListener('resize', function () {
+        if (note && !note.hidden && noteAnchor) placeNote(noteAnchor, noteMode);
+      });
+    }
+    note.querySelector('p').textContent = text;
+    noteAnchor = anchor;
+    noteMode = mode || '';
+    noteOpened = Date.now();
+    note.hidden = false;
+    placeNote(anchor, noteMode);
+    if (noteTimer) clearTimeout(noteTimer);
+    noteTimer = setTimeout(hideNote, 3200);
+  }
+  function noteOutside(e) {
+    if (!note || note.hidden) return;
+    if (Date.now() - noteOpened < 450) return;
+    var t = e.target;
+    if (!t || note.contains(t)) return;
+    if (noteAnchor && (t === noteAnchor || (noteAnchor.contains && noteAnchor.contains(t)))) return;
+    hideNote();
+  }
+  var tripleArmed = [];
+  function plainText(el) {
+    return (el.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+  function armTriple(el, message, mode) {
+    if (!el || tripleArmed.indexOf(el) !== -1) return;
+    if (el.tagName === 'A') return;
+    if (el.closest && (el.closest('a') || el.closest('.vet-badge') || el.closest('.vet-pic'))) return;
+    tripleArmed.push(el);
+    var times = [];
+    el.addEventListener('pointerup', function (e) {
+      if (e.button && e.button !== 0) return;
+      var now = Date.now();
+      times = times.filter(function (t) { return now - t < 1500; });
+      times.push(now);
+      if (times.length < 3) return;
+      times = [];
+      e.preventDefault();
+      e.stopPropagation();
+      showNote(el, message, mode);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('p'), function (el) {
+    if (plainText(el) !== 'TrueFix Auto. Where Integrity Drives.') return;
+    armTriple(el, 'Veteran-owned, family-run, still turning wrenches the right way in Colorado Springs.');
+  });
+  var path = location.pathname || '';
+  var homePage = path === '/' || path === '/index.html';
+  if (homePage) {
+    var rating = document.querySelector('p.hero-meta');
+    if (rating && /Google reviews/.test(plainText(rating))) {
+      armTriple(rating, 'Real Colorado Springs neighbors, real repairs. Zero paid reviews.', 'below');
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.why-card'), function (card) {
+      if (card.tagName === 'A') return;
+      var heading = card.querySelector('h3');
+      if (!heading || plainText(heading) !== 'Veteran-owned') return;
+      armTriple(card, 'Thank you for your service. From one veteran family to yours.', 'below');
+    });
+  }
+  if (/\/military-discount\.html$/.test(path)) {
+    var mission = document.querySelector('header.hero h1');
+    if (mission) armTriple(mission, 'Thank you for your service. From one veteran family to yours.');
+  }
+
+  var logo = document.querySelector('.nav-logo');
+  var insider = document.querySelector('.tfa-insider');
+  if (!logo || !insider) return;
+  var card = insider.querySelector('.tfa-insider-card');
+  var closer = insider.querySelector('.tfa-insider-x');
+  var taps = [];
+  function onHome() {
+    return location.pathname === '/' || location.pathname === '/index.html';
+  }
+  function openInsider() {
+    if (typeof window.tfaFillEgg === "function") window.tfaFillEgg("insider", insider);
+    insider.hidden = false;
+    closer.focus();
+  }
+  function closeInsider() {
+    if (insider.hidden) return;
+    insider.hidden = true;
+    logo.focus();
+  }
+  logo.addEventListener('click', function (e) {
+    if (!onHome()) return;
+    var now = Date.now();
+    taps = taps.filter(function (t) { return now - t < 1500; });
+    taps.push(now);
+    if (taps.length >= 3) {
+      e.preventDefault();
+      taps = [];
+      openInsider();
+      return;
+    }
+    e.preventDefault();
+    if (taps.length === 1 && window.scrollY > 8) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+  closer.addEventListener('click', closeInsider);
+  insider.querySelector('.tfa-insider-back').addEventListener('click', closeInsider);
+  insider.querySelector('.tfa-insider-book').addEventListener('click', function () {
+    closeInsider();
+    book();
+  });
+  insider.addEventListener('click', function (e) {
+    if (e.target === insider) closeInsider();
+  });
+  card.addEventListener('click', function (e) { e.stopPropagation(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !insider.hidden) closeInsider();
+  });
+})();
+
+  });
+
+  /* hide safe-drive on toolbox pages */
+  onReady(function () {
+  (function () {
+  var hide = {
+    "toolbox.html": 1, toolbox: 1,
+    "code-lookup.html": 1, "code-lookup": 1,
+    "obd2-code-lookup.html": 1, "obd2-code-lookup": 1,
+    "warning-lights.html": 1, "warning-lights": 1,
+    "vin-validator.html": 1, "vin-validator": 1,
+    "sample-inspection.html": 1, "sample-inspection": 1,
+    "fluid-check-guide.html": 1, "fluid-check-guide": 1,
+    "fluid-color-checker.html": 1, "fluid-color-checker": 1,
+    "whats-due.html": 1, "whats-due": 1,
+    "recall-checker.html": 1, "recall-checker": 1,
+    "is-it-safe-to-drive.html": 1, "is-it-safe-to-drive": 1,
+    "jump-start-a-car.html": 1, "jump-start-a-car": 1,
+    "changing-a-flat-tire.html": 1, "changing-a-flat-tire": 1,
+    "checking-engine-oil.html": 1, "checking-engine-oil": 1,
+    "checking-tire-pressure.html": 1, "checking-tire-pressure": 1,
+    "checking-coolant.html": 1, "checking-coolant": 1,
+    "replacing-wiper-blades.html": 1, "replacing-wiper-blades": 1,
+    "first-car-checklist.html": 1, "first-car-checklist": 1
+  };
+  var ids = { "tfa-toolbox": 1, "tfa-codes": 1, "tfa-lights": 1, "tfa-vin": 1, "tfa-sample": 1, "tfa-fluids": 1, "tfa-due": 1, "tfa-recall": 1, "tfa-safe": 1, "tfa-jump": 1, "tfa-guide": 1 };
+  var path = String(location.pathname || "").split("?")[0].replace(/\/+$/, "");
+  var file = (path.split("/").pop() || "").toLowerCase();
+  var body = document.body;
+  if (!(body && (body.classList.contains("tfa-hide-drive") || (body.id && ids[body.id]))) && !hide[file] && path.toLowerCase() !== "/toolbox") return;
+  var drive = document.getElementById("tfa-drive");
+  if (drive && drive.parentNode) drive.parentNode.removeChild(drive);
+})();
+
+  });
+
+  /* safe-drive launcher */
+  onReady(function () {
+  (function () {
+  var root = document.getElementById('tfa-drive');
+  if (!root || root.getAttribute('data-ready') === '1') return;
+  root.setAttribute('data-ready', '1');
+  var launch = root.querySelector('.tfa-drive-launch');
+  var dim = root.querySelector('.tfa-drive-dim');
+  var panel = document.getElementById('tfa-drive-panel');
+  var readout = root.querySelector('.tfa-drive-readout');
+  var actions = root.querySelector('.tfa-drive-actions');
+  var live = document.getElementById('tfa-drive-status');
+  var scheduled = false;
+  var activeHotspot = '';
+  var activeHotspotLabel = '';
+  var tipShowTimer = 0;
+  var tipHideTimer = 0;
+
+  function clearTipTimers() {
+    if (tipShowTimer) {
+      clearTimeout(tipShowTimer);
+      tipShowTimer = 0;
+    }
+    if (tipHideTimer) {
+      clearTimeout(tipHideTimer);
+      tipHideTimer = 0;
+    }
+  }
+  function hideLaunchTip() {
+    clearTipTimers();
+    root.classList.remove('is-tip-on');
+  }
+  function showLaunchTip() {
+    if (!panel.hidden) return;
+    root.classList.add('is-tip-on');
+    tipHideTimer = setTimeout(function () {
+      tipHideTimer = 0;
+      root.classList.remove('is-tip-on');
+    }, 4000);
+  }
+  function scheduleLaunchTip() {
+    clearTipTimers();
+    tipShowTimer = setTimeout(function () {
+      tipShowTimer = 0;
+      showLaunchTip();
+    }, 800);
+  }
+
+  function trackEvent(name, params) {
+    if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+  }
+
+  function shown(el) {
+    if (!el) return null;
+    var s = window.getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden' || s.visibility === 'collapse') return null;
+    var r = el.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) return null;
+    if (r.bottom < 0 || r.top > window.innerHeight || r.right < 0 || r.left > window.innerWidth) return null;
+    return r;
+  }
+  function hits(a, b, pad) {
+    if (!a || !b) return false;
+    return !(a.right < b.left - pad || a.left > b.right + pad || a.bottom < b.top - pad || a.top > b.bottom + pad);
+  }
+  function callbarBox() {
+    var bar = document.querySelector('.callbar');
+    if (!bar) return null;
+    var s = window.getComputedStyle(bar);
+    if (s.display === 'none' || s.visibility === 'hidden' || s.visibility === 'collapse') return null;
+    var r = bar.getBoundingClientRect();
+    if (r.height < 2 || r.width < 2) return null;
+    return r;
+  }
+  function place() {
+    var barBox = callbarBox();
+    var mobileTuck = window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
+    var gap = mobileTuck ? 6 : 12;
+    var bottom = barBox ? Math.ceil(barBox.height) + gap : (mobileTuck ? 10 : 16);
+    root.style.left = mobileTuck ? '10px' : '16px';
+    root.style.bottom = bottom + 'px';
+  }
+  function drawLeads() {
+    var svg = root.querySelector('.tfa-drive-leads');
+    var canvas = root.querySelector('.tfa-drive-canvas');
+    if (!svg || !canvas || panel.hidden) return;
+    var box = canvas.getBoundingClientRect();
+    if (box.width < 2 || box.height < 2) return;
+    svg.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
+    svg.setAttribute('width', String(box.width));
+    svg.setAttribute('height', String(box.height));
+    var spots = root.querySelectorAll('.tfa-spot');
+    var parts = [
+      '<defs><marker id="tfa-lead-arrow" viewBox="0 0 8 8" refX="7.2" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto" markerUnits="strokeWidth">',
+      '<path d="M0.4 0.6 L7.4 4 L0.4 7.4 Z" fill="#f5a623" fill-opacity="0.85"></path>',
+      '</marker></defs>'
+    ];
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    for (var i = 0; i < spots.length; i++) {
+      var spot = spots[i];
+      var label = spot.querySelector('.tfa-spot-label');
+      var dot = spot.querySelector('.tfa-dot');
+      if (!label || !dot) continue;
+      var lr = label.getBoundingClientRect();
+      var dr = dot.getBoundingClientRect();
+      var below = spot.classList.contains('tfa-spot-below');
+      var dotCx = (dr.left + dr.right) / 2 - box.left;
+      var dotCy = (dr.top + dr.bottom) / 2 - box.top;
+      var labelLeft = lr.left - box.left;
+      var labelRight = lr.right - box.left;
+      var startX = clamp(dotCx, labelLeft + 8, labelRight - 8);
+      var startY = (below ? lr.top : lr.bottom) - box.top;
+      var dx = startX - dotCx;
+      var dy = startY - dotCy;
+      var len = Math.sqrt(dx * dx + dy * dy) || 1;
+      var radius = 9;
+      var endX = dotCx + (dx / len) * radius;
+      var endY = dotCy + (dy / len) * radius;
+      parts.push(
+        '<line x1="' + startX.toFixed(1) + '" y1="' + startY.toFixed(1) +
+        '" x2="' + endX.toFixed(1) + '" y2="' + endY.toFixed(1) +
+        '" stroke="#f5a623" stroke-width="1.5" stroke-opacity="0.85" stroke-linecap="round" marker-end="url(#tfa-lead-arrow)"></line>'
+      );
+    }
+    svg.innerHTML = parts.join('');
+  }
+  function fitPanel() {
+    panel.style.width = '';
+    panel.style.maxWidth = '';
+    var launchBox = launch.getBoundingClientRect();
+    var nav = document.querySelector('.nav');
+    var floor = nav ? nav.getBoundingClientRect().bottom + 8 : 8;
+    if (!readout.hidden) floor = 8;
+    var room = Math.floor(launchBox.top - 12 - floor);
+    panel.style.maxHeight = Math.max(180, room) + 'px';
+    var pr = panel.getBoundingClientRect();
+    var qq = shown(document.querySelector('.tfa-qq-launch'));
+    var wrench = shown(document.querySelector('.tfa-10mm-btn'));
+    var side = [qq, wrench];
+    for (var i = 0; i < side.length; i++) {
+      var o = side[i];
+      if (!o || !hits(pr, o, 6)) continue;
+      if (o.left <= pr.left + 140) continue;
+      var w = Math.floor(o.left - 8 - pr.left);
+      if (w >= 260) {
+        panel.style.width = w + 'px';
+        panel.style.maxWidth = w + 'px';
+        pr = panel.getBoundingClientRect();
+      }
+    }
+    drawLeads();
+  }
+  function setAdvice(kind) {
+    if (!actions) return;
+    actions.classList.toggle('is-tow', kind === 'tow');
+    actions.classList.toggle('is-visit', kind === 'visit');
+  }
+  function showSymptom(id) {
+    var results = root.querySelectorAll('.tfa-drive-result');
+    var spots = root.querySelectorAll('.tfa-spot');
+    for (var i = 0; i < results.length; i++) results[i].hidden = true;
+    for (var s = 0; s < spots.length; s++) {
+      spots[s].classList.remove('is-on');
+      spots[s].setAttribute('aria-pressed', 'false');
+    }
+    panel.classList.toggle('is-result', !!id);
+    if (!id) {
+      readout.hidden = true;
+      setAdvice('');
+      activeHotspot = '';
+      activeHotspotLabel = '';
+      panel.scrollTop = 0;
+      if (live) live.textContent = '';
+      drawLeads();
+      return;
+    }
+    readout.hidden = false;
+    var result = document.getElementById('tfa-drive-' + id);
+    var spot = root.querySelector('.tfa-spot[data-sym="' + id + '"]');
+    if (spot) {
+      spot.classList.add('is-on');
+      spot.setAttribute('aria-pressed', 'true');
+      setAdvice(spot.getAttribute('data-advice') || 'visit');
+      activeHotspot = id;
+      activeHotspotLabel = spot.getAttribute('aria-label') || '';
+    }
+    if (!result) return;
+    result.hidden = false;
+    if (live) live.textContent = result.innerText.replace(/\s+/g, ' ').trim();
+    var copy = root.querySelector('.tfa-drive-copy');
+    if (copy) copy.scrollTop = 0;
+    panel.scrollTop = 0;
+    fitPanel();
+    drawLeads();
+    result.focus({ preventScroll: true });
+  }
+  function setOpen(on) {
+    panel.hidden = !on;
+    if (dim) dim.hidden = !on;
+    launch.setAttribute('aria-expanded', on ? 'true' : 'false');
+    root.classList.toggle('is-open', !!on);
+    if (on) {
+      hideLaunchTip();
+      trackEvent('safe_to_drive_open');
+      place();
+      fitPanel();
+      drawLeads();
+      panel.focus();
+    } else {
+      showSymptom('');
+      panel.style.width = '';
+      panel.style.maxWidth = '';
+      panel.style.maxHeight = '';
+      launch.focus();
+    }
+  }
+  function focusable() {
+    var nodes = panel.querySelectorAll('button, a[href]');
+    var list = [];
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].disabled || nodes[i].closest('[hidden]')) continue;
+      var r = nodes[i].getBoundingClientRect();
+      if (r.width < 1 && r.height < 1) continue;
+      list.push(nodes[i]);
+    }
+    return list;
+  }
+  launch.addEventListener('click', function () { setOpen(panel.hidden); });
+  if (dim) dim.addEventListener('click', function () { setOpen(false); });
+  root.querySelector('.tfa-drive-x').addEventListener('click', function () { setOpen(false); });
+  var parts = root.querySelectorAll('[data-sym]');
+  for (var p = 0; p < parts.length; p++) {
+    parts[p].addEventListener('click', function (e) {
+      var id = e.currentTarget.getAttribute('data-sym');
+      showSymptom(id);
+      trackEvent('safe_to_drive_hotspot', {
+        hotspot_id: id,
+        hotspot_label: e.currentTarget.getAttribute('aria-label') || ''
+      });
+      fitPanel();
+    });
+  }
+  var decoder = root.querySelector('.tfa-drive-decoder');
+  if (decoder) {
+    decoder.addEventListener('click', function () {
+      trackEvent('safe_to_drive_decoder_click');
+    });
+  }
+  var bookBtn = root.querySelector('.tfa-drive-book');
+  if (bookBtn) {
+    bookBtn.addEventListener('click', function () {
+      var payload = { source: 'safe_to_drive' };
+      if (activeHotspot) payload.hotspot_id = activeHotspot;
+      trackEvent('tool_schedule_click', payload);
+    });
+  }
+  document.addEventListener('pointerdown', function (e) {
+    if (panel.hidden) return;
+    if (!e.target || root.contains(e.target)) return;
+    setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (panel.hidden) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      setOpen(false);
+      return;
+    }
+    if (e.key !== 'Tab') return;
+    var list = focusable();
+    if (!list.length) return;
+    var first = list[0];
+    var last = list[list.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(function () {
+      scheduled = false;
+      place();
+      if (!panel.hidden) {
+        fitPanel();
+        drawLeads();
+      }
+    });
+  }
+  function schedulePanel() {
+    if (panel.hidden) return;
+    requestAnimationFrame(function () {
+      if (panel.hidden) return;
+      fitPanel();
+      drawLeads();
+    });
+  }
+  function boot() {
+    place();
+    scheduleLaunchTip();
+    window.addEventListener('resize', schedule);
+    window.addEventListener('scroll', schedulePanel, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
+      place();
+      if (!panel.hidden) drawLeads();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+  });
+
+  /* tekmetric booking stub */
+(function(){var SHOP='3cb3215a-6490-4fc7-a79a-b58e09e67d48',started=false,tries=0,waiting=null;
+function ready(){return !!document.getElementById('tekmetricBookingModal')&&typeof window.onShowBooking==='function'&&!window.onShowBooking.__tfaStub;}
+function loadTek(){if(started)return;started=true;window.tekmetricBooking={shopId:SHOP,orgId:undefined};var s=document.createElement('script');s.src='https://booking.tekmetric.com/iframe/modal.js?time='+Date.now();s.async=true;s.onerror=function(){started=false;if(waiting){clearTimeout(waiting.timer);var w=waiting;waiting=null;location.href='tel:+17198773191';}};document.body.appendChild(s);}
+function stub(shopId,orgId){loadTek();if(waiting)return;var w={timer:0};waiting=w;w.timer=setTimeout(function tick(){if(waiting!==w)return;if(ready()){waiting=null;window.onShowBooking(shopId,orgId);return;}tries++;if(tries>150){waiting=null;location.href='tel:+17198773191';return;}w.timer=setTimeout(tick,100);},0);}
+stub.__tfaStub=true;window.onShowBooking=stub;
+function later(){setTimeout(loadTek,3000);}
+if(document.readyState==='complete'){later();}else{window.addEventListener('load',later);}
+['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
+if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
+})();
+
+})();

@@ -22,6 +22,7 @@ hide_safe_drive: true
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="css/site.css?v=79">
+<link rel="stylesheet" href="css/site-shared.css?v=1">
 <link rel="stylesheet" href="css/jump-start.css?v=6">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"First-Car Checklist","description":"TrueFix Auto's first-car checks: under-hood fluids, dash lights, papers, spare or tire repair kit, maintenance, and when to pull over.","url":"https://truefixauto.co/first-car-checklist.html","step":[{"@type":"HowToStep","position":1,"name":"Learn the under-hood fluid map","text":"Open the hood and match each fluid to its cap or dipstick."},{"@type":"HowToStep","position":2,"name":"Know the dash warning light colors","text":"Red means stop safely. Amber means get the car checked soon."},{"@type":"HowToStep","position":3,"name":"Check glovebox and trunk essentials","text":"Keep registration, insurance, and the trunk tools that belong with this car."},{"@type":"HowToStep","position":4,"name":"Check for a spare or a tire repair kit","text":"See whether the car has a spare or an inflator and sealant kit. If it has a kit, read the sealant expiration date and confirm the 12V air compressor is in the trunk."},{"@type":"HowToStep","position":5,"name":"Know the simple maintenance intervals","text":"Use What's Due or the owner's manual to see what service is coming up."},{"@type":"HowToStep","position":6,"name":"Pull over and call a shop when needed","text":"If the car feels unsafe, pull over when you can do it safely and call TrueFix."}],"publisher":{"@type":"AutoRepair","@id":"https://truefixauto.co/#business","name":"TrueFix Auto","url":"https://truefixauto.co","telephone":"(719) 877-3191","address":{"@type":"PostalAddress","streetAddress":"3826 E Pikes Peak Ave","addressLocality":"Colorado Springs","addressRegion":"CO","postalCode":"80909","addressCountry":"US"}}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"TrueFix Toolbox","item":"https://truefixauto.co/toolbox.html"},{"@type":"ListItem","position":3,"name":"First-Car Checklist","item":"https://truefixauto.co/first-car-checklist.html"}]}</script>
@@ -94,16 +95,6 @@ hide_safe_drive: true
 </main>
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
-<script>(function(){var SHOP='3cb3215a-6490-4fc7-a79a-b58e09e67d48',started=false,tries=0,waiting=null;
-function ready(){return !!document.getElementById('tekmetricBookingModal')&&typeof window.onShowBooking==='function'&&!window.onShowBooking.__tfaStub;}
-function loadTek(){if(started)return;started=true;window.tekmetricBooking={shopId:SHOP,orgId:undefined};var s=document.createElement('script');s.src='https://booking.tekmetric.com/iframe/modal.js?time='+Date.now();s.async=true;s.onerror=function(){started=false;if(waiting){clearTimeout(waiting.timer);var w=waiting;waiting=null;location.href='tel:+17198773191';}};document.body.appendChild(s);}
-function stub(shopId,orgId){loadTek();if(waiting)return;var w={timer:0};waiting=w;w.timer=setTimeout(function tick(){if(waiting!==w)return;if(ready()){waiting=null;window.onShowBooking(shopId,orgId);return;}tries++;if(tries>150){waiting=null;location.href='tel:+17198773191';return;}w.timer=setTimeout(tick,100);},0);}
-stub.__tfaStub=true;window.onShowBooking=stub;
-function later(){setTimeout(loadTek,3000);}
-if(document.readyState==='complete'){later();}else{window.addEventListener('load',later);}
-['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
-if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
-})();</script>
 <script>window.TFAGuide={id:'first-car-checklist.html',title:'First-Car Checklist',url:'https://truefixauto.co/first-car-checklist.html',steps:[
     { title: 'Step 1: Learn the under-hood fluid map', copy: 'Open the hood and match each fluid to its cap or dipstick.' },
     { title: 'Step 2: Know the dash warning light colors', copy: 'Red means stop safely. Amber means get the car checked soon.' },

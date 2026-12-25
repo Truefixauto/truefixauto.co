@@ -22,6 +22,7 @@ hide_safe_drive: true
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="css/site.css?v=79">
+<link rel="stylesheet" href="css/site-shared.css?v=1">
 <link rel="stylesheet" href="css/jump-start.css?v=6">
 <link rel="stylesheet" href="css/oil-change-calculator.css?v=4">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Checking Engine Oil","description":"TrueFix Auto's dipstick guide: park level, wipe the stick, read ADD and FULL, and check oil color before you top it off.","url":"https://truefixauto.co/checking-engine-oil.html","step":[{"@type":"HowToStep","position":1,"name":"Park level and shut the engine off","text":"Park on level ground, set the parking brake, and shut the engine off."},{"@type":"HowToStep","position":2,"name":"Pull the dipstick","text":"Open the hood, find the dipstick, and pull it out."},{"@type":"HowToStep","position":3,"name":"Wipe the stick clean","text":"Wipe the dipstick clean with a rag."},{"@type":"HowToStep","position":4,"name":"Push the stick all the way in","text":"Seat the dipstick fully before you read it."},{"@type":"HowToStep","position":5,"name":"Read the ADD and FULL marks","text":"Pull the stick again and read the film between ADD and FULL."},{"@type":"HowToStep","position":6,"name":"Check the oil color","text":"Healthy oil looks amber. Milky, foamy, or glittery oil is a stop-and-check."},{"@type":"HowToStep","position":7,"name":"Top off or schedule service","text":"If the stick is low, add a little of the grade printed on the fill cap."}],"publisher":{"@type":"AutoRepair","@id":"https://truefixauto.co/#business","name":"TrueFix Auto","url":"https://truefixauto.co","telephone":"(719) 877-3191","address":{"@type":"PostalAddress","streetAddress":"3826 E Pikes Peak Ave","addressLocality":"Colorado Springs","addressRegion":"CO","postalCode":"80909","addressCountry":"US"}}}</script>
@@ -94,16 +95,6 @@ hide_safe_drive: true
 </main>
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
-<script>(function(){var SHOP='3cb3215a-6490-4fc7-a79a-b58e09e67d48',started=false,tries=0,waiting=null;
-function ready(){return !!document.getElementById('tekmetricBookingModal')&&typeof window.onShowBooking==='function'&&!window.onShowBooking.__tfaStub;}
-function loadTek(){if(started)return;started=true;window.tekmetricBooking={shopId:SHOP,orgId:undefined};var s=document.createElement('script');s.src='https://booking.tekmetric.com/iframe/modal.js?time='+Date.now();s.async=true;s.onerror=function(){started=false;if(waiting){clearTimeout(waiting.timer);var w=waiting;waiting=null;location.href='tel:+17198773191';}};document.body.appendChild(s);}
-function stub(shopId,orgId){loadTek();if(waiting)return;var w={timer:0};waiting=w;w.timer=setTimeout(function tick(){if(waiting!==w)return;if(ready()){waiting=null;window.onShowBooking(shopId,orgId);return;}tries++;if(tries>150){waiting=null;location.href='tel:+17198773191';return;}w.timer=setTimeout(tick,100);},0);}
-stub.__tfaStub=true;window.onShowBooking=stub;
-function later(){setTimeout(loadTek,3000);}
-if(document.readyState==='complete'){later();}else{window.addEventListener('load',later);}
-['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
-if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
-})();</script>
 <script>window.TFAGuide={id:'checking-engine-oil.html',title:'Checking Engine Oil',url:'https://truefixauto.co/checking-engine-oil.html',steps:[
     { title: 'Step 1: Park level and shut the engine off', copy: 'Park on level ground, set the parking brake, and shut the engine off.' },
     { title: 'Step 2: Pull the dipstick', copy: 'Open the hood, find the dipstick, and pull it out.' },
