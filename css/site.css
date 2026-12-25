@@ -2656,8 +2656,16 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 #contact .visit-bay-door {
   transform: translate3d(0, -154px, 0);
   animation: visit-bay-roll 9.5s cubic-bezier(.22, .61, .36, 1) infinite;
+  animation-play-state: paused;
 }
-#contact .visit-bay-hex { animation: tfa-hex-glow 2.8s ease-in-out infinite; }
+#contact .visit-bay-hex {
+  animation: tfa-hex-glow 2.8s ease-in-out infinite;
+  animation-play-state: paused;
+}
+#contact .visit-bay:not(.is-paused):not(.tfa-offscreen) .visit-bay-door,
+#contact .visit-bay:not(.is-paused):not(.tfa-offscreen) .visit-bay-hex {
+  animation-play-state: running;
+}
 #contact .visit-bay.is-paused .visit-bay-door,
 #contact .visit-bay.is-paused .visit-bay-hex,
 #contact .visit-bay.tfa-offscreen .visit-bay-door,
@@ -2679,9 +2687,9 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 #contact .visit-shop > .btns { grid-area: btns; }
 #contact .visit-shop > .visit-map { grid-area: map; }
 @keyframes visit-bay-roll {
-  0%, 8.4210526316% { transform: translate3d(0, -154px, 0); }
-  44.4210526316%, 66.3157894737% { transform: translate3d(0, 0, 0); }
-  86.5263157895%, 100% { transform: translate3d(0, -154px, 0); }
+  0%, 21.8947368421% { transform: translate3d(0, -154px, 0); }
+  57.8947368421%, 79.7894736842% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(0, -154px, 0); }
 }
 @media (min-width: 701px) {
   #contact .visit-shop {
