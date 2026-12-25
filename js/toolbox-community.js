@@ -333,8 +333,13 @@
 
   slots.forEach(function (slot) {
     slot.addEventListener("click", function () {
+      var id = slot.getAttribute("data-resource");
+      if (id === "jump") {
+        window.location.href = "jump-start-a-car.html";
+        return;
+      }
       if (!drawer.classList.contains("is-open")) setOpen(true);
-      showCard(slot.getAttribute("data-resource"));
+      showCard(id);
     });
   });
 
