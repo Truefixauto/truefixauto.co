@@ -41,8 +41,8 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/hero/shop-bays.webp" type="image/webp" fetchpriority="high">
-<link rel="preload" href="css/site.css?v=88" as="style">
-<link rel="stylesheet" href="css/site.css?v=88">
+<link rel="preload" href="css/site.css?v=89" as="style">
+<link rel="stylesheet" href="css/site.css?v=89">
 <link rel="stylesheet" href="css/site-shared.css?v=8">
 <link rel="stylesheet" href="css/toolbox.css?v=24">
 <link rel="stylesheet" href="css/dvi-scan.css?v=2">
@@ -1122,12 +1122,98 @@ layout: null
 </section>
 <section class="band white" id="contact">
   <div class="wrap">
-    <div>
+    <div class="visit-shop">
       <span class="eyebrow">Visit</span>
       <h2>Colorado Springs shop</h2>
-      <p>{{ site.data.business.street }}<br>{{ site.data.business.city_line }}</p>
-      <p><a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a></p>
-      <p><a href="mailto:service@truefixauto.co">service@truefixauto.co</a></p>
+      <div class="visit-shop-copy">
+        <p>{{ site.data.business.street }}<br>{{ site.data.business.city_line }}</p>
+        <p><a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a></p>
+        <p><a href="mailto:service@truefixauto.co">service@truefixauto.co</a></p>
+      </div>
+      <div class="visit-bay" aria-hidden="true">
+        <svg viewBox="0 0 320 228" focusable="false">
+          <rect x="10" y="206" width="300" height="12" rx="2" fill="#1a1a1a"/>
+          <rect x="24" y="34" width="272" height="176" rx="5" fill="#111111"/>
+          <rect x="34" y="44" width="252" height="166" rx="2" fill="#3F7A32"/>
+          <clipPath id="visit-bay-opening"><rect x="46" y="56" width="228" height="154"/></clipPath>
+          <g clip-path="url(#visit-bay-opening)">
+            <g class="visit-bay-scene">
+              <rect x="46" y="56" width="228" height="154" fill="#1a2218"/>
+              <rect x="46" y="56" width="228" height="28" fill="#121812"/>
+              <rect x="46" y="176" width="228" height="34" fill="#2b3428"/>
+              <rect x="46" y="176" width="228" height="3" fill="#3F7A32"/>
+              <rect x="62" y="196" width="196" height="3" rx="1" fill="#d4b44a"/>
+              <rect x="70" y="204" width="18" height="4" rx="1" fill="#1a1a1a"/>
+              <rect x="232" y="204" width="18" height="4" rx="1" fill="#1a1a1a"/>
+              <g class="visit-bay-hex">
+                <circle cx="98" cy="70" r="16" fill="#f4ffe8" fill-opacity=".18"/>
+                <circle cx="222" cy="70" r="16" fill="#f4ffe8" fill-opacity=".18"/>
+                <polygon points="90,64 96,67.5 96,74.5 90,78 84,74.5 84,67.5" fill="#f7ffe9" stroke="#d7f0c8" stroke-width="1.1"/>
+                <polygon points="102,64 108,67.5 108,74.5 102,78 96,74.5 96,67.5" fill="#eefadf" stroke="#d7f0c8" stroke-width="1.1"/>
+                <polygon points="96,73.5 102,77 102,84 96,87.5 90,84 90,77" fill="#fbfff4" stroke="#d7f0c8" stroke-width="1.1"/>
+                <polygon points="214,64 220,67.5 220,74.5 214,78 208,74.5 208,67.5" fill="#f7ffe9" stroke="#d7f0c8" stroke-width="1.1"/>
+                <polygon points="226,64 232,67.5 232,74.5 226,78 220,74.5 220,67.5" fill="#eefadf" stroke="#d7f0c8" stroke-width="1.1"/>
+                <polygon points="220,73.5 226,77 226,84 220,87.5 214,84 214,77" fill="#fbfff4" stroke="#d7f0c8" stroke-width="1.1"/>
+              </g>
+              <rect x="78" y="78" width="8" height="108" rx="1.5" fill="#2f2f2f"/>
+              <rect x="234" y="78" width="8" height="108" rx="1.5" fill="#2f2f2f"/>
+              <rect x="76" y="76" width="12" height="8" rx="1" fill="#3a3a3a"/>
+              <rect x="232" y="76" width="12" height="8" rx="1" fill="#3a3a3a"/>
+              <rect x="78" y="80" width="164" height="6" rx="1" fill="#4a4a4a"/>
+              <rect x="86" y="132" width="30" height="5" rx="1" fill="#5a5a5a"/>
+              <rect x="204" y="132" width="30" height="5" rx="1" fill="#5a5a5a"/>
+              <rect x="112" y="130" width="11" height="8" rx="1.5" fill="#c9a227"/>
+              <rect x="198" y="130" width="11" height="8" rx="1.5" fill="#c9a227"/>
+              <rect x="84" y="136" width="6" height="16" fill="#3d3d3d"/>
+              <rect x="230" y="136" width="6" height="16" fill="#3d3d3d"/>
+              <path d="M114 126h20l7-15h46l12 15h17c3 0 5 2 5 5v8c0 3-2 5-5 5H114c-3 0-5-2-5-5v-8c0-3 2-5 5-5z" fill="#e8edf1"/>
+              <path d="M136 112h20v13h-24z" fill="#6f8796"/>
+              <path d="M158 112h24l8 13h-32z" fill="#7f96a6"/>
+              <path d="M134 111h54" stroke="#cfd6dc" stroke-width="1.4"/>
+              <rect x="198" y="128" width="8" height="5" rx="1" fill="#f3e3a0"/>
+              <rect x="206" y="134" width="5" height="7" rx="1" fill="#2c343a"/>
+              <rect x="114" y="136" width="8" height="4" rx="1" fill="#c45b4a"/>
+              <path d="M118 142h86" stroke="#8b969e" stroke-width="1.5"/>
+              <path d="M124 145h16" stroke="#6d777e" stroke-width="2.2" stroke-linecap="round"/>
+              <rect x="148" y="144" width="26" height="4" rx="1.5" fill="#6d777e"/>
+              <circle cx="184" cy="146" r="3.1" fill="#5c666d"/>
+              <path d="M112 145h-6" stroke="#9aa3ab" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="128" cy="154" r="10.5" fill="#1b1b1b"/>
+              <circle cx="128" cy="154" r="6" fill="#4a4f54"/>
+              <circle cx="128" cy="154" r="2.3" fill="#cfd5da"/>
+              <circle cx="192" cy="154" r="10.5" fill="#1b1b1b"/>
+              <circle cx="192" cy="154" r="6" fill="#4a4f54"/>
+              <circle cx="192" cy="154" r="2.3" fill="#cfd5da"/>
+              <rect x="248" y="148" width="22" height="30" rx="2" fill="#3F7A32"/>
+              <rect x="250" y="151" width="18" height="5" rx="1" fill="#2F5D26"/>
+              <rect x="250" y="158" width="18" height="5" rx="1" fill="#2F5D26"/>
+              <rect x="250" y="165" width="18" height="5" rx="1" fill="#2F5D26"/>
+              <rect x="256" y="172" width="6" height="3" rx="1" fill="#d9dee3"/>
+              <circle cx="252" cy="180" r="2.2" fill="#1a1a1a"/>
+              <circle cx="266" cy="180" r="2.2" fill="#1a1a1a"/>
+              <rect x="52" y="168" width="16" height="10" rx="2" fill="#4b5560"/>
+              <rect x="55" y="164" width="10" height="5" rx="1" fill="#6b7280"/>
+              <path d="M60 164v-6" stroke="#9aa3ab" stroke-width="1.6"/>
+              <path d="M68 188l6-10 6 10z" fill="#c9a227"/>
+              <rect x="72" y="188" width="4" height="6" fill="#8a7018"/>
+            </g>
+            <g class="visit-bay-door">
+              <rect x="46" y="56" width="228" height="154" fill="#d9dee3"/>
+              <rect x="46" y="56" width="228" height="18" fill="#c5ccd3"/>
+              <rect x="46" y="78" width="228" height="18" fill="#e7ebef"/>
+              <rect x="46" y="100" width="228" height="18" fill="#c5ccd3"/>
+              <rect x="46" y="122" width="228" height="18" fill="#e7ebef"/>
+              <rect x="46" y="144" width="228" height="18" fill="#c5ccd3"/>
+              <rect x="46" y="166" width="228" height="18" fill="#e7ebef"/>
+              <rect x="46" y="188" width="228" height="22" fill="#b7c0c8"/>
+              <rect x="148" y="192" width="24" height="8" rx="2" fill="#3F7A32"/>
+            </g>
+          </g>
+          <rect x="108" y="8" width="104" height="30" rx="3" fill="#111111"/>
+          <rect x="112" y="12" width="96" height="22" rx="2" fill="#3F7A32"/>
+          <text x="160" y="28" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="14" font-weight="700" letter-spacing="1.4" fill="#ffffff">BAY 719</text>
+        </svg>
+      </div>
       <p data-hours>{{ site.data.business.hours }}</p>
       <p class="tfa-holiday-hours-inline">Holiday hours: Closed Thursday, Dec. 24 and Friday, Dec. 25. Open Saturday, Dec. 26 (9 AM–5 PM), Thursday, Dec. 31, and Friday, Jan. 1.</p>
       <div class="btns" style="margin-top:22px">
@@ -1397,6 +1483,46 @@ layout: null
     }, { rootMargin: "100px", threshold: 0 });
     observer.observe(section);
   }
+})();
+</script>
+<script>
+(function () {
+  var bay = document.querySelector("#contact .visit-bay");
+  if (!bay) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+  function setPaused(paused) {
+    bay.classList.toggle("is-paused", !!paused);
+  }
+  function sync() {
+    if (reduce && reduce.matches) {
+      setPaused(true);
+      return;
+    }
+    if (document.visibilityState === "hidden") {
+      setPaused(true);
+      return;
+    }
+    var rect = bay.getBoundingClientRect();
+    setPaused(!(rect.bottom > 0 && rect.top < window.innerHeight));
+  }
+  if (reduce && reduce.addEventListener) reduce.addEventListener("change", sync);
+  document.addEventListener("visibilitychange", sync);
+  if (!("IntersectionObserver" in window)) {
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    return;
+  }
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (reduce && reduce.matches) {
+        setPaused(true);
+        return;
+      }
+      setPaused(document.visibilityState === "hidden" || !entry.isIntersecting);
+    });
+  }, { rootMargin: "100px", threshold: 0 });
+  observer.observe(bay);
 })();
 </script>
 {% include quick-chat.html %}

@@ -840,7 +840,7 @@
   /* pause off-screen CSS animations sitewide */
 (function(){
   var STYLE_ID = "tfa-offscreen-anim-style";
-  var SELECTOR = "#tfa-holiday, #glovebox, #dvi, .dvi-scan-stage, .dvi-home-scan, .hero-toolbox-dot, .tfa-cfc, #how";
+  var SELECTOR = "#tfa-holiday, #glovebox, #dvi, .dvi-scan-stage, .dvi-home-scan, .hero-toolbox-dot, .tfa-cfc, #how, #contact .visit-bay";
   function ensureStyle(){
     if (document.getElementById(STYLE_ID)) return;
     var style = document.createElement("style");

@@ -2619,6 +2619,96 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
   #tfa-404 .tfa-bay { width: min(100%, 300px); margin-bottom: 10px; }
 }
 
+#contact .visit-shop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "eyebrow eyebrow"
+    "title title"
+    "copy bay"
+    "hours hours"
+    "holiday holiday"
+    "btns btns"
+    "map map";
+  column-gap: 14px;
+  align-items: center;
+}
+#contact .visit-shop > .eyebrow { grid-area: eyebrow; }
+#contact .visit-shop > h2 {
+  grid-area: title;
+  margin: 0 0 18px;
+  max-width: 100%;
+}
+#contact .visit-shop-copy {
+  grid-area: copy;
+  min-width: 0;
+  padding-right: 4px;
+}
+#contact .visit-shop-copy p { margin: 0 0 10px; }
+#contact .visit-shop-copy p:last-child { margin-bottom: 0; }
+#contact .visit-shop-copy a { overflow-wrap: normal; word-break: normal; }
+#contact .visit-bay {
+  grid-area: bay;
+  width: 118px;
+  justify-self: end;
+  align-self: center;
+  pointer-events: none;
+}
+#contact .visit-bay svg { display: block; width: 100%; height: auto; }
+#contact .visit-bay-door {
+  transform: translate3d(0, -154px, 0);
+  animation: visit-bay-roll 8s cubic-bezier(.22, .61, .36, 1) infinite;
+}
+#contact .visit-bay-hex { animation: tfa-hex-glow 2.8s ease-in-out infinite; }
+#contact .visit-bay.is-paused .visit-bay-door,
+#contact .visit-bay.is-paused .visit-bay-hex,
+#contact .visit-bay.tfa-offscreen .visit-bay-door,
+#contact .visit-bay.tfa-offscreen .visit-bay-hex {
+  animation-play-state: paused;
+}
+#contact .visit-shop > [data-hours] { grid-area: hours; margin: 16px 0 0; }
+#contact .visit-shop > .tfa-holiday-hours-inline { grid-area: holiday; }
+#contact .visit-shop > .btns { grid-area: btns; }
+#contact .visit-shop > .visit-map { grid-area: map; }
+@keyframes visit-bay-roll {
+  0%, 10% { transform: translate3d(0, -154px, 0); }
+  34%, 60% { transform: translate3d(0, 0, 0); }
+  84%, 100% { transform: translate3d(0, -154px, 0); }
+}
+@media (min-width: 701px) {
+  #contact .visit-shop {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 340px);
+    grid-template-areas:
+      "eyebrow bay"
+      "title bay"
+      "copy bay"
+      "hours bay"
+      "holiday bay"
+      "btns bay"
+      "map map";
+    column-gap: 40px;
+    row-gap: 0;
+    align-items: start;
+  }
+  #contact .visit-shop > h2 { margin-bottom: 22px; }
+  #contact .visit-bay {
+    width: min(100%, 340px);
+    justify-self: end;
+    align-self: center;
+    margin-top: 8px;
+  }
+  #contact .visit-shop-copy p { margin: 0 0 8px; }
+  #contact .visit-shop > [data-hours] { margin-top: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #contact .visit-bay-door,
+  #contact .visit-bay-hex {
+    animation: none;
+  }
+  #contact .visit-bay-door { transform: translate3d(0, -154px, 0); }
+  #contact .visit-bay-hex { opacity: 1; }
+}
+
 @media (min-width: 901px) {
   .nav .wrap { gap: 8px; }
   .nav-lang { min-width: 32px; min-height: 30px; padding: 0 7px; font-size: 12px; }
@@ -2713,6 +2803,12 @@ main h2 {
   .tfa-bay-door { transform: translateY(0); }
   .tfa-bay.is-open .tfa-bay-door { transform: translateY(-154px); }
   .tfa-bay-hex { animation: none; opacity: 1; }
+  #contact .visit-bay-door,
+  #contact .visit-bay-hex {
+    animation: none;
+  }
+  #contact .visit-bay-door { transform: translate3d(0, -154px, 0); }
+  #contact .visit-bay-hex { opacity: 1; }
 }
 
 .footer .tfa-foot-cta,
