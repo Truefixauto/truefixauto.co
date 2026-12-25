@@ -3,12 +3,10 @@
   var toggle = document.getElementById("tb-drawer-toggle");
   if (!drawer || !toggle) return;
 
-  var STORE = "tfa-first-car-checklist";
+  var STORE = "tfa-community-steps";
   var PHONE = "TrueFix Auto — (719) 877-3191";
   var slots = drawer.querySelectorAll(".tb-foam-slot");
   var cards = drawer.querySelectorAll("[data-resource-card]");
-  var checks = drawer.querySelectorAll("[data-check]");
-  var countEl = document.getElementById("tb-check-count");
 
   function setOpen(open) {
     drawer.classList.toggle("is-open", open);
@@ -32,28 +30,68 @@
     });
   }
 
-  function loadChecks() {
-    var saved = {};
-    try { saved = JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch (err) { saved = {}; }
-    checks.forEach(function (box) {
-      box.checked = !!saved[box.getAttribute("data-check")];
-    });
-    updateCount();
+  function readStore() {
+    try { return JSON.parse(sessionStorage.getItem(STORE) || "{}") || {}; } catch (err) { return {}; }
   }
 
-  function saveChecks() {
-    var saved = {};
-    checks.forEach(function (box) {
-      saved[box.getAttribute("data-check")] = !!box.checked;
-    });
-    try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch (err) {}
-    updateCount();
+  function writeStore(saved) {
+    try { sessionStorage.setItem(STORE, JSON.stringify(saved)); } catch (err) {}
   }
 
-  function updateCount() {
+  function boxesFor(id) {
+    var card = document.getElementById("tb-resource-" + id);
+    return card ? card.querySelectorAll("[data-check]") : [];
+  }
+
+  function updateGuide(id) {
+    var card = document.getElementById("tb-resource-" + id);
+    if (!card) return;
+    var boxes = boxesFor(id);
     var n = 0;
-    checks.forEach(function (box) { if (box.checked) n += 1; });
-    if (countEl) countEl.textContent = n + " of 8 checked";
+    boxes.forEach(function (box) { if (box.checked) n += 1; });
+    var total = boxes.length;
+    var countEl = card.querySelector("[data-check-count]");
+    var fill = card.querySelector("[data-progress-fill]");
+    var bar = card.querySelector("[role='progressbar']");
+    var reset = card.querySelector("[data-reset]");
+    if (countEl) countEl.textContent = n + " of " + total + " steps done";
+    if (fill) fill.style.width = (total ? Math.round((n / total) * 100) : 0) + "%";
+    if (bar) {
+      bar.setAttribute("aria-valuemax", String(total));
+      bar.setAttribute("aria-valuenow", String(n));
+    }
+    if (reset) reset.hidden = n < 1;
+  }
+
+  function loadChecks() {
+    var saved = readStore();
+    cards.forEach(function (card) {
+      var id = card.getAttribute("data-resource-card");
+      var guide = saved[id] || {};
+      boxesFor(id).forEach(function (box) {
+        box.checked = !!guide[box.getAttribute("data-check")];
+      });
+      updateGuide(id);
+    });
+  }
+
+  function saveGuide(id) {
+    var saved = readStore();
+    var guide = {};
+    boxesFor(id).forEach(function (box) {
+      guide[box.getAttribute("data-check")] = !!box.checked;
+    });
+    saved[id] = guide;
+    writeStore(saved);
+    updateGuide(id);
+  }
+
+  function resetGuide(id) {
+    boxesFor(id).forEach(function (box) { box.checked = false; });
+    var saved = readStore();
+    delete saved[id];
+    writeStore(saved);
+    updateGuide(id);
   }
 
   function textOf(el) {
@@ -66,18 +104,12 @@
     var lines = [textOf(card.querySelector("h3"))];
     var lead = textOf(card.querySelector(".tb-resource-lead"));
     if (lead) lines.push(lead);
-    if (id === "checklist") {
-      lines.push(textOf(countEl));
-      card.querySelectorAll(".tb-check-list li").forEach(function (item, i) {
-        var box = item.querySelector("input");
-        var label = textOf(item.querySelector("span"));
-        lines.push((box && box.checked ? "[x] " : "[ ] ") + (i + 1) + ". " + label);
-      });
-    } else {
-      card.querySelectorAll(".tb-steps li").forEach(function (step, i) {
-        lines.push((i + 1) + ". " + textOf(step));
-      });
-    }
+    lines.push(textOf(card.querySelector("[data-check-count]")));
+    card.querySelectorAll(".tb-check-list li").forEach(function (item, i) {
+      var box = item.querySelector("input");
+      var label = textOf(item.querySelector(".tb-step-text"));
+      lines.push((box && box.checked ? "[x] " : "[ ] ") + (i + 1) + ". " + label);
+    });
     var note = textOf(card.querySelector(".tb-resource-note"));
     if (note) lines.push(note);
     lines.push("https://truefixauto.co/toolbox.html");
@@ -141,11 +173,19 @@
     });
   });
 
-  checks.forEach(function (box) {
-    box.addEventListener("change", saveChecks);
+  drawer.addEventListener("change", function (event) {
+    var box = event.target;
+    if (!box || !box.matches || !box.matches("[data-check]")) return;
+    saveGuide(box.getAttribute("data-guide"));
   });
 
   drawer.addEventListener("click", function (event) {
+    var resetBtn = event.target.closest("[data-reset]");
+    if (resetBtn) {
+      event.preventDefault();
+      resetGuide(resetBtn.getAttribute("data-reset"));
+      return;
+    }
     var copyBtn = event.target.closest("[data-copy-card]");
     if (copyBtn) {
       event.preventDefault();
