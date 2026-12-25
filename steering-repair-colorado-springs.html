@@ -36,7 +36,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/img/hero/steering-repair.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="/img/shop-exterior.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=81">
 <link rel="stylesheet" href="css/site-shared.css?v=3">
 <link rel="stylesheet" href="css/toolbox-embed.css?v=3">
@@ -45,13 +45,16 @@ layout: null
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://truefixauto.co/services.html"},{"@type":"ListItem","position":3,"name":"Steering Repair","item":"https://truefixauto.co/steering-repair-colorado-springs.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"The wheel shakes. Is that the rack?","acceptedAnswer":{"@type":"Answer","text":"We check the tires, the tie rods, and the rack. A shake is often a tire or a joint, not the whole rack."}},{"@type":"Question","name":"Do you align after steering work?","acceptedAnswer":{"@type":"Answer","text":"TrueFix Auto aligns after a repair that changes toe. The alignment is {{ site.data.business.price_99_99 }}."}},{"@type":"Question","name":"What is the warranty?","acceptedAnswer":{"@type":"Answer","text":"Your warranty starts the day your repair is completed. If something isn't right, call us at {{ site.data.business.phone_display }} and we'll take care of it."}},{"@type":"Question","name":"How do I book?","acceptedAnswer":{"@type":"Answer","text":"Tap Schedule Service, or call {{ site.data.business.phone_display }}."}}]}</script>
 
+<style id="info-sharp">
+.make-intro .make-photo.info-rack img { max-width: 100%; height: auto; object-fit: contain; }
+</style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 {% if site.holiday_bar %}{% include holiday-bar.html %}{% endif %}
 {% include nav.html prefix="" toggle=true current="|Services|" financing="/#financing" %}
 <main id="content">
-<header class="hero short hero-service-photo hero-intro" style="--hero-bg: url('/img/hero/steering-repair.webp')">
+<header class="hero short hero-service-photo hero-intro" style="--hero-bg: url('/img/shop-exterior.webp')">
   <div class="hero-inner">
     <p class="crumbs"><a href="/">Home</a> / <a href="services.html">Services</a> / <span>Steering Repair</span></p>
     <h1>Steering Repair in Colorado Springs</h1>
@@ -71,8 +74,8 @@ layout: null
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 6.4H21l-5.2 3.9 2 6.3L12 16.2 6.2 19.6l2-6.3L3 9.4h6.6z"/></svg>{{ site.data.business.rating }} on Google, {{ site.data.business.review_count }} Reviews</li>
       </ul>
     </div>
-    <figure class="make-photo">
-      <img src="img/services/steering-repair-780.webp" width="1200" height="800" alt="Technician tightening a tie rod end during steering repair" decoding="async">
+    <figure class="make-photo info-rack">
+      <img src="img/services/steering-rack-1x.webp" srcset="img/services/steering-rack-1x.webp 1x, img/services/steering-rack-2x.webp 2x" width="1024" height="736" alt="TrueFix Auto Under the Hood rack and pinion steering diagram with tie rods, rack boots, pinion shaft, and rack housing labeled" style="object-fit: contain;" decoding="async">
     </figure>
   </div>
   <div class="wrap">

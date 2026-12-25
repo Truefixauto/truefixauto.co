@@ -36,7 +36,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/img/hero/coolant.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="/img/shop-exterior.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=81">
 <link rel="stylesheet" href="css/site-shared.css?v=3">
 <link rel="stylesheet" href="css/toolbox-embed.css?v=3">
@@ -51,7 +51,7 @@ layout: null
 {% if site.holiday_bar %}{% include holiday-bar.html %}{% endif %}
 {% include nav.html prefix="" toggle=true current="|Services|" financing="/#financing" %}
 <main id="content">
-<header class="hero short hero-service-photo hero-intro" style="--hero-bg: url('/img/hero/coolant.webp')">
+<header class="hero short hero-service-photo hero-intro" style="--hero-bg: url('/img/shop-exterior.webp')">
   <div class="hero-inner">
     <p class="crumbs"><a href="/">Home</a> / <a href="services.html">Services</a> / <span>Coolant</span></p>
     <h1>Coolant in Colorado Springs</h1>
@@ -73,15 +73,10 @@ layout: null
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>You approve first</li>
       </ul>
     </div>
-    <figure class="make-photo">
-      <img src="img/services/coolant-1x.webp" srcset="img/services/coolant-1x.webp 1x, img/services/coolant-2x.webp 2x" width="960" height="540" alt="Green coolant being poured into a coolant reservoir in an engine bay" decoding="async">
-    </figure>
+    {% include compact-fluid-checker.html fluid="coolant" uid="cfc-coolant-title" %}
 </div>
-    {% include warning-light-pill.html light="temp" %}
-    {% include fluid-checker-card.html fluid="coolant" %}
   </div>
 </section>
-{% include toolbox-callout.html profile="coolant" %}
 <section class="band white">
   <div class="wrap">
     <h2>Signs to watch</h2>
@@ -92,8 +87,10 @@ layout: null
       <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Sweet smell or a puddle under the car</p></div>
       <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Temperature gauge runs high</p></div>
     </div>
+    {% include warning-light-pill.html light="temp" %}
   </div>
 </section>
+{% include toolbox-callout.html profile="coolant" %}
 <section class="band cream">
   <div class="wrap">
     <h2>What TrueFix Auto checks</h2>
@@ -160,7 +157,6 @@ layout: null
 </main>
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
-<script src="js/fluid-checker-card.js?v=2" defer></script>
 <script src="js/site.js?v=31" defer></script>
 </body>
 </html>
