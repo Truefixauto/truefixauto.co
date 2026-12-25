@@ -141,10 +141,14 @@
     var nav = document.querySelector(".nav");
     var holiday = document.getElementById("tfa-holiday") || document.querySelector(".holiday-bar, #holiday-bar");
     var hours = document.getElementById("tfa-holiday-hours");
+    var track = document.querySelector(".tfa-progress");
     var offset = 12;
-    if (nav) offset += nav.getBoundingClientRect().height;
-    if (holiday) offset += holiday.getBoundingClientRect().height;
-    if (hours) offset += hours.getBoundingClientRect().height;
+    if (nav) offset += Math.max(0, nav.getBoundingClientRect().bottom);
+    else {
+      if (holiday) offset += holiday.getBoundingClientRect().height;
+      if (hours) offset += hours.getBoundingClientRect().height;
+    }
+    if (track) offset += track.getBoundingClientRect().height;
     return offset;
   }
 

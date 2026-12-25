@@ -28,8 +28,8 @@
       id: "sample",
       path: "sample-inspection.html",
       bodyId: "tfa-sample",
-      css: ["css/sample-inspection.css?v=12"],
-      js: ["js/sample-inspection.js?v=10"]
+      css: ["css/sample-inspection.css?v=13"],
+      js: ["js/sample-inspection.js?v=11"]
     },
     fluids: {
       id: "fluids",

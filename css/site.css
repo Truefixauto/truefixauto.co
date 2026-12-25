@@ -1786,7 +1786,7 @@ li a,
   overflow-wrap: anywhere;
 }
 @media (max-width: 900px) {
-  html, body { overflow-x: clip; }
+  html, body { overflow-x: clip; overflow-y: visible; }
   .nav, .nav .wrap { max-width: 100%; min-width: 0; }
   .nav { overflow: visible; }
   .nav .wrap { position: relative; }
