@@ -332,21 +332,9 @@
   });
 
   slots.forEach(function (slot) {
+    if (slot.tagName === "A" && slot.getAttribute("href")) return;
     slot.addEventListener("click", function () {
       var id = slot.getAttribute("data-resource");
-      var pages = {
-        checklist: "first-car-checklist.html",
-        flat: "changing-a-flat-tire.html",
-        oil: "checking-engine-oil.html",
-        jump: "jump-start-a-car.html",
-        psi: "checking-tire-pressure.html",
-        wipers: "replacing-wiper-blades.html",
-        coolant: "checking-coolant.html"
-      };
-      if (pages[id]) {
-        window.location.href = pages[id];
-        return;
-      }
       if (!drawer.classList.contains("is-open")) setOpen(true);
       showCard(id);
     });

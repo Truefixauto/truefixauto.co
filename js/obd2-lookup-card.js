@@ -61,7 +61,7 @@
     }
 
     function fullHref(code) {
-      return code ? ("/obd2-code-lookup.html?code=" + encodeURIComponent(code)) : "/obd2-code-lookup.html";
+      return code ? ("/code-lookup.html?code=" + encodeURIComponent(code)) : "/code-lookup.html";
     }
 
     function resetReadout() {
@@ -69,7 +69,7 @@
       detailEl.textContent = "Enter a code such as P0420.";
       setBadge("Waiting for a code", "");
       setNote("");
-        if (fullEl) fullEl.href = "/obd2-code-lookup.html";
+        if (fullEl) fullEl.href = "/code-lookup.html";
       lastText = "";
       lastCode = "";
       if (result) result.hidden = true;
@@ -90,7 +90,7 @@
         detailEl.textContent = "Use a 5-character code such as P0420.";
         setBadge("Need a full code", "due");
         setNote("");
-        if (fullEl) fullEl.href = "/obd2-code-lookup.html";
+        if (fullEl) fullEl.href = "/code-lookup.html";
         if (result) result.hidden = false;
         lastText = "";
         lastCode = "";
@@ -101,7 +101,7 @@
       detailEl.textContent = view.means;
       setBadge(URGENCY_LABEL[view.urgency] || "Check Soon", view.urgency === "low" ? "ok" : "due");
       setNote(view.reality || "");
-      if (fullEl) fullEl.href = "/obd2-code-lookup.html?code=" + encodeURIComponent(view.code);
+      if (fullEl) fullEl.href = "/code-lookup.html?code=" + encodeURIComponent(view.code);
       if (result) result.hidden = false;
       root.querySelectorAll("[data-obd-chip]").forEach(function (chip) {
         chip.classList.toggle("is-on", chip.getAttribute("data-obd-chip") === view.code);
@@ -111,7 +111,7 @@
         view.code + ": " + view.title,
         view.means,
         view.reality || "",
-        "Full readout: https://truefixauto.co/obd2-code-lookup.html?code=" + view.code,
+        "Full readout: https://truefixauto.co/code-lookup.html?code=" + view.code,
         "TrueFix Auto — (719) 877-3191"
       ].filter(Boolean).join("\n");
     }
@@ -146,7 +146,7 @@
       var payload = {
         title: "TrueFix OBD2 Code Lookup",
         text: lastText,
-        url: lastCode ? (location.origin + "/obd2-code-lookup.html?code=" + encodeURIComponent(lastCode)) : (location.origin + location.pathname)
+        url: lastCode ? (location.origin + "/code-lookup.html?code=" + encodeURIComponent(lastCode)) : (location.origin + location.pathname)
       };
       if (navigator.share) {
         navigator.share(payload).catch(function () {});
