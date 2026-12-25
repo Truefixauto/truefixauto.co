@@ -3,7 +3,7 @@
 
   function arm(lifted) {
     if (lifted) {
-      return '<path d="M150 248 L400 108" stroke="#C5CED6" stroke-width="10" stroke-linecap="round"/>' +
+      return '<path d="M150 248 L392 118" stroke="#C5CED6" stroke-width="10" stroke-linecap="round"/>' +
         K.wiperBlade(168, 214, 210, -28, false) +
         K.jHook(392, 86);
     }
@@ -40,11 +40,11 @@
 
   function scene3() {
     return K.wrap(
-      '<path d="M90 230 L340 100" stroke="#C5CED6" stroke-width="14" stroke-linecap="round"/>' +
-      K.jHook(328, 82) +
-      K.wiperBlade(250, 168, 210, -24, true) +
-      K.arrow(400, 168, 500, 128, K.AMBER, 5) +
-      K.txt(500, 188, "SLIDE OFF", K.AMBER, 16) +
+      '<path d="M90 230 L300 118" stroke="#C5CED6" stroke-width="14" stroke-linecap="round"/>' +
+      K.jHook(292, 86) +
+      K.wiperBlade(268, 176, 200, -24, true) +
+      K.arrow(430, 168, 530, 128, K.AMBER, 5) +
+      K.txt(530, 188, "SLIDE OFF", K.AMBER, 16) +
       K.txt(320, 42, "UNHOOK THE OLD BLADE", K.MINT, 20) +
       K.txt(320, 332, "SLIDE THE CONNECTOR DOWN AND OFF THE HOOK", K.WHITE, 15),
       "Old wiper blade sliding down and unhooking from the J-hook"

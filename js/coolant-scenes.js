@@ -3,10 +3,10 @@
 
   function scene1() {
     return K.wrap(
-      K.carSide(48, 88, {}) +
-      K.tempGauge(430, 150, true) +
-      '<rect x="392" y="230" width="196" height="48" rx="12" fill="#3A1515" stroke="' + K.RED + '" stroke-width="3"/>' +
-      K.txt(490, 260, "NEVER OPEN HOT", K.WHITE, 16) +
+      K.carSide(28, 86, {}) +
+      K.tempGauge(470, 142, true) +
+      '<rect x="392" y="226" width="196" height="48" rx="12" fill="#3A1515" stroke="' + K.RED + '" stroke-width="3"/>' +
+      K.txt(490, 256, "NEVER OPEN HOT", K.WHITE, 16) +
       K.txt(320, 42, "HOOD CLOSED  ·  ENGINE COLD", K.MINT, 20) +
       K.txt(320, 332, "WAIT UNTIL THE GAUGE SITS ON C", K.WHITE, 16),
       "Cold engine with the hood closed, temperature gauge at C, and a never-open-hot warning"
@@ -15,13 +15,12 @@
 
   function scene2() {
     return K.wrap(
-      K.hoodBay() +
-      '<rect x="400" y="70" width="90" height="78" rx="8" fill="#1A2420"/>' +
-      K.coolantTank(400, 68, 0.62, "#3D9A64") +
-      '<circle cx="250" cy="168" r="26" fill="#6D7882" stroke="#C5CED6" stroke-width="3"/>' +
-      K.txt(250, 174, "CAP", K.WHITE, 12) +
-      '<path d="M228 146 L272 190 M272 146 L228 190" stroke="' + K.RED + '" stroke-width="5" stroke-linecap="round"/>' +
-      K.txt(250, 214, "NOT THIS CAP", K.RED, 13) +
+      K.hoodBay({ hideBattery: true }) +
+      K.coolantTank(392, 78, 0.62, "#3D9A64") +
+      '<circle cx="248" cy="170" r="26" fill="#6D7882" stroke="#C5CED6" stroke-width="3"/>' +
+      K.txt(248, 176, "CAP", K.WHITE, 12) +
+      '<path d="M226 148 L270 192 M270 148 L226 192" stroke="' + K.RED + '" stroke-width="5" stroke-linecap="round"/>' +
+      K.txt(248, 248, "NOT THIS CAP", K.RED, 13) +
       K.txt(320, 42, "FIND THE TRANSLUCENT RESERVOIR", K.MINT, 18) +
       K.txt(320, 338, "PLASTIC TANK ONLY  ·  RADIATOR CAP STAYS SHUT", K.WHITE, 14),
       "Engine bay highlighting the translucent coolant overflow reservoir, not the metal radiator cap"
@@ -65,9 +64,9 @@
       K.txt(124, 168, "50/50", K.WHITE, 20) +
       K.txt(124, 194, "PREMIX", K.MINT, 14) +
       K.arrow(180, 168, 240, 150, K.AMBER, 4) +
-      K.txt(470, 150, "ONLY IF", K.WHITE, 16) +
-      K.txt(470, 176, "SLIGHTLY LOW", K.AMBER, 16) +
-      K.txt(470, 204, "AND COLD", K.MINT, 16) +
+      K.txt(490, 150, "ONLY IF", K.WHITE, 16) +
+      K.txt(490, 176, "SLIGHTLY LOW", K.AMBER, 16) +
+      K.txt(490, 204, "AND COLD", K.MINT, 16) +
       K.txt(320, 42, "TOP OFF WITH 50/50 PREMIX", K.MINT, 20) +
       K.txt(320, 332, "NEVER OPEN THE SYSTEM WHILE IT IS HOT", K.RED, 15),
       "Slightly low coolant tank being topped off with 50/50 premix while cold"

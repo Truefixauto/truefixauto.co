@@ -2,19 +2,19 @@
   var K = window.TFASceneKit;
 
   function cap(x, y, fill, label, ink) {
-    return '<circle cx="' + x + '" cy="' + y + '" r="28" fill="' + fill + '" stroke="#F4F7F2" stroke-width="2"/>' +
-      K.txt(x, y + 6, label, ink || K.WHITE, 12);
+    return '<circle cx="' + x + '" cy="' + y + '" r="24" fill="' + fill + '" stroke="#F4F7F2" stroke-width="2"/>' +
+      K.txt(x, y + 5, label, ink || K.WHITE, 12);
   }
 
   function scene1() {
     return K.wrap(
       K.hoodBay() +
-      cap(150, 252, "#C4921A", "OIL", "#141D18") +
-      cap(220, 252, "#2F8A58", "COOL", K.WHITE) +
-      cap(290, 252, "#7A8694", "WASH", K.WHITE) +
-      cap(360, 252, "#C5CED6", "BRAKE", "#141D18") +
-      K.dipstick(508, 128, false) +
-      K.txt(548, 176, "STICK", K.AMBER, 13) +
+      cap(150, 258, "#C4921A", "OIL", "#141D18") +
+      cap(214, 258, "#2F8A58", "COOL", K.WHITE) +
+      cap(278, 258, "#7A8694", "WASH", K.WHITE) +
+      cap(342, 258, "#C5CED6", "BRAKE", "#141D18") +
+      K.dipstick(512, 128, false) +
+      K.txt(552, 176, "STICK", K.AMBER, 13) +
       K.txt(320, 42, "UNDER-HOOD FLUID MAP", K.MINT, 20) +
       K.txt(320, 332, "OIL  ·  COOLANT  ·  WASHER  ·  BRAKE FLUID", K.WHITE, 15),
       "Open engine bay with oil, coolant, washer, and brake fluid check points"
@@ -55,10 +55,10 @@
       K.txt(228, 198, "INSURE", "#141D18", 13) +
       '<rect x="330" y="70" width="262" height="210" rx="16" fill="#1A2420" stroke="#4A5852" stroke-width="3"/>' +
       K.txt(461, 96, "TRUNK", K.MINT, 16) +
-      K.wheel(400, 168, 42, { spare: true, tread: true }) +
-      K.scissorJack(500, 128, 0) +
-      '<path d="M470 230 C 500 210, 530 250, 560 228" fill="none" stroke="#E03E3E" stroke-width="6" stroke-linecap="round"/>' +
-      '<path d="M470 242 C 500 222, 530 262, 560 240" fill="none" stroke="#15191C" stroke-width="6" stroke-linecap="round"/>' +
+      K.wheel(392, 168, 40, { spare: true, tread: true }) +
+      K.scissorJack(508, 128, 0) +
+      '<path d="M468 236 C 498 218, 528 254, 560 232" fill="none" stroke="#E03E3E" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="M468 248 C 498 230, 528 266, 560 244" fill="none" stroke="#15191C" stroke-width="6" stroke-linecap="round"/>' +
       K.txt(320, 42, "PAPERS AND TRUNK TOOLS", K.MINT, 18) +
       K.txt(320, 332, "KEEP THEM IN THIS CAR", K.WHITE, 16),
       "Glovebox with owner's manual and papers, plus trunk spare, jack, and jumper cables"
@@ -115,11 +115,11 @@
   function scene6() {
     return K.wrap(
       K.road(268) +
-      K.carSide(70, 92, { hazards: true }) +
-      '<rect x="430" y="88" width="168" height="120" rx="14" fill="#3A1515" stroke="' + K.RED + '" stroke-width="3"/>' +
-      K.txt(514, 128, "PULL OVER", K.WHITE, 20) +
-      K.txt(514, 158, "WHEN SAFE", K.AMBER, 16) +
-      K.txt(514, 186, "(719) 877-3191", K.MINT, 14) +
+      K.carSide(36, 86, { hazards: true }) +
+      '<rect x="430" y="96" width="168" height="120" rx="14" fill="#3A1515" stroke="' + K.RED + '" stroke-width="3"/>' +
+      K.txt(514, 136, "PULL OVER", K.WHITE, 20) +
+      K.txt(514, 166, "WHEN SAFE", K.AMBER, 16) +
+      K.txt(514, 194, "(719) 877-3191", K.MINT, 14) +
       K.txt(320, 42, "IF THE CAR FEELS UNSAFE", K.MINT, 20) +
       K.txt(320, 332, "GET OFF THE ROAD AND CALL TRUEFIX", K.WHITE, 16),
       "Car pulled onto the shoulder with hazards on and a call-the-shop badge"

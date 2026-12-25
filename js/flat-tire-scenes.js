@@ -4,11 +4,11 @@
   function scene1() {
     return K.wrap(
       K.road(292) +
-      K.carSide(150, 78, { hazards: true, flatRear: true }) +
-      K.chock(368, 232) +
-      K.parkBrake(478, 92) +
-      K.txt(505, 154, "PARK BRAKE", K.WHITE, 14) +
-      K.txt(391, 276, "CHOCK", K.AMBER, 13) +
+      K.carSide(78, 86, { hazards: true, flatRear: true }) +
+      K.chock(214, 248) +
+      K.parkBrake(478, 96) +
+      K.txt(505, 158, "PARK BRAKE", K.WHITE, 14) +
+      K.txt(186, 268, "CHOCK", K.AMBER, 13) +
       K.txt(320, 42, "SAFE FLAT SHOULDER", K.MINT, 20) +
       K.txt(320, 338, "HAZARDS ON  ·  PARKING BRAKE SET  ·  WHEEL CHOCKED", K.WHITE, 15),
       "Car parked on a flat shoulder with hazards, parking brake, and a wheel chock"
@@ -16,17 +16,17 @@
   }
 
   function scene2() {
-    var nuts = K.lugPoints(250, 176, 38);
+    var nuts = K.lugPoints(236, 176, 38);
     return K.wrap(
       K.road(300) +
-      K.wheel(250, 176, 92, { tread: true }) +
-      K.lugWrench(nuts[0][0] + 4, nuts[0][1] + 22, -28) +
-      '<path d="M318 92 A78 78 0 0 0 188 118" fill="none" stroke="' + K.AMBER + '" stroke-width="6" stroke-linecap="round"/>' +
-      '<path d="M188 118 L176 104 L198 108 Z" fill="' + K.AMBER + '"/>' +
-      K.txt(430, 120, "1/4 TURN", K.AMBER, 26) +
-      K.txt(430, 150, "COUNTERCLOCKWISE", K.WHITE, 16) +
-      K.txt(430, 186, "TIRE STILL ON", K.MINT, 16) +
-      K.txt(430, 208, "THE PAVEMENT", K.MINT, 16) +
+      K.wheel(236, 176, 92, { tread: true }) +
+      K.lugWrench(nuts[0][0] + 18, nuts[0][1] - 8, -18) +
+      '<path d="M318 92 A78 78 0 0 0 168 118" fill="none" stroke="' + K.AMBER + '" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="M168 118 L156 104 L178 108 Z" fill="' + K.AMBER + '"/>' +
+      K.txt(448, 120, "1/4 TURN", K.AMBER, 26) +
+      K.txt(448, 150, "COUNTERCLOCKWISE", K.WHITE, 16) +
+      K.txt(448, 186, "TIRE STILL ON", K.MINT, 16) +
+      K.txt(448, 208, "THE PAVEMENT", K.MINT, 16) +
       K.txt(320, 338, "CRACK EACH LUG NUT BEFORE JACKING", K.WHITE, 16),
       "Five-lug wheel on the pavement with a lug wrench loosening a nut a quarter turn"
     );
@@ -35,17 +35,8 @@
   function scene3() {
     return K.wrap(
       K.road(308) +
-      '<path d="M48 78 H392 L418 128 H36 Z" fill="url(#tfaCar)"/>' +
-      '<path d="M70 92 H250 L268 124 H78 Z" fill="url(#tfaGlass)"/>' +
-      '<rect x="40" y="124" width="372" height="36" rx="6" fill="#2C3834"/>' +
-      '<path d="M52 132 H400" stroke="#5A6A64" stroke-width="2"/>' +
-      '<path d="M78 160 Q118 214 168 160" fill="none" stroke="#1A2228" stroke-width="10"/>' +
-      '<path d="M300 160 Q348 214 392 160" fill="none" stroke="#1A2228" stroke-width="10"/>' +
-      '<rect x="206" y="156" width="44" height="12" fill="#C5CED6"/>' +
-      '<path d="M216 168 H240 L234 184 H222 Z" fill="#E8EEF2" stroke="#8A939C" stroke-width="1.5"/>' +
-      K.wheel(118, 214, 58, { flat: true, tread: true }) +
-      K.wheel(348, 236, 50, { tread: true }) +
-      K.scissorJack(228, 168, 18) +
+      K.carSide(36, 70, { lift: 36, flatRear: true, pinch: true }) +
+      K.scissorJack(188, 202, 22) +
       '<rect x="448" y="86" width="156" height="100" rx="12" fill="#1A2420" stroke="' + K.MINT + '" stroke-width="2"/>' +
       K.txt(526, 118, "ROCKER PANEL", K.MINT, 15) +
       K.txt(526, 142, "PINCH-WELD", K.WHITE, 16) +
@@ -65,7 +56,7 @@
       laid +
       K.txt(468, 206, "LUG NUTS", K.WHITE, 14) +
       K.wheel(78, 250, 36, { flat: true, tread: true }) +
-      K.arrow(150, 176, 96, 230, K.AMBER, 5) +
+      K.arrow(150, 176, 108, 226, K.AMBER, 5) +
       K.txt(320, 42, "HUB AND ROTOR EXPOSED", K.MINT, 20) +
       K.txt(320, 338, "PULL THE FLAT AWAY  ·  KEEP THE NUTS TOGETHER", K.WHITE, 15),
       "Exposed five-lug brake rotor with lug nuts laid beside it and the flat tire pulled away"
@@ -74,13 +65,11 @@
 
   function scene5() {
     return K.wrap(
-      K.rotor(230, 176, 70) +
-      K.wheel(400, 176, 78, { spare: true, tread: true }) +
-      K.arrow(330, 176, 292, 176, K.MINT, 5) +
-      K.arrow(330, 132, 292, 148, K.AMBER, 4) +
-      K.arrow(330, 220, 292, 204, K.AMBER, 4) +
-      K.txt(400, 278, "SPARE", K.AMBER, 16) +
-      K.txt(230, 278, "5 STUDS", K.WHITE, 16) +
+      K.rotor(196, 176, 70) +
+      K.wheel(430, 176, 78, { spare: true, tread: true }) +
+      K.arrow(338, 176, 286, 176, K.MINT, 5) +
+      K.txt(430, 278, "SPARE", K.AMBER, 16) +
+      K.txt(196, 278, "5 STUDS", K.WHITE, 16) +
       K.txt(320, 42, "LINE THE SPARE UP ON THE STUDS", K.MINT, 20) +
       K.txt(320, 338, "SLIDE THE WHEEL ON SQUARE", K.WHITE, 16),
       "Spare wheel aligning onto five wheel studs on the hub"
@@ -99,9 +88,9 @@
     return K.wrap(
       K.wheel(250, 172, 96, { spare: true, tread: true }) +
       arrows +
-      K.txt(460, 130, "HAND TIGHT", K.MINT, 22) +
-      K.txt(460, 162, "EVERY NUT", K.WHITE, 18) +
-      K.txt(460, 194, "FLUSH TO THE RIM", K.AMBER, 16) +
+      K.txt(470, 130, "HAND TIGHT", K.MINT, 22) +
+      K.txt(470, 162, "EVERY NUT", K.WHITE, 18) +
+      K.txt(470, 194, "FLUSH TO THE RIM", K.AMBER, 16) +
       K.txt(320, 42, "START EVERY NUT BY HAND", K.MINT, 20) +
       K.txt(320, 338, "DO NOT USE THE WRENCH YET", K.WHITE, 16),
       "Spare wheel with hand-tightening arrows on every lug nut"
@@ -126,10 +115,10 @@
       K.road(300) +
       K.wheel(cx, cy, 96, { spare: true, lugs: false, tread: true }) +
       star + badges +
-      K.txt(470, 120, "STAR PATTERN", K.AMBER, 20) +
-      K.txt(470, 152, "1 → 2 → 3 → 4 → 5", K.WHITE, 18) +
-      K.txt(470, 188, "WHEEL ON THE", K.MINT, 16) +
-      K.txt(470, 210, "PAVEMENT", K.MINT, 16) +
+      K.txt(480, 120, "STAR PATTERN", K.AMBER, 20) +
+      K.txt(480, 152, "1 → 2 → 3 → 4 → 5", K.WHITE, 18) +
+      K.txt(480, 188, "WHEEL ON THE", K.MINT, 16) +
+      K.txt(480, 210, "PAVEMENT", K.MINT, 16) +
       K.txt(320, 42, "LOWER THE CAR, THEN TIGHTEN", K.MINT, 20) +
       K.txt(320, 338, "FINISH IN THE SAME STAR PATTERN", K.WHITE, 16),
       "Lowered spare with numbered five-point star tightening pattern"
@@ -138,9 +127,7 @@
 
   function scene8() {
     return K.wrap(
-      K.carSide(48, 78, { trunkOpen: true }) +
-      '<path d="M92 168 L82 188 L92 208 L102 188 Z" fill="none" stroke="#E0B93A" stroke-width="4"/>' +
-      '<rect x="84" y="206" width="16" height="5" rx="1" fill="#8A939C"/>' +
+      K.carSide(36, 86, { trunkOpen: true }) +
       '<rect x="400" y="78" width="196" height="168" rx="16" fill="#1A2420" stroke="' + K.AMBER + '" stroke-width="3"/>' +
       K.txt(498, 112, "COMPACT SPARE", K.AMBER, 18) +
       K.txt(498, 148, "50 MPH MAX", K.WHITE, 22) +
