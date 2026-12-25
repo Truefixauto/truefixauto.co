@@ -43,14 +43,22 @@
     if (title) title.textContent = item.title;
     if (copy) copy.textContent = item.copy;
     if (safe) {
-      safe.hidden = !item.safe;
+      var hideSafe = !item.safe;
+      safe.hidden = hideSafe;
+      safe.setAttribute("aria-hidden", hideSafe ? "true" : "false");
       safe.textContent = item.safe || "";
     }
     if (stage && window.TFAJumpScenes) stage.innerHTML = window.TFAJumpScenes.render(step + 1);
     if (back) back.disabled = step < 1;
     if (next) next.textContent = step === 7 ? "Done ✓" : "Next step →";
-    if (guided) guided.hidden = showAll;
-    if (all) all.hidden = !showAll;
+    if (guided) {
+      guided.hidden = showAll;
+      guided.setAttribute("aria-hidden", showAll ? "true" : "false");
+    }
+    if (all) {
+      all.hidden = !showAll;
+      all.setAttribute("aria-hidden", showAll ? "false" : "true");
+    }
     if (viewAll) viewAll.textContent = showAll ? "Back to guided steps" : "View all steps";
     save();
   }

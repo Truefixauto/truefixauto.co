@@ -15,7 +15,7 @@
   var beacons = Array.prototype.slice.call(stage.querySelectorAll(".tb-beacon"));
   var waveTools = [
     { beacon: 2, name: "Code Lookup" },
-    { beacon: 3, name: "VIN Validator" },
+    { beacon: 3, name: "VIN Decoder" },
     { beacon: 4, name: "Sample Inspection" },
     { beacon: 1, name: "Warning Lights" },
     { beacon: 5, name: "Fluid Check Guide" },

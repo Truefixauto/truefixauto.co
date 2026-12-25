@@ -34,7 +34,7 @@
       blurb: "Check a VIN against the official NHTSA recall database with TrueFix Auto."
     },
     "tfa-vin": {
-      title: "VIN Validator",
+      title: "VIN Decoder",
       blurb: "Check a 17-character VIN and decode the vehicle with TrueFix Auto."
     },
     "tfa-safe": {

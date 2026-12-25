@@ -47,7 +47,7 @@ hide_safe_drive: true
         <div class="js-stage" data-js-stage></div>
         <h2 class="js-title" data-js-title>Step 1: Get to a safe flat spot</h2>
         <p class="js-copy" data-js-copy>Pull well off the road, set the parking brake, and chock a wheel that stays down.</p>
-        <p class="js-safe" data-js-safe hidden></p>
+        <p class="js-safe" data-js-safe hidden aria-hidden="true"></p>
       </article>
       <div class="js-nav">
         <button class="js-btn js-back-btn" type="button" data-js-back>← Back</button>
@@ -56,7 +56,7 @@ hide_safe_drive: true
     </div>
 
     <button class="js-view-all" type="button" data-js-view-all>View all steps</button>
-    <ol class="js-all" data-js-all hidden>
+    <ol class="js-all" data-js-all hidden aria-hidden="true">
       <li>Pull well off the road, turn on the hazard lights, and set the parking brake.</li>
       <li>Have everyone stand on the shoulder side, away from passing cars.</li>
       <li>Find the spare, jack, and lug wrench. Confirm the spare holds air before you lift the car.</li>
@@ -87,7 +87,7 @@ hide_safe_drive: true
     </nav>
     <a class="js-toolbox-card" href="toolbox.html">
       <strong>Explore the full TrueFix Toolbox →</strong>
-      <span>Free Warning Lights, OBD2 Code Lookup, Fluid Checker, VIN Validator, What's Due, Recall Checker, Safe-to-Drive, and Sample Inspection tools.</span>
+      <span>Free Warning Lights, OBD2 Code Lookup, Fluid Checker, VIN Decoder, What's Due, Recall Checker, Safe-to-Drive, and Sample Inspection tools.</span>
     </a>
   </div>
 </main>
@@ -115,7 +115,7 @@ if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){
 ]};</script>
 <script src="js/guide-scene-kit.js?v=3" defer></script>
 <script src="js/flat-tire-scenes.js?v=3" defer></script>
-<script src="js/community-guide.js?v=1" defer></script>
+<script src="js/community-guide.js?v=2" defer></script>
 <script src="js/site.js?v=30" defer></script>
 </body>
 </html>

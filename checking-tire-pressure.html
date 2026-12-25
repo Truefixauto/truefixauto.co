@@ -47,7 +47,7 @@ hide_safe_drive: true
         <div class="js-stage" data-js-stage></div>
         <h2 class="js-title" data-js-title>Step 1: Check the tires cold</h2>
         <p class="js-copy" data-js-copy>Check pressure before the car has been driven more than a mile or so.</p>
-        <p class="js-safe" data-js-safe hidden></p>
+        <p class="js-safe" data-js-safe hidden aria-hidden="true"></p>
       </article>
       <div class="js-nav">
         <button class="js-btn js-back-btn" type="button" data-js-back>← Back</button>
@@ -82,7 +82,7 @@ hide_safe_drive: true
     </section>
 
     <button class="js-view-all" type="button" data-js-view-all>View all steps</button>
-    <ol class="js-all" data-js-all hidden>
+    <ol class="js-all" data-js-all hidden aria-hidden="true">
       <li>Check the tires cold, before the car has been driven more than a mile or so.</li>
       <li>Open the driver door and read the PSI on the jamb sticker, including the spare if one is listed.</li>
       <li>Unscrew a valve cap, press a gauge straight onto the stem, and read the number.</li>
@@ -111,7 +111,7 @@ hide_safe_drive: true
     </nav>
     <a class="js-toolbox-card" href="toolbox.html">
       <strong>Explore the full TrueFix Toolbox →</strong>
-      <span>Free Warning Lights, OBD2 Code Lookup, Fluid Checker, VIN Validator, What's Due, Recall Checker, Safe-to-Drive, and Sample Inspection tools.</span>
+      <span>Free Warning Lights, OBD2 Code Lookup, Fluid Checker, VIN Decoder, What's Due, Recall Checker, Safe-to-Drive, and Sample Inspection tools.</span>
     </a>
   </div>
 </main>
@@ -138,7 +138,7 @@ if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){
 ]};</script>
 <script src="js/guide-scene-kit.js?v=3" defer></script>
 <script src="js/tire-pressure-scenes.js?v=3" defer></script>
-<script src="js/community-guide.js?v=1" defer></script>
+<script src="js/community-guide.js?v=2" defer></script>
 <script src="js/tire-pressure-calculator.js?v=3" defer></script>
 <script src="js/site.js?v=30" defer></script>
 </body>

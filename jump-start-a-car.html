@@ -47,7 +47,7 @@ hide_safe_drive: true
         <div class="js-stage" data-js-stage></div>
         <h2 class="js-title" data-js-title>Step 1: Park the cars close, engines off</h2>
         <p class="js-copy" data-js-copy>Set both parking brakes and keep faces and jewelry away from the batteries.</p>
-        <p class="js-safe" data-js-safe hidden></p>
+        <p class="js-safe" data-js-safe hidden aria-hidden="true"></p>
       </article>
       <div class="js-nav">
         <button class="js-btn js-back-btn" type="button" data-js-back>← Back</button>
@@ -87,7 +87,7 @@ hide_safe_drive: true
     </section>
 
     <button class="js-view-all" type="button" data-js-view-all>View all steps</button>
-    <ol class="js-all" data-js-all hidden>
+    <ol class="js-all" data-js-all hidden aria-hidden="true">
       <li>Park the cars close, engines off, and set both parking brakes. Keep faces and jewelry away from the batteries.</li>
       <li>Find the positive (+) and negative (−) posts. Wipe off heavy crust if you can do it safely.</li>
       <li>Clip the red cable to the dead battery's positive post.</li>
@@ -118,7 +118,7 @@ hide_safe_drive: true
     </nav>
     <a class="js-toolbox-card" href="toolbox.html">
       <strong>Explore the full TrueFix Toolbox →</strong>
-      <span>Free Warning Lights, OBD2 Code Lookup, Fluid Checker, VIN Validator, What's Due, Recall Checker, Safe-to-Drive, and Sample Inspection tools.</span>
+      <span>Free Warning Lights, OBD2 Code Lookup, Fluid Checker, VIN Decoder, What's Due, Recall Checker, Safe-to-Drive, and Sample Inspection tools.</span>
     </a>
   </div>
 </main>
@@ -135,7 +135,7 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
 if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();</script>
 <script src="js/jump-start-scenes.js?v=4" defer></script>
-<script src="js/jump-start.js?v=2" defer></script>
+<script src="js/jump-start.js?v=3" defer></script>
 <script src="js/battery-voltage-chart.js?v=4" defer></script>
 <script src="js/site.js?v=30" defer></script>
 </body>
