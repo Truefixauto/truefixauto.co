@@ -55,11 +55,17 @@ html.has-scroll-reveal .partner.tfa-reveal.is-glow,
 html.has-scroll-reveal .rev.tfa-reveal.is-glow,
 html.has-scroll-reveal .faq details.tfa-reveal.is-glow,
 html.has-scroll-reveal .glovebox-card.tfa-reveal.is-glow,
-html.has-scroll-reveal .finance-panel.tfa-reveal.is-glow,
-html.has-scroll-reveal .path-step.tfa-reveal.is-glow {
+html.has-scroll-reveal .finance-panel.tfa-reveal.is-glow {
   box-shadow:
     0 0 0 1px rgba(96, 152, 72, 0.72),
     0 0 12px rgba(96, 152, 72, 0.18);
+}
+
+html.has-scroll-reveal .path-step.tfa-reveal,
+html.has-scroll-reveal .path-step.tfa-reveal.is-glow,
+html.has-scroll-reveal .path-step.tfa-reveal.is-settled {
+  box-shadow: none;
+  outline: none;
 }
 
 html.has-scroll-reveal a.why-card.tfa-reveal.is-settled:hover,
@@ -84,7 +90,6 @@ html.has-scroll-reveal .tile.tfa-reveal.is-settled:hover {
   html.has-scroll-reveal .faq details.tfa-reveal.is-glow,
   html.has-scroll-reveal .glovebox-card.tfa-reveal.is-glow,
   html.has-scroll-reveal .finance-panel.tfa-reveal.is-glow,
-  html.has-scroll-reveal .path-step.tfa-reveal.is-glow,
   html.has-scroll-reveal a.why-card.tfa-reveal.is-settled:hover,
   html.has-scroll-reveal .tile.tfa-reveal.is-settled:hover {
     opacity: 1;
