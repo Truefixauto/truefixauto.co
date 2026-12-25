@@ -378,6 +378,27 @@ html, body { background: #0b0e13; }
   font-weight: 700;
   text-decoration: none;
 }
+#tfa-jump .js-toolbox-card, #tfa-guide .js-toolbox-card {
+  display: block;
+  margin: 14px 0 0;
+  padding: 16px;
+  border-radius: 16px;
+  background: #2B4D38;
+  color: #fff;
+  text-decoration: none;
+}
+#tfa-jump .js-toolbox-card strong, #tfa-guide .js-toolbox-card strong {
+  display: block;
+  font-size: 20px;
+  line-height: 1.2;
+}
+#tfa-jump .js-toolbox-card span, #tfa-guide .js-toolbox-card span {
+  display: block;
+  margin-top: 6px;
+  color: #d7f5c8;
+  font-size: 14px;
+  line-height: 1.4;
+}
 #tfa-jump .js-book, #tfa-guide .js-book {
   display: flex;
   align-items: center;
