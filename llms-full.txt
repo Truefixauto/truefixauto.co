@@ -10,7 +10,7 @@
 - Phone: (719) 877-3191
 - Hours: Monday to Saturday, 9:00 AM to 5:00 PM. Sunday closed.
 - Google rating: 5.0 stars from 145 Google reviews
-- Warranty: Qualifying repairs are backed by a 24 month / 24,000 mile parts and labor warranty.
+- Warranty: Qualifying repairs are backed by a 24 month / 24,000 mile parts and labor warranty. Coverage starts on the day the repairs are completed (the invoice date) and lasts 24 months or 24,000 miles, whichever comes first.
 - Booking: Schedule Service online at https://booking.tekmetric.com/?shop=3cb3215a-6490-4fc7-a79a-b58e09e67d48 or call (719) 877-3191.
 - Payment accepted: Cash, credit card, or financing. TrueFix Auto never adds a processing fee for paying by card.
 - Deposits: No deposits.
@@ -30,7 +30,7 @@ Tagline: "TrueFix Auto. Where Integrity Drives." "We don't work on cars. We fix 
 
 These jobs have a set price. Everything else is by quote after the shop looks at the vehicle.
 
-- Vehicle Diagnostic: $159.99. First-time customers pay $87.99 (45% off). The fee is waived if you approve the repair.
+- Vehicle Diagnostic: $159.99. First-time customers pay $87.99 (45% off). The fee is waived when you approve the full recommended repair.
 - Full Synthetic Oil Change: $74.99. Includes up to 5 quarts. Additional quarts are $10.99 each. Specialty filters may cost extra.
 - European Full Synthetic Oil Change: $84.99. For European vehicles. Includes up to 5 quarts. Additional quarts are $10.99 each.
 - Diesel oil changes: Call to quote at (719) 877-3191. Diesel trucks take higher oil capacity and heavy-duty filters, so there is no set diesel oil change price.
@@ -38,20 +38,20 @@ These jobs have a set price. Everything else is by quote after the shop looks at
 - Pre-purchase inspection: $99.99
 - Rideshare inspection: $99.99
 - Other repairs: By quote
-- Prices do not include taxes and fees, which may apply.
+- Prices are plus taxes and applicable fees — never credit card processing fees.
 - [Prices](https://truefixauto.co/pricing.html)
 - [Specials](https://truefixauto.co/specials.html)
 
 ## Warranty
 
-Qualifying repairs are backed by our 24 month / 24,000 mile parts and labor warranty, whichever occurs first. The warranty covers defects in workmanship and defects in parts supplied and installed by TrueFix Auto under normal operating conditions. The warranty starts the day the repair is completed.
+Qualifying repairs are backed by our 24 month / 24,000 mile parts and labor warranty, whichever comes first. Coverage starts on the day the repairs are completed (the invoice date) and lasts 24 months or 24,000 miles, whichever comes first. The warranty covers defects in workmanship and defects in parts supplied and installed by TrueFix Auto under normal operating conditions. A wheel alignment is backed for the same 24 months or 24,000 miles, starting on the service date, for workmanship on the original adjustment.
 - [Warranty and repair terms](https://truefixauto.co/warranty-and-repair-terms.html)
 
 ## Discounts
 
 Eligible discount groups get 20% off labor on any service, up to $200 off, including oil changes, alignments, and repairs. Discounts cannot be combined with other discounts or offers and must be requested. A valid ID is required.
 
-- Military discount: 20% off labor on any service, up to $200 off, for active duty, National Guard, Reserve, veterans, retirees and military spouses with a valid military ID.
+- Military discount: 20% off labor on any service, up to $200 off, for active duty, National Guard, Reserve, veterans, retirees and military spouses with a military ID or veteran driver's license.
 - Educator discount: 20% off labor on any service, up to $200 off.
 - Firefighter and EMS discount: 20% off labor on any service, up to $200 off.
 - Healthcare worker discount: 20% off labor on any service, up to $200 off.
@@ -60,7 +60,7 @@ Eligible discount groups get 20% off labor on any service, up to $200 off, inclu
 - Rideshare driver discount: 10% off labor on repairs, up to $200 off. It does not apply to the rideshare inspection.
 - Free brake inspection. We check your brake pads, rotors, calipers, and brake fluid and tell you exactly what we find. No obligation.
 - Every oil change includes a complimentary windshield washer fluid top off.
-- Free tire rotation with every oil change. Just ask for your free tire rotation!
+- Free tire rotation with every oil change, with no vehicle exceptions for vehicles we service. Just ask for your free tire rotation!
 - [Coupons and discounts](https://truefixauto.co/coupons.html)
 - [Military discount](https://truefixauto.co/military-discount.html)
 - [Educator discount](https://truefixauto.co/educator-discount.html) — Educators get 20% off labor on any service, up to $200 off, with a valid educator ID. The discount must be requested and cannot be combined with other discounts or offers.
@@ -99,13 +99,13 @@ Report colors: green means Good, inspected and OK; yellow means May Require Atte
 
 ## Free online tools (TrueFix Auto Toolbox)
 
-- [TrueFix Auto Toolbox](https://truefixauto.co/toolbox.html) — Free interactive car-owner tools built for Colorado Springs drivers. All 8 tools open in the docked Toolbox workspace, and each tool also has its own page. A vehicle decoded in VIN Validator or entered in Recall Checker can carry into What's Due. Pull open the Community Resources drawer on that page for a First-Car Checklist, Changing a Flat Tire, Checking Engine Oil, Jump-Starting a Car, Checking Tire Pressure, Replacing Wiper Blades, and Checking Coolant. The walkthrough pages are https://truefixauto.co/first-car-checklist.html, https://truefixauto.co/changing-a-flat-tire.html, https://truefixauto.co/checking-engine-oil.html, https://truefixauto.co/jump-start-a-car.html, https://truefixauto.co/checking-tire-pressure.html, https://truefixauto.co/replacing-wiper-blades.html, and https://truefixauto.co/checking-coolant.html. Each guide opens in a guided one-step walkthrough with a TrueFix diagram, and can switch to an all-steps checklist. Each guide has a progress bar, Copy and Share, and a call button for TrueFix Auto at (719) 877-3191. The Checking Engine Oil page has an Oil Change Calculator. The Checking Tire Pressure page has a Tire Pressure Calculator. The Jump-Starting a Car page has a Battery Voltage Chart. Each guide links to related TrueFix tools and, where it matches, a dashboard warning light on https://truefixauto.co/warning-lights.html. TrueFix Auto rotates tires and checks alignment, and does not sell or replace tires.
+- [TrueFix Auto Toolbox](https://truefixauto.co/toolbox.html) — Free interactive car-owner tools built for Colorado Springs drivers. All 8 tools open in the docked Toolbox workspace, and each tool also has its own page. A vehicle decoded in VIN Decoder or entered in Recall Checker can carry into What's Due. Pull open the Community Resources drawer on that page for a First-Car Checklist, Changing a Flat Tire, Checking Engine Oil, Jump-Starting a Car, Checking Tire Pressure, Replacing Wiper Blades, and Checking Coolant. The walkthrough pages are https://truefixauto.co/first-car-checklist.html, https://truefixauto.co/changing-a-flat-tire.html, https://truefixauto.co/checking-engine-oil.html, https://truefixauto.co/jump-start-a-car.html, https://truefixauto.co/checking-tire-pressure.html, https://truefixauto.co/replacing-wiper-blades.html, and https://truefixauto.co/checking-coolant.html. Each guide opens in a guided one-step walkthrough with a TrueFix diagram, and can switch to an all-steps checklist. Each guide has a progress bar, Copy and Share, and a call button for TrueFix Auto at (719) 877-3191. The Checking Engine Oil page has an Oil Change Calculator. The Checking Tire Pressure page has a Tire Pressure Calculator. The Jump-Starting a Car page has a Battery Voltage Chart. Each guide links to related TrueFix tools and, where it matches, a dashboard warning light on https://truefixauto.co/warning-lights.html. TrueFix Auto rotates tires and checks alignment, and does not sell or replace tires.
 - [Code Lookup](https://truefixauto.co/code-lookup.html) — Type one to three OBD-II codes for a short readout: what the code means, how urgent it is, and what a shop checks first. Combo checks cover common pairs such as a lean code with a misfire.
 - [Dashboard Warning Lights Decoder](https://truefixauto.co/warning-lights.html) — Look up dashboard warning lights and learn whether it is safe to keep driving.
 - [Sample Digital Inspection](https://truefixauto.co/sample-inspection.html) — Open a sample TrueFix Auto digital inspection for a 2022 Mazda CX-5 from Colorado Springs. Review 27 points, try Approve or Decline, and jump to a finding. Demo only.
 - [Fluid Check Guide](https://truefixauto.co/fluid-check-guide.html) — Tap a glowing pin on an open-hood engine bay photo, match a fluid color for a Looks Good, Service Soon, or Don't Drive It verdict, or identify a puddle under the car. Direct fluid links include https://truefixauto.co/fluid-check-guide.html#engine-oil and https://truefixauto.co/fluid-check-guide.html#coolant.
 - [Vehicle Recall Checker](https://truefixauto.co/recall-checker.html) — Check any 17-character VIN or Year/Make/Model against live NHTSA safety recall data with severity-scored verdicts.
-- [VIN Validator](https://truefixauto.co/vin-validator.html) — Type a 17-character VIN to check the ISO 3779 check digit, decode the vehicle with NHTSA, and open a recall check.
+- [VIN Decoder](https://truefixauto.co/vin-validator.html) — Type a 17-character VIN to check the ISO 3779 check digit, decode the vehicle with NHTSA, and open a recall check.
 - [What's Due](https://truefixauto.co/whats-due.html) — What's due on my car? Enter a vehicle or VIN and mileage for a checklist of what needs attention today, what's coming up next, and what is not on that car. Covers 65 models from 16 makes. The 30k / 60k / 90k milestone guide is at https://truefixauto.co/maintenance-schedule-colorado-springs.html.
 - [Is It Safe to Drive?](https://truefixauto.co/is-it-safe-to-drive.html) — Start with what's happening, check for danger signs, then get one red, amber, or green next step. Covers both Safe to Drive and Noises.
 

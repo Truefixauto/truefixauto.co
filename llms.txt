@@ -8,7 +8,7 @@
 - Phone: (719) 877-3191
 - Hours: Monday to Saturday, 9:00 AM to 5:00 PM. Sunday closed.
 - Google rating: 5.0 stars from 145 Google reviews
-- Warranty: Qualifying repairs are backed by a 24 month / 24,000 mile parts and labor warranty.
+- Warranty: Qualifying repairs are backed by a 24 month / 24,000 mile parts and labor warranty. Coverage starts on the day the repairs are completed (the invoice date) and lasts 24 months or 24,000 miles, whichever comes first.
 - Booking: Schedule Service online at https://booking.tekmetric.com/?shop=3cb3215a-6490-4fc7-a79a-b58e09e67d48 or call (719) 877-3191.
 
 ## Standard Pricing
@@ -17,7 +17,8 @@
 - European Full Synthetic Oil Change: $84.99. For European vehicles. Includes up to 5 quarts. Additional quarts are $10.99 each.
 - Diesel oil changes: Call to quote at (719) 877-3191. Diesel trucks take higher oil capacity and heavy-duty filters, so there is no set diesel oil change price.
 - Alignment: $99.99
-- Vehicle Diagnostic: $159.99. First-time customers pay $87.99 (45% off). The fee is waived if you approve the repair.
+- Prices are plus taxes and applicable fees — never credit card processing fees.
+- Vehicle Diagnostic: $159.99. First-time customers pay $87.99 (45% off). The fee is waived when you approve the full recommended repair.
 - Mobile service call: $125 for up to 25 driving miles from the shop. The service call fee is added to the price of the service.
 
 ## Key pages
@@ -25,7 +26,7 @@
 - [Home](https://truefixauto.co/)
 - [All services](https://truefixauto.co/services.html)
 - [Prices](https://truefixauto.co/pricing.html)
-- [Coupons and discounts](https://truefixauto.co/coupons.html)
+- [Coupons and discounts](https://truefixauto.co/coupons.html) — Military and veteran proof is a military ID or veteran driver's license. Free tire rotation with every oil change, with no vehicle exceptions for vehicles we service.
 - [Digital vehicle inspection](https://truefixauto.co/digital-vehicle-inspection-colorado-springs.html) — See what we see during a DVI. Try a live sample report at https://truefixauto.co/sample-inspection.html.
 - [Financing](https://truefixauto.co/financing-colorado-springs.html)
 - [Warranty and repair terms](https://truefixauto.co/warranty-and-repair-terms.html)
@@ -54,7 +55,7 @@
 - [Sample Digital Inspection](https://truefixauto.co/sample-inspection.html) — Open a sample TrueFix Auto digital inspection from Colorado Springs. Review 27 points, try Approve or Decline, and jump to a finding. Demo only.
 - [Fluid Check Guide](https://truefixauto.co/fluid-check-guide.html) — Tap a glowing pin on an open-hood engine bay photo, match a fluid color, or identify a puddle under the car. Direct fluid links include https://truefixauto.co/fluid-check-guide.html#engine-oil and https://truefixauto.co/fluid-check-guide.html#coolant.
 - [Vehicle Recall Checker](https://truefixauto.co/recall-checker.html) — Check any 17-character VIN or Year/Make/Model against live NHTSA safety recall data with severity-scored verdicts.
-- [VIN Validator](https://truefixauto.co/vin-validator.html) — Type a 17-character VIN to check the ISO 3779 check digit, decode the vehicle with NHTSA, and open a recall check.
+- [VIN Decoder](https://truefixauto.co/vin-validator.html) — Type a 17-character VIN to check the ISO 3779 check digit, decode the vehicle with NHTSA, and open a recall check.
 - [What's Due](https://truefixauto.co/whats-due.html) — What's due on my car? Enter a vehicle or VIN and mileage for a checklist of what needs attention today, what's coming up next, and what is not on that car. Covers 65 models from 16 makes. The 30k / 60k / 90k milestone guide is at https://truefixauto.co/maintenance-schedule-colorado-springs.html.
 - [Is It Safe to Drive?](https://truefixauto.co/is-it-safe-to-drive.html) — Start with what's happening, check for danger signs, then get one red, amber, or green next step. Covers both Safe to Drive and Noises.
 
