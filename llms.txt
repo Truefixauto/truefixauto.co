@@ -1,13 +1,13 @@
 # TrueFix Auto
 
-> Veteran-owned, family-run auto repair shop in Colorado Springs, Colorado, rated 5.0 stars from 145 Google reviews.
+> Veteran-owned, family-run auto repair shop in Colorado Springs, Colorado, rated 5.0 stars from 146 Google reviews.
 
 - Business: TrueFix Auto, a veteran-owned, family-run auto repair shop. Tagline: "Where Integrity Drives."
 - Owner: Cowboy
 - Address: 3826 E Pikes Peak Ave, Colorado Springs, CO 80909
 - Phone: (719) 877-3191
 - Hours: Monday to Saturday, 9:00 AM to 5:00 PM. Sunday closed.
-- Google rating: 5.0 stars from 145 Google reviews
+- Google rating: 5.0 stars from 146 Google reviews
 - Warranty: Qualifying repairs are backed by a 24 month / 24,000 mile parts and labor warranty. Coverage starts on the day the repairs are completed (the invoice date) and lasts 24 months or 24,000 miles, whichever comes first.
 - Booking: Schedule Service online at https://booking.tekmetric.com/?shop=3cb3215a-6490-4fc7-a79a-b58e09e67d48 or call (719) 877-3191.
 
