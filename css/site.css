@@ -2785,20 +2785,22 @@ main h2 {
     max-width: none;
   }
   .footer .footer-links:not(.footer-social) {
-    gap: 6px 12px;
-    row-gap: 6px;
-    column-gap: 12px;
+    gap: 4px 10px;
+    row-gap: 4px;
+    column-gap: 10px;
     padding-top: 0;
+    padding-right: 0;
+    flex: 0 0 auto;
     width: calc(100% + 36px);
     max-width: none;
   }
   .footer .footer-links:not(.footer-social) a,
   .footer .footer-links:not(.footer-social) a:link {
-    font-size: 12px;
-    letter-spacing: 0.05em;
+    font-size: 11px;
+    letter-spacing: 0.02em;
     min-height: auto;
     min-width: 0;
-    padding: 4px 0;
+    padding: 3px 0;
   }
   .footer p.serving {
     font-size: 13px;
