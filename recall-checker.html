@@ -37,7 +37,7 @@ toolbox: true
 <link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=78">
+<link rel="stylesheet" href="css/site.css?v=79">
 <link rel="stylesheet" href="css/recall-checker.css?v=3">
 <link rel="stylesheet" href="css/copy-notes.css?v=1">
 <link rel="stylesheet" href="css/toolbox-share.css?v=2">
@@ -99,18 +99,18 @@ toolbox: true
       <div>
         <label for="rc-make">Make</label>
         <select id="rc-make" name="make"></select>
-        <input id="rc-make-fallback" type="text" hidden placeholder="Make">
+        <input id="rc-make-fallback" type="text" hidden placeholder="Make" aria-label="Make">
       </div>
       <div>
         <label for="rc-model">Model</label>
         <select id="rc-model" name="model"></select>
-        <input id="rc-model-fallback" type="text" hidden placeholder="Model">
+        <input id="rc-model-fallback" type="text" hidden placeholder="Model" aria-label="Model">
       </div>
       <button class="rc-go" type="submit">Check →</button>
     </form>
     <ul class="rc-trust">
       <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg>Official NHTSA data</li>
-      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 19c1.5-3 4-4.5 7-4.5S17.5 16 19 19"/></svg>No tracking, no signup</li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 19c1.5-3 4-4.5 7-4.5S17.5 16 19 19"/></svg>No VIN tracking or storage, no signup</li>
       <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h4l2-6 4 12 2-6h4"/></svg>Live results</li>
       <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.2 6.6H21l-5.4 4 2.1 6.4L12 16.8 6.3 20l2.1-6.4L3 9.6h6.8z"/></svg>Severity-scored verdicts</li>
     </ul>

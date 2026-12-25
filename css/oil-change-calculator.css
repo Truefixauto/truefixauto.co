@@ -225,6 +225,8 @@
   background: #609848;
   border-color: #609848;
   color: #0d1810;
+  text-decoration: none;
+  text-align: center;
 }
 .tfa-oil-calc-toolbox {
   display: inline-block;

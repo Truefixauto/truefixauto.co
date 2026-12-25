@@ -38,7 +38,11 @@
         <button type="button" data-oil-copy>Copy Result</button>
         <button type="button" data-oil-share>Share</button>
       </div>
+      {% if include.phone_book %}
+      <a class="tfa-oil-calc-book" href="tel:{{ site.data.business.phone_tel }}">Call (719) 877-3191 to Book Mobile Service</a>
+      {% else %}
       <button class="tfa-oil-calc-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
+      {% endif %}
       <a class="tfa-oil-calc-toolbox" href="/toolbox.html">Explore the full TrueFix Toolbox →</a>
     </div>
   </div>
