@@ -31,8 +31,8 @@
     var cue = toggle.querySelector(".tb-drawer-cue");
     if (cue) {
       cue.textContent = open
-        ? "↑ Push Closed Guides Drawer"
-        : "↓ Pull Open Guides Drawer";
+        ? "Push to close ▴"
+        : "Pull to open ▾";
     }
   }
 
