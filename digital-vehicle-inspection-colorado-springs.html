@@ -38,6 +38,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/digital-vehicle-inspection-780.webp" type="image/webp" imagesrcset="img/digital-vehicle-inspection-780.webp 780w, img/digital-vehicle-inspection-1200.webp 1200w, img/digital-vehicle-inspection.webp 1555w" imagesizes="(max-width: 900px) calc(100vw - 40px), 580px" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=78">
+<link rel="stylesheet" href="css/dvi-scan.css?v=1">
 <style>
 .dvi-sample {
   background: #07090d;
@@ -162,6 +163,7 @@ main .tb-callout {
   <div class="wrap">
     <h2 id="dvi-sample-heading">Try a Live Sample Digital Inspection</h2>
     <p class="dvi-sample-lead">Open a sample TrueFix report, tap a finding, and see the same measurements and notes a customer gets after the visit.</p>
+    {% include dvi-scan.html layout="horizontal" mode="preview" uid="service-scan" %}
     <p class="dvi-sample-bar"><strong>2022 Mazda CX-5</strong> · 27 Points Checked · 21 Good · 4 Monitor · 2 Needs Attention</p>
     <div class="dvi-sample-grid">
       <a class="dvi-sample-card" href="/sample-inspection.html#item-front-brake-pads">
@@ -312,6 +314,7 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
 ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
 if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();</script>
+<script src="js/dvi-scan.js?v=1" defer></script>
 <script src="js/site.js?v=30" defer></script>
 </body>
 </html>

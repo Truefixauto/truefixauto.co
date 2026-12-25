@@ -40,7 +40,8 @@ layout: null
 <link rel="preload" as="image" href="img/shop-exterior-960.webp" type="image/webp" imagesrcset="img/shop-exterior-640.webp 640w, img/shop-exterior-960.webp 960w, img/shop-exterior-1280.webp 1280w, img/shop-exterior-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" href="css/site.css?v=78" as="style">
 <link rel="stylesheet" href="css/site.css?v=78">
-<link rel="stylesheet" href="css/toolbox.css?v=21">
+<link rel="stylesheet" href="css/toolbox.css?v=22">
+<link rel="stylesheet" href="css/dvi-scan.css?v=1">
 <link rel="stylesheet" href="css/scroll-reveal.css">
 <script>
 (function () {
@@ -861,6 +862,7 @@ layout: null
       <span class="eyebrow">See what we see</span>
       <h2><a class="heading-link" href="digital-vehicle-inspection-colorado-springs.html">Digital vehicle inspections</a></h2>
       <p><a href="digital-vehicle-inspection-colorado-springs.html">Photos and notes</a> from the inspection, before you approve any work.</p>
+      <div class="dvi-home-scan">
       <ul class="check-grid">
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3"/></svg>
@@ -884,6 +886,8 @@ layout: null
           </div>
         </li>
       </ul>
+      {% include dvi-scan.html layout="vertical" mode="preview" uid="home-scan" %}
+      </div>
       <div class="btns">
         <a class="btn btn-book" href="digital-vehicle-inspection-colorado-springs.html">See how it works</a>
         <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
@@ -1161,6 +1165,7 @@ if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){
 <script src="js/toolbox-chest.js?v=3" defer></script>
 <script src="js/toolbox-mobile.js?v=2" defer></script>
 <script src="js/home-symptoms.js?v=1" defer></script>
+<script src="js/dvi-scan.js?v=1" defer></script>
 <script src="js/site.js?v=30" defer></script>
 <script src="js/scroll-reveal.js"></script>
 <script>

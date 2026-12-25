@@ -480,8 +480,10 @@
   .tfa-drive { left: 16px; bottom: 68px; }
 }
 @media (max-width: 640px) {
-  .tfa-drive { left: 16px; }
-  .tfa-drive-launch { width: 50px; height: 50px; padding: 4px; }
+  .tfa-drive { left: 10px; bottom: 58px; }
+  .tfa-drive-launch { width: 44px; height: 44px; padding: 3px; border-radius: 20%; }
+  .tfa-drive-icon,
+  .tfa-drive-icon img { max-width: 34px; }
   .tfa-drive-q { top: 2px; right: 4px; font-size: 10px; }
   .tfa-drive-tip { font-size: 12px; left: 0; width: max-content; max-width: min(210px, calc(100vw - 32px)); white-space: nowrap; }
   .tfa-drive-title { font-size: 22px; }
@@ -576,8 +578,10 @@
   }
   function place() {
     var barBox = callbarBox();
-    var bottom = barBox ? Math.ceil(barBox.height) + 12 : 16;
-    root.style.left = '16px';
+    var mobileTuck = window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
+    var gap = mobileTuck ? 6 : 12;
+    var bottom = barBox ? Math.ceil(barBox.height) + gap : (mobileTuck ? 10 : 16);
+    root.style.left = mobileTuck ? '10px' : '16px';
     root.style.bottom = bottom + 'px';
   }
   function drawLeads() {
