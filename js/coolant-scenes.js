@@ -1,48 +1,96 @@
 (function () {
   var K = window.TFASceneKit;
-  function tank(level, color) {
-    return '<rect x="230" y="70" width="180" height="200" rx="18" fill="#D7E8F2" opacity="0.28"/>' +
-      '<rect x="230" y="70" width="180" height="200" rx="18" fill="none" stroke="#F4F1EA" stroke-width="6"/>' +
-      '<rect x="246" y="' + level + '" width="148" height="' + (254 - level) + '" rx="10" fill="' + color + '"/>' +
-      '<path d="M230 120 H410 M230 210 H410" stroke="#F4F1EA" stroke-width="3"/>' +
-      K.txt(448, 126, "MAX", K.WHITE, 16) +
-      K.txt(444, 216, "MIN", K.WHITE, 16);
+
+  function scene1() {
+    return K.wrap(
+      K.carSide(48, 88, {}) +
+      K.tempGauge(430, 150, true) +
+      '<rect x="392" y="230" width="196" height="48" rx="12" fill="#3A1515" stroke="' + K.RED + '" stroke-width="3"/>' +
+      K.txt(490, 260, "NEVER OPEN HOT", K.WHITE, 16) +
+      K.txt(320, 42, "HOOD CLOSED  ·  ENGINE COLD", K.MINT, 20) +
+      K.txt(320, 332, "WAIT UNTIL THE GAUGE SITS ON C", K.WHITE, 16),
+      "Cold engine with the hood closed, temperature gauge at C, and a never-open-hot warning"
+    );
   }
-  function scene(step) {
-    var inner = "";
-    if (step === 1) {
-      inner = '<circle cx="220" cy="170" r="70" fill="#3D4A46"/>' +
-        K.txt(220, 176, "COLD", K.MINT, 28) +
-        '<rect x="360" y="110" width="120" height="120" rx="60" fill="#2B4D38"/>' +
-        K.txt(420, 176, "CAP", K.WHITE, 20) +
-        '<path d="M372 122 L468 218 M468 122 L372 218" stroke="#E03E3E" stroke-width="10" stroke-linecap="round"/>' +
-        K.txt(320, 320, "NEVER OPEN A HOT CAP", K.RED, 18);
-    } else if (step === 2) {
-      inner = tank(150, "#3D6E4F") + K.txt(320, 320, "OVERFLOW TANK", K.MINT, 18);
-    } else if (step === 3) {
-      inner = tank(168, "#3D6E4F") + K.txt(320, 50, "READ FROM THE SIDE", K.MINT, 18) + K.txt(320, 320, "COLD MIN / MAX", K.WHITE, 18);
-    } else if (step === 4) {
-      inner = '<circle cx="150" cy="160" r="42" fill="#3D6E4F"/>' +
-        '<circle cx="250" cy="160" r="42" fill="#E07A2F"/>' +
-        '<circle cx="350" cy="160" r="42" fill="#E08AB0"/>' +
-        '<circle cx="470" cy="160" r="42" fill="#8A5A32"/>' +
-        K.txt(150, 230, "GREEN", K.MINT, 14) +
-        K.txt(250, 230, "ORANGE", K.AMBER, 14) +
-        K.txt(350, 230, "PINK", K.WHITE, 14) +
-        K.txt(470, 230, "RUSTY", K.RED, 14) +
-        K.txt(320, 70, "CHECK COOLANT COLOR", K.WHITE, 20);
-    } else if (step === 5) {
-      inner = tank(190, "#3D6E4F") +
-        '<rect x="70" y="120" width="90" height="120" rx="14" fill="#2B4D38"/>' +
-        K.txt(115, 186, "50/50", K.WHITE, 18) +
-        K.txt(320, 320, "TOP OFF ONLY IF SLIGHTLY LOW", K.MINT, 16);
-    } else {
-      inner = '<rect x="150" y="90" width="340" height="140" rx="18" fill="#2B4D38"/>' +
-        K.txt(320, 150, "CALL TRUEFIX", K.WHITE, 24) +
-        K.txt(320, 190, "(719) 877-3191", K.MINT, 20) +
-        K.txt(320, 300, "IF IT KEEPS DROPPING OR LOOKS MILKY", K.AMBER, 15);
+
+  function scene2() {
+    return K.wrap(
+      K.hoodBay() +
+      '<rect x="400" y="70" width="90" height="78" rx="8" fill="#1A2420"/>' +
+      K.coolantTank(400, 68, 0.62, "#3D9A64") +
+      '<circle cx="250" cy="168" r="26" fill="#6D7882" stroke="#C5CED6" stroke-width="3"/>' +
+      K.txt(250, 174, "CAP", K.WHITE, 12) +
+      '<path d="M228 146 L272 190 M272 146 L228 190" stroke="' + K.RED + '" stroke-width="5" stroke-linecap="round"/>' +
+      K.txt(250, 214, "NOT THIS CAP", K.RED, 13) +
+      K.txt(320, 42, "FIND THE TRANSLUCENT RESERVOIR", K.MINT, 18) +
+      K.txt(320, 338, "PLASTIC TANK ONLY  ·  RADIATOR CAP STAYS SHUT", K.WHITE, 14),
+      "Engine bay highlighting the translucent coolant overflow reservoir, not the metal radiator cap"
+    );
+  }
+
+  function scene3() {
+    return K.wrap(
+      K.coolantTank(230, 58, 0.58, "#3D9A64") +
+      K.txt(470, 118, "READ FROM", K.WHITE, 18) +
+      K.txt(470, 144, "THE SIDE", K.MINT, 18) +
+      K.txt(470, 188, "COLD MIN / MAX", K.AMBER, 16) +
+      K.txt(320, 42, "COOLANT LEVEL IN THE TANK", K.MINT, 20) +
+      K.txt(320, 332, "LEVEL SHOULD SIT BETWEEN THE COLD MARKS", K.WHITE, 15),
+      "Close-up of the translucent coolant tank with COLD MIN and MAX lines"
+    );
+  }
+
+  function scene4() {
+    return K.wrap(
+      '<circle cx="150" cy="150" r="48" fill="#3D9A64"/>' +
+      '<circle cx="270" cy="150" r="48" fill="#E07A2F"/>' +
+      '<circle cx="390" cy="150" r="48" fill="#E08AB0"/>' +
+      '<circle cx="510" cy="150" r="48" fill="#8A5A32"/>' +
+      K.txt(150, 222, "GREEN", K.MINT, 14) +
+      K.txt(270, 222, "ORANGE", K.AMBER, 14) +
+      K.txt(390, 222, "PINK", K.WHITE, 14) +
+      K.txt(510, 222, "RUSTY / OILY", K.RED, 13) +
+      K.txt(320, 42, "CHECK COOLANT COLOR", K.MINT, 20) +
+      K.txt(270, 268, "CLEAN", K.MINT, 16) +
+      K.txt(510, 268, "STOP AND CHECK", K.RED, 14) +
+      K.txt(320, 332, "MILKY OR RUSTY COOLANT NEEDS A SHOP LOOK", K.WHITE, 15),
+      "Clean green, orange, and pink coolant compared with rusty or oily coolant"
+    );
+  }
+
+  function scene5() {
+    return K.wrap(
+      K.coolantTank(250, 70, 0.38, "#3D9A64") +
+      '<rect x="78" y="108" width="92" height="130" rx="12" fill="#2B4D38" stroke="' + K.MINT + '" stroke-width="3"/>' +
+      K.txt(124, 168, "50/50", K.WHITE, 20) +
+      K.txt(124, 194, "PREMIX", K.MINT, 14) +
+      K.arrow(180, 168, 240, 150, K.AMBER, 4) +
+      K.txt(470, 150, "ONLY IF", K.WHITE, 16) +
+      K.txt(470, 176, "SLIGHTLY LOW", K.AMBER, 16) +
+      K.txt(470, 204, "AND COLD", K.MINT, 16) +
+      K.txt(320, 42, "TOP OFF WITH 50/50 PREMIX", K.MINT, 20) +
+      K.txt(320, 332, "NEVER OPEN THE SYSTEM WHILE IT IS HOT", K.RED, 15),
+      "Slightly low coolant tank being topped off with 50/50 premix while cold"
+    );
+  }
+
+  function scene6() {
+    return K.wrap(
+      K.coolantTank(120, 70, 0.22, "#8A5A32") +
+      '<rect x="360" y="96" width="220" height="140" rx="16" fill="#2B4D38"/>' +
+      K.txt(470, 146, "CALL TRUEFIX", K.WHITE, 22) +
+      K.txt(470, 180, "(719) 877-3191", K.MINT, 18) +
+      K.txt(470, 210, "LEVEL DROPPING", K.AMBER, 14) +
+      K.txt(320, 42, "IF IT KEEPS DROPPING OR LOOKS MILKY", K.MINT, 18) +
+      K.txt(320, 332, "A SLOW LEAK DOES NOT FIX ITSELF", K.WHITE, 16),
+      "Low rusty coolant tank beside a call TrueFix badge"
+    );
+  }
+
+  var SCENES = [scene1, scene2, scene3, scene4, scene5, scene6];
+  window.TFAGuideScenes = {
+    render: function (step) {
+      return SCENES[Math.max(0, Math.min(5, step - 1))]();
     }
-    return K.wrap(inner, "Coolant check step " + step);
-  }
-  window.TFAGuideScenes = { render: scene };
+  };
 })();
