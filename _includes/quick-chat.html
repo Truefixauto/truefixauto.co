@@ -161,6 +161,83 @@
   var form = root.querySelector('.tfa-qq-form');
   var input = document.getElementById('tfa-qq-q');
   var SHOP = '3cb3215a-6490-4fc7-a79a-b58e09e67d48';
+  var HOLIDAY_DETAIL = 'Closed Thursday, Dec. 24 and Friday, Dec. 25, 2026. Open Saturday, Dec. 26 (9 AM–5 PM), Thursday, Dec. 31, and Friday, Jan. 1.';
+  var HOURS_TAIL = 'Regular shop hours are Monday to Saturday, 9:00 AM to 5:00 PM at 3826 E Pikes Peak Ave, Colorado Springs, CO 80909. Closed Sundays. After-hours vehicle drop-off is available. Call (719) 877-3191.';
+  var HOLIDAY_WINDOW_END = Date.UTC(2027, 0, 2, 7, 0, 0);
+
+  function nowMs() {
+    return (typeof window.__tfaNow === 'number') ? window.__tfaNow : Date.now();
+  }
+
+  function denverParts() {
+    var hour = 12;
+    var weekday = '';
+    var year = 0;
+    var month = 0;
+    var day = 0;
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver', weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(nowMs()));
+      parts.forEach(function (part) {
+        if (part.type === 'hour') hour = parseInt(part.value, 10);
+        if (part.type === 'weekday') weekday = part.value;
+        if (part.type === 'year') year = parseInt(part.value, 10);
+        if (part.type === 'month') month = parseInt(part.value, 10);
+        if (part.type === 'day') day = parseInt(part.value, 10);
+      });
+    } catch (err) {
+      var fallback = new Date(nowMs());
+      hour = fallback.getHours();
+      year = fallback.getFullYear();
+      month = fallback.getMonth() + 1;
+      day = fallback.getDate();
+      weekday = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][fallback.getDay()];
+    }
+    return { hour: hour, weekday: weekday, year: year, month: month, day: day };
+  }
+
+  function holidayWindowActive() {
+    return nowMs() < HOLIDAY_WINDOW_END;
+  }
+
+  function isHolidayOpenDay(parts) {
+    return (parts.year === 2026 && parts.month === 12 && (parts.day === 26 || parts.day === 31))
+      || (parts.year === 2027 && parts.month === 1 && parts.day === 1);
+  }
+
+  function isHolidayClosedDay(parts) {
+    return parts.year === 2026 && parts.month === 12 && (parts.day === 24 || parts.day === 25);
+  }
+
+  function hoursAnswer(kind) {
+    var actions = ['call', 'book', 'directions'];
+    if (kind === 'holidayhours' && !holidayWindowActive()) {
+      return { text: HOURS_TAIL + ' For upcoming holiday schedules, call (719) 877-3191.', actions: actions };
+    }
+    if (holidayWindowActive() && (kind === 'holidayhours' || kind === 'christmas' || kind === 'opentoday')) {
+      var parts = denverParts();
+      var lead = '';
+      if (kind === 'opentoday') {
+        if (isHolidayClosedDay(parts)) lead = "We're closed today for the holiday. ";
+        else if (parts.weekday === 'Sun') lead = "We're closed today (Sunday). ";
+        else if (isHolidayOpenDay(parts)) lead = "Yes — we're open today, 9:00 AM to 5:00 PM. ";
+        else if (parts.weekday !== 'Sun') lead = "Yes — we're open today, 9:00 AM to 5:00 PM. ";
+      } else if (kind === 'christmas') {
+        lead = "We're closed on Christmas Day (Friday, Dec. 25, 2026) and also closed Thursday, Dec. 24. ";
+      }
+      return { text: lead + 'Holiday hours: ' + HOLIDAY_DETAIL + ' ' + HOURS_TAIL, actions: actions };
+    }
+    if (kind === 'opentoday') {
+      var today = denverParts();
+      if (today.weekday === 'Sun') {
+        return { text: "We're closed today (Sunday). " + HOURS_TAIL, actions: actions };
+      }
+      if (today.hour < 9 || today.hour >= 17) {
+        return { text: "The bays are closed right now. Shop hours today are 9:00 AM to 5:00 PM. " + HOURS_TAIL, actions: actions };
+      }
+      return { text: "Yes — we're open right now until 5:00 PM. " + HOURS_TAIL, actions: actions };
+    }
+    return null;
+  }
 
   var topics = [
     { id: 'hours', label: 'Hours & location', text: "We're open Monday to Saturday, 9-5, at 3826 E Pikes Peak Ave, Colorado Springs, CO 80909.", actions: ['call', 'directions'] },
@@ -367,6 +444,8 @@
   }
 
   function byId(id) {
+    var hours = hoursAnswer(id);
+    if (hours) return hours;
     for (var i = 0; i < topics.length; i++) if (topics[i].id === id) return topics[i];
     return extras[id] || extras.fallback;
   }
@@ -387,6 +466,9 @@
     var s = (raw || '').toLowerCase();
     if (!s.trim()) return null;
     if (/\bsundays?\b/.test(s)) return 'sunday';
+    if (/\bholiday\b/.test(s) && /\bhour/.test(s)) return 'holidayhours';
+    if (/\bopen today\b|are you open today|open right now/.test(s)) return 'opentoday';
+    if (/christmas|\bdec(?:ember)?\.?\s*25\b|\bxmas\b/.test(s) && /\bopen\b/.test(s)) return 'christmas';
     if (urgentBrakes(s)) return 'brakesafety';
     if (/oil/.test(s) && /light|pressure|warning/.test(s)) return 'oillight';
     if (/overheat|temperature gauge|temp gauge|running hot|runs hot|\bsteam\b|coolant light|temperature light|temp light|(?:gauge|temp(?:erature)?).{0,24}(?:in the )?red|(?:in the )?red.{0,16}(?:gauge|temp)/.test(s)) return 'overheat';

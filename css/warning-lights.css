@@ -283,7 +283,6 @@ html, body { background: #0b0e13; }
 }
 #tfa-lights .wl-sheet-back { display: none; }
 @media (max-width: 767px) {
-  #tfa-lights .nav-actions { display: none !important; }
   #tfa-lights .nav .wrap { padding-bottom: 0; }
   #tfa-lights .wl-stage { height: 332px; }
 }
