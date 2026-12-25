@@ -49,23 +49,38 @@
   color: #e8f6dc;
 }
 #tfa-toolbox .tb-drawer-handle {
+  position: relative;
   display: grid;
   place-items: center;
-  width: min(280px, 72%);
-  height: 22px;
+  width: min(292px, 74%);
+  height: 26px;
 }
+#tfa-toolbox .tb-drawer-handle::before,
+#tfa-toolbox .tb-drawer-handle::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  width: 14px;
+  height: 20px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #ece7dc 0%, #9a9488 48%, #5f5b53 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 2px 3px rgba(0, 0, 0, 0.45);
+}
+#tfa-toolbox .tb-drawer-handle::before { left: 0; }
+#tfa-toolbox .tb-drawer-handle::after { right: 0; }
 #tfa-toolbox .tb-drawer-handle-bar {
   display: block;
-  width: 100%;
+  width: calc(100% - 16px);
   height: 14px;
   border-radius: 999px;
   background:
-    linear-gradient(180deg, #f4f1ea 0%, #c5c0b4 18%, #8d887c 48%, #d9d3c6 72%, #6f6a60 100%);
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #f7f4ee 0%, #c9c3b6 18%, #8a8478 48%, #ddd7cb 72%, #6a655c 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    inset 0 -2px 3px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.38),
     0 2px 0 #2a2e28,
-    0 6px 10px rgba(0, 0, 0, 0.4);
+    0 7px 12px rgba(0, 0, 0, 0.42);
 }
 #tfa-toolbox .tb-drawer-face:hover .tb-drawer-handle-bar,
 #tfa-toolbox .tb-drawer-face:focus-visible .tb-drawer-handle-bar {
@@ -106,16 +121,16 @@
 #tfa-toolbox .tb-foam {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
-  padding: 14px;
+  gap: 12px;
+  padding: 16px;
   border-radius: 12px;
   background:
-    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.04), transparent 36%),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.015) 0 1px, transparent 1px 3px),
-    #1b1f1c;
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.045), transparent 36%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px),
+    #242824;
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    inset 0 10px 18px rgba(0, 0, 0, 0.28);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+    inset 0 12px 20px rgba(0, 0, 0, 0.32);
 }
 #tfa-toolbox .tb-foam-slot {
   display: grid;
@@ -124,37 +139,43 @@
   gap: 6px;
   min-width: 0;
   min-height: 148px;
-  padding: 12px 8px 10px;
+  padding: 14px 8px 12px;
   border: 0;
-  border-radius: 16px;
-  background: #101411;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.03), transparent 42%),
+    #0c100d;
   color: #f3ebdd;
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   box-shadow:
-    inset 0 10px 16px rgba(0, 0, 0, 0.72),
-    inset 0 -2px 0 rgba(255, 255, 255, 0.03),
-    inset 0 0 0 2px #16351c,
-    inset 0 0 0 5px #2f8a3c,
+    inset 0 14px 20px rgba(0, 0, 0, 0.82),
+    inset 0 -8px 14px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 3px #0f2a16,
+    0 0 0 4px #2f9a40,
+    0 0 0 6px #1a5c28,
     0 1px 0 rgba(255, 255, 255, 0.04);
 }
 #tfa-toolbox .tb-foam-slot:hover,
 #tfa-toolbox .tb-foam-slot:focus-visible {
   box-shadow:
-    inset 0 10px 16px rgba(0, 0, 0, 0.72),
-    inset 0 0 0 2px #1f7a38,
-    inset 0 0 0 5px #4ade80,
-    0 0 0 1px rgba(74, 222, 128, 0.35);
+    inset 0 14px 20px rgba(0, 0, 0, 0.82),
+    inset 0 -8px 14px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 3px #145c28,
+    0 0 0 4px #4ade80,
+    0 0 0 6px #1f7a38;
 }
 #tfa-toolbox .tb-foam-slot.is-active,
 #tfa-toolbox .tb-foam-slot[aria-pressed="true"] {
-  background: #0d1610;
+  background: #0b140e;
   box-shadow:
-    inset 0 12px 18px rgba(0, 0, 0, 0.78),
-    inset 0 0 0 2px #145c28,
-    inset 0 0 0 5px #4ade80,
-    0 0 14px rgba(74, 222, 128, 0.22);
+    inset 0 16px 22px rgba(0, 0, 0, 0.86),
+    inset 0 -8px 14px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 3px #145c28,
+    0 0 0 4px #4ade80,
+    0 0 0 6px #227a32,
+    0 0 16px rgba(74, 222, 128, 0.2);
 }
 #tfa-toolbox .tb-foam-icon {
   display: grid;
