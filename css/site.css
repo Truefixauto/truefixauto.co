@@ -388,14 +388,14 @@ p, li, label, summary { color: inherit; background: transparent; }
 }
 .hero.hero-tools {
   background-color: #0a100c;
-  background-image: url("../img/shop-exterior.webp");
+  background-image: url("../img/hero/shop-bays.webp");
   background-size: cover;
-  background-position: center 45%;
+  background-position: 38% 34%;
   background-repeat: no-repeat;
 }
 @media (max-width: 768px) {
   .hero.hero-tools {
-    background-position: 38% 45%;
+    background-position: 42% 38%;
   }
 }
 .hero.hero-tools::before {
@@ -412,6 +412,14 @@ p, li, label, summary { color: inherit; background: transparent; }
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+}
+.hero.hero-service-photo[style*="shop-bays.webp"] {
+  background-position: 38% 34%;
+}
+@media (max-width: 768px) {
+  .hero.hero-service-photo[style*="shop-bays.webp"] {
+    background-position: 42% 38%;
+  }
 }
 .hero.hero-service-photo::before {
   background: linear-gradient(90deg, rgba(17,17,17,0.88) 0%, rgba(17,17,17,0.72) 48%, rgba(17,17,17,0.38) 100%);
