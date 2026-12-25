@@ -1,23 +1,9 @@
-{%- assign scan_layout = include.layout | default: "vertical" -%}
-{%- assign scan_mode = include.mode | default: "preview" -%}
 {%- assign scan_uid = include.uid | default: "dvi-scan" -%}
-<div class="dvi-scan dvi-scan--{{ scan_layout }}{% if scan_mode == 'sample' %} dvi-scan--sample{% endif %}" data-dvi-scan data-mode="{{ scan_mode }}">
-  {%- if scan_layout == "horizontal" -%}
-  <div class="dvi-scan-strip">
-    <div class="dvi-scan-copy">
-      <p class="dvi-scan-kicker">2022 Mazda CX-5 sample</p>
-      <p class="dvi-scan-lead">Tap a glowing dot to preview a finding</p>
-    </div>
-    <div class="dvi-scan-stage dvi-scan-stage--horizontal">
-      {% include dvi-scan-car.html uid=scan_uid %}
-    </div>
-  </div>
-  {%- else -%}
+<div class="dvi-scan dvi-scan--vertical" data-dvi-scan data-mode="preview">
   <div class="dvi-scan-stage dvi-scan-stage--vertical">
     {% include dvi-scan-car.html uid=scan_uid %}
   </div>
-  {%- endif -%}
   <div class="dvi-scan-readout" data-dvi-scan-readout aria-live="polite">
-    <p class="dvi-scan-prompt">Tap any glowing dot to preview a finding</p>
+    <p class="dvi-scan-prompt">Tap any pin to preview a finding</p>
   </div>
 </div>

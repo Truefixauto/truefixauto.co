@@ -30,52 +30,26 @@
     }
   };
 
-  function jumpToItem(id) {
-    if (!id) return;
-    if (location.hash === "#" + id) {
-      if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
-    }
-    location.hash = id;
-  }
-
   function renderReadout(root, finding) {
     var box = root.querySelector("[data-dvi-scan-readout]");
     if (!box || !finding) return;
-    var mode = root.getAttribute("data-mode") || "preview";
-    var action = mode === "sample"
-      ? '<button class="dvi-scan-link" type="button" data-dvi-scan-jump="' + finding.item + '">Jump to item ↓</button>'
-      : '<a class="dvi-scan-link" href="/sample-inspection.html#' + finding.item + '">Open sample report →</a>';
     box.innerHTML =
       '<span class="dvi-scan-badge is-' + finding.status + '">' + finding.badge + "</span>" +
       '<p class="dvi-scan-name">' + finding.name + "</p>" +
       '<p class="dvi-scan-note">' + finding.note + "</p>" +
-      action;
-    var jump = box.querySelector("[data-dvi-scan-jump]");
-    if (jump) {
-      jump.addEventListener("click", function () {
-        jumpToItem(jump.getAttribute("data-dvi-scan-jump"));
-      });
-    }
+      '<a class="dvi-scan-link" href="/sample-inspection.html#' + finding.item + '">Open sample report →</a>';
   }
 
   function bind(root) {
     var dots = Array.prototype.slice.call(root.querySelectorAll(".dvi-scan-dot"));
     dots.forEach(function (dot) {
       dot.addEventListener("click", function () {
-        var key = dot.getAttribute("data-finding");
-        var finding = FINDINGS[key];
+        var finding = FINDINGS[dot.getAttribute("data-finding")];
         if (!finding) return;
         dots.forEach(function (other) {
           other.setAttribute("aria-pressed", other === dot ? "true" : "false");
         });
         renderReadout(root, finding);
-        if ((root.getAttribute("data-mode") || "") === "sample") {
-          var target = document.getElementById(finding.item);
-          if (target) {
-            target.classList.add("is-flash");
-            window.setTimeout(function () { target.classList.remove("is-flash"); }, 2200);
-          }
-        }
       });
     });
   }
