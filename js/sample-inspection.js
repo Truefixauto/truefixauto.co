@@ -21,6 +21,19 @@
   var currentCategory = "all";
   var flashTimer = 0;
 
+  (function paintInspectedDate() {
+    var el = document.getElementById("si-inspected");
+    if (!el) return;
+    try {
+      el.textContent = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Denver",
+        month: "short",
+        day: "numeric",
+        year: "numeric"
+      }).format(new Date());
+    } catch (err) {}
+  })();
+
   function counts() {
     var tally = { all: items.length, good: 0, monitor: 0, attention: 0 };
     items.forEach(function (item) {

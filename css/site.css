@@ -1422,6 +1422,7 @@ p.about-closer,
   line-height: 1.2;
 }
 .g-badge .stars { color: #C4A15A; letter-spacing: 0.12em; font-size: 12px; }
+.g-badge-light .stars { color: #946F24; }
 .g-badge:hover { border-color: var(--green); }
 .g-badge-light {
   background: #fff;
@@ -1754,7 +1755,7 @@ aside[aria-label="Call"] { display: contents; }
 .band.cream .hub-card { background: #fff; border: 1px solid rgba(0,0,0,.06); }
 .happy-stars {
   margin: 0 0 12px;
-  color: #C4A15A;
+  color: #946F24;
   letter-spacing: 2px;
   font-size: 16px;
   line-height: 1;

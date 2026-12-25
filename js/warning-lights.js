@@ -396,7 +396,10 @@ function showCopy(id, mode) {
   if (idle) idle.hidden = true;
   if (resultTitle) resultTitle.textContent = view.name;
   if (resultCopy) resultCopy.textContent = view.explain;
-  if (resultIcon) resultIcon.src = iconUrl(view.id);
+  if (resultIcon) {
+    resultIcon.src = iconUrl(view.id);
+    resultIcon.alt = view.name + " dashboard warning light icon";
+  }
   if (resultUrgency) {
     resultUrgency.textContent = view.urgency;
     resultUrgency.setAttribute("data-urgency", view.urgency);
