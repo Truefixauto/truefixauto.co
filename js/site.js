@@ -1012,7 +1012,7 @@ tfaReady(function () {
     else location.href = "https://booking.tekmetric.com/?shop=" + SHOP;
   }
 
-  var COUNT_MS = 2400;
+  var COUNT_MS = 1400;
   var STAR_STAGGER_MS = 240;
 
   function runCount(el, end, duration) {
