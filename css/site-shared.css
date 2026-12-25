@@ -203,7 +203,21 @@
   }
 }
 @media (max-width: 768px) {
+  .footer {
+    padding-top: 20px;
+    padding-bottom: 26px;
+  }
   .footer .wrap { padding-right: 36px; }
+  .footer .footer-social {
+    margin-top: 2px;
+    margin-bottom: 10px;
+  }
+  .footer .footer-links:not(.footer-social) a,
+  .footer .footer-links:not(.footer-social) a:link {
+    min-height: auto;
+    min-width: 0;
+    padding: 4px 0;
+  }
   .footer p.footer-legal {
     margin-top: 0;
     padding-top: 6px;

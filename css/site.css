@@ -2713,7 +2713,7 @@ main h2 {
 
 @media (max-width: 768px) {
   .footer {
-    padding: 18px 0 120px;
+    padding: 20px 0 26px;
   }
   .footer .wrap {
     gap: 6px 10px;
@@ -2753,9 +2753,9 @@ main h2 {
   .footer .tfa-foot-tagline-short { display: inline; }
   .footer .tfa-foot-cta {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
-    gap: 6px 10px;
+    gap: 6px 8px;
     width: calc(100% + 36px);
     max-width: none;
   }
@@ -2763,28 +2763,31 @@ main h2 {
   .footer .tfa-foot-estimate {
     width: auto;
     margin: 0;
+    flex: 0 0 auto;
   }
   .footer .tfa-foot-cta a,
   .footer .tfa-foot-cta a[href^="tel:"] {
     min-height: 40px;
-    min-width: 40px;
-    padding: 8px 2px;
+    min-width: 0;
+    padding: 8px 0;
   }
   .footer .tfa-foot-estimate .btn {
     min-height: 40px;
-    padding: 9px 12px;
+    padding: 9px 10px;
     font-size: 13px;
   }
   .footer .footer-social {
     flex-wrap: nowrap;
     gap: 8px;
     margin-top: 2px;
-    margin-bottom: 0;
+    margin-bottom: 10px;
     width: calc(100% + 36px);
     max-width: none;
   }
   .footer .footer-links:not(.footer-social) {
     gap: 6px 12px;
+    row-gap: 6px;
+    column-gap: 12px;
     padding-top: 0;
     width: calc(100% + 36px);
     max-width: none;
@@ -2793,9 +2796,9 @@ main h2 {
   .footer .footer-links:not(.footer-social) a:link {
     font-size: 12px;
     letter-spacing: 0.05em;
-    min-height: 36px;
+    min-height: auto;
     min-width: 0;
-    padding: 6px 2px;
+    padding: 4px 0;
   }
   .footer p.serving {
     font-size: 13px;
