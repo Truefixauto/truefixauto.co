@@ -1,0 +1,25 @@
+{%- comment -%}
+  Compact Replacing Wiper Blades guide for the service-page photo slot.
+  Usage: {% include compact-wiper-guide.html %}
+{%- endcomment -%}
+{%- assign cwg_uid = include.uid | default: "cwg-title" -%}
+<link rel="stylesheet" href="/css/compact-wiper-guide.css?v=2">
+<figure class="make-photo tfa-cwg-slot">
+  <section class="tfa-cwg" data-compact-wiper-guide aria-labelledby="{{ cwg_uid }}">
+    <p class="tfa-cwg-eyebrow" data-cwg-eyebrow>TRUEFIX GUIDE · STEP 1 OF 7</p>
+    <h2 class="tfa-cwg-title" id="{{ cwg_uid }}">Replacing Wiper Blades</h2>
+    <div class="tfa-cwg-stage" data-cwg-stage aria-live="polite"></div>
+    <div class="tfa-cwg-body">
+      <h3 class="tfa-cwg-step" data-cwg-title>Lift the arm and lay a towel on the glass</h3>
+      <p class="tfa-cwg-copy" data-cwg-copy>Lift the wiper arm carefully and lay a towel on the windshield.</p>
+      <div class="tfa-cwg-nav">
+        <button class="tfa-cwg-btn" type="button" data-cwg-back disabled>← Back</button>
+        <button class="tfa-cwg-btn tfa-cwg-btn-next" type="button" data-cwg-next>Next step →</button>
+      </div>
+      <a class="tfa-cwg-full" href="/replacing-wiper-blades.html">Open full Wiper Guide →</a>
+    </div>
+  </section>
+</figure>
+<script src="/js/guide-scene-kit.js?v=6" defer></script>
+<script src="/js/wiper-scenes.js?v=6" defer></script>
+<script src="/js/compact-wiper-guide.js?v=2" defer></script>
