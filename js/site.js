@@ -896,7 +896,7 @@ tfaReady(function () {
     if (!document.querySelector('link[data-tfa-progress-css]')) {
       var css = document.createElement("link");
       css.rel = "stylesheet";
-      css.href = root + "css/page-progress.css?v=3";
+      css.href = root + "css/page-progress.css?v=4";
       css.setAttribute("data-tfa-progress-css", "1");
       document.head.appendChild(css);
     }
@@ -920,107 +920,6 @@ tfaReady(function () {
   function book() {
     if (typeof onShowBooking === "function") onShowBooking(SHOP);
     else location.href = "https://booking.tekmetric.com/?shop=" + SHOP;
-  }
-
-  function denverNow() {
-    if (typeof window.__tfaNow === "number") return new Date(window.__tfaNow);
-    return new Date();
-  }
-
-  function denverParts(date) {
-    var fmt = new Intl.DateTimeFormat("en-US", {
-      timeZone: "America/Denver",
-      weekday: "short",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit",
-      hourCycle: "h23"
-    });
-    var bag = {};
-    fmt.formatToParts(date).forEach(function (part) {
-      bag[part.type] = part.value;
-    });
-    return {
-      weekday: bag.weekday,
-      ymd: bag.year + "-" + bag.month + "-" + bag.day,
-      hour: parseInt(bag.hour, 10) || 0,
-      minute: parseInt(bag.minute, 10) || 0
-    };
-  }
-
-  var HOLIDAY = {
-    "2026-12-24": "closed",
-    "2026-12-25": "closed",
-    "2026-12-26": "open",
-    "2026-12-31": "open",
-    "2027-01-01": "open"
-  };
-
-  function hoursFor(parts) {
-    if (HOLIDAY[parts.ymd] === "closed") return null;
-    if (HOLIDAY[parts.ymd] === "open") return { open: 9, close: 17 };
-    if (parts.weekday === "Sun") return null;
-    return { open: 9, close: 17 };
-  }
-
-  function addDays(date, days) {
-    return new Date(date.getTime() + days * 86400000);
-  }
-
-  function nextOpenLabel(fromDate) {
-    var i;
-    var now = denverParts(fromDate);
-    for (i = 0; i < 10; i++) {
-      var probe = denverParts(addDays(fromDate, i));
-      var hours = hoursFor(probe);
-      if (!hours) continue;
-      if (i === 0 && now.hour >= hours.close) continue;
-      if (i === 0 && now.hour < hours.open) {
-        return es ? "Abre hoy 9 AM" : "Opens today 9 AM";
-      }
-      if (i === 0) continue;
-      var day = probe.weekday;
-      if (es) {
-        var esDays = { Sun: "dom", Mon: "lun", Tue: "mar", Wed: "mié", Thu: "jue", Fri: "vie", Sat: "sáb" };
-        return "Abre " + (esDays[day] || day) + " 9 AM";
-      }
-      return "Opens " + day + " 9 AM";
-    }
-    return es ? "Cerrado" : "Closed";
-  }
-
-  function statusCopy() {
-    var now = denverNow();
-    var parts = denverParts(now);
-    var hours = hoursFor(parts);
-    var open = !!(hours && (parts.hour > hours.open || (parts.hour === hours.open && parts.minute >= 0)) && parts.hour < hours.close);
-    if (open) {
-      return {
-        open: true,
-        text: es ? "Abierto · Cierra 5 PM" : "Open now · Closes 5 PM",
-        shortText: es ? "Abierto · 5 PM" : "Open · Closes 5 PM"
-      };
-    }
-    var next = nextOpenLabel(now);
-    return {
-      open: false,
-      text: (es ? "Cerrado · " : "Closed · ") + next,
-      shortText: (es ? "Cerrado · " : "Closed · ") + next.replace("Opens ", "").replace("Abre ", "")
-    };
-  }
-
-  function paintOpenNow() {
-    var copy = statusCopy();
-    document.querySelectorAll("[data-open-now]").forEach(function (node) {
-      node.hidden = false;
-      node.classList.toggle("is-open", copy.open);
-      node.classList.toggle("is-closed", !copy.open);
-      node.innerHTML = '<span class="tfa-open-dot" aria-hidden="true"></span><span class="tfa-open-label"></span>';
-      node.querySelector(".tfa-open-label").textContent = copy.text;
-      node.setAttribute("aria-label", copy.text);
-    });
   }
 
   function runCount(el, end, duration) {
@@ -1258,14 +1157,18 @@ tfaReady(function () {
     if (search) search.addEventListener("input", apply);
   }
 
-  function armSocket() {
-    var socket = document.querySelector(".tfa-404-socket");
-    if (!socket) return;
-    socket.addEventListener("click", function () {
-      if (reduce) return;
-      socket.classList.remove("is-roll");
-      void socket.offsetWidth;
-      socket.classList.add("is-roll");
+  function armBay() {
+    var bay = document.querySelector(".tfa-bay");
+    if (!bay) return;
+    var door = bay.querySelector(".tfa-bay-door");
+    function settle() { bay.classList.add("is-settled"); }
+    if (reduce) settle();
+    else if (door) door.addEventListener("animationend", settle);
+    else settle();
+    bay.addEventListener("click", function () {
+      settle();
+      var open = bay.classList.toggle("is-open");
+      bay.setAttribute("aria-expanded", open ? "true" : "false");
     });
   }
 
@@ -1277,8 +1180,6 @@ tfaReady(function () {
   }
 
   function start() {
-    paintOpenNow();
-    window.setInterval(paintOpenNow, 30000);
     syncNavH();
     window.addEventListener("resize", syncNavH);
     armReviewTrust();
@@ -1287,7 +1188,7 @@ tfaReady(function () {
     armCoupons();
     armFinancing();
     armVehicles();
-    armSocket();
+    armBay();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
