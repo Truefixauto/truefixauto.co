@@ -7,74 +7,184 @@
     else fn();
   }
 
-  /* holiday hours timer */
+  /* New Year's marquee: fireworks, copy code, dismiss, hide at Jan 2, 2027 5:00 PM America/Denver */
 (function(){
-  // Hide after Saturday, Dec. 26, 2026: Dec. 27, 2026 00:00 America/Denver (MST, UTC-7) = 2026-12-27T07:00:00Z
-  var HIDE_AT=Date.UTC(2026,11,27,7,0,0);
+  // Jan 2, 2027 17:00:00 America/Denver (MST, UTC-7) = 2027-01-03T00:00:00Z
+  var HIDE_AT=Date.UTC(2027,0,3,0,0,0);
+  var KEY='tfaNyeBannerDismissed';
+  var COLORS=['#f6d365','#fff8e1','#7dd87d'];
   function nowMs(){return (typeof window.__tfaNow==='number')?window.__tfaNow:Date.now();}
-  function hideAll(){
-    var nodes=document.querySelectorAll('#tfa-holiday-hours,.tfa-holiday-hours-inline');
-    for(var i=0;i<nodes.length;i++){
-      nodes[i].hidden=true;
-      if(nodes[i].parentNode)nodes[i].parentNode.removeChild(nodes[i]);
+  function dismissed(){try{return sessionStorage.getItem(KEY)==='1';}catch(e){return false;}}
+  function hideBar(){
+    document.documentElement.classList.add('tfa-nye-off');
+    var bar=document.getElementById('tfa-holiday');
+    if(!bar)return;
+    bar.hidden=true;
+    if(bar.parentNode)bar.parentNode.removeChild(bar);
+  }
+  function applyExpiry(){
+    if(nowMs()>=HIDE_AT||dismissed())hideBar();
+  }
+  function startFireworks(bar){
+    var canvas=bar.querySelector('.nye-fireworks');
+    if(!canvas||!canvas.getContext)return {burst:function(){}};
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
+    if(reduce&&reduce.matches)return {burst:function(){}};
+    var ctx=canvas.getContext('2d');
+    var particles=[];
+    var raf=0;
+    var running=false;
+    var visible=true;
+    var lastAmbient=0;
+    function resize(){
+      var rect=bar.getBoundingClientRect();
+      var dpr=Math.min(window.devicePixelRatio||1,2);
+      canvas.width=Math.max(1,Math.round(rect.width*dpr));
+      canvas.height=Math.max(1,Math.round(rect.height*dpr));
+      canvas.style.width=rect.width+'px';
+      canvas.style.height=rect.height+'px';
+      ctx.setTransform(dpr,0,0,dpr,0,0);
     }
-  }
-  function apply(){if(nowMs()>=HIDE_AT)hideAll();}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);
-  else apply();
-  setInterval(apply,30000);
-})();
-
-
-  /* holiday banner timer */
-(function(){
-  var bar=document.getElementById('tfa-holiday');
-  if(!bar)return;
-  // Dec 26, 2026 00:00:00 America/Denver (MST, UTC-7) = 2026-12-26T07:00:00Z
-  var HIDE_AT=Date.UTC(2026,11,26,7,0,0);
-  // 5:00 PM Dec 23, 2026 America/Denver (MST, UTC-7) = 2026-12-24T00:00:00Z
-  var DEAL_ENDS=Date.UTC(2026,11,24,0,0,0);
-  var ES=document.documentElement.lang==='es';
-  var GREETING=ES?'¡Feliz Navidad de TrueFix Auto! Que sus fiestas estén llenas de amor, alegría y las bendiciones de Dios.':'Merry Christmas from TrueFix Auto! May your holidays be filled with love, joy, and God\'s blessings.';
-  var DEAL=ES?'Oferta de Navidad: 50% de descuento en su próximo cambio de aceite o alineación. Termina hoy a las 5 PM. ':'Christmas Deal: 50% off your next oil change or alignment. Ends today at 5 PM. ';
-  var LEFT=ES?' restante. ':' remaining. ';
-  function nowMs(){return (typeof window.__tfaNow==='number')?window.__tfaNow:Date.now();}
-  function pad(n){return (n<10?'0':'')+n;}
-  function remainText(ms){
-    if(ms<0)ms=0;
-    var totalSec=Math.floor(ms/1000);
-    var days=Math.floor(totalSec/86400);
-    var hours=Math.floor((totalSec%86400)/3600);
-    var mins=Math.floor((totalSec%3600)/60);
-    return days+'d '+pad(hours)+'h '+pad(mins)+'m';
-  }
-  function hideBar(){if(bar.parentNode)bar.parentNode.removeChild(bar);}
-  function setText(el,next){if(el&&el.textContent!==next)el.textContent=next;}
-  function applyDeal(){
-    var now=nowMs();
-    if(now>=HIDE_AT){hideBar();return;}
-    var active=now<DEAL_ENDS;
-    bar.classList.toggle('deal-on',active);
-    bar.classList.toggle('deal-over',!active);
-    var sr=bar.querySelector('.hb-sr');
-    if(active){
-      var left=remainText(DEAL_ENDS-now);
-      var counts=bar.querySelectorAll('.hb-count');
-      for(var i=0;i<counts.length;i++)setText(counts[i],left);
-      setText(sr,DEAL+left+LEFT+GREETING);
-    }else{
-      setText(sr,GREETING);
+    var flashes=[];
+    function burst(x,y,count){
+      var n=count||28;
+      flashes.push({x:x,y:y,life:1});
+      for(var i=0;i<n;i++){
+        var angle=(Math.PI*2*i)/n+(Math.random()*0.22);
+        var speed=1.15+Math.random()*2.15;
+        particles.push({
+          x:x,y:y,
+          vx:Math.cos(angle)*speed,
+          vy:Math.sin(angle)*speed*0.72,
+          life:1,
+          decay:0.012+Math.random()*0.01,
+          color:COLORS[i%COLORS.length],
+          size:1.5+Math.random()*1.1
+        });
+      }
+      if(particles.length>220)particles.splice(0,particles.length-220);
+      kick();
     }
+    function ambient(){
+      var rect=bar.getBoundingClientRect();
+      var x=28+Math.random()*Math.max(48,rect.width-180);
+      var y=12+Math.random()*Math.max(8,rect.height-24);
+      burst(x,y,22);
+    }
+    function draw(){
+      raf=0;
+      if(!running)return;
+      var rect=bar.getBoundingClientRect();
+      ctx.clearRect(0,0,rect.width,rect.height);
+      for(var f=flashes.length-1;f>=0;f--){
+        var flash=flashes[f];
+        flash.life-=0.045;
+        if(flash.life<=0){flashes.splice(f,1);continue;}
+        var glow=ctx.createRadialGradient(flash.x,flash.y,0,flash.x,flash.y,18);
+        glow.addColorStop(0,'rgba(246,211,101,'+(0.42*flash.life)+')');
+        glow.addColorStop(0.45,'rgba(125,216,125,'+(0.16*flash.life)+')');
+        glow.addColorStop(1,'rgba(7,18,12,0)');
+        ctx.fillStyle=glow;
+        ctx.beginPath();
+        ctx.arc(flash.x,flash.y,18,0,Math.PI*2);
+        ctx.fill();
+      }
+      for(var i=particles.length-1;i>=0;i--){
+        var p=particles[i];
+        p.x+=p.vx;
+        p.y+=p.vy;
+        p.vy+=0.01;
+        p.vx*=0.982;
+        p.life-=p.decay;
+        if(p.life<=0){particles.splice(i,1);continue;}
+        ctx.globalAlpha=Math.max(0,p.life);
+        ctx.strokeStyle=p.color;
+        ctx.lineWidth=1.15;
+        ctx.beginPath();
+        ctx.moveTo(p.x,p.y);
+        ctx.lineTo(p.x-p.vx*4.4,p.y-p.vy*4.4);
+        ctx.stroke();
+        ctx.fillStyle=p.color;
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+        ctx.fill();
+      }
+      ctx.globalAlpha=1;
+      var now=nowMs();
+      if(now-lastAmbient>1800){lastAmbient=now;ambient();}
+      if(particles.length||running)raf=window.requestAnimationFrame(draw);
+    }
+    function kick(){
+      if(!running||raf)return;
+      raf=window.requestAnimationFrame(draw);
+    }
+    function setRunning(on){
+      running=!!on&&visible&&document.visibilityState!=='hidden';
+      if(running)kick();
+      else if(raf){window.cancelAnimationFrame(raf);raf=0;}
+    }
+    resize();
+    window.addEventListener('resize',resize);
+    document.addEventListener('visibilitychange',function(){setRunning(visible);});
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(entries){
+        visible=!!(entries[0]&&entries[0].isIntersecting);
+        setRunning(visible);
+      },{threshold:0.05});
+      io.observe(bar);
+    }
+    lastAmbient=nowMs()-800;
+    setRunning(true);
+    return {burst:burst,resize:resize};
   }
-  if(nowMs()>=HIDE_AT){hideBar();return;}
-  applyDeal();
-  setInterval(applyDeal,30000);
-  var paused=false;
-  function toggle(){paused=!paused;bar.classList.toggle('is-paused',paused);bar.setAttribute('aria-pressed',paused?'true':'false');}
-  bar.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'||e.code==='Space'){e.preventDefault();toggle();}});
-  var lastTouch=0;
-  bar.addEventListener('touchend',function(e){lastTouch=Date.now();toggle();},{passive:true});
-  bar.addEventListener('click',function(){if(Date.now()-lastTouch<700)return;toggle();});
+  function bind(){
+    applyExpiry();
+    var bar=document.getElementById('tfa-holiday');
+    if(!bar)return;
+    var fx=startFireworks(bar);
+    var dismiss=bar.querySelector('.nye-dismiss');
+    var codeBtn=bar.querySelector('.nye-code');
+    var copied=bar.querySelector('.nye-copied');
+    if(dismiss){
+      dismiss.addEventListener('click',function(e){
+        e.stopPropagation();
+        try{sessionStorage.setItem(KEY,'1');}catch(err){}
+        hideBar();
+      });
+    }
+    function copyCode(e){
+      if(e){e.preventDefault();e.stopPropagation();}
+      var code=(codeBtn&&codeBtn.getAttribute('data-code'))||'TRUEFIX27';
+      function done(){
+        if(codeBtn){
+          codeBtn.classList.add('is-copied');
+          codeBtn.textContent='COPIED!';
+        }
+        if(copied)copied.hidden=false;
+        var rect=codeBtn?codeBtn.getBoundingClientRect():bar.getBoundingClientRect();
+        var barRect=bar.getBoundingClientRect();
+        fx.burst(rect.left-barRect.left+rect.width/2,rect.top-barRect.top+rect.height/2,34);
+        window.setTimeout(function(){
+          if(codeBtn){codeBtn.classList.remove('is-copied');codeBtn.textContent=code;}
+          if(copied)copied.hidden=true;
+        },1400);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(code).then(done).catch(done);
+      }else{
+        done();
+      }
+    }
+    if(codeBtn)codeBtn.addEventListener('click',copyCode);
+    bar.addEventListener('click',function(e){
+      if(e.target.closest&&e.target.closest('a,button'))return;
+      var rect=bar.getBoundingClientRect();
+      fx.burst(e.clientX-rect.left,e.clientY-rect.top,32);
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);
+  else bind();
+  setInterval(applyExpiry,30000);
 })();
 
 
