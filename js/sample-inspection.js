@@ -242,7 +242,7 @@
     var section = root.querySelector(".si-stats") || root.querySelector(".si-stat") || root;
     var playing = false;
     var raf = 0;
-    var duration = 2400;
+    var duration = 3600;
     function paint(progress) {
       items.forEach(function (item) {
         item.el.textContent = String(Math.round(item.end * progress));

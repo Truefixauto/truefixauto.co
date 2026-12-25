@@ -1,0 +1,142 @@
+/* TrueFix Driver's Guide: dark Toolbox chrome, cream how-to cards. */
+#tfa-guide {
+  --dg-bg: #0b0e13;
+  --dg-card: #141a16;
+  --dg-line: rgba(96, 152, 72, 0.45);
+  --dg-green: #609848;
+  --dg-green-btn: #3F7A32;
+  --dg-cream: #F3EBDD;
+  --dg-ink: #18201B;
+  --dg-muted: #5A564E;
+  background: var(--dg-bg);
+  color: #fff;
+  overflow-x: hidden;
+  font-family: "Barlow", "Barlow Fallback", sans-serif;
+}
+#tfa-guide *,
+#tfa-guide *::before,
+#tfa-guide *::after { box-sizing: border-box; }
+#tfa-guide [hidden] { display: none !important; }
+html:has(#tfa-guide) { background: #0b0e13; }
+#tfa-guide .dg-wrap { width: min(1180px, calc(100% - 24px)); margin: 0 auto; }
+#tfa-guide h1,
+#tfa-guide h2,
+#tfa-guide h3 {
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+#tfa-guide .dg-hero {
+  padding: 16px 0 14px;
+  background:
+    radial-gradient(90% 70% at 50% 0%, rgba(96, 152, 72, 0.18), transparent 54%),
+    #0b0e13;
+}
+#tfa-guide .dg-crumbs {
+  margin: 0 0 8px;
+  color: var(--dg-green);
+  font-size: 13px;
+  font-weight: 700;
+}
+#tfa-guide .dg-crumbs a { color: #b7e3a4; text-decoration: none; }
+#tfa-guide .dg-hero h1 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+#tfa-guide .dg-lead {
+  margin: 0;
+  max-width: 42rem;
+  color: #F3EBDD;
+  font-size: 16px;
+  line-height: 1.4;
+}
+#tfa-guide .dg-band { padding: 8px 0 36px; }
+#tfa-guide .dg-gets {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+#tfa-guide .dg-gets li {
+  padding: 10px 12px;
+  border: 1px solid var(--dg-line);
+  border-radius: 12px;
+  background: #12181f;
+  color: #F3EBDD;
+  font-size: 15px;
+}
+#tfa-guide .dg-card {
+  margin: 0 0 14px;
+  padding: 14px;
+  border: 1px solid #e5e0d5;
+  border-radius: 16px;
+  background: var(--dg-cream);
+  color: var(--dg-ink);
+}
+#tfa-guide .dg-card h2,
+#tfa-guide .dg-card h3 { margin: 0 0 8px; color: var(--dg-ink); text-transform: uppercase; }
+#tfa-guide .dg-card p,
+#tfa-guide .dg-card li { color: var(--dg-ink); }
+#tfa-guide .dg-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+#tfa-guide .dg-card-actions .tfa-share-btn {
+  background: #1f6b2c;
+  border-color: #1f6b2c;
+}
+#tfa-guide .dg-check-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#tfa-guide .dg-check-list li { margin: 0 0 8px; }
+#tfa-guide .dg-check-list label {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid #e5e0d5;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+}
+#tfa-guide .dg-check-list input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: #3F7A32;
+}
+#tfa-guide .dg-check-name { display: block; font-weight: 700; }
+#tfa-guide .dg-check-list a { color: #2F5D26; font-weight: 700; }
+#tfa-guide .dg-steps {
+  margin: 0;
+  padding: 0 0 0 1.2rem;
+}
+#tfa-guide .dg-steps li { margin: 0 0 8px; line-height: 1.4; }
+#tfa-guide .dg-note {
+  margin: 10px 0 0;
+  color: var(--dg-muted);
+  font-size: 14px;
+}
+#tfa-guide .dg-jump {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  color: #2F5D26;
+  font-weight: 700;
+}
+@media (min-width: 800px) {
+  #tfa-guide .dg-gets { grid-template-columns: 1fr 1fr; }
+  #tfa-guide .dg-guides { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  #tfa-guide .dg-guides .dg-card { margin: 0; }
+}
