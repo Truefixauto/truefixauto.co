@@ -2432,7 +2432,8 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
   .partner.is-expand:hover::after,
   .partner.is-expand:focus-within::after,
   .partner.is-expand.is-open::after {
-    content: "Hover for details ▴";
+    content: none;
+    display: none;
   }
 }
 @media (hover: none), (pointer: coarse) {
