@@ -39,6 +39,7 @@ layout: null
 <link rel="preload" as="image" href="/img/hero/military-discount-mobile.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="/img/hero/military-discount.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=79">
+<link rel="stylesheet" href="css/site-shared.css?v=1">
 <style>
 .mission-intro > .wrap > h2,
 .mission-intro > .wrap > .lede {
@@ -382,16 +383,6 @@ layout: null
   </span>
 </a>
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
-<script>(function(){var SHOP='3cb3215a-6490-4fc7-a79a-b58e09e67d48',started=false,tries=0,waiting=null;
-function ready(){return !!document.getElementById('tekmetricBookingModal')&&typeof window.onShowBooking==='function'&&!window.onShowBooking.__tfaStub;}
-function loadTek(){if(started)return;started=true;window.tekmetricBooking={shopId:SHOP,orgId:undefined};var s=document.createElement('script');s.src='https://booking.tekmetric.com/iframe/modal.js?time='+Date.now();s.async=true;s.onerror=function(){started=false;if(waiting){clearTimeout(waiting.timer);var w=waiting;waiting=null;location.href='tel:+17198773191';}};document.body.appendChild(s);}
-function stub(shopId,orgId){loadTek();if(waiting)return;var w={timer:0};waiting=w;w.timer=setTimeout(function tick(){if(waiting!==w)return;if(ready()){waiting=null;window.onShowBooking(shopId,orgId);return;}tries++;if(tries>150){waiting=null;location.href='tel:+17198773191';return;}w.timer=setTimeout(tick,100);},0);}
-stub.__tfaStub=true;window.onShowBooking=stub;
-function later(){setTimeout(loadTek,3000);}
-if(document.readyState==='complete'){later();}else{window.addEventListener('load',later);}
-['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
-if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
-})();</script>
 <script src="js/site.js?v=30" defer></script>
 </body>
 </html>
