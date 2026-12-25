@@ -339,7 +339,9 @@
         flat: "changing-a-flat-tire.html",
         oil: "checking-engine-oil.html",
         jump: "jump-start-a-car.html",
-        psi: "checking-tire-pressure.html"
+        psi: "checking-tire-pressure.html",
+        wipers: "replacing-wiper-blades.html",
+        coolant: "checking-coolant.html"
       };
       if (pages[id]) {
         window.location.href = pages[id];

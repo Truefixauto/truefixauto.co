@@ -21,7 +21,7 @@ layout: null
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="css/site.css?v=76">
-<link rel="stylesheet" href="css/jump-start.css?v=4">
+<link rel="stylesheet" href="css/jump-start.css?v=5">
 </head>
 <body id="tfa-jump">
 <a class="skip" href="#content">Skip to content</a>
@@ -51,6 +51,37 @@ layout: null
       </div>
     </div>
 
+    <section class="js-calc js-volt" aria-labelledby="volt-title">
+      <h2 id="volt-title">Battery Voltage Chart</h2>
+      <p class="js-calc-lead">A resting 12-volt battery and a running charging system use different numbers. Tap a row or enter a multimeter reading.</p>
+      <button class="js-calc-severe" type="button" data-volt-mode aria-pressed="false">Engine off · resting voltage</button>
+      <div class="js-volt-chart">
+        <button class="js-volt-row" type="button" data-volt-row="healthy" data-volt-sample="12.6">12.6V+ = 100% Healthy</button>
+        <button class="js-volt-row" type="button" data-volt-row="75" data-volt-sample="12.4">12.4V = ~75%</button>
+        <button class="js-volt-row" type="button" data-volt-row="50" data-volt-sample="12.2">12.2V = ~50% Weak</button>
+        <button class="js-volt-row" type="button" data-volt-row="25" data-volt-sample="12.0">12.0V = ~25% Needs Charge</button>
+        <button class="js-volt-row" type="button" data-volt-row="bad" data-volt-sample="11.8">Under 11.9V = Discharged / Likely Bad</button>
+        <button class="js-volt-row" type="button" data-volt-row="charge-ok" data-volt-sample="14.2">13.7V–14.7V = Charging Normally</button>
+        <button class="js-volt-row" type="button" data-volt-row="charge-bad" data-volt-sample="13.2">&lt;13.5V or &gt;15V = Alternator Issue</button>
+      </div>
+      <label>Voltage reading
+        <input data-volt-input type="number" inputmode="decimal" min="10" max="16" step="0.1" placeholder="Example: 12.4">
+      </label>
+      <label>Quick voltage slider
+        <input data-volt-slider type="range" min="11.0" max="13.0" step="0.1" value="12.6">
+      </label>
+      <div class="js-calc-result" data-volt-result hidden aria-live="polite">
+        <p class="js-calc-kicker">Voltage verdict</p>
+        <p class="js-calc-status" data-volt-status></p>
+        <p data-volt-detail></p>
+        <div class="js-share">
+          <button type="button" data-volt-copy>Copy Result</button>
+          <button type="button" data-volt-share>Share</button>
+        </div>
+        <button class="js-calc-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:+17198773191'}">Schedule Service</button>
+      </div>
+    </section>
+
     <button class="js-view-all" type="button" data-js-view-all>View all steps</button>
     <ol class="js-all" data-js-all hidden>
       <li>Park the cars close, engines off, and set both parking brakes. Keep faces and jewelry away from the batteries.</li>
@@ -71,6 +102,14 @@ layout: null
       </div>
       <a class="js-book" href="https://booking.tekmetric.com/?shop=3cb3215a-6490-4fc7-a79a-b58e09e67d48" onclick="if (typeof onShowBooking==='function'){event.preventDefault();onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')}">Schedule Service</a>
     </div>
+
+    <nav class="js-related" aria-label="Related TrueFix Tools and Warning Lights">
+      <h2>Related TrueFix Tools &amp; Warning Lights</h2>
+      <div class="js-related-links">
+        <a href="warning-lights.html#battery">Battery Warning Light</a>
+        <a href="is-it-safe-to-drive.html">Is My Car Safe to Drive?</a>
+      </div>
+    </nav>
   </div>
 </main>
 {% include footer.html prefix="" %}
@@ -87,6 +126,7 @@ if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){
 })();</script>
 <script src="js/jump-start-scenes.js?v=4" defer></script>
 <script src="js/jump-start.js?v=2" defer></script>
+<script src="js/battery-voltage-chart.js?v=1" defer></script>
 <script src="js/site.js?v=28" defer></script>
 </body>
 </html>

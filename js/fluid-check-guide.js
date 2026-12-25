@@ -433,6 +433,15 @@ function resolveFluid(raw) {
   return FLUID_ALIASES[key] || "";
 }
 
+function readFluidStart() {
+  const params = new URLSearchParams(window.location.search);
+  let raw = params.get("fluid") || "";
+  if (!raw && window.location.hash) {
+    raw = decodeURIComponent(window.location.hash.replace(/^#/, "")).trim();
+  }
+  return resolveFluid(raw);
+}
+
 function writeFluidParam(id) {
   const url = new URL(window.location.href);
   if (id) url.searchParams.set("fluid", id);
@@ -693,9 +702,13 @@ function startUi() {
   bindShare();
   buildPins();
   setTab("hood");
-  const startId = resolveFluid(new URLSearchParams(window.location.search).get("fluid")) || "oil";
+  const startId = readFluidStart() || "oil";
   selectFluid(startId, "url");
   if (startId === "oil") selectSwatch("honey");
+  window.addEventListener("hashchange", () => {
+    const nextId = readFluidStart();
+    if (nextId) selectFluid(nextId, "url");
+  });
 
   window.__tfaFluids = {
     get ready() { return pinsReady; },

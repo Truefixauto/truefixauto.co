@@ -100,6 +100,16 @@ html, body { background: #0b0e13; }
   font-size: 13px;
   line-height: 1.35;
 }
+#tfa-guide .js-safe-loud {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #3a1515;
+  color: #ffd4d4;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
 #tfa-jump .js-safe[hidden],
 #tfa-jump .js-all[hidden],
 #tfa-jump .js-guided[hidden],
@@ -191,7 +201,7 @@ html, body { background: #0b0e13; }
   font-weight: 700;
   cursor: pointer;
 }
-#tfa-guide .js-calc {
+#tfa-jump .js-calc, #tfa-guide .js-calc {
   margin: 18px 0 0;
   padding: 16px;
   border-radius: 16px;
@@ -199,24 +209,26 @@ html, body { background: #0b0e13; }
   border: 1px solid rgba(61, 110, 79, 0.55);
   box-shadow: inset 0 6px 0 #2B4D38;
 }
-#tfa-guide .js-calc h2 {
+#tfa-jump .js-calc h2, #tfa-guide .js-calc h2 {
   margin: 10px 0 6px;
   color: #F4F1EA;
   font-size: 26px;
 }
-#tfa-guide .js-calc-lead {
+#tfa-jump .js-calc-lead, #tfa-guide .js-calc-lead {
   margin: 0 0 12px;
   color: #d7e8c8;
   font-size: 15px;
   line-height: 1.4;
 }
-#tfa-guide .js-calc label {
+#tfa-jump .js-calc label, #tfa-guide .js-calc label {
   display: grid;
   gap: 6px;
   margin: 0 0 10px;
   color: #F4F1EA;
   font-weight: 700;
 }
+#tfa-jump .js-calc select,
+#tfa-jump .js-calc input,
 #tfa-guide .js-calc select,
 #tfa-guide .js-calc input {
   width: 100%;
@@ -230,7 +242,7 @@ html, body { background: #0b0e13; }
   color-scheme: dark;
   -webkit-text-fill-color: #F4F1EA;
 }
-#tfa-guide .js-calc select {
+#tfa-jump .js-calc select, #tfa-guide .js-calc select {
   appearance: none;
   -webkit-appearance: none;
   padding-right: 34px;
@@ -239,11 +251,15 @@ html, body { background: #0b0e13; }
   background-size: 6px 6px, 6px 6px;
   background-repeat: no-repeat;
 }
-#tfa-guide .js-calc select option {
+#tfa-jump .js-calc select option, #tfa-guide .js-calc select option {
   background: #0d140f;
   color: #F4F1EA;
 }
-#tfa-guide .js-calc-severe {
+#tfa-jump .js-calc input[type="range"], #tfa-guide .js-calc input[type="range"] {
+  padding: 0;
+  accent-color: #3D6E4F;
+}
+#tfa-jump .js-calc-severe, #tfa-guide .js-calc-severe {
   display: block;
   width: 100%;
   min-height: 48px;
@@ -261,20 +277,22 @@ html, body { background: #0b0e13; }
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
-#tfa-guide .js-calc-severe.is-on {
+#tfa-jump .js-calc-severe.is-on, #tfa-guide .js-calc-severe.is-on {
   background: #2B4D38;
   border-color: #3D6E4F;
   color: #fff;
 }
-#tfa-guide .js-calc-result {
+#tfa-jump .js-calc-result, #tfa-guide .js-calc-result {
   margin: 12px 0 0;
   padding: 12px;
   border-radius: 12px;
   background: #0d140f;
 }
+#tfa-jump .js-calc-result[hidden],
+#tfa-jump .js-calc-note[hidden],
 #tfa-guide .js-calc-result[hidden],
 #tfa-guide .js-calc-note[hidden] { display: none !important; }
-#tfa-guide .js-calc-kicker {
+#tfa-jump .js-calc-kicker, #tfa-guide .js-calc-kicker {
   margin: 0 0 4px;
   color: #d7e8c8;
   font-size: 13px;
@@ -282,20 +300,20 @@ html, body { background: #0b0e13; }
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
-#tfa-guide .js-calc-status {
+#tfa-jump .js-calc-status, #tfa-guide .js-calc-status {
   margin: 0 0 6px;
   color: #d7f5c8;
   font-size: 28px;
   font-weight: 800;
   line-height: 1.15;
 }
-#tfa-guide .js-calc-result p { margin: 0 0 10px; color: #F4F1EA; }
-#tfa-guide .js-calc-note {
+#tfa-jump .js-calc-result p, #tfa-guide .js-calc-result p { margin: 0 0 10px; color: #F4F1EA; }
+#tfa-jump .js-calc-note, #tfa-guide .js-calc-note {
   color: #d7e8c8;
   font-size: 14px;
   line-height: 1.35;
 }
-#tfa-guide .js-calc-book {
+#tfa-jump .js-calc-book, #tfa-guide .js-calc-book {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -308,6 +326,57 @@ html, body { background: #0b0e13; }
   color: #F4F1EA;
   font-weight: 700;
   cursor: pointer;
+}
+#tfa-jump .js-volt-chart, #tfa-guide .js-volt-chart {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+#tfa-jump .js-volt-row, #tfa-guide .js-volt-row {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(61, 110, 79, 0.55);
+  background: #0d140f;
+  color: #F4F1EA;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+#tfa-jump .js-volt-row.is-on, #tfa-guide .js-volt-row.is-on {
+  background: #2B4D38;
+  border-color: #3D6E4F;
+  color: #fff;
+}
+#tfa-jump .js-related, #tfa-guide .js-related {
+  margin: 18px 0 0;
+  padding: 16px;
+  border-radius: 16px;
+  background: #141D18;
+  border: 1px solid rgba(61, 110, 79, 0.55);
+}
+#tfa-jump .js-related h2, #tfa-guide .js-related h2 {
+  margin: 0 0 10px;
+  color: #F4F1EA;
+  font-size: 22px;
+}
+#tfa-jump .js-related-links, #tfa-guide .js-related-links {
+  display: grid;
+  gap: 8px;
+}
+#tfa-jump .js-related a, #tfa-guide .js-related a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #0d140f;
+  color: #d7f5c8;
+  font-weight: 700;
+  text-decoration: none;
 }
 #tfa-jump .js-book, #tfa-guide .js-book {
   display: flex;

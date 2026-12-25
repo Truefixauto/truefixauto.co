@@ -129,7 +129,10 @@ const ALIASES = {
   "check-engine-flashing": "cel",
   "cel-flash": "cel",
   "oil-pressure": "oil",
-  "tire-pressure": "tire"
+  "tire-pressure": "tire",
+  tpms: "tire",
+  coolant: "temp",
+  temperature: "temp"
 };
 
 let canvas = null;
@@ -793,6 +796,9 @@ function readStart() {
   const params = new URLSearchParams(window.location.search);
   let raw = params.get("light") || "";
   let mode = params.get("mode") || "";
+  if (!raw && window.location.hash) {
+    raw = decodeURIComponent(window.location.hash.replace(/^#/, "")).trim();
+  }
   if (raw === "check-engine-flashing" || raw === "cel-flash") mode = "flashing";
   const id = resolveId(raw);
   if (id === "esc" && (mode === "flashing" || mode === "flashes-briefly")) mode = "flashes";
@@ -865,6 +871,10 @@ document.querySelectorAll("#wl-result .wl-actions .btn-book").forEach((btn) => {
 
 const start = readStart();
 if (start.id) selectLight(start.id, start.mode, "url");
+window.addEventListener("hashchange", () => {
+  const next = readStart();
+  if (next.id) selectLight(next.id, next.mode, "url");
+});
 
 window.__tfaDash = {
   get ready() { return Boolean(sceneApi && sceneApi.ready); },
@@ -1468,6 +1478,13 @@ async function startScene() {
     if (tip) tip.hidden = true;
     requestRender();
   });
+  let frameQueued = false;
+  function requestRender() {
+    if (frameQueued) return;
+    frameQueued = true;
+    requestAnimationFrame(tick);
+  }
+
   window.addEventListener("resize", () => {
     resize();
     if (selectedId) placePanel(sheetOpen);
@@ -1498,13 +1515,6 @@ async function startScene() {
   camLook.copy(defaultView.look);
   applyCamera();
   if (selectedId) highlight(selectedId);
-
-  let frameQueued = false;
-  function requestRender() {
-    if (frameQueued) return;
-    frameQueued = true;
-    requestAnimationFrame(tick);
-  }
 
   function tick() {
     if (liveDisposed) return;
