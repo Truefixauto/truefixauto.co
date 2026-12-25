@@ -37,12 +37,13 @@ toolbox: true
 <link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="img/truefix-toolbox-768.webp?v=3" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/truefix-toolbox.webp?v=3" type="image/webp" media="(max-width: 767px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/truefix-toolbox-768.webp?v=3" type="image/webp" media="(min-width: 768px) and (max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/truefix-toolbox.webp?v=3" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=77">
-<link rel="stylesheet" href="css/toolbox.css?v=18">
+<link rel="stylesheet" href="css/toolbox.css?v=21">
 <link rel="stylesheet" href="css/toolbox-share.css?v=2">
-<link rel="stylesheet" href="css/toolbox-community.css?v=6">
+<link rel="stylesheet" href="css/toolbox-community.css?v=11">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["AutoRepair","LocalBusiness"],"@id":"https://truefixauto.co/#business","name":"TrueFix Auto","alternateName":["True Fix Auto","TrueFix Auto Colorado Springs"],"telephone":"{{ site.data.business.phone_e164 }}","image":"https://truefixauto.co/img/logo.png","logo":"https://truefixauto.co/img/logo.png","url":"https://truefixauto.co/","sameAs":["https://www.instagram.com/truefixauto_","https://www.tiktok.com/@truefixauto_","https://www.youtube.com/@TrueFix_Auto","https://www.facebook.com/Truefixauto/","https://www.yelp.com/biz/true-fix-auto-colorado-springs","https://www.linkedin.com/company/truefix-auto","https://maps.google.com/?cid=18315432901524962302"],"hasMap":"https://maps.google.com/?cid=18315432901524962302","priceRange":"$$","paymentAccepted":"Cash, Credit Card, Financing","address":{"@type":"PostalAddress","streetAddress":"{{ site.data.business.street }}","addressLocality":"Colorado Springs","addressRegion":"CO","postalCode":"80909","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":38.832315,"longitude":-104.756284},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification",{{ site.data.business.hours_spec }}}],"specialOpeningHoursSpecification":{{ site.data.business.special_hours_spec }},"areaServed":[{"@type":"City","name":"Colorado Springs"},{"@type":"City","name":"Fountain"},{"@type":"City","name":"Security-Widefield"},{"@type":"City","name":"Manitou Springs"},{"@type":"City","name":"Cimarron Hills"},{"@type":"City","name":"Falcon"},{"@type":"City","name":"Monument"},{"@type":"City","name":"Black Forest"},{"@type":"City","name":"Peyton"},{"@type":"City","name":"Woodmoor"},{"@type":"City","name":"Gleneagle"},{"@type":"City","name":"Air Force Academy"},{"@type":"City","name":"Stratmoor"},{"@type":"City","name":"Fort Carson"},{"@type":"City","name":"Peterson SFB"},{"@type":"City","name":"Cheyenne Mountain SFS"},{"@type":"City","name":"Schriever SFB"},{"@type":"City","name":"Ramah"},{"@type":"City","name":"Calhan"},{"@type":"City","name":"Palmer Lake"},{"@type":"City","name":"Crystola"},{"@type":"City","name":"Cascade-Chipita Park"},{"@type":"City","name":"Green Mountain Falls"},{"@type":"City","name":"Woodland Park"},{"@type":"City","name":"Divide"},{"@type":"City","name":"Florissant"},{"@type":"City","name":"Pueblo"},{"@type":"City","name":"Penrose"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"TrueFix Toolbox","url":"https://truefixauto.co/toolbox.html","description":"Open the TrueFix Toolbox and tap any of 8 shop helpers. Tools open in the docked workspace, and each tool also has its own page.","isPartOf":{"@type":"WebSite","name":"TrueFix Auto","url":"https://truefixauto.co/"},"publisher":{"@id":"https://truefixauto.co/#business"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"TrueFix Toolbox","item":"https://truefixauto.co/toolbox.html"}]}</script>
@@ -55,6 +56,9 @@ html, body { background: #0b0e13; }
 #tfa-toolbox .hero .eyebrow { color: #609848; }
 #tfa-toolbox .hero h1 { font-size: clamp(28px, 4.4vw, 40px); margin: 0 0 6px; }
 #tfa-toolbox .hero p { max-width: 42rem; margin: 0; font-size: 16px; line-height: 1.35; }
+#tfa-toolbox .tb-intro-short { display: none; }
+#tfa-toolbox .tb-list-toggle,
+#tfa-toolbox .tb-swipe-hint { display: none; }
 #tfa-toolbox .tb-band { background: #0b0e13; padding: 4px 0 72px; }
 #tfa-toolbox .tb-wrap { width: min(1180px, calc(100% - 24px)); margin: 0 auto; }
 #tfa-toolbox .tb-stage-card {
@@ -110,14 +114,100 @@ html, body { background: #0b0e13; }
 }
 #tfa-toolbox .tb-close .btn-call { color: #111; }
 @media (max-width: 767px) {
-  #tfa-toolbox .tb-band { padding-bottom: 168px; }
+  #tfa-toolbox .hero.short .hero-inner { padding: 6px 12px 2px; width: 100%; }
+  #tfa-toolbox .hero .eyebrow { display: none; }
+  #tfa-toolbox .hero h1 { font-size: 24px; margin: 0 0 2px; }
+  #tfa-toolbox .tb-intro-full { display: none; }
+  #tfa-toolbox .tb-intro-short {
+    display: block;
+    font-size: 14px;
+    line-height: 1.25;
+    color: #F3EBDD;
+  }
+  #tfa-toolbox .hero .tfa-share-row { display: none; }
+  #tfa-toolbox .tb-band { padding: 2px 0 16px; }
+  #tfa-toolbox .tb-wrap {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0;
+  }
+  #tfa-toolbox .tb-stage-card {
+    order: 1;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    box-shadow: none;
+    padding-top: 0;
+  }
+  #tfa-toolbox .tb-suggest {
+    top: 6px;
+    right: 6px;
+    z-index: 8;
+  }
+  #tfa-toolbox .tb-bench-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    width: 100%;
+    height: calc(200vw * 720 / 1280 * 0.56);
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  #tfa-toolbox .tb-bench-scroll::-webkit-scrollbar { display: none; }
+  #tfa-toolbox .tb-stage {
+    width: 200%;
+    scroll-snap-align: start;
+  }
+  #tfa-toolbox .tb-swipe-hint {
+    display: block;
+    order: 2;
+    margin: 6px 12px 0;
+    color: #c9d7be;
+    font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-align: center;
+    text-transform: uppercase;
+    opacity: 0.78;
+    transition: opacity 0.35s ease;
+  }
+  #tfa-toolbox .tb-swipe-hint.is-faded { opacity: 0.28; }
+  #tfa-toolbox .tb-hint { display: none; }
+  #tfa-toolbox .tb-list-toggle {
+    display: inline-flex;
+    order: 3;
+    align-items: center;
+    justify-content: center;
+    width: calc(100% - 20px);
+    min-height: 44px;
+    margin: 10px 10px 0;
+    padding: 8px 14px;
+    border: 1px solid rgba(96, 152, 72, 0.7);
+    border-radius: 999px;
+    background: #16351c;
+    color: #e8f6dc;
+    font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #tfa-toolbox .tb-tools-nav { order: 4; padding: 0 10px; }
+  #tfa-toolbox .tb-drawer { order: 5; margin: 10px 10px 0; }
+  #tfa-toolbox .tb-tools-nav:not(.is-open) .tb-tools { display: none; }
   #tfa-toolbox .tb-tools {
     display: grid;
     grid-template-columns: 1fr 1fr;
     justify-content: stretch;
     gap: 8px;
     padding: 0 2px 0;
-    margin: 16px auto 8px;
+    margin: 10px auto 8px;
     max-width: 100%;
   }
   #tfa-toolbox .tb-tools a,
@@ -130,14 +220,26 @@ html, body { background: #0b0e13; }
     text-align: center;
     gap: 4px;
   }
+  #tfa-toolbox .tb-note { order: 6; margin: 10px 12px 0; }
+  #tfa-toolbox noscript { order: 7; }
+  #tfa-toolbox .tfa-drive {
+    left: 10px;
+    right: auto;
+    bottom: 72px;
+  }
+  #tfa-toolbox .tb-tools-nav.is-open {
+    padding-bottom: 76px;
+  }
 }
 @media (max-width: 768px) {
-  #tfa-toolbox .tb-band { padding-bottom: 168px; }
   #tfa-toolbox .tb-tools { margin-bottom: 8px; }
+}
+@media (max-width: 767px) {
+  #tfa-toolbox .tb-band { padding-bottom: 16px; }
 }
 </style>
 </head>
-<body id="tfa-toolbox">
+<body id="tfa-toolbox" class="tfa-hide-drive">
 <a class="skip" href="#content">Skip to content</a>
 {% if site.holiday_bar %}{% include holiday-bar.html %}{% endif %}
 {% include nav.html prefix="" toggle=true current="|Toolbox|" financing="/#financing" %}
@@ -147,7 +249,8 @@ html, body { background: #0b0e13; }
   <div class="hero-inner">
     <p class="eyebrow">Built for our Colorado Springs community</p>
     <h1>TrueFix Auto Toolbox</h1>
-    <p>Tap any tool on the chest or below. All 8 helpers open in this Toolbox without leaving the page: Code Lookup, Warning Lights, Sample Inspection, Fluid Check Guide, What's due on my car?, Is It Safe to Drive?, Recall Checker, and VIN Validator.</p>
+    <p class="tb-intro-full">Tap any tool on the chest or below. All 8 helpers open in this Toolbox without leaving the page: Code Lookup, Warning Lights, Sample Inspection, Fluid Check Guide, What's due on my car?, Is It Safe to Drive?, Recall Checker, and VIN Validator.</p>
+    <p class="tb-intro-short">Tap a tool on the chest to open it.</p>
     {% include toolbox-share-bar.html label="Share Toolbox" %}
   </div>
 </header>
@@ -156,12 +259,16 @@ html, body { background: #0b0e13; }
     <h2 class="tb-sr" id="tb-heading" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Toolbox tools</h2>
     <div class="tb-stage-card">
       <button class="tb-suggest" type="button" id="tb-suggest" aria-haspopup="dialog" aria-controls="tb-suggest-modal" aria-expanded="false">Suggest a tool</button>
-      {% include toolbox-chest.html home=false %}
+      <div class="tb-bench-scroll" id="tb-bench-scroll">
+        {% include toolbox-chest.html home=false %}
+      </div>
     </div>
+    <p class="tb-swipe-hint" id="tb-swipe-hint">← Swipe across the bench →</p>
     <p class="tb-hint">Tap a tool on the hutch, or use the labels below.</p>
+    <button class="tb-list-toggle" type="button" id="tb-list-toggle" aria-expanded="false" aria-controls="tb-tools-nav">Or view all tools as a list ▾</button>
     {% include toolbox-tools.html home=false %}
     {% include toolbox-community-drawer.html %}
-    <p class="tb-note">These helpers are general guides. They do not replace an inspection. <a href="warning-lights.html">Open the Warning Light Decoder</a>.</p>
+    <p class="tb-note">These helpers are general guides. They do not replace an inspection. <a href="warning-lights.html">Open the Warning Light Decoder.</a></p>
     <noscript>
       <p>The tool labels above still open each helper.</p>
     </noscript>
@@ -215,12 +322,13 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
 if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();</script>
 <script src="js/toolbox.js?v=1" defer></script>
-<script src="js/toolbox-chest.js?v=1" defer></script>
+<script src="js/toolbox-chest.js?v=3" defer></script>
 <script src="js/toolbox-vehicle.js?v=1" defer></script>
 <script src="js/toolbox-dock.js?v=7" defer></script>
 <script src="js/toolbox-share.js?v=3" defer></script>
 <script src="js/toolbox-community-diagrams.js?v=1" defer></script>
-<script src="js/toolbox-community.js?v=6" defer></script>
-<script src="js/site.js?v=29" defer></script>
+<script src="js/toolbox-community.js?v=8" defer></script>
+<script src="js/toolbox-mobile.js?v=2" defer></script>
+<script src="js/site.js?v=30" defer></script>
 </body>
 </html>

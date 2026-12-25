@@ -31,8 +31,8 @@
     var cue = toggle.querySelector(".tb-drawer-cue");
     if (cue) {
       cue.textContent = open
-        ? "PUSH CLOSED · DRIVER GUIDES & FIRST-CAR CHECKLIST"
-        : "PULL OPEN · DRIVER GUIDES & FIRST-CAR CHECKLIST";
+        ? "Push to close ▴"
+        : "Pull to open ▾";
     }
   }
 

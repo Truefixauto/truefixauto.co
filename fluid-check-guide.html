@@ -48,7 +48,7 @@ toolbox: true
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"TrueFix Toolbox","item":"https://truefixauto.co/toolbox.html"},{"@type":"ListItem","position":3,"name":"Fluid Check Guide","item":"https://truefixauto.co/fluid-check-guide.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should I open the hood while the engine is still hot?","acceptedAnswer":{"@type":"Answer","text":"Oil can be checked after a short wait on level ground. Coolant is different. Never twist off a hot radiator cap. Let the engine cool, then read the expansion tank."}},{"@type":"Question","name":"What if I cannot find a transmission dipstick?","acceptedAnswer":{"@type":"Answer","text":"Many newer vehicles use a sealed transmission with no dipstick. Do not pry covers off. We check those on a lift the way that unit asks."}},{"@type":"Question","name":"Why does washer fluid matter on a Colorado Springs morning?","acceptedAnswer":{"@type":"Answer","text":"Sub-zero nights freeze summer mix and plain water in the lines. Use freeze-rated washer fluid so you can clear winter film on the glass."}},{"@type":"Question","name":"Can a clear puddle wait until my next oil change?","acceptedAnswer":{"@type":"Answer","text":"Clear water after the AC runs is often condensation. If the puddle is oily, sweet-smelling, or still growing after the car sits cold, have it checked sooner."}},{"@type":"Question","name":"What do you look at when I come in for an oil change?","acceptedAnswer":{"@type":"Answer","text":"Every oil change at TrueFix Auto includes a complimentary 18-point digital vehicle inspection. We show you fluids, filters, and anything else that needs a closer look before work starts."}}]}</script>
 </head>
-<body id="tfa-fluids">
+<body id="tfa-fluids" class="tfa-hide-drive">
 <a class="skip" href="#content">Skip to content</a>
 {% if site.holiday_bar %}{% include holiday-bar.html %}{% endif %}
 {% include nav.html prefix="" toggle=true current="|Toolbox|" financing="/#financing" %}
@@ -286,6 +286,6 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
 ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
 if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();</script>
-<script src="js/site.js?v=29" defer></script>
+<script src="js/site.js?v=30" defer></script>
 </body>
 </html>
