@@ -39,6 +39,7 @@ layout: null
 <link rel="preload" as="image" href="img/tools-green-768.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/tools-green.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=77">
+<link rel="stylesheet" href="css/toolbox-embed.css?v=3">
 <style id="info-sharp">
 .info-pair {
   display: grid;
@@ -102,7 +103,11 @@ layout: null
       </figure>
     </div>
   </div>
-  </section>
+  
+  <div class="wrap">
+    {% include warning-light-pill.html light="cel" %}
+  </div>
+</section>
 <section class="band white">
   <div class="wrap">
     <h2>Repair or replace</h2>
