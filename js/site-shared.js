@@ -558,7 +558,7 @@
     tipHideTimer = setTimeout(function () {
       tipHideTimer = 0;
       root.classList.remove('is-tip-on');
-    }, 4000);
+    }, 3000);
   }
   function scheduleLaunchTip() {
     clearTipTimers();
