@@ -92,7 +92,7 @@
 /* footer */
 .footer .footer-social {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 10px;
   width: 100%;
@@ -134,6 +134,10 @@
 }
 .footer .footer-social a[href*="youtube.com"] { background: #FF0000; }
 .footer .footer-social a[href*="linkedin.com"] { background: #0A66C2; }
+.footer .footer-social a[href*="threads.com"] {
+  background: #111111;
+  border-color: rgba(255, 255, 255, 0.22);
+}
 .footer .footer-social a:hover {
   transform: translateY(-2px);
   filter: brightness(1.08);
@@ -196,6 +200,14 @@
     padding-top: 8px;
     font-size: 12px;
     line-height: 1.4;
+  }
+}
+@media (max-width: 768px) {
+  .footer .wrap { padding-right: 36px; }
+  .footer p.footer-legal {
+    margin-top: 0;
+    padding-top: 6px;
+    line-height: 1.35;
   }
 }
 .tfa-foot-eggs { position: relative; width: 100%; display: flex; justify-content: flex-start; align-items: flex-end; box-sizing: border-box; }
