@@ -36,7 +36,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=58">
+<link rel="stylesheet" href="/css/site.css?v=73">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["AutoRepair","LocalBusiness"],"@id":"https://truefixauto.co/#business","name":"TrueFix Auto","alternateName":["True Fix Auto","TrueFix Auto Colorado Springs"],"telephone":"{{ site.data.business.phone_e164 }}","image":"https://truefixauto.co/img/logo.png","logo":"https://truefixauto.co/img/logo.png","url":"https://truefixauto.co/","sameAs":["https://www.instagram.com/truefixauto_","https://www.tiktok.com/@truefixauto_","https://www.youtube.com/@TrueFix_Auto","https://www.facebook.com/Truefixauto/","https://www.yelp.com/biz/true-fix-auto-colorado-springs","https://www.linkedin.com/company/truefix-auto","https://maps.google.com/?cid=18315432901524962302"],"hasMap":"https://maps.google.com/?cid=18315432901524962302","priceRange":"$$","address":{"@type":"PostalAddress","streetAddress":"{{ site.data.business.street }}","addressLocality":"Colorado Springs","addressRegion":"CO","postalCode":"80909","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":38.832315,"longitude":-104.756284},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification",{{ site.data.business.hours_spec }}}],"specialOpeningHoursSpecification":{{ site.data.business.special_hours_spec }},"areaServed":[{"@type":"City","name":"Colorado Springs"},{"@type":"City","name":"Fountain"},{"@type":"City","name":"Security-Widefield"},{"@type":"City","name":"Manitou Springs"},{"@type":"City","name":"Cimarron Hills"},{"@type":"City","name":"Falcon"},{"@type":"City","name":"Monument"},{"@type":"City","name":"Black Forest"},{"@type":"City","name":"Peyton"},{"@type":"City","name":"Woodmoor"},{"@type":"City","name":"Gleneagle"},{"@type":"City","name":"Air Force Academy"},{"@type":"City","name":"Stratmoor"},{"@type":"City","name":"Fort Carson"},{"@type":"City","name":"Peterson SFB"},{"@type":"City","name":"Ramah"},{"@type":"City","name":"Calhan"},{"@type":"City","name":"Palmer Lake"},{"@type":"City","name":"Crystola"},{"@type":"City","name":"Cascade-Chipita Park"},{"@type":"City","name":"Green Mountain Falls"},{"@type":"City","name":"Woodland Park"},{"@type":"City","name":"Divide"},{"@type":"City","name":"Florissant"},{"@type":"City","name":"Pueblo"},{"@type":"City","name":"Penrose"}],"hasOfferCatalog":{"@type":"OfferCatalog","itemListElement":[{"@type":"Offer","price":"74.99","priceCurrency":"USD","itemOffered":{"@type":"Service","name":"Full synthetic oil change"}},{"@type":"Offer","price":"99.99","priceCurrency":"USD","itemOffered":{"@type":"Service","name":"Alignment"}},{"@type":"Offer","price":"159.99","priceCurrency":"USD","description":"{{ site.data.business.diagnostic_first_price }} first-time diagnostic (45% off). The fee is waived if you approve the repair.","itemOffered":{"@type":"Service","name":"Vehicle Diagnostic"}},{"@type":"Offer","price":"99.99","priceCurrency":"USD","itemOffered":{"@type":"Service","name":"Rideshare inspection"}},{"@type":"Offer","priceSpecification":{"@type":"PriceSpecification","minPrice":"99.99","priceCurrency":"USD"},"itemOffered":{"@type":"Service","name":"Pre-purchase inspection"}}]},"slogan":"Where Integrity Drives."}</script>
 
 </head>
@@ -72,6 +72,7 @@ layout: null
       <a href="/contact.html" aria-current="page">Contact</a>
     </div>
     {% include sat-cel.html %}<div class="nav-actions">
+      <a class="nav-lang" href="/espanol.html" hreflang="es" lang="es" aria-label="Español">ES</a>
       <a class="nav-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a>
       <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
     </div>
@@ -80,9 +81,35 @@ layout: null
 <main id="content">
 <section class="band cream">
   <div class="wrap narrow">
-    <span class="eyebrow">404 | MISSING PART</span>
-    <h1>Looks like a 10mm socket rolled off with this page.</h1>
-    <p class="lede">We couldn't find the page you were looking for, but we can still get your vehicle taken care of in Colorado Springs.</p>
+    <button class="tfa-bay" type="button" aria-expanded="false" aria-label="Open or close the empty shop bay">
+      <svg viewBox="0 0 320 228" aria-hidden="true" focusable="false">
+        <rect x="10" y="206" width="300" height="12" rx="2" fill="#1a1a1a"/>
+        <rect x="24" y="34" width="272" height="176" rx="5" fill="#111111"/>
+        <rect x="34" y="44" width="252" height="166" rx="2" fill="#3F7A32"/>
+        <rect x="46" y="56" width="228" height="154" fill="#172016"/>
+        <rect x="46" y="186" width="228" height="24" fill="#243022"/>
+        <clipPath id="tfa-bay-opening"><rect x="46" y="56" width="228" height="154"/></clipPath>
+        <g clip-path="url(#tfa-bay-opening)">
+          <g class="tfa-bay-door">
+            <rect x="46" y="56" width="228" height="154" fill="#d9dee3"/>
+            <rect x="46" y="56" width="228" height="18" fill="#c5ccd3"/>
+            <rect x="46" y="78" width="228" height="18" fill="#e7ebef"/>
+            <rect x="46" y="100" width="228" height="18" fill="#c5ccd3"/>
+            <rect x="46" y="122" width="228" height="18" fill="#e7ebef"/>
+            <rect x="46" y="144" width="228" height="18" fill="#c5ccd3"/>
+            <rect x="46" y="166" width="228" height="18" fill="#e7ebef"/>
+            <rect x="46" y="188" width="228" height="22" fill="#b7c0c8"/>
+            <rect x="148" y="192" width="24" height="8" rx="2" fill="#3F7A32"/>
+          </g>
+        </g>
+        <rect x="108" y="8" width="104" height="30" rx="3" fill="#111111"/>
+        <rect x="112" y="12" width="96" height="22" rx="2" fill="#3F7A32"/>
+        <text x="160" y="28" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="14" font-weight="700" letter-spacing="1.4" fill="#ffffff">BAY 719</text>
+      </svg>
+    </button>
+    <span class="eyebrow">404 · Page not found</span>
+    <h1>Sorry, this bay is empty.</h1>
+    <p class="lede">We couldn't find that page, but our shop is ready to help get your vehicle taken care of in Colorado Springs.</p>
     <div class="btns">
       <a class="btn btn-call" href="/">Back to Home</a>
       <a class="btn btn-call" href="/services.html">View Services</a>
@@ -104,7 +131,7 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
 ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
 if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();</script>
-<script src="/js/site.js?v=21"></script>
+<script src="/js/site.js?v=26"></script>
 
 </body>
 </html>

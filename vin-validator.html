@@ -37,7 +37,7 @@ toolbox: true
 <link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=58">
+<link rel="stylesheet" href="css/site.css?v=73">
 <link rel="stylesheet" href="css/vin-validator.css?v=6">
 <link rel="stylesheet" href="css/copy-notes.css?v=1">
 <link rel="stylesheet" href="css/toolbox-share.css?v=2">
@@ -53,7 +53,7 @@ toolbox: true
 <main id="content">
 <section class="vv-hero" aria-labelledby="vv-heading">
   <div class="vv-hero-inner">
-    <a class="vv-back" href="toolbox.html">← TrueFix Auto Toolbox</a>
+    <a class="vv-back" href="toolbox.html" aria-label="Back to TrueFix Toolbox" title="Back to TrueFix Toolbox">← Back to TrueFix Toolbox</a>
     <h1 id="vv-heading">Check a VIN Before You Buy or Book</h1>
     <p class="vv-sub">Type your 17-character VIN to check every digit and decode the vehicle.</p>
     {% include toolbox-share-bar.html light=true %}
@@ -206,6 +206,6 @@ if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){
 <script src="js/toolbox-vehicle.js?v=1" defer></script>
 <script src="js/vin-validator.js?v=5" defer></script>
 <script src="js/copy-notes.js?v=2" defer></script>
-<script src="js/site.js?v=21" defer></script>
+<script src="js/site.js?v=26" defer></script>
 </body>
 </html>

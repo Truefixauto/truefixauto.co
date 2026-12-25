@@ -896,17 +896,301 @@ tfaReady(function () {
     if (!document.querySelector('link[data-tfa-progress-css]')) {
       var css = document.createElement("link");
       css.rel = "stylesheet";
-      css.href = root + "css/page-progress.css?v=2";
+      css.href = root + "css/page-progress.css?v=4";
       css.setAttribute("data-tfa-progress-css", "1");
       document.head.appendChild(css);
     }
     if (document.querySelector('script[data-tfa-progress-js]')) return;
     var script = document.createElement("script");
-    script.src = root + "js/page-progress.js?v=2";
+    script.src = root + "js/page-progress.js?v=3";
     script.defer = true;
     script.setAttribute("data-tfa-progress-js", "1");
     document.body.appendChild(script);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loadExperience);
   else loadExperience();
+})();
+
+/* Phase 3 interactive upgrades. Tiny vanilla JS, no libraries. */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var es = document.documentElement.lang === "es";
+  var SHOP = "3cb3215a-6490-4fc7-a79a-b58e09e67d48";
+
+  function book() {
+    if (typeof onShowBooking === "function") onShowBooking(SHOP);
+    else location.href = "https://booking.tekmetric.com/?shop=" + SHOP;
+  }
+
+  function runCount(el, end, duration) {
+    if (!el) return;
+    if (reduce) {
+      el.textContent = String(end);
+      return;
+    }
+    var start = 0;
+    el.textContent = "0";
+    function frame(now) {
+      if (!start) start = now;
+      var t = Math.min(1, (now - start) / duration);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = String(Math.round(end * eased));
+      if (t < 1) window.requestAnimationFrame(frame);
+      else el.textContent = String(end);
+    }
+    window.requestAnimationFrame(frame);
+  }
+
+  function fillStars(root) {
+    var stars = Array.prototype.slice.call(root.querySelectorAll(".tfa-review-stars span"));
+    stars.forEach(function (star, i) {
+      if (reduce) {
+        star.classList.add("is-on");
+        return;
+      }
+      window.setTimeout(function () { star.classList.add("is-on"); }, 90 * (i + 1));
+    });
+  }
+
+  function armReviewTrust() {
+    document.querySelectorAll("[data-review-trust]").forEach(function (block) {
+      var num = block.querySelector("[data-review-count]");
+      var end = parseInt(num && num.getAttribute("data-review-count"), 10) || 145;
+      var started = false;
+      function go() {
+        if (started) return;
+        started = true;
+        runCount(num, end, 820);
+        fillStars(block);
+      }
+      if (!("IntersectionObserver" in window)) {
+        go();
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          observer.disconnect();
+          go();
+        });
+      }, { threshold: 0.35 });
+      observer.observe(block);
+    });
+  }
+
+  var WHY = {
+    "Squealing or grinding": "A squeal or grind often means the pads or shoes are worn. Checking it early helps us see whether the rotors or drums are still in good shape.",
+    "Soft or low pedal": "A soft or low pedal can mean air, a leak, or worn fluid in the brake system. An early look helps keep stopping power where it should be.",
+    "Pulling when braking": "A pull under braking can come from uneven pads, a sticking caliper, or a tire issue. Finding it early keeps the stop straight and predictable.",
+    "Vibration in the wheel or pedal": "A shake in the wheel or pedal often points to rotor wear or a related brake issue. Checking it early helps avoid extra wear.",
+    "Brake light on": "A brake light is the car asking for a look at fluid, pads, or the parking brake. We check the cause before any work starts.",
+    "Longer stops": "If the car takes longer to stop, the brakes may be worn or the fluid may be tired. An early inspection helps keep the stop short and even.",
+    "Check engine light on": "A check engine light means the computer stored a fault. Testing early helps us find the cause instead of guessing at parts.",
+    "Squeal or grind when stopping": "Noise on a stop often starts with pad wear. Looking early can keep a simple pad job from turning into rotor work.",
+    "Shake in the steering wheel on stops": "A shake while stopping often comes from uneven rotor wear. Checking it early helps us confirm the cause.",
+    "Clicking or popping when turning": "Clicks or pops in a turn often point to a worn CV joint. An early look helps keep the axle from failing on the road.",
+    "Clunk over bumps": "A clunk over bumps can come from worn suspension joints or links. Checking it early helps keep the car planted.",
+    "Overheating": "Overheating can come from low coolant, a stuck thermostat, or a weak water pump. An early check helps protect the engine.",
+    "Sweet smell": "A sweet smell often means coolant is leaking. Finding the leak early helps avoid a roadside overheat.",
+    "Battery light on": "A battery light usually means the charging system needs a test. Checking it early helps avoid a no-start later.",
+    "No start": "A no-start can be the battery, starter, or fuel system. Testing first tells us which one it is.",
+    "Warm air from the vents": "Warm air from the vents often means the AC needs a leak check or a recharge. An early look helps before the heat of the day.",
+    "Uneven tire wear": "Uneven wear can come from alignment, pressure, or worn suspension. Checking it early helps the next set of tires last.",
+    "Pull to one side": "A pull can come from alignment, tire pressure, or a brake issue. An early look helps keep the car tracking straight."
+  };
+
+  function whyFor(label) {
+    if (WHY[label]) return WHY[label];
+    if (label.length > 70) {
+      return "This note is here so the reason for the check stays clear. Looking early helps us confirm what is going on before it grows into a bigger repair.";
+    }
+    return "This sign is worth a look. Checking it early helps TrueFix Auto find the cause and explain the next step before any work starts.";
+  }
+
+  function armSigns() {
+    document.querySelectorAll(".sign").forEach(function (box) {
+      if (box.classList.contains("is-tap")) return;
+      var labelNode = box.querySelector("p");
+      var label = labelNode ? (labelNode.textContent || "").replace(/\s+/g, " ").trim() : "";
+      if (!label) return;
+      box.classList.add("is-tap");
+      box.setAttribute("role", "button");
+      box.setAttribute("tabindex", "0");
+      box.setAttribute("aria-expanded", "false");
+      var why = document.createElement("p");
+      why.className = "sign-why";
+      why.textContent = whyFor(label);
+      box.appendChild(why);
+      function toggle() {
+        var open = !box.classList.contains("is-open");
+        var row = box.parentNode;
+        if (row) {
+          Array.prototype.forEach.call(row.querySelectorAll(".sign.is-open"), function (other) {
+            if (other === box) return;
+            other.classList.remove("is-open");
+            other.setAttribute("aria-expanded", "false");
+          });
+        }
+        box.classList.toggle("is-open", open);
+        box.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+      box.addEventListener("click", toggle);
+      box.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          toggle();
+        }
+      });
+    });
+  }
+
+  function armServiceIcons() {
+    if (!/\/services\.html$/.test(location.pathname) && location.pathname !== "/services.html") return;
+    document.querySelectorAll(".hub-card").forEach(function (card) {
+      if (card.querySelector(".tfa-tile-ico")) return;
+      var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "tfa-tile-ico");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("aria-hidden", "true");
+      svg.innerHTML = '<path d="M14.7 6.3a4.5 4.5 0 0 0-6.4 6.1L3 17.7 6.3 21l5.3-5.3a4.5 4.5 0 0 0 6.1-6.4L15 12l-3-3 2.7-2.7z"/>';
+      card.insertBefore(svg, card.firstChild);
+    });
+  }
+
+  function expandCard(card, bodyNodes) {
+    if (card.classList.contains("is-expand")) return;
+    card.classList.add("is-expand");
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-expanded", "false");
+    var body = document.createElement("div");
+    body.className = "tfa-expand-body";
+    bodyNodes.forEach(function (node) { if (node) body.appendChild(node); });
+    if (!body.querySelector(".btn-book")) {
+      var wrap = document.createElement("div");
+      wrap.className = "btns";
+      var btn = document.createElement("button");
+      btn.className = "btn btn-book";
+      btn.type = "button";
+      btn.textContent = es ? "Agendar servicio" : "Schedule Service";
+      btn.addEventListener("click", function (event) {
+        event.stopPropagation();
+        book();
+      });
+      wrap.appendChild(btn);
+      body.appendChild(wrap);
+    }
+    card.appendChild(body);
+    function toggle(event) {
+      if (event.target.closest("a, button")) return;
+      var open = !card.classList.contains("is-open");
+      card.classList.toggle("is-open", open);
+      card.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    card.addEventListener("click", toggle);
+    card.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggle(event);
+      }
+    });
+  }
+
+  function armCoupons() {
+    if (!/\/coupons\.html$/.test(location.pathname)) return;
+    document.querySelectorAll("article.card").forEach(function (card) {
+      var movers = [];
+      Array.prototype.slice.call(card.children).forEach(function (child, index) {
+        if (index === 0) return;
+        if (child.tagName === "H2") return;
+        movers.push(child);
+      });
+      expandCard(card, movers);
+    });
+  }
+
+  function armFinancing() {
+    if (!/financing-colorado-springs\.html$/.test(location.pathname)) return;
+    document.querySelectorAll(".partner").forEach(function (card) {
+      var movers = Array.prototype.slice.call(card.querySelectorAll(".partner-line, .partner-fine, .partner-link"));
+      expandCard(card, movers);
+    });
+  }
+
+  function armVehicles() {
+    var bar = document.querySelector("[data-veh-filter]");
+    if (!bar) return;
+    var pills = Array.prototype.slice.call(bar.querySelectorAll("[data-group]"));
+    var search = document.getElementById("tfa-make-search");
+    var sections = {
+      domestic: document.getElementById("domestic"),
+      asian: document.getElementById("asian"),
+      european: document.getElementById("european"),
+      diesel: document.getElementById("diesel")
+    };
+    var group = "all";
+    function apply() {
+      var q = ((search && search.value) || "").trim().toLowerCase();
+      Object.keys(sections).forEach(function (key) {
+        var section = sections[key];
+        if (!section) return;
+        var cards = Array.prototype.slice.call(section.querySelectorAll(".hub-card"));
+        var shown = 0;
+        cards.forEach(function (card) {
+          var name = ((card.querySelector("h3") || card).textContent || "").toLowerCase();
+          var groupOk = group === "all" || group === key;
+          var textOk = !q || name.indexOf(q) !== -1;
+          var on = groupOk && textOk;
+          card.classList.toggle("is-filtered-out", !on);
+          if (on) shown += 1;
+        });
+        section.classList.toggle("is-filtered-empty", shown === 0);
+      });
+    }
+    pills.forEach(function (pill) {
+      pill.addEventListener("click", function () {
+        group = pill.getAttribute("data-group") || "all";
+        pills.forEach(function (other) { other.classList.toggle("is-on", other === pill); });
+        apply();
+      });
+    });
+    if (search) search.addEventListener("input", apply);
+  }
+
+  function armBay() {
+    var bay = document.querySelector(".tfa-bay");
+    if (!bay) return;
+    var door = bay.querySelector(".tfa-bay-door");
+    function settle() { bay.classList.add("is-settled"); }
+    if (reduce) settle();
+    else if (door) door.addEventListener("animationend", settle);
+    else settle();
+    bay.addEventListener("click", function () {
+      settle();
+      var open = bay.classList.toggle("is-open");
+      bay.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+
+  function syncNavH() {
+    var nav = document.querySelector(".nav");
+    if (!nav) return;
+    var h = Math.round(nav.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty("--nav-h", h + "px");
+  }
+
+  function start() {
+    syncNavH();
+    window.addEventListener("resize", syncNavH);
+    armReviewTrust();
+    armSigns();
+    armServiceIcons();
+    armCoupons();
+    armFinancing();
+    armVehicles();
+    armBay();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
 })();

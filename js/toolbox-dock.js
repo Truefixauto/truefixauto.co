@@ -29,7 +29,7 @@
       path: "sample-inspection.html",
       bodyId: "tfa-sample",
       css: ["css/sample-inspection.css?v=10"],
-      js: ["js/sample-inspection.js?v=7"]
+      js: ["js/sample-inspection.js?v=8"]
     },
     fluids: {
       id: "fluids",
