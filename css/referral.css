@@ -1,5 +1,5 @@
 /* Refer and Earn page (approved 2026-12-16) */
-.rf-hero { position: relative; background: #111 url("../img/about-shop.webp") 70% 40% / cover no-repeat; color: #fff; text-align: left; align-items: stretch; min-height: 0; padding: 0; overflow: hidden; }
+.rf-hero { position: relative; background: #111 url("../img/hero/shop-bays.webp") 46% 28% / cover no-repeat; color: #fff; text-align: left; align-items: stretch; min-height: 0; padding: 0; overflow: hidden; }
 .rf-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,10,10,.94) 0%, rgba(10,10,10,.86) 45%, rgba(10,10,10,.45) 100%); }
 .rf-hero-inner { position: relative; z-index: 1; width: min(1200px, calc(100% - 40px)); margin: 0 auto; padding: calc(var(--nav-h) + 28px) 0 40px; }
 .rf-eyebrow { margin: 0 0 6px; color: #7fbf5f; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: 15px; }
@@ -46,7 +46,7 @@
 .rf-cta { text-align: center; }
 .rf-cta .btns { justify-content: center; }
 @media (max-width: 768px) {
-  .rf-hero { background-image: url("../img/about-shop-1200.webp"); background-position: 72% 30%; }
+  .rf-hero { background-image: url("../img/hero/shop-bays.webp"); background-position: 42% 38%; }
   .rf-hero::before { background: linear-gradient(180deg, rgba(10,10,10,.9) 0%, rgba(10,10,10,.8) 60%, rgba(10,10,10,.7) 100%); }
 }
 @media (min-width: 769px) {
