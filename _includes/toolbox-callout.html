@@ -20,6 +20,9 @@
     {%- else -%}
     <p>Not sure what's due at your mileage? Check <a href="/whats-due.html">What's Due</a>, or open the <a href="/maintenance-schedule-colorado-springs.html">Maintenance Schedule</a>.</p>
     {%- endif -%}
+    {%- if include.guide -%}
+    <p class="tb-callout-guide">Try the <a href="/{{ include.guide }}">{{ include.guide_label }}</a>{% if include.guide2 %} and the <a href="/{{ include.guide2 }}">{{ include.guide2_label }}</a>{% endif %}, then open the full <a href="/toolbox.html">TrueFix Toolbox</a>.</p>
+    {%- endif -%}
   </div>
 </aside>
 <style>
@@ -51,4 +54,9 @@
 .tb-callout a:hover,
 .tb-callout a:focus-visible { color: #111; }
 .tb-callout :focus-visible { outline: 3px solid #609848; outline-offset: 3px; }
+.tb-callout-guide { margin-top: 8px; }
+@media (max-width: 767px) {
+  .tb-callout { padding-bottom: 72px; }
+  .tb-callout-wrap { padding-left: 64px; }
+}
 </style>

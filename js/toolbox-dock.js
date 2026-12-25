@@ -15,7 +15,7 @@
       bodyId: "tfa-lights",
       css: ["css/warning-lights.css?v=1", "css/copy-notes.css?v=1"],
       js: ["js/copy-notes.js?v=2"],
-      modules: ["js/warning-lights.js?v=3"]
+      modules: ["js/warning-lights.js?v=5"]
     },
     vin: {
       id: "vin",
@@ -36,7 +36,7 @@
       path: "fluid-check-guide.html",
       bodyId: "tfa-fluids",
       css: ["css/fluid-check-guide.css?v=6"],
-      js: ["js/fluid-check-guide.js?v=7"]
+      js: ["js/fluid-check-guide.js?v=8"]
     },
     due: {
       id: "due",
