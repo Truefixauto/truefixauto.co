@@ -8,7 +8,7 @@
       K.chock(214, 248) +
       K.parkBrake(478, 96) +
       K.txt(505, 158, "PARK BRAKE", K.WHITE, 14) +
-      K.txt(237, 324, "CHOCK", K.AMBER, 13) +
+      K.txt(186, 268, "CHOCK", K.AMBER, 13) +
       K.txt(320, 42, "SAFE FLAT SHOULDER", K.MINT, 20) +
       K.txt(320, 338, "HAZARDS ON  ·  PARKING BRAKE SET  ·  WHEEL CHOCKED", K.WHITE, 15),
       "Car parked on a flat shoulder with hazards, parking brake, and a wheel chock"

@@ -565,7 +565,7 @@
     tipShowTimer = setTimeout(function () {
       tipShowTimer = 0;
       showLaunchTip();
-    }, 3000);
+    }, 800);
   }
 
   function trackEvent(name, params) {
