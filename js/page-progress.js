@@ -44,11 +44,19 @@
       if (!hero.id) hero.id = "tfa-sec-top";
       out.push({ el: hero, label: "Top" });
     }
+    var labelCounts = {};
     main.querySelectorAll("section").forEach(function (section, index) {
       var heading = section.querySelector("h2");
       if (!heading) return;
       if (!section.id) section.id = "tfa-sec-" + (index + 1);
-      out.push({ el: section, label: shortLabel(textOf(heading), out.length - 1) });
+      var label = shortLabel(textOf(heading), out.length - 1);
+      if (section.id === "brake-faq-more") label = "More brake Qs";
+      else if (labelCounts[label]) {
+        if (section.id.indexOf("faq") !== -1) label = "More Qs";
+        else label = label + " " + (labelCounts[label] + 1);
+      }
+      labelCounts[label] = (labelCounts[label] || 0) + 1;
+      out.push({ el: section, label: label });
     });
     return out.slice(0, 8);
   }

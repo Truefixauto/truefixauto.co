@@ -387,19 +387,23 @@ p, li, label, summary { color: inherit; background: transparent; }
   background: #111;
 }
 .hero.hero-tools {
-  background-image: url("../img/tools-green.jpg");
-  background-image: image-set(
-    url("../img/tools-green.webp") type("image/webp"),
-    url("../img/tools-green.jpg") type("image/jpeg")
-  );
+  background-color: #0a100c;
+  background-image: url("../img/shop-exterior.webp");
+  background-size: cover;
+  background-position: center 45%;
+  background-repeat: no-repeat;
 }
 @media (max-width: 768px) {
   .hero.hero-tools {
-    background-image: url("../img/tools-green-768.jpg");
-    background-image: image-set(
-      url("../img/tools-green-768.webp") type("image/webp"),
-      url("../img/tools-green-768.jpg") type("image/jpeg")
-    );
+    background-position: 38% 45%;
+  }
+}
+.hero.hero-tools::before {
+  background: linear-gradient(95deg, rgba(10,16,12,0.72) 0%, rgba(10,16,12,0.45) 55%, rgba(10,16,12,0.35) 100%);
+}
+@media (max-width: 768px) {
+  .hero.hero-tools::before {
+    background: linear-gradient(180deg, rgba(10,16,12,0.62) 0%, rgba(10,16,12,0.48) 55%, rgba(10,16,12,0.68) 100%);
   }
 }
 .hero.hero-service-photo {

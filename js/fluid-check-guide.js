@@ -23,7 +23,9 @@ const FLUIDS = [
       "If the stick is low, add the grade on the fill cap or in the owner's manual, a little at a time. Too much oil can harm the engine too."
     ],
     local: "Colorado Springs cold starts are hard on oil that is already low. After a freeze, give the engine a moment, then check the stick on level ground before a climb up Ute Pass.",
-    cowboy: "If the stick is low, look under the car before you just keep topping it off. Every oil change at TrueFix Auto includes a complimentary 18-point digital vehicle inspection, so we can show you what we find."
+    cowboy: "If the stick is low, look under the car before you just keep topping it off. Every oil change at TrueFix Auto includes a complimentary 18-point digital vehicle inspection, so we can show you what we find.",
+    serviceHref: "/oil-change-colorado-springs.html",
+    serviceLabel: "Oil change at TrueFix Auto"
   },
   {
     id: "coolant",
@@ -48,7 +50,9 @@ const FLUIDS = [
       "Top off only with the coolant your car calls for. Mix it 50/50 with distilled water unless the bottle is already pre-mixed."
     ],
     local: "Colorado Springs nights need coolant freeze protection, and the altitude already lowers the boiling point. Check the cold tank before a freeze, not after the first no-start morning.",
-    cowboy: "A sweet smell or a green, orange, pink, or blue puddle is a cooling leak until we prove otherwise. We pressure-test the system and show you the wet hose, tank, or radiator in the inspection photos."
+    cowboy: "A sweet smell or a green, orange, pink, or blue puddle is a cooling leak until we prove otherwise. We pressure-test the system and show you the wet hose, tank, or radiator in the inspection photos.",
+    serviceHref: "/coolant-colorado-springs.html",
+    serviceLabel: "Coolant service at TrueFix Auto"
   },
   {
     id: "brake",
@@ -73,7 +77,9 @@ const FLUIDS = [
       "Wipe any drip off the paint right away. Brake fluid damages paint."
     ],
     local: "Check brake fluid before Ute Pass or Pikes Peak. Those grades heat the brakes, and moisture in old fluid is what makes a pedal go long on the way down.",
-    cowboy: "Brake fluid that keeps dropping is a leak, not a top-off job. If the pedal feels soft, leave the car parked and call us."
+    cowboy: "Brake fluid that keeps dropping is a leak, not a top-off job. If the pedal feels soft, leave the car parked and call us.",
+    serviceHref: "/brake-fluid-colorado-springs.html",
+    serviceLabel: "Brake fluid service at TrueFix Auto"
   },
   {
     id: "trans",
@@ -98,7 +104,9 @@ const FLUIDS = [
       "If there is no stick, leave the sealed case alone."
     ],
     local: "Stop-and-go on Powers and long grades toward Woodland Park heat the transmission. A burnt smell after that drive is worth a look even if the car still moves.",
-    cowboy: "Low or burnt fluid is a clue. We check the level the way that transmission asks, then look for a cooler line or pan leak before anyone talks about a rebuild."
+    cowboy: "Low or burnt fluid is a clue. We check the level the way that transmission asks, then look for a cooler line or pan leak before anyone talks about a rebuild.",
+    serviceHref: "/transmission-fluid-colorado-springs.html",
+    serviceLabel: "Transmission fluid at TrueFix Auto"
   },
   {
     id: "steer",
@@ -121,7 +129,9 @@ const FLUIDS = [
       "If the wheel is hard to turn, do not keep driving just to get it to the shop."
     ],
     local: "Cold mornings in Colorado Springs can make a tired pump groan until the fluid warms. A groan that stays, plus a dropping tank, is a leak check.",
-    cowboy: "We do not guess at steering fluid. If the tank is low we find the wet hose, pump, or rack first. Topping it off without that look just hides the leak."
+    cowboy: "We do not guess at steering fluid. If the tank is low we find the wet hose, pump, or rack first. Topping it off without that look just hides the leak.",
+    serviceHref: "/power-steering-repair-colorado-springs.html",
+    serviceLabel: "Power steering repair at TrueFix Auto"
   },
   {
     id: "washer",
@@ -397,6 +407,17 @@ function renderPanel(id) {
   }
   if (local) local.textContent = info.local;
   if (cowboy) cowboy.textContent = info.cowboy;
+  const serviceLink = document.getElementById("fc-service-link");
+  if (serviceLink) {
+    if (info.serviceHref) {
+      serviceLink.href = info.serviceHref;
+      serviceLink.textContent = info.serviceLabel || "Service at TrueFix Auto";
+      const wrap = serviceLink.parentElement;
+      if (wrap) wrap.hidden = false;
+    } else if (serviceLink.parentElement) {
+      serviceLink.parentElement.hidden = true;
+    }
+  }
   if (live) live.textContent = info.name + " selected.";
   setQuickState(id);
 }

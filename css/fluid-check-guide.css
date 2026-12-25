@@ -348,6 +348,11 @@ html:has(#tfa-fluids) { background: #0b0e13; }
 }
 #tfa-fluids .fc-local { border-left: 4px solid #609848; }
 #tfa-fluids .fc-cowboy { border-left: 4px solid #F5B800; }
+#tfa-fluids .fc-service-link { margin: 10px 0 0; }
+#tfa-fluids .fc-service-link a {
+  font-weight: 700;
+  color: #1d7a44;
+}
 #tfa-fluids .fc-share {
   display: flex;
   flex-wrap: wrap;
