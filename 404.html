@@ -36,7 +36,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=58">
+<link rel="stylesheet" href="/css/site.css?v=62">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["AutoRepair","LocalBusiness"],"@id":"https://truefixauto.co/#business","name":"TrueFix Auto","alternateName":["True Fix Auto","TrueFix Auto Colorado Springs"],"telephone":"{{ site.data.business.phone_e164 }}","image":"https://truefixauto.co/img/logo.png","logo":"https://truefixauto.co/img/logo.png","url":"https://truefixauto.co/","sameAs":["https://www.instagram.com/truefixauto_","https://www.tiktok.com/@truefixauto_","https://www.youtube.com/@TrueFix_Auto","https://www.facebook.com/Truefixauto/","https://www.yelp.com/biz/true-fix-auto-colorado-springs","https://www.linkedin.com/company/truefix-auto","https://maps.google.com/?cid=18315432901524962302"],"hasMap":"https://maps.google.com/?cid=18315432901524962302","priceRange":"$$","address":{"@type":"PostalAddress","streetAddress":"{{ site.data.business.street }}","addressLocality":"Colorado Springs","addressRegion":"CO","postalCode":"80909","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":38.832315,"longitude":-104.756284},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification",{{ site.data.business.hours_spec }}}],"specialOpeningHoursSpecification":{{ site.data.business.special_hours_spec }},"areaServed":[{"@type":"City","name":"Colorado Springs"},{"@type":"City","name":"Fountain"},{"@type":"City","name":"Security-Widefield"},{"@type":"City","name":"Manitou Springs"},{"@type":"City","name":"Cimarron Hills"},{"@type":"City","name":"Falcon"},{"@type":"City","name":"Monument"},{"@type":"City","name":"Black Forest"},{"@type":"City","name":"Peyton"},{"@type":"City","name":"Woodmoor"},{"@type":"City","name":"Gleneagle"},{"@type":"City","name":"Air Force Academy"},{"@type":"City","name":"Stratmoor"},{"@type":"City","name":"Fort Carson"},{"@type":"City","name":"Peterson SFB"},{"@type":"City","name":"Ramah"},{"@type":"City","name":"Calhan"},{"@type":"City","name":"Palmer Lake"},{"@type":"City","name":"Crystola"},{"@type":"City","name":"Cascade-Chipita Park"},{"@type":"City","name":"Green Mountain Falls"},{"@type":"City","name":"Woodland Park"},{"@type":"City","name":"Divide"},{"@type":"City","name":"Florissant"},{"@type":"City","name":"Pueblo"},{"@type":"City","name":"Penrose"}],"hasOfferCatalog":{"@type":"OfferCatalog","itemListElement":[{"@type":"Offer","price":"74.99","priceCurrency":"USD","itemOffered":{"@type":"Service","name":"Full synthetic oil change"}},{"@type":"Offer","price":"99.99","priceCurrency":"USD","itemOffered":{"@type":"Service","name":"Alignment"}},{"@type":"Offer","price":"159.99","priceCurrency":"USD","description":"{{ site.data.business.diagnostic_first_price }} first-time diagnostic (45% off). The fee is waived if you approve the repair.","itemOffered":{"@type":"Service","name":"Vehicle Diagnostic"}},{"@type":"Offer","price":"99.99","priceCurrency":"USD","itemOffered":{"@type":"Service","name":"Rideshare inspection"}},{"@type":"Offer","priceSpecification":{"@type":"PriceSpecification","minPrice":"99.99","priceCurrency":"USD"},"itemOffered":{"@type":"Service","name":"Pre-purchase inspection"}}]},"slogan":"Where Integrity Drives."}</script>
 
 </head>
@@ -71,7 +71,8 @@ layout: null
       <a href="/about.html">About</a>
       <a href="/contact.html" aria-current="page">Contact</a>
     </div>
-    {% include sat-cel.html %}<div class="nav-actions">
+    {% include sat-cel.html %}<span class="tfa-open-now" data-open-now hidden></span><div class="nav-actions">
+      <a class="nav-lang" href="/espanol.html" hreflang="es" lang="es" aria-label="Español">ES</a>
       <a class="nav-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a>
       <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
     </div>
@@ -81,6 +82,14 @@ layout: null
 <section class="band cream">
   <div class="wrap narrow">
     <span class="eyebrow">404 | MISSING PART</span>
+    <button class="tfa-404-socket is-roll" type="button" aria-label="Nudge the 10mm socket">
+      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <polygon points="32,4 54,16 54,40 32,52 10,40 10,16" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>
+        <polygon points="32,14 44,21 44,35 32,42 20,35 20,21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+        <rect x="27" y="24" width="10" height="10" rx="1.2" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <text x="32" y="61" text-anchor="middle" font-size="9" font-family="Barlow Condensed, sans-serif" font-weight="700" fill="currentColor">10mm</text>
+      </svg>
+    </button>
     <h1>Looks like a 10mm socket rolled off with this page.</h1>
     <p class="lede">We couldn't find the page you were looking for, but we can still get your vehicle taken care of in Colorado Springs.</p>
     <div class="btns">
@@ -104,7 +113,7 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
 ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
 if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();</script>
-<script src="/js/site.js?v=21"></script>
+<script src="/js/site.js?v=22"></script>
 
 </body>
 </html>

@@ -231,4 +231,31 @@
   applyFilters();
   choiceSummary();
   landFromHash();
+
+  (function countUpSummary() {
+    var nodes = Array.prototype.slice.call(root.querySelectorAll(".si-stat [data-count]"));
+    if (!nodes.length) return;
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var items = nodes.map(function (el) {
+      return { el: el, end: parseInt(el.getAttribute("data-count-end") || el.textContent, 10) || 0 };
+    });
+    if (reduceMotion) {
+      items.forEach(function (item) { item.el.textContent = String(item.end); });
+      return;
+    }
+    items.forEach(function (item) { item.el.textContent = "0"; });
+    var start = 0;
+    var duration = 820;
+    function frame(now) {
+      if (!start) start = now;
+      var t = Math.min(1, (now - start) / duration);
+      var eased = 1 - Math.pow(1 - t, 3);
+      items.forEach(function (item) {
+        item.el.textContent = String(Math.round(item.end * eased));
+      });
+      if (t < 1) window.requestAnimationFrame(frame);
+      else items.forEach(function (item) { item.el.textContent = String(item.end); });
+    }
+    window.requestAnimationFrame(frame);
+  })();
 })();
