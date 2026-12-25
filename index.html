@@ -38,8 +38,8 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/shop-exterior-960.webp" type="image/webp" imagesrcset="img/shop-exterior-640.webp 640w, img/shop-exterior-960.webp 960w, img/shop-exterior-1280.webp 1280w, img/shop-exterior-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
-<link rel="preload" href="css/site.css?v=73" as="style">
-<link rel="stylesheet" href="css/site.css?v=73">
+<link rel="preload" href="css/site.css?v=74" as="style">
+<link rel="stylesheet" href="css/site.css?v=74">
 <link rel="stylesheet" href="css/toolbox.css?v=14">
 <link rel="stylesheet" href="css/scroll-reveal.css">
 <script>
@@ -848,7 +848,7 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
 if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();</script>
 <script src="js/toolbox-chest.js?v=1" defer></script>
-<script src="js/site.js?v=26" defer></script>
+<script src="js/site.js?v=27" defer></script>
 <script src="js/scroll-reveal.js"></script>
 <script>
 (function () {
@@ -858,8 +858,9 @@ if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){
   if (!counts.length) return;
 
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var started = false;
-  var DURATION = 820;
+  var playing = false;
+  var raf = 0;
+  var DURATION = 2400;
 
   function finals() {
     return counts.map(function (el) {
@@ -881,9 +882,16 @@ if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){
     return 1 - Math.pow(1 - t, 3);
   }
 
+  function reset() {
+    if (raf) window.cancelAnimationFrame(raf);
+    raf = 0;
+    playing = false;
+    paint(finals(), reduce ? 1 : 0);
+  }
+
   function run() {
-    if (started) return;
-    started = true;
+    if (playing) return;
+    playing = true;
     var items = finals();
     if (reduce) {
       paint(items, 1);
@@ -895,39 +903,42 @@ if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){
       if (!start) start = now;
       var t = Math.min(1, (now - start) / DURATION);
       paint(items, easeOut(t));
-      if (t < 1) window.requestAnimationFrame(frame);
-      else paint(items, 1);
+      if (t < 1) raf = window.requestAnimationFrame(frame);
+      else {
+        raf = 0;
+        paint(items, 1);
+      }
     }
-    window.requestAnimationFrame(frame);
+    raf = window.requestAnimationFrame(frame);
   }
 
   function inView() {
     var rect = section.getBoundingClientRect();
-    return rect.top < window.innerHeight * 0.88 && rect.bottom > 80;
+    return rect.bottom > 0 && rect.top < window.innerHeight;
   }
+
+  if (reduce) {
+    paint(finals(), 1);
+    return;
+  }
+  paint(finals(), 0);
 
   if (!("IntersectionObserver" in window)) {
     if (inView()) run();
-    else window.addEventListener("scroll", function onScroll() {
-      if (!inView()) return;
-      window.removeEventListener("scroll", onScroll);
-      run();
+    window.addEventListener("scroll", function () {
+      if (inView()) run();
+      else reset();
     }, { passive: true });
     return;
   }
 
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      run();
+      if (entry.isIntersecting) run();
+      else reset();
     });
-  }, { threshold: 0.28 });
+  }, { threshold: 0 });
   observer.observe(section);
-  if (inView()) {
-    observer.disconnect();
-    run();
-  }
 })();
 </script>
 <script>

@@ -239,23 +239,58 @@
     var items = nodes.map(function (el) {
       return { el: el, end: parseInt(el.getAttribute("data-count-end") || el.textContent, 10) || 0 };
     });
+    var section = root.querySelector(".si-stats") || root.querySelector(".si-stat") || root;
+    var playing = false;
+    var raf = 0;
+    var duration = 2400;
+    function paint(progress) {
+      items.forEach(function (item) {
+        item.el.textContent = String(Math.round(item.end * progress));
+      });
+    }
+    function reset() {
+      if (raf) window.cancelAnimationFrame(raf);
+      raf = 0;
+      playing = false;
+      paint(reduceMotion ? 1 : 0);
+    }
+    function run() {
+      if (playing) return;
+      playing = true;
+      if (reduceMotion) {
+        paint(1);
+        return;
+      }
+      paint(0);
+      var start = 0;
+      function frame(now) {
+        if (!start) start = now;
+        var t = Math.min(1, (now - start) / duration);
+        var eased = 1 - Math.pow(1 - t, 3);
+        paint(eased);
+        if (t < 1) raf = window.requestAnimationFrame(frame);
+        else {
+          raf = 0;
+          paint(1);
+        }
+      }
+      raf = window.requestAnimationFrame(frame);
+    }
     if (reduceMotion) {
-      items.forEach(function (item) { item.el.textContent = String(item.end); });
+      paint(1);
       return;
     }
-    items.forEach(function (item) { item.el.textContent = "0"; });
-    var start = 0;
-    var duration = 820;
-    function frame(now) {
-      if (!start) start = now;
-      var t = Math.min(1, (now - start) / duration);
-      var eased = 1 - Math.pow(1 - t, 3);
-      items.forEach(function (item) {
-        item.el.textContent = String(Math.round(item.end * eased));
-      });
-      if (t < 1) window.requestAnimationFrame(frame);
-      else items.forEach(function (item) { item.el.textContent = String(item.end); });
+    paint(0);
+    if (!("IntersectionObserver" in window)) {
+      run();
+      return;
     }
-    window.requestAnimationFrame(frame);
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) run();
+        else reset();
+      });
+    }, { threshold: 0 });
+    observer.observe(section);
   })();
 })();

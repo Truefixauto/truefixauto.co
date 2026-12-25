@@ -922,58 +922,94 @@ tfaReady(function () {
     else location.href = "https://booking.tekmetric.com/?shop=" + SHOP;
   }
 
+  var COUNT_MS = 2400;
+  var STAR_STAGGER_MS = 240;
+
   function runCount(el, end, duration) {
-    if (!el) return;
+    var raf = 0;
+    var start = 0;
+    if (!el) return function () {};
     if (reduce) {
       el.textContent = String(end);
-      return;
+      return function () {};
     }
-    var start = 0;
     el.textContent = "0";
     function frame(now) {
       if (!start) start = now;
       var t = Math.min(1, (now - start) / duration);
       var eased = 1 - Math.pow(1 - t, 3);
       el.textContent = String(Math.round(end * eased));
-      if (t < 1) window.requestAnimationFrame(frame);
-      else el.textContent = String(end);
+      if (t < 1) raf = window.requestAnimationFrame(frame);
+      else {
+        raf = 0;
+        el.textContent = String(end);
+      }
     }
-    window.requestAnimationFrame(frame);
+    raf = window.requestAnimationFrame(frame);
+    return function () {
+      if (raf) window.cancelAnimationFrame(raf);
+      raf = 0;
+    };
   }
 
   function fillStars(root) {
     var stars = Array.prototype.slice.call(root.querySelectorAll(".tfa-review-stars span"));
+    var timers = [];
     stars.forEach(function (star, i) {
       if (reduce) {
         star.classList.add("is-on");
         return;
       }
-      window.setTimeout(function () { star.classList.add("is-on"); }, 90 * (i + 1));
+      timers.push(window.setTimeout(function () { star.classList.add("is-on"); }, STAR_STAGGER_MS * (i + 1)));
     });
+    return function () {
+      timers.forEach(function (id) { window.clearTimeout(id); });
+      timers = [];
+      stars.forEach(function (star) { star.classList.remove("is-on"); });
+    };
   }
 
   function armReviewTrust() {
     document.querySelectorAll("[data-review-trust]").forEach(function (block) {
       var num = block.querySelector("[data-review-count]");
       var end = parseInt(num && num.getAttribute("data-review-count"), 10) || 145;
-      var started = false;
-      function go() {
-        if (started) return;
-        started = true;
-        runCount(num, end, 820);
-        fillStars(block);
+      var playing = false;
+      var cancelCount = function () {};
+      var resetStars = function () {};
+      function reset() {
+        cancelCount();
+        resetStars();
+        cancelCount = function () {};
+        resetStars = function () {};
+        playing = false;
+        if (num) num.textContent = reduce ? String(end) : "0";
+        if (reduce) {
+          block.querySelectorAll(".tfa-review-stars span").forEach(function (star) {
+            star.classList.add("is-on");
+          });
+        }
       }
+      function go() {
+        if (playing) return;
+        playing = true;
+        cancelCount = runCount(num, end, COUNT_MS);
+        resetStars = fillStars(block);
+      }
+      if (reduce) {
+        reset();
+        return;
+      }
+      if (num) num.textContent = "0";
       if (!("IntersectionObserver" in window)) {
         go();
         return;
       }
       var observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          observer.disconnect();
-          go();
+          if (entry.isIntersecting) go();
+          else reset();
         });
-      }, { threshold: 0.35 });
+      }, { threshold: 0 });
       observer.observe(block);
     });
   }
@@ -1021,25 +1057,65 @@ tfaReady(function () {
       why.className = "sign-why";
       why.textContent = whyFor(label);
       box.appendChild(why);
-      function toggle() {
-        var open = !box.classList.contains("is-open");
-        var row = box.parentNode;
-        if (row) {
-          Array.prototype.forEach.call(row.querySelectorAll(".sign.is-open"), function (other) {
-            if (other === box) return;
-            other.classList.remove("is-open");
-            other.setAttribute("aria-expanded", "false");
-          });
-        }
+      var pinned = false;
+      var hovering = false;
+      var focused = false;
+      function hoverCapable() {
+        return window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      }
+      function setOpen(open) {
         box.classList.toggle("is-open", open);
         box.setAttribute("aria-expanded", open ? "true" : "false");
       }
+      function syncOpen() {
+        setOpen(pinned || hovering || focused);
+      }
+      function closeOthers() {
+        var row = box.parentNode;
+        if (!row) return;
+        Array.prototype.forEach.call(row.querySelectorAll(".sign.is-tap"), function (other) {
+          if (other === box || other.classList.contains("is-pinned")) return;
+          other.classList.remove("is-open");
+          other.setAttribute("aria-expanded", "false");
+          other.dispatchEvent(new CustomEvent("tfa-sign-close"));
+        });
+      }
+      function toggle() {
+        pinned = !pinned;
+        box.classList.toggle("is-pinned", pinned);
+        if (pinned) closeOthers();
+        syncOpen();
+      }
+      box.addEventListener("tfa-sign-close", function () {
+        pinned = false;
+        hovering = false;
+        focused = false;
+      });
       box.addEventListener("click", toggle);
       box.addEventListener("keydown", function (event) {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
           toggle();
         }
+      });
+      box.addEventListener("pointerenter", function (event) {
+        if (!hoverCapable() || event.pointerType === "touch") return;
+        hovering = true;
+        closeOthers();
+        syncOpen();
+      });
+      box.addEventListener("pointerleave", function (event) {
+        if (!hoverCapable() || event.pointerType === "touch") return;
+        hovering = false;
+        syncOpen();
+      });
+      box.addEventListener("focus", function () {
+        focused = !!(box.matches && box.matches(":focus-visible"));
+        syncOpen();
+      });
+      box.addEventListener("blur", function () {
+        focused = false;
+        syncOpen();
       });
     });
   }
@@ -1161,10 +1237,16 @@ tfaReady(function () {
     var bay = document.querySelector(".tfa-bay");
     if (!bay) return;
     var door = bay.querySelector(".tfa-bay-door");
-    function settle() { bay.classList.add("is-settled"); }
+    function settle() {
+      bay.classList.add("is-settled");
+      if (!bay.classList.contains("is-open")) bay.setAttribute("aria-expanded", "false");
+    }
     if (reduce) settle();
-    else if (door) door.addEventListener("animationend", settle);
-    else settle();
+    else {
+      bay.setAttribute("aria-expanded", "true");
+      if (door) door.addEventListener("animationend", settle);
+      else settle();
+    }
     bay.addEventListener("click", function () {
       settle();
       var open = bay.classList.toggle("is-open");
