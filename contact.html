@@ -57,6 +57,7 @@ layout: null
     <div class="btns">
       <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
       <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Get an Estimate</button>
+      <a class="btn btn-call" href="#send-message">Send Us a Message</a>
       <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a>
     </div>
   </div>
@@ -75,6 +76,7 @@ layout: null
       <div class="btns" style="margin-top:22px">
         <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
         <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Get an Estimate</button>
+        <a class="btn btn-call" href="#send-message">Send Us a Message</a>
         <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a>
       </div>
     </div>
@@ -84,7 +86,28 @@ layout: null
     <script>document.querySelector(".map-show").addEventListener("click",function(){document.querySelector("iframe.map").classList.add("is-open");this.hidden=true;});</script>
   </div>
 </section>
-<section class="band white">
+<section class="band white" id="send-message">
+  <div class="wrap narrow">
+    <span class="eyebrow">Questions</span>
+    <h2>Send Us a Message</h2>
+    <p>Tell us how we can help. We use these details only to respond to you. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+    <p id="form-thanks" hidden role="status">Thanks, we got your message. We'll be in touch soon.</p>
+    <p id="form-error" hidden role="alert">Could not send right now. Please call us at <a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a>.</p>
+    <form class="card" id="contact-inquiry" action="https://formsubmit.co/service@truefixauto.co" method="POST">
+      <input type="hidden" name="_subject" value="Contact inquiry from truefixauto.co">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <label class="field">Name <input name="name" autocomplete="name" required></label>
+      <label class="field">Phone <input name="phone" type="tel" autocomplete="tel" required></label>
+      <label class="field">Email <input name="email" type="email" autocomplete="email" required></label>
+      <label class="field"><span>Vehicle year, make, and model <span class="field-optional">(optional)</span></span> <input name="vehicle" autocomplete="off"></label>
+      <label class="field">How can we help? <textarea name="message" required></textarea></label>
+      <p class="end"><button class="btn btn-book" type="submit">Send message</button></p>
+    </form>
+  </div>
+</section>
+<section class="band cream">
   <div class="wrap">
     <span class="eyebrow">Service area</span>
     <h2>We serve the Springs and nearby</h2>
@@ -107,6 +130,60 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
 if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();</script>
 <script src="js/site.js?v=30" defer></script>
+<script>
+(function () {
+  var form = document.getElementById("contact-inquiry");
+  var thanks = document.getElementById("form-thanks");
+  var err = document.getElementById("form-error");
+  if (!form) return;
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (err) err.hidden = true;
+    var bad = [];
+    Array.prototype.forEach.call(form.querySelectorAll("input, textarea, select"), function (field) {
+      if (field.type === "hidden" || field.name === "_honey") return;
+      if (!field.willValidate) return;
+      if (!field.checkValidity()) bad.push(field);
+    });
+    if (bad.length) {
+      bad[0].focus();
+      return;
+    }
+    var submit = form.querySelector('button[type="submit"]');
+    if (submit) { submit.disabled = true; submit.textContent = "Sending..."; }
+    var honey = form.querySelector('[name="_honey"]');
+    fetch("https://formsubmit.co/ajax/service@truefixauto.co", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        name: form.querySelector('[name="name"]').value.trim(),
+        phone: form.querySelector('[name="phone"]').value.trim(),
+        email: form.querySelector('[name="email"]').value.trim(),
+        vehicle: form.querySelector('[name="vehicle"]').value.trim(),
+        message: form.querySelector('[name="message"]').value.trim(),
+        page: window.location.href,
+        _subject: "Contact inquiry from truefixauto.co",
+        _template: "table",
+        _honey: honey ? honey.value : ""
+      })
+    }).then(function (res) {
+      if (!res.ok) throw new Error("send");
+      return res.json();
+    }).then(function (data) {
+      if (!data || !(data.success === "true" || data.success === true)) throw new Error("send");
+      form.hidden = true;
+      if (thanks) {
+        thanks.hidden = false;
+        thanks.focus && thanks.setAttribute("tabindex", "-1");
+        thanks.focus();
+      }
+    }).catch(function () {
+      if (submit) { submit.disabled = false; submit.textContent = "Send message"; }
+      if (err) err.hidden = false;
+    });
+  });
+})();
+</script>
 
 </body>
 </html>
