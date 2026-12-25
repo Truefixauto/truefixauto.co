@@ -88,6 +88,7 @@
       hit.classList.add("is-press");
       placeSpot(hit);
       setReadout(hit.getAttribute("data-tool-name") || hit.getAttribute("aria-label") || "");
+      wiggleHit(hit);
     });
     hit.addEventListener("pointerup", function () {
       hit.classList.remove("is-press");
@@ -123,12 +124,53 @@
     hit.style.backgroundImage = "url('" + src.replace(/'/g, "%27") + "')";
     hit.style.backgroundSize = stage.clientWidth + "px " + stage.clientHeight + "px";
     hit.style.backgroundPosition = (-hit.offsetLeft) + "px " + (-hit.offsetTop) + "px";
+    hit.style.opacity = "1";
   }
 
   function clearWaveCrop(hit) {
     hit.style.backgroundImage = "";
     hit.style.backgroundSize = "";
     hit.style.backgroundPosition = "";
+    hit.style.opacity = "";
+  }
+
+  function restartWaveClass(el) {
+    if (!el) return;
+    el.classList.remove("is-wave");
+    void el.offsetWidth;
+    el.classList.add("is-wave");
+  }
+
+  function hitForTool(tool) {
+    var found = null;
+    hitLinks.forEach(function (hit) {
+      if (hit.getAttribute("data-tool-name") === tool.name) found = hit;
+    });
+    return found;
+  }
+
+  function hitVisibleInBench(hit) {
+    if (!hit) return false;
+    var hr = hit.getBoundingClientRect();
+    var vr = (scroller || stage).getBoundingClientRect();
+    var left = Math.max(hr.left, vr.left, 0);
+    var right = Math.min(hr.right, vr.right, window.innerWidth || vr.right);
+    return (right - left) > Math.min(24, hr.width * 0.4);
+  }
+
+  function currentWaveTools() {
+    var mobileBench = !!(scroller && window.matchMedia && window.matchMedia("(max-width: 768px)").matches);
+    if (!mobileBench) return waveTools;
+    var visible = waveTools.filter(function (tool) {
+      return hitVisibleInBench(hitForTool(tool));
+    }).sort(function (a, b) {
+      var ha = hitForTool(a);
+      var hb = hitForTool(b);
+      return (ha ? ha.getBoundingClientRect().left : 0) - (hb ? hb.getBoundingClientRect().left : 0);
+    });
+    if (scroller.scrollLeft < 40 && visible.length) return visible;
+    if (visible.length) return visible;
+    return waveTools;
   }
 
   function clearWave() {
@@ -140,16 +182,33 @@
     labelLinks.forEach(function (link) { link.classList.remove("is-wave"); });
   }
 
-  function showWave() {
-    if (!waveOrder.length) return;
+  function wiggleHit(hit) {
+    if (reduce || !hit) return;
     clearWave();
-    var tool = waveTools[waveIndex % waveTools.length];
+    paintWaveCrop(hit);
+    restartWaveClass(hit);
+    var name = hit.getAttribute("data-tool-name");
+    waveTools.forEach(function (tool) {
+      if (tool.name !== name) return;
+      var beacon = stage.querySelector(".tb-beacon-" + tool.beacon);
+      if (beacon) restartWaveClass(beacon);
+    });
+    labelLinks.forEach(function (link) {
+      if (link.getAttribute("data-tool-name") === name) link.classList.add("is-wave");
+    });
+  }
+
+  function showWave() {
+    var tools = currentWaveTools();
+    if (!tools.length) return;
+    clearWave();
+    var tool = tools[waveIndex % tools.length];
     var beacon = stage.querySelector(".tb-beacon-" + tool.beacon);
-    if (beacon) beacon.classList.add("is-wave");
+    if (beacon) restartWaveClass(beacon);
     hitLinks.forEach(function (hit) {
       if (hit.getAttribute("data-tool-name") === tool.name) {
         paintWaveCrop(hit);
-        hit.classList.add("is-wave");
+        restartWaveClass(hit);
       }
     });
     labelLinks.forEach(function (link) {
@@ -172,15 +231,54 @@
     }, 2200);
   }
 
+  function stopWaveLoop() {
+    if (waveTimer) clearTimeout(waveTimer);
+    waveTimer = 0;
+    if (enterTimer) clearTimeout(enterTimer);
+    enterTimer = 0;
+  }
+
   function tickWave() {
-    if (!wavePaused && !reduce) showWave();
+    if (!wavePaused && !reduce && benchInView) showWave();
     waveTimer = setTimeout(tickWave, 2000);
   }
 
-  if (waveOrder.length && !reduce) {
+  function startWaveLoop() {
+    if (reduce || !waveOrder.length || !benchInView) return;
+    stopWaveLoop();
+    waveIndex = 0;
+    wavePaused = false;
     stage.classList.add("is-wave-ready");
     showWave();
     waveTimer = setTimeout(tickWave, 2000);
+  }
+
+  function armWave() {
+    if (reduce || !waveOrder.length) return;
+    if (enterTimer) clearTimeout(enterTimer);
+    enterTimer = setTimeout(function () {
+      enterTimer = 0;
+      startWaveLoop();
+    }, 150);
+  }
+
+  function setBenchInView(visible) {
+    visible = !!visible;
+    if (visible === benchInView) return;
+    benchInView = visible;
+    if (benchInView) {
+      armWave();
+    } else {
+      stopWaveLoop();
+      clearWave();
+    }
+  }
+
+  var benchInView = false;
+  var enterTimer = 0;
+  var chestImg = stage.querySelector("img");
+
+  if (waveOrder.length && !reduce) {
     stage.addEventListener("pointerenter", pauseWave);
     stage.addEventListener("pointerleave", resumeWaveSoon);
     stage.addEventListener("pointerdown", pauseWave);
@@ -193,6 +291,27 @@
         pauseWave();
         resumeWaveSoon();
       }, { passive: true });
+    }
+    if (chestImg) {
+      chestImg.addEventListener("load", function () {
+        if (!benchInView || reduce) return;
+        hitLinks.forEach(function (hit) {
+          if (hit.classList.contains("is-wave")) {
+            paintWaveCrop(hit);
+            restartWaveClass(hit);
+          }
+        });
+      });
+    }
+    if ("IntersectionObserver" in window) {
+      var waveWatcher = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          setBenchInView(entry.isIntersecting && entry.intersectionRatio >= 0.25);
+        });
+      }, { threshold: [0, 0.25, 0.5, 1] });
+      waveWatcher.observe(scroller || stage);
+    } else {
+      setBenchInView(true);
     }
   }
 })();

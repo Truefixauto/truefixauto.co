@@ -92,7 +92,7 @@ button.tb-hit {
 .tb-hit:hover,
 .tb-hit:focus-visible {
   z-index: 7;
-  background: rgba(255, 236, 179, 0.07);
+  background-color: rgba(255, 236, 179, 0.07);
   box-shadow:
     inset 0 0 16px rgba(255, 214, 120, 0.10),
     0 0 14px rgba(255, 214, 120, 0.08);
@@ -101,7 +101,7 @@ button.tb-hit {
 .tb-hit.is-press,
 .tb-hit:active {
   transform: translateY(1px) scale(0.985);
-  background: rgba(255, 236, 179, 0.14);
+  background-color: rgba(255, 236, 179, 0.14);
 }
 .tb-sheen,
 .tb-spot {
@@ -186,6 +186,7 @@ button.tb-hit {
 .tb-hit.is-wave {
   z-index: 6;
   overflow: hidden;
+  opacity: 1;
   background-color: transparent;
   background-repeat: no-repeat;
   box-shadow: none;
@@ -196,9 +197,13 @@ button.tb-hit {
   will-change: transform;
   animation: tb-wave-wiggle 0.48s ease-in-out;
 }
+.tb-hit.is-wave:hover,
+.tb-hit.is-wave:focus-visible,
 .tb-hit.is-wave:active,
 .tb-hit.is-wave.is-press {
-  animation: none;
+  background-color: transparent;
+  box-shadow: none;
+  outline: none;
 }
 .tb-tools a.is-wave,
 .tb-tools a.tb-tile.is-wave {
@@ -213,11 +218,11 @@ button.tb-hit {
 }
 @keyframes tb-wave-wiggle {
   0% { transform: translateX(0) rotate(0deg); }
-  15% { transform: translateX(-2.5px) rotate(-5deg); }
-  30% { transform: translateX(2.5px) rotate(5deg); }
-  45% { transform: translateX(-2px) rotate(-4deg); }
-  60% { transform: translateX(2px) rotate(4deg); }
-  75% { transform: translateX(-1px) rotate(-2deg); }
+  15% { transform: translateX(-3px) rotate(-6deg); }
+  30% { transform: translateX(3px) rotate(6deg); }
+  45% { transform: translateX(-2.5px) rotate(-5deg); }
+  60% { transform: translateX(2.5px) rotate(5deg); }
+  75% { transform: translateX(-1.5px) rotate(-2.5deg); }
   100% { transform: translateX(0) rotate(0deg); }
 }
 @keyframes tb-label-wiggle {
