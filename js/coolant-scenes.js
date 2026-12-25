@@ -16,8 +16,8 @@
   function scene2() {
     return K.wrap(
       K.hoodBay() +
-      '<rect x="400" y="92" width="90" height="78" rx="8" fill="#1A2420"/>' +
-      K.coolantTank(400, 108, 0.62, "#3D9A64") +
+      '<rect x="400" y="70" width="90" height="78" rx="8" fill="#1A2420"/>' +
+      K.coolantTank(400, 68, 0.62, "#3D9A64") +
       '<circle cx="250" cy="168" r="26" fill="#6D7882" stroke="#C5CED6" stroke-width="3"/>' +
       K.txt(250, 174, "CAP", K.WHITE, 12) +
       '<path d="M228 146 L272 190 M272 146 L228 190" stroke="' + K.RED + '" stroke-width="5" stroke-linecap="round"/>' +

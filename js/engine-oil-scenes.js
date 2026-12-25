@@ -20,10 +20,9 @@
   function scene2() {
     return K.wrap(
       K.hoodBay() +
-      K.dipstick(500, 118, true, 210) +
-      '<circle cx="500" cy="118" r="28" fill="none" stroke="' + K.AMBER + '" stroke-width="4"/>' +
-      K.txt(548, 96, "DIPSTICK", K.AMBER, 14) +
-      K.txt(548, 114, "LOOP", K.WHITE, 14) +
+      K.dipstick(500, 128, true, 220) +
+      '<circle cx="500" cy="128" r="28" fill="none" stroke="' + K.AMBER + '" stroke-width="4"/>' +
+      K.txt(500, 78, "DIPSTICK LOOP", K.AMBER, 14) +
       K.txt(320, 42, "OPEN THE HOOD  ·  FIND THE DIPSTICK", K.MINT, 18) +
       K.txt(320, 332, "PULL THE YELLOW LOOP STRAIGHT OUT", K.WHITE, 16),
       "Open engine bay highlighting the yellow dipstick loop handle"
@@ -47,7 +46,7 @@
       K.hoodBay() +
       '<rect x="488" y="150" width="24" height="70" rx="6" fill="#6D7882"/>' +
       K.dipstick(500, 118, false) +
-      K.arrow(500, 86, 500, 112, K.AMBER, 4) +
+      K.arrow(500, 78, 500, 98, K.AMBER, 4) +
       K.txt(548, 168, "SEATED", K.MINT, 14) +
       K.txt(320, 42, "PUSH THE DIPSTICK FULLY IN", K.MINT, 20) +
       K.txt(320, 332, "THE HANDLE SHOULD SIT ON THE TUBE", K.WHITE, 16),
@@ -90,11 +89,11 @@
   function scene7() {
     return K.wrap(
       K.hoodBay() +
-      '<circle cx="250" cy="168" r="28" fill="#1A2228" stroke="' + K.AMBER + '" stroke-width="4"/>' +
-      K.txt(250, 174, "OIL", K.AMBER, 14) +
-      K.funnel(250, 78) +
+      '<circle cx="210" cy="176" r="28" fill="#1A2228" stroke="' + K.AMBER + '" stroke-width="4"/>' +
+      K.txt(210, 182, "OIL", K.AMBER, 14) +
+      K.funnel(210, 72) +
       K.oilBottle(430, 120) +
-      K.arrow(430, 168, 292, 120, K.MINT, 4) +
+      K.arrow(428, 214, 246, 188, K.MINT, 4) +
       K.txt(320, 42, "TOP OFF ONLY IF THE STICK IS LOW", K.MINT, 18) +
       K.txt(320, 332, "ADD THE GRADE ON THE FILL CAP  ·  A LITTLE AT A TIME", K.WHITE, 14),
       "Funnel pouring oil into the filler cap when the dipstick is low"

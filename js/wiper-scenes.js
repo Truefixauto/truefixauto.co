@@ -16,7 +16,7 @@
       K.wiperGlass() +
       K.towel(168, 196) +
       arm(true) +
-      K.txt(320, 42, "LIFT THE ARM  ·  TOWEL ON THE GLASS", K.MINT, 18) +
+      K.txt(320, 26, "LIFT THE ARM  ·  TOWEL ON THE GLASS", K.MINT, 18) +
       K.txt(320, 332, "A BARE ARM CAN CRACK THE WINDSHIELD", K.RED, 15),
       "Wiper arm lifted off the windshield with a folded towel protecting the glass"
     );
@@ -30,7 +30,7 @@
       K.jHook(328, 96) +
       '<rect x="400" y="128" width="70" height="28" rx="8" fill="' + K.AMBER + '"/>' +
       K.txt(435, 148, "TAB", "#141D18", 14) +
-      K.arrow(478, 142, 438, 142, K.MINT, 4) +
+      K.arrow(536, 142, 482, 142, K.WHITE, 4) +
       K.txt(508, 188, "PRESS TAB", K.WHITE, 16) +
       K.txt(320, 42, "J-HOOK AND RELEASE TAB", K.MINT, 20) +
       K.txt(320, 332, "TILT THE BLADE, THEN PRESS THE TAB", K.WHITE, 16),
@@ -85,7 +85,7 @@
       K.wiperGlass() +
       arm(false) +
       K.arrow(360, 92, 360, 150, K.MINT, 4) +
-      K.txt(320, 42, "LOWER THE ARM GENTLY", K.MINT, 20) +
+      K.txt(320, 26, "LOWER THE ARM GENTLY", K.MINT, 20) +
       K.txt(320, 332, "DO NOT LET IT SLAP THE GLASS", K.WHITE, 16),
       "Wiper arm gently lowered back onto the windshield"
     );
@@ -97,7 +97,7 @@
       arm(false) +
       '<path d="M180 120 C 240 88, 310 150, 380 108 C 430 82, 480 130, 530 100" fill="none" stroke="#7EC8E3" stroke-width="8" stroke-linecap="round"/>' +
       '<path d="M170 168 C 240 140, 310 196, 390 154" fill="none" stroke="#7EC8E3" stroke-width="6" stroke-linecap="round" opacity="0.7"/>' +
-      K.txt(320, 42, "TEST WITH WASHER FLUID", K.MINT, 20) +
+      K.txt(320, 26, "TEST WITH WASHER FLUID", K.MINT, 20) +
       K.txt(320, 332, "THE NEW BLADES SHOULD SWEEP CLEAN ARCS", K.WHITE, 16),
       "Washer spray test sweeping clean arcs across the windshield"
     );
