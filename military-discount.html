@@ -97,6 +97,20 @@ layout: null
   .hero.short.hero-service-photo .mil-hero-photo {
     object-fit: contain;
     object-position: center bottom;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(100% - (100vw * 444 / 780)),
+      #000 calc(100% - (100vw * 444 / 780) + 110px),
+      #000 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(100% - (100vw * 444 / 780)),
+      #000 calc(100% - (100vw * 444 / 780) + 110px),
+      #000 100%
+    );
   }
   .hero.short.hero-service-photo::before {
     background: linear-gradient(180deg, rgba(17,17,17,0.62) 0%, rgba(17,17,17,0.50) 55%, rgba(17,17,17,0.42) 100%);
