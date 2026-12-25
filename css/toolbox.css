@@ -170,7 +170,21 @@ button.tb-hit {
   inset: -5px;
   border-radius: 50%;
   border: 2px solid rgba(74, 222, 128, 0.85);
-  animation: tb-beacon-ring 2.4s ease-out infinite;
+  animation: none;
+  opacity: 0.35;
+}
+.tb-stage.is-wave-ready .tb-beacon {
+  opacity: 0.42;
+  transition: opacity 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
+}
+.tb-beacon.is-wave {
+  opacity: 1;
+  transform: scale(1.28);
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.95), 0 0 16px rgba(74, 222, 128, 0.95);
+}
+.tb-beacon.is-wave::after {
+  animation: tb-beacon-ring 1.7s ease-out infinite;
+  opacity: 1;
 }
 .tb-beacon-1 { left: 48.67%; top: 20.56%; }
 .tb-beacon-2 { left: 17.80%; top: 28.50%; }
@@ -184,14 +198,6 @@ button.tb-hit {
 #glovebox .tb-hit:focus-visible {
   outline: none;
 }
-.tb-beacon-1::after { animation-delay: 0s; }
-.tb-beacon-2::after { animation-delay: 0.28s; }
-.tb-beacon-3::after { animation-delay: 0.56s; }
-.tb-beacon-4::after { animation-delay: 0.84s; }
-.tb-beacon-5::after { animation-delay: 1.12s; }
-.tb-beacon-6::after { animation-delay: 1.4s; }
-.tb-beacon-7::after { animation-delay: 1.68s; }
-.tb-beacon-8::after { animation-delay: 1.96s; }
 .tb-tools a.tb-live,
 .tb-tools a.tb-soon,
 .tb-tools button.tb-soon {
@@ -438,7 +444,12 @@ body.tb-modal-open { overflow: hidden; }
   .tb-tools button.tb-soon::after { font-size: 9px; }
 }
 @media (max-width: 767px) {
-  #tfa-toolbox .tb-stage-card { padding-top: 46px; }
+  #tfa-toolbox .tb-stage-card { padding-top: 0; }
+  #tfa-toolbox .tb-readout { display: none; }
+  #tfa-toolbox .tb-hit {
+    min-width: 44px;
+    min-height: 44px;
+  }
   #tfa-toolbox .tb-suggest {
     top: 8px;
     left: auto;
@@ -485,9 +496,15 @@ body.tb-modal-open { overflow: hidden; }
   .tb-glow-scan,
   .tb-glow-tablet,
   .tb-beacon::after,
+  .tb-beacon,
   .tb-hit {
     animation: none;
     transition: none;
+  }
+  .tb-stage.is-wave-ready .tb-beacon,
+  .tb-beacon.is-wave {
+    opacity: 1;
+    transform: none;
   }
   .tb-glow-mph,
   .tb-glow-rpm { opacity: 0.7; transform: none; }

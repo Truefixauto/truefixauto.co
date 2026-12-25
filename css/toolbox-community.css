@@ -52,8 +52,8 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: min(292px, 74%);
-  height: 26px;
+  width: min(320px, 82%);
+  height: 34px;
 }
 #tfa-toolbox .tb-drawer-handle::before,
 #tfa-toolbox .tb-drawer-handle::after {
@@ -71,7 +71,7 @@
 #tfa-toolbox .tb-drawer-handle-bar {
   display: block;
   width: calc(100% - 16px);
-  height: 14px;
+  height: 18px;
   border-radius: 999px;
   background:
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px 3px),
@@ -90,12 +90,20 @@
   transform: translateY(1px);
 }
 #tfa-toolbox .tb-drawer-cue {
-  color: #b7c9ae;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #1f7a38;
+  color: #f4ffe9;
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  box-shadow: 0 0 0 1px rgba(134, 239, 172, 0.45), 0 6px 14px rgba(0, 0, 0, 0.28);
 }
 #tfa-toolbox .tb-drawer-panel {
   display: grid;
@@ -656,8 +664,8 @@
     padding: 12px 12px 10px;
   }
   #tfa-toolbox .tb-drawer-cue {
-    font-size: 11px;
-    letter-spacing: 0.05em;
+    font-size: 15px;
+    letter-spacing: 0.03em;
     text-align: center;
   }
   #tfa-toolbox .tb-foam {
