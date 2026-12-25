@@ -39,6 +39,7 @@ layout: null
 <link rel="preload" as="image" href="img/tools-green-768.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/tools-green.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=77">
+<link rel="stylesheet" href="css/toolbox-embed.css?v=2">
 <style id="info-sharp">
 .make-intro .make-photo.info-autoelectrical img { max-width: 100%; height: auto; object-fit: contain; }
 </style>
@@ -63,7 +64,8 @@ layout: null
 </header>
 {% include toolbox-callout.html kind="battery" %}
 <section class="band cream">
-  <div class="wrap make-intro">
+  <div class="wrap">
+  <div class="make-intro">
     <div class="intro-card">
       <svg class="intro-card-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6.4 6.1L3 17.7 6.3 21l5.3-5.3a4.5 4.5 0 0 0 6.1-6.4L15 12l-3-3 2.7-2.7z"/></svg>
       <p class="lede">We do auto electrical service for no starts, drains, dim lights, and windows or locks that quit.</p>
@@ -77,6 +79,8 @@ layout: null
     <figure class="make-photo info-autoelectrical">
       <img src="img/services/auto-electrical-system-1x.webp" srcset="img/services/auto-electrical-system-1x.webp 1x, img/services/auto-electrical-system-2x.webp 2x" width="1024" height="736" alt="Diagram of an automotive electrical system showing 12V battery, chassis ground strap, fuse and relay box, alternator, starter motor, ECM, main wiring harness, control modules, sensors, and outputs" style="object-fit: contain;" decoding="async">
     </figure>
+  </div>
+    {% include battery-voltage-card.html %}
   </div>
 </section>
 <section class="band white">
@@ -166,6 +170,7 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
 ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
 if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();</script>
+<script src="js/battery-voltage-chart.js?v=4" defer></script>
 <script src="js/site.js?v=29" defer></script>
 </body>
 </html>

@@ -39,6 +39,7 @@ layout: null
 <link rel="preload" as="image" href="img/tools-green-768.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/tools-green.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=77">
+<link rel="stylesheet" href="css/toolbox-embed.css?v=2">
 <style>
 .ppi-compression {
   margin-top: 16px;
@@ -162,7 +163,8 @@ layout: null
 </header>
 {% include toolbox-callout.html kind="inspection" guide="first-car-checklist.html" guide_label="First-Car Checklist" %}
 <section class="band cream">
-  <div class="wrap make-intro">
+  <div class="wrap">
+  <div class="make-intro">
     <div class="intro-card">
       <svg class="intro-card-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6.4 6.1L3 17.7 6.3 21l5.3-5.3a4.5 4.5 0 0 0 6.1-6.4L15 12l-3-3 2.7-2.7z"/></svg>
       <p class="lede">Get a second look when you are about to buy a used car.</p>
@@ -180,7 +182,9 @@ layout: null
       </picture>
     </figure>
   </div>
-  </section>
+    {% include vin-recall-card.html %}
+  </div>
+</section>
 <section class="dvi-sample" id="try-sample-inspection" aria-labelledby="dvi-sample-heading">
   <div class="wrap">
     <h2 id="dvi-sample-heading">Try a Live Sample Digital Inspection</h2>
@@ -418,6 +422,7 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
 ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
 if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();</script>
+<script src="js/vin-recall-card.js?v=2" defer></script>
 <script src="js/site.js?v=29" defer></script>
 </body>
 </html>

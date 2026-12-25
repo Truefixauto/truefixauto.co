@@ -1,0 +1,33 @@
+{%- assign vin_uid = include.uid | default: "vin-card-title" -%}
+<section class="tfa-tb-card tfa-tb-card-vin" data-vin-card aria-labelledby="{{ vin_uid }}">
+  <h2 id="{{ vin_uid }}">VIN / Recall Checker</h2>
+  <div class="tfa-tb-card-head">
+    <p class="tfa-tb-card-label"><span class="tfa-tb-card-dot" aria-hidden="true"></span>TrueFix Toolbox · Free VIN &amp; recall check</p>
+    <p class="tfa-tb-card-cue">17 characters from the dash or door jamb</p>
+  </div>
+  <form class="tfa-tb-card-strip" data-vin-form>
+    <label class="tfa-tb-card-field">VIN
+      <input data-vin-input type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="17" placeholder="17-character VIN">
+    </label>
+    <button class="tfa-tb-card-go" type="submit">Check</button>
+    <span class="tfa-tb-card-count" data-vin-count>0 / 17</span>
+  </form>
+  <div class="tfa-tb-card-result" data-vin-result hidden aria-live="polite">
+    <p class="tfa-tb-card-kicker">VIN check</p>
+    <p class="tfa-tb-card-badge" data-vin-badge>Waiting for a VIN</p>
+    <p class="tfa-tb-card-status" data-vin-status>—</p>
+    <p data-vin-detail>Enter all 17 characters from the dash or door jamb.</p>
+    <p class="tfa-tb-card-note" data-vin-note hidden></p>
+    <div class="tfa-tb-card-share">
+      <button type="button" data-vin-copy>Copy Result</button>
+      <button type="button" data-vin-share>Share</button>
+      <button class="tfa-tb-card-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
+    </div>
+    <div class="tfa-tb-card-links">
+      <a data-vin-nhtsa href="https://www.nhtsa.gov/recalls" rel="noopener noreferrer" target="_blank">NHTSA recall check</a>
+      <a data-vin-full href="/vin-validator.html">VIN Validator</a>
+      <a data-vin-recall href="/recall-checker.html">Recall Checker</a>
+      <a class="tfa-tb-card-toolbox" href="/toolbox.html">Explore TrueFix Toolbox →</a>
+    </div>
+  </div>
+</section>
