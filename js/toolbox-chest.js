@@ -13,9 +13,21 @@
   var pendingX = 50;
   var pendingY = 40;
   var beacons = Array.prototype.slice.call(stage.querySelectorAll(".tb-beacon"));
-  var waveOrder = [2, 3, 4, 1, 5, 6, 7, 8].map(function (n) {
-    return stage.querySelector(".tb-beacon-" + n);
+  var waveTools = [
+    { beacon: 2, name: "Code Lookup" },
+    { beacon: 3, name: "VIN Validator" },
+    { beacon: 4, name: "Sample Inspection" },
+    { beacon: 1, name: "Warning Lights" },
+    { beacon: 5, name: "Fluid Check Guide" },
+    { beacon: 6, name: "What's due on my car?" },
+    { beacon: 7, name: "Recall Checker" },
+    { beacon: 8, name: "Is It Safe to Drive?" }
+  ];
+  var waveOrder = waveTools.map(function (tool) {
+    return stage.querySelector(".tb-beacon-" + tool.beacon);
   }).filter(Boolean);
+  var labelLinks = document.querySelectorAll(".tb-tools a[data-tool-name]");
+  var hitLinks = stage.querySelectorAll(".tb-hit[data-tool-name]");
   var waveIndex = 0;
   var waveTimer = 0;
   var wavePaused = false;
@@ -102,12 +114,22 @@
 
   function clearWave() {
     beacons.forEach(function (beacon) { beacon.classList.remove("is-wave"); });
+    hitLinks.forEach(function (hit) { hit.classList.remove("is-wave"); });
+    labelLinks.forEach(function (link) { link.classList.remove("is-wave"); });
   }
 
   function showWave() {
     if (!waveOrder.length) return;
     clearWave();
-    waveOrder[waveIndex % waveOrder.length].classList.add("is-wave");
+    var tool = waveTools[waveIndex % waveTools.length];
+    var beacon = stage.querySelector(".tb-beacon-" + tool.beacon);
+    if (beacon) beacon.classList.add("is-wave");
+    hitLinks.forEach(function (hit) {
+      if (hit.getAttribute("data-tool-name") === tool.name) hit.classList.add("is-wave");
+    });
+    labelLinks.forEach(function (link) {
+      if (link.getAttribute("data-tool-name") === tool.name) link.classList.add("is-wave");
+    });
     waveIndex += 1;
   }
 

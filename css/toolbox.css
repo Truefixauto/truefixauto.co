@@ -179,8 +179,28 @@ button.tb-hit {
 }
 .tb-beacon.is-wave {
   opacity: 1;
-  transform: scale(1.28);
-  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.95), 0 0 16px rgba(74, 222, 128, 0.95);
+  transform: scale(1.45);
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 1), 0 0 22px rgba(74, 222, 128, 1);
+}
+.tb-hit.is-wave {
+  z-index: 6;
+  transform: translateY(-3px);
+  background: rgba(74, 222, 128, 0.16);
+  box-shadow:
+    0 0 0 2px #4ade80,
+    0 0 18px rgba(74, 222, 128, 0.9),
+    0 0 36px rgba(74, 222, 128, 0.45);
+}
+.tb-tools a.is-wave,
+.tb-tools a.tb-tile.is-wave {
+  border-color: #4ade80;
+  box-shadow: 0 0 0 1px #4ade80, 0 0 16px rgba(74, 222, 128, 0.55);
+  transform: translateY(-1px);
+}
+.tb-tools a.is-wave .tb-tool-name::after {
+  content: " ›";
+  color: #4ade80;
+  font-weight: 800;
 }
 .tb-beacon.is-wave::after {
   animation: tb-beacon-ring 1.7s ease-out infinite;
@@ -502,9 +522,20 @@ body.tb-modal-open { overflow: hidden; }
     transition: none;
   }
   .tb-stage.is-wave-ready .tb-beacon,
-  .tb-beacon.is-wave {
+  .tb-beacon.is-wave,
+  .tb-hit.is-wave,
+  .tb-tools a.is-wave,
+  .tb-tools a.tb-tile.is-wave {
     opacity: 1;
     transform: none;
+  }
+  .tb-hit.is-wave,
+  .tb-tools a.is-wave {
+    box-shadow: none;
+    background: transparent;
+  }
+  .tb-tools a.is-wave .tb-tool-name::after {
+    content: none;
   }
   .tb-glow-mph,
   .tb-glow-rpm { opacity: 0.7; transform: none; }

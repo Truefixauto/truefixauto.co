@@ -1,11 +1,13 @@
 (function () {
-  if (!document.body || document.body.id !== "tfa-toolbox") return;
+  var bodyId = document.body && document.body.id;
+  if (bodyId !== "tfa-toolbox" && bodyId !== "tfa-home") return;
 
   var toggle = document.getElementById("tb-list-toggle");
   var nav = document.getElementById("tb-tools-nav");
   var hint = document.getElementById("tb-swipe-hint");
   var scroller = document.getElementById("tb-bench-scroll");
-  var mobile = window.matchMedia && window.matchMedia("(max-width: 767px)");
+  var mobileQuery = bodyId === "tfa-home" ? "(max-width: 768px)" : "(max-width: 767px)";
+  var mobile = window.matchMedia && window.matchMedia(mobileQuery);
 
   function setList(open) {
     if (!toggle || !nav) return;
@@ -15,7 +17,7 @@
   }
 
   if (toggle && nav) {
-    setList(false);
+    setList(!(mobile && mobile.matches));
     toggle.addEventListener("click", function () {
       setList(!nav.classList.contains("is-open"));
     });

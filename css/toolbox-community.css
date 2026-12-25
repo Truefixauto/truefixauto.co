@@ -659,46 +659,34 @@
     margin-top: 10px;
   }
   #tfa-toolbox .tb-drawer-face {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 60px;
-    height: 64px;
-    padding: 8px 12px;
-    border-radius: 10px;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 6px;
+    min-height: 96px;
+    height: 98px;
+    padding: 12px 14px 10px;
+    border-radius: 12px;
   }
   #tfa-toolbox .tb-drawer.is-open .tb-drawer-face {
     height: auto;
-    min-height: 60px;
-  }
-  #tfa-toolbox .tb-drawer-screws {
-    display: none;
+    min-height: 96px;
   }
   #tfa-toolbox .tb-drawer-kicker {
-    font-size: 13px;
-    letter-spacing: 0.1em;
-    white-space: nowrap;
+    font-size: 16px;
+    letter-spacing: 0.12em;
   }
   #tfa-toolbox .tb-drawer-handle {
-    width: 72px;
-    height: 16px;
-    flex: 0 0 auto;
-  }
-  #tfa-toolbox .tb-drawer-handle::before,
-  #tfa-toolbox .tb-drawer-handle::after {
-    top: 2px;
-    width: 8px;
-    height: 12px;
+    width: min(220px, 68%);
+    height: 22px;
   }
   #tfa-toolbox .tb-drawer-handle-bar {
-    height: 8px;
+    height: 11px;
   }
   #tfa-toolbox .tb-drawer-cue {
     font-size: 11px;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     text-align: center;
-    white-space: nowrap;
   }
   #tfa-toolbox .tb-foam {
     grid-template-columns: 1fr;
