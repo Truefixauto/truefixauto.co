@@ -610,8 +610,7 @@ body.tb-modal-open { overflow: hidden; }
 #tfa-toolbox.tb-docked #tfa-safe,
 #tfa-toolbox.tb-docked #tfa-codes,
 #tfa-toolbox.tb-docked #tfa-vin,
-#tfa-toolbox.tb-docked #tfa-recall,
-#tfa-toolbox.tb-docked #tfa-guide {
+#tfa-toolbox.tb-docked #tfa-recall {
   display: block;
   min-height: 100%;
 }
@@ -689,7 +688,7 @@ body.tb-modal-open { overflow: hidden; }
 }
 @media (max-width: 900px) {
   #tfa-toolbox.tb-docked #tb-workspace {
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: 88px minmax(0, 1fr);
   }
   #tfa-toolbox.tb-docked .tb-dock-rail-wrap {
     order: 1;
@@ -701,32 +700,37 @@ body.tb-modal-open { overflow: hidden; }
   #tfa-toolbox.tb-docked #tb-tool-host { order: 2; }
   #tfa-toolbox.tb-docked .tb-dock-rail {
     position: relative;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    justify-items: stretch;
     width: 100%;
     max-width: 100%;
-    height: auto;
-    padding: 6px 4px 8px;
+    height: 88px;
+    padding: 6px 10px 6px 6px;
     border-bottom: 1px solid rgba(96, 152, 72, 0.55);
-    overflow: visible;
-    gap: 2px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
   }
   #tfa-toolbox.tb-docked .tb-dock-rail::-webkit-scrollbar { display: none; }
   #tfa-toolbox.tb-docked .tb-dock-btn {
-    flex: none;
-    width: 100%;
-    min-height: 64px;
+    flex: 0 0 62px;
+    width: 62px;
+    min-height: 72px;
+    scroll-snap-align: center;
   }
   #tfa-toolbox.tb-docked .tb-dock-btn svg {
-    width: 30px;
-    height: 30px;
-  }
-  #tfa-toolbox.tb-docked .tb-dock-label {
-    font-size: 11px;
+    width: 34px;
+    height: 34px;
   }
   #tfa-toolbox.tb-docked .tb-dock-fade {
-    display: none;
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 1px;
+    width: 28px;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(16, 38, 22, 0) 0%, rgba(16, 38, 22, 0.92) 100%);
   }
   #tfa-toolbox.tb-docked #tb-tool-host.is-enter {
     animation-name: tb-tool-up;
@@ -754,11 +758,11 @@ body.tb-modal-open { overflow: hidden; }
   #tfa-toolbox.tb-docked .tb-dock-btn {
     flex: 0 0 auto;
     width: 74px;
-    height: 60px;
+    height: 68px;
   }
   #tfa-toolbox.tb-docked .tb-dock-btn svg {
-    width: 34px;
-    height: 34px;
+    width: 40px;
+    height: 40px;
   }
   #tfa-toolbox.tb-docked .tb-dock-btn:hover,
   #tfa-toolbox.tb-docked .tb-dock-btn:focus-visible {

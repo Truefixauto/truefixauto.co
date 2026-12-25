@@ -40,7 +40,7 @@ layout: null
 <link rel="preload" as="image" href="img/shop-exterior-960.webp" type="image/webp" imagesrcset="img/shop-exterior-640.webp 640w, img/shop-exterior-960.webp 960w, img/shop-exterior-1280.webp 1280w, img/shop-exterior-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" href="css/site.css?v=75" as="style">
 <link rel="stylesheet" href="css/site.css?v=75">
-<link rel="stylesheet" href="css/toolbox.css?v=16">
+<link rel="stylesheet" href="css/toolbox.css?v=17">
 <link rel="stylesheet" href="css/scroll-reveal.css">
 <script>
 (function () {
@@ -113,51 +113,163 @@ layout: null
 }
 #tfa-home .home-symptom {
   margin: 0 0 22px;
-  padding: 12px 12px 10px;
-  background: #fff;
-  border: 1px solid #d9cdb6;
-  border-radius: 14px;
+  padding: 14px 14px 12px;
+  background:
+    linear-gradient(180deg, #141B16 0%, #101512 100%);
+  border: 1px solid #2E7D32;
+  border-top: 3px solid #4ADE80;
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 1px rgba(74, 222, 128, 0.18),
+    0 0 18px rgba(74, 222, 128, 0.16),
+    0 14px 28px rgba(16, 21, 18, 0.28);
+  color: #fff;
 }
-#tfa-home .home-symptom-label {
-  margin: 0 0 8px;
-  color: #355c24;
-  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-#tfa-home .home-symptom-pills {
+#tfa-home .home-symptom-head {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  margin: 0 0 12px;
+}
+#tfa-home .home-symptom-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #fff;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+#tfa-home .home-symptom-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4ADE80;
+  box-shadow: 0 0 8px 2px rgba(74, 222, 128, 0.7);
+  flex: 0 0 auto;
+}
+#tfa-home .home-symptom-cue {
+  margin: 0;
+  color: #d7e8d4;
+  font-size: 14px;
+  font-weight: 600;
+}
+#tfa-home .home-symptom-pills {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
 }
 #tfa-home .home-symptom-pills button {
-  min-height: 44px;
-  padding: 8px 14px;
-  border: 1px solid #c9bda6;
-  border-radius: 999px;
-  background: #f3ecdc;
-  color: #1a2218;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 48px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #1c2620 0%, #151c18 100%);
+  color: #f7f4ec;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 3px 0 rgba(0, 0, 0, 0.45),
+    0 6px 12px rgba(0, 0, 0, 0.22);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+}
+#tfa-home .home-symptom-pills button svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+#tfa-home .home-symptom-pills button .home-symptom-cue-mark {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.7;
+  flex: 0 0 auto;
+}
+#tfa-home .home-symptom-pills button[data-symptom="dash"] { color: #FACC15; border-color: rgba(245, 158, 11, 0.55); }
+#tfa-home .home-symptom-pills button[data-symptom="brake"] { color: #FCA5A5; border-color: rgba(239, 68, 68, 0.55); }
+#tfa-home .home-symptom-pills button[data-symptom="ac"] { color: #7DD3FC; border-color: rgba(56, 189, 248, 0.55); }
+#tfa-home .home-symptom-pills button[data-symptom="start"] { color: #FDBA74; border-color: rgba(249, 115, 22, 0.55); }
+#tfa-home .home-symptom-pills button:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 5px 0 rgba(0, 0, 0, 0.4),
+    0 10px 16px rgba(0, 0, 0, 0.28);
+}
+#tfa-home .home-symptom-pills button:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.35),
+    0 1px 0 rgba(0, 0, 0, 0.35);
 }
 #tfa-home .home-symptom-pills button.is-on,
 #tfa-home .home-symptom-pills button[aria-pressed="true"] {
-  background: #3F7A32;
-  border-color: #3F7A32;
+  color: #101512;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px currentColor,
+    0 0 16px rgba(255, 255, 255, 0.18);
+}
+#tfa-home .home-symptom-pills button[data-symptom="dash"].is-on,
+#tfa-home .home-symptom-pills button[data-symptom="dash"][aria-pressed="true"] {
+  background-image: none;
+  background-color: #F59E0B;
+  border-color: #FACC15;
+  color: #101512;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #FACC15, 0 0 16px rgba(250, 204, 21, 0.45);
+}
+#tfa-home .home-symptom-pills button.is-on svg,
+#tfa-home .home-symptom-pills button[aria-pressed="true"] svg {
+  color: inherit;
+  stroke: currentColor;
+}
+#tfa-home .home-symptom-pills button[data-symptom="brake"].is-on,
+#tfa-home .home-symptom-pills button[data-symptom="brake"][aria-pressed="true"] {
+  background-image: none;
+  background-color: #EF4444;
+  border-color: #FCA5A5;
   color: #fff;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #EF4444, 0 0 16px rgba(239, 68, 68, 0.45);
+}
+#tfa-home .home-symptom-pills button[data-symptom="ac"].is-on,
+#tfa-home .home-symptom-pills button[data-symptom="ac"][aria-pressed="true"] {
+  background-image: none;
+  background-color: #38BDF8;
+  border-color: #7DD3FC;
+  color: #08202b;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #38BDF8, 0 0 16px rgba(56, 189, 248, 0.45);
+}
+#tfa-home .home-symptom-pills button[data-symptom="start"].is-on,
+#tfa-home .home-symptom-pills button[data-symptom="start"][aria-pressed="true"] {
+  background-image: none;
+  background-color: #F97316;
+  border-color: #FDBA74;
+  color: #101512;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #EF4444, 0 0 16px rgba(249, 115, 22, 0.45);
 }
 #tfa-home .home-symptom-answer {
-  margin: 10px 0 0;
-  padding: 10px 0 2px;
+  margin: 12px 0 0;
+  padding: 12px;
+  background: #18241C;
+  border: 1px solid rgba(74, 222, 128, 0.28);
+  border-radius: 12px;
 }
 #tfa-home .home-symptom-answer p {
   margin: 0 0 10px;
-  color: #1a2218;
+  color: #fff;
   font-size: 16px;
   line-height: 1.4;
 }
@@ -172,22 +284,39 @@ layout: null
   min-height: 44px;
   padding: 8px 14px;
   border-radius: 999px;
-  background: #3F7A32;
+  background: #2E7D32;
   color: #fff;
   font-weight: 700;
   text-decoration: none;
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.22);
 }
 #tfa-home .home-symptom-jumps a.home-symptom-extra {
   background: transparent;
-  color: #2F5D26;
-  border: 1px solid #2F5D26;
+  color: #fff;
+  border: 1px solid #4ADE80;
+  box-shadow: none;
 }
 #tfa-home .home-symptom :focus-visible {
-  outline: 3px solid #609848;
+  outline: 3px solid #4ADE80;
   outline-offset: 3px;
 }
+@media (max-width: 700px) {
+  #tfa-home .home-symptom-pills { grid-template-columns: 1fr 1fr; }
+  #tfa-home .home-symptom-pills button { justify-content: flex-start; padding-left: 12px; }
+  #tfa-home .home-symptom-jumps { display: grid; }
+  #tfa-home .home-symptom-jumps a { width: 100%; justify-content: center; }
+}
 @media (max-width: 390px) {
-  #tfa-home .home-symptom-pills button { flex: 1 1 calc(50% - 8px); }
+  #tfa-home .home-symptom { padding: 12px 10px 10px; }
+  #tfa-home .home-symptom-pills button { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #tfa-home .home-symptom-pills button,
+  #tfa-home .home-symptom-pills button:hover,
+  #tfa-home .home-symptom-pills button:active {
+    transition: none;
+    transform: none;
+  }
 }
 #glovebox .glovebox-card {
   position: relative;
@@ -513,12 +642,31 @@ layout: null
 <section class="band cream" id="trust">
   <div class="wrap">
     <div class="home-symptom" id="home-symptom">
-      <p class="home-symptom-label" id="home-symptom-label">What's the car doing?</p>
+      <div class="home-symptom-head">
+        <p class="home-symptom-label" id="home-symptom-label"><span class="home-symptom-dot" aria-hidden="true"></span>What's the car doing?</p>
+        <p class="home-symptom-cue">Tap a symptom for a quick answer</p>
+      </div>
       <div class="home-symptom-pills" role="group" aria-labelledby="home-symptom-label">
-        <button type="button" data-symptom="dash" aria-pressed="false">Dash Light</button>
-        <button type="button" data-symptom="brake" aria-pressed="false">Brake Noise</button>
-        <button type="button" data-symptom="ac" aria-pressed="false">AC Warm</button>
-        <button type="button" data-symptom="start" aria-pressed="false">Won't Start</button>
+        <button type="button" data-symptom="dash" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.2v6.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.3" fill="currentColor"/></svg>
+          Dash Light
+          <span class="home-symptom-cue-mark" aria-hidden="true"></span>
+        </button>
+        <button type="button" data-symptom="brake" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 4.2v2.2M12 17.6v2.2M4.2 12h2.2M17.6 12h2.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Brake Noise
+          <span class="home-symptom-cue-mark" aria-hidden="true"></span>
+        </button>
+        <button type="button" data-symptom="ac" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5.2 7.2l13.6 9.6M18.8 7.2L5.2 16.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="2.1" fill="currentColor"/></svg>
+          AC Warm
+          <span class="home-symptom-cue-mark" aria-hidden="true"></span>
+        </button>
+        <button type="button" data-symptom="start" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7" width="15" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M18.5 10h2v4h-2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12h6M11 9.2v5.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Won't Start
+          <span class="home-symptom-cue-mark" aria-hidden="true"></span>
+        </button>
       </div>
       <div class="home-symptom-answer" id="home-symptom-answer" hidden aria-live="polite">
         <p id="home-symptom-copy"></p>
