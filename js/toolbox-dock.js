@@ -15,7 +15,7 @@
       bodyId: "tfa-lights",
       css: ["css/warning-lights.css?v=1", "css/copy-notes.css?v=1"],
       js: ["js/copy-notes.js?v=2"],
-      modules: ["js/warning-lights.js?v=5"]
+      modules: ["js/warning-lights.js?v=7"]
     },
     vin: {
       id: "vin",

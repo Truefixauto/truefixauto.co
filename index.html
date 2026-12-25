@@ -84,17 +84,31 @@ layout: null
   color: #fff;
 }
 #top .hero-toolbox-dot {
+  position: relative;
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: #609848;
-  box-shadow: 0 0 8px 2px rgba(96, 152, 72, 0.9);
+  box-shadow: 0 0 6px 1px rgba(96, 152, 72, 0.7);
   flex: 0 0 auto;
+}
+#top .hero-toolbox-dot::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  box-shadow: 0 0 12px 3px rgba(96, 152, 72, 0.98);
+  pointer-events: none;
+  transform: scale(0.86);
+  opacity: 0.72;
   animation: hero-toolbox-pulse 1.8s ease-in-out infinite;
 }
 @keyframes hero-toolbox-pulse {
-  0%, 100% { box-shadow: 0 0 6px 1px rgba(96, 152, 72, 0.7); }
-  50% { box-shadow: 0 0 12px 3px rgba(96, 152, 72, 0.98); }
+  0%, 100% { transform: scale(0.86); opacity: 0.72; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #top .hero-toolbox-dot::after { animation: none; opacity: 0.9; transform: none; }
 }
 @media (max-width: 700px) {
   #top .btns .btn-toolbox {
@@ -1162,7 +1176,7 @@ layout: null
 <script src="js/home-symptoms.js?v=1" defer></script>
 <script src="js/dvi-scan.js?v=2" defer></script>
 <script src="js/site.js?v=33" defer></script>
-<script src="js/scroll-reveal.js"></script>
+<script src="js/scroll-reveal.js?v=2" defer></script>
 <script>
 (function () {
   var section = document.getElementById("dvi");
@@ -1324,30 +1338,65 @@ layout: null
     var angle = Math.atan2((next.y - point.y) * scaleY, (next.x - point.x) * scaleX) * 180 / Math.PI;
     car.style.transform = "translate(" + x + "px," + y + "px) rotate(" + angle + "deg)";
   }
+  var section = document.getElementById("how") || board;
+  var inView = true;
+  var pageHidden = document.visibilityState === "hidden";
+  var elapsed = 0;
+  var lastNow = 0;
+  function canRun() {
+    return inView && !pageHidden && !reduce.matches;
+  }
   function tick(now) {
-    if (reduce.matches) {
-      place(0.22);
+    if (!canRun()) {
       raf = 0;
+      lastNow = 0;
       return;
     }
-    if (!started) started = now;
-    place(((now - started) / 9000) % 1);
+    if (!lastNow) lastNow = now;
+    elapsed += now - lastNow;
+    lastNow = now;
+    place((elapsed / 9000) % 1);
+    raf = window.requestAnimationFrame(tick);
+  }
+  function pauseLoop() {
+    if (raf) window.cancelAnimationFrame(raf);
+    raf = 0;
+    lastNow = 0;
+  }
+  function resumeLoop() {
+    if (raf || !canRun()) return;
+    lastNow = 0;
     raf = window.requestAnimationFrame(tick);
   }
   function start() {
-    if (raf) window.cancelAnimationFrame(raf);
-    started = 0;
+    pauseLoop();
     if (mobile.matches) buildMobileRoad();
     if (reduce.matches) {
       place(0.22);
       return;
     }
-    raf = window.requestAnimationFrame(tick);
+    if (canRun()) resumeLoop();
+    else place((elapsed / 9000) % 1);
   }
   start();
   window.addEventListener("resize", start);
   if (reduce.addEventListener) reduce.addEventListener("change", start);
   if (mobile.addEventListener) mobile.addEventListener("change", start);
+  document.addEventListener("visibilitychange", function () {
+    pageHidden = document.visibilityState === "hidden";
+    if (pageHidden) pauseLoop();
+    else resumeLoop();
+  });
+  if ("IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        inView = entry.isIntersecting;
+        if (inView) resumeLoop();
+        else pauseLoop();
+      });
+    }, { rootMargin: "100px", threshold: 0 });
+    observer.observe(section);
+  }
 })();
 </script>
 {% include quick-chat.html %}
