@@ -40,6 +40,10 @@
     "tfa-safe": {
       title: "Is It Safe to Drive?",
       blurb: "Get a red, amber, or green next step for a noise or symptom with TrueFix Auto."
+    },
+    "tfa-guide": {
+      title: "Driver's Guide",
+      blurb: "First-car checklist and four TrueFix Auto roadside guides for Colorado Springs drivers."
     }
   };
 

@@ -28,8 +28,8 @@
       id: "sample",
       path: "sample-inspection.html",
       bodyId: "tfa-sample",
-      css: ["css/sample-inspection.css?v=10"],
-      js: ["js/sample-inspection.js?v=9"]
+      css: ["css/sample-inspection.css?v=12"],
+      js: ["js/sample-inspection.js?v=10"]
     },
     fluids: {
       id: "fluids",
@@ -58,6 +58,13 @@
       bodyId: "tfa-safe",
       css: ["css/safe-drive.css?v=7"],
       js: ["js/safe-drive-data.js?v=3", "js/safe-drive.js?v=8"]
+    },
+    guide: {
+      id: "guide",
+      path: "drivers-guide.html",
+      bodyId: "tfa-guide",
+      css: ["css/drivers-guide.css?v=1"],
+      js: ["js/drivers-guide.js?v=1"]
     }
   };
 
@@ -69,7 +76,8 @@
     "fluid-check-guide.html": "fluids",
     "whats-due.html": "due",
     "recall-checker.html": "recall",
-    "is-it-safe-to-drive.html": "safe"
+    "is-it-safe-to-drive.html": "safe",
+    "drivers-guide.html": "guide"
   };
 
   var workspace = document.getElementById("tb-workspace");

@@ -1,0 +1,222 @@
+/* TrueFix Driver's Guide: dark Toolbox frame with readable cream cards. */
+#tfa-guide {
+  --dg-bg: #07090d;
+  --dg-card: #121814;
+  --dg-cream: #faf7f0;
+  --dg-cream-2: #f6f2e8;
+  --dg-ink: #18201b;
+  --dg-muted: #3d4a38;
+  --dg-line: rgba(96, 152, 72, 0.45);
+  --dg-green: #4ade80;
+  background: var(--dg-bg);
+  color: #f7f4ec;
+  overflow-x: hidden;
+  font-family: "Barlow", "Barlow Fallback", sans-serif;
+}
+#tfa-guide *,
+#tfa-guide *::before,
+#tfa-guide *::after { box-sizing: border-box; }
+#tfa-guide [hidden] { display: none !important; }
+html:has(#tfa-guide) { background: #07090d; }
+#tfa-guide main { background: var(--dg-bg); }
+#tfa-guide .dg-wrap {
+  width: min(980px, calc(100% - 24px));
+  margin: 0 auto;
+}
+#tfa-guide h1,
+#tfa-guide h2,
+#tfa-guide h3 {
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+#tfa-guide .dg-hero {
+  padding: 18px 0 16px;
+  background:
+    radial-gradient(90% 80% at 12% 0%, rgba(34, 197, 94, 0.16), transparent 46%),
+    linear-gradient(180deg, #0b100d 0%, #07090d 100%);
+  border-bottom: 1px solid rgba(247, 244, 236, 0.14);
+}
+#tfa-guide .dg-crumbs {
+  margin: 0 0 8px;
+  color: #c9d7c8;
+  font-size: 13px;
+  font-weight: 600;
+}
+#tfa-guide .dg-crumbs a { color: #4ade80; text-decoration: none; font-weight: 700; }
+#tfa-guide .dg-hero h1 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: clamp(32px, 5vw, 50px);
+  line-height: 0.95;
+}
+#tfa-guide .dg-hero p {
+  margin: 0;
+  max-width: 42rem;
+  color: #d5e4d4;
+  font-size: 16px;
+  line-height: 1.4;
+}
+#tfa-guide .dg-get {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+#tfa-guide .dg-get li {
+  padding: 10px 12px;
+  border: 1px solid var(--dg-line);
+  border-radius: 12px;
+  background: rgba(18, 24, 20, 0.9);
+  color: #f3ebdd;
+  font-size: 15px;
+  line-height: 1.35;
+}
+#tfa-guide .dg-get strong { color: #fff; }
+#tfa-guide .dg-band { padding: 18px 0 36px; }
+#tfa-guide .dg-card {
+  margin: 0 0 14px;
+  padding: 16px;
+  background: var(--dg-cream);
+  color: var(--dg-ink);
+  border: 1px solid #e4dccb;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+#tfa-guide .dg-card h2,
+#tfa-guide .dg-card h3 {
+  margin: 0 0 8px;
+  color: var(--dg-ink);
+  font-size: clamp(24px, 3.4vw, 32px);
+  line-height: 1;
+}
+#tfa-guide .dg-lead,
+#tfa-guide .dg-card p {
+  margin: 0 0 10px;
+  color: var(--dg-muted);
+  font-size: 15px;
+  line-height: 1.4;
+}
+#tfa-guide .dg-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+#tfa-guide .dg-mini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #2f5d26;
+  background: #1f6b2c;
+  color: #fff;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#tfa-guide .dg-mini:hover,
+#tfa-guide .dg-mini:focus-visible {
+  background: #2f7d32;
+}
+#tfa-guide .dg-mini.is-copied {
+  background: #3F7A32;
+  border-color: #3F7A32;
+}
+#tfa-guide .dg-check-meta {
+  margin: 0 0 10px;
+  color: #2f5d26;
+  font-weight: 700;
+  font-size: 14px;
+}
+#tfa-guide .dg-checks {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+#tfa-guide .dg-check {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  padding: 10px 12px;
+  border: 1px solid #e4dccb;
+  border-radius: 12px;
+  background: #fff;
+}
+#tfa-guide .dg-check.is-on {
+  border-color: #3F7A32;
+  background: #eef6e8;
+}
+#tfa-guide .dg-check input {
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  accent-color: #3F7A32;
+}
+#tfa-guide .dg-check label {
+  display: block;
+  color: var(--dg-ink);
+  font-size: 15px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+#tfa-guide .dg-check a {
+  color: #2f5d26;
+  font-weight: 700;
+}
+#tfa-guide .dg-steps {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: dg-step;
+}
+#tfa-guide .dg-step {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #e4dccb;
+  border-radius: 12px;
+  background: #fff;
+}
+#tfa-guide .dg-step::before {
+  counter-increment: dg-step;
+  content: counter(dg-step);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #1f6b2c;
+  color: #fff;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-weight: 800;
+}
+#tfa-guide .dg-step p { margin: 0; color: var(--dg-ink); }
+#tfa-guide .dg-note {
+  margin: 12px 0 0;
+  color: #d5e4d4;
+  font-size: 14px;
+}
+#tfa-guide .dg-note a { color: #4ade80; font-weight: 700; }
+#tfa-guide :focus-visible { outline: 3px solid #609848; outline-offset: 3px; }
+@media (min-width: 720px) {
+  #tfa-guide .dg-get { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #tfa-guide .dg-mini { transition: none; }
+}

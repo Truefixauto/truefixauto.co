@@ -38,9 +38,9 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/shop-exterior-960.webp" type="image/webp" imagesrcset="img/shop-exterior-640.webp 640w, img/shop-exterior-960.webp 960w, img/shop-exterior-1280.webp 1280w, img/shop-exterior-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
-<link rel="preload" href="css/site.css?v=74" as="style">
-<link rel="stylesheet" href="css/site.css?v=74">
-<link rel="stylesheet" href="css/toolbox.css?v=14">
+<link rel="preload" href="css/site.css?v=75" as="style">
+<link rel="stylesheet" href="css/site.css?v=75">
+<link rel="stylesheet" href="css/toolbox.css?v=16">
 <link rel="stylesheet" href="css/scroll-reveal.css">
 <script>
 (function () {
@@ -110,6 +110,84 @@ layout: null
 #contact .visit-map iframe { display: block; width: 100%; height: 320px; border: 0; max-width: 100%; }
 @media (max-width: 700px) {
   #contact .visit-map iframe { height: 240px; }
+}
+#tfa-home .home-symptom {
+  margin: 0 0 22px;
+  padding: 12px 12px 10px;
+  background: #fff;
+  border: 1px solid #d9cdb6;
+  border-radius: 14px;
+}
+#tfa-home .home-symptom-label {
+  margin: 0 0 8px;
+  color: #355c24;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+#tfa-home .home-symptom-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#tfa-home .home-symptom-pills button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #c9bda6;
+  border-radius: 999px;
+  background: #f3ecdc;
+  color: #1a2218;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#tfa-home .home-symptom-pills button.is-on,
+#tfa-home .home-symptom-pills button[aria-pressed="true"] {
+  background: #3F7A32;
+  border-color: #3F7A32;
+  color: #fff;
+}
+#tfa-home .home-symptom-answer {
+  margin: 10px 0 0;
+  padding: 10px 0 2px;
+}
+#tfa-home .home-symptom-answer p {
+  margin: 0 0 10px;
+  color: #1a2218;
+  font-size: 16px;
+  line-height: 1.4;
+}
+#tfa-home .home-symptom-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#tfa-home .home-symptom-jumps a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #3F7A32;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+#tfa-home .home-symptom-jumps a.home-symptom-extra {
+  background: transparent;
+  color: #2F5D26;
+  border: 1px solid #2F5D26;
+}
+#tfa-home .home-symptom :focus-visible {
+  outline: 3px solid #609848;
+  outline-offset: 3px;
+}
+@media (max-width: 390px) {
+  #tfa-home .home-symptom-pills button { flex: 1 1 calc(50% - 8px); }
 }
 #glovebox .glovebox-card {
   position: relative;
@@ -434,6 +512,22 @@ layout: null
 </header>
 <section class="band cream" id="trust">
   <div class="wrap">
+    <div class="home-symptom" id="home-symptom">
+      <p class="home-symptom-label" id="home-symptom-label">What's the car doing?</p>
+      <div class="home-symptom-pills" role="group" aria-labelledby="home-symptom-label">
+        <button type="button" data-symptom="dash" aria-pressed="false">Dash Light</button>
+        <button type="button" data-symptom="brake" aria-pressed="false">Brake Noise</button>
+        <button type="button" data-symptom="ac" aria-pressed="false">AC Warm</button>
+        <button type="button" data-symptom="start" aria-pressed="false">Won't Start</button>
+      </div>
+      <div class="home-symptom-answer" id="home-symptom-answer" hidden aria-live="polite">
+        <p id="home-symptom-copy"></p>
+        <div class="home-symptom-jumps">
+          <a id="home-symptom-jump" href="warning-lights.html">Open Warning Lights</a>
+          <a class="home-symptom-extra" id="home-symptom-extra" href="check-engine-light-colorado-springs.html">Check Engine Light</a>
+        </div>
+      </div>
+    </div>
     <span class="eyebrow">Why choose us</span>
     <h2>What you can count on</h2>
     <div class="why-grid">
@@ -848,6 +942,7 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
 if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();</script>
 <script src="js/toolbox-chest.js?v=1" defer></script>
+<script src="js/home-symptoms.js?v=1" defer></script>
 <script src="js/site.js?v=27" defer></script>
 <script src="js/scroll-reveal.js"></script>
 <script>
