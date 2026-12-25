@@ -112,9 +112,31 @@
     });
   }
 
+  function chestSrc() {
+    var img = stage.querySelector("img");
+    return img ? (img.currentSrc || img.src) : "";
+  }
+
+  function paintWaveCrop(hit) {
+    var src = chestSrc();
+    if (!src || !hit) return;
+    hit.style.backgroundImage = "url('" + src.replace(/'/g, "%27") + "')";
+    hit.style.backgroundSize = stage.clientWidth + "px " + stage.clientHeight + "px";
+    hit.style.backgroundPosition = (-hit.offsetLeft) + "px " + (-hit.offsetTop) + "px";
+  }
+
+  function clearWaveCrop(hit) {
+    hit.style.backgroundImage = "";
+    hit.style.backgroundSize = "";
+    hit.style.backgroundPosition = "";
+  }
+
   function clearWave() {
     beacons.forEach(function (beacon) { beacon.classList.remove("is-wave"); });
-    hitLinks.forEach(function (hit) { hit.classList.remove("is-wave"); });
+    hitLinks.forEach(function (hit) {
+      hit.classList.remove("is-wave");
+      clearWaveCrop(hit);
+    });
     labelLinks.forEach(function (link) { link.classList.remove("is-wave"); });
   }
 
@@ -125,7 +147,10 @@
     var beacon = stage.querySelector(".tb-beacon-" + tool.beacon);
     if (beacon) beacon.classList.add("is-wave");
     hitLinks.forEach(function (hit) {
-      if (hit.getAttribute("data-tool-name") === tool.name) hit.classList.add("is-wave");
+      if (hit.getAttribute("data-tool-name") === tool.name) {
+        paintWaveCrop(hit);
+        hit.classList.add("is-wave");
+      }
     });
     labelLinks.forEach(function (link) {
       if (link.getAttribute("data-tool-name") === tool.name) link.classList.add("is-wave");

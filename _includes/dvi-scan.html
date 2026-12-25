@@ -1,0 +1,9 @@
+{%- assign scan_uid = include.uid | default: "dvi-scan" -%}
+<div class="dvi-scan dvi-scan--vertical" data-dvi-scan data-mode="preview">
+  <div class="dvi-scan-stage dvi-scan-stage--vertical">
+    {% include dvi-scan-car.html uid=scan_uid %}
+  </div>
+  <div class="dvi-scan-readout" data-dvi-scan-readout aria-live="polite">
+    <p class="dvi-scan-prompt">Tap any pin to preview a finding</p>
+  </div>
+</div>
