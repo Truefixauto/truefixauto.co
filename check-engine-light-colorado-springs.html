@@ -37,7 +37,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css?v=81">
-<link rel="stylesheet" href="css/site-shared.css?v=3">
+<link rel="stylesheet" href="css/site-shared.css?v=5">
 <link rel="stylesheet" href="css/toolbox-embed.css?v=3">
 <style id="info-sharp">
 .make-intro .make-photo.info-cel img { max-width: 100%; height: auto; object-fit: contain; }
@@ -80,11 +80,8 @@ layout: null
     </figure>
 </div>
     {% include warning-light-pill.html light="cel" %}
-    {% include obd2-lookup-card.html %}
   </div>
 </section>
-{% include toolbox-callout.html kind="diagnostics" %}
-
 
 <section class="band white">
   <div class="wrap">
@@ -102,6 +99,12 @@ layout: null
     <p class="lede">We use the test to sort out which cause turned the light on.</p>
   </div>
 </section>
+<section class="band white">
+  <div class="wrap">
+    {% include obd2-lookup-card.html %}
+  </div>
+</section>
+
 <section class="band cream">
   <div class="wrap split">
     <div>
@@ -187,6 +190,7 @@ layout: null
     </div>
   </div>
 </section>
+{% include toolbox-callout.html kind="diagnostics" %}
 <section class="band cream" id="faq">
   <div class="wrap narrow">
     <span class="eyebrow">Questions</span>

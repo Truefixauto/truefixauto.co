@@ -37,7 +37,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css?v=81">
-<link rel="stylesheet" href="css/site-shared.css?v=3">
+<link rel="stylesheet" href="css/site-shared.css?v=5">
 <link rel="stylesheet" href="css/toolbox-embed.css?v=3">
 <style id="info-sharp">
 .make-intro .make-photo.info-tuneups img { max-width: min(100%, 1024px); height: auto; object-fit: contain; }
@@ -80,10 +80,8 @@ layout: null
   </div>
   <div class="wrap">
     {% include warning-light-pill.html light="cel" %}
-    {% include obd2-lookup-card.html codes="P0300,P0301,P0302,P0303" %}
   </div>
 </section>
-{% include toolbox-callout.html kind="maintenance" %}
 
 <section class="band white">
   <div class="wrap">
@@ -97,6 +95,12 @@ layout: null
     </div>
   </div>
 </section>
+<section class="band white">
+  <div class="wrap">
+    {% include obd2-lookup-card.html codes="P0300,P0301,P0302,P0303" %}
+  </div>
+</section>
+
 <section class="band cream">
   <div class="wrap">
     <h2>What TrueFix Auto checks</h2>
@@ -146,6 +150,7 @@ layout: null
   </div>
 </section>
 {% include warranty.html prefix="" text="Any qualifying repair we complete after this visit is backed by our 24 month / 24,000 mile parts and labor warranty." %}
+{% include toolbox-callout.html kind="maintenance" %}
 <section class="band white" id="faq">
   <div class="wrap narrow">
     <span class="eyebrow">Questions</span>

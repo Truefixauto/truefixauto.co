@@ -787,7 +787,7 @@
   background: #0d1912;
   border-top: 1px solid rgba(46, 204, 113, 0.38);
   border-bottom: 1px solid rgba(46, 204, 113, 0.38);
-  padding: 10px 0 12px;
+  padding: 18px 0;
   margin: 0;
 }
 .tb-callout .tfa-tb-strip-inner,
@@ -804,7 +804,7 @@
   color: #e8f5e4;
 }
 .tfa-tb-strip-kicker {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   color: #4ade80;
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
   font-size: 11px;
@@ -875,15 +875,26 @@
 }
 @media (max-width: 767px) {
   .tb-callout.tfa-tb-strip,
-  .tfa-tb-strip.tb-symptom { padding-bottom: 72px; }
+  .tfa-tb-strip.tb-symptom { padding: 10px 12px; }
   .tb-callout .tfa-tb-strip-inner,
   .tfa-tb-strip.tb-symptom .tfa-tb-strip-inner {
     width: min(1120px, calc(100% - 24px));
     margin-left: auto;
     margin-right: auto;
   }
-  .tfa-tb-strip-items { gap: 2px 10px; }
-  .tfa-tb-strip-item { font-size: 12px; min-height: 44px; }
+  .tfa-tb-strip-kicker { margin-bottom: 6px; }
+  .tfa-tb-strip-items {
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+  .tfa-tb-strip-item {
+    font-size: 12px;
+    min-height: 32px;
+    padding: 4px 2px;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .tfa-tb-ico-svg { width: 16px; height: 16px; }
 }
 
 /* toolbox crosslinks */

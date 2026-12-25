@@ -37,7 +37,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css?v=81">
-<link rel="stylesheet" href="css/site-shared.css?v=3">
+<link rel="stylesheet" href="css/site-shared.css?v=5">
 <link rel="stylesheet" href="css/toolbox-embed.css?v=3">
 <style id="info-sharp">
 .make-intro .make-photo.info-transmission img { max-width: 100%; height: auto; object-fit: contain; }
@@ -80,10 +80,8 @@ layout: null
 </div>
   <div class="wrap">
     {% include warning-light-pill.html light="trans" copy="Low or old fluid can overheat the transmission. Seeing this light on your dash?" %}
-    {% include obd2-lookup-card.html codes="P0700,P0730,P0715,P0741" %}
   </div>
 </section>
-{% include toolbox-callout.html profile="trans-fluid" %}
 <section class="band white">
   <div class="wrap">
     <h2>Signs to watch</h2>
@@ -96,6 +94,12 @@ layout: null
     </div>
   </div>
 </section>
+<section class="band white">
+  <div class="wrap">
+    {% include obd2-lookup-card.html codes="P0700,P0730,P0715,P0741" %}
+  </div>
+</section>
+
 <section class="band cream">
   <div class="wrap">
     <h2>What TrueFix Auto checks</h2>
@@ -144,6 +148,7 @@ layout: null
   </div>
 </section>
 {% include warranty.html prefix="" text="Qualifying repairs are backed by our 24 month / 24,000 mile parts and labor warranty. You approve the work first." %}
+{% include toolbox-callout.html profile="trans-fluid" %}
 <section class="band white" id="faq">
   <div class="wrap narrow">
     <span class="eyebrow">Questions</span>
