@@ -1247,18 +1247,57 @@ tfaReady(function () {
       body.appendChild(wrap);
     }
     card.appendChild(body);
-    function toggle(event) {
-      if (event.target.closest("a, button")) return;
-      var open = !card.classList.contains("is-open");
+    var pinned = false;
+    var hovering = false;
+    var focused = false;
+    function hoverCapable() {
+      return window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    }
+    function setOpen(open) {
       card.classList.toggle("is-open", open);
       card.setAttribute("aria-expanded", open ? "true" : "false");
     }
+    function syncOpen() {
+      if (hoverCapable()) setOpen(pinned || hovering || focused);
+      else setOpen(pinned);
+    }
+    function toggle(event) {
+      if (event && event.target && event.target.closest && event.target.closest("a, button")) return;
+      pinned = !pinned;
+      card.classList.toggle("is-pinned", pinned);
+      syncOpen();
+    }
     card.addEventListener("click", toggle);
     card.addEventListener("keydown", function (event) {
+      if (event.target && event.target.closest && event.target.closest("a, button")) return;
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
         toggle(event);
       }
+    });
+    card.addEventListener("pointerenter", function (event) {
+      if (!hoverCapable() || event.pointerType === "touch") return;
+      hovering = true;
+      syncOpen();
+    });
+    card.addEventListener("pointerleave", function (event) {
+      if (!hoverCapable() || event.pointerType === "touch") return;
+      hovering = false;
+      syncOpen();
+    });
+    card.addEventListener("focusin", function () {
+      if (!hoverCapable()) return;
+      var active = document.activeElement;
+      focused = !!(
+        (card.matches && card.matches(":focus-visible")) ||
+        (active && active !== card && card.contains(active) && active.matches && active.matches(":focus-visible"))
+      );
+      syncOpen();
+    });
+    card.addEventListener("focusout", function (event) {
+      if (card.contains(event.relatedTarget)) return;
+      focused = false;
+      syncOpen();
     });
   }
 

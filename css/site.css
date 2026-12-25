@@ -2326,18 +2326,20 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
   appearance: none;
   -webkit-appearance: none;
   position: relative;
+  touch-action: manipulation;
   transition: box-shadow .18s ease, transform .18s ease;
 }
 .sign.is-tap::after {
-  content: "▾";
+  content: "Tap for details ▾";
   display: block;
-  margin-top: 6px;
+  margin-top: 8px;
   color: #8a8478;
-  font-size: 12px;
-  line-height: 1;
-  transition: transform .18s ease;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
 }
-.sign.is-tap.is-open::after { transform: rotate(180deg); }
+.sign.is-tap.is-open::after { content: "Hide details ▴"; }
 .sign.is-tap:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 .sign-why {
   display: block;
@@ -2361,16 +2363,31 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 .sign.is-open,
 .sign.is-tap:focus-visible { box-shadow: 0 0 0 2px rgba(63,122,50,.35); }
 @media (hover: hover) and (pointer: fine) {
-  .sign.is-tap:hover {
+  .sign.is-tap::after { content: "Hover for details ▾"; }
+  .sign.is-tap:hover,
+  .sign.is-tap:focus-visible {
     box-shadow: 0 0 0 2px rgba(63,122,50,.45);
     transform: translateY(-1px);
   }
-  .sign.is-tap:hover .sign-why {
+  .sign.is-tap:hover .sign-why,
+  .sign.is-tap:focus-visible .sign-why {
     max-height: 12em;
     opacity: 1;
     margin: 8px 0 0;
   }
-  .sign.is-tap:hover::after { transform: rotate(180deg); }
+  .sign.is-tap:hover::after,
+  .sign.is-tap:focus-visible::after,
+  .sign.is-tap.is-open::after {
+    content: none;
+    display: none;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .sign.is-tap::after { content: "Tap for details ▾"; }
+  .sign.is-tap.is-open::after { content: "Hide details ▴"; }
+  .sign.is-tap,
+  .sign.is-tap::after,
+  .sign-why { transition: none; }
 }
 
 .tfa-review-trust {
@@ -2401,10 +2418,17 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 .tfa-review-stars span.is-on { color: var(--green-btn); opacity: 1; }
 .tfa-review-trust p { margin: 0; color: var(--muted); }
 
-.card.is-expand { cursor: pointer; }
-.card.is-expand.is-open {
-  box-shadow: 0 0 0 2px rgba(63,122,50,.4);
+.card.is-expand {
+  cursor: pointer;
+  position: relative;
+  touch-action: manipulation;
+  transition: box-shadow .18s ease, transform .18s ease;
 }
+.card.is-expand.is-open,
+.card.is-expand:focus-visible {
+  box-shadow: 0 0 0 2px rgba(63,122,50,.35);
+}
+.card.is-expand:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 .card.is-expand::after {
   content: "Tap for details ▾";
   display: block;
@@ -2419,6 +2443,28 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 }
 .card.is-expand .tfa-expand-body { display: none; }
 .card.is-expand.is-open .tfa-expand-body { display: block; }
+@media (hover: hover) and (pointer: fine) {
+  .card.is-expand::after { content: "Hover for details ▾"; }
+  .card.is-expand:hover,
+  .card.is-expand:focus-within {
+    box-shadow: 0 0 0 2px rgba(63,122,50,.45);
+    transform: translateY(-1px);
+  }
+  .card.is-expand:hover .tfa-expand-body,
+  .card.is-expand:focus-within .tfa-expand-body { display: block; }
+  .card.is-expand:hover::after,
+  .card.is-expand:focus-within::after,
+  .card.is-expand.is-open::after {
+    content: none;
+    display: none;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .card.is-expand::after { content: "Tap for details ▾"; }
+  .card.is-expand.is-open::after { content: "Hide details ▴"; }
+  .card.is-expand,
+  .card.is-expand .tfa-expand-body { transition: none; }
+}
 
 .partner.is-expand {
   cursor: pointer;
@@ -2647,7 +2693,9 @@ main h2 {
   .btn-book:active, .btn-call:active, .nav-actions .btn:active, .callbar:active, .nav-lang:active { transform: none; }
   .tile:hover svg, .tile:active svg, .hub-card:hover .tfa-tile-ico, .hub-card:active .tfa-tile-ico { transform: none; }
   .sign.is-tap, .sign.is-tap::after, .sign-why, .tfa-review-stars span { transition: none; }
-  .sign.is-tap:hover { transform: none; }
+  .sign.is-tap:hover, .sign.is-tap:focus-visible { transform: none; }
+  .card.is-expand, .card.is-expand .tfa-expand-body { transition: none; }
+  .card.is-expand:hover, .card.is-expand:focus-within { transform: none; }
   .partner.is-expand, .partner.is-expand .tfa-expand-body { transition: none; }
   .partner.is-expand:hover, .partner.is-expand:focus-within { transform: none; }
   .tfa-bay-door, .tfa-bay.is-open .tfa-bay-door, .tfa-bay.is-settled .tfa-bay-door {
