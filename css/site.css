@@ -2671,7 +2671,10 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
   align-self: center;
   pointer-events: none;
 }
-#contact .visit-bay svg { display: block; width: 100%; height: auto; }
+#contact .visit-bay svg { display: block; width: 100%; height: auto; overflow: hidden; }
+#contact .visit-bay-nye text {
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+}
 #contact .visit-bay-door {
   transform: translate3d(0, -154px, 0);
   animation: visit-bay-roll 7.5s cubic-bezier(.22, .61, .36, 1) infinite;
