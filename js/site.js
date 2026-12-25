@@ -1185,11 +1185,89 @@ tfaReady(function () {
     });
   }
 
+  function expandPartner(card, bodyNodes) {
+    if (card.classList.contains("is-expand")) return;
+    card.classList.add("is-expand");
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("aria-expanded", "false");
+    var body = document.createElement("div");
+    body.className = "tfa-expand-body";
+    bodyNodes.forEach(function (node) { if (node) body.appendChild(node); });
+    if (!body.querySelector(".btn-book")) {
+      var wrap = document.createElement("div");
+      wrap.className = "btns";
+      var btn = document.createElement("button");
+      btn.className = "btn btn-book";
+      btn.type = "button";
+      btn.textContent = es ? "Agendar servicio" : "Schedule Service";
+      btn.addEventListener("click", function (event) {
+        event.stopPropagation();
+        book();
+      });
+      wrap.appendChild(btn);
+      body.appendChild(wrap);
+    }
+    card.appendChild(body);
+    var pinned = false;
+    var hovering = false;
+    var focused = false;
+    function hoverCapable() {
+      return window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    }
+    function setOpen(open) {
+      card.classList.toggle("is-open", open);
+      card.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    function syncOpen() {
+      if (hoverCapable()) setOpen(pinned || hovering || focused);
+      else setOpen(pinned);
+    }
+    function toggle(event) {
+      if (event && event.target && event.target.closest && event.target.closest("a, button")) return;
+      pinned = !pinned;
+      card.classList.toggle("is-pinned", pinned);
+      syncOpen();
+    }
+    card.addEventListener("click", toggle);
+    card.addEventListener("keydown", function (event) {
+      if (event.target && event.target.closest && event.target.closest("a, button")) return;
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggle(event);
+      }
+    });
+    card.addEventListener("pointerenter", function (event) {
+      if (!hoverCapable() || event.pointerType === "touch") return;
+      hovering = true;
+      syncOpen();
+    });
+    card.addEventListener("pointerleave", function (event) {
+      if (!hoverCapable() || event.pointerType === "touch") return;
+      hovering = false;
+      syncOpen();
+    });
+    card.addEventListener("focusin", function () {
+      if (!hoverCapable()) return;
+      var active = document.activeElement;
+      focused = !!(
+        (card.matches && card.matches(":focus-visible")) ||
+        (active && active !== card && card.contains(active) && active.matches && active.matches(":focus-visible"))
+      );
+      syncOpen();
+    });
+    card.addEventListener("focusout", function (event) {
+      if (card.contains(event.relatedTarget)) return;
+      focused = false;
+      syncOpen();
+    });
+  }
+
   function armFinancing() {
-    if (!/financing-colorado-springs\.html$/.test(location.pathname)) return;
-    document.querySelectorAll(".partner").forEach(function (card) {
+    var cards = document.querySelectorAll("[data-financing] .partner");
+    if (!cards.length) return;
+    Array.prototype.forEach.call(cards, function (card) {
       var movers = Array.prototype.slice.call(card.querySelectorAll(".partner-line, .partner-fine, .partner-link"));
-      expandCard(card, movers);
+      expandPartner(card, movers);
     });
   }
 

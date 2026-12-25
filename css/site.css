@@ -919,7 +919,7 @@ p.about-closer,
 .finance-steps p { color: var(--muted); font-size: 15px; }
 .finance-center { text-align: center; }
 .finance-center .lede { margin-left: auto; margin-right: auto; }
-.partner-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 8px; }
+.partner-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 8px; align-items: start; }
 .partner {
   background: var(--cream);
   border: 1px solid var(--cream-2);
@@ -2357,11 +2357,36 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 .tfa-review-stars span.is-on { color: var(--green-btn); opacity: 1; }
 .tfa-review-trust p { margin: 0; color: var(--muted); }
 
-.card.is-expand, .partner.is-expand { cursor: pointer; }
-.card.is-expand.is-open, .partner.is-expand.is-open {
+.card.is-expand { cursor: pointer; }
+.card.is-expand.is-open {
   box-shadow: 0 0 0 2px rgba(63,122,50,.4);
 }
-.card.is-expand::after,
+.card.is-expand::after {
+  content: "Tap for details ▾";
+  display: block;
+  margin-top: 8px;
+  color: #8a8478;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.card.is-expand.is-open::after {
+  content: "Hide details ▴";
+}
+.card.is-expand .tfa-expand-body { display: none; }
+.card.is-expand.is-open .tfa-expand-body { display: block; }
+
+.partner.is-expand {
+  cursor: pointer;
+  position: relative;
+  touch-action: manipulation;
+  transition: box-shadow .18s ease, transform .18s ease;
+}
+.partner.is-expand.is-open,
+.partner.is-expand:focus-visible {
+  box-shadow: 0 0 0 2px rgba(63,122,50,.35);
+}
+.partner.is-expand:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 .partner.is-expand::after {
   content: "Tap for details ▾";
   display: block;
@@ -2371,15 +2396,51 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
   font-weight: 600;
   letter-spacing: 0.02em;
 }
-.card.is-expand.is-open::after,
 .partner.is-expand.is-open::after {
   content: "Hide details ▴";
 }
-.card.is-expand .tfa-expand-body,
-.partner.is-expand .tfa-expand-body { display: none; }
-.card.is-expand.is-open .tfa-expand-body,
-.partner.is-expand.is-open .tfa-expand-body { display: block; }
+.partner.is-expand .tfa-expand-body {
+  display: block;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin: 0;
+  pointer-events: none;
+  transition: max-height .22s ease, opacity .18s ease, margin .18s ease;
+}
+.partner.is-expand.is-open .tfa-expand-body {
+  max-height: 28em;
+  opacity: 1;
+  margin: 4px 0 0;
+  pointer-events: auto;
+}
 .partner.is-expand .btns { margin-top: 8px; }
+@media (hover: hover) and (pointer: fine) {
+  .partner.is-expand::after { content: "Hover for details ▾"; }
+  .partner.is-expand:hover,
+  .partner.is-expand:focus-within {
+    box-shadow: 0 0 0 2px rgba(63,122,50,.45);
+    transform: translateY(-1px);
+  }
+  .partner.is-expand:hover .tfa-expand-body,
+  .partner.is-expand:focus-within .tfa-expand-body {
+    max-height: 28em;
+    opacity: 1;
+    margin: 4px 0 0;
+    pointer-events: auto;
+  }
+  .partner.is-expand:hover::after,
+  .partner.is-expand:focus-within::after,
+  .partner.is-expand.is-open::after {
+    content: "Hover for details ▴";
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .partner.is-expand::after { content: "Tap for details ▾"; }
+  .partner.is-expand.is-open::after { content: "Hide details ▴"; }
+  .partner.is-expand,
+  .partner.is-expand .tfa-expand-body { transition: none; }
+}
 
 .tfa-veh-filter {
   display: flex;
@@ -2507,6 +2568,8 @@ main h2 {
   .tile:hover svg, .tile:active svg, .hub-card:hover .tfa-tile-ico, .hub-card:active .tfa-tile-ico { transform: none; }
   .sign.is-tap, .sign.is-tap::after, .sign-why, .tfa-review-stars span { transition: none; }
   .sign.is-tap:hover { transform: none; }
+  .partner.is-expand, .partner.is-expand .tfa-expand-body { transition: none; }
+  .partner.is-expand:hover, .partner.is-expand:focus-within { transform: none; }
   .tfa-bay-door, .tfa-bay.is-open .tfa-bay-door, .tfa-bay.is-settled .tfa-bay-door {
     animation: none;
     transition: none;
