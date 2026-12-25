@@ -45,7 +45,7 @@ toolbox: true
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"TrueFix Toolbox","item":"https://truefixauto.co/toolbox.html"},{"@type":"ListItem","position":3,"name":"Is It Safe to Drive?","item":"https://truefixauto.co/is-it-safe-to-drive.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When should I tow the car instead of driving it in gently?","acceptedAnswer":{"@type":"Answer","text":"Tow it if a stop-driving warning sign is on, the verdict is red, or the car feels unsafe. A short gentle trip is only for amber notes when the car still stops, steers, and stays cool."}},{"@type":"Question","name":"How do I describe a noise so the shop can find it faster?","acceptedAnswer":{"@type":"Answer","text":"Say where it comes from, whether it is a grind, click, hum, or clunk, and when it happens: braking, turning, bumps, highway speed, or a cold start. Copy or text the shop note on this page and read it to us."}},{"@type":"Question","name":"Why does a stop-driving warning sign beat a single noise or a steady light?","acceptedAnswer":{"@type":"Answer","text":"How the car feels always beats a single symptom. Soft brakes, steam, smoke, a flashing light, loose steering, or fluid pouring out means stop safely and call for a tow."}},{"@type":"Question","name":"What happens when I bring the car in?","acceptedAnswer":{"@type":"Answer","text":"We inspect the area you flagged, send photos in a digital inspection, and quote the work before anything starts. Brake symptoms get a free brake inspection. Cooling symptoms get a pressure test."}}]}</script>
 </head>
-<body id="tfa-safe">
+<body id="tfa-safe" class="tfa-hide-drive">
 <a class="skip" href="#content">Skip to content</a>
 {% if site.holiday_bar %}{% include holiday-bar.html %}{% endif %}
 {% include nav.html prefix="" toggle=true current="|Toolbox|" financing="/#financing" %}
@@ -319,6 +319,6 @@ if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){
 <script src="js/toolbox-share.js?v=1" defer></script>
 <script src="js/safe-drive-data.js?v=3" defer></script>
 <script src="js/safe-drive.js?v=8" defer></script>
-<script src="js/site.js?v=29" defer></script>
+<script src="js/site.js?v=30" defer></script>
 </body>
 </html>

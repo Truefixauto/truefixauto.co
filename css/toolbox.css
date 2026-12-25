@@ -170,7 +170,76 @@ button.tb-hit {
   inset: -5px;
   border-radius: 50%;
   border: 2px solid rgba(74, 222, 128, 0.85);
-  animation: tb-beacon-ring 2.4s ease-out infinite;
+  animation: none;
+  opacity: 0.35;
+}
+.tb-stage.is-wave-ready .tb-beacon {
+  opacity: 0.42;
+  transition: opacity 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
+}
+.tb-beacon.is-wave {
+  opacity: 1;
+  transform: scale(1.45);
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 1), 0 0 22px rgba(74, 222, 128, 1);
+  animation: tb-beacon-wiggle 0.5s ease-out;
+}
+.tb-hit.is-wave {
+  z-index: 6;
+  transform: translateY(-3px);
+  background: rgba(74, 222, 128, 0.16);
+  box-shadow:
+    0 0 0 2px #4ade80,
+    0 0 18px rgba(74, 222, 128, 0.9),
+    0 0 36px rgba(74, 222, 128, 0.45);
+  animation: tb-wave-wiggle 0.5s ease-out;
+}
+.tb-hit.is-wave:active,
+.tb-hit.is-wave.is-press {
+  animation: none;
+}
+.tb-tools a.is-wave,
+.tb-tools a.tb-tile.is-wave {
+  border-color: #4ade80;
+  box-shadow: 0 0 0 1px #4ade80, 0 0 16px rgba(74, 222, 128, 0.55);
+  transform: translateY(-1px);
+  animation: tb-label-wiggle 0.5s ease-out;
+}
+.tb-tools a.is-wave:active,
+.tb-tools a.tb-tile.is-wave:active {
+  animation: none;
+}
+@keyframes tb-wave-wiggle {
+  0% { transform: translateY(-3px) rotate(0deg) scale(1); }
+  18% { transform: translateY(-3px) rotate(-2.4deg) scale(1.03); }
+  36% { transform: translateY(-3px) rotate(2.4deg) scale(1.03); }
+  54% { transform: translateY(-3px) rotate(-1.6deg) scale(1.02); }
+  72% { transform: translateY(-3px) rotate(1.4deg) scale(1.01); }
+  100% { transform: translateY(-3px) rotate(0deg) scale(1); }
+}
+@keyframes tb-label-wiggle {
+  0% { transform: translateY(-1px) rotate(0deg) scale(1); }
+  18% { transform: translateY(-1px) rotate(-2.4deg) scale(1.03); }
+  36% { transform: translateY(-1px) rotate(2.4deg) scale(1.03); }
+  54% { transform: translateY(-1px) rotate(-1.6deg) scale(1.02); }
+  72% { transform: translateY(-1px) rotate(1.4deg) scale(1.01); }
+  100% { transform: translateY(-1px) rotate(0deg) scale(1); }
+}
+@keyframes tb-beacon-wiggle {
+  0% { transform: scale(1.45) rotate(0deg); }
+  18% { transform: scale(1.5) rotate(-2.4deg); }
+  36% { transform: scale(1.5) rotate(2.4deg); }
+  54% { transform: scale(1.47) rotate(-1.6deg); }
+  72% { transform: scale(1.46) rotate(1.4deg); }
+  100% { transform: scale(1.45) rotate(0deg); }
+}
+.tb-tools a.is-wave .tb-tool-name::after {
+  content: " ›";
+  color: #4ade80;
+  font-weight: 800;
+}
+.tb-beacon.is-wave::after {
+  animation: tb-beacon-ring 1.7s ease-out infinite;
+  opacity: 1;
 }
 .tb-beacon-1 { left: 48.67%; top: 20.56%; }
 .tb-beacon-2 { left: 17.80%; top: 28.50%; }
@@ -184,14 +253,6 @@ button.tb-hit {
 #glovebox .tb-hit:focus-visible {
   outline: none;
 }
-.tb-beacon-1::after { animation-delay: 0s; }
-.tb-beacon-2::after { animation-delay: 0.28s; }
-.tb-beacon-3::after { animation-delay: 0.56s; }
-.tb-beacon-4::after { animation-delay: 0.84s; }
-.tb-beacon-5::after { animation-delay: 1.12s; }
-.tb-beacon-6::after { animation-delay: 1.4s; }
-.tb-beacon-7::after { animation-delay: 1.68s; }
-.tb-beacon-8::after { animation-delay: 1.96s; }
 .tb-tools a.tb-live,
 .tb-tools a.tb-soon,
 .tb-tools button.tb-soon {
@@ -438,7 +499,12 @@ body.tb-modal-open { overflow: hidden; }
   .tb-tools button.tb-soon::after { font-size: 9px; }
 }
 @media (max-width: 767px) {
-  #tfa-toolbox .tb-stage-card { padding-top: 46px; }
+  #tfa-toolbox .tb-stage-card { padding-top: 0; }
+  #tfa-toolbox .tb-readout { display: none; }
+  #tfa-toolbox .tb-hit {
+    min-width: 44px;
+    min-height: 44px;
+  }
   #tfa-toolbox .tb-suggest {
     top: 8px;
     left: auto;
@@ -485,9 +551,27 @@ body.tb-modal-open { overflow: hidden; }
   .tb-glow-scan,
   .tb-glow-tablet,
   .tb-beacon::after,
+  .tb-beacon,
   .tb-hit {
     animation: none;
     transition: none;
+  }
+  .tb-stage.is-wave-ready .tb-beacon,
+  .tb-beacon.is-wave,
+  .tb-hit.is-wave,
+  .tb-tools a.is-wave,
+  .tb-tools a.tb-tile.is-wave {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .tb-hit.is-wave,
+  .tb-tools a.is-wave {
+    box-shadow: none;
+    background: transparent;
+  }
+  .tb-tools a.is-wave .tb-tool-name::after {
+    content: none;
   }
   .tb-glow-mph,
   .tb-glow-rpm { opacity: 0.7; transform: none; }

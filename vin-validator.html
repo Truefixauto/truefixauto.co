@@ -46,7 +46,7 @@ toolbox: true
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"TrueFix Toolbox","item":"https://truefixauto.co/toolbox.html"},{"@type":"ListItem","position":3,"name":"VIN Check","item":"https://truefixauto.co/vin-validator.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where do I find my VIN?","acceptedAnswer":{"@type":"Answer","text":"Look at the lower driver's-side windshield, the driver's door jamb sticker, or the top of your title or registration paperwork. Match those three before you buy or book."}},{"@type":"Question","name":"Does a valid VIN mean a used car has a clean history?","acceptedAnswer":{"@type":"Answer","text":"No. A passing check digit only means the 17 characters add up. Decode it, check recalls, and have TrueFix Auto inspect the car in Colorado Springs before you buy."}},{"@type":"Question","name":"What if a VIN fails the check digit?","acceptedAnswer":{"@type":"Answer","text":"Re-read the stamp. A fail usually means a mistype or a mismatched dash, door, and paperwork VIN. Do not send a deposit until those numbers match."}}]}</script>
 </head>
-<body id="tfa-vin">
+<body id="tfa-vin" class="tfa-hide-drive">
 <a class="skip" href="#content">Skip to content</a>
 {% if site.holiday_bar %}{% include holiday-bar.html %}{% endif %}
 {% include nav.html prefix="" toggle=true current="|Toolbox|" financing="/#financing" %}
@@ -206,6 +206,6 @@ if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){
 <script src="js/toolbox-vehicle.js?v=1" defer></script>
 <script src="js/vin-validator.js?v=5" defer></script>
 <script src="js/copy-notes.js?v=2" defer></script>
-<script src="js/site.js?v=29" defer></script>
+<script src="js/site.js?v=30" defer></script>
 </body>
 </html>

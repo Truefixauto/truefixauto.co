@@ -1,3 +1,93 @@
+/* Hide the floating Safe to Drive car on every Toolbox and Community Resources page.
+   Template markup already skips the launcher; this removes a cached copy if one is still in the HTML. */
+(function () {
+  var HIDE_FILES = {
+    "toolbox.html": 1,
+    "toolbox": 1,
+    "code-lookup.html": 1,
+    "code-lookup": 1,
+    "obd2-code-lookup.html": 1,
+    "obd2-code-lookup": 1,
+    "warning-lights.html": 1,
+    "warning-lights": 1,
+    "vin-validator.html": 1,
+    "vin-validator": 1,
+    "sample-inspection.html": 1,
+    "sample-inspection": 1,
+    "fluid-check-guide.html": 1,
+    "fluid-check-guide": 1,
+    "fluid-color-checker.html": 1,
+    "fluid-color-checker": 1,
+    "whats-due.html": 1,
+    "whats-due": 1,
+    "recall-checker.html": 1,
+    "recall-checker": 1,
+    "is-it-safe-to-drive.html": 1,
+    "is-it-safe-to-drive": 1,
+    "jump-start-a-car.html": 1,
+    "jump-start-a-car": 1,
+    "changing-a-flat-tire.html": 1,
+    "changing-a-flat-tire": 1,
+    "checking-engine-oil.html": 1,
+    "checking-engine-oil": 1,
+    "checking-tire-pressure.html": 1,
+    "checking-tire-pressure": 1,
+    "checking-coolant.html": 1,
+    "checking-coolant": 1,
+    "replacing-wiper-blades.html": 1,
+    "replacing-wiper-blades": 1,
+    "first-car-checklist.html": 1,
+    "first-car-checklist": 1
+  };
+  var HIDE_IDS = {
+    "tfa-toolbox": 1,
+    "tfa-codes": 1,
+    "tfa-lights": 1,
+    "tfa-vin": 1,
+    "tfa-sample": 1,
+    "tfa-fluids": 1,
+    "tfa-due": 1,
+    "tfa-recall": 1,
+    "tfa-safe": 1,
+    "tfa-jump": 1,
+    "tfa-guide": 1
+  };
+
+  function fileOf(path) {
+    var clean = String(path || "").split("?")[0].split("#")[0].replace(/\/+$/, "");
+    var parts = clean.split("/");
+    return (parts[parts.length - 1] || "").toLowerCase();
+  }
+
+  function shouldHide() {
+    var body = document.body;
+    if (body) {
+      if (body.classList.contains("tfa-hide-drive")) return true;
+      if (body.id && HIDE_IDS[body.id]) return true;
+    }
+    var file = fileOf(location.pathname);
+    if (!file || file === "index.html") {
+      var path = String(location.pathname || "").replace(/\/+$/, "").toLowerCase();
+      if (path === "/toolbox" || path.slice(-8) === "/toolbox") return true;
+    }
+    return !!HIDE_FILES[file];
+  }
+
+  function stripDrive() {
+    if (!shouldHide()) return;
+    var nodes = document.querySelectorAll("#tfa-drive, .tfa-drive, .tfa-drive-launch");
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      var root = node.id === "tfa-drive" ? node : (node.closest ? node.closest("#tfa-drive, .tfa-drive") : node);
+      if (root && root.parentNode) root.parentNode.removeChild(root);
+    }
+  }
+
+  stripDrive();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", stripDrive);
+  window.addEventListener("pageshow", stripDrive);
+})();
+
 /* TrueFix Auto owner settings.
    Change the values below. You do not need to edit the page layout.
    Hours: winter close is 5:00 PM. When daylight saving time returns in spring,

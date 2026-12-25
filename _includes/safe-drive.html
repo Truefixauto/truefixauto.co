@@ -1,17 +1,18 @@
 {%- comment -%}
-  Hide the bottom-left Safe to Drive launcher on Toolbox pages.
+  Hide the bottom-left Safe to Drive launcher on every Toolbox surface:
+  the Toolbox landing page, every Toolbox tool, and every Community Resources guide.
   Skip the markup entirely so it cannot flash on load.
-  A page can also set toolbox: true in front matter.
+  A page can also set toolbox: true or hide_safe_drive: true in front matter.
 {%- endcomment -%}
 {%- assign tfa_hide_drive = false -%}
 {%- if page.toolbox or page.hide_safe_drive -%}
   {%- assign tfa_hide_drive = true -%}
 {%- endif -%}
-{%- assign tfa_toolbox_urls = "/toolbox.html|/toolbox|/toolbox/|/whats-due.html|/warning-lights.html|/is-it-safe-to-drive.html|/vin-validator.html|/recall-checker.html|/code-lookup.html|/sample-inspection.html|/fluid-check-guide.html" | split: "|" -%}
+{%- assign tfa_toolbox_urls = "/toolbox.html|/toolbox|/toolbox/|/whats-due.html|/whats-due|/warning-lights.html|/warning-lights|/is-it-safe-to-drive.html|/is-it-safe-to-drive|/vin-validator.html|/vin-validator|/recall-checker.html|/recall-checker|/code-lookup.html|/code-lookup|/obd2-code-lookup.html|/obd2-code-lookup|/sample-inspection.html|/sample-inspection|/fluid-check-guide.html|/fluid-check-guide|/fluid-color-checker.html|/fluid-color-checker|/jump-start-a-car.html|/jump-start-a-car|/changing-a-flat-tire.html|/changing-a-flat-tire|/checking-engine-oil.html|/checking-engine-oil|/checking-tire-pressure.html|/checking-tire-pressure|/checking-coolant.html|/checking-coolant|/replacing-wiper-blades.html|/replacing-wiper-blades|/first-car-checklist.html|/first-car-checklist" | split: "|" -%}
 {%- if tfa_toolbox_urls contains page.url -%}
   {%- assign tfa_hide_drive = true -%}
 {%- endif -%}
-{%- assign tfa_toolbox_paths = "toolbox.html|whats-due.html|warning-lights.html|is-it-safe-to-drive.html|vin-validator.html|recall-checker.html|code-lookup.html|sample-inspection.html|fluid-check-guide.html" | split: "|" -%}
+{%- assign tfa_toolbox_paths = "toolbox.html|whats-due.html|warning-lights.html|is-it-safe-to-drive.html|vin-validator.html|recall-checker.html|code-lookup.html|obd2-code-lookup.html|sample-inspection.html|fluid-check-guide.html|fluid-color-checker.html|jump-start-a-car.html|changing-a-flat-tire.html|checking-engine-oil.html|checking-tire-pressure.html|checking-coolant.html|replacing-wiper-blades.html|first-car-checklist.html" | split: "|" -%}
 {%- if tfa_toolbox_paths contains page.path -%}
   {%- assign tfa_hide_drive = true -%}
 {%- endif -%}

@@ -1,5 +1,6 @@
 ---
 layout: null
+hide_safe_drive: true
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -23,7 +24,7 @@ layout: null
 <link rel="stylesheet" href="css/site.css?v=78">
 <link rel="stylesheet" href="css/jump-start.css?v=6">
 </head>
-<body id="tfa-guide">
+<body id="tfa-guide" class="tfa-hide-drive">
 <a class="skip" href="#content">Skip to content</a>
 {% if site.holiday_bar %}{% include holiday-bar.html %}{% endif %}
 {% include nav.html prefix="" toggle=true current="|Toolbox|" financing="/#financing" %}
@@ -110,6 +111,6 @@ if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){
 <script src="js/guide-scene-kit.js?v=3" defer></script>
 <script src="js/wiper-scenes.js?v=3" defer></script>
 <script src="js/community-guide.js?v=1" defer></script>
-<script src="js/site.js?v=29" defer></script>
+<script src="js/site.js?v=30" defer></script>
 </body>
 </html>

@@ -45,7 +45,7 @@ toolbox: true
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"TrueFix Toolbox","item":"https://truefixauto.co/toolbox.html"},{"@type":"ListItem","position":3,"name":"Code Lookup","item":"https://truefixauto.co/code-lookup.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"If the light is steady, can I finish today's errands?","acceptedAnswer":{"@type":"Answer","text":"If the car drives normally and the light is steady, keep trips gentle and get it checked soon. If the light starts flashing, the engine shakes hard, or the car feels unsafe, pull over."}},{"@type":"Question","name":"Should I clear the code before I come in?","acceptedAnswer":{"@type":"Answer","text":"Leave the code stored. Clearing it wipes the freeze-frame snapshot and resets emissions readiness monitors, which makes the visit harder."}},{"@type":"Question","name":"Does the code name the part I need to buy?","acceptedAnswer":{"@type":"Answer","text":"No. A code names a failed test. The same code can come from a leak, a sensor, wiring, or a mechanical fault. TrueFix tests the cause before quoting a part."}},{"@type":"Question","name":"Why would a parts-store reader miss some faults?","acceptedAnswer":{"@type":"Answer","text":"A basic reader usually pulls generic engine codes. A shop scanner also reads live sensor data, fuel trims, and ABS, airbag, and transmission modules."}}]}</script>
 </head>
-<body id="tfa-codes">
+<body id="tfa-codes" class="tfa-hide-drive">
 <a class="skip" href="#content">Skip to content</a>
 {% if site.holiday_bar %}{% include holiday-bar.html %}{% endif %}
 {% include nav.html prefix="" toggle=true current="|Toolbox|" financing="/#financing" %}
@@ -238,6 +238,6 @@ if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){
 <script src="js/toolbox-share.js?v=2" defer></script>
 <script src="js/code-lookup-data.js?v=2" defer></script>
 <script src="js/code-lookup.js?v=5" defer></script>
-<script src="js/site.js?v=29" defer></script>
+<script src="js/site.js?v=30" defer></script>
 </body>
 </html>

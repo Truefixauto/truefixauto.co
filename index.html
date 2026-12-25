@@ -40,7 +40,7 @@ layout: null
 <link rel="preload" as="image" href="img/shop-exterior-960.webp" type="image/webp" imagesrcset="img/shop-exterior-640.webp 640w, img/shop-exterior-960.webp 960w, img/shop-exterior-1280.webp 1280w, img/shop-exterior-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" href="css/site.css?v=78" as="style">
 <link rel="stylesheet" href="css/site.css?v=78">
-<link rel="stylesheet" href="css/toolbox.css?v=17">
+<link rel="stylesheet" href="css/toolbox.css?v=21">
 <link rel="stylesheet" href="css/scroll-reveal.css">
 <script>
 (function () {
@@ -359,6 +359,8 @@ layout: null
 }
 #glovebox .btn-book { display: inline-flex; margin: 16px auto 0; }
 #glovebox .glovebox-cta { display: flex; justify-content: center; }
+#glovebox .tb-swipe-hint,
+#glovebox .tb-list-toggle { display: none; }
 @media (max-width: 700px) {
   #glovebox .glovebox-card { padding: 10px 10px 32px; border-radius: 22px; }
   #glovebox { padding-bottom: 64px; }
@@ -393,9 +395,72 @@ layout: null
   }
 }
 @media (max-width: 768px) {
-  #glovebox .glovebox-card { padding-bottom: 32px; }
+  #glovebox .glovebox-card { padding: 12px 0 24px; border-radius: 0; border-left: 0; border-right: 0; }
   #glovebox { padding-bottom: 64px; }
-  #glovebox .glovebox-cta { padding-bottom: 0; }
+  #glovebox .wrap { width: 100%; }
+  #glovebox .eyebrow,
+  #glovebox h2,
+  #glovebox > .wrap > .glovebox-card > p { padding-left: 14px; padding-right: 14px; }
+  #glovebox .tb-stage-card {
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+  #glovebox .tb-bench-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    width: 100%;
+    height: calc(200vw * 720 / 1280 * 0.56);
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  #glovebox .tb-bench-scroll::-webkit-scrollbar { display: none; }
+  #glovebox .tb-stage { width: 200%; }
+  #glovebox .tb-readout { display: none; }
+  #glovebox .tb-hit { min-width: 44px; min-height: 44px; }
+  #glovebox .tb-swipe-hint {
+    display: block;
+    margin: 8px 12px 0;
+    color: #c9d7be;
+    font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-align: center;
+    text-transform: uppercase;
+    opacity: 0.78;
+  }
+  #glovebox .tb-swipe-hint.is-faded { opacity: 0.28; }
+  #glovebox .tb-list-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(100% - 20px);
+    min-height: 44px;
+    margin: 10px 10px 0;
+    padding: 8px 14px;
+    border: 1px solid rgba(96, 152, 72, 0.7);
+    border-radius: 999px;
+    background: #16351c;
+    color: #e8f6dc;
+    font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  #glovebox .tb-tools-nav:not(.is-open) .tb-tools { display: none; }
+  #glovebox .tb-tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 10px 10px 8px;
+    padding: 0 0 8px;
+  }
+  #glovebox .glovebox-cta { padding: 8px 14px 0; }
 }
 #financing-partners { margin-top: 28px; }
 #tfa-home #financing .finance-panel {
@@ -777,8 +842,12 @@ layout: null
       <h2>TRUEFIX AUTO TOOLBOX</h2>
       <p>Built for our Colorado Springs community. Tap any tool on the chest or below to check warning lights, what's due on your car, open recalls, and more.</p>
       <div class="tb-stage-card">
-        {% include toolbox-chest.html home=true %}
+        <div class="tb-bench-scroll" id="tb-bench-scroll">
+          {% include toolbox-chest.html home=true %}
+        </div>
       </div>
+      <p class="tb-swipe-hint" id="tb-swipe-hint">← Swipe across the bench →</p>
+      <button class="tb-list-toggle" type="button" id="tb-list-toggle" aria-expanded="false" aria-controls="tb-tools-nav">Or view all tools as a list ▾</button>
       {% include toolbox-tools.html home=true %}
       <div class="glovebox-cta">
         <a class="btn btn-book" href="/toolbox.html">OPEN TRUEFIX AUTO TOOLBOX</a>
@@ -1089,9 +1158,10 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
 ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
 if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();</script>
-<script src="js/toolbox-chest.js?v=1" defer></script>
+<script src="js/toolbox-chest.js?v=3" defer></script>
+<script src="js/toolbox-mobile.js?v=2" defer></script>
 <script src="js/home-symptoms.js?v=1" defer></script>
-<script src="js/site.js?v=29" defer></script>
+<script src="js/site.js?v=30" defer></script>
 <script src="js/scroll-reveal.js"></script>
 <script>
 (function () {
