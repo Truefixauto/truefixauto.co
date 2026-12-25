@@ -1,36 +1,46 @@
-{%- assign oil_theme = include.theme | default: "page" -%}
 {%- assign oil_uid = include.uid | default: "oil-calc-title" -%}
-<section class="tfa-oil-calc{% if oil_theme == 'guide' %} tfa-oil-calc--guide js-calc{% endif %}" data-oil-calc aria-labelledby="{{ oil_uid }}">
+<section class="tfa-oil-calc" data-oil-calc aria-labelledby="{{ oil_uid }}">
+  <p class="tfa-oil-calc-eyebrow">TRUEFIX TOOLBOX · INTERACTIVE CALCULATOR</p>
   <h2 id="{{ oil_uid }}">Oil Change Calculator</h2>
   <p class="tfa-oil-calc-lead">Enter the oil type, the last oil change mileage, and today’s odometer. You get miles until the next oil change, or that it is due now. The owner’s manual still governs.</p>
   <p class="tfa-oil-calc-price">Full Synthetic Oil Change: {{ site.data.business.oil_price }}. European Full Synthetic Oil Change: $84.99. Every oil change includes a complimentary 18-point digital inspection.</p>
-  <label>Oil type
-    <select data-oil-type>
-      <option value="5000">Full Synthetic — every 5,000 mi</option>
-      <option value="4000">Synthetic Blend — every 4,000 mi</option>
-      <option value="3000">Conventional — every 3,000 mi</option>
-    </select>
-  </label>
-  <button class="tfa-oil-calc-severe" type="button" data-oil-severe aria-pressed="false">Severe / Colorado Springs mountain &amp; short-trip driving — every 3,500–5,000 mi</button>
-  <label>Last oil change mileage
-    <input data-oil-last type="number" inputmode="numeric" min="0" step="1" placeholder="Example: 42000">
-  </label>
-  <label>Current odometer mileage
-    <input data-oil-now type="number" inputmode="numeric" min="0" step="1" placeholder="Example: 45500">
-  </label>
-  <label>Months since last change (optional)
-    <input data-oil-months type="number" inputmode="numeric" min="0" step="1" placeholder="Example: 4">
-  </label>
-  <div class="tfa-oil-calc-result" data-oil-result hidden aria-live="polite">
-    <p class="tfa-oil-calc-kicker" data-oil-kicker>Miles until next oil change</p>
-    <p class="tfa-oil-calc-status" data-oil-status></p>
-    <p data-oil-next></p>
-    <p class="tfa-oil-calc-note" data-oil-note hidden></p>
-    <div class="tfa-oil-calc-share">
-      <button type="button" data-oil-copy>Copy Result</button>
-      <button type="button" data-oil-share>Share</button>
+  <div class="tfa-oil-calc-grid">
+    <div class="tfa-oil-calc-inputs">
+      <label>Oil type
+        <select data-oil-type>
+          <option value="5000">Full Synthetic — every 5,000 mi</option>
+          <option value="4000">Synthetic Blend — every 4,000 mi</option>
+          <option value="3000">Conventional — every 3,000 mi</option>
+        </select>
+      </label>
+      <button class="tfa-oil-calc-severe" type="button" data-oil-severe aria-pressed="false">Severe / Colorado Springs mountain &amp; short-trip driving — every 3,500–5,000 mi</button>
+      <div class="tfa-oil-calc-miles">
+        <label>Last oil change mileage
+          <input data-oil-last type="number" inputmode="numeric" min="0" step="1" placeholder="Example: 42000">
+        </label>
+        <label>Current odometer mileage
+          <input data-oil-now type="number" inputmode="numeric" min="0" step="1" placeholder="Example: 45500">
+        </label>
+      </div>
+      <label>Months since last change (optional)
+        <input data-oil-months type="number" inputmode="numeric" min="0" step="1" placeholder="Example: 4">
+      </label>
     </div>
-    <button class="tfa-oil-calc-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
+    <div class="tfa-oil-calc-result" data-oil-result aria-live="polite">
+      <div class="tfa-oil-calc-readout">
+        <p class="tfa-oil-calc-kicker" data-oil-kicker>Miles until next oil change</p>
+        <p class="tfa-oil-calc-badge" data-oil-badge>Waiting for mileage</p>
+        <p class="tfa-oil-calc-status" data-oil-status>—</p>
+        <p data-oil-next>Enter the last change and current odometer.</p>
+        <div class="tfa-oil-calc-meter" aria-hidden="true"><span data-oil-bar></span></div>
+        <p class="tfa-oil-calc-note" data-oil-note hidden></p>
+      </div>
+      <div class="tfa-oil-calc-share">
+        <button type="button" data-oil-copy>Copy Result</button>
+        <button type="button" data-oil-share>Share</button>
+      </div>
+      <button class="tfa-oil-calc-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
+      <a class="tfa-oil-calc-toolbox" href="/toolbox.html">Explore the full TrueFix Toolbox →</a>
+    </div>
   </div>
-  <a class="tfa-oil-calc-toolbox" href="/toolbox.html">Explore the full TrueFix Toolbox →</a>
 </section>
