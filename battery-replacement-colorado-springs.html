@@ -36,7 +36,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/img/hero/battery-replacement.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="/img/shop-exterior.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=81">
 <link rel="stylesheet" href="css/site-shared.css?v=3">
 <link rel="stylesheet" href="css/toolbox-embed.css?v=3">
@@ -45,13 +45,16 @@ layout: null
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://truefixauto.co/services.html"},{"@type":"ListItem","position":3,"name":"Battery Replacement","item":"https://truefixauto.co/battery-replacement-colorado-springs.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can corrosion be cleaned instead of buying a battery?","acceptedAnswer":{"@type":"Answer","text":"We clean the terminals first, then test. A clean connection is not a new battery."}},{"@type":"Question","name":"It starts after a jump, then dies overnight. Is that the battery?","acceptedAnswer":{"@type":"Answer","text":"We test the battery and look for a draw before choosing the repair."}},{"@type":"Question","name":"Do you test before you replace it?","acceptedAnswer":{"@type":"Answer","text":"TrueFix Auto load tests the battery first. A failed test is the reason for a new one."}},{"@type":"Question","name":"Why register a new battery?","acceptedAnswer":{"@type":"Answer","text":"TrueFix Auto registers the battery on vehicles that track battery age, so the charging system treats it as new."}},{"@type":"Question","name":"What is the warranty?","acceptedAnswer":{"@type":"Answer","text":"Your warranty starts the day your repair is completed. If something isn't right, call us at {{ site.data.business.phone_display }} and we'll take care of it."}},{"@type":"Question","name":"How do I book?","acceptedAnswer":{"@type":"Answer","text":"Tap Schedule Service, or call {{ site.data.business.phone_display }}."}}]}</script>
 
+<style id="info-sharp">
+.make-intro .make-photo.info-charging img { max-width: 100%; height: auto; object-fit: contain; }
+</style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 {% if site.holiday_bar %}{% include holiday-bar.html %}{% endif %}
 {% include nav.html prefix="" toggle=true current="|Services|" financing="/#financing" %}
 <main id="content">
-<header class="hero short hero-service-photo hero-intro" style="--hero-bg: url('/img/hero/battery-replacement.webp')">
+<header class="hero short hero-service-photo hero-intro" style="--hero-bg: url('/img/shop-exterior.webp')">
   <div class="hero-inner">
     <p class="crumbs"><a href="/">Home</a> / <a href="services.html">Services</a> / <span>Battery Replacement</span></p>
     <h1>Battery Replacement in Colorado Springs</h1>
@@ -73,16 +76,12 @@ layout: null
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 6.4H21l-5.2 3.9 2 6.3L12 16.2 6.2 19.6l2-6.3L3 9.4h6.6z"/></svg>{{ site.data.business.rating }} on Google, {{ site.data.business.review_count }} Reviews</li>
       </ul>
     </div>
-    <figure class="make-photo">
-      <img src="img/services/battery-replacement-1x.webp" srcset="img/services/battery-replacement-1x.webp 1x, img/services/battery-replacement-2x.webp 2x" width="960" height="540" alt="Technician testing a car battery with a battery tester in an engine bay" decoding="async">
+    <figure class="make-photo info-charging">
+      <img src="img/services/charging-starting-system-1x.webp" srcset="img/services/charging-starting-system-1x.webp 1x, img/services/charging-starting-system-2x.webp 2x" width="1024" height="736" alt="TrueFix Auto Under the Hood 3D charging and starting system diagram with 12V battery, alternator, drive pulley, starter motor, starter solenoid, and battery cables labeled" style="object-fit: contain;" decoding="async">
     </figure>
 </div>
-    {% include warning-light-pill.html light="battery" %}
-    {% include battery-voltage-card.html %}
   </div>
 </section>
-{% include toolbox-callout.html profile="battery-jump" %}
-
 <section class="band white">
   <div class="wrap">
     <h2>Signs to watch</h2>
@@ -96,8 +95,10 @@ layout: null
       <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Battery light flickers</p></div>
       <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Needs a jump more than once</p></div>
     </div>
+    {% include warning-light-pill.html light="battery" %}
   </div>
 </section>
+{% include toolbox-callout.html profile="battery-jump" %}
 <section class="band cream">
   <div class="wrap">
     <h2>What TrueFix Auto checks</h2>
@@ -118,6 +119,7 @@ layout: null
     <p>Batteries located in the trunk, or vehicles that need programming after replacement, such as many Volkswagens, are a different job. We let you know when it's ready.</p>
     <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
   <p class="lede"><a href="/blog/car-batteries-in-colorado-springs-winters.html">Cold mornings</a> are when a weak battery shows up on the first start. Vehicles that track battery age get the new one registered. The alternator is checked while the battery is out. Not sure which one failed? Read <a href="/blog/battery-or-alternator-how-to-tell-which-one-failed.html">Battery or Alternator? How to Tell Which One Failed</a>. If the car will not start at all, read <a href="/car-wont-start-colorado-springs.html">Car Won't Start in Colorado Springs</a>.</p>
+    {% include battery-voltage-card.html %}
     </div>
 </section>
 <section class="band white" id="why-truefix">

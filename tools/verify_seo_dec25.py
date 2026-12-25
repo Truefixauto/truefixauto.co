@@ -33,8 +33,8 @@ WEBP_TARGETS = [
     "img/services/internal-combustion-engine-2x.webp",
     "img/services/serpentine-belt-v3-2x.webp",
     "img/services/check-engine-light-diagnostics-2x.webp",
-    "img/hero/battery-replacement.webp",
-    "img/services/battery-replacement-2x.webp",
+    "img/shop-exterior.webp",
+    "img/services/charging-starting-system-2x.webp",
     "img/services/fuel-delivery-system-2x.webp",
 ]
 

@@ -36,7 +36,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/img/hero/oil-change.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="/img/shop-exterior.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=81">
 <link rel="stylesheet" href="css/site-shared.css?v=3">
 <link rel="stylesheet" href="css/toolbox-embed.css?v=3">
@@ -52,7 +52,7 @@ layout: null
 {% if site.holiday_bar %}{% include holiday-bar.html %}{% endif %}
 {% include nav.html prefix="" toggle=true current="|Services|" financing="/#financing" %}
 <main id="content">
-<header class="hero short hero-service-photo hero-intro" style="--hero-bg: url('/img/hero/oil-change.webp')">
+<header class="hero short hero-service-photo hero-intro" style="--hero-bg: url('/img/shop-exterior.webp')">
   <div class="hero-inner">
     <p class="crumbs"><a href="/">Home</a> / <a href="services.html">Services</a> / <span>Oil Change</span></p>
     <h1>Oil Change in Colorado Springs</h1>
@@ -75,9 +75,8 @@ layout: null
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>You approve first</li>
       </ul>
     </div>
-    {% include compact-fluid-checker.html fluid="oil" %}
+    {% include compact-fluid-checker.html fluid="oil" uid="cfc-oil-title" %}
     </div>
-    {% include warning-light-pill.html light="oil" %}
 
 <div class="oil-include" id="included">
       <div>
@@ -121,6 +120,7 @@ layout: null
       </div>
     </div>
     {% include oil-change-calculator.html %}
+    {% include warning-light-pill.html light="oil" %}
   </div>
 </section>
 {% include toolbox-callout.html profile="oil" %}
