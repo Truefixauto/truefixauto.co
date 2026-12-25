@@ -96,15 +96,59 @@
     }
   }
 
+  function visibleChromeBottom() {
+    var bottom = 0;
+    function take(el) {
+      if (!el) return;
+      var style = window.getComputedStyle(el);
+      if (style.display === "none" || style.visibility === "hidden") return;
+      var rect = el.getBoundingClientRect();
+      if (rect.height <= 0 || rect.bottom <= 0) return;
+      if (rect.top > bottom + 2) return;
+      bottom = Math.max(bottom, rect.bottom);
+    }
+    take(document.getElementById("tfa-holiday"));
+    take(document.getElementById("tfa-holiday-hours"));
+    take(document.querySelector(".nav"));
+    if (document.body.classList.contains("tb-docked") && window.matchMedia("(max-width: 900px)").matches) {
+      take(document.querySelector(".tb-dock-rail-wrap"));
+    }
+    if (bottom <= 0) {
+      var nav = document.querySelector(".nav");
+      bottom = nav ? nav.getBoundingClientRect().height : 73;
+    }
+    return Math.max(0, Math.round(bottom));
+  }
+
+  function syncProgressMetrics() {
+    var top = visibleChromeBottom();
+    document.documentElement.style.setProperty("--tfa-progress-top", top + "px");
+    var height = track ? Math.round(track.getBoundingClientRect().height) : 46;
+    if (height > 0) document.documentElement.style.setProperty("--tfa-progress-h", height + "px");
+    return top;
+  }
+
   function jumpTo(el) {
     if (!el) return;
-    var nav = document.querySelector(".nav");
-    var offset = ((nav && nav.offsetHeight) || 0) + ((track && track.offsetHeight) || 0) + 8;
+    var chrome = syncProgressMetrics();
+    var tabH = (track && track.offsetHeight) || 0;
+    var isHero = el.classList && (el.classList.contains("si-hero") || el.classList.contains("hero"));
+    var offset = chrome + (isHero ? 8 : tabH + 8);
     var top = el.getBoundingClientRect().top + window.pageYOffset - offset;
     window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
   }
 
-  function buildTrack(items, host) {
+  function insertTrack(host, anchor) {
+    if (anchor && anchor.parentNode) {
+      if (anchor.nextSibling) anchor.parentNode.insertBefore(track, anchor.nextSibling);
+      else anchor.parentNode.appendChild(track);
+      return;
+    }
+    if (host.firstChild) host.insertBefore(track, host.firstChild);
+    else host.appendChild(track);
+  }
+
+  function buildTrack(items, host, anchor) {
     clearTrack();
     if (!items.length || items.length < 2) return;
     sections = items;
@@ -128,8 +172,8 @@
     fill.appendChild(document.createElement("span"));
     track.appendChild(steps);
     track.appendChild(fill);
-    if (host.firstChild) host.insertBefore(track, host.firstChild);
-    else host.appendChild(track);
+    insertTrack(host, anchor);
+    syncProgressMetrics();
 
     if ("IntersectionObserver" in window) {
       observer = new IntersectionObserver(function (entries) {
@@ -208,12 +252,12 @@
     var sample = sampleRoot();
     if (sample) {
       var host = sample.querySelector("main") || sample;
-      buildTrack(collectSampleSections(sample), host);
+      buildTrack(collectSampleSections(sample), host, sample.querySelector(".si-hero"));
       return;
     }
     if (isServicePage()) {
       var main = document.querySelector("main#content") || document.querySelector("main");
-      if (main) buildTrack(collectServiceSections(), main);
+      if (main) buildTrack(collectServiceSections(), main, main.querySelector("header.hero, header"));
     } else {
       clearTrack();
     }
@@ -222,6 +266,7 @@
   function refresh() {
     setupProgress();
     setupSwipe();
+    syncProgressMetrics();
   }
 
   window.TFAExperience = { refresh: refresh };
@@ -230,5 +275,11 @@
   else refresh();
   window.addEventListener("resize", function () {
     setupSwipe();
+    syncProgressMetrics();
   });
+  window.addEventListener("scroll", syncProgressMetrics, { passive: true });
+  if ("MutationObserver" in window && document.body) {
+    var chromeObserver = new MutationObserver(function () { syncProgressMetrics(); });
+    chromeObserver.observe(document.body, { childList: true });
+  }
 })();

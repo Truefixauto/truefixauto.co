@@ -537,7 +537,7 @@ body.tb-modal-open { overflow: hidden; }
   min-height: calc(100vh - var(--tb-chrome-h, var(--nav-h, 73px)));
   background: #0b0e13;
 }
-#tfa-toolbox.tb-docked #tb-tool-host { overflow-x: clip; }
+#tfa-toolbox.tb-docked #tb-tool-host { overflow-x: clip; overflow-y: visible; }
 #tfa-toolbox.tb-docked #cl-result,
 #tfa-toolbox.tb-docked #vv-results,
 #tfa-toolbox.tb-docked #rc-results {
@@ -545,7 +545,8 @@ body.tb-modal-open { overflow: hidden; }
 }
 #tb-tool-host {
   min-width: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 #tb-tool-host.is-loading { opacity: 0.72; }
 #tb-tool-host.is-enter { animation: tb-tool-in 0.28s ease; }

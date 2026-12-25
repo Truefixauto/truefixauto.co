@@ -896,13 +896,13 @@ tfaReady(function () {
     if (!document.querySelector('link[data-tfa-progress-css]')) {
       var css = document.createElement("link");
       css.rel = "stylesheet";
-      css.href = root + "css/page-progress.css?v=4";
+      css.href = root + "css/page-progress.css?v=5";
       css.setAttribute("data-tfa-progress-css", "1");
       document.head.appendChild(css);
     }
     if (document.querySelector('script[data-tfa-progress-js]')) return;
     var script = document.createElement("script");
-    script.src = root + "js/page-progress.js?v=3";
+    script.src = root + "js/page-progress.js?v=4";
     script.defer = true;
     script.setAttribute("data-tfa-progress-js", "1");
     document.body.appendChild(script);
