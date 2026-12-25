@@ -1,0 +1,33 @@
+{%- assign volt_uid = include.uid | default: "volt-card-title" -%}
+<section class="tfa-tb-card js-volt" data-volt-card aria-labelledby="{{ volt_uid }}">
+  <h2 id="{{ volt_uid }}">Battery Voltage Chart</h2>
+  <div class="tfa-tb-card-head">
+    <p class="tfa-tb-card-label"><span class="tfa-tb-card-dot" aria-hidden="true"></span>TrueFix Toolbox · Battery voltage check</p>
+    <p class="tfa-tb-card-cue">Tap your reading</p>
+  </div>
+  <div class="tfa-tb-card-strip">
+    <div class="tfa-tb-card-pills" role="group" aria-label="Battery voltage readings">
+      <button class="tfa-tb-card-pill" type="button" data-tone="good" data-volt-row="healthy" data-volt-sample="12.6">12.6V+ Healthy</button>
+      <button class="tfa-tb-card-pill" type="button" data-tone="low" data-volt-row="75" data-volt-sample="12.3">12.2–12.4V Low</button>
+      <button class="tfa-tb-card-pill" type="button" data-tone="weak" data-volt-row="bad" data-volt-sample="11.8">Under 12.0V Weak</button>
+      <button class="tfa-tb-card-pill" type="button" data-tone="run" data-volt-row="charge-ok" data-volt-sample="14.2">13.8–14.5V Running</button>
+    </div>
+    <label class="tfa-tb-card-field">Voltage
+      <input data-volt-input type="number" inputmode="decimal" min="10" max="16" step="0.1" placeholder="V">
+    </label>
+  </div>
+  <div class="tfa-tb-card-result" data-volt-result hidden aria-live="polite">
+    <p class="tfa-tb-card-kicker">Voltage verdict</p>
+    <p class="tfa-tb-card-badge" data-volt-badge>Waiting for a reading</p>
+    <p class="tfa-tb-card-status" data-volt-status>—</p>
+    <p data-volt-detail>Tap a pill or enter a multimeter reading.</p>
+    <div class="tfa-tb-card-share">
+      <button type="button" data-volt-copy>Copy Result</button>
+      <button type="button" data-volt-share>Share</button>
+      <button class="tfa-tb-card-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
+    </div>
+    <div class="tfa-tb-card-links">
+      <a class="tfa-tb-card-toolbox" href="/toolbox.html">Explore TrueFix Toolbox →</a>
+    </div>
+  </div>
+</section>

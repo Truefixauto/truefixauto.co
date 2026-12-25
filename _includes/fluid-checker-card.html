@@ -1,0 +1,67 @@
+{%- assign fluid_uid = include.uid | default: "fluid-card-title" -%}
+{%- assign fluid_key = include.fluid | default: "coolant" -%}
+{%- if fluid_key == "transmission" or fluid_key == "trans" -%}
+  {%- assign fluid_id = "trans" -%}
+  {%- assign fluid_hash = "transmission" -%}
+  {%- assign fluid_name = "Transmission" -%}
+  {%- assign fluid_check = "Transmission color check" -%}
+{%- elsif fluid_key == "brake" -%}
+  {%- assign fluid_id = "brake" -%}
+  {%- assign fluid_hash = "brake" -%}
+  {%- assign fluid_name = "Brake Fluid" -%}
+  {%- assign fluid_check = "Brake fluid color check" -%}
+{%- elsif fluid_key == "power-steering" or fluid_key == "steer" -%}
+  {%- assign fluid_id = "steer" -%}
+  {%- assign fluid_hash = "power-steering" -%}
+  {%- assign fluid_name = "Power Steering" -%}
+  {%- assign fluid_check = "Power steering color check" -%}
+{%- else -%}
+  {%- assign fluid_id = "coolant" -%}
+  {%- assign fluid_hash = "coolant" -%}
+  {%- assign fluid_name = "Coolant" -%}
+  {%- assign fluid_check = "Coolant color check" -%}
+{%- endif -%}
+<section class="tfa-tb-card" data-fluid-card data-fluid-id="{{ fluid_id }}" data-fluid-hash="{{ fluid_hash }}" data-fluid-name="{{ fluid_name }}" aria-labelledby="{{ fluid_uid }}">
+  <h2 id="{{ fluid_uid }}">{{ fluid_name }} Color Checker</h2>
+  <div class="tfa-tb-card-head">
+    <p class="tfa-tb-card-label"><span class="tfa-tb-card-dot" aria-hidden="true"></span>TrueFix Toolbox · {{ fluid_check }}</p>
+    <p class="tfa-tb-card-cue">Tap what you see</p>
+  </div>
+  <div class="tfa-tb-card-strip">
+    <div class="tfa-tb-card-pills" data-fluid-swatches>
+      {%- if fluid_id == "coolant" -%}
+      <button class="tfa-tb-card-swatch" type="button" data-fluid-swatch="bright" data-verdict="good" data-label="Healthy green / orange" data-note="Healthy coolant is a bright factory color: green, orange, pink/red, or blue. Match your vehicle's spec and do not mix types."><span class="tfa-tb-card-swatch-dot" style="background:#2fbf71"></span>Healthy green / orange</button>
+      <button class="tfa-tb-card-swatch" type="button" data-fluid-swatch="cloudy" data-verdict="soon" data-label="Dull / cloudy" data-note="Cloudy coolant is aging. Have the freeze protection checked before the next cold snap."><span class="tfa-tb-card-swatch-dot" style="background:#8a6a32"></span>Dull / cloudy</button>
+      <button class="tfa-tb-card-swatch" type="button" data-fluid-swatch="rusty" data-verdict="stop" data-label="Rusty brown" data-note="Rusty coolant is eating the system. Do not open a hot cap, and do not ignore a hot engine."><span class="tfa-tb-card-swatch-dot" style="background:#8a3b22"></span>Rusty brown</button>
+      <button class="tfa-tb-card-swatch" type="button" data-fluid-swatch="oily" data-verdict="stop" data-label="Milky / oily" data-note="Oil in the coolant is a stop-and-check. Keep the engine off until we pressure-test it."><span class="tfa-tb-card-swatch-dot" style="background:#3d4a28"></span>Milky / oily</button>
+      {%- elsif fluid_id == "brake" -%}
+      <button class="tfa-tb-card-swatch" type="button" data-fluid-swatch="pale" data-verdict="good" data-label="Clear / pale yellow" data-note="Clear to pale yellow is the healthy look. Still check the level before a mountain drive."><span class="tfa-tb-card-swatch-dot" style="background:#f0e2a8"></span>Clear / pale yellow</button>
+      <button class="tfa-tb-card-swatch" type="button" data-fluid-swatch="amber" data-verdict="soon" data-label="Darkening amber" data-note="Darkening brake fluid has taken on moisture. Have it tested before Ute Pass or Pikes Peak."><span class="tfa-tb-card-swatch-dot" style="background:#b0893a"></span>Darkening amber</button>
+      <button class="tfa-tb-card-swatch" type="button" data-fluid-swatch="dark" data-verdict="stop" data-label="Very dark / muddy" data-note="Very dark fluid or a sudden drop is a don't-drive-it brake issue. Park it and call."><span class="tfa-tb-card-swatch-dot" style="background:#4a2a12"></span>Very dark / muddy</button>
+      {%- elsif fluid_id == "trans" -%}
+      <button class="tfa-tb-card-swatch" type="button" data-fluid-swatch="red" data-verdict="good" data-label="Bright red / pink" data-note="Bright red or pink is the usual healthy look. Some units use amber fluid instead."><span class="tfa-tb-card-swatch-dot" style="background:#c4282d"></span>Bright red / pink</button>
+      <button class="tfa-tb-card-swatch" type="button" data-fluid-swatch="brown" data-verdict="soon" data-label="Brown / burnt" data-note="Brown fluid or a burnt smell means the transmission is working too hard. Get it checked soon."><span class="tfa-tb-card-swatch-dot" style="background:#7a2a22"></span>Brown / burnt</button>
+      <button class="tfa-tb-card-swatch" type="button" data-fluid-swatch="black" data-verdict="stop" data-label="Black / metallic" data-note="Black fluid or metal glitter with slipping shifts is a don't-drive-it transmission."><span class="tfa-tb-card-swatch-dot" style="background:#2a1612"></span>Black / metallic</button>
+      {%- else -%}
+      <button class="tfa-tb-card-swatch" type="button" data-fluid-swatch="clear" data-verdict="good" data-label="Clear / amber / red" data-note="If the color matches the cap and the level is in range, the hydraulic system looks fine."><span class="tfa-tb-card-swatch-dot" style="background:#c9a24a"></span>Clear / amber / red</button>
+      <button class="tfa-tb-card-swatch" type="button" data-fluid-swatch="dark" data-verdict="soon" data-label="Dark / foamy" data-note="Dark or foamy steering fluid needs a leak check. Do not keep topping it off blindly."><span class="tfa-tb-card-swatch-dot" style="background:#6d4a22"></span>Dark / foamy</button>
+      <button class="tfa-tb-card-swatch" type="button" data-fluid-swatch="empty" data-verdict="stop" data-label="Empty / burnt" data-note="An empty tank or heavy steering is a don't-drive-it. Electric assist cars have no fluid to check."><span class="tfa-tb-card-swatch-dot" style="background:#2c1c12"></span>Empty / burnt</button>
+      {%- endif -%}
+    </div>
+  </div>
+  <div class="tfa-tb-card-result" data-fluid-result hidden aria-live="polite">
+    <p class="tfa-tb-card-kicker">Color verdict</p>
+    <p class="tfa-tb-card-badge" data-fluid-badge>Waiting for a color</p>
+    <p class="tfa-tb-card-status" data-fluid-status>—</p>
+    <p data-fluid-detail>Tap the color that matches what you see.</p>
+    <div class="tfa-tb-card-share">
+      <button type="button" data-fluid-copy>Copy Result</button>
+      <button type="button" data-fluid-share>Share</button>
+      <button class="tfa-tb-card-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
+    </div>
+    <div class="tfa-tb-card-links">
+      <a class="tfa-tb-card-full" data-fluid-full href="/fluid-check-guide.html#{{ fluid_hash }}">Open the full Fluid Check Guide →</a>
+      <a class="tfa-tb-card-toolbox" href="/toolbox.html">Explore TrueFix Toolbox →</a>
+    </div>
+  </div>
+</section>
