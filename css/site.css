@@ -1422,6 +1422,23 @@ p.about-closer,
   .path-step h3, .path-step p { margin-left: 0; max-width: none; }
   .partner-row { grid-template-columns: 1fr; }
 }
+@media (max-width: 640px) and (min-height: 780px) {
+  #tfa-home #top.hero { align-items: stretch; }
+  #tfa-home #top .hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: calc(100svh - var(--nav-h) - 48px);
+    padding-top: 8px;
+    padding-bottom: 176px;
+  }
+  html.tfa-nye-off #tfa-home #top .hero-inner {
+    min-height: calc(100svh - var(--nav-h));
+    padding-bottom: 132px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .tile { transition: none; }
