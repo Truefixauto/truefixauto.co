@@ -1,92 +1,60 @@
 /* Shared sitewide styles extracted from repeated inline blocks. */
 
-/* holiday banner */
-#tfa-holiday{contain:layout style paint;position:relative;z-index:51;isolation:isolate;width:100%;height:44px;overflow:hidden;box-sizing:border-box;
-  background:linear-gradient(90deg,#132a11 0%,#1f3f19 35%,#264d20 65%,#162f14 100%);
-  border-top:1px solid rgba(212,175,55,.85);border-bottom:1px solid rgba(232,196,90,.85);
+/* New Year's banner */
+html.tfa-nye-off #tfa-holiday{display:none!important}
+#tfa-holiday.tfa-nye{position:relative;z-index:51;isolation:isolate;width:100%;height:auto;min-height:52px;overflow:hidden;box-sizing:border-box;
+  background:linear-gradient(90deg,#122410 0%,#1b3a16 50%,#122410 100%);
+  border-bottom:1px solid rgba(232,196,90,.88);
   font-family:"Barlow","Barlow Fallback",Arial,sans-serif;color:#fff8e7;
-  -webkit-tap-highlight-color:transparent;cursor:default;user-select:none;-webkit-user-select:none}
-#tfa-holiday *{box-sizing:border-box}
-#tfa-holiday .hb-snow{position:absolute;inset:0;pointer-events:none;opacity:.55}
-#tfa-holiday .hb-snow svg{position:absolute;top:50%;transform:translateY(-50%);color:#e8c45a}
-#tfa-holiday .hb-track{position:absolute;top:0;left:0;height:100%;display:flex;align-items:center;
-  width:max-content;will-change:transform;contain:layout style paint;animation:hb-scroll 32s linear infinite;
-  transform:translate3d(0,0,0);backface-visibility:hidden;-webkit-backface-visibility:hidden}
-#tfa-holiday.is-paused .hb-track,#tfa-holiday.is-paused .hb-leg,#tfa-holiday.is-paused .hb-bob,#tfa-holiday.is-paused .hb-nose{animation-play-state:paused}
-@media (hover:hover){#tfa-holiday:hover .hb-track,#tfa-holiday:hover .hb-leg,#tfa-holiday:hover .hb-bob,#tfa-holiday:hover .hb-nose{animation-play-state:paused}}
-#tfa-holiday:focus-visible{outline:3px solid #f1d27a;outline-offset:-3px}
-#tfa-holiday .hb-set{display:flex;align-items:center;flex:none;padding-right:160px}
-#tfa-holiday .hb-scene{display:block;height:40px;width:auto;flex:none;overflow:visible}
-#tfa-holiday .hb-gap{display:block;width:44px;height:1px;flex:none}
-#tfa-holiday .hb-msg{display:inline-flex;align-items:center;white-space:nowrap;font-size:16px;font-weight:600;letter-spacing:.02em;color:#fff8e7;
-  text-shadow:0 1px 2px rgba(0,0,0,.45)}
-#tfa-holiday .hb-msg b,#tfa-holiday .hb-static b{color:#f1d27a;font-weight:700}
-#tfa-holiday .hb-deal{display:inline-flex;align-items:center;color:#f1d27a}
-#tfa-holiday .hb-meta{display:inline-flex;align-items:center}
-#tfa-holiday .hb-ends{white-space:nowrap}
-#tfa-holiday .hb-count{display:inline-flex;align-items:center;justify-content:center;flex:none;
-  min-width:9.6em;margin-left:.45em;padding:2px 8px;border:1.5px solid #e8c45a;border-radius:4px;
-  background:#0c180b;color:#f1d27a;font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:.04em;
-  line-height:1.15;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(241,210,122,.22)}
-#tfa-holiday .hb-sep{padding:0 .5em;color:#e8c45a;font-weight:700}
-#tfa-holiday.deal-over .hb-deal,#tfa-holiday.deal-over .hb-sep-deal{display:none}
-#tfa-holiday .hb-leg{transform-box:fill-box;transform-origin:50% 0%;animation:hb-leg .42s ease-in-out infinite alternate}
-#tfa-holiday .hb-leg.b{animation-delay:-.21s}
-#tfa-holiday .hb-bob{animation:hb-bob .84s ease-in-out infinite alternate}
-#tfa-holiday .hb-nose{animation:hb-glow 1.2s ease-in-out infinite alternate}
-#tfa-holiday .hb-static{display:none}
-@keyframes hb-scroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
-@keyframes hb-leg{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
-@keyframes hb-bob{from{transform:translateY(.6px)}to{transform:translateY(-.6px)}}
-@keyframes hb-glow{from{opacity:.75}to{opacity:1}}
+  -webkit-tap-highlight-color:transparent}
+#tfa-holiday.tfa-nye *{box-sizing:border-box}
+#tfa-holiday.tfa-nye[hidden]{display:none!important}
+#tfa-holiday .nye-inner{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;width:100%;max-width:1200px;margin:0 auto;padding:6px 48px 5px}
+#tfa-holiday .nye-main{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;max-width:100%}
+#tfa-holiday .nye-spark{display:inline-flex;align-items:center;justify-content:center;flex:none;color:#e8c45a;opacity:.92}
+#tfa-holiday .nye-spark svg{display:block}
+#tfa-holiday .nye-copy{margin:0;display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:8px;
+  min-width:0;font-size:14.5px;font-weight:600;letter-spacing:.01em;line-height:1.2;color:#fff8e7;text-align:center}
+#tfa-holiday .nye-copy b,#tfa-holiday .nye-code b{color:#f1d27a;font-weight:700}
+#tfa-holiday .nye-lead,#tfa-holiday .nye-offer,#tfa-holiday .nye-hours{white-space:nowrap}
+#tfa-holiday .nye-offer{color:#f1d27a}
+#tfa-holiday .nye-lead{display:inline-flex;align-items:center;gap:.4em}
+#tfa-holiday .nye-actions{display:inline-flex;align-items:center;gap:8px;flex:none}
+#tfa-holiday .nye-code{display:inline-flex;align-items:center;gap:.35em;flex:none;white-space:nowrap;
+  padding:2px 8px;border:1px solid rgba(232,196,90,.9);border-radius:4px;background:#0e1c0c;
+  color:#fff8e7;font-size:13px;font-weight:700;letter-spacing:.04em;line-height:1.2}
+#tfa-holiday .nye-code b{letter-spacing:.08em}
+#tfa-holiday .nye-fine{margin:0;color:#e8c45a;font-size:11.5px;font-weight:600;letter-spacing:.02em;line-height:1.2;text-align:center;white-space:nowrap}
+#tfa-holiday .nye-cta{display:inline-flex;align-items:center;justify-content:center;flex:none;
+  height:28px;padding:0 12px;border-radius:4px;border:1px solid #f1d27a;background:#e8c45a;color:#1a2218;
+  font-family:"Barlow Condensed","Barlow Condensed Fallback",sans-serif;font-size:14px;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap;line-height:1}
+#tfa-holiday .nye-cta:hover,#tfa-holiday .nye-cta:focus-visible{background:#f1d27a;border-color:#f1d27a;color:#122410}
+#tfa-holiday .nye-cta:focus-visible,#tfa-holiday .nye-dismiss:focus-visible{outline:2px solid #f1d27a;outline-offset:2px}
+#tfa-holiday .nye-dismiss{position:absolute;top:50%;right:10px;transform:translateY(-50%);
+  display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;margin:0;padding:0;
+  border:0;border-radius:4px;background:transparent;color:#f1d27a;font-size:22px;line-height:1;cursor:pointer}
+#tfa-holiday .nye-dismiss:hover{color:#fff8e7;background:rgba(232,196,90,.12)}
 @media (max-width:767px){
-  #tfa-holiday{height:40px}
-  #tfa-holiday .hb-track{animation-duration:26s}
-  #tfa-holiday .hb-scene{height:32px}
-  #tfa-holiday .hb-set{padding-right:90px}
-  #tfa-holiday .hb-gap{width:28px}
-  #tfa-holiday .hb-msg{font-size:14px}
-  #tfa-holiday .hb-sep{padding:0 .4em}
-  #tfa-holiday .hb-count{min-width:9.2em;margin-left:.35em;padding:1px 6px;font-size:12px}
+  #tfa-holiday.tfa-nye{min-height:0;padding:0}
+  #tfa-holiday .nye-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;
+    column-gap:6px;row-gap:4px;padding:6px 8px 6px 10px}
+  #tfa-holiday .nye-main{grid-column:1;display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%}
+  #tfa-holiday .nye-spark{display:none}
+  #tfa-holiday .nye-copy{display:flex;flex-direction:column;align-items:flex-start;
+    justify-content:center;gap:2px;width:100%;font-size:12px;line-height:1.2;text-align:left}
+  #tfa-holiday .nye-lead{display:flex;flex-direction:column;align-items:flex-start;gap:1px;white-space:normal}
+  #tfa-holiday .nye-hours,#tfa-holiday .nye-offer{display:block;white-space:nowrap}
+  #tfa-holiday .nye-actions{display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%}
+  #tfa-holiday .nye-code{font-size:12px;padding:2px 7px}
+  #tfa-holiday .nye-cta{height:28px;padding:0 8px;font-size:12px;letter-spacing:.04em}
+  #tfa-holiday .nye-fine{grid-column:1 / -1;font-size:11px;text-align:center;white-space:nowrap}
+  #tfa-holiday .nye-dismiss{position:static;transform:none;grid-column:2;grid-row:1;
+    width:28px;height:28px;font-size:20px;align-self:start;margin-top:1px}
 }
-@media (max-width:767px), (hover:none) and (pointer:coarse){
-  #tfa-holiday .hb-leg,#tfa-holiday .hb-bob,#tfa-holiday .hb-nose{animation:none}
-}
-@media (prefers-reduced-motion:reduce){
-  #tfa-holiday .hb-track,#tfa-holiday .hb-snow{display:none}
-  #tfa-holiday .hb-leg,#tfa-holiday .hb-bob,#tfa-holiday .hb-nose{animation:none}
-  #tfa-holiday .hb-static{display:flex;align-items:center;justify-content:center;gap:10px;height:100%;
-    padding:0 14px;text-align:center;font-size:15px;font-weight:600;color:#fff8e7}
-  #tfa-holiday .hb-static svg{flex:none;color:#e8c45a}
-  #tfa-holiday .hb-static b{color:#f1d27a}
-  #tfa-holiday.deal-on .hb-static .hb-copy{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15}
-  #tfa-holiday.deal-on .hb-static .hb-deal{display:inline-flex;align-items:center;justify-content:center}
-  #tfa-holiday.deal-on .hb-static .hb-count{font-size:13px;padding:1px 7px}
-}
-@media (prefers-reduced-motion:reduce) and (min-width:768px){
-  #tfa-holiday.deal-on{min-height:44px;height:auto;padding:6px 0}
-  #tfa-holiday.deal-on .hb-static{height:auto}
-  #tfa-holiday.deal-on .hb-static .hb-copy{gap:3px}
-}
-@media (prefers-reduced-motion:reduce) and (max-width:767px){
-  #tfa-holiday .hb-static{font-size:12.5px;gap:6px;padding:0 8px;line-height:1.15}
-  #tfa-holiday .hb-static svg{display:none}
-  #tfa-holiday.deal-on .hb-static .hb-greet{display:none}
-  #tfa-holiday.deal-on .hb-static .hb-deal{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;line-height:1.15}
-  #tfa-holiday.deal-on .hb-static .hb-deal .hb-sep-offer{display:none}
-  #tfa-holiday.deal-on .hb-static .hb-meta{display:flex;align-items:center;justify-content:center;white-space:nowrap}
-  #tfa-holiday.deal-on .hb-static .hb-count{font-size:11px;min-width:9em;padding:1px 6px}
-}
-
-/* holiday hours */
-#tfa-holiday-hours{position:relative;z-index:52;box-sizing:border-box;width:100%;margin:0;padding:8px 14px;background:#1a2218;color:#fff8e7;
-  border-bottom:1px solid rgba(232,196,90,.7);font-family:"Barlow","Barlow Fallback",Arial,sans-serif;
-  font-size:15px;font-weight:600;line-height:1.35;text-align:center;white-space:normal;overflow:visible;height:auto}
-#tfa-holiday-hours[hidden]{display:none!important}
-.tfa-holiday-hours-inline{margin:8px 0 0;font-weight:600}
-.tfa-holiday-hours-inline[hidden]{display:none!important}
-@media (max-width:767px){
-  #tfa-holiday-hours{font-size:12.5px;padding:8px 12px;line-height:1.35}
+@media (max-width:360px){
+  #tfa-holiday .nye-hours,#tfa-holiday .nye-offer,#tfa-holiday .nye-fine{white-space:normal}
 }
 
 /* footer */

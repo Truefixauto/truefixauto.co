@@ -7,74 +7,37 @@
     else fn();
   }
 
-  /* holiday hours timer */
+  /* New Year's banner: dismiss for the visit, hide at Jan 2, 2027 5:00 PM America/Denver */
 (function(){
-  // Hide after Saturday, Dec. 26, 2026: Dec. 27, 2026 00:00 America/Denver (MST, UTC-7) = 2026-12-27T07:00:00Z
-  var HIDE_AT=Date.UTC(2026,11,27,7,0,0);
+  // Jan 2, 2027 17:00:00 America/Denver (MST, UTC-7) = 2027-01-03T00:00:00Z
+  var HIDE_AT=Date.UTC(2027,0,3,0,0,0);
+  var KEY='tfaNyeBannerDismissed';
   function nowMs(){return (typeof window.__tfaNow==='number')?window.__tfaNow:Date.now();}
-  function hideAll(){
-    var nodes=document.querySelectorAll('#tfa-holiday-hours,.tfa-holiday-hours-inline');
-    for(var i=0;i<nodes.length;i++){
-      nodes[i].hidden=true;
-      if(nodes[i].parentNode)nodes[i].parentNode.removeChild(nodes[i]);
-    }
+  function dismissed(){try{return sessionStorage.getItem(KEY)==='1';}catch(e){return false;}}
+  function hideBar(){
+    document.documentElement.classList.add('tfa-nye-off');
+    var bar=document.getElementById('tfa-holiday');
+    if(!bar)return;
+    bar.hidden=true;
+    if(bar.parentNode)bar.parentNode.removeChild(bar);
   }
-  function apply(){if(nowMs()>=HIDE_AT)hideAll();}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);
-  else apply();
+  function apply(){
+    if(nowMs()>=HIDE_AT||dismissed())hideBar();
+  }
+  function bind(){
+    apply();
+    var bar=document.getElementById('tfa-holiday');
+    if(!bar)return;
+    var btn=bar.querySelector('.nye-dismiss');
+    if(!btn)return;
+    btn.addEventListener('click',function(){
+      try{sessionStorage.setItem(KEY,'1');}catch(e){}
+      hideBar();
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);
+  else bind();
   setInterval(apply,30000);
-})();
-
-
-  /* holiday banner timer */
-(function(){
-  var bar=document.getElementById('tfa-holiday');
-  if(!bar)return;
-  // Dec 26, 2026 00:00:00 America/Denver (MST, UTC-7) = 2026-12-26T07:00:00Z
-  var HIDE_AT=Date.UTC(2026,11,26,7,0,0);
-  // 5:00 PM Dec 23, 2026 America/Denver (MST, UTC-7) = 2026-12-24T00:00:00Z
-  var DEAL_ENDS=Date.UTC(2026,11,24,0,0,0);
-  var ES=document.documentElement.lang==='es';
-  var GREETING=ES?'¡Feliz Navidad de TrueFix Auto! Que sus fiestas estén llenas de amor, alegría y las bendiciones de Dios.':'Merry Christmas from TrueFix Auto! May your holidays be filled with love, joy, and God\'s blessings.';
-  var DEAL=ES?'Oferta de Navidad: 50% de descuento en su próximo cambio de aceite o alineación. Termina hoy a las 5 PM. ':'Christmas Deal: 50% off your next oil change or alignment. Ends today at 5 PM. ';
-  var LEFT=ES?' restante. ':' remaining. ';
-  function nowMs(){return (typeof window.__tfaNow==='number')?window.__tfaNow:Date.now();}
-  function pad(n){return (n<10?'0':'')+n;}
-  function remainText(ms){
-    if(ms<0)ms=0;
-    var totalSec=Math.floor(ms/1000);
-    var days=Math.floor(totalSec/86400);
-    var hours=Math.floor((totalSec%86400)/3600);
-    var mins=Math.floor((totalSec%3600)/60);
-    return days+'d '+pad(hours)+'h '+pad(mins)+'m';
-  }
-  function hideBar(){if(bar.parentNode)bar.parentNode.removeChild(bar);}
-  function setText(el,next){if(el&&el.textContent!==next)el.textContent=next;}
-  function applyDeal(){
-    var now=nowMs();
-    if(now>=HIDE_AT){hideBar();return;}
-    var active=now<DEAL_ENDS;
-    bar.classList.toggle('deal-on',active);
-    bar.classList.toggle('deal-over',!active);
-    var sr=bar.querySelector('.hb-sr');
-    if(active){
-      var left=remainText(DEAL_ENDS-now);
-      var counts=bar.querySelectorAll('.hb-count');
-      for(var i=0;i<counts.length;i++)setText(counts[i],left);
-      setText(sr,DEAL+left+LEFT+GREETING);
-    }else{
-      setText(sr,GREETING);
-    }
-  }
-  if(nowMs()>=HIDE_AT){hideBar();return;}
-  applyDeal();
-  setInterval(applyDeal,30000);
-  var paused=false;
-  function toggle(){paused=!paused;bar.classList.toggle('is-paused',paused);bar.setAttribute('aria-pressed',paused?'true':'false');}
-  bar.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'||e.code==='Space'){e.preventDefault();toggle();}});
-  var lastTouch=0;
-  bar.addEventListener('touchend',function(e){lastTouch=Date.now();toggle();},{passive:true});
-  bar.addEventListener('click',function(){if(Date.now()-lastTouch<700)return;toggle();});
 })();
 
 
