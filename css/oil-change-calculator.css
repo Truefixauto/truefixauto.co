@@ -1,0 +1,255 @@
+.tfa-oil-calc {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 800px;
+  margin: 18px auto 0;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #132217 0%, #0d1810 100%);
+  border: 1px solid #2a4b32;
+  box-shadow: 0 0 0 1px rgba(96, 152, 72, 0.08), 0 8px 18px rgba(8, 16, 10, 0.18);
+  color: #f4f1ea;
+  font-family: Barlow, "Barlow Fallback", sans-serif;
+  scroll-margin-top: calc(var(--tfa-progress-top, var(--nav-h, 73px)) + var(--tfa-progress-h, 46px) + 12px);
+}
+.tfa-oil-calc *,
+.tfa-oil-calc *::before,
+.tfa-oil-calc *::after { box-sizing: border-box; }
+.tfa-oil-calc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid #2a4b32;
+  background: #0d1810;
+  color: #8bc34a;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.band .tfa-oil-calc h2,
+.tfa-oil-calc h2 {
+  margin: 0 0 4px;
+  color: #fff;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  text-transform: none;
+}
+.tfa-oil-calc-lead {
+  margin: 0 0 8px;
+  color: #c5d6bc;
+  font-size: 13px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tfa-oil-calc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(230px, 0.92fr);
+  gap: 12px;
+  align-items: stretch;
+}
+.tfa-oil-calc-inputs,
+.tfa-oil-calc-result {
+  min-width: 0;
+}
+.tfa-oil-calc label {
+  display: grid;
+  gap: 3px;
+  margin: 0 0 6px;
+  color: #f4f1ea;
+  font-size: 12px;
+  font-weight: 700;
+}
+.tfa-oil-calc-miles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.tfa-oil-calc select,
+.tfa-oil-calc input {
+  width: 100%;
+  min-height: 34px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid #2a4b32;
+  background-color: #0d1810;
+  color: #f4f1ea;
+  font: inherit;
+  font-size: 13px;
+  color-scheme: dark;
+  -webkit-text-fill-color: #f4f1ea;
+}
+.tfa-oil-calc select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 28px;
+  background-image: linear-gradient(45deg, transparent 50%, #8bc34a 50%), linear-gradient(135deg, #8bc34a 50%, transparent 50%);
+  background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+.tfa-oil-calc select option {
+  background: #0d1810;
+  color: #f4f1ea;
+}
+.tfa-oil-calc-severe {
+  display: block;
+  width: 100%;
+  min-height: 32px;
+  margin: 0 0 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid #2a4b32;
+  background: #0d1810;
+  color: #f4f1ea;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.tfa-oil-calc-severe.is-on {
+  background: #1a3320;
+  border-color: #8bc34a;
+  color: #fff;
+  box-shadow: 0 0 0 1px rgba(139, 195, 74, 0.4), 0 0 12px rgba(96, 152, 72, 0.35);
+}
+.tfa-oil-calc-result {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  border-radius: 10px;
+  background: #0d1810;
+  border: 1px solid #2a4b32;
+}
+.tfa-oil-calc-readout { flex: 1 1 auto; }
+.tfa-oil-calc-kicker {
+  margin: 0 0 3px;
+  color: #8bc34a;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.tfa-oil-calc-badge {
+  display: inline-flex;
+  margin: 0 0 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #132217;
+  border: 1px solid #2a4b32;
+  color: #d7e8c8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.tfa-oil-calc-badge.is-due {
+  background: #3a2410;
+  border-color: #c9842a;
+  color: #ffd7a1;
+}
+.tfa-oil-calc-badge.is-ok {
+  background: #16301c;
+  border-color: #609848;
+  color: #8bc34a;
+}
+.tfa-oil-calc-status {
+  margin: 0 0 3px;
+  color: #8bc34a;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+}
+.tfa-oil-calc-result p { margin: 0 0 6px; color: #f4f1ea; font-size: 13px; }
+.tfa-oil-calc-meter {
+  height: 6px;
+  margin: 0 0 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #132217;
+  border: 1px solid #2a4b32;
+}
+.tfa-oil-calc-meter span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #609848, #8bc34a);
+}
+.tfa-oil-calc-note {
+  color: #d7e8c8;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.tfa-oil-calc-note[hidden] { display: none !important; }
+.tfa-oil-calc-share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0 0;
+}
+.tfa-oil-calc-share button,
+.tfa-oil-calc-book {
+  min-height: 34px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid #2a4b32;
+  background: #132217;
+  color: #f4f1ea;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.tfa-oil-calc-book {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 6px 0 0;
+  background: #609848;
+  border-color: #609848;
+  color: #0d1810;
+}
+.tfa-oil-calc-toolbox {
+  display: inline-block;
+  margin: 6px 0 0;
+  color: #8bc34a;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.tfa-oil-calc :focus-visible {
+  outline: 3px solid #8bc34a;
+  outline-offset: 2px;
+}
+
+@media (max-width: 860px) {
+  .tfa-oil-calc-grid,
+  .tfa-oil-calc-miles { grid-template-columns: 1fr; }
+  .tfa-oil-calc { margin-top: 16px; padding: 16px; }
+  .tfa-oil-calc-lead { white-space: normal; overflow: visible; text-overflow: unset; }
+  .band .tfa-oil-calc h2,
+  .tfa-oil-calc h2 { font-size: 22px; }
+  .tfa-oil-calc select,
+  .tfa-oil-calc input,
+  .tfa-oil-calc-share button,
+  .tfa-oil-calc-book { min-height: 40px; }
+  .tfa-oil-calc-severe { min-height: 40px; }
+}
