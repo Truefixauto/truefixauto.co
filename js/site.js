@@ -1012,8 +1012,10 @@ tfaReady(function () {
     else location.href = "https://booking.tekmetric.com/?shop=" + SHOP;
   }
 
-  var COUNT_MS = 1400;
-  var STAR_STAGGER_MS = 240;
+  var homeReviews = !!document.getElementById("reviews");
+  var COUNT_MS = homeReviews ? 280 : 1400;
+  var STAR_STAGGER_MS = homeReviews ? 50 : 240;
+  var REVIEW_ROOT_MARGIN = homeReviews ? "250px 0px" : "0px";
 
   function runCount(el, end, duration) {
     var raf = 0;
@@ -1099,7 +1101,7 @@ tfaReady(function () {
           if (entry.isIntersecting) go();
           else reset();
         });
-      }, { threshold: 0 });
+      }, { rootMargin: REVIEW_ROOT_MARGIN, threshold: 0 });
       observer.observe(block);
     });
   }

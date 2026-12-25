@@ -2421,6 +2421,7 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
   letter-spacing: 0;
 }
 .tfa-review-stars span { opacity: .35; transition: color .28s ease, opacity .28s ease; }
+#reviews .tfa-review-stars span { transition: color .08s ease, opacity .08s ease; }
 .tfa-review-stars span.is-on { color: var(--green-btn); opacity: 1; }
 .tfa-review-trust p { margin: 0; color: var(--muted); }
 
@@ -2655,7 +2656,7 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 #contact .visit-bay svg { display: block; width: 100%; height: auto; }
 #contact .visit-bay-door {
   transform: translate3d(0, -154px, 0);
-  animation: visit-bay-roll 9.5s cubic-bezier(.22, .61, .36, 1) infinite;
+  animation: visit-bay-roll 7.5s cubic-bezier(.22, .61, .36, 1) infinite;
   animation-play-state: paused;
 }
 #contact .visit-bay-hex {
@@ -2687,8 +2688,8 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 #contact .visit-shop > .btns { grid-area: btns; }
 #contact .visit-shop > .visit-map { grid-area: map; }
 @keyframes visit-bay-roll {
-  0%, 21.8947368421% { transform: translate3d(0, -154px, 0); }
-  57.8947368421%, 79.7894736842% { transform: translate3d(0, 0, 0); }
+  0%, 14.4% { transform: translate3d(0, -154px, 0); }
+  46.67%, 74.4% { transform: translate3d(0, 0, 0); }
   100% { transform: translate3d(0, -154px, 0); }
 }
 @media (min-width: 701px) {
