@@ -334,8 +334,15 @@
   slots.forEach(function (slot) {
     slot.addEventListener("click", function () {
       var id = slot.getAttribute("data-resource");
-      if (id === "jump") {
-        window.location.href = "jump-start-a-car.html";
+      var pages = {
+        checklist: "first-car-checklist.html",
+        flat: "changing-a-flat-tire.html",
+        oil: "checking-engine-oil.html",
+        jump: "jump-start-a-car.html",
+        psi: "checking-tire-pressure.html"
+      };
+      if (pages[id]) {
+        window.location.href = pages[id];
         return;
       }
       if (!drawer.classList.contains("is-open")) setOpen(true);

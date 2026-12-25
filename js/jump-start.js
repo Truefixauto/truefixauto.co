@@ -21,6 +21,7 @@
   var guided = root.querySelector("[data-js-guided]");
   var all = root.querySelector("[data-js-all]");
   var stage = root.querySelector("[data-js-stage]");
+  var badge = root.querySelector("[data-js-badge]");
   var count = root.querySelector("[data-js-count]");
   var fill = root.querySelector("[data-js-fill]");
   var title = root.querySelector("[data-js-title]");
@@ -36,6 +37,7 @@
 
   function render() {
     var item = STEPS[step];
+    if (badge) badge.textContent = "TRUEFIX GUIDE · STEP " + (step + 1) + " OF 8";
     if (count) count.textContent = (step + 1) + " / 8";
     if (fill) fill.style.width = Math.round(((step + 1) / 8) * 100) + "%";
     if (title) title.textContent = item.title;

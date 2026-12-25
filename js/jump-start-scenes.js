@@ -1,5 +1,5 @@
 (function () {
-  var STAGE = "#1A2025";
+  var STAGE = "#141D18";
   var RED = "#E03E3E";
   var GRAY = "#7A8694";
   var GREEN = "#2B4D38";
@@ -12,10 +12,11 @@
 
   function dots() {
     var out = "";
-    for (var y = 18; y < 350; y += 22) {
-      for (var x = 18; x < 630; x += 22) {
-        out += '<circle cx="' + x + '" cy="' + y + '" r="1.3" fill="#2A343C"/>';
-      }
+    for (var y = 16; y < 350; y += 20) {
+      out += '<path d="M12 ' + y + ' H628" stroke="#24352C" stroke-width="1"/>';
+    }
+    for (var x = 16; x < 630; x += 20) {
+      out += '<path d="M' + x + ' 12 V348" stroke="#24352C" stroke-width="1"/>';
     }
     return out;
   }
@@ -144,13 +145,13 @@
       clamp(421, 68, RED, 2) +
       clamp(507, 68, BLACK, 3) +
       cable("M133 96 C 190 220, 360 220, 421 96", RED) +
-      cable("M507 96 C 490 190, 300 250, 176 278", "#2A3136") +
-      '<rect x="78" y="268" width="128" height="42" rx="12" fill="#8A939C"/>' +
-      '<rect x="90" y="278" width="104" height="22" rx="6" fill="#D5DDE3"/>' +
-      txt(142, 294, "GROUND", "#1A2025", 13) +
-      clamp(176, 278, BLACK, 4) +
+      cable("M507 96 C 590 150, 600 230, 560 300", "#2A3136") +
+      '<rect x="430" y="292" width="120" height="36" rx="10" fill="#8A939C"/>' +
+      '<rect x="442" y="300" width="96" height="20" rx="6" fill="#D5DDE3"/>' +
+      txt(490, 315, "GROUND", "#141D18", 13) +
+      clamp(560, 286, BLACK, 4) +
       txt(248, 42, "EMPTY", MINT, 14) +
-      txt(320, 330, "CLAMP 4 · BLACK TO BARE METAL", WHITE, 18),
+      txt(250, 348, "CLAMP 4 · BLACK TO BARE METAL", WHITE, 16),
       "Black clamp on unpainted metal, dead negative post empty"
     );
   }
@@ -162,9 +163,9 @@
       clamp(421, 68, RED, 2) +
       clamp(507, 68, BLACK, 3) +
       cable("M133 96 C 190 220, 360 220, 421 96", RED) +
-      cable("M507 96 C 490 190, 300 250, 176 278", "#2A3136") +
-      '<rect x="118" y="258" width="116" height="40" rx="12" fill="#8A939C"/>' +
-      clamp(176, 278, BLACK, 4) +
+      cable("M507 96 C 590 150, 600 230, 560 300", "#2A3136") +
+      '<rect x="430" y="292" width="120" height="36" rx="10" fill="#8A939C"/>' +
+      clamp(560, 286, BLACK, 4) +
       '<circle cx="320" cy="168" r="28" fill="' + GREEN + '"/>' +
       txt(320, 174, "RUN", WHITE, 16) +
       cable("M366 150 C 330 150, 300 150, 274 150", MINT) +
