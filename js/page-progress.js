@@ -98,9 +98,9 @@
 
   function jumpTo(el) {
     if (!el) return;
-    var top = el.getBoundingClientRect().top + window.pageYOffset - ((track && track.offsetHeight) || 0) - 8;
     var nav = document.querySelector(".nav");
-    if (nav) top -= 0;
+    var offset = ((nav && nav.offsetHeight) || 0) + ((track && track.offsetHeight) || 0) + 8;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - offset;
     window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
   }
 

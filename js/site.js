@@ -896,13 +896,13 @@ tfaReady(function () {
     if (!document.querySelector('link[data-tfa-progress-css]')) {
       var css = document.createElement("link");
       css.rel = "stylesheet";
-      css.href = root + "css/page-progress.css?v=2";
+      css.href = root + "css/page-progress.css?v=3";
       css.setAttribute("data-tfa-progress-css", "1");
       document.head.appendChild(css);
     }
     if (document.querySelector('script[data-tfa-progress-js]')) return;
     var script = document.createElement("script");
-    script.src = root + "js/page-progress.js?v=2";
+    script.src = root + "js/page-progress.js?v=3";
     script.defer = true;
     script.setAttribute("data-tfa-progress-js", "1");
     document.body.appendChild(script);
@@ -1269,9 +1269,18 @@ tfaReady(function () {
     });
   }
 
+  function syncNavH() {
+    var nav = document.querySelector(".nav");
+    if (!nav) return;
+    var h = Math.round(nav.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty("--nav-h", h + "px");
+  }
+
   function start() {
     paintOpenNow();
     window.setInterval(paintOpenNow, 30000);
+    syncNavH();
+    window.addEventListener("resize", syncNavH);
     armReviewTrust();
     armSigns();
     armServiceIcons();
