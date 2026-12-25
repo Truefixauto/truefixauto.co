@@ -39,7 +39,7 @@ toolbox: true
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css?v=88">
 <link rel="stylesheet" href="css/site-shared.css?v=8">
-<link rel="stylesheet" href="css/code-lookup.css?v=2">
+<link rel="stylesheet" href="css/code-lookup.css?v=3">
 <link rel="stylesheet" href="css/toolbox-share.css?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["AutoRepair","LocalBusiness"],"@id":"https://truefixauto.co/#business","name":"TrueFix Auto","alternateName":["True Fix Auto","TrueFix Auto Colorado Springs"],"telephone":"{{ site.data.business.phone_e164 }}","image":"https://truefixauto.co/img/logo.png","logo":"https://truefixauto.co/img/logo.png","url":"https://truefixauto.co/","sameAs":["https://www.instagram.com/truefixauto_","https://www.tiktok.com/@truefixauto_","https://www.youtube.com/@TrueFix_Auto","https://www.facebook.com/Truefixauto/","https://www.yelp.com/biz/true-fix-auto-colorado-springs","https://www.linkedin.com/company/truefix-auto","https://maps.google.com/?cid=18315432901524962302"],"hasMap":"https://maps.google.com/?cid=18315432901524962302","priceRange":"$$","paymentAccepted":"Cash, Credit Card, Financing","address":{"@type":"PostalAddress","streetAddress":"{{ site.data.business.street }}","addressLocality":"Colorado Springs","addressRegion":"CO","postalCode":"80909","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":38.832315,"longitude":-104.756284},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification",{{ site.data.business.hours_spec }}}],"specialOpeningHoursSpecification":{{ site.data.business.special_hours_spec }},"areaServed":[{"@type":"City","name":"Colorado Springs"},{"@type":"City","name":"Fountain"},{"@type":"City","name":"Security-Widefield"},{"@type":"City","name":"Manitou Springs"},{"@type":"City","name":"Cimarron Hills"},{"@type":"City","name":"Falcon"},{"@type":"City","name":"Monument"},{"@type":"City","name":"Black Forest"},{"@type":"City","name":"Peyton"},{"@type":"City","name":"Woodmoor"},{"@type":"City","name":"Gleneagle"},{"@type":"City","name":"Air Force Academy"},{"@type":"City","name":"Stratmoor"},{"@type":"City","name":"Fort Carson"},{"@type":"City","name":"Peterson SFB"},{"@type":"City","name":"Cheyenne Mountain SFS"},{"@type":"City","name":"Schriever SFB"},{"@type":"City","name":"Ramah"},{"@type":"City","name":"Calhan"},{"@type":"City","name":"Palmer Lake"},{"@type":"City","name":"Crystola"},{"@type":"City","name":"Cascade-Chipita Park"},{"@type":"City","name":"Green Mountain Falls"},{"@type":"City","name":"Woodland Park"},{"@type":"City","name":"Divide"},{"@type":"City","name":"Florissant"},{"@type":"City","name":"Pueblo"},{"@type":"City","name":"Penrose"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Look Up an OBD-II Code","url":"https://truefixauto.co/code-lookup.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Type one to three OBD-II codes for a short TrueFix readout: what the code means, how urgent it is, and what a shop checks first. Free Toolbox tool from TrueFix Auto in Colorado Springs.","isPartOf":{"@type":"WebSite","name":"TrueFix Auto","url":"https://truefixauto.co/"},"publisher":{"@id":"https://truefixauto.co/#business"}}</script>
@@ -51,112 +51,112 @@ toolbox: true
 {% if site.holiday_bar %}{% include holiday-bar.html %}{% endif %}
 {% include nav.html prefix="" toggle=true current="|Toolbox|" financing="/#financing" %}
 <main id="content">
-<header class="cl-hero">
+<section class="cl-hero" aria-labelledby="cl-heading">
   <div class="cl-wrap">
-    <a class="tb-back" href="toolbox.html" aria-label="Back to TrueFix Toolbox" title="Back to TrueFix Toolbox">← Back to TrueFix Toolbox</a>
-    <p class="cl-crumbs"><a href="toolbox.html">TrueFix Toolbox</a> / Code Lookup</p>
-    <h1>Look up the code, then take the next step</h1>
-    <p class="cl-lead">Type the OBD-II code from your reader. TrueFix turns it into a short readout you can actually use.</p>
-    <p class="cl-safety">A fault code is a starting point, not a full diagnosis — if the light is flashing, the engine is overheating, or the vehicle feels unsafe, pull over.</p>
-    {% include toolbox-share-bar.html %}
-    <div class="cl-strip">
-      <article>
-        <h2>Steady light</h2>
-        <p>A fault code is stored. If the car drives normally, keep trips gentle and get it checked soon.</p>
-      </article>
-      <article class="is-flash">
-        <h2>Flashing light</h2>
-        <p>That usually means an active heavy misfire that can overheat and ruin the catalytic converter. Ease off, pull over safely, and shut the engine off.</p>
-      </article>
+    <div class="cl-topbar">
+      <a class="tb-back" href="toolbox.html" aria-label="Back to TrueFix Toolbox" title="Back to TrueFix Toolbox">← Back to TrueFix Toolbox</a>
+      {% include toolbox-share-bar.html %}
     </div>
-  </div>
-</header>
+    <h1 id="cl-heading">OBD-II Code Lookup</h1>
+    <p class="cl-lead">Type your check engine code to see what it means, how urgent it is, and what to do next.</p>
 
-<section class="cl-band cl-lookup" aria-labelledby="cl-lookup-heading">
-  <div class="cl-wrap">
-    <p class="cl-kicker">Scanner input</p>
-    <h2 id="cl-lookup-heading">Enter one code, or up to three together</h2>
-    <p class="cl-help">Type P0420, or add a second and third code such as P0171 and P0300. Four digits like 0420 become P0420. Press Enter to look them up.</p>
-    <form class="cl-scan" id="cl-form" novalidate>
-      <label class="skip" for="cl-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">OBD-II code or codes</label>
-      <div class="cl-scan-row">
-        <input id="cl-input" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="P0420 or P0171 P0300">
-        <button class="cl-go" type="submit">Look up</button>
+    <div class="cl-scan" id="cl-tool">
+      <div class="cl-tabs" role="tablist" aria-label="Code lookup modes">
+        <button class="cl-tab is-on" type="button" role="tab" id="cl-tab-code" aria-selected="true" aria-controls="cl-panel-code" data-cl-tab="code">I have a code</button>
+        <button class="cl-tab" type="button" role="tab" id="cl-tab-symptom" aria-selected="false" aria-controls="cl-panel-symptom" data-cl-tab="symptom">No code yet? Pick a symptom</button>
       </div>
-      <div class="cl-suggest">
-        <ul class="cl-suggest-list" id="cl-suggest-list" hidden></ul>
+
+      <div class="cl-panel" id="cl-panel-code" role="tabpanel" aria-labelledby="cl-tab-code">
+        <form id="cl-form" novalidate>
+          <label class="skip" for="cl-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">OBD-II code or codes</label>
+          <div class="cl-scan-row">
+            <input id="cl-input" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="e.g. P0420 or P0171 P0300">
+            <button class="cl-go" type="submit">Look Up</button>
+          </div>
+          <div class="cl-suggest">
+            <ul class="cl-suggest-list" id="cl-suggest-list" hidden></ul>
+          </div>
+          <div class="cl-starters" aria-label="Common starter codes">
+            <button class="cl-chip" type="button" data-open-code="P0420"><span class="cl-dot is-amber" aria-hidden="true"></span>P0420</button>
+            <button class="cl-chip" type="button" data-open-code="P0300"><span class="cl-dot is-red" aria-hidden="true"></span>P0300</button>
+            <button class="cl-chip" type="button" data-open-code="P0171"><span class="cl-dot is-amber" aria-hidden="true"></span>P0171</button>
+            <button class="cl-chip" type="button" data-open-code="P0442"><span class="cl-dot is-teal" aria-hidden="true"></span>P0442</button>
+            <button class="cl-chip" type="button" data-open-code="P0128"><span class="cl-dot is-amber" aria-hidden="true"></span>P0128</button>
+          </div>
+          <div class="cl-combo-row">
+            <button class="cl-combo-toggle" type="button" id="cl-combo-toggle" aria-expanded="false" aria-controls="cl-combos">+ Compare a combo</button>
+            <button class="cl-ghost" type="button" id="cl-clear">Clear</button>
+          </div>
+          <div class="cl-tools cl-combos" id="cl-combos" hidden>
+            <button class="cl-chip is-combo" type="button" data-combo="P0171,P0300">P0171 + P0300</button>
+            <button class="cl-chip is-combo" type="button" data-combo="P0171,P0174">P0171 + P0174</button>
+            <button class="cl-chip is-combo" type="button" data-combo="P0442,P0455">P0442 + P0455</button>
+          </div>
+          <p class="cl-status" id="cl-status" hidden></p>
+          <p class="cl-copy-note" id="cl-copy-note" hidden></p>
+        </form>
       </div>
-      <div class="cl-tools">
-        <button class="cl-ghost" type="button" id="cl-clear">Clear</button>
+
+      <div class="cl-panel" id="cl-panel-symptom" role="tabpanel" aria-labelledby="cl-tab-symptom" hidden>
+        <p class="cl-help">Tap what the car is doing. We'll show common codes tied to that symptom.</p>
+        <div class="cl-symptoms">
+          <button class="cl-chip is-amber" type="button" data-symptom="idle">Rough idle</button>
+          <button class="cl-chip is-amber" type="button" data-symptom="smell">Gas smell</button>
+          <button class="cl-chip is-amber" type="button" data-symptom="stall">Stalling</button>
+          <button class="cl-chip is-amber" type="button" data-symptom="mpg">Poor gas mileage</button>
+          <button class="cl-chip is-amber" type="button" data-symptom="start">Hard start</button>
+          <button class="cl-chip is-amber" type="button" data-symptom="power">Losing power</button>
+          <button class="cl-chip is-red" type="button" data-symptom="heat">Overheating</button>
+          <button class="cl-chip is-red" type="button" data-symptom="flash">Light is flashing</button>
+        </div>
+        <div class="cl-symptom-hit" id="cl-symptom-hit" hidden></div>
       </div>
-      <p class="cl-help" style="margin-top:12px;">Quick single codes</p>
-      <div class="cl-tools">
-        <button class="cl-chip" type="button" data-open-code="P0420">P0420</button>
-        <button class="cl-chip" type="button" data-open-code="P0300">P0300</button>
-        <button class="cl-chip" type="button" data-open-code="P0171">P0171</button>
-        <button class="cl-chip" type="button" data-open-code="P0442">P0442</button>
-        <button class="cl-chip" type="button" data-open-code="P0455">P0455</button>
-        <button class="cl-chip" type="button" data-open-code="P0128">P0128</button>
-        <button class="cl-chip" type="button" data-open-code="P0301">P0301</button>
-        <button class="cl-chip" type="button" data-open-code="U0100">U0100</button>
-      </div>
-      <p class="cl-help" style="margin-top:12px;">Try a combo</p>
-      <div class="cl-tools">
-        <button class="cl-chip is-combo" type="button" data-combo="P0171,P0300">P0171 + P0300</button>
-        <button class="cl-chip is-combo" type="button" data-combo="P0171,P0174">P0171 + P0174</button>
-        <button class="cl-chip is-combo" type="button" data-combo="P0442,P0455">P0442 + P0455</button>
-      </div>
-      <p class="cl-status" id="cl-status" hidden></p>
-      <p class="cl-copy-note" id="cl-copy-note" hidden></p>
-    </form>
+    </div>
+
+    <div class="cl-strip" aria-label="Check engine light status">
+      <button class="cl-status-pill is-steady" type="button" data-status-tip="steady" aria-expanded="false">
+        <span class="cl-dot is-amber" aria-hidden="true"></span>
+        <span class="cl-status-copy"><strong>Steady light</strong> Stored fault. Gentle trips, get it checked soon.</span>
+      </button>
+      <button class="cl-status-pill is-flash" type="button" data-status-tip="flash" aria-expanded="false">
+        <span class="cl-dot is-red is-pulse" aria-hidden="true"></span>
+        <span class="cl-status-copy"><strong>Flashing light</strong> Pull over safely. Heavy misfire can ruin the converter.</span>
+      </button>
+    </div>
+    <p class="cl-status-more" id="cl-status-more" hidden></p>
+
     <div class="cl-result" id="cl-result" hidden></div>
-  </div>
-</section>
-
-<section class="cl-band cl-symptom" aria-labelledby="cl-symptom-heading">
-  <div class="cl-wrap">
-    <p class="cl-kicker">No code yet</p>
-    <h2 id="cl-symptom-heading">Don't have your code yet? Start with a symptom</h2>
-    <p class="cl-help">Tap what the car is doing. We'll highlight common codes tied to that symptom.</p>
-    <div class="cl-tools">
-      <button class="cl-chip" type="button" data-symptom="idle">Rough idle</button>
-      <button class="cl-chip" type="button" data-symptom="smell">Gas smell</button>
-      <button class="cl-chip" type="button" data-symptom="stall">Stalling</button>
-      <button class="cl-chip" type="button" data-symptom="mpg">Poor gas mileage</button>
-      <button class="cl-chip" type="button" data-symptom="start">Hard start</button>
-      <button class="cl-chip" type="button" data-symptom="power">Losing power</button>
-      <button class="cl-chip" type="button" data-symptom="heat">Overheating</button>
-      <button class="cl-chip" type="button" data-symptom="flash">Light is flashing</button>
-    </div>
-    <div class="cl-symptom-hit" id="cl-symptom-hit" hidden></div>
   </div>
 </section>
 
 <section class="cl-band cl-browse" aria-labelledby="cl-browse-heading">
   <div class="cl-wrap">
     <p class="cl-kicker">Common codes</p>
-    <h2 id="cl-browse-heading">Browse by urgency or system</h2>
-    <p class="cl-help">Filter the TrueFix short list, then tap a card to open the full readout.</p>
-    <p class="cl-help">Urgency</p>
-    <div class="cl-tools">
-      <button class="cl-filter is-on" type="button" data-urgency-filter="all">All</button>
-      <button class="cl-filter" type="button" data-urgency-filter="stop">Stop / Urgent</button>
-      <button class="cl-filter" type="button" data-urgency-filter="soon">Check Soon</button>
-      <button class="cl-filter" type="button" data-urgency-filter="low">Low</button>
+    <h2 id="cl-browse-heading">Browse everyday Check Engine codes</h2>
+    <p class="cl-help">Everyday codes come first. Filter by urgency or system, then tap a card for the full readout.</p>
+    <div class="cl-browse-bar">
+      <div class="cl-urgency-filters" role="group" aria-label="Filter by urgency">
+        <button class="cl-filter is-on" type="button" data-urgency-filter="all">All</button>
+        <button class="cl-filter is-stop" type="button" data-urgency-filter="stop"><span class="cl-dot is-red" aria-hidden="true"></span>Red · Urgent</button>
+        <button class="cl-filter is-soon" type="button" data-urgency-filter="soon"><span class="cl-dot is-amber" aria-hidden="true"></span>Amber · Check Soon</button>
+        <button class="cl-filter is-low" type="button" data-urgency-filter="low"><span class="cl-dot is-green" aria-hidden="true"></span>Green · Low</button>
+      </div>
+      <label class="cl-system-label" for="cl-system">System
+        <select id="cl-system" data-system-filter>
+          <option value="all">All systems</option>
+          <option value="emissions">Emissions</option>
+          <option value="misfire">Misfires</option>
+          <option value="fuel">Fuel &amp; Air</option>
+          <option value="evap">EVAP / Gas Cap</option>
+          <option value="cooling">Cooling</option>
+          <option value="o2">O2 Sensors</option>
+          <option value="trans">Transmission</option>
+          <option value="abs">ABS &amp; Network</option>
+        </select>
+      </label>
     </div>
-    <p class="cl-help" style="margin-top:12px;">System</p>
-    <div class="cl-tools">
-      <button class="cl-filter is-on" type="button" data-system-filter="all">All Systems</button>
-      <button class="cl-filter" type="button" data-system-filter="emissions">Emissions</button>
-      <button class="cl-filter" type="button" data-system-filter="misfire">Misfires</button>
-      <button class="cl-filter" type="button" data-system-filter="fuel">Fuel &amp; Air</button>
-      <button class="cl-filter" type="button" data-system-filter="evap">EVAP / Gas Cap</button>
-      <button class="cl-filter" type="button" data-system-filter="cooling">Cooling</button>
-      <button class="cl-filter" type="button" data-system-filter="o2">O2 Sensors</button>
-      <button class="cl-filter" type="button" data-system-filter="trans">Transmission</button>
-      <button class="cl-filter" type="button" data-system-filter="abs">ABS &amp; Network</button>
-    </div>
-    <div class="cl-grid" id="cl-grid" style="margin-top:14px;"></div>
+    <div class="cl-grid" id="cl-grid"></div>
+    <button class="cl-more" type="button" id="cl-more" hidden>Show more codes</button>
   </div>
 </section>
 
@@ -228,7 +228,7 @@ toolbox: true
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
 <script src="js/toolbox-share.js?v=5" defer></script>
 <script src="js/code-lookup-data.js?v=2" defer></script>
-<script src="js/code-lookup.js?v=5" defer></script>
+<script src="js/code-lookup.js?v=6" defer></script>
 <script src="js/site.js?v=33" defer></script>
 </body>
 </html>
