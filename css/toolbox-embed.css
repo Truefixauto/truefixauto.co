@@ -321,6 +321,98 @@
   outline-offset: 3px;
 }
 
+.tfa-wl-pill,
+.tfa-wl-pill *,
+.tfa-wl-pill *::before,
+.tfa-wl-pill *::after { box-sizing: border-box; }
+.band a.tfa-wl-pill,
+a.tfa-wl-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 800px;
+  margin: 16px auto 0;
+  padding: 8px 10px 8px 12px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #141b16 0%, #101512 100%);
+  border: 1px solid #2e7d32;
+  border-top: 3px solid #4ade80;
+  box-shadow:
+    0 0 0 1px rgba(74, 222, 128, 0.18),
+    0 0 18px rgba(74, 222, 128, 0.12),
+    0 10px 22px rgba(16, 21, 18, 0.22);
+  color: #fff;
+  text-decoration: none;
+  font-family: Barlow, "Barlow Fallback", sans-serif;
+  scroll-margin-top: calc(var(--tfa-progress-top, var(--nav-h, 73px)) + var(--tfa-progress-h, 46px) + 12px);
+}
+.tfa-wl-pill + .tfa-tb-card { margin-top: 10px; }
+.tfa-wl-pill-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  background: #0d1410;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.tfa-wl-pill-icon svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+.tfa-wl-pill-red .tfa-wl-pill-icon {
+  box-shadow: 0 0 12px 2px rgba(255, 59, 48, 0.45), inset 0 0 10px rgba(255, 59, 48, 0.18);
+}
+.tfa-wl-pill-amber .tfa-wl-pill-icon {
+  box-shadow: 0 0 12px 2px rgba(255, 176, 32, 0.45), inset 0 0 10px rgba(255, 176, 32, 0.18);
+}
+.tfa-wl-pill-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.tfa-wl-pill-kicker {
+  color: #d7e8d4;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.tfa-wl-pill-name {
+  color: #fff;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.tfa-wl-pill-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #4ade80;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tfa-wl-pill:hover .tfa-wl-pill-cta {
+  background: rgba(74, 222, 128, 0.12);
+}
+.tfa-wl-pill:focus-visible {
+  outline: 3px solid #4ade80;
+  outline-offset: 3px;
+}
+
 @media (max-width: 860px) {
   .tfa-tb-card { margin-top: 14px; padding: 12px 10px 10px; }
   .tfa-tb-card-pills { width: 100%; }
@@ -334,6 +426,15 @@
   .tfa-tb-card-share button,
   .tfa-tb-card-book { min-height: 44px; }
   .tfa-tb-card-vin input[type="text"] { width: 100%; flex: 1 1 180px; }
+  .tfa-wl-pill {
+    flex-wrap: wrap;
+    margin-top: 14px;
+    padding: 10px;
+  }
+  .tfa-wl-pill-cta {
+    width: 100%;
+    min-height: 44px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .tfa-tb-card-pill,

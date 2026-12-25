@@ -1,5 +1,31 @@
 /* TrueFix Auto Code Lookup curated OBD-II notes. Original shop wording. No prices. */
 window.TFA_CODE_DATA = {
+  "P0011": {
+    "title": "Camshaft timing is over-advanced on Bank 1",
+    "urgency": "soon",
+    "system": "misfire",
+    "means": "The Bank 1 intake cam is further ahead than the computer commanded.",
+    "causes": [
+      "Low or dirty oil slowing the cam phaser",
+      "A sticking oil-control valve",
+      "A worn timing chain or phaser",
+      "A cam sensor or wiring fault"
+    ],
+    "notice": [
+      "Rough idle",
+      "Hard start",
+      "Loss of power",
+      "Check engine light"
+    ],
+    "reality": "A cam-timing code is often oil, a phaser, or a valve. Confirm oil condition and timing before a sensor-only repair.",
+    "href": "engine-repair-colorado-springs.html",
+    "label": "Engine repair",
+    "keys": [
+      "cam",
+      "timing",
+      "vvt"
+    ]
+  },
   "P0100": {
     "title": "Air-flow meter circuit fault",
     "urgency": "soon",
@@ -923,6 +949,31 @@ window.TFA_CODE_DATA = {
     "keys": [
       "rich",
       "bank 2"
+    ]
+  },
+  "P0087": {
+    "title": "Fuel-rail pressure is too low",
+    "urgency": "soon",
+    "system": "fuel",
+    "means": "Fuel pressure at the rail is lower than the computer commanded.",
+    "causes": [
+      "A weak fuel pump",
+      "A clogged filter on cars that have one",
+      "A failing pressure regulator",
+      "A restricted fuel line"
+    ],
+    "notice": [
+      "Hesitation under load",
+      "Hard start",
+      "Stalling",
+      "Loss of power on a climb"
+    ],
+    "reality": "Low rail pressure is a delivery test. Measure actual pressure before a pump or injector is named.",
+    "href": "fuel-pump-repair-colorado-springs.html",
+    "label": "Fuel pump replacement",
+    "keys": [
+      "fuel pressure",
+      "lean"
     ]
   },
   "P0190": {
@@ -2125,6 +2176,32 @@ window.TFA_CODE_DATA = {
       "shudder"
     ]
   },
+  "P0741": {
+    "title": "Torque converter clutch is stuck off or slipping",
+    "urgency": "soon",
+    "system": "trans",
+    "means": "The torque-converter clutch is not locking up when the computer expects it to.",
+    "causes": [
+      "A worn converter clutch",
+      "A weak converter-clutch solenoid",
+      "Dirty or low fluid",
+      "A valve-body leak"
+    ],
+    "notice": [
+      "Shudder at cruise",
+      "Higher cruise RPM",
+      "Worse highway mileage",
+      "Transmission temperature that climbs"
+    ],
+    "reality": "A stuck-off converter clutch is often fluid, a solenoid, or the clutch itself. Check fluid condition first.",
+    "href": "transmission-repair-colorado-springs.html",
+    "label": "Transmission repair",
+    "keys": [
+      "converter",
+      "lockup",
+      "shudder"
+    ]
+  },
   "P0750": {
     "title": "Shift solenoid A fault",
     "urgency": "soon",
@@ -2549,4 +2626,4 @@ window.TFA_CODE_DATA = {
     ]
   }
 };
-window.TFA_CODE_COUNT = 112;
+window.TFA_CODE_COUNT = 115;
