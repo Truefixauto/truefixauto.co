@@ -14,16 +14,63 @@
     var lower = clean.toLowerCase();
     if (/sign/.test(lower)) return "Signs";
     if (/includ/.test(lower)) return "Included";
-    if (/why/.test(lower)) return "Why TrueFix";
+    if (/why choose truefix|why truefix/.test(lower)) return "Why TrueFix";
     if (/warrant/.test(lower)) return "Warranty";
     if (/before you|faq|question/.test(lower)) return "FAQ";
     if (/other work|related/.test(lower)) return "Related";
     if (/happy|review/.test(lower)) return "Reviews";
-    if (/check/.test(lower)) return "Checks";
+    if (/\bcheck/.test(lower) && !/checker|checklist/.test(lower)) return "Checks";
     if (/overview|intro/.test(lower)) return "Overview";
     if (index === 0) return "Overview";
     var words = clean.split(" ").filter(Boolean);
     return words.slice(0, 2).join(" ");
+  }
+
+  function headingWords(text) {
+    return String(text || "").replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
+  }
+
+  function uniqueLabel(label, headingText, used) {
+    if (!used[label]) return label;
+    var words = headingWords(headingText);
+    var n;
+    for (n = 3; n <= words.length; n++) {
+      var candidate = words.slice(0, n).join(" ");
+      if (candidate && !used[candidate]) return candidate;
+    }
+    var clean = words.join(" ");
+    if (clean && !used[clean]) return clean;
+    return label;
+  }
+
+  function isWidgetSection(section) {
+    if (!section) return false;
+    if (section.classList && (section.classList.contains("tfa-tb-card") || section.classList.contains("tfa-oil-calc"))) return true;
+    return section.hasAttribute("data-obd-card")
+      || section.hasAttribute("data-fluid-card")
+      || section.hasAttribute("data-volt-card")
+      || section.hasAttribute("data-psi-card")
+      || section.hasAttribute("data-vin-card")
+      || section.hasAttribute("data-oil-calc");
+  }
+
+  function isNestedSection(section, main) {
+    var node = section.parentElement;
+    while (node && node !== main) {
+      if (node.tagName === "SECTION") return true;
+      node = node.parentElement;
+    }
+    return false;
+  }
+
+  function ownHeading(section) {
+    var headings = section.querySelectorAll("h2");
+    for (var i = 0; i < headings.length; i++) {
+      var heading = headings[i];
+      var owner = heading.closest ? heading.closest("section") : null;
+      if (!owner || owner === section) return heading;
+    }
+    return null;
   }
 
   function isServicePage() {
@@ -46,15 +93,15 @@
     }
     var labelCounts = {};
     main.querySelectorAll("section").forEach(function (section, index) {
-      var heading = section.querySelector("h2");
+      if (isWidgetSection(section) || isNestedSection(section, main)) return;
+      var heading = ownHeading(section);
       if (!heading) return;
       if (!section.id) section.id = "tfa-sec-" + (index + 1);
-      var label = shortLabel(textOf(heading), out.length - 1);
+      var headingText = textOf(heading);
+      var label = shortLabel(headingText, out.length - 1);
       if (section.id === "brake-faq-more") label = "More brake Qs";
-      else if (labelCounts[label]) {
-        if (section.id.indexOf("faq") !== -1) label = "More Qs";
-        else label = label + " " + (labelCounts[label] + 1);
-      }
+      else if (labelCounts[label] && section.id.indexOf("faq") !== -1) label = "More Qs";
+      label = uniqueLabel(label, headingText, labelCounts);
       labelCounts[label] = (labelCounts[label] || 0) + 1;
       out.push({ el: section, label: label });
     });
