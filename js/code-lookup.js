@@ -5,6 +5,12 @@
   var CODE_RE = /^[PBCU][0-3][0-9A-F]{3}$/;
   var URGENCY_RANK = { low: 1, soon: 2, stop: 3 };
   var URGENCY_LABEL = { low: "Low", soon: "Check Soon", stop: "Stop / Urgent" };
+  var URGENCY_BANNER = { low: "Green · Low Urgency", soon: "Amber · Check Soon", stop: "Red · Stop / Urgent" };
+  var DRIVE_COPY = {
+    stop: "Safe to drive? No. Pull over when it is safe and get it checked now.",
+    soon: "Safe to drive? Usually yes for a short, gentle trip if the car runs normally. Get it checked soon.",
+    low: "Safe to drive? Usually yes. Still get it checked so a small leak or sensor fault does not linger."
+  };
   var SYSTEM_LABEL = {
     emissions: "Emissions",
     misfire: "Misfires",
@@ -21,11 +27,18 @@
     C: "Chassis — ABS, steering, and related chassis controls",
     U: "Network — modules that talk to each other"
   };
+  var LETTER_SHORT = { P: "Powertrain", B: "Body", C: "Chassis", U: "Network" };
   var SAE_DIGIT = {
     "0": "Generic SAE code used across many makes",
     "1": "Manufacturer-specific code",
     "2": "Generic SAE code used across many makes",
     "3": "Manufacturer-specific code"
+  };
+  var DIGIT_SHORT = {
+    "0": "Generic SAE",
+    "1": "Maker code",
+    "2": "Generic SAE",
+    "3": "Maker code"
   };
   var SAE_SUB = {
     P: {
@@ -47,6 +60,26 @@
     C: { "0": "Chassis / ABS", "1": "Chassis", "2": "Chassis", "3": "Chassis" },
     U: { "0": "Network communication", "1": "Network communication", "2": "Network communication", "3": "Network communication" }
   };
+  var SUB_SHORT = {
+    P: {
+      "0": "Fuel & Air",
+      "1": "Fuel & Air",
+      "2": "Fuel & Air",
+      "3": "Ignition / Misfire",
+      "4": "Emissions",
+      "5": "Speed / Idle",
+      "6": "Computer",
+      "7": "Transmission",
+      "8": "Transmission",
+      "9": "Transmission",
+      A: "Hybrid",
+      B: "Powertrain",
+      C: "Powertrain"
+    },
+    B: { "0": "Body", "1": "Body", "2": "Body", "3": "Body" },
+    C: { "0": "Chassis / ABS", "1": "Chassis", "2": "Chassis", "3": "Chassis" },
+    U: { "0": "Network", "1": "Network", "2": "Network", "3": "Network" }
+  };
 
   var SYMPTOMS = {
     idle: { label: "Rough idle", codes: ["P0300", "P0171", "P0505", "P0507"] },
@@ -59,11 +92,24 @@
     flash: { label: "Light is flashing", codes: ["P0300", "P0301", "P0351"] }
   };
 
+  var COMMON_FIRST = [
+    "P0420", "P0300", "P0171", "P0442", "P0455", "P0128", "P0301", "P0174", "P0401",
+    "P0430", "P0440", "P0172", "P0133", "P0507", "P0335", "P0340", "P0456", "P0700",
+    "P0302", "P0303", "P0304", "U0100", "P0562", "P0402", "P0441"
+  ];
+  var PAGE_SIZE = 12;
+  var STATUS_TIPS = {
+    steady: "A steady check engine light means a fault is stored. If the car drives normally, keep trips gentle and get it checked soon. A code is a starting point, not a full diagnosis.",
+    flash: "A flashing light usually means an active heavy misfire that can overheat and ruin the catalytic converter. Ease off, pull over safely, and shut the engine off."
+  };
+
   var state = {
     codes: [],
     urgency: "all",
     system: "all",
-    symptom: ""
+    symptom: "",
+    shown: PAGE_SIZE,
+    tab: "code"
   };
 
   function $(id) { return document.getElementById(id); }
@@ -123,7 +169,7 @@
       code: code,
       known: false,
       title: "Valid " + letter + "-code, not in the TrueFix short list",
-      urgency: letter === "C" ? "soon" : "soon",
+      urgency: "soon",
       system: sys,
       systemLabel: SYSTEM_LABEL[sys],
       means: SAE_LETTER[letter] + ". " + SAE_DIGIT[gen] + ". Subsystem: " + ((SAE_SUB[letter] && SAE_SUB[letter][sub]) || "See the third character") + ".",
@@ -274,7 +320,51 @@
     });
   }
 
-  function actionRow(item, codes) {
+  function anatomyHtml(item) {
+    var code = item.code;
+    var letter = code.charAt(0);
+    var digit = code.charAt(1);
+    var sub = code.charAt(2);
+    var fault = code.slice(3);
+    var subLabel = (SUB_SHORT[letter] && SUB_SHORT[letter][sub]) || "Subsystem";
+    return (
+      '<div class="cl-anatomy" aria-label="Code breakdown for ' + escapeHtml(code) + '">' +
+        '<div class="cl-ana is-letter"><span class="cl-ana-k">' + escapeHtml(letter) + '</span><span class="cl-ana-l">' + escapeHtml(LETTER_SHORT[letter] || "System") + "</span></div>" +
+        '<div class="cl-ana is-digit"><span class="cl-ana-k">' + escapeHtml(digit) + '</span><span class="cl-ana-l">' + escapeHtml(DIGIT_SHORT[digit] || "Code type") + "</span></div>" +
+        '<div class="cl-ana is-sub"><span class="cl-ana-k">' + escapeHtml(sub) + '</span><span class="cl-ana-l">' + escapeHtml(subLabel) + "</span></div>" +
+        '<div class="cl-ana is-fault is-' + item.urgency + '"><span class="cl-ana-k">' + escapeHtml(fault) + '</span><span class="cl-ana-l">Specific fault</span></div>' +
+      "</div>" +
+      '<div class="cl-urgency-banner is-' + item.urgency + '">' + URGENCY_BANNER[item.urgency] + "</div>"
+    );
+  }
+
+  function lightLink(item) {
+    var href = "";
+    var label = "";
+    if (item.code === "P0217" || (item.system === "cooling" && /overheat|too hot/i.test(item.title))) {
+      href = "warning-lights.html?light=temp";
+      label = "See the engine temperature light";
+    } else if (item.code === "P0562" || item.code === "P0563" || item.code === "P0620" || item.code === "P0622") {
+      href = "warning-lights.html?light=battery";
+      label = "See the battery or charging light";
+    } else if (item.code.charAt(0) === "B") {
+      href = "warning-lights.html?light=airbag";
+      label = "See the airbag light";
+    } else if (item.code.charAt(0) === "C") {
+      href = "warning-lights.html?light=abs";
+      label = "See the ABS light";
+    } else if (isMisfire(item.code) && item.urgency === "stop") {
+      href = "warning-lights.html?light=check-engine-flashing";
+      label = "See the flashing check engine light";
+    } else if (item.code.charAt(0) === "P" || item.code.charAt(0) === "U") {
+      href = "warning-lights.html?light=check-engine";
+      label = "See the check engine light";
+    }
+    if (!href) return "";
+    return '<a class="cl-light-link" href="' + href + '">' + label + " →</a>";
+  }
+
+  function actionRow(item) {
     return (
       '<div class="cl-actions">' +
         '<a class="cl-service" href="' + escapeHtml(item.href) + '">' + escapeHtml(item.label) + "</a>" +
@@ -306,6 +396,7 @@
     }
     return (
       '<article class="cl-card" id="cl-card">' +
+        anatomyHtml(item) +
         '<div class="cl-card-top">' +
           '<span class="cl-badge">' + item.code + "</span>" +
           '<span class="cl-pill" data-urgency="' + item.urgency + '">' + URGENCY_LABEL[item.urgency] + "</span>" +
@@ -316,10 +407,25 @@
         "<h4>Likely causes</h4><ul>" + causes + "</ul>" +
         "<h4>What you might notice</h4><ul>" + notice + "</ul>" +
         sae +
+        '<div class="cl-drive is-' + item.urgency + '">' + DRIVE_COPY[item.urgency] + "</div>" +
         '<p class="cl-reality">' + escapeHtml(item.reality) + "</p>" +
-        actionRow(item, [item.code]) +
+        lightLink(item) +
+        actionRow(item) +
       "</article>"
     );
+  }
+
+  function setTab(name) {
+    state.tab = name;
+    document.querySelectorAll("[data-cl-tab]").forEach(function (btn) {
+      var on = btn.getAttribute("data-cl-tab") === name;
+      btn.classList.toggle("is-on", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    var codePanel = $("cl-panel-code");
+    var symptomPanel = $("cl-panel-symptom");
+    if (codePanel) codePanel.hidden = name !== "code";
+    if (symptomPanel) symptomPanel.hidden = name !== "symptom";
   }
 
   function renderResults(codes) {
@@ -350,6 +456,7 @@
       var checks = combo.checks.map(function (c) { return "<li>" + escapeHtml(c) + "</li>"; }).join("");
       html +=
         '<article class="cl-combo" id="cl-combo">' +
+          '<div class="cl-urgency-banner is-' + combo.urgency + '">' + URGENCY_BANNER[combo.urgency] + "</div>" +
           '<div class="cl-card-top">' +
             '<span class="cl-pill" data-urgency="' + combo.urgency + '">' + URGENCY_LABEL[combo.urgency] + "</span>" +
             '<span class="cl-sys">Combined readout</span>' +
@@ -357,16 +464,26 @@
           "<h3>" + escapeHtml(combo.title) + "</h3>" +
           "<p>" + escapeHtml(combo.why) + "</p>" +
           "<h4>What a tech checks first</h4><ul>" + checks + "</ul>" +
-          actionRow(items[0], codes) +
+          '<div class="cl-drive is-' + combo.urgency + '">' + DRIVE_COPY[combo.urgency] + "</div>" +
+          lightLink(items[0]) +
+          actionRow(items[0]) +
         "</article>" +
-        '<div class="cl-compact">' + items.map(function (it) { return cardHtml(it, true); }).join("") + "</div>";
+        items.map(function (it) {
+          return '<article class="cl-card">' + anatomyHtml(it) +
+            '<div class="cl-card-top"><span class="cl-badge">' + it.code + "</span>" +
+            '<span class="cl-pill" data-urgency="' + it.urgency + '">' + URGENCY_LABEL[it.urgency] + "</span>" +
+            '<span class="cl-sys">' + escapeHtml(it.systemLabel) + "</span></div>" +
+            "<h3>" + escapeHtml(it.title) + "</h3>" +
+            "<p>" + escapeHtml(it.means) + "</p>" +
+            '<button class="cl-chip" type="button" data-open-code="' + it.code + '">Open ' + it.code + "</button></article>";
+        }).join("");
     } else {
       html += cardHtml(items[0], false);
     }
     box.hidden = false;
     box.innerHTML = html;
     setQuery(codes);
-    box.scrollIntoView({ behavior: "smooth", block: "start" });
+    box.scrollIntoView({ block: "start" });
   }
 
   function currentInputCodes() {
@@ -374,6 +491,7 @@
   }
 
   function runLookup(codes) {
+    setTab("code");
     state.codes = codes;
     $("cl-input").value = codes.join(" ");
     renderResults(codes);
@@ -405,20 +523,47 @@
     }).join("");
   }
 
+  function libraryCodes() {
+    var commonRank = {};
+    COMMON_FIRST.forEach(function (code, i) { commonRank[code] = i; });
+    return Object.keys(DATA).sort(function (a, b) {
+      var aCommon = Object.prototype.hasOwnProperty.call(commonRank, a);
+      var bCommon = Object.prototype.hasOwnProperty.call(commonRank, b);
+      if (aCommon && bCommon) return commonRank[a] - commonRank[b];
+      if (aCommon) return -1;
+      if (bCommon) return 1;
+      return a < b ? -1 : a > b ? 1 : 0;
+    }).filter(function (code) {
+      var rec = DATA[code];
+      if (state.urgency !== "all" && rec.urgency !== state.urgency) return false;
+      if (state.system !== "all" && rec.system !== state.system) return false;
+      return true;
+    });
+  }
+
   function renderLibrary() {
     var grid = $("cl-grid");
+    var more = $("cl-more");
+    var codes = libraryCodes();
+    var visible = codes.slice(0, state.shown);
     var html = "";
-    Object.keys(DATA).sort().forEach(function (code) {
+    visible.forEach(function (code) {
       var rec = DATA[code];
-      if (state.urgency !== "all" && rec.urgency !== state.urgency) return;
-      if (state.system !== "all" && rec.system !== state.system) return;
       html +=
-        '<button class="cl-lib" type="button" data-open-code="' + code + '">' +
+        '<button class="cl-lib is-' + rec.urgency + '" type="button" data-open-code="' + code + '">' +
           "<strong>" + code + "</strong>" +
-          "<span>" + escapeHtml(rec.title) + "</span>" +
+          '<span class="cl-lib-title">' + escapeHtml(rec.title) + "</span>" +
+          '<span class="cl-lib-meta">' +
+            '<span class="cl-pill" data-urgency="' + rec.urgency + '">' + URGENCY_LABEL[rec.urgency] + "</span>" +
+            '<span class="cl-sys">' + escapeHtml(SYSTEM_LABEL[rec.system] || rec.system) + "</span>" +
+          "</span>" +
         "</button>";
     });
     grid.innerHTML = html || "<p class=\"cl-help\">No codes match those filters.</p>";
+    if (more) {
+      more.hidden = codes.length <= state.shown;
+      more.textContent = "Show more codes (" + Math.max(0, codes.length - state.shown) + " left)";
+    }
   }
 
   function showSymptom(id) {
@@ -463,7 +608,7 @@
   }
 
   function tidyCodeInput(value) {
-    return String(value || "").toUpperCase().replace(/\s+/g, "");
+    return String(value || "").toUpperCase().replace(/[^A-Z0-9\s,;+/]/g, "").replace(/\s+/g, " ");
   }
 
   function bind() {
@@ -494,15 +639,55 @@
       hideSuggest();
       setQuery([]);
     });
+    var comboToggle = $("cl-combo-toggle");
+    if (comboToggle) {
+      comboToggle.addEventListener("click", function () {
+        var box = $("cl-combos");
+        var open = box.hidden;
+        box.hidden = !open;
+        comboToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+    var more = $("cl-more");
+    if (more) {
+      more.addEventListener("click", function () {
+        state.shown += PAGE_SIZE;
+        renderLibrary();
+      });
+    }
+    var system = $("cl-system");
+    if (system) {
+      system.addEventListener("change", function () {
+        state.system = system.value || "all";
+        state.shown = PAGE_SIZE;
+        renderLibrary();
+      });
+    }
     document.addEventListener("click", function (e) {
       if (gen !== window.__tfaCodeLookupGen) return;
       if (!document.getElementById("cl-form")) return;
-      var t = e.target.closest("[data-open-code], [data-pick], [data-combo], [data-copy-link], [data-symptom], [data-urgency-filter], [data-system-filter]");
+      var t = e.target.closest("[data-open-code], [data-pick], [data-combo], [data-copy-link], [data-symptom], [data-urgency-filter], [data-cl-tab], [data-status-tip]");
       if (!t) {
         if (!e.target.closest(".cl-suggest")) hideSuggest();
         return;
       }
       if (t.hasAttribute("data-copy-link")) { copyLink(); return; }
+      if (t.hasAttribute("data-cl-tab")) {
+        setTab(t.getAttribute("data-cl-tab"));
+        return;
+      }
+      if (t.hasAttribute("data-status-tip")) {
+        var moreBox = $("cl-status-more");
+        var key = t.getAttribute("data-status-tip");
+        var open = t.getAttribute("aria-expanded") !== "true";
+        document.querySelectorAll("[data-status-tip]").forEach(function (btn) {
+          btn.setAttribute("aria-expanded", "false");
+        });
+        t.setAttribute("aria-expanded", open ? "true" : "false");
+        moreBox.hidden = !open;
+        moreBox.textContent = open ? STATUS_TIPS[key] : "";
+        return;
+      }
       if (t.hasAttribute("data-open-code") || t.hasAttribute("data-pick")) {
         runLookup([t.getAttribute("data-open-code") || t.getAttribute("data-pick")]);
         return;
@@ -517,15 +702,8 @@
       }
       if (t.hasAttribute("data-urgency-filter")) {
         state.urgency = t.getAttribute("data-urgency-filter");
+        state.shown = PAGE_SIZE;
         document.querySelectorAll("[data-urgency-filter]").forEach(function (btn) {
-          btn.classList.toggle("is-on", btn === t);
-        });
-        renderLibrary();
-        return;
-      }
-      if (t.hasAttribute("data-system-filter")) {
-        state.system = t.getAttribute("data-system-filter");
-        document.querySelectorAll("[data-system-filter]").forEach(function (btn) {
           btn.classList.toggle("is-on", btn === t);
         });
         renderLibrary();
