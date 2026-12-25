@@ -552,6 +552,7 @@ a.why-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(17,1
 .tile:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(17,17,17,.08); }
 .tile svg { width: 28px; height: 28px; stroke: var(--green-btn); fill: none; stroke-width: 1.7; margin-bottom: 14px; }
 .tile h3 { font-size: 26px; margin: 0 0 8px; }
+.tile:has(.chip strong.quarts) { grid-column: 1 / -1; }
 .chip {
   align-self: flex-start;
   margin-top: 12px;
@@ -1977,9 +1978,6 @@ li a,
   .path-badge,
   .g-badge {
     font-size: 14px;
-  }
-  .tile:has(.chip strong.quarts) {
-    grid-column: 1 / -1;
   }
   .tile .chip {
     align-self: stretch;
