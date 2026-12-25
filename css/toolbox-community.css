@@ -345,11 +345,14 @@
 }
 @media (max-width: 767px) {
   #tfa-toolbox .tb-tools {
-    padding-bottom: 12px;
+    padding-bottom: 0;
     margin-bottom: 8px;
   }
   #tfa-toolbox .tb-band {
     padding-bottom: 168px;
+  }
+  #tfa-toolbox .tb-drawer {
+    margin-top: 8px;
   }
   #tfa-toolbox .tb-drawer-face {
     min-height: 88px;
