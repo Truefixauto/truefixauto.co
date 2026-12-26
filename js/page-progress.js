@@ -258,7 +258,8 @@
     wrap.appendChild(grid);
     var dots = document.createElement("div");
     dots.className = "tfa-swipe-dots";
-    dots.setAttribute("aria-hidden", "true");
+    dots.setAttribute("role", "group");
+    dots.setAttribute("aria-label", "Swipe pages");
     wrap.appendChild(dots);
 
     function cards() {
@@ -275,6 +276,8 @@
         var dot = document.createElement("button");
         dot.type = "button";
         dot.className = "tfa-swipe-dot" + (index === 0 ? " is-active" : "");
+        dot.setAttribute("aria-label", "Show item " + (index + 1) + " of " + list.length);
+        if (index === 0) dot.setAttribute("aria-current", "true");
         dot.addEventListener("click", function () {
           card.scrollIntoView({ behavior: reduce ? "auto" : "smooth", inline: "start", block: "nearest" });
         });
@@ -296,7 +299,10 @@
         }
       });
       dots.querySelectorAll(".tfa-swipe-dot").forEach(function (dot, index) {
-        dot.classList.toggle("is-active", index === best);
+        var on = index === best;
+        dot.classList.toggle("is-active", on);
+        if (on) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
       });
     }
 

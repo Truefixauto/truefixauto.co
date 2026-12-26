@@ -182,7 +182,7 @@ html:has(#tfa-safe) { background: #12151a; }
   margin: 0 0 8px;
   padding: 4px 8px;
   border-radius: 999px;
-  background: var(--sd-green);
+  background: var(--sd-green-btn);
   color: #fff;
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
   font-size: 13px;

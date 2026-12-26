@@ -66,7 +66,7 @@
 
   function applyGlide(el, progress) {
     var p = smoothstep(clamp(progress, 0, 1));
-    var opacity = 0.35 + 0.65 * p;
+    var opacity = 0.92 + 0.08 * p;
     var y = 14 * (1 - p);
     var scale = 0.97 + 0.03 * p;
     el.style.opacity = String(opacity);

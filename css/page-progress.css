@@ -92,6 +92,10 @@ main header.hero {
   touch-action: manipulation;
 }
 .tfa-swipe-dot.is-active { background: #3F7A32; }
+#tfa-home .rev-grid:focus {
+  outline: 2px solid #3F7A32;
+  outline-offset: 3px;
+}
 #tfa-sample .tfa-swipe-dot,
 #tfa-toolbox .tfa-swipe-dot { background: rgba(243, 236, 220, 0.28); }
 #tfa-sample .tfa-swipe-dot.is-active,

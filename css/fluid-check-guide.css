@@ -351,7 +351,11 @@ html:has(#tfa-fluids) { background: #0b0e13; }
 #tfa-fluids .fc-service-link { margin: 10px 0 0; }
 #tfa-fluids .fc-service-link a {
   font-weight: 700;
-  color: #1d7a44;
+  color: #8ee0a8;
+}
+#tfa-fluids .fc-table-wrap:focus {
+  outline: 2px solid #8ee0a8;
+  outline-offset: 3px;
 }
 #tfa-fluids .fc-share {
   display: flex;

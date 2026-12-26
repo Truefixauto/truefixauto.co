@@ -17,12 +17,12 @@
   {%- assign tfa_hide_drive = true -%}
 {%- endif -%}
 {%- unless tfa_hide_drive -%}
-<div class="tfa-drive" id="tfa-drive">
+<aside class="tfa-drive" id="tfa-drive" aria-label="{% if include.lang == "es" %}¿Es seguro manejar?{% else %}Safe to drive?{% endif %}">
   <div class="tfa-drive-dim" hidden></div>
   <button class="tfa-drive-launch" type="button" aria-expanded="false" aria-controls="tfa-drive-panel" aria-haspopup="dialog" aria-label="{% if include.lang == "es" %}¿Es seguro manejar?{% else %}Safe to drive?{% endif %}" aria-describedby="tfa-drive-tip">
     <picture class="tfa-drive-icon">
       <source srcset="/img/safe-drive-launcher.webp" type="image/webp">
-      <img src="/img/safe-drive-launcher.jpg" alt="" width="184" height="55" decoding="async">
+      <img src="/img/safe-drive-launcher.jpg" alt="Safe to drive?" width="184" height="55" decoding="async">
     </picture>
     <span class="tfa-drive-q" aria-hidden="true">?</span>
   </button>
@@ -39,7 +39,7 @@
         <div class="tfa-drive-figure">
         <picture class="tfa-drive-draw">
           <source srcset="/img/safe-drive-option-a.webp" type="image/webp">
-          <img src="/img/safe-drive-option-a.jpg" alt="" width="960" height="306" decoding="async" loading="lazy">
+          <img src="/img/safe-drive-option-a.jpg" alt="Side view of a car used to pick a symptom" width="960" height="306" decoding="async" loading="lazy">
         </picture>
         <button class="tfa-spot tfa-spot-above tfa-spot-heat" type="button" data-sym="heat" data-advice="tow" aria-pressed="false" aria-label="{% if include.lang == "es" %}Sobrecalentamiento{% else %}Overheating{% endif %}">
           <span class="tfa-dot" aria-hidden="true"></span>
@@ -110,5 +110,5 @@
     <p class="tfa-drive-else"><a href="tel:{{ site.data.business.phone_tel }}">Something else? Call the shop</a></p>
   </div>
   <p class="tfa-drive-sr" id="tfa-drive-status" aria-live="polite"></p>
-</div>
+</aside>
 {%- endunless -%}
