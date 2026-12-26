@@ -986,13 +986,13 @@ tfaReady(function () {
     if (!document.querySelector('link[data-tfa-progress-css]')) {
       var css = document.createElement("link");
       css.rel = "stylesheet";
-      css.href = root + "css/page-progress.css?v=8";
+      css.href = root + "css/page-progress.css?v=9";
       css.setAttribute("data-tfa-progress-css", "1");
       document.head.appendChild(css);
     }
     if (document.querySelector('script[data-tfa-progress-js]')) return;
     var script = document.createElement("script");
-    script.src = root + "js/page-progress.js?v=8";
+    script.src = root + "js/page-progress.js?v=9";
     script.defer = true;
     script.setAttribute("data-tfa-progress-js", "1");
     document.body.appendChild(script);
@@ -1467,12 +1467,21 @@ tfaReady(function () {
     var nav = document.querySelector(".nav");
     if (!nav) return;
     var h = Math.round(nav.getBoundingClientRect().height);
-    if (h > 0) document.documentElement.style.setProperty("--nav-h", h + "px");
+    if (h > 0 && document.documentElement.style.getPropertyValue("--nav-h") !== h + "px") {
+      document.documentElement.style.setProperty("--nav-h", h + "px");
+    }
   }
 
   function start() {
     syncNavH();
     window.addEventListener("resize", syncNavH);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncNavH);
+    }
+    var nav = document.querySelector(".nav");
+    if (nav && "ResizeObserver" in window) {
+      new ResizeObserver(syncNavH).observe(nav);
+    }
     armReviewTrust();
     armSigns();
     armServiceIcons();
