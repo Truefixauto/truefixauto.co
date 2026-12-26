@@ -1,5 +1,7 @@
 # Active shop promotion. Update this file, then rebuild.
 # Holiday bar, coupons, specials, and promo JSON-LD all read from here.
+# Keep booking_url in sync with _data/business.yml booking_url.
+# Shop identity, prices, and policies live in _data/business.yml.
 active: true
 id: nye-oil-2027
 code: TRUEFIX27

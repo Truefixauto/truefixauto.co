@@ -973,3 +973,31 @@ html.tfa-nye-off #tfa-holiday{display:none!important}
 @media print {
   .tb-next { display: none !important; }
 }
+
+/* Wave 5: keyboard focus, skip link already lives in site.css, reduced motion. */
+:focus-visible {
+  outline: 3px solid #3F7A32;
+  outline-offset: 3px;
+}
+.btn:focus-visible,
+.nav a:focus-visible,
+.nav button:focus-visible,
+.footer a:focus-visible,
+.footer button:focus-visible,
+.callbar:focus-visible {
+  outline: 3px solid #F5B800;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

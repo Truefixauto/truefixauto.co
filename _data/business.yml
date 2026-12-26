@@ -1,16 +1,175 @@
+# TrueFix Auto business facts. This file is the single source of truth.
+# Update values here, then rebuild. See docs/business-config.md.
+# Existing top-level keys stay in place so current templates keep rendering.
+
+name: TrueFix Auto
+legal_name: TrueFix Auto
+tagline: Where Integrity Drives
+tagline_full: Veteran-owned family auto repair · Where Integrity Drives
+tagline_short: Veteran owned. Where integrity drives.
+owner: Cowboy
+url: https://truefixauto.co
+email: service@truefixauto.co
+locale: en-US
+currency: USD
+
 rating: "5.0"
 review_count: "146"
 phone_display: "(719) 877-3191"
 phone_tel: "+17198773191"
 phone_e164: "+1-719-877-3191"
 hours: "Monday to Saturday, 9:00 AM to 5:00 PM. Sunday closed."
+hours_es: "Lunes a sábado, 9:00 AM a 5:00 PM. Domingo cerrado."
 street: "3826 E Pikes Peak Ave"
+city: "Colorado Springs"
+region: CO
+postal_code: "80909"
+country: US
 city_line: "Colorado Springs, CO 80909"
+elevation_ft: 6035
 
 oil_price: "$74.99"
+euro_oil_price: "$84.99"
+diesel_oil: "Call to quote"
 price_99_99: "$99.99"
+alignment_price: "$99.99"
+rideshare_inspection_price: "$99.99"
+prepurchase_inspection_price: "$99.99"
 diagnostic_price: "$159.99"
 diagnostic_first_price: "$87.99"
+mobile_fee: "$125"
+storage_fee: "$40"
+storage_fee_daily: "$40.00"
+oil_extra_quart: "$10.99"
+
+warranty_months: 24
+warranty_miles: 24000
 warranty_sentence: "Qualifying repairs are backed by our 24 month / 24,000 mile parts and labor warranty."
+warranty_heading: "24 month / 24,000 mile warranty"
+warranty_start: "Coverage starts on the day the repairs are completed (the invoice date) and lasts 24 months or 24,000 miles, whichever comes first."
+
 hours_spec: '"dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"17:00"'
 special_hours_spec: '[{"@type":"OpeningHoursSpecification","validFrom":"2026-12-24","validThrough":"2026-12-25","opens":"00:00","closes":"00:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"17:00","validFrom":"2026-12-26","validThrough":"2026-12-26"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"09:00","closes":"17:00","validFrom":"2026-12-31","validThrough":"2026-12-31"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"09:00","closes":"17:00","validFrom":"2027-01-01","validThrough":"2027-01-01"}]'
+
+tekmetric_shop_id: "3cb3215a-6490-4fc7-a79a-b58e09e67d48"
+booking_url: "https://booking.tekmetric.com/?shop=3cb3215a-6490-4fc7-a79a-b58e09e67d48"
+gbp_url: "https://maps.google.com/?cid=18315432901524962302"
+gbp_review_url: "https://g.page/r/Cf675UIvfS3-EAE/review"
+gbp_cid: "18315432901524962302"
+maps_directions_url: "https://www.google.com/maps/dir/?api=1&destination=3826%20E%20Pikes%20Peak%20Ave%2C%20Colorado%20Springs%2C%20CO%2080909"
+
+ga4_id: G-QNPCPGHSTY
+clarity_id: znkiz37swa
+
+# Footer social order is fixed: Instagram, Facebook, TikTok, YouTube, Threads, Google.
+# Do not add Yelp or LinkedIn to the footer.
+social:
+  instagram: "https://www.instagram.com/truefixauto_"
+  facebook: "https://www.facebook.com/Truefixauto/"
+  tiktok: "https://www.tiktok.com/@truefixauto_"
+  youtube: "https://www.youtube.com/@TrueFix_Auto"
+  threads: "https://www.threads.com/@truefixauto_"
+  google: "https://g.page/r/Cf675UIvfS3-EAE/review"
+
+same_as:
+  - "https://www.instagram.com/truefixauto_"
+  - "https://www.tiktok.com/@truefixauto_"
+  - "https://www.youtube.com/@TrueFix_Auto"
+  - "https://www.facebook.com/Truefixauto/"
+  - "https://www.yelp.com/biz/true-fix-auto-colorado-springs"
+  - "https://www.linkedin.com/company/truefix-auto"
+  - "https://maps.google.com/?cid=18315432901524962302"
+
+financing:
+  - name: Affirm
+    url: "https://www.affirm.com"
+  - name: Klarna
+    url: "https://www.klarna.com/us/"
+  - name: Sunbit
+    url: "https://sunbit.com"
+  - name: Synchrony Car Care
+    url: "https://www.synchrony.com/mmc/CR220919605"
+
+prices:
+  oil_full_synthetic: "$74.99"
+  oil_euro_synthetic: "$84.99"
+  oil_diesel: "Call to quote"
+  oil_extra_quart: "$10.99"
+  alignment: "$99.99"
+  rideshare_inspection: "$99.99"
+  prepurchase_inspection: "$99.99"
+  diagnostic_standard: "$159.99"
+  diagnostic_first_visit: "$87.99"
+  mobile_service_call: "$125"
+  storage_per_day: "$40"
+
+policies:
+  diagnostic: "$87.99 applies only on a customer's first visit ever to TrueFix Auto. The standard diagnostic is $159.99. The fee is waived only when you approve the full recommended repair."
+  warranty: "Qualifying repairs are backed by our 24 month / 24,000 mile parts and labor warranty. Coverage starts on the invoice/completion date."
+  storage: "Please pick up your vehicle within 4 days after we let you know it's ready. After that, storage is $40 per day."
+  mobile: "Mobile appointments include a $125 service call fee for up to 25 driving miles from our shop."
+  military: "20% off labor, up to $200 off, with a military ID or veteran driver's license."
+  referral: "$25/$25. $100 minimum on both sides. Credits expire 12 months after they are issued. Cannot be stacked with other discounts. Credits cannot be exchanged for cash."
+
+military:
+  labor_percent: 20
+  cap: "$200"
+  proof: "military ID or veteran driver's license"
+  sentence: "20% off labor on any service, up to $200 off, with a military ID or veteran driver's license."
+
+referral:
+  referrer_credit: "$25"
+  friend_discount: "$25"
+  minimum: "$100"
+  expiry_months: 12
+  stacking: false
+  cash: false
+  sentence: "$25 for you and $25 for your friend. A $100 minimum service purchase is required on both visits. Credits expire 12 months after they are issued. Referral credits cannot be combined with other discounts. Credits cannot be exchanged for cash."
+
+holiday_hours:
+  - label: "Christmas Eve and Christmas Day 2026"
+    valid_from: "2026-12-24"
+    valid_through: "2026-12-25"
+    closed: true
+  - label: "Saturday, December 26, 2026"
+    valid_from: "2026-12-26"
+    valid_through: "2026-12-26"
+    opens: "09:00"
+    closes: "17:00"
+  - label: "Thursday, December 31, 2026"
+    valid_from: "2026-12-31"
+    valid_through: "2026-12-31"
+    opens: "09:00"
+    closes: "17:00"
+  - label: "Friday, January 1, 2027"
+    valid_from: "2027-01-01"
+    valid_through: "2027-01-01"
+    opens: "09:00"
+    closes: "17:00"
+
+# Future shops plug in as more items in this array. colorado-springs is primary.
+locations:
+  - id: colorado-springs
+    primary: true
+    name: TrueFix Auto
+    tagline: Where Integrity Drives
+    street: "3826 E Pikes Peak Ave"
+    city: "Colorado Springs"
+    region: CO
+    postal_code: "80909"
+    country: US
+    city_line: "Colorado Springs, CO 80909"
+    phone_display: "(719) 877-3191"
+    phone_tel: "+17198773191"
+    phone_e164: "+1-719-877-3191"
+    hours: "Monday to Saturday, 9:00 AM to 5:00 PM. Sunday closed."
+    rating: "5.0"
+    review_count: "146"
+    gbp_url: "https://maps.google.com/?cid=18315432901524962302"
+    gbp_review_url: "https://g.page/r/Cf675UIvfS3-EAE/review"
+    booking_url: "https://booking.tekmetric.com/?shop=3cb3215a-6490-4fc7-a79a-b58e09e67d48"
+    tekmetric_shop_id: "3cb3215a-6490-4fc7-a79a-b58e09e67d48"
+    geo:
+      latitude: 38.832315
+      longitude: -104.756284
+    area_served: Colorado Springs and surrounding areas

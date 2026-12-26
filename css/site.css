@@ -153,13 +153,16 @@ p, li, label, summary { color: inherit; background: transparent; }
   min-width: 44px;
   box-sizing: border-box;
 }
-.skip:focus {
+.skip:focus,
+.skip:focus-visible {
   left: 12px;
   top: 12px;
   z-index: 80;
   background: var(--white);
   color: var(--black);
   padding: 8px 12px;
+  outline: 3px solid #3F7A32;
+  outline-offset: 3px;
 }
 .eyebrow {
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;

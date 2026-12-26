@@ -1,0 +1,494 @@
+#!/usr/bin/env node
+/**
+ * TrueFix Auto pre-deploy QA.
+ *
+ *   node scripts/site-qa.mjs --site _site
+ *   node scripts/site-qa.mjs --site _site --browser
+ *
+ * Static checks need only Node. --browser also needs Playwright Chromium.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import http from "node:http";
+import { fileURLToPath } from "node:url";
+import { spawn } from "node:child_process";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const SHOP_ID = "3cb3215a-6490-4fc7-a79a-b58e09e67d48";
+const SITE_ORIGIN = "https://truefixauto.co";
+const TOOLBOX_PAGES = new Set([
+  "toolbox.html",
+  "code-lookup.html",
+  "obd2-code-lookup.html",
+  "warning-lights.html",
+  "vin-validator.html",
+  "sample-inspection.html",
+  "fluid-check-guide.html",
+  "fluid-color-checker.html",
+  "whats-due.html",
+  "recall-checker.html",
+  "is-it-safe-to-drive.html",
+  "jump-start-a-car.html",
+  "changing-a-flat-tire.html",
+  "checking-engine-oil.html",
+  "checking-tire-pressure.html",
+  "checking-coolant.html",
+  "replacing-wiper-blades.html",
+  "first-car-checklist.html",
+]);
+const FOOTER_SOCIAL_ORDER = [
+  "instagram.com/truefixauto_",
+  "facebook.com/Truefixauto",
+  "tiktok.com/@truefixauto_",
+  "youtube.com/@TrueFix_Auto",
+  "threads.com/@truefixauto_",
+  "g.page/r/Cf675UIvfS3-EAE/review",
+];
+
+const args = process.argv.slice(2);
+const siteDir = path.resolve(ROOT, argValue("--site") || "_site");
+const runBrowser = args.includes("--browser");
+const browserLimit = Number(argValue("--browser-limit") || "0");
+
+function argValue(flag) {
+  const i = args.indexOf(flag);
+  return i >= 0 ? args[i + 1] : "";
+}
+
+function walk(dir, acc = []) {
+  if (!fs.existsSync(dir)) return acc;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walk(full, acc);
+    else acc.push(full);
+  }
+  return acc;
+}
+
+function relSite(file) {
+  return path.relative(siteDir, file).split(path.sep).join("/");
+}
+
+function isRedirect(html) {
+  return /http-equiv=["']refresh["']/i.test(html);
+}
+
+function attr(tag, name) {
+  const re = new RegExp(`\\b${name}\\s*=\\s*("([^"]*)"|'([^']*)'|([^\\s>]+))`, "i");
+  const m = tag.match(re);
+  return m ? m[2] ?? m[3] ?? m[4] ?? "" : null;
+}
+
+function decodeEntities(text) {
+  return text
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">");
+}
+
+function stripTags(html) {
+  return html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ");
+}
+
+function localPathFromUrl(fromFile, raw) {
+  if (!raw) return null;
+  let href = decodeEntities(raw.trim());
+  if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:") || href.startsWith("javascript:") || href.startsWith("data:")) {
+    return null;
+  }
+  if (/^https?:\/\//i.test(href)) {
+    try {
+      const u = new URL(href);
+      if (u.hostname !== "truefixauto.co" && u.hostname !== "www.truefixauto.co") return null;
+      href = u.pathname + u.search;
+    } catch {
+      return { error: `invalid URL ${raw}` };
+    }
+  }
+  href = href.split("#")[0].split("?")[0];
+  if (!href) return null;
+  let target;
+  if (href.startsWith("/")) target = path.join(siteDir, href.slice(1));
+  else target = path.resolve(path.dirname(fromFile), href);
+  return { target, href };
+}
+
+function fileExistsForUrl(target) {
+  if (fs.existsSync(target) && fs.statSync(target).isFile()) return true;
+  if (fs.existsSync(target) && fs.statSync(target).isDirectory()) {
+    return fs.existsSync(path.join(target, "index.html"));
+  }
+  if (!path.extname(target) && fs.existsSync(target + ".html")) return true;
+  if (fs.existsSync(path.join(target, "index.html"))) return true;
+  return false;
+}
+
+function collectSrcset(value) {
+  return String(value || "")
+    .split(",")
+    .map((part) => part.trim().split(/\s+/)[0])
+    .filter(Boolean);
+}
+
+class Report {
+  constructor() {
+    this.failures = [];
+    this.checks = 0;
+    this.byGroup = {};
+  }
+  check(group) {
+    this.checks += 1;
+    this.byGroup[group] = this.byGroup[group] || { checks: 0, failures: 0 };
+    this.byGroup[group].checks += 1;
+  }
+  fail(group, file, message) {
+    this.failures.push({ group, file, message });
+    this.byGroup[group] = this.byGroup[group] || { checks: 0, failures: 0 };
+    this.byGroup[group].failures += 1;
+  }
+}
+
+function readPromoExpiry() {
+  const promoPath = path.join(ROOT, "_data", "promo.yml");
+  if (!fs.existsSync(promoPath)) return null;
+  const text = fs.readFileSync(promoPath, "utf8");
+  const active = /^active:\s*true\s*$/m.test(text);
+  const iso = (text.match(/^expires_iso:\s*"([^"]+)"/m) || [])[1] || "";
+  const code = (text.match(/^code:\s*(\S+)/m) || [])[1] || "";
+  return { active, iso, code, expiresMs: iso ? Date.parse(iso) : NaN };
+}
+
+function runStatic() {
+  const report = new Report();
+  if (!fs.existsSync(siteDir)) {
+    report.fail("setup", siteDir, "Built site directory is missing. Run jekyll build first.");
+    return report;
+  }
+
+  const files = walk(siteDir);
+  const htmlFiles = files.filter((f) => f.endsWith(".html"));
+  const titles = new Map();
+  const promo = readPromoExpiry();
+
+  for (const file of htmlFiles) {
+    const rel = relSite(file);
+    const html = fs.readFileSync(file, "utf8");
+    const redirect = isRedirect(html);
+
+    report.check("links");
+    const hrefs = [...html.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)].map((m) => m[1]);
+    const srcsets = [...html.matchAll(/\bsrcset=["']([^"']+)["']/gi)].flatMap((m) => collectSrcset(m[1]));
+    for (const raw of [...hrefs, ...srcsets]) {
+      const resolved = localPathFromUrl(file, raw);
+      if (!resolved) continue;
+      if (resolved.error) {
+        report.fail("links", rel, resolved.error);
+        continue;
+      }
+      if (!fileExistsForUrl(resolved.target)) {
+        report.fail("links", rel, `missing local target ${raw}`);
+      }
+    }
+
+    if (redirect) continue;
+
+    report.check("html-lang");
+    if (!/<html\b[^>]*\blang=["'][a-zA-Z-]+["']/i.test(html)) {
+      report.fail("html-lang", rel, "missing <html lang>");
+    }
+
+    report.check("title");
+    const titleMatches = [...html.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title>/gi)];
+    if (titleMatches.length === 0) report.fail("title", rel, "missing <title>");
+    if (titleMatches.length > 1) report.fail("title", rel, "duplicate <title> tags");
+    const title = titleMatches[0] ? titleMatches[0][1].replace(/\s+/g, " ").trim() : "";
+    if (title) {
+      if (!titles.has(title)) titles.set(title, []);
+      titles.get(title).push(rel);
+    }
+
+    report.check("description");
+    if (!/<meta\b[^>]*\bname=["']description["'][^>]*\bcontent=["'][^"']+["']/i.test(html) &&
+        !/<meta\b[^>]*\bcontent=["'][^"']+["'][^>]*\bname=["']description["']/i.test(html)) {
+      report.fail("description", rel, "missing meta description");
+    }
+
+    report.check("canonical");
+    const canon = html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*>/i);
+    if (!canon) report.fail("canonical", rel, "missing canonical URL");
+    else {
+      const href = attr(canon[0], "href") || "";
+      if (!href.startsWith(SITE_ORIGIN)) report.fail("canonical", rel, `invalid canonical ${href}`);
+    }
+
+    report.check("jsonld");
+    const blocks = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+    blocks.forEach((block, i) => {
+      const raw = block[1].trim();
+      if (!raw) {
+        report.fail("jsonld", rel, `empty JSON-LD block ${i + 1}`);
+        return;
+      }
+      try {
+        JSON.parse(raw);
+      } catch (err) {
+        report.fail("jsonld", rel, `invalid JSON-LD block ${i + 1}: ${err.message}`);
+      }
+    });
+
+    report.check("policy");
+    if (/Cowboy Lopez/i.test(html)) report.fail("policy", rel, 'forbidden phrase "Cowboy Lopez"');
+    const footer = (html.match(/<footer\b[\s\S]*?<\/footer>/i) || [])[0] || "";
+    if (footer && (/yelp\.com/i.test(footer) || /linkedin\.com/i.test(footer))) {
+      report.fail("policy", rel, "Yelp or LinkedIn appears in the footer");
+    }
+    if (footer) {
+      const social = (footer.match(/footer-social[\s\S]*?<\/div>/i) || [])[0] || "";
+      if (social) {
+        let last = -1;
+        for (const needle of FOOTER_SOCIAL_ORDER) {
+          const idx = social.toLowerCase().indexOf(needle.toLowerCase());
+          if (idx === -1) report.fail("policy", rel, `footer social missing ${needle}`);
+          else if (idx < last) report.fail("policy", rel, "footer social links are out of order");
+          last = Math.max(last, idx);
+        }
+      }
+    }
+    if (rel.endsWith("recall-checker.html") && /ALL CLEAR/i.test(html)) {
+      report.fail("policy", rel, 'Recall Checker still says "ALL CLEAR"');
+    }
+    if (TOOLBOX_PAGES.has(path.basename(rel)) && /tfa-drive-launch/.test(html)) {
+      report.fail("policy", rel, "floating yellow car launcher is present on a Toolbox or guide page");
+    }
+    if (/diagnostic/i.test(html) && /waived/i.test(html) && !/full recommended repair/i.test(html)) {
+      report.fail("policy", rel, "diagnostic waiver wording is missing \"full recommended repair\"");
+    }
+    if (promo && /application\/ld\+json/i.test(html)) {
+      const offerBlocks = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+      for (const block of offerBlocks) {
+        let data;
+        try { data = JSON.parse(block[1]); } catch { continue; }
+        const nodes = Array.isArray(data) ? data : [data];
+        for (const node of nodes) {
+          if (!node || node["@type"] !== "Offer" || !node.validThrough) continue;
+          const through = Date.parse(node.validThrough);
+          if (Number.isFinite(through) && Date.now() > through) {
+            report.fail("policy", rel, `expired promo validThrough ${node.validThrough} is still hardcoded in schema`);
+          }
+          if (promo.active && promo.iso && node.validThrough !== promo.iso && /oil change/i.test(String(node.category || node.name || ""))) {
+            report.fail("policy", rel, `promo Offer validThrough ${node.validThrough} does not match _data/promo.yml`);
+          }
+        }
+      }
+      if (/Christmas Deal/i.test(html) && /"@type"\s*:\s*"Offer"/.test(html)) {
+        report.fail("policy", rel, "expired Christmas promo is still hardcoded in schema");
+      }
+    }
+
+    report.check("tekmetric");
+    const bookingHrefs = [...html.matchAll(/https:\/\/booking\.tekmetric\.com\/[^"' \s]*/gi)].map((m) => m[0]);
+    for (const href of bookingHrefs) {
+      if (!href.includes(SHOP_ID)) report.fail("tekmetric", rel, `Tekmetric booking link missing shop id: ${href}`);
+    }
+    const showCalls = [...html.matchAll(/onShowBooking\((['"])(.*?)\1\)/g)];
+    for (const call of showCalls) {
+      if (call[2] !== SHOP_ID) report.fail("tekmetric", rel, `onShowBooking shop id is ${call[2]}`);
+    }
+
+    report.check("a11y-img");
+    for (const tag of html.match(/<img\b[^>]*>/gi) || []) {
+      if (!/\balt\s*=/.test(tag)) report.fail("a11y-img", rel, `image missing alt: ${tag.slice(0, 120)}`);
+    }
+
+    report.check("a11y-h1");
+    const h1s = html.match(/<h1\b/gi) || [];
+    if (h1s.length === 0) report.fail("a11y-h1", rel, "missing <h1>");
+    if (h1s.length > 1) report.fail("a11y-h1", rel, `multiple <h1> tags (${h1s.length})`);
+
+    report.check("a11y-buttons");
+    for (const tag of html.match(/<button\b[^>]*>[\s\S]*?<\/button>/gi) || []) {
+      const open = tag.match(/<button\b[^>]*>/i)[0];
+      const inner = tag.replace(/<button\b[^>]*>/i, "").replace(/<\/button>/i, "");
+      const text = stripTags(inner).replace(/\s+/g, " ").trim();
+      const labelled = attr(open, "aria-label") || attr(open, "aria-labelledby") || attr(open, "title");
+      if (!text && !labelled) report.fail("a11y-buttons", rel, `unlabeled button: ${open.slice(0, 140)}`);
+    }
+
+    report.check("a11y-inputs");
+    const labelsFor = new Set([...html.matchAll(/<label\b[^>]*\bfor=["']([^"']+)["']/gi)].map((m) => m[1]));
+    for (const tag of html.match(/<(input|select|textarea)\b[^>]*>/gi) || []) {
+      const type = (attr(tag, "type") || "text").toLowerCase();
+      if (["hidden", "submit", "button", "image", "reset"].includes(type)) continue;
+      if ((attr(tag, "name") || "") === "_honey") continue;
+      const id = attr(tag, "id");
+      const labelled = attr(tag, "aria-label") || attr(tag, "aria-labelledby") || attr(tag, "title") || (id && labelsFor.has(id));
+      const wrapped = id ? false : /<label\b[^>]*>[\s\S]*$/.test(html.slice(Math.max(0, html.indexOf(tag) - 200), html.indexOf(tag)));
+      if (!labelled && !wrapped) {
+        // wrapping <label> ... <input> is valid even without for=
+        const idx = html.indexOf(tag);
+        const before = html.lastIndexOf("<label", idx);
+        const close = html.lastIndexOf("</label>", idx);
+        const inLabel = before !== -1 && before > close;
+        if (!inLabel) report.fail("a11y-inputs", rel, `unlabeled form control: ${tag.slice(0, 140)}`);
+      }
+    }
+  }
+
+  report.check("title-unique");
+  for (const [title, pages] of titles) {
+    if (pages.length > 1) report.fail("title-unique", pages.join(", "), `duplicate title "${title}"`);
+  }
+
+  for (const txt of ["llms.txt", "llms-full.txt"]) {
+    const full = path.join(siteDir, txt);
+    report.check("llms");
+    if (!fs.existsSync(full)) {
+      report.fail("llms", txt, "missing file");
+      continue;
+    }
+    const text = fs.readFileSync(full, "utf8");
+    if (/service@truefixauto\.co/i.test(text) || /@truefixauto\.co/i.test(text)) {
+      report.fail("llms", txt, "plain shop email must not appear in llms text files");
+    }
+    if (/Cowboy Lopez/i.test(text)) report.fail("llms", txt, 'forbidden phrase "Cowboy Lopez"');
+  }
+
+  if (promo && promo.active && Number.isFinite(promo.expiresMs) && Date.now() > promo.expiresMs) {
+    report.check("promo");
+    report.fail("promo", "_data/promo.yml", `promo ${promo.code} is still active after ${promo.iso}`);
+  }
+
+  return report;
+}
+
+function contentType(file) {
+  const ext = path.extname(file).toLowerCase();
+  return {
+    ".html": "text/html; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".js": "text/javascript; charset=utf-8",
+    ".json": "application/json",
+    ".svg": "image/svg+xml",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".webp": "image/webp",
+    ".woff2": "font/woff2",
+    ".txt": "text/plain; charset=utf-8",
+    ".xml": "application/xml",
+    ".ico": "image/x-icon",
+  }[ext] || "application/octet-stream";
+}
+
+function startServer() {
+  return new Promise((resolve) => {
+    const server = http.createServer((req, res) => {
+      const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
+      let file = path.join(siteDir, urlPath === "/" ? "index.html" : urlPath);
+      if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
+      if (!fs.existsSync(file) || !fs.statSync(file).isFile()) {
+        res.writeHead(404);
+        res.end("not found");
+        return;
+      }
+      res.writeHead(200, { "content-type": contentType(file) });
+      fs.createReadStream(file).pipe(res);
+    });
+    server.listen(0, "127.0.0.1", () => resolve(server));
+  });
+}
+
+async function runPlaywright(report) {
+  let playwright;
+  try {
+    playwright = await import("playwright");
+  } catch {
+    report.fail("browser", "playwright", "Playwright is not installed. Run: npm install --no-save playwright && npx playwright install chromium");
+    return;
+  }
+
+  const htmlFiles = walk(siteDir)
+    .filter((f) => f.endsWith(".html"))
+    .filter((f) => !isRedirect(fs.readFileSync(f, "utf8")))
+    .map(relSite)
+    .sort();
+  const pages = browserLimit > 0 ? htmlFiles.slice(0, browserLimit) : htmlFiles;
+  const server = await startServer();
+  const { port } = server.address();
+  const browser = await playwright.chromium.launch({ headless: true });
+  const viewports = [
+    { name: "desktop", width: 1280, height: 800 },
+    { name: "mobile", width: 390, height: 844 },
+  ];
+
+  try {
+    for (const viewport of viewports) {
+      const context = await browser.newContext({
+        viewport: { width: viewport.width, height: viewport.height },
+        userAgent: `TrueFixSiteQA Playwright ${viewport.name}`,
+      });
+      await context.route("**/*", (route) => {
+        const url = route.request().url();
+        if (/googletagmanager\.com|google-analytics\.com|clarity\.ms|analytics\.google\.com/i.test(url)) {
+          return route.abort();
+        }
+        return route.continue();
+      });
+      for (const rel of pages) {
+        report.check(`browser-${viewport.name}`);
+        const page = await context.newPage();
+        const errors = [];
+        page.on("pageerror", (err) => errors.push(String(err.message || err)));
+        page.on("console", (msg) => {
+          if (msg.type() === "error") errors.push(msg.text());
+        });
+        const url = `http://127.0.0.1:${port}/${rel === "index.html" ? "" : rel}?no_analytics=1`;
+        try {
+          await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
+          await page.waitForTimeout(400);
+          const overflow = await page.evaluate(() => {
+            const doc = document.documentElement;
+            return Math.max(doc.scrollWidth, document.body ? document.body.scrollWidth : 0) - window.innerWidth;
+          });
+          if (overflow > 1) report.fail(`browser-${viewport.name}`, rel, `horizontal overflow of ${overflow}px at ${viewport.width}x${viewport.height}`);
+          const realErrors = errors.filter((text) => !/googletagmanager|google-analytics|clarity\.ms|net::ERR_FAILED|Failed to load resource/i.test(text));
+          if (realErrors.length) report.fail(`browser-${viewport.name}`, rel, `JS errors: ${realErrors.slice(0, 3).join(" | ")}`);
+        } catch (err) {
+          report.fail(`browser-${viewport.name}`, rel, err.message);
+        }
+        await page.close();
+      }
+      await context.close();
+    }
+  } finally {
+    await browser.close();
+    server.close();
+  }
+}
+
+function printReport(report) {
+  const groups = Object.keys(report.byGroup).sort();
+  console.log("TrueFix Auto site QA");
+  console.log(`Site: ${siteDir}`);
+  console.log(`Checks: ${report.checks}`);
+  for (const group of groups) {
+    const g = report.byGroup[group];
+    console.log(`  ${group}: ${g.checks} checks, ${g.failures} failures`);
+  }
+  if (!report.failures.length) {
+    console.log("Result: 0 failures");
+    return;
+  }
+  console.log(`Result: ${report.failures.length} failures`);
+  for (const fail of report.failures.slice(0, 200)) {
+    console.log(`- [${fail.group}] ${fail.file}: ${fail.message}`);
+  }
+  if (report.failures.length > 200) console.log(`... ${report.failures.length - 200} more`);
+}
+
+const report = runStatic();
+if (runBrowser) await runPlaywright(report);
+printReport(report);
+process.exit(report.failures.length ? 1 : 0);

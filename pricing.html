@@ -75,15 +75,15 @@ layout: null
     <p class="lede">These jobs have a set price. Everything else is by quote after we look.</p>
     <div class="price-list">
       <div class="diag-card"><div class="diag-main"><span><a href="computer-diagnostics-colorado-springs.html">Vehicle Diagnostic</a></span><strong>{{ site.data.business.diagnostic_price }}</strong></div><p class="diag-off"><strong>{{ site.data.business.diagnostic_first_price }}</strong> on a customer's first visit ever</p><p class="diag-off">$87.99 applies only on a customer's first visit ever. The fee is waived only when you approve the full recommended repair.</p></div>
-      <div><span><a href="rideshare-inspection-colorado-springs.html">Rideshare inspections</a></span><strong>{{ site.data.business.price_99_99 }}</strong></div>
+      <div><span><a href="rideshare-inspection-colorado-springs.html">Rideshare inspections</a></span><strong>{{ site.data.business.rideshare_inspection_price }}</strong></div>
       <div><span><a href="oil-change-colorado-springs.html">Full Synthetic Oil Change</a>. Includes up to 5 quarts. Additional quarts are $10.99 each. Specialty filters may cost extra.</span><strong>{{ site.data.business.oil_price }}</strong></div>
       <p class="oil-more"><a href="oil-change-colorado-springs.html#included">See what the {{ site.data.business.oil_price }} oil change includes</a></p>
       <p class="oil-more">Free tire rotation with every oil change, with no vehicle exceptions for vehicles we service. Just ask for your free tire rotation!</p>
-      <div><span><a href="oil-change-colorado-springs.html">European Full Synthetic Oil Change</a>. For European vehicles. Includes up to 5 quarts. Additional quarts are $10.99 each. Specialty filters may cost extra.</span><strong>$84.99</strong></div>
+      <div><span><a href="oil-change-colorado-springs.html">European Full Synthetic Oil Change</a>. For European vehicles. Includes up to 5 quarts. Additional quarts are $10.99 each. Specialty filters may cost extra.</span><strong>{{ site.data.business.euro_oil_price }}</strong></div>
       <p class="oil-more">Diesel oil changes are call to quote. Call <a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a>.</p>
-      <div><span><a href="alignment-colorado-springs.html">Alignment</a></span><strong>{{ site.data.business.price_99_99 }}</strong></div>
-      <div><span><a href="pre-purchase-inspection-colorado-springs.html">Pre-purchase inspection</a></span><strong>{{ site.data.business.price_99_99 }}</strong></div>
-      <div><span><a href="mobile-service-colorado-springs.html">Mobile service call fee</a>. Up to 25 driving miles from our shop.</span><strong>$125</strong></div>
+      <div><span><a href="alignment-colorado-springs.html">Alignment</a></span><strong>{{ site.data.business.alignment_price }}</strong></div>
+      <div><span><a href="pre-purchase-inspection-colorado-springs.html">Pre-purchase inspection</a></span><strong>{{ site.data.business.prepurchase_inspection_price }}</strong></div>
+      <div><span><a href="mobile-service-colorado-springs.html">Mobile service call fee</a>. Up to 25 driving miles from our shop.</span><strong>{{ site.data.business.mobile_fee }}</strong></div>
       <div><span>Other repairs</span><strong>By quote</strong></div>
     </div>
     {% include oil-change-calculator.html %}
