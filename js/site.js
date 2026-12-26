@@ -981,7 +981,13 @@ tfaReady(function () {
     if (/\/(blog|vehicles|diesel|en|es)\//.test(path)) return "../";
     return "";
   }
+  function needsExperience() {
+    if (document.getElementById("tfa-home") || document.getElementById("tfa-sample")) return true;
+    var crumbs = document.querySelector("main .crumbs, main .hero .crumbs");
+    return Boolean(crumbs && /Services/i.test(crumbs.textContent || ""));
+  }
   function loadExperience() {
+    if (!needsExperience()) return;
     var root = prefix();
     if (!document.querySelector('link[data-tfa-progress-css]')) {
       var css = document.createElement("link");
@@ -992,7 +998,7 @@ tfaReady(function () {
     }
     if (document.querySelector('script[data-tfa-progress-js]')) return;
     var script = document.createElement("script");
-    script.src = root + "js/page-progress.js?v=10";
+    script.src = root + "js/page-progress.js?v=11";
     script.defer = true;
     script.setAttribute("data-tfa-progress-js", "1");
     document.body.appendChild(script);
