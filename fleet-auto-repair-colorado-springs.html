@@ -36,20 +36,18 @@ layout: null
 <link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/fleet-van.jpg" type="image/jpeg" fetchpriority="high">
+<link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=94">
 <link rel="stylesheet" href="css/site-shared.css?v=10">
 <style>
-.fleet-hero { background: var(--white); padding: 28px 0 56px; }
-.fleet-hero-grid {
+.fleet-overview-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: 40px;
   align-items: center;
 }
-.fleet-hero h1 { font-size: clamp(42px, 5.2vw, 68px); margin: 0 0 16px; }
-.fleet-hero .lede { margin-bottom: 8px; }
-.fleet-hero img { width: 100%; height: auto; display: block; border-radius: 14px; }
+.fleet-overview-grid .lede { margin-bottom: 8px; }
+.fleet-overview-grid img { width: 100%; height: auto; display: block; border-radius: 14px; }
 .fleet-types {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -74,7 +72,7 @@ layout: null
 .fleet-type h3 { font-size: 22px; margin: 0; }
 .fleet-close a { color: inherit; font-weight: 700; }
 @media (max-width: 900px) {
-  .fleet-hero-grid { grid-template-columns: 1fr; }
+  .fleet-overview-grid { grid-template-columns: 1fr; }
   .fleet-types { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 560px) {
@@ -91,21 +89,26 @@ layout: null
 {% if site.holiday_bar %}{% include holiday-bar.html %}{% endif %}
 {% include nav.html prefix="" toggle=true current="|Fleet|" financing="/#financing" %}
 <main id="content">
-<section class="fleet-hero">
-  <div class="wrap fleet-hero-grid">
+<header class="hero short hero-tools hero-intro" style="background-image: url('/img/hero/shop-bays.webp')">
+  <div class="hero-inner">
+    <p class="crumbs"><a href="/">Home</a> / <a href="services.html">Services</a> / <span>Fleet Services</span></p>
+    <h1>Keep Your Fleet on the Road in Colorado Springs</h1>
+    <a class="g-badge" href="https://maps.google.com/?cid=18315432901524962302"><span class="stars" aria-hidden="true">★★★★★</span> {{ site.data.business.rating }} on Google, {{ site.data.business.review_count }} reviews</a>
+    <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
+  </div>
+</header>
+<section class="band cream" data-progress-label="Overview">
+  <div class="wrap fleet-overview-grid">
     <div>
-      <p class="crumbs"><a href="/">Home</a> / <a href="services.html">Services</a> / <span>Fleet Services</span></p>
       <span class="eyebrow">Fleet Services</span>
-      <h1>Keep Your Fleet on the Road in Colorado Springs</h1>
+      <h2>Overview</h2>
       <p class="lede">We do maintenance and repairs for business and work vehicles.</p>
       <p class="lede">TrueFix Auto takes on that work so you can focus on running your business.</p>
-      <a class="g-badge g-badge-light" href="https://maps.google.com/?cid=18315432901524962302"><span class="stars" aria-hidden="true">★★★★★</span> {{ site.data.business.rating }} on Google, {{ site.data.business.review_count }} reviews</a>
-      <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
     </div>
-    <img src="img/fleet-van.jpg" width="1200" height="900" alt="White work van">
+    <img src="img/fleet-van.jpg" width="1200" height="900" alt="White work van" decoding="async">
   </div>
 </section>
-<section class="band cream">
+<section class="band cream" data-progress-label="Types">
   <div class="wrap">
     <span class="eyebrow">Who We Serve</span>
     <h2>Types of Fleets We Service</h2>
@@ -117,7 +120,7 @@ layout: null
     </div>
   </div>
 </section>
-<section class="band white">
+<section class="band white" data-progress-label="Services">
   <div class="wrap">
     <span class="eyebrow">Fleet Maintenance Services</span>
     <h2>What we handle</h2>
@@ -132,14 +135,14 @@ layout: null
     <p class="lede">Related services: <a href="oil-change-colorado-springs.html">Oil changes</a>, <a href="brake-repair-colorado-springs.html">brake repair</a>, and <a href="maintenance-colorado-springs.html">maintenance</a>.</p>
   </div>
 </section>
-<section class="band cream">
+<section class="band cream" data-progress-label="Photos">
   <div class="wrap narrow">
     <span class="eyebrow">See the same thing we see</span>
     <h2>Photos for the fleet manager</h2>
     <p class="lede">TrueFix Auto photographs what we find in Colorado Springs and sends a <a href="digital-vehicle-inspection-colorado-springs.html">digital vehicle inspection (DVI)</a> with pictures and notes to the fleet manager. They see the issue and decide what to approve.</p>
   </div>
 </section>
-<section class="band white" id="fleet-inquiry">
+<section class="band white" id="fleet-inquiry" data-progress-label="Inquiry">
   <div class="wrap narrow">
     <h2>Send a fleet inquiry</h2>
     <p id="form-thanks" hidden>Thanks, we got your message. We'll be in touch soon.</p>
@@ -161,7 +164,7 @@ layout: null
     <p>We use these details only to respond to you. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
   </div>
 </section>
-<section class="band cream">
+<section class="band cream" data-progress-label="Priority">
   <div class="wrap narrow">
     <h2>Fleet vehicles come first</h2>
     <p>Fleet vehicles get priority at the shop so they get back on the road faster.</p>
@@ -169,7 +172,7 @@ layout: null
     <p>We still quote each job before we start, and we send a <a href="digital-vehicle-inspection-colorado-springs.html">digital vehicle inspection</a> so the fleet manager can approve the work.</p>
   </div>
 </section>
-<section class="band white">
+<section class="band white" data-progress-label="FAQ">
   <div class="wrap narrow">
     <h2>Fleet questions</h2>
     <div class="faq">
@@ -184,7 +187,7 @@ layout: null
     </div>
   </div>
 </section>
-<section class="band cream fleet-close">
+<section class="band cream fleet-close" data-progress-label="Support">
   <div class="wrap narrow">
     <h2>How Can We Support Your Fleet?</h2>
     <p>We start by asking what the vehicle needs.</p>
@@ -198,6 +201,6 @@ layout: null
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
 <script>(function(){var K="tfa_fleet_sent";var f=document.getElementById("form-thanks");var fm=f?f.parentNode.querySelector("form"):document.querySelector("form");if(fm)fm.addEventListener("submit",function(){try{sessionStorage.setItem(K,"1");}catch(e){}});if(new URLSearchParams(location.search).get("sent")==="1"){var ok=false;try{ok=sessionStorage.getItem(K)==="1";sessionStorage.removeItem(K);}catch(e){}if(ok&&f)f.hidden=false;try{var u=new URL(location.href);u.searchParams.delete("sent");history.replaceState(null,"",u.pathname+u.search+u.hash);}catch(e){}}})();</script>
-<script src="js/site.js?v=36" defer></script>
+<script src="js/site.js?v=37" defer></script>
 </body>
 </html>
