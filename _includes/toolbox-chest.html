@@ -1,0 +1,58 @@
+{%- assign tb_home = include.home -%}
+{%- if tb_home -%}
+  {%- assign tb_code = "/code-lookup.html" -%}
+  {%- assign tb_warn = "/warning-lights.html" -%}
+  {%- assign tb_vin = "/vin-validator.html" -%}
+  {%- assign tb_sample = "/sample-inspection.html" -%}
+  {%- assign tb_due = "/whats-due.html" -%}
+  {%- assign tb_recall = "/recall-checker.html" -%}
+  {%- assign tb_safe = "/is-it-safe-to-drive.html" -%}
+  {%- assign tb_fluid = "/fluid-check-guide.html" -%}
+  {%- assign tb_sizes = "(max-width: 768px) 200vw, min(1100px, calc(100vw - 80px))" -%}
+{%- else -%}
+  {%- assign tb_code = "code-lookup.html" -%}
+  {%- assign tb_warn = "warning-lights.html" -%}
+  {%- assign tb_vin = "vin-validator.html" -%}
+  {%- assign tb_sample = "sample-inspection.html" -%}
+  {%- assign tb_due = "whats-due.html" -%}
+  {%- assign tb_recall = "recall-checker.html" -%}
+  {%- assign tb_safe = "is-it-safe-to-drive.html" -%}
+  {%- assign tb_fluid = "fluid-check-guide.html" -%}
+  {%- assign tb_sizes = "(max-width: 767px) 200vw, min(1180px, calc(100vw - 24px))" -%}
+{%- endif -%}
+<div class="tb-stage" id="tb-stage">
+  <picture>
+    <source srcset="img/truefix-toolbox-768.webp?v=5 768w, img/truefix-toolbox.webp?v=5 1280w" sizes="{{ tb_sizes }}" type="image/webp">
+    {%- if tb_home -%}
+    <img src="img/truefix-toolbox.jpg?v=5" srcset="img/truefix-toolbox-768.jpg?v=5 768w, img/truefix-toolbox.jpg?v=5 1280w" sizes="{{ tb_sizes }}" width="1280" height="720" alt="TrueFix Auto green rolling tool chest with Warning Lights on the pegboard and Code Lookup, VIN Decoder, Sample Inspection, Fluid Check Guide, What's due on my car?, Recall Checker, and Is It Safe to Drive? on the open hutch" loading="lazy" decoding="async">
+    {%- else -%}
+    <img src="img/truefix-toolbox.jpg?v=5" srcset="img/truefix-toolbox-768.jpg?v=5 768w, img/truefix-toolbox.jpg?v=5 1280w" sizes="{{ tb_sizes }}" width="1280" height="720" alt="TrueFix Auto green rolling tool chest with Warning Lights on the pegboard and Code Lookup, VIN Decoder, Sample Inspection, Fluid Check Guide, What's due on my car?, Recall Checker, and Is It Safe to Drive? on the open hutch" fetchpriority="high">
+    {%- endif -%}
+  </picture>
+  {%- if tb_home -%}
+  <a class="tb-stage-hitall" href="/toolbox.html" tabindex="-1" aria-hidden="true"></a>
+  {%- endif -%}
+  <span class="tb-sheen" aria-hidden="true"></span>
+  <span class="tb-spot" aria-hidden="true"></span>
+  <span class="tb-glow tb-glow-scan" aria-hidden="true"></span>
+  <span class="tb-glow tb-glow-mph" aria-hidden="true"></span>
+  <span class="tb-glow tb-glow-rpm" aria-hidden="true"></span>
+  <span class="tb-glow tb-glow-tablet" aria-hidden="true"></span>
+  <span class="tb-beacon tb-beacon-1" aria-hidden="true"></span>
+  <span class="tb-beacon tb-beacon-2" aria-hidden="true"></span>
+  <span class="tb-beacon tb-beacon-3" aria-hidden="true"></span>
+  <span class="tb-beacon tb-beacon-4" aria-hidden="true"></span>
+  <span class="tb-beacon tb-beacon-5" aria-hidden="true"></span>
+  <span class="tb-beacon tb-beacon-6" aria-hidden="true"></span>
+  <span class="tb-beacon tb-beacon-7" aria-hidden="true"></span>
+  <span class="tb-beacon tb-beacon-8" aria-hidden="true"></span>
+  <a class="tb-hit" href="{{ tb_warn }}" aria-label="Warning Lights" data-tool-name="Warning Lights" style="left:42.03%;top:14.17%;width:13.44%;height:15.56%;"></a>
+  <a class="tb-hit" href="{{ tb_code }}" aria-label="Code Lookup" data-tool-name="Code Lookup" data-dock-tool="code" style="left:13.20%;top:18.60%;width:9.20%;height:29.40%;"></a>
+  <a class="tb-hit" href="{{ tb_vin }}" aria-label="VIN Decoder" data-tool-name="VIN Decoder" data-dock-tool="vin" style="left:22.20%;top:32.40%;width:10.20%;height:16.00%;"></a>
+  <a class="tb-hit" href="{{ tb_sample }}" aria-label="Sample Inspection" data-tool-name="Sample Inspection" style="left:32.80%;top:29.40%;width:11.20%;height:19.00%;"></a>
+  <a class="tb-hit" href="{{ tb_fluid }}" aria-label="Fluid Check Guide" data-tool-name="Fluid Check Guide" style="left:48.10%;top:33.80%;width:9.00%;height:15.20%;"></a>
+  <a class="tb-hit" href="{{ tb_due }}" aria-label="What's due on my car?" data-tool-name="What's due on my car?" style="left:61.70%;top:28.60%;width:8.40%;height:20.00%;"></a>
+  <a class="tb-hit" href="{{ tb_recall }}" aria-label="Recall Checker" data-tool-name="Recall Checker" data-dock-tool="recall" style="left:69.80%;top:24.20%;width:8.20%;height:24.60%;"></a>
+  <a class="tb-hit" href="{{ tb_safe }}" aria-label="Is It Safe to Drive?" data-tool-name="Is It Safe to Drive?" style="left:77.90%;top:30.60%;width:7.20%;height:17.80%;"></a>
+  <p class="tb-readout" id="tb-readout" aria-live="polite">Tap a tool on the chest</p>
+</div>

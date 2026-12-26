@@ -1,0 +1,241 @@
+/* TrueFix homepage DVI scanning car: original SVG, forest green + gold. */
+.dvi-scan {
+  --scan-green: #1B4332;
+  --scan-deep: #0B2218;
+  --scan-mid: #153B2B;
+  --scan-gold: #D4A843;
+  --scan-glow: #38B000;
+  --scan-glow-2: #52B788;
+  --scan-good: #52B788;
+  --scan-monitor: #D4A843;
+  --scan-attention: #e25b4a;
+  color: #f4f7f4;
+}
+.dvi-scan-stage { position: relative; }
+.dvi-scan-car {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+.dvi-scan-art {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+}
+.dvi-scan-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.dvi-scan-laser {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 4%;
+  height: 22%;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: dvi-scan-laser 3.1s ease-in-out infinite;
+}
+.dvi-scan-laser-trail {
+  position: absolute;
+  inset: 0 0 2px;
+  background: linear-gradient(180deg, rgba(82, 183, 136, 0) 0%, rgba(56, 176, 0, 0.16) 62%, rgba(212, 168, 67, 0.22) 100%);
+}
+.dvi-scan-laser-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, #D4A843 14%, #9dff78 50%, #D4A843 86%, transparent 100%);
+  box-shadow: 0 0 5px #52B788, 0 0 10px rgba(212, 168, 67, 0.55);
+}
+@keyframes dvi-scan-laser {
+  0% { transform: translateY(0); opacity: 0.28; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateY(310%); opacity: 0.28; }
+}
+.dvi-scan-caption {
+  flex: none;
+  margin: 0;
+  padding: 4px 4px 5px;
+  color: #d4c48a;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  text-align: center;
+  text-transform: uppercase;
+}
+.dvi-scan-dot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.dvi-scan-sonar {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.75;
+  animation: dvi-scan-sonar 1.8s ease-out infinite;
+}
+.dvi-scan-pip {
+  position: relative;
+  display: block;
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 1.5px rgba(11, 34, 24, 0.92), 0 0 6px currentColor;
+}
+.dvi-scan-dot.is-good { color: var(--scan-good); }
+.dvi-scan-dot.is-monitor { color: var(--scan-monitor); }
+.dvi-scan-dot.is-attention { color: var(--scan-attention); }
+.dvi-scan-dot[aria-pressed="true"] .dvi-scan-pip,
+.dvi-scan-dot:focus-visible .dvi-scan-pip {
+  box-shadow: 0 0 0 1.5px #fff, 0 0 0 3px var(--scan-gold), 0 0 8px currentColor;
+}
+.dvi-scan-dot:focus-visible { outline: none; }
+@keyframes dvi-scan-sonar {
+  0% { transform: scale(0.72); opacity: 0.9; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+.dvi-scan-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-height: 40px;
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border: 1px solid rgba(212, 168, 67, 0.5);
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, #153B2B 0%, #0B2218 100%);
+  box-shadow: inset 0 0 0 1px rgba(82, 183, 136, 0.18), 0 8px 18px rgba(15, 42, 30, 0.18);
+}
+.dvi-scan-prompt {
+  margin: 0;
+  color: #d7e6d8;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.dvi-scan-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.dvi-scan-badge.is-good { color: #d8ffe4; background: rgba(82, 183, 136, 0.22); }
+.dvi-scan-badge.is-monitor { color: #ffe9b0; background: rgba(212, 168, 67, 0.22); }
+.dvi-scan-badge.is-attention { color: #ffd4ce; background: rgba(226, 91, 74, 0.22); }
+.dvi-scan-name {
+  margin: 0;
+  color: #fff;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.dvi-scan-note {
+  flex: 1 1 140px;
+  margin: 0;
+  color: #d5e4d4;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.dvi-scan-link {
+  margin-left: auto;
+  color: var(--scan-gold);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.dvi-scan-link:hover,
+.dvi-scan-link:focus-visible { color: #f0d48a; text-decoration: underline; }
+
+.dvi-home-scan {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 118px;
+  gap: 8px 10px;
+  align-items: center;
+  margin: 10px 0 0;
+}
+.dvi-home-scan .check-grid { margin: 0; gap: 8px; }
+#dvi .dvi-home .dvi-home-scan .check-grid { margin: 0; }
+.dvi-home-scan .dvi-scan--vertical { display: contents; }
+.dvi-home-scan .dvi-scan-stage--vertical {
+  grid-column: 2;
+  grid-row: 1;
+  width: 118px;
+  height: 176px;
+  padding: 5px 5px 0;
+  border: 1px solid #D4A843;
+  border-radius: 14px;
+  background:
+    radial-gradient(80% 60% at 50% 16%, rgba(82, 183, 136, 0.16), transparent 58%),
+    linear-gradient(180deg, #153B2B 0%, #0B2218 100%);
+  box-shadow: inset 0 0 0 1px rgba(82, 183, 136, 0.35), 0 8px 18px rgba(15, 42, 30, 0.16);
+}
+.dvi-home-scan .dvi-scan-readout {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin: 8px 0 12px;
+}
+#dvi .dvi-home-scan + .btns { margin-top: 0; }
+
+@media (min-width: 901px) {
+  .dvi-home-scan {
+    grid-template-columns: minmax(0, 1fr) 136px;
+    gap: 10px 16px;
+    margin: 16px 0 0;
+  }
+  .dvi-home-scan .dvi-scan-stage--vertical {
+    width: 136px;
+    height: 198px;
+  }
+  .dvi-scan-caption { font-size: 10px; }
+}
+@media (max-width: 420px) {
+  .dvi-home-scan { grid-template-columns: minmax(0, 1fr) 114px; }
+  .dvi-home-scan .dvi-scan-stage--vertical { width: 114px; height: 172px; }
+  .dvi-scan-note { flex-basis: 100%; }
+  .dvi-scan-link { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dvi-scan-laser,
+  .dvi-scan-sonar { animation: none; }
+  .dvi-scan-laser { opacity: 0.55; transform: translateY(140%); }
+  .dvi-scan-sonar { opacity: 0.45; }
+}

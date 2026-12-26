@@ -1,0 +1,96 @@
+{%- comment -%}
+  Compact Under the Hood fluid color checker for service-page photo slots.
+  Usage: {% include compact-fluid-checker.html fluid="oil" %}
+  fluid: oil | coolant | brake | transmission | steering | washer
+{%- endcomment -%}
+{%- assign cfc_key = include.fluid | default: "oil" -%}
+{%- if cfc_key == "transmission" or cfc_key == "trans" -%}
+  {%- assign cfc_id = "trans" -%}
+  {%- assign cfc_hash = "trans" -%}
+  {%- assign cfc_name = "Automatic Transmission Fluid" -%}
+{%- elsif cfc_key == "steering" or cfc_key == "steer" or cfc_key == "power-steering" -%}
+  {%- assign cfc_id = "steer" -%}
+  {%- assign cfc_hash = "steer" -%}
+  {%- assign cfc_name = "Power Steering Fluid" -%}
+{%- elsif cfc_key == "coolant" -%}
+  {%- assign cfc_id = "coolant" -%}
+  {%- assign cfc_hash = "coolant" -%}
+  {%- assign cfc_name = "Coolant" -%}
+{%- elsif cfc_key == "brake" -%}
+  {%- assign cfc_id = "brake" -%}
+  {%- assign cfc_hash = "brake" -%}
+  {%- assign cfc_name = "Brake Fluid" -%}
+{%- elsif cfc_key == "washer" -%}
+  {%- assign cfc_id = "washer" -%}
+  {%- assign cfc_hash = "washer" -%}
+  {%- assign cfc_name = "Washer Fluid" -%}
+{%- else -%}
+  {%- assign cfc_id = "oil" -%}
+  {%- assign cfc_hash = "oil" -%}
+  {%- assign cfc_name = "Engine Oil" -%}
+{%- endif -%}
+{%- assign cfc_uid = include.uid | default: "cfc-title" -%}
+<link rel="stylesheet" href="/css/compact-fluid-checker.css?v=2">
+<figure class="make-photo tfa-cfc-slot">
+  <section class="tfa-cfc" data-compact-fluid-checker data-fluid="{{ cfc_id }}" data-fluid-hash="{{ cfc_hash }}" aria-labelledby="{{ cfc_uid }}">
+    <p class="tfa-cfc-eyebrow">TRUEFIX TOOLBOX · CHECK YOUR FLUID</p>
+    <h2 class="tfa-cfc-title" id="{{ cfc_uid }}">Under the Hood · <span data-cfc-name>{{ cfc_name }}</span></h2>
+    <div class="tfa-cfc-stage">
+      <picture class="tfa-cfc-photo">
+        <source srcset="/assets/img/fluid-check-engine-bay.webp" type="image/webp">
+        <img src="/assets/img/fluid-check-engine-bay.jpg" width="1024" height="768" alt="Open-hood engine bay with glowing pins for brake fluid, oil, transmission fluid, coolant, power steering, and washer fluid" decoding="async">
+      </picture>
+      <div class="tfa-cfc-pins" data-cfc-pins role="group" aria-label="Engine bay fluid spots">
+        <button class="tfa-cfc-pin{% if cfc_id == 'brake' %} is-on{% endif %}" type="button" data-cfc-pin="brake" data-side="below" style="left:26.5%;top:21%" aria-label="Brake Fluid" aria-pressed="{% if cfc_id == 'brake' %}true{% else %}false{% endif %}"><span class="tfa-cfc-pin-dot" aria-hidden="true"></span><span class="tfa-cfc-pin-label">Brake Fluid</span></button>
+        <button class="tfa-cfc-pin{% if cfc_id == 'oil' %} is-on{% endif %}" type="button" data-cfc-pin="oil" data-side="left" style="left:62.5%;top:41.5%" aria-label="Engine Oil" aria-pressed="{% if cfc_id == 'oil' %}true{% else %}false{% endif %}"><span class="tfa-cfc-pin-dot" aria-hidden="true"></span><span class="tfa-cfc-pin-label">Engine Oil</span></button>
+        <button class="tfa-cfc-pin{% if cfc_id == 'trans' %} is-on{% endif %}" type="button" data-cfc-pin="trans" data-side="above" style="left:62%;top:20.5%" aria-label="Automatic Transmission Fluid" aria-pressed="{% if cfc_id == 'trans' %}true{% else %}false{% endif %}"><span class="tfa-cfc-pin-dot" aria-hidden="true"></span><span class="tfa-cfc-pin-label">Trans Fluid</span></button>
+        <button class="tfa-cfc-pin{% if cfc_id == 'coolant' %} is-on{% endif %}" type="button" data-cfc-pin="coolant" data-side="below" style="left:76.5%;top:22%" aria-label="Coolant" aria-pressed="{% if cfc_id == 'coolant' %}true{% else %}false{% endif %}"><span class="tfa-cfc-pin-dot" aria-hidden="true"></span><span class="tfa-cfc-pin-label">Coolant</span></button>
+        <button class="tfa-cfc-pin{% if cfc_id == 'steer' %} is-on{% endif %}" type="button" data-cfc-pin="steer" data-side="left" style="left:84.5%;top:48.5%" aria-label="Power Steering Fluid" aria-pressed="{% if cfc_id == 'steer' %}true{% else %}false{% endif %}"><span class="tfa-cfc-pin-dot" aria-hidden="true"></span><span class="tfa-cfc-pin-label">Steering</span></button>
+        <button class="tfa-cfc-pin{% if cfc_id == 'washer' %} is-on{% endif %}" type="button" data-cfc-pin="washer" data-side="left" style="left:89%;top:68%" aria-label="Washer Fluid" aria-pressed="{% if cfc_id == 'washer' %}true{% else %}false{% endif %}"><span class="tfa-cfc-pin-dot" aria-hidden="true"></span><span class="tfa-cfc-pin-label">Washer</span></button>
+      </div>
+    </div>
+    <div class="tfa-cfc-body">
+      <p class="tfa-cfc-cue">Tap the <span data-cfc-cue-name>{{ cfc_name }}</span> color you see</p>
+      <div class="tfa-cfc-groups">
+        <div class="tfa-cfc-swatches" data-cfc-group="oil" role="group" aria-label="Engine Oil colors"{% unless cfc_id == "oil" %} hidden{% endunless %}>
+          <button class="tfa-cfc-swatch" type="button" data-cfc-swatch="amber" data-verdict="good" data-label="Amber/Gold" data-note="Healthy oil is amber or gold. Check the level and keep driving."><span class="tfa-cfc-swatch-dot" style="background:#c48a1a"></span>Amber/Gold</button>
+          <button class="tfa-cfc-swatch" type="button" data-cfc-swatch="brown" data-verdict="soon" data-label="Dark Brown" data-note="Dark brown oil is due for a change. Look under the car for a slow seep before a long trip."><span class="tfa-cfc-swatch-dot" style="background:#5a3a16"></span>Dark Brown</button>
+          <button class="tfa-cfc-swatch" type="button" data-cfc-swatch="black" data-verdict="stop" data-label="Black/Gritty" data-note="Black or gritty oil is wear and sludge. Do not keep driving it."><span class="tfa-cfc-swatch-dot" style="background:#2a241c"></span>Black/Gritty</button>
+          <button class="tfa-cfc-swatch" type="button" data-cfc-swatch="milky" data-verdict="stop" data-label="Milky/Frothy" data-note="Milky or frothy oil can mean coolant in the oil. Leave the engine off and call us."><span class="tfa-cfc-swatch-dot" style="background:#d9c7a2"></span>Milky/Frothy</button>
+        </div>
+        <div class="tfa-cfc-swatches" data-cfc-group="coolant" role="group" aria-label="Coolant colors"{% unless cfc_id == "coolant" %} hidden{% endunless %}>
+          <button class="tfa-cfc-swatch" type="button" data-cfc-swatch="bright" data-verdict="good" data-label="Bright factory color" data-note="Healthy coolant is a bright factory color. Match your vehicle's spec and do not mix types."><span class="tfa-cfc-swatch-dot" style="background:#2fbf71"></span>Bright color</button>
+          <button class="tfa-cfc-swatch" type="button" data-cfc-swatch="cloudy" data-verdict="soon" data-label="Dull / cloudy" data-note="Cloudy coolant is aging. Have the freeze protection checked before the next cold snap."><span class="tfa-cfc-swatch-dot" style="background:#8a6a32"></span>Dull / cloudy</button>
+          <button class="tfa-cfc-swatch" type="button" data-cfc-swatch="rusty" data-verdict="stop" data-label="Rusty brown" data-note="Rusty coolant is eating the system. Do not open a hot cap, and do not ignore a hot engine."><span class="tfa-cfc-swatch-dot" style="background:#8a3b22"></span>Rusty brown</button>
+          <button class="tfa-cfc-swatch" type="button" data-cfc-swatch="oily" data-verdict="stop" data-label="Milky / oily" data-note="Oil in the coolant is a stop-and-check. Keep the engine off until we pressure-test it."><span class="tfa-cfc-swatch-dot" style="background:#3d4a28"></span>Milky / oily</button>
+        </div>
+        <div class="tfa-cfc-swatches" data-cfc-group="brake" role="group" aria-label="Brake Fluid colors"{% unless cfc_id == "brake" %} hidden{% endunless %}>
+          <button class="tfa-cfc-swatch" type="button" data-cfc-swatch="pale" data-verdict="good" data-label="Clear / pale yellow" data-note="Clear to pale yellow is the healthy look. Still check the level before a mountain drive."><span class="tfa-cfc-swatch-dot" style="background:#f0e2a8"></span>Clear / pale</button>
+          <button class="tfa-cfc-swatch" type="button" data-cfc-swatch="amber" data-verdict="soon" data-label="Darkening amber" data-note="Darkening brake fluid has taken on moisture. Have it tested before Ute Pass or Pikes Peak."><span class="tfa-cfc-swatch-dot" style="background:#b0893a"></span>Darkening amber</button>
+          <button class="tfa-cfc-swatch" type="button" data-cfc-swatch="dark" data-verdict="stop" data-label="Very dark / muddy" data-note="Very dark fluid or a sudden drop is a don't-drive-it brake issue. Park it and call."><span class="tfa-cfc-swatch-dot" style="background:#4a2a12"></span>Very dark</button>
+        </div>
+        <div class="tfa-cfc-swatches" data-cfc-group="trans" role="group" aria-label="Transmission Fluid colors"{% unless cfc_id == "trans" %} hidden{% endunless %}>
+          <button class="tfa-cfc-swatch" type="button" data-cfc-swatch="red" data-verdict="good" data-label="Bright red / pink" data-note="Bright red or pink is the usual healthy look. Some units use amber fluid instead."><span class="tfa-cfc-swatch-dot" style="background:#c4282d"></span>Bright red / pink</button>
+          <button class="tfa-cfc-swatch" type="button" data-cfc-swatch="brown" data-verdict="soon" data-label="Brown / burnt" data-note="Brown fluid or a burnt smell means the transmission is working too hard. Get it checked soon."><span class="tfa-cfc-swatch-dot" style="background:#7a2a22"></span>Brown / burnt</button>
+          <button class="tfa-cfc-swatch" type="button" data-cfc-swatch="black" data-verdict="stop" data-label="Black / metallic" data-note="Black fluid or metal glitter with slipping shifts is a don't-drive-it transmission."><span class="tfa-cfc-swatch-dot" style="background:#2a1612"></span>Black / metallic</button>
+        </div>
+        <div class="tfa-cfc-swatches" data-cfc-group="steer" role="group" aria-label="Power Steering Fluid colors"{% unless cfc_id == "steer" %} hidden{% endunless %}>
+          <button class="tfa-cfc-swatch" type="button" data-cfc-swatch="clear" data-verdict="good" data-label="Clear / amber / red" data-note="If the color matches the cap and the level is in range, the hydraulic system looks fine."><span class="tfa-cfc-swatch-dot" style="background:#c9a24a"></span>Clear / amber / red</button>
+          <button class="tfa-cfc-swatch" type="button" data-cfc-swatch="dark" data-verdict="soon" data-label="Dark / foamy" data-note="Dark or foamy steering fluid needs a leak check. Do not keep topping it off blindly."><span class="tfa-cfc-swatch-dot" style="background:#6d4a22"></span>Dark / foamy</button>
+          <button class="tfa-cfc-swatch" type="button" data-cfc-swatch="empty" data-verdict="stop" data-label="Empty / burnt" data-note="An empty tank or heavy steering is a don't-drive-it. Electric assist cars have no fluid to check."><span class="tfa-cfc-swatch-dot" style="background:#2c1c12"></span>Empty / burnt</button>
+        </div>
+        <div class="tfa-cfc-swatches" data-cfc-group="washer" role="group" aria-label="Washer Fluid colors"{% unless cfc_id == "washer" %} hidden{% endunless %}>
+          <button class="tfa-cfc-swatch" type="button" data-cfc-swatch="winter" data-verdict="good" data-label="Winter blue / green" data-note="Freeze-rated washer fluid is the right mix for Colorado Springs sub-zero mornings."><span class="tfa-cfc-swatch-dot" style="background:#2f7dff"></span>Winter mix</button>
+          <button class="tfa-cfc-swatch" type="button" data-cfc-swatch="summer" data-verdict="soon" data-label="Faded summer mix" data-note="Summer fluid can freeze in the lines. Swap to a freeze-rated bottle before the next cold night."><span class="tfa-cfc-swatch-dot" style="background:#8fb4e8"></span>Summer mix</button>
+          <button class="tfa-cfc-swatch" type="button" data-cfc-swatch="water" data-verdict="stop" data-label="Plain water / ice" data-note="Water in the tank can freeze and leave you with a dirty windshield. Do not drive with ice on the glass."><span class="tfa-cfc-swatch-dot" style="background:#d7e6f7"></span>Plain water / ice</button>
+        </div>
+      </div>
+      <div class="tfa-cfc-verdict" data-cfc-verdict hidden aria-live="polite">
+        <p class="tfa-cfc-badge" data-cfc-badge>Waiting for a color</p>
+        <p class="tfa-cfc-note" data-cfc-note></p>
+      </div>
+      <a class="tfa-cfc-full" data-cfc-full href="/fluid-check-guide.html#{{ cfc_hash }}">Open full Fluid Checker →</a>
+    </div>
+  </section>
+</figure>
+<script src="/js/compact-fluid-checker.js?v=1" defer></script>

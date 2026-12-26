@@ -1,0 +1,156 @@
+/* Compact Replacing Wiper Blades guide for the service-page photo slot. */
+.make-intro:has(.tfa-cwg) { align-items: start; }
+.make-intro .make-photo.tfa-cwg-slot,
+.tfa-cwg-slot {
+  margin: 0;
+  max-width: none;
+  width: 100%;
+}
+.tfa-cwg {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 8px 8px 10px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #13261b 0%, #0d1912 100%);
+  border: 1.5px solid #3d8f4a;
+  box-shadow:
+    0 0 0 1px rgba(74, 222, 128, 0.16),
+    0 10px 22px rgba(8, 16, 10, 0.22);
+  color: #fff;
+  font-family: Barlow, "Barlow Fallback", sans-serif;
+}
+.tfa-cwg *,
+.tfa-cwg *::before,
+.tfa-cwg *::after { box-sizing: border-box; }
+.tfa-cwg [hidden] { display: none !important; }
+.tfa-cwg .tfa-drive,
+.tfa-cwg-slot .tfa-drive { display: none !important; }
+.tfa-cwg-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid #2a4b32;
+  background: #0d1912;
+  color: #8bc34a;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.band .tfa-cwg h2,
+.tfa-cwg-title {
+  margin: 0 0 6px;
+  color: #fff;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  text-transform: none;
+}
+.tfa-cwg-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #141D18;
+  border: 1px solid rgba(96, 152, 72, 0.45);
+}
+.tfa-cwg-stage svg,
+.make-intro .make-photo .tfa-cwg-stage svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+.tfa-cwg-body { margin-top: 6px; }
+.band .tfa-cwg h3,
+.tfa-cwg-step {
+  margin: 0 0 3px;
+  color: #fff;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  text-transform: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tfa-cwg-copy {
+  margin: 0 0 6px;
+  color: #d7e8d4;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.tfa-cwg-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.tfa-cwg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  background: #102016;
+  color: #fff;
+  cursor: pointer;
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+}
+.tfa-cwg-btn:hover:not(:disabled) { border-color: #4ade80; }
+.tfa-cwg-btn:active:not(:disabled) {
+  background: #1a3a24;
+  border-color: #F5B800;
+  color: #F5B800;
+}
+.tfa-cwg-btn-next {
+  background: #1a3a24;
+  border-color: #4ade80;
+}
+.tfa-cwg-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.tfa-cwg-full {
+  display: inline-block;
+  margin-top: 6px;
+  color: #8bc34a;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.tfa-cwg-full:hover { text-decoration: underline; }
+.tfa-cwg :focus-visible {
+  outline: 2px solid #F5B800;
+  outline-offset: 2px;
+}
+@media (max-width: 900px) {
+  .tfa-cwg { padding: 8px 8px 8px; }
+  .band .tfa-cwg h2,
+  .tfa-cwg-title { font-size: 17px; }
+  .tfa-cwg-btn { min-height: 38px; }
+}
+@media (max-width: 420px) {
+  .band .tfa-cwg h3,
+  .tfa-cwg-step {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+  }
+}

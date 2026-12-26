@@ -1,3 +1,5 @@
+import * as ThreeNS from "./vendor/three.module.min.js";
+
 const TONES = {
   red: "#ff3b30",
   amber: "#ffb020",
@@ -26,7 +28,7 @@ const LIGHTS = [
   { id: "pads", name: "Brake pad wear light", tone: "amber", urgency: "CHECK SOON", copy: "The brake pads may be worn.", explain: "Worn pads can reduce stopping power and damage the rotors.", drive: "Yes, gently, and have the brakes checked soon.", steps: ["Avoid hard stops if you can.", "Listen for grinding or scraping.", "Have the brakes checked soon."], causes: ["Worn brake pads", "A pad wear sensor", "Uneven pad wear"] },
   { id: "esc", name: "Traction or stability light", tone: "amber", urgency: "CHECK SOON", copy: "The light stays on when the system is off or needs a check.", explain: "A steady traction or stability light can mean the system is off or has a fault.", drive: "Yes, gently. Have the system inspected.", steps: ["Drive gently.", "Check whether the system was switched off.", "Have it inspected if the light stays on."], causes: ["The system was switched off", "A wheel speed sensor fault", "A stability control fault"] },
   { id: "bulb", name: "Bulb out light", tone: "amber", urgency: "CHECK SOON", copy: "An exterior bulb may be out.", explain: "Other drivers may not see your brake lights, turn signals, or headlights.", drive: "Yes, with care, and have the bulb checked soon.", steps: ["Check headlights, brake lights, and turn signals.", "Have a failed bulb replaced.", "If the bulbs look fine, have the circuit checked."], causes: ["A burned out bulb", "A socket or wiring fault"] },
-  { id: "maint", name: "Maintenance light", tone: "amber", urgency: "CHECK SOON", copy: "A scheduled service may be due.", explain: "This light is a reminder, not a sudden failure. Book a visit when you can.", drive: "Yes. Book service when you can.", steps: ["Check the owner manual for what this reminder means on your car.", "Book a service visit.", "Do not ignore it for a long time."], causes: ["Oil life or mileage reminder", "A scheduled inspection due"] },
+  { id: "maint", name: "Maintenance light", tone: "amber", urgency: "CHECK SOON", copy: "A scheduled service may be due.", explain: "This light is a reminder, not a sudden failure. Book a visit when you can.", drive: "Yes. Book service when you can.", steps: ["Check the owner's manual for what this reminder means on your car.", "Book a service visit.", "Do not ignore it for a long time."], causes: ["Oil life or mileage reminder", "A scheduled inspection due"] },
   { id: "fuel", name: "Low fuel light", tone: "amber", urgency: "BEFORE YOU DRIVE", copy: "The tank is low. Refuel when you can do it safely.", explain: "This light is a reminder that fuel is low. Running very low can leave you stranded.", drive: "Yes. Refuel when you can do it safely.", steps: ["Plan a stop for fuel.", "Do not wait until the car sputters.", "If the car stalls, move it out of traffic if you can do that safely."], causes: ["Low fuel level", "A fuel gauge or sender fault if the tank is not low"] },
   { id: "belt", name: "Seat belt light", tone: "red", urgency: "BEFORE YOU DRIVE", copy: "A seat belt is not fastened. Buckle up before you drive.", explain: "This light stays on until the belts in use are fastened.", drive: "Yes, after everyone is buckled.", steps: ["Fasten the seat belts.", "Check that the light goes out.", "If it stays on with belts fastened, have the reminder checked."], causes: ["An unbuckled belt", "A seat sensor or buckle switch fault"] },
   { id: "door", name: "Door open light", tone: "red", urgency: "BEFORE YOU DRIVE", copy: "A door, hood, or trunk may be open.", explain: "Close it before you drive. Driving with a door or hood open is not safe.", drive: "No, not until the door, hood, or trunk is closed.", steps: ["Stop when it is safe.", "Close the open door, hood, or trunk.", "If the light stays on, have the switch checked."], causes: ["A door, hood, or trunk not fully closed", "A faulty latch switch"] },
@@ -127,58 +129,114 @@ const ALIASES = {
   "check-engine-flashing": "cel",
   "cel-flash": "cel",
   "oil-pressure": "oil",
-  "tire-pressure": "tire"
+  "tire-pressure": "tire",
+  tpms: "tire",
+  coolant: "temp",
+  temperature: "temp"
 };
 
-const canvas = document.getElementById("wl-canvas");
-const stage = document.getElementById("wl-stage");
-const screenOverlay = document.getElementById("wl-screen-overlay");
-const screenIdle = document.getElementById("wl-screen-idle");
-const screenSelected = document.getElementById("wl-screen-selected");
-const screenIconEl = document.getElementById("wl-screen-icon");
-const screenUrgencyEl = document.getElementById("wl-screen-urgency");
-const screenNameEl = document.getElementById("wl-screen-name");
-const resetBtn = document.getElementById("wl-reset");
-const result = document.getElementById("wl-result");
-const idle = document.getElementById("wl-idle");
-const resultTitle = document.getElementById("wl-title");
-const resultCopy = document.getElementById("wl-copy");
-const resultIcon = document.getElementById("wl-icon");
-const resultUrgency = document.getElementById("wl-urgency");
-const resultColor = document.getElementById("wl-color");
-const resultMarks = document.getElementById("wl-marks");
-const resultMarkNote = document.getElementById("wl-mark-note");
-const resultMarksWrap = document.getElementById("wl-marks-wrap");
-const resultDrive = document.getElementById("wl-drive");
-const resultDriveBox = document.getElementById("wl-drive-box");
-const resultSteps = document.getElementById("wl-steps");
-const resultCauses = document.getElementById("wl-causes");
-const resultService = document.getElementById("wl-service");
-const modeBox = document.getElementById("wl-mode-box");
-const modeToggle = document.getElementById("wl-mode-toggle");
-const copyBtn = document.getElementById("wl-copy-link");
-const copyStatus = document.getElementById("wl-copy-status");
-const closeBtn = document.getElementById("wl-close");
-const sheetBack = document.getElementById("wl-sheet-back");
-const tip = document.getElementById("wl-tip");
-const live = document.getElementById("wl-status");
-const fallback = document.getElementById("wl-fallback");
-const cardGrid = document.getElementById("wl-cards");
-const emptyBox = document.getElementById("wl-empty");
-const emptyMsg = document.getElementById("wl-empty-msg");
-const emptyFilter = document.getElementById("wl-empty-filter");
-const clearSearchBtn = document.getElementById("wl-clear-search");
-const showAllBtn = document.getElementById("wl-show-all");
-const hitLayer = document.getElementById("wl-hitlayer");
-const searchInput = document.getElementById("wl-search");
-const searchTop = document.getElementById("wl-search-top");
-const matchesBox = document.getElementById("wl-matches");
-const matchesTop = document.getElementById("wl-matches-top");
-const filterButtons = document.querySelectorAll("[data-filter]");
-const urgencyButtons = document.querySelectorAll("[data-urgency-filter]");
-const countEl = document.getElementById("wl-count");
-const side = document.getElementById("wl-side");
-const mobileSlot = document.getElementById("wl-mobile-slot");
+let canvas = null;
+let stage = null;
+let screenOverlay = null;
+let screenIdle = null;
+let screenSelected = null;
+let screenIconEl = null;
+let screenUrgencyEl = null;
+let screenNameEl = null;
+let resetBtn = null;
+let result = null;
+let idle = null;
+let resultTitle = null;
+let resultCopy = null;
+let resultIcon = null;
+let resultUrgency = null;
+let resultColor = null;
+let resultMarks = null;
+let resultMarkNote = null;
+let resultMarksWrap = null;
+let resultDrive = null;
+let resultDriveBox = null;
+let resultSteps = null;
+let resultCauses = null;
+let resultService = null;
+let modeBox = null;
+let modeToggle = null;
+let copyBtn = null;
+let copyStatus = null;
+let closeBtn = null;
+let sheetBack = null;
+let tip = null;
+let live = null;
+let fallback = null;
+let cardGrid = null;
+let emptyBox = null;
+let emptyMsg = null;
+let emptyFilter = null;
+let clearSearchBtn = null;
+let showAllBtn = null;
+let hitLayer = null;
+let searchInput = null;
+let searchTop = null;
+let matchesBox = null;
+let matchesTop = null;
+let filterButtons = [];
+let urgencyButtons = [];
+let countEl = null;
+let side = null;
+let mobileSlot = null;
+
+function bindDom() {
+  liveDisposed = false;
+  canvas = document.getElementById("wl-canvas");
+  stage = document.getElementById("wl-stage");
+  screenOverlay = document.getElementById("wl-screen-overlay");
+  screenIdle = document.getElementById("wl-screen-idle");
+  screenSelected = document.getElementById("wl-screen-selected");
+  screenIconEl = document.getElementById("wl-screen-icon");
+  screenUrgencyEl = document.getElementById("wl-screen-urgency");
+  screenNameEl = document.getElementById("wl-screen-name");
+  resetBtn = document.getElementById("wl-reset");
+  result = document.getElementById("wl-result");
+  idle = document.getElementById("wl-idle");
+  resultTitle = document.getElementById("wl-title");
+  resultCopy = document.getElementById("wl-copy");
+  resultIcon = document.getElementById("wl-icon");
+  resultUrgency = document.getElementById("wl-urgency");
+  resultColor = document.getElementById("wl-color");
+  resultMarks = document.getElementById("wl-marks");
+  resultMarkNote = document.getElementById("wl-mark-note");
+  resultMarksWrap = document.getElementById("wl-marks-wrap");
+  resultDrive = document.getElementById("wl-drive");
+  resultDriveBox = document.getElementById("wl-drive-box");
+  resultSteps = document.getElementById("wl-steps");
+  resultCauses = document.getElementById("wl-causes");
+  resultService = document.getElementById("wl-service");
+  modeBox = document.getElementById("wl-mode-box");
+  modeToggle = document.getElementById("wl-mode-toggle");
+  copyBtn = document.getElementById("wl-copy-link");
+  copyStatus = document.getElementById("wl-copy-status");
+  closeBtn = document.getElementById("wl-close");
+  sheetBack = document.getElementById("wl-sheet-back");
+  tip = document.getElementById("wl-tip");
+  live = document.getElementById("wl-status");
+  fallback = document.getElementById("wl-fallback");
+  cardGrid = document.getElementById("wl-cards");
+  emptyBox = document.getElementById("wl-empty");
+  emptyMsg = document.getElementById("wl-empty-msg");
+  emptyFilter = document.getElementById("wl-empty-filter");
+  clearSearchBtn = document.getElementById("wl-clear-search");
+  showAllBtn = document.getElementById("wl-show-all");
+  hitLayer = document.getElementById("wl-hitlayer");
+  searchInput = document.getElementById("wl-search");
+  searchTop = document.getElementById("wl-search-top");
+  matchesBox = document.getElementById("wl-matches");
+  matchesTop = document.getElementById("wl-matches-top");
+  filterButtons = document.querySelectorAll("[data-filter]");
+  urgencyButtons = document.querySelectorAll("[data-urgency-filter]");
+  countEl = document.getElementById("wl-count");
+  side = document.getElementById("wl-side");
+  mobileSlot = document.getElementById("wl-mobile-slot");
+}
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const iconCache = {};
@@ -190,6 +248,8 @@ let sheetOpen = false;
 let lastTrigger = null;
 let lastAutoQuery = "";
 let maxAnisotropy = 8;
+let liveRenderer = null;
+let liveDisposed = false;
 
 function trackEvent(name, params) {
   if (typeof window.gtag === "function") {
@@ -251,6 +311,25 @@ function writeLightParam(id, mode) {
     window.history.replaceState({}, "", next);
   }
 }
+
+const ICON_SHIFT = {
+  temp: [0.5, 8.5],
+  oil: [-8, 2.5],
+  trans: [-6, -1.5],
+  airbag: [-10.5, 3.5],
+  steer: [0.5, 2],
+  tire: [0.5, 7.5],
+  pads: [0.5, -4.5],
+  esc: [-10.5, -27],
+  bulb: [-11, 1],
+  maint: [1.5, -2],
+  fuel: [1.5, -5.5],
+  door: [0.5, -3.5],
+  washer: [0.5, 3.5],
+  glow: [-13.5, -13.5],
+  lamps: [-7.5, 0.5],
+  highbeam: [-10.5, 0.5]
+};
 
 function iconUrl(id) {
   if (!iconCache[id]) iconCache[id] = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(symbolSvg(lightById(id)));
@@ -317,7 +396,10 @@ function showCopy(id, mode) {
   if (idle) idle.hidden = true;
   if (resultTitle) resultTitle.textContent = view.name;
   if (resultCopy) resultCopy.textContent = view.explain;
-  if (resultIcon) resultIcon.src = iconUrl(view.id);
+  if (resultIcon) {
+    resultIcon.src = iconUrl(view.id);
+    resultIcon.alt = view.name + " dashboard warning light icon";
+  }
   if (resultUrgency) {
     resultUrgency.textContent = view.urgency;
     resultUrgency.setAttribute("data-urgency", view.urgency);
@@ -391,7 +473,10 @@ function selectLight(id, mode, source, trigger) {
   showCopy(resolved, nextMode);
   const useSheet = source === "card" || source === "match" || (source === "mode" && sheetOpen);
   placePanel(useSheet);
-  if (sceneApi) sceneApi.highlight(resolved, nextMode);
+  if (sceneApi) {
+    if (typeof sceneApi.resume === "function") sceneApi.resume();
+    sceneApi.highlight(resolved, nextMode);
+  }
   if (source !== "url" && source !== "api") {
     const view = viewFor(resolved, nextMode);
     if (view) {
@@ -648,7 +733,7 @@ function renderMatches(q) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "wl-match";
-      btn.innerHTML = '<img alt="" src="' + iconUrl(item.id) + '"><span><strong></strong><span></span></span>';
+      btn.innerHTML = '<img alt="" src="' + iconUrl(item.id) + '" loading="lazy" decoding="async"><span><strong></strong><span></span></span>';
       btn.querySelector("strong").textContent = item.name;
       btn.querySelector("span span").textContent = item.copy;
       btn.addEventListener("click", () => selectLight(item.id, item.mode, "match"));
@@ -668,7 +753,7 @@ function buildCards() {
     btn.setAttribute("data-tone", info.tone);
     btn.setAttribute("aria-pressed", "false");
     btn.setAttribute("aria-label", info.name);
-    btn.innerHTML = '<img alt="" src="' + iconUrl(info.id) + '"><span class="wl-card-name"></span><span class="wl-card-copy"></span><span class="wl-card-foot"><span class="wl-card-urgency"></span></span>';
+    btn.innerHTML = '<img alt="" src="' + iconUrl(info.id) + '" loading="lazy" decoding="async"><span class="wl-card-name"></span><span class="wl-card-copy"></span><span class="wl-card-foot"><span class="wl-card-urgency"></span></span>';
     btn.querySelector(".wl-card-name").textContent = info.name;
     btn.querySelector(".wl-card-copy").textContent = info.copy;
     btn.querySelector(".wl-card-urgency").textContent = info.urgency;
@@ -717,6 +802,9 @@ function readStart() {
   const params = new URLSearchParams(window.location.search);
   let raw = params.get("light") || "";
   let mode = params.get("mode") || "";
+  if (!raw && window.location.hash) {
+    raw = decodeURIComponent(window.location.hash.replace(/^#/, "")).trim();
+  }
   if (raw === "check-engine-flashing" || raw === "cel-flash") mode = "flashing";
   const id = resolveId(raw);
   if (id === "esc" && (mode === "flashing" || mode === "flashes-briefly")) mode = "flashes";
@@ -724,6 +812,8 @@ function readStart() {
   return { id, mode };
 }
 
+function startUi() {
+bindDom();
 buildCards();
 if (searchInput) searchInput.addEventListener("input", () => syncSearch(searchInput, searchTop));
 if (searchTop) searchTop.addEventListener("input", () => syncSearch(searchTop, searchInput));
@@ -787,6 +877,10 @@ document.querySelectorAll("#wl-result .wl-actions .btn-book").forEach((btn) => {
 
 const start = readStart();
 if (start.id) selectLight(start.id, start.mode, "url");
+window.addEventListener("hashchange", () => {
+  const next = readStart();
+  if (next.id) selectLight(next.id, next.mode, "url");
+});
 
 window.__tfaDash = {
   get ready() { return Boolean(sceneApi && sceneApi.ready); },
@@ -801,24 +895,48 @@ window.__tfaDash = {
   reset: resetSelection
 };
 
+window.__tfaLightsDispose = function () {
+  liveDisposed = true;
+  try { if (liveRenderer) liveRenderer.dispose(); } catch (err) {}
+  liveRenderer = null;
+  sceneApi = null;
+};
+
 if (!canvas || !window.WebGLRenderingContext) {
   if (fallback) fallback.hidden = false;
 } else {
-  import("./vendor/three.module.min.js").then((mod) => {
-    THREE = mod;
-    const boot = () => {
-      Promise.resolve(startScene()).catch(() => {
-        if (fallback) fallback.hidden = false;
-      });
-    };
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(boot).catch(boot);
-    else boot();
-  }).catch(() => {
-    if (fallback) fallback.hidden = false;
+  THREE = ThreeNS;
+  const bootScene = () => {
+    Promise.resolve(startScene()).catch(() => {
+      if (fallback) fallback.hidden = false;
+    });
+  };
+  if (typeof window.requestAnimationFrame === "function") {
+    window.requestAnimationFrame(() => window.requestAnimationFrame(bootScene));
+  } else {
+    window.setTimeout(bootScene, 0);
+  }
+}
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", startUi);
+} else {
+  startUi();
+}
+
+function yieldFrame() {
+  return new Promise((resolve) => {
+    if (typeof window.requestAnimationFrame === "function") {
+      window.requestAnimationFrame(() => resolve());
+    } else {
+      window.setTimeout(resolve, 0);
+    }
   });
 }
 
 async function startScene() {
+  await yieldFrame();
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,
@@ -830,8 +948,10 @@ async function startScene() {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.18;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   maxAnisotropy = renderer.capabilities.getMaxAnisotropy() || 8;
+  liveRenderer = renderer;
+  await yieldFrame();
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x030508);
@@ -843,7 +963,7 @@ async function startScene() {
   const key = new THREE.DirectionalLight(0xfff4e4, 1.72);
   key.position.set(-2.6, 4.6, 5.6);
   key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.mapSize.set(1024, 1024);
   scene.add(key);
   const fill = new THREE.DirectionalLight(0x9ec4ea, 0.62);
   fill.position.set(3.6, 1.6, 3.2);
@@ -854,6 +974,7 @@ async function startScene() {
   const edge = new THREE.DirectionalLight(0xf5b800, 0.22);
   edge.position.set(-3.2, 0.4, -2.2);
   scene.add(edge);
+  await yieldFrame();
 
   const housingMat = new THREE.MeshStandardMaterial({ color: 0x1b2430, roughness: 0.5, metalness: 0.3 });
   const hoodMat = new THREE.MeshStandardMaterial({ color: 0x17202b, roughness: 0.48, metalness: 0.28 });
@@ -870,6 +991,7 @@ async function startScene() {
   hood.rotation.x = -0.22;
   hood.castShadow = true;
   cluster.add(hood);
+  await yieldFrame();
 
   const lip = new THREE.Mesh(curvedHousing(5.92, 0.28, 0.42, 0.18), hoodMat);
   lip.position.set(0, -1.62, 0.06);
@@ -887,19 +1009,23 @@ async function startScene() {
   const screen = makeCenterScreen();
   screen.position.set(0, 0.52, 0.3);
   cluster.add(screen);
+  await yieldFrame();
 
   const leftGauge = makeGauge({ label: "MPH", max: 140, major: 20, redFrom: null, needleT: 0 });
   leftGauge.position.set(-1.72, 0.52, 0.28);
   cluster.add(leftGauge);
+  await yieldFrame();
 
   const rightGauge = makeGauge({ label: "RPM", max: 8, major: 1, redFrom: 6, needleT: 0.1, suffix: "x1000" });
   rightGauge.position.set(1.72, 0.52, 0.28);
   cluster.add(rightGauge);
+  await yieldFrame();
 
   const pickables = [];
   const lightNodes = {};
   const cols = 11;
-  LIGHTS.forEach((info, index) => {
+  for (let index = 0; index < LIGHTS.length; index++) {
+    const info = LIGHTS[index];
     const row = index < cols ? 0 : 1;
     const col = index < cols ? index : index - cols;
     const count = row === 0 ? cols : LIGHTS.length - cols;
@@ -911,7 +1037,9 @@ async function startScene() {
     cluster.add(node.group);
     lightNodes[info.id] = node;
     pickables.push(node.hit);
-  });
+    if (index === 10 || index === 16) await yieldFrame();
+  }
+  await yieldFrame();
 
   const clusterBox = new THREE.Box3().setFromObject(cluster);
   const defaultView = {
@@ -945,20 +1073,27 @@ async function startScene() {
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
 
-  try {
-    const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all([
+  let bloomReady = Promise.resolve();
+  function loadBloom() {
+    bloomReady = Promise.all([
       import("./vendor/addons/postprocessing/EffectComposer.js"),
       import("./vendor/addons/postprocessing/RenderPass.js"),
       import("./vendor/addons/postprocessing/UnrealBloomPass.js"),
       import("./vendor/addons/postprocessing/OutputPass.js")
-    ]);
-    composer = new EffectComposer(renderer);
-    composer.addPass(new RenderPass(scene, camera));
-    const bloomPass = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.14, 0.22, 0.94);
-    composer.addPass(bloomPass);
-    composer.addPass(new OutputPass());
-  } catch (err) {
-    composer = null;
+    ]).then(async ([{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }]) => {
+      await yieldFrame();
+      composer = new EffectComposer(renderer);
+      composer.addPass(new RenderPass(scene, camera));
+      await yieldFrame();
+      const bloomPass = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.14, 0.22, 0.94);
+      composer.addPass(bloomPass);
+      composer.addPass(new OutputPass());
+      composer.setPixelRatio(renderer.getPixelRatio());
+      composer.setSize(Math.max(1, stage.clientWidth), Math.max(1, stage.clientHeight));
+    }).catch(() => {
+      composer = null;
+    });
+    return bloomReady;
   }
 
   function fitDistance(compact) {
@@ -1023,6 +1158,7 @@ async function startScene() {
     targetRotX = 0.04;
     targetRotY = THREE.MathUtils.clamp(-world.x * 0.03, -0.08, 0.08);
     if (animate) animating = true;
+    requestRender();
   }
 
   function paintLights(activeId) {
@@ -1058,6 +1194,7 @@ async function startScene() {
     targetRotX = defaultView.rotX;
     targetRotY = defaultView.rotY;
     animating = true;
+    requestRender();
   }
 
   function setScreen(view) {
@@ -1188,16 +1325,58 @@ async function startScene() {
     }
   }
 
+  function canvasPoint(world) {
+    const rect = canvas.getBoundingClientRect();
+    const projected = world.clone().project(camera);
+    return {
+      x: rect.left + (projected.x * 0.5 + 0.5) * rect.width,
+      y: rect.top + (-projected.y * 0.5 + 0.5) * rect.height
+    };
+  }
+
   function projectLight(id) {
     const node = lightNodes[id];
     if (!node) return null;
     const world = new THREE.Vector3();
     node.group.getWorldPosition(world);
-    world.project(camera);
-    const rect = canvas.getBoundingClientRect();
+    return canvasPoint(world);
+  }
+
+  function projectLightBox(id) {
+    const node = lightNodes[id];
+    if (!node || !canvas) return null;
+    node.group.updateWorldMatrix(true, false);
+    const scale = node.group.scale.x || 1;
+    const half = 0.19 * scale;
+    const corners = [
+      new THREE.Vector3(-half, half, 0),
+      new THREE.Vector3(half, half, 0),
+      new THREE.Vector3(-half, -half, 0),
+      new THREE.Vector3(half, -half, 0)
+    ];
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    corners.forEach((corner) => {
+      node.group.localToWorld(corner);
+      const point = canvasPoint(corner);
+      minX = Math.min(minX, point.x);
+      minY = Math.min(minY, point.y);
+      maxX = Math.max(maxX, point.x);
+      maxY = Math.max(maxY, point.y);
+    });
+    if (!Number.isFinite(minX) || maxX - minX < 4 || maxY - minY < 4) {
+      const point = projectLight(id);
+      if (!point) return null;
+      return { x: point.x, y: point.y, w: 18, h: 18 };
+    }
+    const pad = 3;
     return {
-      x: rect.left + (world.x * 0.5 + 0.5) * rect.width,
-      y: rect.top + (-world.y * 0.5 + 0.5) * rect.height
+      x: (minX + maxX) / 2,
+      y: (minY + maxY) / 2,
+      w: maxX - minX + pad * 2,
+      h: maxY - minY + pad * 2
     };
   }
 
@@ -1213,19 +1392,22 @@ async function startScene() {
 
   function pickAt(clientX, clientY) {
     const mobile = window.innerWidth <= 767;
-    const maxDist = mobile ? 22 : 18;
     let best = "";
     let bestDist = Infinity;
+    let bestLimit = mobile ? 22 : 18;
     LIGHTS.forEach((info) => {
-      const point = projectLight(info.id);
+      const box = projectLightBox(info.id);
+      const point = box || projectLight(info.id);
       if (!point) return;
       const dist = Math.hypot(clientX - point.x, clientY - point.y);
       if (dist < bestDist) {
         bestDist = dist;
         best = info.id;
+        const span = box ? Math.max(box.w, box.h) : 0;
+        bestLimit = Math.max(mobile ? 22 : 18, span * 0.62);
       }
     });
-    if (best && bestDist <= maxDist) return best;
+    if (best && bestDist <= bestLimit) return best;
     const rect = canvas.getBoundingClientRect();
     pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
     pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
@@ -1235,17 +1417,21 @@ async function startScene() {
   }
 
   function syncHitLayer() {
-    if (!hitLayer) return;
-    const rect = stage.getBoundingClientRect();
-    const mobile = window.innerWidth <= 767;
+    if (!hitLayer || !canvas || !stage) return;
+    const stageRect = stage.getBoundingClientRect();
+    const canvasRect = canvas.getBoundingClientRect();
+    hitLayer.style.left = canvasRect.left - stageRect.left + "px";
+    hitLayer.style.top = canvasRect.top - stageRect.top + "px";
+    hitLayer.style.width = canvasRect.width + "px";
+    hitLayer.style.height = canvasRect.height + "px";
     LIGHTS.forEach((info) => {
       const btn = hitLayer.querySelector('.wl-hit[data-light="' + info.id + '"]');
-      const point = projectLight(info.id);
-      if (!btn || !point) return;
-      btn.style.left = point.x - rect.left + "px";
-      btn.style.top = point.y - rect.top + "px";
-      btn.style.width = (mobile ? 44 : 36) + "px";
-      btn.style.height = (mobile ? 44 : 36) + "px";
+      const box = projectLightBox(info.id);
+      if (!btn || !box) return;
+      btn.style.left = box.x - canvasRect.left + "px";
+      btn.style.top = box.y - canvasRect.top + "px";
+      btn.style.width = box.w + "px";
+      btn.style.height = box.h + "px";
     });
   }
 
@@ -1288,6 +1474,7 @@ async function startScene() {
     cluster.rotation.y = targetRotY;
     cluster.rotation.x = targetRotX;
     animating = false;
+    requestRender();
   });
 
   function endPointer(event) {
@@ -1318,16 +1505,53 @@ async function startScene() {
     paintLights(selectedId);
     if (id) showHoverTip(id);
     else if (tip) tip.hidden = true;
+    requestRender();
   });
   canvas.addEventListener("pointerleave", () => {
     hoverId = "";
     paintLights(selectedId);
     if (tip) tip.hidden = true;
+    requestRender();
   });
+  let frameQueued = false;
+  let canvasVisible = true;
+  function canRender() {
+    return !liveDisposed && canvasVisible && document.visibilityState !== "hidden";
+  }
+  function requestRender() {
+    if (frameQueued || !canRender()) return;
+    frameQueued = true;
+    requestAnimationFrame(tick);
+  }
+  function resumeRender() {
+    canvasVisible = true;
+    requestRender();
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") return;
+    requestRender();
+  });
+  if (typeof IntersectionObserver === "function") {
+    const visWatch = new IntersectionObserver((entries) => {
+      canvasVisible = entries.some((entry) => entry.isIntersecting);
+      if (canvasVisible) requestRender();
+    }, { rootMargin: "100px", threshold: 0 });
+    visWatch.observe(stage || canvas);
+  }
+
   window.addEventListener("resize", () => {
     resize();
     if (selectedId) placePanel(sheetOpen);
+    requestRender();
   });
+  if (typeof ResizeObserver === "function" && stage) {
+    const stageWatch = new ResizeObserver(() => {
+      resize();
+      if (selectedId) placePanel(sheetOpen);
+      requestRender();
+    });
+    stageWatch.observe(stage);
+  }
   if (hitLayer) {
     hitLayer.innerHTML = "";
     LIGHTS.forEach((info) => {
@@ -1347,8 +1571,12 @@ async function startScene() {
   if (selectedId) highlight(selectedId);
 
   function tick() {
+    if (liveDisposed) return;
+    frameQueued = false;
+    if (!canRender()) return;
     const dt = Math.min(clock.getDelta(), 0.05);
     const cel = lightNodes.cel;
+    const flashing = Boolean(cel && selectedId === "cel" && selectedMode === "flashing" && !reduceMotion);
     if (cel && selectedId === "cel" && selectedMode === "flashing") {
       const on = reduceMotion ? true : Math.sin(clock.elapsedTime * 8) > 0;
       cel.glow.material.opacity = on ? 0.42 : 0.1;
@@ -1398,15 +1626,25 @@ async function startScene() {
       ready = true;
       stage.classList.add("is-ready");
     }
-    requestAnimationFrame(tick);
+    if (animating || dragging || flashing) requestRender();
   }
-  requestAnimationFrame(tick);
+  await yieldFrame();
+  requestRender();
+  const startBloom = () => {
+    loadBloom().then(() => requestRender());
+  };
+  if (typeof window.requestIdleCallback === "function") {
+    window.requestIdleCallback(startBloom, { timeout: 400 });
+  } else {
+    window.setTimeout(startBloom, 0);
+  }
 
   sceneApi = {
     get ready() { return ready; },
     get animating() { return animating; },
     highlight,
     clear: clearHighlight,
+    resume: resumeRender,
     setScreen,
     getState() {
       return {
@@ -1808,7 +2046,7 @@ function symbolSvg(info) {
   const color = TONES[info.tone];
   const paths = {
     brake: '<circle cx="128" cy="128" r="30"/><path d="M78 78a70 70 0 0 0 0 100"/><path d="M178 78a70 70 0 0 1 0 100"/><text x="128" y="140" text-anchor="middle" font-size="44" font-family="Arial" font-weight="700" fill="' + color + '" stroke="none">!</text>',
-    temp: '<path d="M116 46v92a30 30 0 1 0 24 0V46a12 12 0 0 0-24 0z"/><path d="M128 78v78"/><circle cx="128" cy="168" r="12" fill="' + color + '"/><path d="M62 206c20-16 40 0 60 0s40-16 60 0 40 16 60 0"/>',
+    temp: '<path d="M116 46v92a30 30 0 1 0 24 0V46a12 12 0 0 0-24 0z"/><path d="M128 78v78"/><circle cx="128" cy="168" r="12" fill="' + color + '"/><path d="M73 206c18-14 37 0 55 0s37-14 55 0"/>',
     oil: '<path d="M40 118h108l20-20h40v72h-40l-20-16H40z"/><path d="M74 118V96h46v22"/><path d="M86 96V82h22v14"/><path d="M226 126c16 22 0 44-16 22 0-10 7-18 16-22z"/>',
     trans: '<circle cx="118" cy="118" r="46"/><circle cx="118" cy="118" r="16"/><path d="M118 62v16M118 158v16M62 118h16M158 118h16M80 80l12 12M144 144l12 12M80 156l12-12M144 92l12-12"/><path d="M176 86v70a22 22 0 1 0 18 0V86a9 9 0 0 0-18 0z"/><path d="M185 108v52"/>',
     cel: '<path d="M48 120h22V94h108v16h28l16 18v38h-22v18H94L72 168H48z"/><path d="M36 106v74"/><path d="M114 94V74h36v20"/>',
@@ -1831,5 +2069,9 @@ function symbolSvg(info) {
     cruise: '<circle cx="128" cy="128" r="70"/><path d="M128 128l48-32"/><circle cx="128" cy="128" r="10" fill="' + color + '"/><path d="M128 58v16M198 128h-16M128 198v-16M58 128h16"/>'
   };
   const body = paths[info.id] || paths.cel;
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none" stroke="' + color + '" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">' + body + "</svg>";
+  const shift = ICON_SHIFT[info.id] || [0, 0];
+  const inner = shift[0] || shift[1]
+    ? '<g transform="translate(' + shift[0] + " " + shift[1] + ')">' + body + "</g>"
+    : body;
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none" stroke="' + color + '" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">' + inner + "</svg>";
 }

@@ -1,0 +1,37 @@
+{%- assign obd_uid = include.uid | default: "obd-card-title" -%}
+{%- assign obd_codes = include.codes | default: "P0420,P0300,P0171,P0455" | split: "," -%}
+{%- assign obd_placeholder = obd_codes | first | strip -%}
+<section class="tfa-tb-card tfa-tb-card-obd" data-obd-card aria-labelledby="{{ obd_uid }}">
+  <h2 id="{{ obd_uid }}">OBD2 Code Lookup</h2>
+  <div class="tfa-tb-card-head">
+    <p class="tfa-tb-card-label"><span class="tfa-tb-card-dot" aria-hidden="true"></span>TrueFix Toolbox · OBD2 code lookup</p>
+    <p class="tfa-tb-card-cue">Type a code or tap a common one</p>
+  </div>
+  <div class="tfa-tb-card-strip">
+    <label class="tfa-tb-card-field">Code
+      <input data-obd-input type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="{{ obd_placeholder }}">
+    </label>
+    <div class="tfa-tb-card-pills" role="group" aria-label="Common codes">
+      {%- for obd_code in obd_codes -%}
+      {%- assign obd_chip = obd_code | strip -%}
+      <button class="tfa-tb-card-chip" type="button" data-obd-chip="{{ obd_chip }}">{{ obd_chip }}</button>
+      {%- endfor -%}
+    </div>
+  </div>
+  <div class="tfa-tb-card-result" data-obd-result hidden aria-live="polite">
+    <p class="tfa-tb-card-kicker">Code readout</p>
+    <p class="tfa-tb-card-badge" data-obd-badge>Waiting for a code</p>
+    <p class="tfa-tb-card-status" data-obd-status>—</p>
+    <p data-obd-detail>Enter a code such as {{ obd_placeholder }}.</p>
+    <p class="tfa-tb-card-note" data-obd-note hidden></p>
+    <div class="tfa-tb-card-share">
+      <button type="button" data-obd-copy>Copy Result</button>
+      <button type="button" data-obd-share>Share</button>
+      <button class="tfa-tb-card-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
+    </div>
+    <div class="tfa-tb-card-links">
+      <a class="tfa-tb-card-full" data-obd-full href="/code-lookup.html">Open the full Code Lookup →</a>
+      <a class="tfa-tb-card-toolbox" href="/toolbox.html">Explore TrueFix Toolbox →</a>
+    </div>
+  </div>
+</section>

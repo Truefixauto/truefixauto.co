@@ -1,0 +1,32 @@
+{%- assign psi_uid = include.uid | default: "psi-card-title" -%}
+<section class="tfa-tb-card js-psi-calc" data-psi-card aria-labelledby="{{ psi_uid }}">
+  <h2 id="{{ psi_uid }}">Tire Pressure Calculator</h2>
+  <div class="tfa-tb-card-head">
+    <p class="tfa-tb-card-label"><span class="tfa-tb-card-dot" aria-hidden="true"></span>TrueFix Toolbox · Tire pressure check</p>
+    <p class="tfa-tb-card-cue">Door-jamb PSI vs the gauge. Low pressure shows up as pull and uneven wear.</p>
+  </div>
+  <div class="tfa-tb-card-strip">
+    <label class="tfa-tb-card-field">Door-jamb PSI
+      <input data-psi-target type="number" inputmode="decimal" min="1" step="0.5" placeholder="32">
+    </label>
+    <label class="tfa-tb-card-field">Current PSI
+      <input data-psi-gauge type="number" inputmode="decimal" min="0" step="0.5" placeholder="29">
+    </label>
+    <span class="tfa-tb-card-live is-wait" data-psi-live>Waiting for PSI</span>
+  </div>
+  <div class="tfa-tb-card-result" data-psi-result hidden aria-live="polite">
+    <p class="tfa-tb-card-kicker">PSI to add or release</p>
+    <p class="tfa-tb-card-badge" data-psi-badge>Waiting for PSI</p>
+    <p class="tfa-tb-card-status" data-psi-status>—</p>
+    <p data-psi-action>Enter the door-jamb PSI and the gauge reading.</p>
+    <p class="tfa-tb-card-note" data-psi-note hidden></p>
+    <div class="tfa-tb-card-share">
+      <button type="button" data-psi-copy>Copy Result</button>
+      <button type="button" data-psi-share>Share</button>
+      <button class="tfa-tb-card-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
+    </div>
+    <div class="tfa-tb-card-links">
+      <a class="tfa-tb-card-toolbox" href="/toolbox.html">Explore TrueFix Toolbox →</a>
+    </div>
+  </div>
+</section>

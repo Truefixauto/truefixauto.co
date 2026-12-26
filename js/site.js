@@ -1,3 +1,93 @@
+/* Hide the floating Safe to Drive car on every Toolbox and Community Resources page.
+   Template markup already skips the launcher; this removes a cached copy if one is still in the HTML. */
+(function () {
+  var HIDE_FILES = {
+    "toolbox.html": 1,
+    "toolbox": 1,
+    "code-lookup.html": 1,
+    "code-lookup": 1,
+    "obd2-code-lookup.html": 1,
+    "obd2-code-lookup": 1,
+    "warning-lights.html": 1,
+    "warning-lights": 1,
+    "vin-validator.html": 1,
+    "vin-validator": 1,
+    "sample-inspection.html": 1,
+    "sample-inspection": 1,
+    "fluid-check-guide.html": 1,
+    "fluid-check-guide": 1,
+    "fluid-color-checker.html": 1,
+    "fluid-color-checker": 1,
+    "whats-due.html": 1,
+    "whats-due": 1,
+    "recall-checker.html": 1,
+    "recall-checker": 1,
+    "is-it-safe-to-drive.html": 1,
+    "is-it-safe-to-drive": 1,
+    "jump-start-a-car.html": 1,
+    "jump-start-a-car": 1,
+    "changing-a-flat-tire.html": 1,
+    "changing-a-flat-tire": 1,
+    "checking-engine-oil.html": 1,
+    "checking-engine-oil": 1,
+    "checking-tire-pressure.html": 1,
+    "checking-tire-pressure": 1,
+    "checking-coolant.html": 1,
+    "checking-coolant": 1,
+    "replacing-wiper-blades.html": 1,
+    "replacing-wiper-blades": 1,
+    "first-car-checklist.html": 1,
+    "first-car-checklist": 1
+  };
+  var HIDE_IDS = {
+    "tfa-toolbox": 1,
+    "tfa-codes": 1,
+    "tfa-lights": 1,
+    "tfa-vin": 1,
+    "tfa-sample": 1,
+    "tfa-fluids": 1,
+    "tfa-due": 1,
+    "tfa-recall": 1,
+    "tfa-safe": 1,
+    "tfa-jump": 1,
+    "tfa-guide": 1
+  };
+
+  function fileOf(path) {
+    var clean = String(path || "").split("?")[0].split("#")[0].replace(/\/+$/, "");
+    var parts = clean.split("/");
+    return (parts[parts.length - 1] || "").toLowerCase();
+  }
+
+  function shouldHide() {
+    var body = document.body;
+    if (body) {
+      if (body.classList.contains("tfa-hide-drive")) return true;
+      if (body.id && HIDE_IDS[body.id]) return true;
+    }
+    var file = fileOf(location.pathname);
+    if (!file || file === "index.html") {
+      var path = String(location.pathname || "").replace(/\/+$/, "").toLowerCase();
+      if (path === "/toolbox" || path.slice(-8) === "/toolbox") return true;
+    }
+    return !!HIDE_FILES[file];
+  }
+
+  function stripDrive() {
+    if (!shouldHide()) return;
+    var nodes = document.querySelectorAll("#tfa-drive, .tfa-drive, .tfa-drive-launch");
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      var root = node.id === "tfa-drive" ? node : (node.closest ? node.closest("#tfa-drive, .tfa-drive") : node);
+      if (root && root.parentNode) root.parentNode.removeChild(root);
+    }
+  }
+
+  stripDrive();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", stripDrive);
+  window.addEventListener("pageshow", stripDrive);
+})();
+
 /* TrueFix Auto owner settings.
    Change the values below. You do not need to edit the page layout.
    Hours: winter close is 5:00 PM. When daylight saving time returns in spring,
@@ -883,4 +973,515 @@ tfaReady(function () {
       });
     });
   });
+})();
+
+(function () {
+  function prefix() {
+    var path = window.location.pathname || "";
+    if (/\/(blog|vehicles|diesel|en|es)\//.test(path)) return "../";
+    return "";
+  }
+  function loadExperience() {
+    var root = prefix();
+    if (!document.querySelector('link[data-tfa-progress-css]')) {
+      var css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = root + "css/page-progress.css?v=8";
+      css.setAttribute("data-tfa-progress-css", "1");
+      document.head.appendChild(css);
+    }
+    if (document.querySelector('script[data-tfa-progress-js]')) return;
+    var script = document.createElement("script");
+    script.src = root + "js/page-progress.js?v=8";
+    script.defer = true;
+    script.setAttribute("data-tfa-progress-js", "1");
+    document.body.appendChild(script);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loadExperience);
+  else loadExperience();
+})();
+
+/* Phase 3 interactive upgrades. Tiny vanilla JS, no libraries. */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var es = document.documentElement.lang === "es";
+  var SHOP = "3cb3215a-6490-4fc7-a79a-b58e09e67d48";
+
+  function book() {
+    if (typeof onShowBooking === "function") onShowBooking(SHOP);
+    else location.href = "https://booking.tekmetric.com/?shop=" + SHOP;
+  }
+
+  var homeReviews = !!document.getElementById("reviews");
+  var COUNT_MS = homeReviews ? 280 : 1400;
+  var STAR_STAGGER_MS = homeReviews ? 50 : 240;
+  var REVIEW_ROOT_MARGIN = homeReviews ? "250px 0px" : "0px";
+
+  function runCount(el, end, duration) {
+    var raf = 0;
+    var start = 0;
+    if (!el) return function () {};
+    if (reduce) {
+      el.textContent = String(end);
+      return function () {};
+    }
+    el.textContent = "0";
+    function frame(now) {
+      if (!start) start = now;
+      var t = Math.min(1, (now - start) / duration);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = String(Math.round(end * eased));
+      if (t < 1) raf = window.requestAnimationFrame(frame);
+      else {
+        raf = 0;
+        el.textContent = String(end);
+      }
+    }
+    raf = window.requestAnimationFrame(frame);
+    return function () {
+      if (raf) window.cancelAnimationFrame(raf);
+      raf = 0;
+    };
+  }
+
+  function fillStars(root) {
+    var stars = Array.prototype.slice.call(root.querySelectorAll(".tfa-review-stars span"));
+    var timers = [];
+    stars.forEach(function (star, i) {
+      if (reduce) {
+        star.classList.add("is-on");
+        return;
+      }
+      timers.push(window.setTimeout(function () { star.classList.add("is-on"); }, STAR_STAGGER_MS * (i + 1)));
+    });
+    return function () {
+      timers.forEach(function (id) { window.clearTimeout(id); });
+      timers = [];
+      stars.forEach(function (star) { star.classList.remove("is-on"); });
+    };
+  }
+
+  function armReviewTrust() {
+    document.querySelectorAll("[data-review-trust]").forEach(function (block) {
+      var num = block.querySelector("[data-review-count]");
+      var end = parseInt(num && num.getAttribute("data-review-count"), 10) || 146;
+      var playing = false;
+      var cancelCount = function () {};
+      var resetStars = function () {};
+      function reset() {
+        cancelCount();
+        resetStars();
+        cancelCount = function () {};
+        resetStars = function () {};
+        playing = false;
+        if (num) num.textContent = reduce ? String(end) : "0";
+        if (reduce) {
+          block.querySelectorAll(".tfa-review-stars span").forEach(function (star) {
+            star.classList.add("is-on");
+          });
+        }
+      }
+      function go() {
+        if (playing) return;
+        playing = true;
+        cancelCount = runCount(num, end, COUNT_MS);
+        resetStars = fillStars(block);
+      }
+      if (reduce) {
+        reset();
+        return;
+      }
+      if (num) num.textContent = "0";
+      if (!("IntersectionObserver" in window)) {
+        go();
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) go();
+          else reset();
+        });
+      }, { rootMargin: REVIEW_ROOT_MARGIN, threshold: 0 });
+      observer.observe(block);
+    });
+  }
+
+  var WHY = {
+    "Squealing or grinding": "A squeal or grind often means the pads or shoes are worn. Checking it early helps us see whether the rotors or drums are still in good shape.",
+    "Soft or low pedal": "A soft or low pedal can mean air, a leak, or worn fluid in the brake system. An early look helps keep stopping power where it should be.",
+    "Pulling when braking": "A pull under braking can come from uneven pads, a sticking caliper, or a tire issue. Finding it early keeps the stop straight and predictable.",
+    "Vibration in the wheel or pedal": "A shake in the wheel or pedal often points to rotor wear or a related brake issue. Checking it early helps avoid extra wear.",
+    "Brake light on": "A brake light is the car asking for a look at fluid, pads, or the parking brake. We check the cause before any work starts.",
+    "Longer stops": "If the car takes longer to stop, the brakes may be worn or the fluid may be tired. An early inspection helps keep the stop short and even.",
+    "Check engine light on": "A check engine light means the computer stored a fault. Testing early helps us find the cause instead of guessing at parts.",
+    "Squeal or grind when stopping": "Noise on a stop often starts with pad wear. Looking early can keep a simple pad job from turning into rotor work.",
+    "Shake in the steering wheel on stops": "A shake while stopping often comes from uneven rotor wear. Checking it early helps us confirm the cause.",
+    "Clicking or popping when turning": "Clicks or pops in a turn often point to a worn CV joint. An early look helps keep the axle from failing on the road.",
+    "Clunk over bumps": "A clunk over bumps can come from worn suspension joints or links. Checking it early helps keep the car planted.",
+    "Overheating": "Overheating can come from low coolant, a stuck thermostat, or a weak water pump. An early check helps protect the engine.",
+    "Sweet smell": "A sweet smell often means coolant is leaking. Finding the leak early helps avoid a roadside overheat.",
+    "Battery light on": "A battery light usually means the charging system needs a test. Checking it early helps avoid a no-start later.",
+    "No start": "A no-start can be the battery, starter, or fuel system. Testing first tells us which one it is.",
+    "Warm air from the vents": "Warm air from the vents often means the AC needs a leak check or a recharge. An early look helps before the heat of the day.",
+    "Uneven tire wear": "Uneven wear can come from alignment, pressure, or worn suspension. Checking it early helps the next set of tires last.",
+    "Pull to one side": "A pull can come from alignment, tire pressure, or a brake issue. An early look helps keep the car tracking straight."
+  };
+
+  function whyFor(label) {
+    if (WHY[label]) return WHY[label];
+    if (label.length > 70) {
+      return "This note is here so the reason for the check stays clear. Looking early helps us confirm what is going on before it grows into a bigger repair.";
+    }
+    return "This sign is worth a look. Checking it early helps TrueFix Auto find the cause and explain the next step before any work starts.";
+  }
+
+  function armSigns() {
+    document.querySelectorAll(".sign").forEach(function (box) {
+      if (box.classList.contains("is-tap")) return;
+      var labelNode = box.querySelector("p");
+      var label = labelNode ? (labelNode.textContent || "").replace(/\s+/g, " ").trim() : "";
+      if (!label) return;
+      box.classList.add("is-tap");
+      box.setAttribute("role", "button");
+      box.setAttribute("tabindex", "0");
+      box.setAttribute("aria-expanded", "false");
+      var why = document.createElement("p");
+      why.className = "sign-why";
+      why.textContent = whyFor(label);
+      box.appendChild(why);
+      var pinned = false;
+      var hovering = false;
+      var focused = false;
+      function hoverCapable() {
+        return window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      }
+      function setOpen(open) {
+        box.classList.toggle("is-open", open);
+        box.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+      function syncOpen() {
+        setOpen(pinned || hovering || focused);
+      }
+      function closeOthers() {
+        var row = box.parentNode;
+        if (!row) return;
+        Array.prototype.forEach.call(row.querySelectorAll(".sign.is-tap"), function (other) {
+          if (other === box || other.classList.contains("is-pinned")) return;
+          other.classList.remove("is-open");
+          other.setAttribute("aria-expanded", "false");
+          other.dispatchEvent(new CustomEvent("tfa-sign-close"));
+        });
+      }
+      function toggle() {
+        pinned = !pinned;
+        box.classList.toggle("is-pinned", pinned);
+        if (pinned) closeOthers();
+        syncOpen();
+      }
+      box.addEventListener("tfa-sign-close", function () {
+        pinned = false;
+        hovering = false;
+        focused = false;
+      });
+      box.addEventListener("click", toggle);
+      box.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          toggle();
+        }
+      });
+      box.addEventListener("pointerenter", function (event) {
+        if (!hoverCapable() || event.pointerType === "touch") return;
+        hovering = true;
+        closeOthers();
+        syncOpen();
+      });
+      box.addEventListener("pointerleave", function (event) {
+        if (!hoverCapable() || event.pointerType === "touch") return;
+        hovering = false;
+        syncOpen();
+      });
+      box.addEventListener("focus", function () {
+        focused = !!(box.matches && box.matches(":focus-visible"));
+        syncOpen();
+      });
+      box.addEventListener("blur", function () {
+        focused = false;
+        syncOpen();
+      });
+    });
+  }
+
+  function armServiceIcons() {
+    if (!/\/services\.html$/.test(location.pathname) && location.pathname !== "/services.html") return;
+    document.querySelectorAll(".hub-card").forEach(function (card) {
+      if (card.querySelector(".tfa-tile-ico")) return;
+      var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "tfa-tile-ico");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("aria-hidden", "true");
+      svg.innerHTML = '<path d="M14.7 6.3a4.5 4.5 0 0 0-6.4 6.1L3 17.7 6.3 21l5.3-5.3a4.5 4.5 0 0 0 6.1-6.4L15 12l-3-3 2.7-2.7z"/>';
+      card.insertBefore(svg, card.firstChild);
+    });
+  }
+
+  function expandCard(card, bodyNodes) {
+    if (card.classList.contains("is-expand")) return;
+    card.classList.add("is-expand");
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-expanded", "false");
+    var body = document.createElement("div");
+    body.className = "tfa-expand-body";
+    bodyNodes.forEach(function (node) { if (node) body.appendChild(node); });
+    if (!body.querySelector(".btn-book")) {
+      var wrap = document.createElement("div");
+      wrap.className = "btns";
+      var btn = document.createElement("button");
+      btn.className = "btn btn-book";
+      btn.type = "button";
+      btn.textContent = es ? "Agendar servicio" : "Schedule Service";
+      btn.addEventListener("click", function (event) {
+        event.stopPropagation();
+        book();
+      });
+      wrap.appendChild(btn);
+      body.appendChild(wrap);
+    }
+    card.appendChild(body);
+    var pinned = false;
+    var hovering = false;
+    var focused = false;
+    function hoverCapable() {
+      return window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    }
+    function setOpen(open) {
+      card.classList.toggle("is-open", open);
+      card.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    function syncOpen() {
+      if (hoverCapable()) setOpen(pinned || hovering || focused);
+      else setOpen(pinned);
+    }
+    function toggle(event) {
+      if (event && event.target && event.target.closest && event.target.closest("a, button")) return;
+      pinned = !pinned;
+      card.classList.toggle("is-pinned", pinned);
+      syncOpen();
+    }
+    card.addEventListener("click", toggle);
+    card.addEventListener("keydown", function (event) {
+      if (event.target && event.target.closest && event.target.closest("a, button")) return;
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggle(event);
+      }
+    });
+    card.addEventListener("pointerenter", function (event) {
+      if (!hoverCapable() || event.pointerType === "touch") return;
+      hovering = true;
+      syncOpen();
+    });
+    card.addEventListener("pointerleave", function (event) {
+      if (!hoverCapable() || event.pointerType === "touch") return;
+      hovering = false;
+      syncOpen();
+    });
+    card.addEventListener("focusin", function () {
+      if (!hoverCapable()) return;
+      var active = document.activeElement;
+      focused = !!(
+        (card.matches && card.matches(":focus-visible")) ||
+        (active && active !== card && card.contains(active) && active.matches && active.matches(":focus-visible"))
+      );
+      syncOpen();
+    });
+    card.addEventListener("focusout", function (event) {
+      if (card.contains(event.relatedTarget)) return;
+      focused = false;
+      syncOpen();
+    });
+  }
+
+  function armCoupons() {
+    if (!/\/coupons\.html$/.test(location.pathname)) return;
+    document.querySelectorAll("article.card").forEach(function (card) {
+      var movers = [];
+      Array.prototype.slice.call(card.children).forEach(function (child, index) {
+        if (index === 0) return;
+        if (child.tagName === "H2") return;
+        movers.push(child);
+      });
+      expandCard(card, movers);
+    });
+  }
+
+  function expandPartner(card, bodyNodes) {
+    if (card.classList.contains("is-expand")) return;
+    card.classList.add("is-expand");
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("aria-expanded", "false");
+    var body = document.createElement("div");
+    body.className = "tfa-expand-body";
+    bodyNodes.forEach(function (node) { if (node) body.appendChild(node); });
+    if (!body.querySelector(".btn-book")) {
+      var wrap = document.createElement("div");
+      wrap.className = "btns";
+      var btn = document.createElement("button");
+      btn.className = "btn btn-book";
+      btn.type = "button";
+      btn.textContent = es ? "Agendar servicio" : "Schedule Service";
+      btn.addEventListener("click", function (event) {
+        event.stopPropagation();
+        book();
+      });
+      wrap.appendChild(btn);
+      body.appendChild(wrap);
+    }
+    card.appendChild(body);
+    var pinned = false;
+    var hovering = false;
+    var focused = false;
+    function hoverCapable() {
+      return window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    }
+    function setOpen(open) {
+      card.classList.toggle("is-open", open);
+      card.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    function syncOpen() {
+      if (hoverCapable()) setOpen(pinned || hovering || focused);
+      else setOpen(pinned);
+    }
+    function toggle(event) {
+      if (event && event.target && event.target.closest && event.target.closest("a, button")) return;
+      pinned = !pinned;
+      card.classList.toggle("is-pinned", pinned);
+      syncOpen();
+    }
+    card.addEventListener("click", toggle);
+    card.addEventListener("keydown", function (event) {
+      if (event.target && event.target.closest && event.target.closest("a, button")) return;
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggle(event);
+      }
+    });
+    card.addEventListener("pointerenter", function (event) {
+      if (!hoverCapable() || event.pointerType === "touch") return;
+      hovering = true;
+      syncOpen();
+    });
+    card.addEventListener("pointerleave", function (event) {
+      if (!hoverCapable() || event.pointerType === "touch") return;
+      hovering = false;
+      syncOpen();
+    });
+    card.addEventListener("focusin", function () {
+      if (!hoverCapable()) return;
+      var active = document.activeElement;
+      focused = !!(
+        (card.matches && card.matches(":focus-visible")) ||
+        (active && active !== card && card.contains(active) && active.matches && active.matches(":focus-visible"))
+      );
+      syncOpen();
+    });
+    card.addEventListener("focusout", function (event) {
+      if (card.contains(event.relatedTarget)) return;
+      focused = false;
+      syncOpen();
+    });
+  }
+
+  function armFinancing() {
+    var cards = document.querySelectorAll("[data-financing] .partner");
+    if (!cards.length) return;
+    Array.prototype.forEach.call(cards, function (card) {
+      var movers = Array.prototype.slice.call(card.querySelectorAll(".partner-line, .partner-fine, .partner-link"));
+      expandPartner(card, movers);
+    });
+  }
+
+  function armVehicles() {
+    var bar = document.querySelector("[data-veh-filter]");
+    if (!bar) return;
+    var pills = Array.prototype.slice.call(bar.querySelectorAll("[data-group]"));
+    var search = document.getElementById("tfa-make-search");
+    var sections = {
+      domestic: document.getElementById("domestic"),
+      asian: document.getElementById("asian"),
+      european: document.getElementById("european"),
+      diesel: document.getElementById("diesel")
+    };
+    var group = "all";
+    function apply() {
+      var q = ((search && search.value) || "").trim().toLowerCase();
+      Object.keys(sections).forEach(function (key) {
+        var section = sections[key];
+        if (!section) return;
+        var cards = Array.prototype.slice.call(section.querySelectorAll(".hub-card"));
+        var shown = 0;
+        cards.forEach(function (card) {
+          var name = ((card.querySelector("h3") || card).textContent || "").toLowerCase();
+          var groupOk = group === "all" || group === key;
+          var textOk = !q || name.indexOf(q) !== -1;
+          var on = groupOk && textOk;
+          card.classList.toggle("is-filtered-out", !on);
+          if (on) shown += 1;
+        });
+        section.classList.toggle("is-filtered-empty", shown === 0);
+      });
+    }
+    pills.forEach(function (pill) {
+      pill.addEventListener("click", function () {
+        group = pill.getAttribute("data-group") || "all";
+        pills.forEach(function (other) { other.classList.toggle("is-on", other === pill); });
+        apply();
+      });
+    });
+    if (search) search.addEventListener("input", apply);
+  }
+
+  function armBay() {
+    var bay = document.querySelector(".tfa-bay");
+    if (!bay) return;
+    var door = bay.querySelector(".tfa-bay-door");
+    function settle() {
+      bay.classList.add("is-settled");
+      if (!bay.classList.contains("is-open")) bay.setAttribute("aria-expanded", "false");
+    }
+    if (reduce) settle();
+    else {
+      bay.setAttribute("aria-expanded", "true");
+      if (door) door.addEventListener("animationend", settle);
+      else settle();
+    }
+    bay.addEventListener("click", function () {
+      settle();
+      var open = bay.classList.toggle("is-open");
+      bay.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+
+  function syncNavH() {
+    var nav = document.querySelector(".nav");
+    if (!nav) return;
+    var h = Math.round(nav.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty("--nav-h", h + "px");
+  }
+
+  function start() {
+    syncNavH();
+    window.addEventListener("resize", syncNavH);
+    armReviewTrust();
+    armSigns();
+    armServiceIcons();
+    armCoupons();
+    armFinancing();
+    armVehicles();
+    armBay();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
 })();

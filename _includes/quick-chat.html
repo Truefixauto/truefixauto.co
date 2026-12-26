@@ -28,12 +28,12 @@
 .tfa-qq-launch {
   position: relative;
   display: inline-flex; align-items: center; justify-content: center;
-  min-width: 0; min-height: 31px;
+  min-width: 0; min-height: 39px;
   background: #3F7A32; color: #fff; border: 0;
   border-radius: 9px 9px 3px 9px;
-  padding: 4px 5px 5px;
+  padding: 5px 8px 6px;
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
-  font-weight: 700; font-size: 12.5px;
+  font-weight: 700; font-size: 15.5px;
   letter-spacing: 0.03em; line-height: 1; cursor: pointer;
   box-shadow: 0 3px 8px rgba(0,0,0,.2);
 }
@@ -120,16 +120,38 @@
     var preview = /(?:^|[?&])preview_afterhours=1(?:&|$)/.test(location.search);
     var hour = 12;
     var weekday = '';
+    var year = 0;
+    var month = 0;
+    var day = 0;
     try {
-      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver', weekday: 'short', hour: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
-      parts.forEach(function (part) { if (part.type === 'hour') hour = parseInt(part.value, 10); if (part.type === 'weekday') weekday = part.value; });
-    } catch (err) { hour = new Date().getHours(); }
-    if (!preview && !(weekday === 'Sun' || hour >= 17 || hour < 9)) return;
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver', weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+      parts.forEach(function (part) {
+        if (part.type === 'hour') hour = parseInt(part.value, 10);
+        if (part.type === 'weekday') weekday = part.value;
+        if (part.type === 'year') year = parseInt(part.value, 10);
+        if (part.type === 'month') month = parseInt(part.value, 10);
+        if (part.type === 'day') day = parseInt(part.value, 10);
+      });
+    } catch (err) {
+      var fallback = new Date();
+      hour = fallback.getHours();
+      year = fallback.getFullYear();
+      month = fallback.getMonth() + 1;
+      day = fallback.getDate();
+      weekday = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][fallback.getDay()];
+    }
+    var christmasClosed = year === 2026 && month === 12 && (day === 24 || day === 25 || (day === 23 && hour >= 17));
+    var afterHours = weekday === 'Sun' || hour >= 17 || hour < 9;
+    if (!preview && !christmasClosed && !afterHours) return;
     var head = root.querySelector('.tfa-qq-head div');
     if (!head || head.querySelector('.tfa-qq-late')) return;
     var note = document.createElement('p');
     note.className = 'tfa-qq-late';
-    note.textContent = "After-hours car worry? The bays are closed right now, but you can book online in 60 seconds and we'll get you taken care of when we open at 9 AM.";
+    if (christmasClosed) {
+      note.textContent = "The shop is closed for Christmas. You can book online in 60 seconds, and we'll get you taken care of when we reopen Saturday, Dec. 26 at 9 AM.";
+    } else {
+      note.textContent = "After-hours car worry? The bays are closed right now, but you can book online in 60 seconds and we'll get you taken care of when we open at 9 AM.";
+    }
     head.appendChild(note);
   })();
   var launch = root.querySelector('.tfa-qq-launch');
@@ -139,33 +161,117 @@
   var form = root.querySelector('.tfa-qq-form');
   var input = document.getElementById('tfa-qq-q');
   var SHOP = '3cb3215a-6490-4fc7-a79a-b58e09e67d48';
+  var HOLIDAY_DETAIL = 'Open Thursday, Dec. 31, and Friday, Jan. 1 (9 AM–5 PM).';
+  var HOURS_TAIL = 'Regular shop hours are Monday to Saturday, 9:00 AM to 5:00 PM at 3826 E Pikes Peak Ave, Colorado Springs, CO 80909. Closed Sundays. After-hours vehicle drop-off is available. Call (719) 877-3191.';
+  var HOLIDAY_WINDOW_END = Date.UTC(2027, 0, 2, 7, 0, 0);
+
+  function nowMs() {
+    return (typeof window.__tfaNow === 'number') ? window.__tfaNow : Date.now();
+  }
+
+  function denverParts() {
+    var hour = 12;
+    var weekday = '';
+    var year = 0;
+    var month = 0;
+    var day = 0;
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver', weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(nowMs()));
+      parts.forEach(function (part) {
+        if (part.type === 'hour') hour = parseInt(part.value, 10);
+        if (part.type === 'weekday') weekday = part.value;
+        if (part.type === 'year') year = parseInt(part.value, 10);
+        if (part.type === 'month') month = parseInt(part.value, 10);
+        if (part.type === 'day') day = parseInt(part.value, 10);
+      });
+    } catch (err) {
+      var fallback = new Date(nowMs());
+      hour = fallback.getHours();
+      year = fallback.getFullYear();
+      month = fallback.getMonth() + 1;
+      day = fallback.getDate();
+      weekday = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][fallback.getDay()];
+    }
+    return { hour: hour, weekday: weekday, year: year, month: month, day: day };
+  }
+
+  function holidayWindowActive() {
+    return nowMs() < HOLIDAY_WINDOW_END;
+  }
+
+  function isHolidayOpenDay(parts) {
+    return (parts.year === 2026 && parts.month === 12 && (parts.day === 26 || parts.day === 31))
+      || (parts.year === 2027 && parts.month === 1 && parts.day === 1);
+  }
+
+  function isHolidayClosedDay(parts) {
+    return parts.year === 2026 && parts.month === 12 && (parts.day === 24 || parts.day === 25);
+  }
+
+  function hoursAnswer(kind) {
+    var actions = ['call', 'book', 'directions'];
+    if (kind === 'holidayhours' && !holidayWindowActive()) {
+      return { text: HOURS_TAIL + ' For upcoming holiday schedules, call (719) 877-3191.', actions: actions };
+    }
+    if (holidayWindowActive() && (kind === 'holidayhours' || kind === 'christmas' || kind === 'opentoday')) {
+      var parts = denverParts();
+      var lead = '';
+      if (kind === 'opentoday') {
+        if (isHolidayClosedDay(parts)) lead = "We're closed today for the holiday. ";
+        else if (parts.weekday === 'Sun') lead = "We're closed today (Sunday). ";
+        else if (isHolidayOpenDay(parts)) lead = "Yes — we're open today, 9:00 AM to 5:00 PM. ";
+        else if (parts.weekday !== 'Sun') lead = "Yes — we're open today, 9:00 AM to 5:00 PM. ";
+      } else if (kind === 'christmas') {
+        lead = "We're closed on Christmas Day (Friday, Dec. 25, 2026) and also closed Thursday, Dec. 24. ";
+      }
+      return { text: lead + 'Holiday hours: ' + HOLIDAY_DETAIL + ' ' + HOURS_TAIL, actions: actions };
+    }
+    if (kind === 'opentoday') {
+      var today = denverParts();
+      if (today.weekday === 'Sun') {
+        return { text: "We're closed today (Sunday). " + HOURS_TAIL, actions: actions };
+      }
+      if (today.hour < 9 || today.hour >= 17) {
+        return { text: "The bays are closed right now. Shop hours today are 9:00 AM to 5:00 PM. " + HOURS_TAIL, actions: actions };
+      }
+      return { text: "Yes — we're open right now until 5:00 PM. " + HOURS_TAIL, actions: actions };
+    }
+    return null;
+  }
 
   var topics = [
     { id: 'hours', label: 'Hours & location', text: "We're open Monday to Saturday, 9-5, at 3826 E Pikes Peak Ave, Colorado Springs, CO 80909.", actions: ['call', 'directions'] },
     { id: 'oil', label: 'Oil change price', text: 'Full synthetic oil changes are $74.99. Free tire rotation with every oil change. Just ask for your free tire rotation!', actions: ['book'] },
     { id: 'alignment', label: 'Wheel alignment', text: 'A wheel alignment at TrueFix Auto is $99.99 when the car pulls, the wheel sits off center, or the tires wear on one edge. We set the alignment after new tires or suspension work, once the parts are tight.', actions: ['alignment', 'book', 'call'] },
-    { id: 'military', label: 'Military discount', text: "We're veteran-owned and offer 20% off any service (up to $200) for active duty, National Guard, Reserve, veterans, retirees, and military spouses with a valid military ID.", actions: ['military'] },
-    { id: 'warranty', label: 'Warranty', text: 'Most repairs are backed by our 24 month / 24,000 mile warranty.', actions: ['warranty'] },
+    { id: 'military', label: 'Military discount', text: "We're veteran-owned and offer 20% off labor on any service, up to $200 off, for active duty, National Guard, Reserve, veterans, retirees, and military spouses with a valid military ID.", actions: ['military'] },
+    { id: 'warranty', label: 'Warranty', text: 'Qualifying repairs are backed by our 24 month / 24,000 mile parts and labor warranty.', actions: ['warranty'] },
     { id: 'work', label: 'What do you work on?', text: 'We handle brakes, oil changes, diagnostics, A/C, suspension, steering, batteries, alignments, diesel repair, and more for most makes and models.', note: ' tire mounting/balancing, body or hail work, internal transmission rebuilds, hybrid/EV high-voltage work, or emissions testing.', actions: ['services'] },
     { id: 'book', label: 'Book or call', text: 'Ready to get on the schedule or need a quote?', actions: ['book', 'call'] }
   ];
 
   var extras = {
-    mobile: { text: 'Mobile service is booked by phone. Mobile appointments include a $125 service call fee for up to 25 miles from our shop, plus the price of the service. Call us at (719) 877-3191 for availability.', actions: ['call'] },
+    mobile: { text: 'Mobile service is booked by phone. Mobile appointments include a $125 service call fee for up to 25 driving miles from our shop, plus the price of the service. Call us at (719) 877-3191 for availability.', actions: ['call'] },
     financing: { text: 'Financing options are on our financing page.', actions: ['financing'] },
-    brakes: { text: 'Free brake inspection. We check your brake pads, rotors, calipers, and brake fluid and tell you exactly what we find. No obligation.', actions: ['book'] },
-    student: { text: 'Yes. Students get 20% off any service, up to $200, with a valid student ID. High school, college, university, and trade school students qualify.', actions: ['student'] },
-    healthcare: { text: 'Yes. Healthcare workers get 20% off any service, up to $200. Nurses, doctors, and hospital and clinic staff qualify.', actions: ['healthcare'] },
-    senior: { text: 'Yes. Seniors get 20% off any service, up to $200. Drivers 60 years of age and older qualify.', actions: ['senior'] },
-    educator: { text: 'Yes. Educators get 20% off any service, up to $200. Educators in grades PK through 12, college and university educators, professors, and school staff qualify.', actions: ['educator'] },
-    fireems: { text: 'Yes. Firefighters and EMS get 20% off any service, up to $200. Career and volunteer firefighters and EMS personnel, including EMTs and paramedics, qualify.', actions: ['fireems'] },
-    rideshare: { text: 'Yes. Active rideshare drivers, including Uber and Lyft drivers, get 10% off labor on repairs, up to $200. This discount does not apply to the rideshare inspection.', actions: ['rideshare'] },
-    discounts: { text: 'Yes. We offer 20% off any service, up to $200, for military and veterans, students, healthcare workers, seniors, educators, and firefighters and EMS. Active rideshare drivers get 10% off labor on repairs, up to $200. Mention your discount when you schedule.', actions: ['military', 'student', 'healthcare', 'senior', 'educator', 'fireems', 'rideshare'] },
+    brakes: { text: 'Brake repair is by quote. Free brake inspection. We check your brake pads, rotors, calipers, and brake fluid and tell you exactly what we find. No obligation.', actions: ['brakespage', 'book'] },
+    brakesafety: { text: 'Do not drive — have the car towed. A soft or spongy pedal, a pedal that goes to the floor, or metal-on-metal grinding means do not drive it. Pull over safely and have it towed to the shop. A free brake inspection checks the pads, rotors, calipers, and brake fluid. Call (719) 877-3191 or book an inspection.', actions: ['call', 'inspect'] },
+    student: { text: 'Yes. Students get 20% off labor on any service, up to $200 off, with a valid student ID. High school, college, university, and trade school students qualify.', actions: ['student'] },
+    healthcare: { text: 'Yes. Healthcare workers get 20% off labor on any service, up to $200 off. Nurses, doctors, and hospital and clinic staff qualify.', actions: ['healthcare'] },
+    senior: { text: 'Yes. Seniors get 20% off labor on any service, up to $200 off. Drivers 60 years of age and older qualify.', actions: ['senior'] },
+    educator: { text: 'Yes. Educators get 20% off labor on any service, up to $200 off. Educators in grades PK through 12, college and university educators, professors, and school staff qualify.', actions: ['educator'] },
+    fireems: { text: 'Yes. Firefighters and EMS get 20% off labor on any service, up to $200 off. Career and volunteer firefighters and EMS personnel, including EMTs and paramedics, qualify.', actions: ['fireems'] },
+    rideshare: { text: 'Yes. Active rideshare drivers, including Uber and Lyft drivers, get 10% off labor on repairs, up to $200 off. This discount does not apply to the rideshare inspection.', actions: ['rideshare'] },
+    discounts: { text: 'Yes. We offer 20% off labor on any service, up to $200 off, for military and veterans, students, healthcare workers, seniors, educators, and firefighters and EMS. Active rideshare drivers get 10% off labor on repairs, up to $200 off. Mention your discount when you schedule.', actions: ['military', 'student', 'healthcare', 'senior', 'educator', 'fireems', 'rideshare'] },
     oilleak: { text: 'If your car is leaking oil, check the oil level. If the oil pressure light comes on, pull over safely and do not keep driving. Schedule a diagnostic or inspection so we can find where the oil is leaking from.', actions: ['book', 'call'] },
+    oillight: { text: 'If the oil pressure light is on, pull over safely and turn the engine off. Do not keep driving. This is an oil pressure warning, not a reminder to change the oil. Open the Warning Light Decoder, or call us at (719) 877-3191.', actions: ['oillight', 'call'] },
     eurooil: { text: 'Yes. The European Full Synthetic Oil Change is $84.99 for European vehicles.', actions: ['book'] },
-    overheat: { text: 'If your car is overheating, pull over safely and turn the engine off. Do not open a hot radiator cap, and do not keep driving while it is hot, which can cause major engine damage. Call us at (719) 877-3191 or schedule a cooling system or engine diagnostic.', actions: ['call', 'book'] },
+    overheat: { text: 'Do not drive. Stop and let the engine cool. Do not open a hot radiator cap, and do not keep driving while it is hot. After it cools, have the car towed to the shop. Call (719) 877-3191 or book an inspection.', actions: ['call', 'inspect'] },
+    flashcel: { text: 'A flashing check engine light means pull over safely and call the shop right away. This is not the same as a steady check engine light. Open the Warning Light Decoder, or call (719) 877-3191.', actions: ['cel', 'call'] },
+    unsafe: { text: 'Pull over safely and call the shop before driving further. Smoke, a burning smell, or a steering failure is not safe to keep driving with. Call (719) 877-3191.', actions: ['call', 'inspect'] },
     sunday: { text: 'We are closed on Sundays. Our shop hours are Monday to Saturday, 9:00 AM to 5:00 PM.', actions: ['book', 'call'] },
-    fallback: { text: 'For a specific quote or question about your vehicle, give us a call at (719) 877-3191 or book online.', actions: ['call', 'book'], send: true }
+    fallback: { text: 'For a specific quote or question about your vehicle, give us a call at (719) 877-3191 or book online.', actions: ['call', 'book'], send: true },
+    referral: { text: 'Yes. The referral program gives your friend $25 off and gives you a $25 credit. A $100 minimum service purchase is required on both sides. One $25 credit per visit. Referral credits cannot be combined with other discounts.', actions: ['referral'] },
+    brakelight: { text: 'A brake light that is out is a lighting issue. Other drivers may not see you stop. Check the brake lights, and have a failed bulb replaced. If the bulbs look fine, have the circuit checked. Open the Warning Light Decoder, or call (719) 877-3191.', actions: ['bulb', 'call'] },
+    abs: { text: 'If the ABS light is on by itself, the regular hydraulic brakes still stop the car, though anti-lock pulsing will not engage in a hard stop or on slick Colorado roads. Schedule an inspection soon. If the ABS light is on with a red brake warning light, or if pedal feel or braking changes, do not drive it. Pull over safely and have it towed or inspected right away. Open the Warning Light Decoder, or call (719) 877-3191.', actions: ['abs', 'abspage', 'call'] }
   };
 
   function bookNow() {
@@ -174,11 +280,11 @@
   }
 
   function makeAction(kind) {
-    if (kind === 'book') {
+    if (kind === 'book' || kind === 'inspect') {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'tfa-qq-act';
-      b.textContent = 'Schedule Service';
+      b.textContent = kind === 'inspect' ? 'Book an inspection' : 'Schedule Service';
       b.addEventListener('click', bookNow);
       return b;
     }
@@ -195,7 +301,14 @@
       senior: ['/senior-discount.html', 'Senior discount'],
       educator: ['/educator-discount.html', 'Educator discount'],
       fireems: ['/firefighter-ems-discount.html', 'Firefighter and EMS discount'],
-      rideshare: ['/rideshare-driver-discount.html', 'Rideshare driver discount']
+      rideshare: ['/rideshare-driver-discount.html', 'Rideshare driver discount'],
+      oillight: ['/warning-lights.html?light=oil', 'Warning Light Decoder'],
+      cel: ['/warning-lights.html?light=cel', 'Warning Light Decoder'],
+      brakespage: ['/brake-repair-colorado-springs.html', 'Brake repair'],
+      referral: ['/referral-program-colorado-springs.html', 'Referral program'],
+      bulb: ['/warning-lights.html?light=bulb', 'Warning Light Decoder'],
+      abs: ['/warning-lights.html?light=abs', 'Warning Light Decoder'],
+      abspage: ['/abs-repair-colorado-springs.html', 'ABS repair']
     };
     var spec = map[kind];
     var a = document.createElement('a');
@@ -331,16 +444,37 @@
   }
 
   function byId(id) {
+    var hours = hoursAnswer(id);
+    if (hours) return hours;
     for (var i = 0; i < topics.length; i++) if (topics[i].id === id) return topics[i];
     return extras[id] || extras.fallback;
+  }
+
+  function urgentBrakes(s) {
+    if (/no brakes|lost brakes|brake failure|brakes failed|brakes fail(?:ed|ure)?/.test(s)) return true;
+    if (/brake/.test(s) && /pedal/.test(s) && /floor|soft|spongy|sink(?:s|ing)?|goes down|to the floor/.test(s)) return true;
+    if (/spongy/.test(s) && /brake|pedal/.test(s)) return true;
+    if (/soft/.test(s) && /brake/.test(s) && /pedal/.test(s)) return true;
+    if (/grind/.test(s) && /brake/.test(s)) return true;
+    if (/metal[- ]on[- ]metal|metal to metal/.test(s) && /brake/.test(s)) return true;
+    if (/red brake light|brake warning(?: light)?|brake system light/.test(s)) return true;
+    if (/brake light/.test(s) && /\b(?:on|stays on|is on|came on|warning)\b/.test(s) && !/\b(?:out|bulb|replace|tail)\b/.test(s)) return true;
+    return false;
   }
 
   function match(raw) {
     var s = (raw || '').toLowerCase();
     if (!s.trim()) return null;
     if (/\bsundays?\b/.test(s)) return 'sunday';
-    if (/overheat|temperature gauge|temp gauge|running hot|runs hot/.test(s)) return 'overheat';
-    if (/oil/.test(s) && /leak|dripping|drip|puddle|spots? under|burning smell/.test(s)) return 'oilleak';
+    if (/\bholiday\b/.test(s) && /\bhour/.test(s)) return 'holidayhours';
+    if (/\bopen today\b|are you open today|open right now/.test(s)) return 'opentoday';
+    if (/christmas|\bdec(?:ember)?\.?\s*25\b|\bxmas\b/.test(s) && /\bopen\b/.test(s)) return 'christmas';
+    if (urgentBrakes(s)) return 'brakesafety';
+    if (/oil/.test(s) && /light|pressure|warning/.test(s)) return 'oillight';
+    if (/overheat|temperature gauge|temp gauge|running hot|runs hot|\bsteam\b|coolant light|temperature light|temp light|(?:gauge|temp(?:erature)?).{0,24}(?:in the )?red|(?:in the )?red.{0,16}(?:gauge|temp)/.test(s)) return 'overheat';
+    if (/(?:check engine|engine light|\bcel\b).{0,28}flash|flash.{0,28}(?:check engine|engine light|\bcel\b)/.test(s)) return 'flashcel';
+    if (/\bsmoke\b|\bsmoking\b|burning smell|smell(?:s|ing)?(?: like)? burn|burn(?:ing|t)? smell|steering fail|failed steering|no steering|lost steering|can(?:no|')t steer|cannot steer|steering locked|(?:wheel|steering).{0,16}(?:won'?t|will not|wont) turn/.test(s)) return 'unsafe';
+    if (/oil/.test(s) && /leak|dripping|drip|puddle|spots? under/.test(s)) return 'oilleak';
     if (/oil/.test(s) && /european|\bbmw\b|mercedes|\baudi\b|volkswagen|\bvw\b|porsche|\bmini\b|volvo/.test(s)) return 'eurooil';
     if (/student|college|university/.test(s)) return 'student';
     if (/nurse|nursing|healthcare|health care|medical|doctor|hospital/.test(s)) return 'healthcare';
@@ -348,11 +482,14 @@
     if (/educator|teacher|professor|school staff/.test(s)) return 'educator';
     if (/firefighter|fire fighter|\bems\b|\bemt\b|paramedic|first responder/.test(s)) return 'fireems';
     if (/rideshare|ride share|\buber\b|\blyft\b/.test(s)) return 'rideshare';
-    if (/militar|veteran|national guard|\breserve|retiree|spouse|\barmy\b|\bnavy\b|air force|marines/.test(s)) return 'military';
+    if (/militar|veteran|national guard|\breserves?\b|\breservists?\b|retiree|spouse|\barmy\b|\bnavy\b|air force|marines/.test(s)) return 'military';
+    if (/referr?al|refer a friend|refer friend/.test(s)) return 'referral';
     if (/discount|coupon|deal/.test(s)) return 'discounts';
     if (/mobile|come to me|come to my|my house|my home|to my door/.test(s)) return 'mobile';
     if (/financ/.test(s)) return 'financing';
-    if (/brake inspection|free brake/.test(s)) return 'brakes';
+    if (/brake lights?/.test(s) && /\b(?:out|bulb|burn(?:ed|t)?|not working|failed|replace)\b/.test(s)) return 'brakelight';
+    if (/\babs\b/.test(s)) return 'abs';
+    if (/brake/.test(s)) return 'brakes';
     if (/oil/.test(s)) return 'oil';
     if (/wheel alignment|alignment|\balign\b|pulling|crooked steering|camber|\btoe\b/.test(s)) return 'alignment';
     if (/warrant/.test(s)) return 'warranty';

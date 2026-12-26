@@ -536,8 +536,8 @@ def main():
                         addr = blob.get("address") or {}
                         if addr.get("streetAddress") != EXPECTED["street"] or addr.get("postalCode") != EXPECTED["postal"]:
                             add(findings, "critical", url, "schema-address", json.dumps(addr)[:240])
-                        if blob.get("email") != EXPECTED["email"]:
-                            add(findings, "critical", url, "schema-email", str(blob.get("email")))
+                        if blob.get("email"):
+                            add(findings, "critical", url, "schema-email", "plain email present in JSON-LD")
                         if blob.get("telephone") not in ("+1-719-877-3191",):
                             add(findings, "critical", url, "schema-phone", str(blob.get("telephone")))
                         if not hours_match(vis, blob.get("openingHoursSpecification")):

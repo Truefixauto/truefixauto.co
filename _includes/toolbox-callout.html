@@ -1,0 +1,88 @@
+{%- comment -%}
+  Slim TrueFix Toolbox strip: max 3 icon links. Use profile="oil" etc. or kind="brakes".
+{%- endcomment -%}
+{%- assign tb_profile = include.profile | default: include.kind | default: "maintenance" -%}
+<aside class="tb-callout tfa-tb-strip" aria-label="TrueFix Toolbox">
+  <div class="tfa-tb-strip-inner">
+    <p class="tfa-tb-strip-kicker">TrueFix Toolbox</p>
+    <div class="tfa-tb-strip-items" role="list">
+      {%- if tb_profile == "oil" -%}
+      <a class="tfa-tb-strip-item" role="listitem" href="/fluid-check-guide.html#oil"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="fluid" %}</span><span>Oil Color</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/checking-engine-oil.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="guide" %}</span><span>Oil Guide</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/toolbox.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="toolbox" %}</span><span>Toolbox</span></a>
+      {%- elsif tb_profile == "coolant" or tb_profile == "radiator" -%}
+      <a class="tfa-tb-strip-item" role="listitem" href="/fluid-check-guide.html#coolant"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="fluid" %}</span><span>Coolant Color</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/checking-coolant.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="guide" %}</span><span>Coolant Guide</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/toolbox.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="toolbox" %}</span><span>Toolbox</span></a>
+      {%- elsif tb_profile == "brake-fluid" -%}
+      <a class="tfa-tb-strip-item" role="listitem" href="/fluid-check-guide.html#brake"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="fluid" %}</span><span>Brake Fluid</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/warning-lights.html#brake"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="warning" %}</span><span>Brake Light</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/toolbox.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="toolbox" %}</span><span>Toolbox</span></a>
+      {%- elsif tb_profile == "trans-fluid" -%}
+      <a class="tfa-tb-strip-item" role="listitem" href="/fluid-check-guide.html#trans"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="fluid" %}</span><span>Trans Fluid</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/whats-due.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="calendar" %}</span><span>What's Due</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/toolbox.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="toolbox" %}</span><span>Toolbox</span></a>
+      {%- elsif tb_profile == "steering-fluid" -%}
+      <a class="tfa-tb-strip-item" role="listitem" href="/fluid-check-guide.html#steer"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="fluid" %}</span><span>Steer Fluid</span></a>
+      <a class="tfa-tb-strip-item" href="/is-it-safe-to-drive.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="shield" %}</span><span>Safe to Drive?</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/toolbox.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="toolbox" %}</span><span>Toolbox</span></a>
+      {%- elsif tb_profile == "alignment" -%}
+      <a class="tfa-tb-strip-item" role="listitem" href="/checking-tire-pressure.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="tire" %}</span><span>Tire PSI</span></a>
+      <a class="tfa-tb-strip-item" href="/is-it-safe-to-drive.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="shield" %}</span><span>Safe to Drive?</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/toolbox.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="toolbox" %}</span><span>Toolbox</span></a>
+      {%- elsif tb_profile == "tire-rotation" -%}
+      <a class="tfa-tb-strip-item" role="listitem" href="/checking-tire-pressure.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="tire" %}</span><span>Tire PSI</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/changing-a-flat-tire.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="guide" %}</span><span>Flat Tire</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/toolbox.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="toolbox" %}</span><span>Toolbox</span></a>
+      {%- elsif tb_profile == "wipers" -%}
+      <a class="tfa-tb-strip-item" role="listitem" href="/replacing-wiper-blades.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="guide" %}</span><span>Wiper Guide</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/whats-due.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="calendar" %}</span><span>What's Due</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/toolbox.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="toolbox" %}</span><span>Toolbox</span></a>
+      {%- elsif tb_profile == "battery-jump" -%}
+      <a class="tfa-tb-strip-item" role="listitem" href="/jump-start-a-car.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="battery" %}</span><span>Jump Start</span></a>
+      <a class="tfa-tb-strip-item" href="/is-it-safe-to-drive.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="shield" %}</span><span>Safe to Drive?</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/toolbox.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="toolbox" %}</span><span>Toolbox</span></a>
+      {%- elsif tb_profile == "pre-purchase" -%}
+      <a class="tfa-tb-strip-item" role="listitem" href="/first-car-checklist.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="guide" %}</span><span>First Car</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/sample-inspection.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="inspect" %}</span><span>Sample DVI</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/toolbox.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="toolbox" %}</span><span>Toolbox</span></a>
+      {%- elsif tb_profile == "diagnostics" -%}
+      <a class="tfa-tb-strip-item" role="listitem" href="/warning-lights.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="warning" %}</span><span>Warning Lights</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/code-lookup.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="code" %}</span><span>Code Lookup</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/toolbox.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="toolbox" %}</span><span>Toolbox</span></a>
+      {%- elsif tb_profile == "inspection" -%}
+      <a class="tfa-tb-strip-item" role="listitem" href="/whats-due.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="calendar" %}</span><span>What's Due</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/vin-validator.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="vin" %}</span><span>VIN Decoder</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/toolbox.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="toolbox" %}</span><span>Toolbox</span></a>
+      {%- elsif tb_profile == "fluids" -%}
+      <a class="tfa-tb-strip-item" role="listitem" href="/fluid-check-guide.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="fluid" %}</span><span>Fluid Color</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/whats-due.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="calendar" %}</span><span>What's Due</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/toolbox.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="toolbox" %}</span><span>Toolbox</span></a>
+      {%- elsif tb_profile == "brakes" -%}
+      <a class="tfa-tb-strip-item" href="/is-it-safe-to-drive.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="shield" %}</span><span>Safe to Drive?</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/warning-lights.html#brake"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="warning" %}</span><span>Brake Light</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/toolbox.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="toolbox" %}</span><span>Toolbox</span></a>
+      {%- elsif tb_profile == "battery" -%}
+      <a class="tfa-tb-strip-item" href="/is-it-safe-to-drive.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="shield" %}</span><span>Safe to Drive?</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/warning-lights.html#battery"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="warning" %}</span><span>Battery Light</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/toolbox.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="toolbox" %}</span><span>Toolbox</span></a>
+      {%- elsif tb_profile == "engine" -%}
+      <a class="tfa-tb-strip-item" role="listitem" href="/code-lookup.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="code" %}</span><span>Code Lookup</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/warning-lights.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="warning" %}</span><span>Warning Lights</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/toolbox.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="toolbox" %}</span><span>Toolbox</span></a>
+      {%- elsif tb_profile == "cooling" -%}
+      <a class="tfa-tb-strip-item" role="listitem" href="/checking-coolant.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="guide" %}</span><span>Coolant Guide</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/fluid-check-guide.html#coolant"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="fluid" %}</span><span>Coolant Color</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/toolbox.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="toolbox" %}</span><span>Toolbox</span></a>
+      {%- elsif tb_profile == "chassis" -%}
+      <a class="tfa-tb-strip-item" href="/is-it-safe-to-drive.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="shield" %}</span><span>Safe to Drive?</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/checking-tire-pressure.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="tire" %}</span><span>Tire PSI</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/toolbox.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="toolbox" %}</span><span>Toolbox</span></a>
+      {%- else -%}
+      <a class="tfa-tb-strip-item" role="listitem" href="/whats-due.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="calendar" %}</span><span>What's Due</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/fluid-check-guide.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="fluid" %}</span><span>Fluid Color</span></a>
+      <a class="tfa-tb-strip-item" role="listitem" href="/toolbox.html"><span class="tfa-tb-strip-ico">{% include tb-strip-icon.html name="toolbox" %}</span><span>Toolbox</span></a>
+      {%- endif -%}
+    </div>
+  </div>
+</aside>
