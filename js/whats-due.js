@@ -1193,25 +1193,31 @@
       "&modelYear=" + encodeURIComponent(vehicle.year);
     fetchJson(url, true)
       .then(function (data) {
-        var rows = data.results || [];
+        if (!data || !Array.isArray(data.results)) throw new Error("incomplete");
+        var rows = data.results;
         if (!rows.length && vehicle.nhtsaModel && /1500|2500|SERIES|CLASS|MAZDA3/.test(vehicle.nhtsaModel)) {
           var shortModel = vehicle.nhtsaModel.replace(/\s*1500|\s*2500| SERIES| CLASS/, "").replace("MAZDA3", "3");
           return fetchJson(RECALLS_URL + "?make=" + encodeURIComponent(vehicle.nhtsaMake || vehicle.make) +
             "&model=" + encodeURIComponent(shortModel) +
-            "&modelYear=" + encodeURIComponent(vehicle.year), true).then(function (retry) { return retry.results || []; });
+            "&modelYear=" + encodeURIComponent(vehicle.year), true).then(function (retry) {
+              if (!retry || !Array.isArray(retry.results)) throw new Error("incomplete");
+              return retry.results;
+            });
         }
         return rows;
       })
       .then(function (rows) {
+        recallPill.hidden = false;
         if (!rows.length) {
-          recallPill.hidden = true;
+          recallPill.textContent = "No recall campaigns returned for this year, make, and model → Confirm VIN on NHTSA";
           return;
         }
-        recallPill.hidden = false;
-        recallPill.textContent = "Safety Recalls · " + rows.length + " open → View details";
+        recallPill.textContent = "Recall campaigns for this year, make, and model · " + rows.length + " → View details";
       })
       .catch(function () {
-        recallPill.hidden = true;
+        recallPill.hidden = false;
+        recallPill.textContent = "Recall lookup unavailable → Confirm VIN on NHTSA";
+        recallPill.href = "https://www.nhtsa.gov/recalls";
       });
   }
 

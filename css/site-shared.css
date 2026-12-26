@@ -39,6 +39,7 @@ html.tfa-nye-off #tfa-holiday{display:none!important}
   height:26px;padding:0 10px;border-radius:4px;border:1px solid #f6d365;background:#e5c166;color:#07120c;
   font-family:"Barlow Condensed","Barlow Condensed Fallback",sans-serif;font-size:13px;font-weight:700;
   letter-spacing:.08em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+#tfa-holiday .nye-details{background:transparent;color:#f6d365}
 #tfa-holiday .nye-cta:hover,#tfa-holiday .nye-cta:focus-visible{background:#f6d365}
 #tfa-holiday .nye-dismiss{display:inline-flex;align-items:center;justify-content:center;flex:none;
   width:28px;height:28px;margin:0;padding:0;border:0;border-radius:4px;background:transparent;
@@ -60,6 +61,7 @@ html.tfa-nye-off #tfa-holiday{display:none!important}
   #tfa-holiday .nye-actions{gap:4px;padding:0 6px 0 4px}
   #tfa-holiday .nye-code{height:24px;padding:0 6px;font-size:12px}
   #tfa-holiday .nye-cta{height:24px;padding:0 8px;font-size:12px}
+  #tfa-holiday .nye-details{padding:0 6px}
   #tfa-holiday .nye-dismiss{width:26px;height:26px;font-size:20px}
   #tfa-holiday .nye-copied{right:96px;font-size:10px}
   #tfa-holiday .nye-static{font-size:11.5px;padding:0 8px}
@@ -966,6 +968,8 @@ html.tfa-nye-off #tfa-holiday{display:none!important}
 .tb-next.is-dark a:hover,
 .tb-next.is-dark a:focus-visible { color: #fff; }
 .tb-next :focus-visible { outline: 3px solid #609848; outline-offset: 3px; }
+.tfa-active-promo .tfa-promo-card { border: 2px solid #609848; }
+.tfa-active-promo[hidden] { display: none !important; }
 @media print {
   .tb-next { display: none !important; }
 }

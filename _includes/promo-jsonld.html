@@ -1,0 +1,4 @@
+{%- assign promo = site.data.promo -%}
+{%- if promo.active -%}
+<script type="application/ld+json" id="tfa-promo-jsonld" data-promo-expires="{{ promo.expires_iso }}" data-promo-expires-ms="{{ promo.expires_ms }}">{"@context":"https://schema.org","@type":"Offer","name":{{ promo.headline | jsonify }},"description":{{ promo.headline | append: ". " | append: promo.vehicles | append: ". Booking code " | append: promo.code | append: ". Expires " | append: promo.expires_label | append: ". " | append: promo.cannot_combine | jsonify }},"priceCurrency":"USD","availability":"https://schema.org/InStock","validThrough":{{ promo.expires_iso | jsonify }},"url":"https://truefixauto.co/coupons.html#active-promo","seller":{"@id":"https://truefixauto.co/#business"},"category":"Oil change"}</script>
+{%- endif -%}

@@ -1,0 +1,21 @@
+# Active shop promotion. Update this file, then rebuild.
+# Holiday bar, coupons, specials, and promo JSON-LD all read from here.
+active: true
+id: nye-oil-2027
+code: TRUEFIX27
+headline: 30% Off Your Next Oil Change
+headline_es: 30% de descuento en su próximo cambio de aceite
+vehicles: Gas vehicles only
+vehicles_es: Solo vehículos de gasolina
+expires_iso: "2027-01-02T17:00:00-07:00"
+expires_ms: 1798934400000
+expires_label: Saturday, Jan. 2, 2027 at 5:00 PM MT
+expires_label_es: sábado 2 de enero de 2027 a las 5:00 PM MT
+cannot_combine: Cannot be combined with other offers or discounts.
+cannot_combine_es: No se puede combinar con otras ofertas o descuentos.
+details_path: coupons.html#active-promo
+booking_url: https://booking.tekmetric.com/?shop=3cb3215a-6490-4fc7-a79a-b58e09e67d48
+nye_hours: Open Dec. 31 & Jan. 1 (9 AM–5 PM)
+nye_hours_es: Abierto el 31 de dic. y el 1 de ene. (9 AM–5 PM)
+nye_greeting: Happy New Year 2027
+nye_greeting_es: Feliz Año Nuevo 2027

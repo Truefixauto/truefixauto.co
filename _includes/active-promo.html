@@ -1,0 +1,23 @@
+{%- assign promo = site.data.promo -%}
+{%- if promo.active -%}
+<section class="band white tfa-active-promo" id="active-promo" data-promo-expires="{{ promo.expires_iso }}" data-promo-expires-ms="{{ promo.expires_ms }}">
+  <div class="wrap narrow">
+    <article class="card tfa-promo-card">
+      <p class="eyebrow">Current promotion</p>
+      <h2>{{ promo.headline }}</h2>
+      <p>{{ promo.vehicles }}. Use booking code <strong>{{ promo.code }}</strong>.</p>
+      <ul class="list">
+        <li>{{ promo.vehicles }}.</li>
+        <li>Booking code: <strong>{{ promo.code }}</strong>.</li>
+        <li>Expires {{ promo.expires_label }}.</li>
+        <li>{{ promo.cannot_combine }}</li>
+      </ul>
+      <p>Mention {{ promo.code }} when you book. Advertised prices are plus applicable taxes and shop/disposal fees where applicable. Before any work starts, you receive a written estimate with the full total (including taxes and fees) — you pay what you approve, with zero surprise add-ons and never any credit card processing fees.</p>
+      <div class="btns">
+        <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
+        <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a>
+      </div>
+    </article>
+  </div>
+</section>
+{%- endif -%}
