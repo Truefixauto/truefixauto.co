@@ -273,6 +273,17 @@
 }
 #tfa-recall .rc-status.is-error { color: #fecaca; }
 #tfa-recall .rc-status.is-load { color: #bbf7d0; }
+#tfa-recall .rc-retry-wrap { margin: 8px 0 0; }
+#tfa-recall .rc-retry {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid #44822e;
+  border-radius: 10px;
+  background: #fff;
+  color: #1a2218;
+  font: inherit;
+  cursor: pointer;
+}
 #tfa-recall .rc-section {
   padding: 28px 0;
   background: var(--rc-soft);

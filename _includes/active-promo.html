@@ -1,5 +1,5 @@
-{%- assign promo = site.data.promo -%}
-{%- if promo.active -%}
+{%- include promo-live.html -%}
+{%- if promo_live -%}
 <section class="band white tfa-active-promo" id="active-promo" data-promo-expires="{{ promo.expires_iso }}" data-promo-expires-ms="{{ promo.expires_ms }}">
   <div class="wrap narrow">
     <article class="card tfa-promo-card">
@@ -16,6 +16,20 @@
       <div class="btns">
         <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('{{ site.data.business.tekmetric_shop_id }}')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
         <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a>
+      </div>
+    </article>
+  </div>
+</section>
+{%- else -%}
+<section class="band white tfa-active-promo" id="active-promo">
+  <div class="wrap narrow">
+    <article class="card tfa-promo-card">
+      <p class="eyebrow">Promotions</p>
+      <h2>No current oil-change promotion</h2>
+      <p>The last advertised oil-change offer has ended. See the other discounts on this page, or call TrueFix Auto at {{ site.data.business.phone_display }} for current pricing.</p>
+      <div class="btns">
+        <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a>
+        <a class="btn btn-book" href="{{ site.data.business.booking_url }}">Schedule Service</a>
       </div>
     </article>
   </div>

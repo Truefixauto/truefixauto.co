@@ -22,6 +22,9 @@
   }
 
   function copyText(text) {
+    if (window.TFAShare && typeof window.TFAShare.copyText === "function") {
+      return window.TFAShare.copyText(text);
+    }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       return navigator.clipboard.writeText(text).catch(function () {
         if (!fallbackCopy(text)) throw new Error("copy");

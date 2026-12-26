@@ -151,7 +151,10 @@
         url: lastCode ? (location.origin + "/code-lookup.html?code=" + encodeURIComponent(lastCode)) : (location.origin + location.pathname)
       };
       if (navigator.share) {
-        navigator.share(payload).catch(function () {});
+        navigator.share(payload).catch(function (err) {
+          if (err && err.name === "AbortError") return;
+          copyText(lastText, shareBtn, "Copied to share!");
+        });
         return;
       }
       copyText(lastText, shareBtn, "Copied to share!");

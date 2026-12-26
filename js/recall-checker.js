@@ -57,6 +57,10 @@
   var lastVin = "";
   var lastDecode = null;
   var busy = false;
+  var recallSeq = 0;
+  var recallAbort = null;
+  var lastLookup = null;
+  var retryBtn = document.getElementById("rc-retry");
   var countEl = document.getElementById("rc-count");
   var warnEl = document.getElementById("rc-char-warn");
   var savedBox = document.getElementById("rc-saved");
@@ -194,17 +198,26 @@
     return el;
   }
 
-  function fetchJson(url) {
-    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+  function abortRecalls() {
+    recallSeq += 1;
+    if (recallAbort) {
+      try { recallAbort.abort(); } catch (err) {}
+      recallAbort = null;
+    }
+  }
+
+  function fetchJson(url, controller) {
+    var ctrl = controller || (typeof AbortController === "function" ? new AbortController() : null);
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
     return fetch(url, { signal: ctrl ? ctrl.signal : undefined, headers: { Accept: "application/json" } })
       .then(function (res) {
         if (!res.ok) throw new Error("bad status");
-        return res.json();
-      })
-      .then(function (data) {
-        if (!data || typeof data !== "object") throw new Error("incomplete");
-        return data;
+        return res.text().then(function (text) {
+          var data;
+          try { data = JSON.parse(text); } catch (err) { throw new Error("malformed"); }
+          if (!data || typeof data !== "object") throw new Error("incomplete");
+          return data;
+        });
       })
       .finally(function () { clearTimeout(timer); });
   }
@@ -450,22 +463,25 @@
   }
 
   function loadRecalls(year, make, model, vin, decodeRow) {
+    var seq = recallSeq;
     var url = RECALLS_URL + "?make=" + encodeURIComponent(make) + "&model=" + encodeURIComponent(model) + "&modelYear=" + encodeURIComponent(year);
-    return fetchJson(url).then(function (data) {
+    return fetchJson(url, recallAbort).then(function (data) {
+      if (seq !== recallSeq) return;
       if (!data || !Array.isArray(data.results)) throw new Error("incomplete");
       showResults(year, make, model, data.results, vin, decodeRow);
       setStatus("", "");
+      if (retryBtn) retryBtn.hidden = true;
     });
   }
 
   function failNhtsa() {
     results.hidden = true;
-    setStatus("NHTSA recall data is unavailable right now. This is not a zero-recall result. Try again in a few minutes, or verify the VIN at nhtsa.gov/recalls.", "error");
+    setStatus("Recalls temporarily unavailable. This is not a zero-recall result. Retry, or verify the VIN at nhtsa.gov/recalls.", "error");
+    if (retryBtn) retryBtn.hidden = false;
   }
 
   function runVin(ev) {
     if (ev) ev.preventDefault();
-    if (busy) return;
     var vin = cleanVin(vinInput.value);
     vinInput.value = vin;
     renderTiles(vin);
@@ -481,10 +497,16 @@
       return;
     }
     busy = true;
+    abortRecalls();
+    recallAbort = typeof AbortController === "function" ? new AbortController() : null;
+    var seq = recallSeq;
+    lastLookup = { type: "vin", vin: vin };
     results.hidden = true;
+    if (retryBtn) retryBtn.hidden = true;
     setStatus("Decoding VIN and checking recalls…", "load");
-    fetchJson(DECODE_URL + encodeURIComponent(vin) + "?format=json")
+    fetchJson(DECODE_URL + encodeURIComponent(vin) + "?format=json", recallAbort)
       .then(function (data) {
+        if (seq !== recallSeq) return;
         var row = (data.Results && data.Results[0]) || {};
         lastDecode = row;
         var year = String(row.ModelYear || "").trim();
@@ -495,16 +517,17 @@
         return loadRecalls(year, make, model, vin, row);
       })
       .catch(function (err) {
+        if (seq !== recallSeq) return;
+        if (err && err.name === "AbortError") return;
         results.hidden = true;
         if (err && err.message === "decode") setStatus("That VIN did not decode. Check the 17 characters and try again. This is not a recall result.", "error");
         else failNhtsa();
       })
-      .finally(function () { busy = false; });
+      .finally(function () { if (seq === recallSeq) busy = false; });
   }
 
   function runYmm(ev) {
     ev.preventDefault();
-    if (busy) return;
     var year = yearSel.value;
     var make = (makeSel.hidden ? makeFallback.value : makeSel.value).trim();
     var model = (modelSel.hidden ? modelFallback.value : modelSel.value).trim();
@@ -513,12 +536,21 @@
       return;
     }
     busy = true;
+    abortRecalls();
+    recallAbort = typeof AbortController === "function" ? new AbortController() : null;
+    var seq = recallSeq;
+    lastLookup = { type: "ymm", year: year, make: make, model: model };
     results.hidden = true;
+    if (retryBtn) retryBtn.hidden = true;
     setStatus("Checking NHTSA recalls…", "load");
     rememberVehicle("", year, make, model);
     loadRecalls(year, make, model, "", null)
-      .catch(failNhtsa)
-      .finally(function () { busy = false; });
+      .catch(function (err) {
+        if (seq !== recallSeq) return;
+        if (err && err.name === "AbortError") return;
+        failNhtsa();
+      })
+      .finally(function () { if (seq === recallSeq) busy = false; });
   }
 
   vinInput.addEventListener("input", function () {
@@ -527,6 +559,11 @@
     renderTiles(next);
     renderCount(next);
     if (next.length === 17 && VIN_RE.test(next)) rememberVehicle(next);
+    if (lastLookup && lastLookup.vin && lastLookup.vin !== next) {
+      abortRecalls();
+      results.hidden = true;
+      if (retryBtn) retryBtn.hidden = true;
+    }
   });
   vinInput.addEventListener("focus", function () { renderTiles(cleanVin(vinInput.value)); });
   document.getElementById("rc-tiles").addEventListener("click", function () { vinInput.focus(); });
@@ -560,6 +597,14 @@
     });
   });
 
+  if (retryBtn) {
+    retryBtn.addEventListener("click", function () {
+      if (!lastLookup) return;
+      if (lastLookup.type === "vin") runVin();
+      else runYmm({ preventDefault: function () {} });
+    });
+  }
+
   fillYears();
   makeSel.disabled = true;
   modelSel.disabled = true;
@@ -572,10 +617,13 @@
       var api = vehicleApi();
       if (api) api.clear();
       showSavedChip();
+      abortRecalls();
+      lastLookup = null;
       vinInput.value = "";
       renderTiles("");
       renderCount("");
       results.hidden = true;
+      if (retryBtn) retryBtn.hidden = true;
       vinInput.focus();
     });
   }

@@ -486,6 +486,28 @@ html:has(#tfa-due) { background: #07090d; }
 }
 #tfa-due .wd-kind.is-inspect { color: #7dd3fc; }
 #tfa-due .wd-kind.is-replace { color: #fcd34d; }
+#tfa-due .wd-kind.is-routine { color: #86efac; }
+#tfa-due .wd-history-errors {
+  margin: 8px 0 0;
+  color: #fecaca;
+  font-size: 14px;
+  line-height: 1.4;
+}
+#tfa-due .wd-recall-tools {
+  margin: 0 0 10px;
+  color: var(--wd-muted);
+  font-size: 13px;
+}
+#tfa-due .wd-recall-retry {
+  min-height: 36px;
+  padding: 4px 10px;
+  border: 1px solid rgba(239, 68, 68, 0.65);
+  border-radius: 10px;
+  background: transparent;
+  color: #fecaca;
+  font: inherit;
+  cursor: pointer;
+}
 #tfa-due .wd-row.is-ok .wd-accent { background: #38bdf8; }
 #tfa-due .wd-group.is-ok { border-color: rgba(56, 189, 248, 0.4); }
 #tfa-due .wd-group.is-ok > summary { color: #bae6fd; }

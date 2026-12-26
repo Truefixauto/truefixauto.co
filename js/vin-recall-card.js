@@ -170,7 +170,10 @@
         url: lastVin ? (location.origin + "/recall-checker.html?vin=" + encodeURIComponent(lastVin)) : (location.origin + location.pathname)
       };
       if (navigator.share) {
-        navigator.share(payload).catch(function () {});
+        navigator.share(payload).catch(function (err) {
+          if (err && err.name === "AbortError") return;
+          copyText(lastText, shareBtn, "Copied to share!");
+        });
         return;
       }
       copyText(lastText, shareBtn, "Copied to share!");
