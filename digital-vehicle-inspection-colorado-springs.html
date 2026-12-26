@@ -36,7 +36,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/digital-vehicle-inspection-780.webp" type="image/webp" imagesrcset="img/digital-vehicle-inspection-780.webp 780w, img/digital-vehicle-inspection-1200.webp 1200w, img/digital-vehicle-inspection.webp 1555w" imagesizes="(max-width: 900px) calc(100vw - 40px), 580px" fetchpriority="high">
+<link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=94">
 <link rel="stylesheet" href="css/site-shared.css?v=10">
 <style>
@@ -131,7 +131,8 @@ main .tb-callout.tfa-tb-strip {
 @media (max-width: 767px) {
   main .tb-callout.tfa-tb-strip { padding: 10px 12px; }
 }
-.dvi-hero .crumbs a { text-decoration: underline; }
+.make-intro .make-photo.info-dvi picture { display: block; }
+.make-intro .make-photo.info-dvi img { max-width: 100%; height: auto; object-fit: contain; }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["AutoRepair","LocalBusiness"],"@id":"https://truefixauto.co/#business","name":"TrueFix Auto","alternateName":["True Fix Auto","TrueFix Auto Colorado Springs"],"telephone":"{{ site.data.business.phone_e164 }}","image":"https://truefixauto.co/img/logo.png","logo":"https://truefixauto.co/img/logo.png","url":"https://truefixauto.co/","sameAs":["https://www.instagram.com/truefixauto_","https://www.tiktok.com/@truefixauto_","https://www.youtube.com/@TrueFix_Auto","https://www.facebook.com/Truefixauto/","https://www.yelp.com/biz/true-fix-auto-colorado-springs","https://www.linkedin.com/company/truefix-auto","https://maps.google.com/?cid=18315432901524962302"],"hasMap":"https://maps.google.com/?cid=18315432901524962302","priceRange":"$$","paymentAccepted":"Cash, Credit Card, Financing","address":{"@type":"PostalAddress","streetAddress":"{{ site.data.business.street }}","addressLocality":"Colorado Springs","addressRegion":"CO","postalCode":"80909","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":38.832315,"longitude":-104.756284},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification",{{ site.data.business.hours_spec }}}],"specialOpeningHoursSpecification":{{ site.data.business.special_hours_spec }},"areaServed":[{"@type":"City","name":"Colorado Springs"},{"@type":"City","name":"Fountain"},{"@type":"City","name":"Security-Widefield"},{"@type":"City","name":"Manitou Springs"},{"@type":"City","name":"Cimarron Hills"},{"@type":"City","name":"Falcon"},{"@type":"City","name":"Monument"},{"@type":"City","name":"Black Forest"},{"@type":"City","name":"Peyton"},{"@type":"City","name":"Woodmoor"},{"@type":"City","name":"Gleneagle"},{"@type":"City","name":"Air Force Academy"},{"@type":"City","name":"Stratmoor"},{"@type":"City","name":"Fort Carson"},{"@type":"City","name":"Peterson SFB"},{"@type":"City","name":"Cheyenne Mountain SFS"},{"@type":"City","name":"Schriever SFB"},{"@type":"City","name":"Ramah"},{"@type":"City","name":"Calhan"},{"@type":"City","name":"Palmer Lake"},{"@type":"City","name":"Crystola"},{"@type":"City","name":"Cascade-Chipita Park"},{"@type":"City","name":"Green Mountain Falls"},{"@type":"City","name":"Woodland Park"},{"@type":"City","name":"Divide"},{"@type":"City","name":"Florissant"},{"@type":"City","name":"Pueblo"},{"@type":"City","name":"Penrose"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"{{ site.data.business.rating }}","reviewCount":"{{ site.data.business.review_count }}","ratingCount":"{{ site.data.business.review_count }}"}}</script>
 
@@ -144,27 +145,36 @@ main .tb-callout.tfa-tb-strip {
 {% if site.holiday_bar %}{% include holiday-bar.html %}{% endif %}
 {% include nav.html prefix="" toggle=true current="|Digital Vehicle Inspection|" financing="/#financing" %}
 <main id="content">
-<section class="band cream">
-  <div class="wrap dvi-hero">
-    <div>
-      <p class="crumbs"><a href="/">Home</a> / <a href="services.html">Services</a> / <span>Digital Vehicle Inspection</span></p>
-      <span class="eyebrow">Digital Vehicle Inspections (DVI)</span>
-      <h1>See what we see. Choose with confidence.</h1>
-      <a class="g-badge g-badge-light" href="https://maps.google.com/?cid=18315432901524962302"><span class="stars" aria-hidden="true">★★★★★</span> {{ site.data.business.rating }} on Google, {{ site.data.business.review_count }} reviews</a>
-      <p class="lede">See what we see during a digital vehicle inspection (DVI) with pictures and notes. You get photo-backed results and clear recommendations, so you always know your vehicle's condition and next steps.</p>
-      <p class="lede">Every oil change includes a complimentary 18 point inspection. A standalone inspection is a paid service. A DVI is a visual inspection only. A paid diagnostic is a different service.</p>
-      <p class="lede">A vehicle diagnostic is {{ site.data.business.diagnostic_price }}, or {{ site.data.business.diagnostic_first_price }} the first time, and the fee is waived if you approve the repair.</p>
-      <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
+<header class="hero short hero-tools hero-intro" style="background-image: url('/img/hero/shop-bays.webp')">
+  <div class="hero-inner">
+    <p class="crumbs"><a href="/">Home</a> / <a href="services.html">Services</a> / <span>Digital Vehicle Inspection</span></p>
+    <h1>See what we see. Choose with confidence.</h1>
+    <a class="g-badge" href="https://maps.google.com/?cid=18315432901524962302"><span class="stars" aria-hidden="true">★★★★★</span> {{ site.data.business.rating }} on Google, {{ site.data.business.review_count }} reviews</a>
+    <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
+  </div>
+</header>
+<section class="band cream" data-progress-label="Overview">
+  <div class="wrap">
+    <div class="make-intro">
+      <div class="intro-card">
+        <span class="eyebrow">Digital Vehicle Inspections (DVI)</span>
+        <h2>Overview</h2>
+        <p class="lede">See what we see during a digital vehicle inspection (DVI) with pictures and notes. You get photo-backed results and clear recommendations, so you always know your vehicle's condition and next steps.</p>
+        <p class="lede">Every oil change includes a complimentary 18 point inspection. A standalone inspection is a paid service. A DVI is a visual inspection only. A paid diagnostic is a different service.</p>
+        <p class="lede">A vehicle diagnostic is {{ site.data.business.diagnostic_price }}, or {{ site.data.business.diagnostic_first_price }} the first time, and the fee is waived if you approve the repair.</p>
+      </div>
+      <figure class="make-photo info-dvi">
+        <picture>
+          <source srcset="img/digital-vehicle-inspection-780.webp 780w, img/digital-vehicle-inspection-1200.webp 1200w, img/digital-vehicle-inspection.webp 1555w" sizes="(max-width: 900px) calc(100vw - 40px), 580px" type="image/webp">
+          <img src="img/digital-vehicle-inspection.jpg" width="1200" height="781" alt="TrueFix Auto technician holding a tablet with a digital vehicle inspection report" decoding="async" style="aspect-ratio: 1555 / 1012">
+        </picture>
+      </figure>
     </div>
-    <picture>
-      <source srcset="img/digital-vehicle-inspection-780.webp 780w, img/digital-vehicle-inspection-1200.webp 1200w, img/digital-vehicle-inspection.webp 1555w" sizes="(max-width: 900px) calc(100vw - 40px), 580px" type="image/webp">
-      <img src="img/digital-vehicle-inspection.jpg" width="1200" height="781" alt="TrueFix Auto technician holding a tablet with a digital vehicle inspection report" fetchpriority="high" style="aspect-ratio: 1555 / 1012">
-    </picture>
   </div>
 </section>
 {% include toolbox-callout.html kind="inspection" %}
 
-<section class="dvi-sample" id="try-sample-inspection" aria-labelledby="dvi-sample-heading">
+<section class="dvi-sample" id="try-sample-inspection" aria-labelledby="dvi-sample-heading" data-progress-label="Sample">
   <div class="wrap">
     <h2 id="dvi-sample-heading">Try a Live Sample Digital Inspection</h2>
     <p class="dvi-sample-lead">Open a sample TrueFix report, tap a finding, and see the same measurements and notes a customer gets after the visit.</p>
@@ -212,7 +222,7 @@ main .tb-callout.tfa-tb-strip {
     <a class="dvi-sample-cta" href="/sample-inspection.html">Open Full Interactive 27-Point Sample Report →</a>
   </div>
 </section>
-<section class="band white">
+<section class="band white" data-progress-label="Benefits">
   <div class="wrap">
     <div class="icon-row">
       <article class="card">
@@ -230,7 +240,7 @@ main .tb-callout.tfa-tb-strip {
     </div>
   </div>
 </section>
-<section class="band cream">
+<section class="band cream" data-progress-label="How it works">
   <div class="wrap">
     <h2>How our digital inspection works</h2>
     <div class="steps">
@@ -252,7 +262,7 @@ main .tb-callout.tfa-tb-strip {
     </div>
   </div>
 </section>
-<section class="band white">
+<section class="band white" data-progress-label="Report">
   <div class="wrap">
     <h2>A closer look at your inspection</h2>
     <div class="dvi-pair">
@@ -289,7 +299,7 @@ main .tb-callout.tfa-tb-strip {
   </div>
 </section>
 {% include warranty.html prefix="" eyebrow=true text="Any qualifying repair we complete after this visit is backed by our 24 month / 24,000 mile parts and labor warranty." %}
-<section class="band cream">
+<section class="band cream" data-progress-label="FAQ">
   <div class="wrap narrow">
     <h2>Questions about your inspection?</h2>
     <p>Our team is here to help you understand the results and your options.</p>
@@ -308,6 +318,6 @@ main .tb-callout.tfa-tb-strip {
 
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
-<script src="js/site.js?v=36" defer></script>
+<script src="js/site.js?v=37" defer></script>
 </body>
 </html>

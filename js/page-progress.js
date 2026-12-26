@@ -105,14 +105,15 @@
       if (!heading) return;
       if (!section.id) section.id = "tfa-sec-" + (index + 1);
       var headingText = textOf(heading);
-      var label = shortLabel(headingText, out.length - 1);
+      var customLabel = String(section.getAttribute("data-progress-label") || heading.getAttribute("data-progress-label") || "").replace(/\s+/g, " ").trim();
+      var label = customLabel || shortLabel(headingText, out.length - 1);
       if (section.id === "brake-faq-more") label = "More brake Qs";
       else if (labelCounts[label] && section.id.indexOf("faq") !== -1) label = "More Qs";
       label = uniqueLabel(label, headingText, labelCounts);
       labelCounts[label] = (labelCounts[label] || 0) + 1;
       out.push({ el: section, label: label });
     });
-    return out.slice(0, 8);
+    return out.slice(0, 10);
   }
 
   function collectSampleSections(root) {
