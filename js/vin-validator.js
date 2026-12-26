@@ -211,9 +211,11 @@
     for (var i = 0; i < info.rows.length; i++) {
       var row = info.rows[i];
       var tr = document.createElement("tr");
-      tr.innerHTML = "<td>" + row.pos + "</td><td>" + row.ch + "</td><td>" +
-        (row.value == null ? "—" : row.value) + "</td><td>" + row.weight + "</td><td>" +
-        (row.product == null ? "—" : row.product) + "</td>";
+      [row.pos, row.ch, row.value == null ? "—" : row.value, row.weight, row.product == null ? "—" : row.product].forEach(function (value) {
+        var td = document.createElement("td");
+        td.textContent = String(value);
+        tr.appendChild(td);
+      });
       mathBody.appendChild(tr);
     }
     mathSum.textContent = "Weighted sum " + info.sum + " · " + info.sum + " % 11 = " + info.rem +

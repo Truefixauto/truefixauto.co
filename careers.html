@@ -69,10 +69,10 @@ layout: null
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_next" value="https://truefixauto.co/careers.html?sent=1">
-      <input type="text" name="_honey" style="display:none">
-      <label class="field">Name <input name="name" required data-clarity-mask="true"></label>
-      <label class="field">Phone <input name="phone" type="tel" required data-clarity-mask="true"></label>
-      <label class="field">Email <input name="email" type="email" required data-clarity-mask="true"></label>
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="field">Name <input name="name" autocomplete="name" required data-clarity-mask="true"></label>
+      <label class="field">Phone <input name="phone" type="tel" autocomplete="tel" required data-clarity-mask="true"></label>
+      <label class="field">Email <input name="email" type="email" autocomplete="email" required data-clarity-mask="true"></label>
       <label class="field">Tell us about your background <textarea name="work" required data-clarity-mask="true"></textarea></label>
       <p class="end"><button class="btn btn-book" type="submit">Send your info</button></p>
     </form>

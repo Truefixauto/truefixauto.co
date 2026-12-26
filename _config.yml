@@ -17,6 +17,12 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
+  - scripts
+  - docs
+  - .github
+  - package.json
+  - package-lock.json
+  - node_modules
 include:
   - .well-known
 holiday_bar: true

@@ -30,7 +30,7 @@
   <div class="nye-actions">
     <button type="button" class="nye-code" data-code="{{ promo.code }}" aria-label="{% if nye_es %}Copiar el código {{ promo.code }}{% else %}Copy code {{ promo.code }}{% endif %}">{{ promo.code }}</button>
     <a class="nye-cta nye-details" href="/coupons.html#active-promo">{% if nye_es %}Detalles{% else %}Details{% endif %}</a>
-    <a class="nye-cta" href="{{ promo.booking_url }}">{% if nye_es %}Agendar{% else %}Book{% endif %}</a>
+    <a class="nye-cta" href="{{ site.data.business.booking_url }}">{% if nye_es %}Agendar{% else %}Book{% endif %}</a>
     <button type="button" class="nye-dismiss" aria-label="Dismiss New Year's banner">×</button>
   </div>
   <span class="nye-sr">{% if nye_es %}{{ promo.nye_greeting_es }}. {{ promo.nye_hours_es }}. {{ promo.headline_es }}, {{ promo.vehicles_es }}. Use el código {{ promo.code }}. Termina el {{ promo.expires_label_es }}. {{ promo.cannot_combine_es }}{% else %}{{ promo.nye_greeting }}. {{ promo.nye_hours }}. {{ promo.headline }}, {{ promo.vehicles }}. Use code {{ promo.code }}. Expires {{ promo.expires_label }}. {{ promo.cannot_combine }}{% endif %}</span>

@@ -151,11 +151,11 @@ layout: null
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_next" value="https://truefixauto.co/fleet-auto-repair-colorado-springs.html?sent=1">
-      <input type="text" name="_honey" style="display:none">
-      <label class="field">Company name <input name="company" required data-clarity-mask="true"></label>
-      <label class="field">Contact name <input name="contact" required data-clarity-mask="true"></label>
-      <label class="field">Phone <input name="phone" type="tel" required data-clarity-mask="true"></label>
-      <label class="field">Email <input name="email" type="email" data-clarity-mask="true"></label>
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="field">Company name <input name="company" autocomplete="organization" required data-clarity-mask="true"></label>
+      <label class="field">Contact name <input name="contact" autocomplete="name" required data-clarity-mask="true"></label>
+      <label class="field">Phone <input name="phone" type="tel" autocomplete="tel" required data-clarity-mask="true"></label>
+      <label class="field">Email <input name="email" type="email" autocomplete="email" data-clarity-mask="true"></label>
       <label class="field">Number of vehicles <input name="vehicles" type="number" min="1" step="1" data-clarity-mask="true"></label>
       <label class="field">Vehicle types <input name="vehicle_types" type="text" data-clarity-mask="true"></label>
       <label class="field">Message <textarea name="message" data-clarity-mask="true"></textarea></label>

@@ -1,0 +1,43 @@
+name: Site QA
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build the site with Jekyll
+        run: |
+          gem install github-pages --no-document
+          cat > "$RUNNER_TEMP/Gemfile" << 'EOF'
+          source "https://rubygems.org"
+          gem "github-pages", group: :jekyll_plugins
+          EOF
+          BUNDLE_GEMFILE="$RUNNER_TEMP/Gemfile" bundle install
+          BUNDLE_GEMFILE="$RUNNER_TEMP/Gemfile" JEKYLL_ENV=production bundle exec jekyll build --source "$GITHUB_WORKSPACE" --destination "$GITHUB_WORKSPACE/_site"
+
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Run static and browser QA
+        run: node scripts/site-qa.mjs --site _site --browser

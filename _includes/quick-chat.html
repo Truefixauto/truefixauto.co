@@ -160,9 +160,9 @@
   var answer = root.querySelector('.tfa-qq-answer');
   var form = root.querySelector('.tfa-qq-form');
   var input = document.getElementById('tfa-qq-q');
-  var SHOP = '3cb3215a-6490-4fc7-a79a-b58e09e67d48';
+  var SHOP = '{{ site.data.business.tekmetric_shop_id }}';
   var HOLIDAY_DETAIL = 'Open Thursday, Dec. 31, and Friday, Jan. 1 (9 AM–5 PM).';
-  var HOURS_TAIL = 'Regular shop hours are Monday to Saturday, 9:00 AM to 5:00 PM at 3826 E Pikes Peak Ave, Colorado Springs, CO 80909. Closed Sundays. After-hours vehicle drop-off is available. Call (719) 877-3191.';
+  var HOURS_TAIL = 'Regular shop hours are Monday to Saturday, 9:00 AM to 5:00 PM at {{ site.data.business.street }}, {{ site.data.business.city_line }}. Closed Sundays. After-hours vehicle drop-off is available. Call {{ site.data.business.phone_display }}.';
   var HOLIDAY_WINDOW_END = Date.UTC(2027, 0, 2, 7, 0, 0);
 
   function nowMs() {
