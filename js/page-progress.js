@@ -158,32 +158,21 @@
     }
   }
 
-  function visibleChromeBottom() {
-    var bottom = 0;
-    function take(el) {
-      if (!el) return;
-      var style = window.getComputedStyle(el);
-      if (style.display === "none" || style.visibility === "hidden") return;
-      var rect = el.getBoundingClientRect();
-      if (rect.height <= 0 || rect.bottom <= 0) return;
-      if (rect.top > bottom + 2) return;
-      bottom = Math.max(bottom, rect.bottom);
+  function navStickyTop() {
+    var nav = document.querySelector(".nav");
+    var h = nav ? Math.round(nav.getBoundingClientRect().height) : 0;
+    if (h <= 0) {
+      var cssH = parseFloat(window.getComputedStyle(document.documentElement).getPropertyValue("--nav-h"));
+      h = cssH > 0 ? Math.round(cssH) : 73;
     }
-    take(document.getElementById("tfa-holiday"));
-    take(document.getElementById("tfa-holiday-hours"));
-    take(document.querySelector(".nav"));
-    if (document.body.classList.contains("tb-docked") && window.matchMedia("(max-width: 900px)").matches) {
-      take(document.querySelector(".tb-dock-rail-wrap"));
-    }
-    if (bottom <= 0) {
-      var nav = document.querySelector(".nav");
-      bottom = nav ? nav.getBoundingClientRect().height : 73;
-    }
-    return Math.max(0, Math.round(bottom));
+    return h;
   }
 
   function syncProgressMetrics() {
-    var top = visibleChromeBottom();
+    var top = navStickyTop();
+    if (document.documentElement.style.getPropertyValue("--nav-h") !== top + "px") {
+      document.documentElement.style.setProperty("--nav-h", top + "px");
+    }
     document.documentElement.style.setProperty("--tfa-progress-top", top + "px");
     var height = track ? Math.round(track.getBoundingClientRect().height) : 46;
     if (height > 0) document.documentElement.style.setProperty("--tfa-progress-h", height + "px");
@@ -345,7 +334,13 @@
     setupSwipe();
     syncProgressMetrics();
   });
-  window.addEventListener("scroll", syncProgressMetrics, { passive: true });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncProgressMetrics);
+  }
+  if ("ResizeObserver" in window) {
+    var navEl = document.querySelector(".nav");
+    if (navEl) new ResizeObserver(syncProgressMetrics).observe(navEl);
+  }
   if ("MutationObserver" in window && document.body) {
     var chromeObserver = new MutationObserver(function () { syncProgressMetrics(); });
     chromeObserver.observe(document.body, { childList: true });

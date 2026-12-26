@@ -219,7 +219,7 @@ p, li, label, summary { color: inherit; background: transparent; }
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: var(--nav-h);
+  min-height: 73px;
 }
 .nav-logo, .nav-logo img {
   background: transparent;

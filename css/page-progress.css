@@ -1,7 +1,7 @@
 /* Scroll-synced section track and phone swipe cards. */
 .tfa-progress {
   position: sticky;
-  top: var(--tfa-progress-top, var(--nav-h, 73px));
+  top: var(--nav-h, 73px);
   z-index: 28;
   display: block;
   width: 100%;
@@ -19,11 +19,11 @@
 #tfa-sample .si-after,
 main header.hero,
 main section {
-  scroll-margin-top: calc(var(--tfa-progress-top, var(--nav-h, 73px)) + var(--tfa-progress-h, 46px) + 10px);
+  scroll-margin-top: calc(var(--nav-h, 73px) + var(--tfa-progress-h, 46px) + 10px);
 }
 #tfa-sample .si-hero,
 main header.hero {
-  scroll-margin-top: calc(var(--tfa-progress-top, var(--nav-h, 73px)) + 10px);
+  scroll-margin-top: calc(var(--nav-h, 73px) + 10px);
 }
 .tfa-progress[hidden] { display: none !important; }
 .tfa-progress-steps {
