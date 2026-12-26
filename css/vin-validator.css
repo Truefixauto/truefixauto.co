@@ -123,7 +123,7 @@
 }
 #tfa-vin .vv-sample {
   border: 1px solid #2e6b1e;
-  background: var(--vv-green);
+  background: var(--vv-green-dark);
   color: #fff;
 }
 #tfa-vin .vv-ghost:hover { background: #fff; }

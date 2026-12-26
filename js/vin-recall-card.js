@@ -126,7 +126,7 @@
         setNote("The 9th character should be " + (expected || "a valid check digit") + ". Confirm the VIN from the dash or door jamb.");
       }
       lastText = [
-        "TrueFix VIN / Recall Checker",
+        "TrueFix VIN Decoder",
         vin,
         statusEl.textContent,
         noteEl.hidden ? "" : noteEl.textContent,
@@ -163,7 +163,7 @@
     shareBtn.addEventListener("click", function () {
       if (!lastText) return;
       var payload = {
-        title: "TrueFix VIN / Recall Checker",
+        title: "TrueFix VIN Decoder",
         text: lastText,
         url: lastVin ? (location.origin + "/recall-checker.html?vin=" + encodeURIComponent(lastVin)) : (location.origin + location.pathname)
       };
