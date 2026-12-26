@@ -41,7 +41,7 @@ toolbox: true
 <link rel="preload" as="image" href="img/truefix-toolbox-768.webp?v=5" type="image/webp" media="(min-width: 768px) and (max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/truefix-toolbox.webp?v=5" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=94">
-<link rel="stylesheet" href="css/site-shared.css?v=10">
+<link rel="stylesheet" href="css/site-shared.css?v=11">
 <link rel="stylesheet" href="css/toolbox.css?v=24">
 <link rel="stylesheet" href="css/toolbox-share.css?v=2">
 <link rel="stylesheet" href="css/toolbox-community.css?v=12">
@@ -270,7 +270,7 @@ html, body { background: #0b0e13; }
     <button class="tb-list-toggle" type="button" id="tb-list-toggle" aria-expanded="false" aria-controls="tb-tools-nav">Or view all tools as a list ▾</button>
     {% include toolbox-tools.html home=false %}
     {% include toolbox-community-drawer.html %}
-    <p class="tb-note">These helpers are general guides. They do not replace an inspection. <a href="terms.html#toolbox-disclaimer">Read our Toolbox &amp; Safety Terms</a>. <a href="warning-lights.html">Open the Warning Light Decoder.</a></p>
+    <p class="tb-note">These helpers are general guides. They do not replace an inspection. Toolbox tools can remember a vehicle in this browser for the visit; use Clear on a tool to remove it. VIN lookups send the VIN to the public NHTSA APIs. Recall Checker lists year/make/model campaigns and is not a VIN-specific unrepaired-recall check. <a href="terms.html#toolbox-disclaimer">Read our Toolbox &amp; Safety Terms</a>. <a href="privacy-policy.html">Privacy Policy</a>. <a href="warning-lights.html">Open the Warning Light Decoder.</a></p>
     <noscript>
       <p>The tool labels above still open each helper.</p>
     </noscript>
@@ -289,7 +289,7 @@ html, body { background: #0b0e13; }
     <p>Tell us a question or a helper you wish this toolbox had.</p>
     <form id="tb-suggest-form">
       <label for="tb-suggest-idea">Your idea
-        <textarea id="tb-suggest-idea" name="idea" required maxlength="500" placeholder="What should we add?"></textarea>
+        <textarea id="tb-suggest-idea" name="idea" required maxlength="500" placeholder="What should we add?" data-clarity-mask="true"></textarea>
       </label>
       <input class="tb-honey" type="text" name="_honey" tabindex="-1" autocomplete="off">
       <button type="submit">Send idea</button>
@@ -315,9 +315,9 @@ html, body { background: #0b0e13; }
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
 <script src="js/toolbox.js?v=1" defer></script>
 <script src="js/toolbox-chest.js?v=6" defer></script>
-<script src="js/toolbox-vehicle.js?v=1" defer></script>
-<script src="js/toolbox-dock.js?v=9" defer></script>
-<script src="js/toolbox-share.js?v=5" defer></script>
+<script src="js/toolbox-vehicle.js?v=2" defer></script>
+<script src="js/toolbox-dock.js?v=10" defer></script>
+<script src="js/toolbox-share.js?v=6" defer></script>
 <script src="js/toolbox-community-diagrams.js?v=2" defer></script>
 <script src="js/toolbox-community.js?v=9" defer></script>
 <script src="js/toolbox-mobile.js?v=2" defer></script>

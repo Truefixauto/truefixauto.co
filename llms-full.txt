@@ -31,7 +31,7 @@ Tagline: "TrueFix Auto. Where Integrity Drives." "We don't work on cars. We fix 
 
 These jobs have a set price. Everything else is by quote after the shop looks at the vehicle.
 
-- Vehicle Diagnostic: $159.99. First-time customers pay $87.99 (45% off). The fee is waived when you approve the full recommended repair.
+- Vehicle Diagnostic: $159.99. $87.99 applies only on a customer's first visit ever to TrueFix Auto. The diagnostic fee is waived only when you approve the full recommended repair.
 - Full Synthetic Oil Change: $74.99. Includes up to 5 quarts. Additional quarts are $10.99 each. Specialty filters may cost extra.
 - European Full Synthetic Oil Change: $84.99. For European vehicles. Includes up to 5 quarts. Additional quarts are $10.99 each.
 - Diesel oil changes: Call to quote at (719) 877-3191. Diesel trucks take higher oil capacity and heavy-duty filters, so there is no set diesel oil change price.
@@ -39,7 +39,7 @@ These jobs have a set price. Everything else is by quote after the shop looks at
 - Pre-purchase inspection: $99.99
 - Rideshare inspection: $99.99
 - Other repairs: By quote
-- Prices are plus taxes and applicable fees — never credit card processing fees.
+- Advertised prices are plus applicable taxes and shop/disposal fees where applicable. Before any work starts, you receive a written estimate with the full total (including taxes and fees) — you pay what you approve, with zero surprise add-ons and never any credit card processing fees.
 - [Prices](https://truefixauto.co/pricing.html)
 - [Specials](https://truefixauto.co/specials.html)
 
@@ -252,7 +252,7 @@ Diesel oil changes are call to quote at (719) 877-3191. Diesel engines require h
 ## Symptom guides
 
 - [Car Shaking When Braking in Colorado Springs](https://truefixauto.co/car-shaking-when-braking-colorado-springs.html) — What a shake under braking can mean, when it is unsafe to keep driving, and what TrueFix Auto checks.
-- [Car Won't Start in Colorado Springs](https://truefixauto.co/car-wont-start-colorado-springs.html) — No-crank, clicks, and crank-no-start, plus the diagnostic fee: $87.99 first-time / $159.99 returning, waived with approved repair.
+- [Car Won't Start in Colorado Springs](https://truefixauto.co/car-wont-start-colorado-springs.html) — No-crank, clicks, and crank-no-start, plus the diagnostic fee: $159.99, or $87.99 only on a customer's first visit ever. Fee waived only with full recommended repair approval.
 - [Car Overheating in Colorado Springs](https://truefixauto.co/car-overheating-colorado-springs.html) — What to do when the temperature gauge spikes, and when to pull over and tow.
 
 ## Blog

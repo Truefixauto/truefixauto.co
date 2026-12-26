@@ -22,8 +22,20 @@
     bar.hidden=true;
     if(bar.parentNode)bar.parentNode.removeChild(bar);
   }
+  function hideExpiredPromo(){
+    var nodes=document.querySelectorAll('[data-promo-expires-ms], #active-promo, #tfa-promo-jsonld');
+    for(var i=0;i<nodes.length;i++){
+      var el=nodes[i];
+      var ms=Number(el.getAttribute('data-promo-expires-ms')||HIDE_AT);
+      if(nowMs()>=ms){
+        if(el.id==='tfa-promo-jsonld'&&el.parentNode)el.parentNode.removeChild(el);
+        else el.hidden=true;
+      }
+    }
+  }
   function applyExpiry(){
     if(nowMs()>=HIDE_AT||dismissed())hideBar();
+    hideExpiredPromo();
   }
   function startFireworks(bar){
     var canvas=bar.querySelector('.nye-fireworks');

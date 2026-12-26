@@ -22,7 +22,7 @@
       path: "vin-validator.html",
       bodyId: "tfa-vin",
       css: ["css/vin-validator.css?v=6", "css/copy-notes.css?v=1"],
-      js: ["js/vin-validator.js?v=5", "js/copy-notes.js?v=2"]
+      js: ["js/vin-validator.js?v=6", "js/copy-notes.js?v=2"]
     },
     sample: {
       id: "sample",
@@ -43,14 +43,14 @@
       path: "whats-due.html",
       bodyId: "tfa-due",
       css: ["css/whats-due.css?v=16"],
-      js: ["js/toolbox-vehicle.js?v=1", "js/whats-due.js?v=8"]
+      js: ["js/toolbox-vehicle.js?v=2", "js/whats-due.js?v=11"]
     },
     recall: {
       id: "recall",
       path: "recall-checker.html",
       bodyId: "tfa-recall",
-      css: ["css/recall-checker.css?v=3", "css/copy-notes.css?v=1"],
-      js: ["js/recall-checker.js?v=2", "js/copy-notes.js?v=2"]
+      css: ["css/recall-checker.css?v=4", "css/copy-notes.css?v=1"],
+      js: ["js/recall-checker.js?v=3", "js/copy-notes.js?v=2"]
     },
     safe: {
       id: "safe",

@@ -31,7 +31,7 @@
     },
     "tfa-recall": {
       title: "Recall Checker",
-      blurb: "Check a VIN against the official NHTSA recall database with TrueFix Auto."
+      blurb: "Look up NHTSA recall campaigns for a year, make, and model with TrueFix Auto. Confirm the exact VIN at nhtsa.gov/recalls."
     },
     "tfa-vin": {
       title: "VIN Decoder",

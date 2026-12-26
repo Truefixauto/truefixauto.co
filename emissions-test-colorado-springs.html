@@ -38,7 +38,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=94">
-<link rel="stylesheet" href="css/site-shared.css?v=10">
+<link rel="stylesheet" href="css/site-shared.css?v=11">
 <link rel="stylesheet" href="css/toolbox-embed.css?v=3">
 <style id="info-sharp">
 .make-intro .make-photo.info-exhaust img { max-width: 100%; height: auto; object-fit: contain; }
@@ -47,7 +47,7 @@ layout: null
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Emissions information","serviceType":"Emissions information","areaServed":{"@type":"City","name":"Colorado Springs"},"provider":{"@id":"https://truefixauto.co/#business"},"url":"https://truefixauto.co/emissions-test-colorado-springs.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://truefixauto.co/services.html"},{"@type":"ListItem","position":3,"name":"Emissions Test","item":"https://truefixauto.co/emissions-test-colorado-springs.html"}]}</script>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does TrueFix Auto do emissions tests?","acceptedAnswer":{"@type":"Answer","text":"No. We don't perform emissions tests or VIN verifications, but we can diagnose and repair problems that cause a failed test."}},{"@type":"Question","name":"What does a diagnostic cost?","acceptedAnswer":{"@type":"Answer","text":"A vehicle diagnostic is {{ site.data.business.diagnostic_price }}. {{ site.data.business.diagnostic_first_price }} first-time diagnostic (45% off). The fee is waived if you approve the repair."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does TrueFix Auto do emissions tests?","acceptedAnswer":{"@type":"Answer","text":"No. We don't perform emissions tests or VIN verifications, but we can diagnose and repair problems that cause a failed test."}},{"@type":"Question","name":"What does a diagnostic cost?","acceptedAnswer":{"@type":"Answer","text":"A vehicle diagnostic is {{ site.data.business.diagnostic_price }}. {{ site.data.business.diagnostic_first_price }} applies only on a customer's first visit ever to TrueFix Auto. The standard diagnostic is {{ site.data.business.diagnostic_price }}. The fee is waived only when you approve the full recommended repair."}}]}</script>
 </head>
 
 <body>
@@ -67,7 +67,7 @@ layout: null
   <div class="wrap make-intro">
     <div class="intro-card">
       <p class="lede">This page is a guide to Colorado emissions rules. TrueFix Auto does not perform emissions tests or VIN verifications.</p>
-      <p class="lede">We can diagnose and repair check engine and emissions related problems. A vehicle diagnostic is {{ site.data.business.diagnostic_price }}. {{ site.data.business.diagnostic_first_price }} first-time diagnostic (45% off). The fee is waived if you approve the repair.</p>
+      <p class="lede">We can diagnose and repair check engine and emissions related problems. A vehicle diagnostic is {{ site.data.business.diagnostic_price }}. {{ site.data.business.diagnostic_first_price }} applies only on a customer's first visit ever to TrueFix Auto. The standard diagnostic is {{ site.data.business.diagnostic_price }}. The fee is waived only when you approve the full recommended repair.</p>
     </div>
     <figure class="make-photo info-exhaust">
       <img src="img/services/exhaust-catalytic-system-1x.webp" srcset="img/services/exhaust-catalytic-system-1x.webp 1x, img/services/exhaust-catalytic-system-2x.webp 2x" width="1024" height="736" alt="Diagram of a vehicle exhaust and catalytic converter system from exhaust manifold to tailpipe" style="object-fit: contain;" decoding="async">
@@ -115,7 +115,7 @@ layout: null
 <section class="band white" id="faq">
   <div class="wrap narrow">
     <h2>Questions</h2>
-    <div class="faq"><details><summary>Does TrueFix Auto do emissions tests?</summary><p>No. We don't perform emissions tests or VIN verifications, but we can diagnose and repair problems that cause a failed test.</p></details><details><summary>What does a diagnostic cost?</summary><p>A vehicle diagnostic is {{ site.data.business.diagnostic_price }}. {{ site.data.business.diagnostic_first_price }} first-time diagnostic (45% off). The fee is waived if you approve the repair.</p></details></div>
+    <div class="faq"><details><summary>Does TrueFix Auto do emissions tests?</summary><p>No. We don't perform emissions tests or VIN verifications, but we can diagnose and repair problems that cause a failed test.</p></details><details><summary>What does a diagnostic cost?</summary><p>A vehicle diagnostic is {{ site.data.business.diagnostic_price }}. {{ site.data.business.diagnostic_first_price }} applies only on a customer's first visit ever to TrueFix Auto. The standard diagnostic is {{ site.data.business.diagnostic_price }}. The fee is waived only when you approve the full recommended repair.</p></details></div>
   </div>
 </section>
 {% include warranty.html prefix="" text="Qualifying repairs are backed by our 24 month / 24,000 mile parts and labor warranty." %}

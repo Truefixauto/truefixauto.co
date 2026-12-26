@@ -202,6 +202,10 @@
         if (!res.ok) throw new Error("bad status");
         return res.json();
       })
+      .then(function (data) {
+        if (!data || typeof data !== "object") throw new Error("incomplete");
+        return data;
+      })
       .finally(function () { clearTimeout(timer); });
   }
 
@@ -386,9 +390,9 @@
     var pct = count === 0 ? 1 : Math.min(count / 8, 1);
     gaugeArc.style.strokeDasharray = String(circ);
     gaugeArc.style.strokeDashoffset = String(circ * (1 - pct));
-    gaugeArc.setAttribute("stroke", tone === "clear" ? "#16a34a" : tone === "action" ? "#dc2626" : "#d97706");
+    gaugeArc.setAttribute("stroke", tone === "none" ? "#4b5563" : tone === "action" ? "#dc2626" : "#d97706");
     gaugeNum.textContent = String(count);
-    gaugeLabel.textContent = count === 0 ? "ALL CLEAR" : "RECALLS FOUND";
+    gaugeLabel.textContent = count === 0 ? "NONE RETURNED" : "CAMPAIGNS";
   }
 
   function fillSpecs(row) {
@@ -418,17 +422,20 @@
 
   function showResults(year, make, model, recalls, vin, decodeRow) {
     var high = recalls.some(isHigh);
-    var tone = recalls.length === 0 ? "clear" : high ? "action" : "watch";
+    var tone = recalls.length === 0 ? "none" : high ? "action" : "watch";
     verdict.className = "rc-verdict is-" + tone;
-    verdictTitle.textContent = tone === "clear" ? "ALL CLEAR" : tone === "action" ? "ACTION NEEDED" : "RECALLS FOUND";
-    verdictSub.textContent = tone === "clear"
-      ? "No safety recalls found in the NHTSA database."
-      : recalls.length + " safety recall" + (recalls.length === 1 ? "" : "s") + " found for this vehicle.";
+    verdictTitle.textContent = tone === "none"
+      ? "No recall campaigns returned for this vehicle's year, make, and model."
+      : tone === "action" ? "ACTION NEEDED" : "RECALL CAMPAIGNS FOUND";
+    verdictSub.textContent = tone === "none"
+      ? "This lookup lists NHTSA recall campaigns for the year, make, and model. It does not confirm whether this specific VIN has an unrepaired recall. Verify the exact VIN at nhtsa.gov/recalls."
+      : recalls.length + " recall campaign" + (recalls.length === 1 ? "" : "s") + " returned for this year, make, and model. This is not a VIN-specific unrepaired-recall check. Confirm this exact VIN on nhtsa.gov/recalls.";
     setGauge(recalls.length, tone);
     vehicleName.textContent = [year, String(make || "").toUpperCase(), model].filter(Boolean).join(" ");
     lastVin = vin || "";
     vehicleVin.hidden = !lastVin;
     vehicleVin.textContent = lastVin;
+    if (lastVin) vehicleVin.setAttribute("data-clarity-mask", "true");
     copyBtn.hidden = !lastVin;
     copyNote.hidden = true;
     decodeAcc.hidden = !(vin && decodeRow);
@@ -445,13 +452,15 @@
   function loadRecalls(year, make, model, vin, decodeRow) {
     var url = RECALLS_URL + "?make=" + encodeURIComponent(make) + "&model=" + encodeURIComponent(model) + "&modelYear=" + encodeURIComponent(year);
     return fetchJson(url).then(function (data) {
-      showResults(year, make, model, Array.isArray(data.results) ? data.results : [], vin, decodeRow);
+      if (!data || !Array.isArray(data.results)) throw new Error("incomplete");
+      showResults(year, make, model, data.results, vin, decodeRow);
       setStatus("", "");
     });
   }
 
   function failNhtsa() {
-    setStatus("NHTSA is temporarily unreachable. Try again in a few minutes, or check recalls at nhtsa.gov.", "error");
+    results.hidden = true;
+    setStatus("NHTSA recall data is unavailable right now. This is not a zero-recall result. Try again in a few minutes, or verify the VIN at nhtsa.gov/recalls.", "error");
   }
 
   function runVin(ev) {
@@ -465,6 +474,12 @@
       vinInput.focus();
       return;
     }
+    var expected = checkDigit(vin);
+    if (!expected || vin.charAt(8) !== expected) {
+      setStatus("That VIN failed the check-digit test. Re-read the 17 characters and try again. This is not a recall result.", "error");
+      vinInput.focus();
+      return;
+    }
     busy = true;
     results.hidden = true;
     setStatus("Decoding VIN and checking recalls…", "load");
@@ -475,12 +490,13 @@
         var year = String(row.ModelYear || "").trim();
         var make = String(row.Make || "").trim();
         var model = String(row.Model || "").trim();
-        if (!year || !make || !model) throw new Error("decode");
+        if (!data || !Array.isArray(data.Results) || !year || !make || !model) throw new Error("decode");
         rememberVehicle(vin, year, make, model);
         return loadRecalls(year, make, model, vin, row);
       })
       .catch(function (err) {
-        if (err && err.message === "decode") setStatus("That VIN did not decode. Check the 17 characters and try again.", "error");
+        results.hidden = true;
+        if (err && err.message === "decode") setStatus("That VIN did not decode. Check the 17 characters and try again. This is not a recall result.", "error");
         else failNhtsa();
       })
       .finally(function () { busy = false; });

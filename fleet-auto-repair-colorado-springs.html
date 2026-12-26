@@ -38,7 +38,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=94">
-<link rel="stylesheet" href="css/site-shared.css?v=10">
+<link rel="stylesheet" href="css/site-shared.css?v=11">
 <style>
 .fleet-overview-grid {
   display: grid;
@@ -152,16 +152,16 @@ layout: null
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_next" value="https://truefixauto.co/fleet-auto-repair-colorado-springs.html?sent=1">
       <input type="text" name="_honey" style="display:none">
-      <label class="field">Company name <input name="company" required></label>
-      <label class="field">Contact name <input name="contact" required></label>
-      <label class="field">Phone <input name="phone" type="tel" required></label>
-      <label class="field">Email <input name="email" type="email"></label>
-      <label class="field">Number of vehicles <input name="vehicles" type="number" min="1" step="1"></label>
-      <label class="field">Vehicle types <input name="vehicle_types" type="text"></label>
-      <label class="field">Message <textarea name="message"></textarea></label>
+      <label class="field">Company name <input name="company" required data-clarity-mask="true"></label>
+      <label class="field">Contact name <input name="contact" required data-clarity-mask="true"></label>
+      <label class="field">Phone <input name="phone" type="tel" required data-clarity-mask="true"></label>
+      <label class="field">Email <input name="email" type="email" data-clarity-mask="true"></label>
+      <label class="field">Number of vehicles <input name="vehicles" type="number" min="1" step="1" data-clarity-mask="true"></label>
+      <label class="field">Vehicle types <input name="vehicle_types" type="text" data-clarity-mask="true"></label>
+      <label class="field">Message <textarea name="message" data-clarity-mask="true"></textarea></label>
       <p class="end"><button class="btn btn-book" type="submit">Send fleet inquiry</button></p>
     </form>
-    <p>We use these details only to respond to you. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+    <p>This form is delivered through FormSubmit so we can reply. We use these details only to respond to you. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
   </div>
 </section>
 <section class="band cream" data-progress-label="Priority">
