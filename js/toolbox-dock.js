@@ -43,7 +43,7 @@
       path: "whats-due.html",
       bodyId: "tfa-due",
       css: ["css/whats-due.css?v=19"],
-      js: ["js/toolbox-vehicle.js?v=2", "js/whats-due.js?v=12"]
+      js: ["js/toolbox-vehicle.js?v=2", "js/whats-due.js?v=13"]
     },
     recall: {
       id: "recall",

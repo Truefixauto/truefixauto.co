@@ -458,10 +458,24 @@
     if (state.vehicle) renderPlan();
   }
 
+  function canHoverFine() {
+    if (!window.matchMedia) return false;
+    if (window.matchMedia("(pointer: coarse)").matches) return false;
+    if (window.matchMedia("(hover: none)").matches) return false;
+    return window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  }
+
   function detailsPrompt() {
-    return window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches
-      ? "Hover for details ▾"
-      : "Tap for details ▾";
+    return canHoverFine() ? "Hover for details ▾" : "Tap for details ▾";
+  }
+
+  function refreshDetailPrompts() {
+    document.querySelectorAll("#wd-rows .wd-row").forEach(function (row) {
+      var more = row.querySelector(".wd-more");
+      if (!more) return;
+      var open = row.classList.contains("is-open");
+      more.textContent = open ? "Hide details ▴" : detailsPrompt();
+    });
   }
 
   function activeMilesInput() {
@@ -1617,5 +1631,12 @@
   fillSelect(modelSel, [], "Model");
   fillYears();
   applySavedVehicle();
+  if (window.matchMedia) {
+    ["(hover: hover)", "(pointer: fine)", "(pointer: coarse)", "(hover: none)"].forEach(function (query) {
+      var mq = window.matchMedia(query);
+      if (mq && typeof mq.addEventListener === "function") mq.addEventListener("change", refreshDetailPrompts);
+      else if (mq && typeof mq.addListener === "function") mq.addListener(refreshDetailPrompts);
+    });
+  }
   window.TFAWhatsDueRemember = rememberDueVehicle;
 })();
