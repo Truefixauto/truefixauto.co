@@ -64,6 +64,17 @@ html, body {
   font-size: 17px;
   line-height: 1.5;
 }
+/* Hold the service/sample section-track height until page-progress.js mounts it. */
+main > header.hero:has(.crumbs a[href*="services.html"]) {
+  margin-bottom: 46px;
+}
+#tfa-sample .si-hero {
+  margin-bottom: 46px;
+}
+html.tfa-progress-ready main > header.hero:has(.crumbs a[href*="services.html"]),
+html.tfa-progress-ready #tfa-sample .si-hero {
+  margin-bottom: 0;
+}
 @view-transition {
   navigation: auto;
 }
@@ -2787,10 +2798,11 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 @media (max-width: 640px) {
   .nav-actions .nav-call {
     display: inline-flex;
-    min-width: 0;
-    min-height: 36px;
+    min-width: 44px;
+    min-height: 44px;
     padding: 6px 4px;
   }
+  .btn, .btn-book, .btn-call { min-height: 44px; }
 }
 @media (max-width: 430px) {
   .nav .wrap { padding: 8px 8px 0; column-gap: 4px; }

@@ -37,8 +37,8 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="css/site.css?v=94">
-<link rel="stylesheet" href="css/site-shared.css?v=11">
+<link rel="stylesheet" href="css/site.css?v=99">
+<link rel="stylesheet" href="css/site-shared.css?v=12">
 <style>
 .fleet-overview-grid {
   display: grid;
@@ -105,7 +105,10 @@ layout: null
       <p class="lede">We do maintenance and repairs for business and work vehicles.</p>
       <p class="lede">TrueFix Auto takes on that work so you can focus on running your business.</p>
     </div>
-    <img src="img/fleet-van.jpg" width="1200" height="900" alt="White work van" decoding="async">
+    <picture>
+      <source srcset="img/fleet-van.webp" type="image/webp">
+      <img src="img/fleet-van.jpg" width="1200" height="900" alt="White work van" loading="lazy" decoding="async">
+    </picture>
   </div>
 </section>
 <section class="band cream" data-progress-label="Types">
@@ -201,6 +204,6 @@ layout: null
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
 <script>(function(){var K="tfa_fleet_sent";var f=document.getElementById("form-thanks");var fm=f?f.parentNode.querySelector("form"):document.querySelector("form");if(fm)fm.addEventListener("submit",function(){try{sessionStorage.setItem(K,"1");}catch(e){}});if(new URLSearchParams(location.search).get("sent")==="1"){var ok=false;try{ok=sessionStorage.getItem(K)==="1";sessionStorage.removeItem(K);}catch(e){}if(ok&&f)f.hidden=false;try{var u=new URL(location.href);u.searchParams.delete("sent");history.replaceState(null,"",u.pathname+u.search+u.hash);}catch(e){}}})();</script>
-<script src="js/site.js?v=37" defer></script>
+<script src="js/site.js?v=38" defer></script>
 </body>
 </html>

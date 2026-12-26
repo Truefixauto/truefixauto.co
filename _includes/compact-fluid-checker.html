@@ -30,7 +30,6 @@
   {%- assign cfc_name = "Engine Oil" -%}
 {%- endif -%}
 {%- assign cfc_uid = include.uid | default: "cfc-title" -%}
-<link rel="stylesheet" href="/css/compact-fluid-checker.css?v=2">
 <figure class="make-photo tfa-cfc-slot">
   <section class="tfa-cfc" data-compact-fluid-checker data-fluid="{{ cfc_id }}" data-fluid-hash="{{ cfc_hash }}" aria-labelledby="{{ cfc_uid }}">
     <p class="tfa-cfc-eyebrow">TRUEFIX TOOLBOX · CHECK YOUR FLUID</p>
@@ -38,7 +37,7 @@
     <div class="tfa-cfc-stage">
       <picture class="tfa-cfc-photo">
         <source srcset="/assets/img/fluid-check-engine-bay.webp" type="image/webp">
-        <img src="/assets/img/fluid-check-engine-bay.jpg" width="1024" height="768" alt="Open-hood engine bay with glowing pins for brake fluid, oil, transmission fluid, coolant, power steering, and washer fluid" decoding="async">
+        <img src="/assets/img/fluid-check-engine-bay.jpg" width="1024" height="768" alt="Open-hood engine bay with glowing pins for brake fluid, oil, transmission fluid, coolant, power steering, and washer fluid" loading="lazy" decoding="async">
       </picture>
       <div class="tfa-cfc-pins" data-cfc-pins role="group" aria-label="Engine bay fluid spots">
         <button class="tfa-cfc-pin{% if cfc_id == 'brake' %} is-on{% endif %}" type="button" data-cfc-pin="brake" data-side="below" style="left:26.5%;top:21%" aria-label="Brake Fluid" aria-pressed="{% if cfc_id == 'brake' %}true{% else %}false{% endif %}"><span class="tfa-cfc-pin-dot" aria-hidden="true"></span><span class="tfa-cfc-pin-label">Brake Fluid</span></button>

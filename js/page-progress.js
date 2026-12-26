@@ -225,6 +225,7 @@
     track.appendChild(steps);
     track.appendChild(fill);
     insertTrack(host, anchor);
+    document.documentElement.classList.add("tfa-progress-ready");
     syncProgressMetrics();
 
     if ("IntersectionObserver" in window) {
