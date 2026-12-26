@@ -590,14 +590,13 @@
       note.hidden = false;
       note.textContent = "Link copied.";
     }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(done).catch(function () {
-        window.prompt("Copy this link", url);
-      });
-    } else {
-      window.prompt("Copy this link", url);
-      done();
-    }
+    var write = window.TFAShare && TFAShare.copyText ? TFAShare.copyText(url) : (
+      navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(url) : Promise.reject(new Error("copy"))
+    );
+    write.then(done).catch(function () {
+      if (window.TFAShare && TFAShare.showManualCopy) TFAShare.showManualCopy(url);
+      else window.prompt("Copy this link", url);
+    });
   }
 
   function bootFromUrl() {

@@ -634,7 +634,8 @@
           $("sd-copy").textContent = "Copy Results";
         }, 1600);
       }).catch(function () {
-        showCopyStatus(text);
+        if (window.TFAShare && TFAShare.showManualCopy) TFAShare.showManualCopy(text, $("sd-copy"));
+        showCopyStatus("Copy blocked. Select the note and copy it yourself.");
       });
     });
 
@@ -656,7 +657,8 @@
               $("sd-share").textContent = "Share";
             }, 1600);
           }).catch(function () {
-            showCopyStatus(text);
+            if (window.TFAShare && TFAShare.showManualCopy) TFAShare.showManualCopy(text, $("sd-share"));
+            showCopyStatus("Copy blocked. Select the note and copy it yourself.");
           });
         });
         return;
@@ -671,7 +673,8 @@
           $("sd-share").textContent = "Share";
         }, 1600);
       }).catch(function () {
-        showCopyStatus(text);
+        if (window.TFAShare && TFAShare.showManualCopy) TFAShare.showManualCopy(text, $("sd-share"));
+        showCopyStatus("Copy blocked. Select the note and copy it yourself.");
       });
     });
 

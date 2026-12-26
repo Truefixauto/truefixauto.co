@@ -150,11 +150,13 @@
     }
     function copyText(text, btn, okLabel) {
       if (!text) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () { flash(btn, okLabel); }).catch(function () { flash(btn, okLabel); });
-        return;
-      }
-      flash(btn, okLabel);
+      var write = window.TFAShare && TFAShare.copyText ? TFAShare.copyText(text) : (
+        navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(text) : Promise.reject(new Error("copy"))
+      );
+      write.then(function () { flash(btn, okLabel); }).catch(function () {
+        if (window.TFAShare && TFAShare.showManualCopy) TFAShare.showManualCopy(text, btn);
+        else window.prompt("Copy this text", text);
+      });
     }
     if (copyBtn) {
       copyBtn.addEventListener("click", function () {

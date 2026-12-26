@@ -17,11 +17,11 @@
       5: "Never crawl under a car that is only on a jack."
     },
     oil: {
-      5: "Milky, foamy, or glittery oil is a stop-and-check."
+      6: "Milky, foamy, or glittery oil is a stop-and-check."
     },
     psi: {
       2: "The sidewall number is a maximum, not the target.",
-      6: "TrueFix Auto rotates tires and checks alignment. We do not sell or replace tires."
+      7: "TrueFix Auto rotates tires and checks alignment. We do not sell or replace tires."
     }
   };
 
@@ -393,10 +393,13 @@
     if (copyBtn) {
       event.preventDefault();
       var copyId = copyBtn.getAttribute("data-copy-card");
-      flash(copyBtn, "Copied!");
       copyText(cardText(copyId)).then(function () {
         flash(copyBtn, "Copied!");
-      }).catch(function () {});
+      }).catch(function () {
+        if (window.TFAShare && typeof window.TFAShare.showManualCopy === "function") {
+          window.TFAShare.showManualCopy(cardText(copyId), copyBtn);
+        }
+      });
       return;
     }
     var shareBtn = event.target.closest("[data-share-card]");
@@ -419,10 +422,13 @@
         });
         return;
       }
-      flash(shareBtn, "Copied to share!");
       copyText(payload.text).then(function () {
         flash(shareBtn, "Copied to share!");
-      }).catch(function () {});
+      }).catch(function () {
+        if (window.TFAShare && typeof window.TFAShare.showManualCopy === "function") {
+          window.TFAShare.showManualCopy(payload.text, shareBtn);
+        }
+      });
     }
   });
 

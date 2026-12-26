@@ -85,7 +85,8 @@
     var verdict = textOf(document.getElementById("vv-verdict-title"));
     var decoded = textOf(document.getElementById("vv-specs-name"));
     var year = textOf(document.getElementById("vv-year"));
-    var lines = ["VIN: " + vin];
+    var masked = vin.slice(0, 3) + "••••••••••" + vin.slice(-4);
+    var lines = ["VIN: " + masked + " (full VIN omitted from this share summary)"];
     if (verdict) lines.push(verdict);
     if (decoded) lines.push(decoded);
     else if (year && year !== "—") lines.push("Model year from digit 10: " + year);
@@ -99,7 +100,9 @@
     var vin = textOf(document.getElementById("rc-vehicle-vin"));
     if (!vehicle && !verdict) return "";
     var lines = [];
-    if (vehicle) lines.push(vehicle + (vin ? " · " + vin : ""));
+    var masked = String(vin || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    masked = masked.length === 17 ? masked.slice(0, 3) + "••••••••••" + masked.slice(-4) : "";
+    if (vehicle) lines.push(vehicle + (masked ? " · VIN " + masked : ""));
     if (verdict) lines.push(verdict);
     if (sub) lines.push(sub);
     return lines.slice(0, 4).join("\n");
@@ -136,9 +139,10 @@
           status.textContent = CONFIRM;
         }
       }).catch(function () {
+        if (window.TFAShare && TFAShare.showManualCopy) TFAShare.showManualCopy(text, btn);
         if (status) {
           status.hidden = false;
-          status.textContent = text;
+          status.textContent = "Copy blocked. Select the text and copy it yourself.";
         }
       });
     });
