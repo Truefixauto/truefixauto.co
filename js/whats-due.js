@@ -310,7 +310,9 @@
     done: {},
     items: [],
     view: "all",
-    example: false
+    example: false,
+    historyUnknown: true,
+    history: {}
   };
 
   function setStatus(msg, kind) {
@@ -665,19 +667,78 @@
     return statusFor(miles, next, then);
   }
 
+  function monthsSince(dateStr) {
+    if (!dateStr) return null;
+    var then = new Date(dateStr + "T00:00:00");
+    if (isNaN(then.getTime())) return null;
+    var now = new Date();
+    return (now.getFullYear() - then.getFullYear()) * 12 + (now.getMonth() - then.getMonth());
+  }
+
+  function historyMiles(key) {
+    var n = Number(state.history[key]);
+    return n >= 0 && n <= 500000 ? n : null;
+  }
+
+  function applyHistory(item, miles) {
+    var lastMi = null;
+    var lastDate = "";
+    var timeLimit = item.timeMonths || 0;
+    if (item.id === "oil") {
+      lastMi = historyMiles("oilMi");
+      lastDate = state.history.oilDate || "";
+      timeLimit = 12;
+    } else if (item.id === "brakeFluid") {
+      lastMi = historyMiles("brakeMi");
+      lastDate = state.history.brakeDate || "";
+      timeLimit = 36;
+    } else if (item.id === "coolant") {
+      lastMi = historyMiles("coolMi");
+      lastDate = state.history.coolDate || "";
+      timeLimit = 60;
+    } else if (item.id === "battery" || item.id === "winter") {
+      lastDate = state.history.battDate || "";
+      timeLimit = 12;
+    } else if (item.id === "plugs") {
+      lastMi = historyMiles("plugsMi");
+    }
+    if (!state.historyUnknown && lastMi != null && item.interval) {
+      item.next = lastMi + item.interval;
+      item.status = statusFor(miles, item.next, item.interval);
+      item.historyNote = "Last recorded at " + fmt(lastMi) + " mi";
+    }
+    var age = monthsSince(lastDate);
+    if (!state.historyUnknown && age != null && timeLimit && age >= timeLimit) {
+      item.status = "now";
+      item.timeDue = true;
+      item.historyNote = (item.historyNote ? item.historyNote + " · " : "") + "Last recorded " + age + " months ago";
+    } else if (timeLimit && item.kind !== "time") {
+      item.timeHint = "Also due by time: about every " + timeLimit + " months, whichever comes first.";
+    }
+    if (state.historyUnknown) {
+      item.unknownHistory = true;
+    }
+    return item;
+  }
+
   function mathLine(item, miles) {
-    if (item.kind === "time") return item.timeLabel;
+    var prefix = item.unknownHistory ? "Next scheduled milestone · " : "";
+    if (item.kind === "time") {
+      return prefix + item.timeLabel + (item.historyNote ? " · " + item.historyNote : "") + (item.timeDue ? " · Due by time" : "");
+    }
     if (item.first) {
       var next = item.next;
       var toGo = Math.max(0, next - miles);
       var head = "First " + fmt(item.first) + " mi, then every " + fmt(item.then) + " mi";
-      if (item.status === "now") return head + " · Due now · " + fmt(next) + " mi milestone";
-      return head + " · Next at " + fmt(next) + " mi · " + fmt(toGo) + " mi to go";
+      if (item.status === "now") return prefix + head + " · Due now · " + fmt(next) + " mi milestone";
+      return prefix + head + " · Next at " + fmt(next) + " mi · " + fmt(toGo) + " mi to go";
     }
     var line = "Every " + fmt(item.interval) + " mi";
-    if (item.status === "now") return line + " · Due now · " + fmt(item.next) + " mi service";
-    if (item.status === "soon") return line + " · Due in about " + fmt(item.next - miles) + " mi (at " + fmt(item.next) + " mi)";
-    return line + " · Next at " + fmt(item.next) + " mi · " + fmt(item.next - miles) + " mi to go";
+    if (item.timeHint) line += " · " + item.timeHint;
+    if (item.historyNote) line += " · " + item.historyNote;
+    if (item.status === "now") return prefix + line + " · Due now · " + fmt(item.next) + " mi service";
+    if (item.status === "soon") return prefix + line + " · Due in about " + fmt(item.next - miles) + " mi (at " + fmt(item.next) + " mi)";
+    return prefix + line + " · Next at " + fmt(item.next) + " mi · " + fmt(item.next - miles) + " mi to go";
   }
 
   function addItem(list, spec) { list.push(spec); }
@@ -692,7 +753,8 @@
     addItem(items, {
       id: "oil", name: "Engine oil and filter", kind: "mile", interval: oilInt, next: oilNext,
       status: statusFor(miles, oilNext, oilInt), moved: severeOn() && oilInt < oilBase,
-      priority: "repair", spec: vehicle.fuel === "diesel" ? "Diesel oil matched to the oil-cap viscosity. Severe Colorado miles shorten the interval." : spec.oil,
+      priority: "repair", action: "replace", timeMonths: 12,
+      spec: vehicle.fuel === "diesel" ? "Diesel oil matched to the oil-cap viscosity. Severe Colorado miles shorten the interval. Also due by time, often 12 months, whichever comes first." : spec.oil + " Also due by time, often 12 months, whichever comes first.",
       href: PAGES.oil
     });
     var rotInt = severeOn() ? 5000 : 7500;
@@ -700,7 +762,7 @@
     addItem(items, {
       id: "rotate", name: "Tire rotation", kind: "mile", interval: rotInt, next: rotNext,
       status: statusFor(miles, rotNext, rotInt), moved: rotInt < 7500,
-      priority: "routine", spec: "Rotate with the oil service so wear stays even on Colorado roads.",
+      priority: "routine", action: "replace", spec: "Rotate with the oil service so wear stays even on Colorado roads.",
       href: PAGES.rotate
     });
     var airInt = state.chips.dust ? 15000 : 30000;
@@ -708,7 +770,7 @@
     addItem(items, {
       id: "air", name: "Engine air filter", kind: "mile", interval: airInt, next: airNext,
       status: statusFor(miles, airNext, airInt), moved: airInt < 30000,
-      priority: "routine", spec: "Dusty or gravel roads load the filter sooner.",
+      priority: "routine", action: "replace", spec: "Dusty or gravel roads load the filter sooner.",
       href: PAGES.air
     });
     var cabInt = state.chips.dust ? 10000 : 20000;
@@ -716,7 +778,7 @@
     addItem(items, {
       id: "cabin", name: "Cabin air filter", kind: "mile", interval: cabInt, next: cabNext,
       status: statusFor(miles, cabNext, cabInt), moved: cabInt < 20000,
-      priority: "routine", spec: "Pollen and road dust fill the cabin filter.",
+      priority: "routine", action: "replace", spec: "Pollen and road dust fill the cabin filter.",
       href: PAGES.cabin
     });
     var brInt = (state.chips.mountain || state.chips.tow) ? 7500 : 15000;
@@ -724,7 +786,7 @@
     addItem(items, {
       id: "brakes", name: "Brake inspection", kind: "mile", interval: brInt, next: brNext,
       status: statusFor(miles, brNext, brInt), moved: brInt < 15000,
-      priority: "safety", spec: "Pads and rotors wear faster on grades and with a load.",
+      priority: "safety", action: "inspect", spec: "Pads and rotors wear faster on grades and with a load.",
       href: PAGES.brakes
     });
     var bfInt = (state.chips.mountain || state.chips.tow) ? 20000 : 30000;
@@ -732,14 +794,14 @@
     addItem(items, {
       id: "brakeFluid", name: "Brake fluid", kind: "mile", interval: bfInt, next: bfNext,
       status: statusFor(miles, bfNext, bfInt), moved: bfInt < 30000,
-      priority: "safety", spec: "Moisture in the fluid lowers the boiling point on long descents.",
+      priority: "safety", action: "replace", timeMonths: 36, spec: "Moisture in the fluid lowers the boiling point on long descents. Many makers also use a time interval, often about 2–3 years.",
       href: PAGES.brakeFluid
     });
     var coolNext = nextMileage(miles, spec.coolThen, spec.coolFirst, spec.coolThen);
     addItem(items, {
       id: "coolant", name: "Coolant service", kind: "mile", first: spec.coolFirst, then: spec.coolThen,
       interval: spec.coolThen, next: coolNext, status: statusFor(miles, coolNext, spec.coolThen),
-      moved: false, priority: "repair", spec: spec.coolant, href: PAGES.coolant
+      moved: false, priority: "repair", action: "replace", timeMonths: 60, spec: spec.coolant + " Many makers also use a time interval.", href: PAGES.coolant
     });
     var transInt = spec.transMi;
     if (state.chips.mountain || state.chips.tow) transInt = Math.min(transInt, vehicle.make === "Mazda" ? 60000 : Math.round(transInt * 0.75));
@@ -747,7 +809,7 @@
     addItem(items, {
       id: "trans", name: vehicle.trans === "cvt" ? "CVT fluid" : "Transmission fluid",
       kind: "mile", interval: transInt, next: transNext, status: statusFor(miles, transNext, transInt),
-      moved: transInt < spec.transMi, priority: "repair",
+      moved: transInt < spec.transMi, priority: "repair", action: "replace",
       spec: vehicle.trans === "cvt" ? (spec.cvt || spec.trans) : spec.trans, href: PAGES.trans
     });
     if (vehicle.fuel !== "diesel") {
@@ -755,7 +817,7 @@
       var plugNext = nextMileage(miles, plugInt);
       addItem(items, {
         id: "plugs", name: "Spark plugs", kind: "mile", interval: plugInt, next: plugNext,
-        status: statusFor(miles, plugNext, plugInt), moved: false, priority: "repair",
+        status: statusFor(miles, plugNext, plugInt), moved: false, priority: "repair", action: "replace",
         spec: spec.plugs, href: PAGES.plugs
       });
     }
@@ -763,7 +825,7 @@
     addItem(items, {
       id: "serp", name: "Serpentine belt, tensioner and pulleys", kind: "mile",
       first: 100000, then: 60000, interval: 60000, next: serpNext,
-      status: firstThenStatus(miles, serpNext, 60000), moved: false, priority: "repair",
+      status: firstThenStatus(miles, serpNext, 60000), moved: false, priority: "repair", action: "inspect",
       spec: "Inspect at 60,000 mi. Replace the belt, tensioner, and pulleys around 90,000–100,000 mi.",
       href: PAGES.serp
     });
@@ -772,7 +834,7 @@
       addItem(items, {
         id: "timing", name: "Timing belt replacement", kind: "mile",
         first: 105000, then: 105000, interval: 105000, next: beltNext,
-        status: firstThenStatus(miles, beltNext, 105000), moved: false, priority: "repair",
+        status: firstThenStatus(miles, beltNext, 105000), moved: false, priority: "repair", action: "replace",
         spec: "This engine uses a timing belt. Replace it around 90,000–105,000 mi before it can snap and bend valves.",
         href: PAGES.timing
       });
@@ -781,7 +843,7 @@
       addItem(items, {
         id: "chain", name: "Timing chain, guides and tensioner check", kind: "mile",
         first: 120000, then: 30000, interval: 30000, next: chainNext,
-        status: firstThenStatus(miles, chainNext, 30000), moved: false, priority: "repair",
+        status: firstThenStatus(miles, chainNext, 30000), moved: false, priority: "repair", action: "inspect",
         spec: "Check cold-start rattle, VVT and oil-control health, and front-cover seepage. Exact belt vs. chain configuration is verified by VIN.",
         href: PAGES.engine
       });
@@ -790,7 +852,7 @@
     addItem(items, {
       id: "coolInspect", name: "Radiator hoses, water pump and thermostat inspection", kind: "mile",
       first: 100000, then: 30000, interval: 30000, next: coolInspectNext,
-      status: firstThenStatus(miles, coolInspectNext, 30000), moved: false, priority: "repair",
+      status: firstThenStatus(miles, coolInspectNext, 30000), moved: false, priority: "repair", action: "inspect",
       spec: "At 100,000 mi and up, check hose swelling, pump seepage, and a sticking thermostat before a roadside overheat.",
       href: PAGES.cooling
     });
@@ -798,7 +860,7 @@
     addItem(items, {
       id: "suspension", name: "Suspension, steering and wheel bearing inspection", kind: "mile",
       first: 100000, then: 30000, interval: 30000, next: suspNext,
-      status: firstThenStatus(miles, suspNext, 30000), moved: false, priority: "safety",
+      status: firstThenStatus(miles, suspNext, 30000), moved: false, priority: "safety", action: "inspect",
       spec: "Colorado potholes and mountain miles wear struts, shocks, ball joints, control-arm bushings, and tie rods.",
       href: PAGES.suspension
     });
@@ -807,7 +869,7 @@
       addItem(items, {
         id: "fuel", name: "Fuel injection, throttle body and PCV check", kind: "mile",
         first: 100000, then: 30000, interval: 30000, next: fuelNext,
-        status: firstThenStatus(miles, fuelNext, 30000), moved: false, priority: "repair",
+        status: firstThenStatus(miles, fuelNext, 30000), moved: false, priority: "repair", action: "inspect",
         spec: "Carboned injectors, a dirty throttle body, or a stuck PCV valve show up as rough idle and oil use after 90,000–100,000 mi.",
         href: PAGES.injectors
       });
@@ -817,7 +879,7 @@
       var diffNext = nextMileage(miles, diffInt);
       addItem(items, {
         id: "diff", name: "Differential & transfer unit fluid", kind: "mile", interval: diffInt, next: diffNext,
-        status: statusFor(miles, diffNext, diffInt), moved: false, priority: "repair",
+        status: statusFor(miles, diffNext, diffInt), moved: false, priority: "repair", action: "replace",
         spec: spec.diff, href: PAGES.diff
       });
     }
@@ -825,7 +887,7 @@
       var tcNext = nextMileage(miles, 30000);
       addItem(items, {
         id: "tcase", name: "Transfer case fluid", kind: "mile", interval: 30000, next: tcNext,
-        status: statusFor(miles, tcNext, 30000), moved: false, priority: "repair",
+        status: statusFor(miles, tcNext, 30000), moved: false, priority: "repair", action: "replace",
         spec: "The transfer case splits power to both axles and needs fresh fluid.", href: PAGES.diff
       });
     }
@@ -834,23 +896,23 @@
       var ffNext = nextMileage(miles, ffInt);
       addItem(items, {
         id: "fuelFilter", name: "Diesel fuel filter", kind: "mile", interval: ffInt, next: ffNext,
-        status: statusFor(miles, ffNext, ffInt), moved: ffInt < 15000, priority: "repair",
+        status: statusFor(miles, ffNext, ffInt), moved: ffInt < 15000, priority: "repair", action: "replace",
         spec: "Water and dirt in diesel fuel can damage the injection pump.", href: PAGES.diesel
       });
     }
     addItem(items, {
       id: "battery", name: "Battery and charging test", kind: "time", status: "time",
-      timeLabel: "Every 6–12 months", moved: !!state.chips.short, priority: "safety",
+      timeLabel: "Every 6–12 months", moved: !!state.chips.short, priority: "safety", action: "inspect", timeMonths: 12,
       spec: "Colorado cold starts expose a weak battery first.", href: PAGES.battery
     });
     addItem(items, {
       id: "wipers", name: "Wiper blades", kind: "time", status: "time",
-      timeLabel: "Every 6–12 months", moved: false, priority: "safety",
+      timeLabel: "Every 6–12 months", moved: false, priority: "safety", action: "replace",
       spec: "Streaked blades hide ice, wildlife, and brake lights.", href: PAGES.wipers
     });
     addItem(items, {
       id: "winter", name: "Pre-winter & antifreeze / battery check", kind: "time", status: "time",
-      timeLabel: "Every 12 months, before freeze season", moved: false, priority: "safety",
+      timeLabel: "Every 12 months, before freeze season", moved: false, priority: "safety", action: "inspect", timeMonths: 12,
       spec: "Colorado Springs does not require annual gas emissions testing. Check freeze protection, battery cold-cranking amps, and heater/defrost readiness.",
       href: PAGES.battery
     });
@@ -858,9 +920,10 @@
     var alignNext = nextMileage(miles, alignInt);
     addItem(items, {
       id: "align", name: "Alignment check", kind: "mile", interval: alignInt, next: alignNext,
-      status: statusFor(miles, alignNext, alignInt), moved: alignInt < 15000, priority: "routine",
+      status: statusFor(miles, alignNext, alignInt), moved: alignInt < 15000, priority: "routine", action: "inspect",
       spec: "Potholes and gravel pull the wheels out of true.", href: PAGES.align
     });
+    items.forEach(function (item) { applyHistory(item, miles); });
     return items;
   }
 
@@ -895,7 +958,7 @@
     if (status === "now") return "Due now";
     if (status === "soon") return "Due soon";
     if (status === "time") return "Time-based";
-    return "Good to go";
+    return "Next milestone";
   }
 
   function renderRow(item) {
@@ -916,6 +979,10 @@
     if (item.href) name.href = item.href;
     line1.appendChild(pill);
     line1.appendChild(name);
+    var kind = document.createElement("span");
+    kind.className = "wd-kind " + (item.action === "inspect" ? "is-inspect" : "is-replace");
+    kind.textContent = item.action === "inspect" ? "Inspection" : "Recommended replacement";
+    line1.appendChild(kind);
     if (item.priority === "safety" || item.priority === "repair") {
       var tag = document.createElement("span");
       tag.className = "wd-tag";
@@ -1105,7 +1172,13 @@
     rowsEl.appendChild(renderOpenGroup("now", "Due Now", "Nothing is due right now."));
     if (itemsFor("soon").length) rowsEl.appendChild(renderOpenGroup("soon", "Coming Up Soon", "Nothing is coming up in the next stretch."));
     if (itemsFor("time").length) rowsEl.appendChild(renderOpenGroup("time", "Time-Based", "No time-based checks on this list."));
-    var okGroup = renderCollapsedGroup("ok", "Good to Go");
+    var note = document.getElementById("wd-history-note");
+    if (note) {
+      note.textContent = state.historyUnknown
+        ? "Unknown maintenance history: these are next scheduled milestones from typical intervals. They do not mean earlier services were completed. Your vehicle's manufacturer maintenance schedule takes precedence."
+        : "Using the service history you entered. Your vehicle's manufacturer maintenance schedule takes precedence.";
+    }
+    var okGroup = renderCollapsedGroup("ok", "Next Milestone");
     if (okGroup) rowsEl.appendChild(okGroup);
     var naGroup = notOnGroup();
     if (naGroup) rowsEl.appendChild(naGroup);
@@ -1235,6 +1308,7 @@
     var miles = parseMiles(milesInput);
     if (!make || !model || !year) { setStatus("Pick a make, model, and year.", "error"); return; }
     if (!(miles >= 0) || miles > 500000) { setStatus("Enter the current mileage.", "error"); return; }
+    if (!state.historyUnknown) readHistoryFields();
     var row = findCatalog(make, model);
     if (!row) { setStatus("Pick a vehicle from the list, or use a VIN.", "error"); return; }
     var extras = row[7] || {};
@@ -1258,6 +1332,7 @@
     var miles = parseMiles(vinMiles);
     if (!VIN_RE.test(vin)) { setStatus("Enter a 17-character VIN. Do not use I, O, or Q.", "error"); return; }
     if (!(miles >= 0) || miles > 500000) { setStatus("Enter the current mileage.", "error"); return; }
+    if (!state.historyUnknown) readHistoryFields();
     setStatus("Decoding VIN with NHTSA…", "load");
     fetchJson(DECODE_URL + encodeURIComponent(vin) + "?format=json")
       .then(function (data) {
@@ -1318,7 +1393,11 @@
       "TrueFix Auto What's Due",
       "Vehicle: " + state.vehicle.year + " " + state.vehicle.make + " " + state.vehicle.model
     ];
-    if (state.vehicle.vin) lines.push("VIN: " + state.vehicle.vin);
+    if (state.vehicle.vin) {
+      var vin = String(state.vehicle.vin);
+      lines.push("VIN: " + vin.slice(0, 3) + "••••••••••" + vin.slice(-4));
+    }
+    lines.push(state.historyUnknown ? "History: unknown — next scheduled milestones only" : "History: customer-entered");
     lines.push("Mileage: " + fmt(state.miles) + " mi");
     lines.push("Driving: " + drivingModeLabel());
     var nowItems = state.items.filter(function (item) {
@@ -1365,6 +1444,9 @@
   function copyChecklist() {
     var text = checklistText();
     if (!text) return Promise.reject(new Error("empty"));
+    if (window.TFAShare && typeof window.TFAShare.copyText === "function") {
+      return window.TFAShare.copyText(text);
+    }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       return navigator.clipboard.writeText(text).catch(function () {
         if (!fallbackCopy(text)) throw new Error("copy");
@@ -1399,6 +1481,44 @@
   });
   if (driveNormal) driveNormal.addEventListener("click", function () { setDriveMode(false); });
   if (driveSevere) driveSevere.addEventListener("click", function () { setDriveMode(true); });
+
+  var histUnknown = document.getElementById("wd-hist-unknown");
+  var histKnown = document.getElementById("wd-hist-known");
+  var histFields = document.getElementById("wd-history-fields");
+  function readHistoryFields() {
+    state.history = {
+      oilMi: (document.getElementById("wd-last-oil-mi") || {}).value || "",
+      oilDate: (document.getElementById("wd-last-oil-date") || {}).value || "",
+      brakeMi: (document.getElementById("wd-last-brake-mi") || {}).value || "",
+      brakeDate: (document.getElementById("wd-last-brake-date") || {}).value || "",
+      coolMi: (document.getElementById("wd-last-cool-mi") || {}).value || "",
+      coolDate: (document.getElementById("wd-last-cool-date") || {}).value || "",
+      battDate: (document.getElementById("wd-last-batt-date") || {}).value || "",
+      plugsMi: (document.getElementById("wd-last-plugs-mi") || {}).value || ""
+    };
+  }
+  function setHistoryMode(unknown) {
+    state.historyUnknown = !!unknown;
+    if (histUnknown) {
+      histUnknown.classList.toggle("is-on", state.historyUnknown);
+      histUnknown.setAttribute("aria-pressed", state.historyUnknown ? "true" : "false");
+    }
+    if (histKnown) {
+      histKnown.classList.toggle("is-on", !state.historyUnknown);
+      histKnown.setAttribute("aria-pressed", state.historyUnknown ? "false" : "true");
+    }
+    if (histFields) histFields.hidden = state.historyUnknown;
+    if (!state.historyUnknown) readHistoryFields();
+    if (state.vehicle) renderPlan();
+  }
+  if (histUnknown) histUnknown.addEventListener("click", function () { setHistoryMode(true); });
+  if (histKnown) histKnown.addEventListener("click", function () { setHistoryMode(false); });
+  if (histFields) {
+    histFields.addEventListener("change", function () {
+      readHistoryFields();
+      if (state.vehicle) renderPlan();
+    });
+  }
   if (exampleBtn) exampleBtn.addEventListener("click", loadExample);
   if (clearExampleBtn) clearExampleBtn.addEventListener("click", clearExample);
   mileChips.forEach(function (chip) {
@@ -1423,7 +1543,11 @@
       copyChecklist().then(function () {
         showStatus(funnelStatus, "Checklist copied — paste it into the notes box when booking.");
       }).catch(function () {
-        showStatus(funnelStatus, "");
+        var text = checklistText();
+        if (window.TFAShare && typeof window.TFAShare.showManualCopy === "function") {
+          window.TFAShare.showManualCopy(text, scheduleBtn);
+        }
+        showStatus(funnelStatus, "Copy blocked. Select the checklist text and copy it yourself.");
       });
     });
   }

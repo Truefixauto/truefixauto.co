@@ -27,7 +27,7 @@
     },
     "tfa-due": {
       title: "What's due on my car?",
-      blurb: "See what maintenance is due now, coming up next, and what can wait with TrueFix Auto."
+      blurb: "See what maintenance is due now, coming up next, and the next scheduled milestone with TrueFix Auto."
     },
     "tfa-recall": {
       title: "Recall Checker",
@@ -45,6 +45,12 @@
 
   function textOf(el) {
     return el ? String(el.textContent || "").replace(/\s+/g, " ").trim() : "";
+  }
+
+  function maskVin(vin) {
+    var clean = String(vin || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (clean.length !== 17) return "";
+    return clean.slice(0, 3) + "••••••••••" + clean.slice(-4);
   }
 
   function activeToolId() {
@@ -136,6 +142,38 @@
     }, 1600);
   }
 
+  function hideManualCopy() {
+    var box = document.getElementById("tfa-copy-fallback");
+    if (box) box.remove();
+  }
+
+  function showManualCopy(text, anchor) {
+    hideManualCopy();
+    var wrap = document.createElement("div");
+    wrap.id = "tfa-copy-fallback";
+    wrap.className = "tfa-copy-fallback";
+    wrap.setAttribute("role", "dialog");
+    wrap.setAttribute("aria-label", "Copy this text manually");
+    var note = document.createElement("p");
+    note.textContent = "Copy is blocked in this browser. Select the text below, then copy it.";
+    var area = document.createElement("textarea");
+    area.readOnly = true;
+    area.value = text;
+    area.setAttribute("aria-label", "Text to copy");
+    var close = document.createElement("button");
+    close.type = "button";
+    close.textContent = "Close";
+    close.addEventListener("click", hideManualCopy);
+    wrap.appendChild(note);
+    wrap.appendChild(area);
+    wrap.appendChild(close);
+    var host = (anchor && anchor.parentNode) || document.body;
+    host.appendChild(wrap);
+    area.focus();
+    area.select();
+    return wrap;
+  }
+
   function dueSummary() {
     var vehicle = textOf(document.getElementById("wd-vehicle-name"));
     if (!vehicle || vehicle === "Vehicle") return "";
@@ -155,7 +193,7 @@
     ];
     if (nowItems.length) lines.push("Due now: " + nowItems.slice(0, 4).join(", ") + (nowItems.length > 4 ? "…" : ""));
     else if (soonItems.length) lines.push("Coming up next: " + soonItems.slice(0, 4).join(", ") + (soonItems.length > 4 ? "…" : ""));
-    else lines.push("Nothing on the normal-service list is due right now.");
+    else lines.push("No items are at the current mileage milestone. This does not mean earlier services were completed.");
     return lines.join("\n");
   }
 
@@ -194,7 +232,7 @@
     var verdict = textOf(document.getElementById("vv-verdict-title"));
     var decoded = textOf(document.getElementById("vv-specs-name"));
     var year = textOf(document.getElementById("vv-year"));
-    var lines = ["VIN: " + vin];
+    var lines = ["VIN: " + maskVin(vin) + " (full VIN omitted from this share summary)"];
     if (verdict) lines.push(verdict);
     if (decoded) lines.push(decoded);
     else if (year && year !== "—") lines.push("Model year from digit 10: " + year);
@@ -208,9 +246,11 @@
     var vin = textOf(document.getElementById("rc-vehicle-vin"));
     if (!vehicle && !verdict) return "";
     var lines = [];
-    if (vehicle) lines.push(vehicle + (vin ? " · " + vin : ""));
+    var masked = maskVin(vin);
+    if (vehicle) lines.push(vehicle + (masked ? " · VIN " + masked : ""));
     if (verdict) lines.push(verdict);
     if (sub) lines.push(sub);
+    if (masked) lines.push("Full VIN omitted. Use Copy VIN if you want to share the 17-character VIN.");
     return lines.join("\n");
   }
 
@@ -310,25 +350,28 @@
         return copyText(payload.text).then(function () {
           flash(btn, SHARE_OK);
           return true;
+        }).catch(function () {
+          showManualCopy(payload.text, btn);
+          return false;
         });
       });
     }
-    flash(btn, SHARE_OK);
     return copyText(payload.text).then(function () {
       flash(btn, SHARE_OK);
       return true;
     }).catch(function () {
+      showManualCopy(payload.text, btn);
       return false;
     });
   }
 
   function copyPayload(text, btn) {
     if (!text) return Promise.resolve(false);
-    flash(btn, COPY_OK);
     return copyText(text).then(function () {
       flash(btn, COPY_OK);
       return true;
     }).catch(function () {
+      showManualCopy(text, btn);
       return false;
     });
   }
@@ -337,7 +380,7 @@
     var shareTool = event.target.closest("[data-tfa-share='tool']");
     if (shareTool) {
       event.preventDefault();
-      sharePayload(toolPayload(), shareTool, SHARE_OK);
+      sharePayload(toolPayload(), shareTool);
       return;
     }
     var copyLink = event.target.closest("[data-tfa-copy='link']");
@@ -357,7 +400,7 @@
     if (shareResult) {
       event.preventDefault();
       var sharePack = resultPayload();
-      if (sharePack) sharePayload(sharePack, shareResult, SHARE_OK);
+      if (sharePack) sharePayload(sharePack, shareResult);
     }
   }
 
@@ -371,6 +414,8 @@
     canonicalToolUrl: canonicalToolUrl,
     copyText: copyText,
     flash: flash,
+    maskVin: maskVin,
+    showManualCopy: showManualCopy,
     resultSummary: resultSummary,
     resultPayload: resultPayload,
     toolPayload: toolPayload,

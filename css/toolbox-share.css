@@ -86,6 +86,44 @@
   border: 1px solid rgba(96, 152, 72, 0.7);
   background: #1a2a18;
 }
+.tfa-copy-fallback {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 420px);
+  margin: 10px 0 0;
+  padding: 12px;
+  border: 1px solid rgba(96, 152, 72, 0.7);
+  border-radius: 12px;
+  background: #101612;
+  color: #f7f4ec;
+}
+.tfa-copy-fallback p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.tfa-copy-fallback textarea {
+  width: 100%;
+  min-height: 96px;
+  padding: 8px;
+  border: 1px solid rgba(247, 244, 236, 0.28);
+  border-radius: 8px;
+  background: #07090d;
+  color: #fff;
+  font: inherit;
+  resize: vertical;
+}
+.tfa-copy-fallback button {
+  justify-self: start;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid rgba(96, 152, 72, 0.7);
+  border-radius: 999px;
+  background: #1a2a18;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
 @media (max-width: 767px) {
   .tfa-share-row { padding-bottom: 8px; }
 }

@@ -126,15 +126,16 @@
     inner += label(248, 82, "FULL", WHITE, 10);
     inner += label(248, 110, "ADD", WHITE, 10);
     inner += '<rect x="216" y="78" width="14" height="28" fill="none" stroke="' + GREEN2 + '" stroke-width="1.4" stroke-dasharray="2 2"/>';
-    if (step === 2) inner += label(99, 140, "WAIT FOR OIL TO DRAIN", AMBER, 11);
-    if (step === 3) inner += label(99, 140, "PULL, WIPE, RECHECK", GREEN2, 11);
-    if (step === 4) inner += label(99, 140, "READ ADD TO FULL", GREEN2, 11);
-    if (step === 5) {
+    if (step === 2) inner += label(99, 140, "PULL THE DIPSTICK", GREEN2, 11);
+    if (step === 3) inner += label(99, 140, "WIPE THE STICK CLEAN", GREEN2, 11);
+    if (step === 4) inner += label(99, 140, "SEAT THE STICK FULLY", GREEN2, 11);
+    if (step === 5) inner += label(99, 140, "READ ADD TO FULL", GREEN2, 11);
+    if (step === 6) {
       inner += '<circle cx="99" cy="132" r="10" fill="' + AMBER + '"/>';
       inner += label(99, 156, "HEALTHY AMBER", AMBER, 11);
       inner += label(300, 140, "MILKY = STOP", RED, 11);
     }
-    if (step === 6) inner += label(99, 140, "ADD A LITTLE AT A TIME", GREEN2, 11);
+    if (step === 7) inner += label(99, 140, "ADD A LITTLE AT A TIME", GREEN2, 11);
     if (step === 1) inner += label(99, 140, "PARK LEVEL, ENGINE OFF", GREEN2, 11);
     return svgWrap(inner, "Engine oil dipstick diagram");
   }
@@ -152,17 +153,15 @@
       inner += label(300, 48, "NOT SIDEWALL", RED, 11);
       inner += label(300, 66, "MAX NUMBER", RED, 11);
     }
-    if (step === 3) {
+    if (step === 3) inner += label(230, 150, "UNSCREW THE VALVE CAP", GREEN2, 11);
+    if (step === 4) {
       inner += '<rect x="292" y="78" width="18" height="36" rx="4" fill="' + GREEN + '"/>';
       inner += label(301, 132, "GAUGE", WHITE, 10);
       inner += label(230, 150, "PRESS STRAIGHT ON STEM", GREEN2, 11);
     }
-    if (step === 4) inner += label(230, 150, "ADD AIR, THEN RECHECK", AMBER, 11);
-    if (step === 5) inner += label(230, 150, "CAP ON · ALL FOUR + SPARE", GREEN2, 11);
-    if (step === 6) {
-      inner += label(230, 142, "SLOW LEAK", RED, 12);
-      inner += label(230, 160, "TRUEFIX ROTATES TIRES", GREEN2, 10);
-    }
+    if (step === 5) inner += label(230, 150, "MATCH THE JAMB PSI", GREEN2, 11);
+    if (step === 6) inner += label(230, 150, "ADD AIR, THEN RECHECK", AMBER, 11);
+    if (step === 7) inner += label(230, 150, "CAP ON · REPEAT TIRES", GREEN2, 11);
     if (step === 1) inner += label(82, 150, "CHECK BEFORE DRIVING", AMBER, 10);
     return svgWrap(inner, "Tire pressure check diagram");
   }

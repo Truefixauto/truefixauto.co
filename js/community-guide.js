@@ -80,23 +80,34 @@
     btn.textContent = label;
     window.setTimeout(function () { btn.textContent = original; }, 1400);
   }
+  function copyGuide(text, btn, okLabel) {
+    var write = window.TFAShare && TFAShare.copyText ? TFAShare.copyText(text) : (
+      navigator.clipboard && navigator.clipboard.writeText
+        ? navigator.clipboard.writeText(text)
+        : Promise.reject(new Error("copy"))
+    );
+    return write.then(function () {
+      flash(btn, okLabel);
+    }).catch(function () {
+      if (window.TFAShare && TFAShare.showManualCopy) TFAShare.showManualCopy(text, btn);
+      else window.prompt("Copy this text", text);
+    });
+  }
   var copyBtn = root.querySelector("[data-js-copy-btn]");
   var shareBtn = root.querySelector("[data-js-share-btn]");
   if (copyBtn) copyBtn.addEventListener("click", function () {
-    var text = guideText();
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { flash(copyBtn, "Copied!"); }).catch(function () {});
-    } else flash(copyBtn, "Copied!");
+    copyGuide(guideText(), copyBtn, "Copied!");
   });
   if (shareBtn) shareBtn.addEventListener("click", function () {
     var payload = { title: guide.title, text: guideText(), url: guide.url };
     if (navigator.share) {
-      navigator.share(payload).catch(function () {});
+      navigator.share(payload).catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        copyGuide(payload.text, shareBtn, "Copied to share!");
+      });
       return;
     }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(payload.text).then(function () { flash(shareBtn, "Copied to share!"); });
-    }
+    copyGuide(payload.text, shareBtn, "Copied to share!");
   });
 
   render();

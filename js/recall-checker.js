@@ -549,15 +549,15 @@
       copyNote.hidden = false;
       copyNote.textContent = "VIN copied.";
     };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(lastVin).then(done).catch(function () {
-        copyNote.hidden = false;
-        copyNote.textContent = lastVin;
-      });
-    } else {
+    var write = window.TFAShare && TFAShare.copyText ? TFAShare.copyText(lastVin) : (
+      navigator.clipboard && navigator.clipboard.writeText
+        ? navigator.clipboard.writeText(lastVin)
+        : Promise.reject(new Error("copy"))
+    );
+    write.then(done).catch(function () {
       copyNote.hidden = false;
-      copyNote.textContent = lastVin;
-    }
+      copyNote.textContent = "Copy blocked. Select this VIN and copy it: " + lastVin;
+    });
   });
 
   fillYears();

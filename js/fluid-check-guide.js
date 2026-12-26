@@ -554,14 +554,16 @@ async function copyNote(text, btn, copiedLabel) {
       area.style.left = "-9999px";
       document.body.appendChild(area);
       area.select();
-      document.execCommand("copy");
+      const ok = document.execCommand("copy");
       document.body.removeChild(area);
+      if (!ok) throw new Error("copy");
     }
     flashCopied(btn, copiedLabel || "Copied!");
     const live = document.getElementById("fc-status");
     if (live) live.textContent = copiedLabel === "Copied to share!" ? "Copied to share!" : "Check note copied.";
     return true;
   } catch (err) {
+    if (window.TFAShare && TFAShare.showManualCopy) TFAShare.showManualCopy(text, btn);
     return false;
   }
 }

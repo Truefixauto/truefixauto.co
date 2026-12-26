@@ -7,22 +7,22 @@
       path: "code-lookup.html",
       bodyId: "tfa-codes",
       css: ["css/code-lookup.css?v=3"],
-      js: ["js/code-lookup-data.js?v=2", "js/code-lookup.js?v=6"]
+      js: ["js/code-lookup-data.js?v=2", "js/code-lookup.js?v=7"]
     },
     lights: {
       id: "lights",
       path: "warning-lights.html",
       bodyId: "tfa-lights",
       css: ["css/warning-lights.css?v=1", "css/copy-notes.css?v=1"],
-      js: ["js/copy-notes.js?v=2"],
-      modules: ["js/warning-lights.js?v=7"]
+      js: ["js/copy-notes.js?v=3"],
+      modules: ["js/warning-lights.js?v=8"]
     },
     vin: {
       id: "vin",
       path: "vin-validator.html",
       bodyId: "tfa-vin",
       css: ["css/vin-validator.css?v=6", "css/copy-notes.css?v=1"],
-      js: ["js/vin-validator.js?v=6", "js/copy-notes.js?v=2"]
+      js: ["js/vin-validator.js?v=6", "js/copy-notes.js?v=3"]
     },
     sample: {
       id: "sample",
@@ -36,28 +36,28 @@
       path: "fluid-check-guide.html",
       bodyId: "tfa-fluids",
       css: ["css/fluid-check-guide.css?v=6"],
-      js: ["js/fluid-check-guide.js?v=8"]
+      js: ["js/fluid-check-guide.js?v=10"]
     },
     due: {
       id: "due",
       path: "whats-due.html",
       bodyId: "tfa-due",
-      css: ["css/whats-due.css?v=16"],
-      js: ["js/toolbox-vehicle.js?v=2", "js/whats-due.js?v=11"]
+      css: ["css/whats-due.css?v=19"],
+      js: ["js/toolbox-vehicle.js?v=2", "js/whats-due.js?v=12"]
     },
     recall: {
       id: "recall",
       path: "recall-checker.html",
       bodyId: "tfa-recall",
       css: ["css/recall-checker.css?v=4", "css/copy-notes.css?v=1"],
-      js: ["js/recall-checker.js?v=3", "js/copy-notes.js?v=2"]
+      js: ["js/recall-checker.js?v=4", "js/copy-notes.js?v=3"]
     },
     safe: {
       id: "safe",
       path: "is-it-safe-to-drive.html",
       bodyId: "tfa-safe",
       css: ["css/safe-drive.css?v=7"],
-      js: ["js/safe-drive-data.js?v=3", "js/safe-drive.js?v=8"]
+      js: ["js/safe-drive-data.js?v=3", "js/safe-drive.js?v=9"]
     }
   };
 

@@ -843,15 +843,27 @@ document.querySelectorAll("[data-quick]").forEach((btn) => {
 if (copyBtn) {
   copyBtn.addEventListener("click", async () => {
     const href = window.location.origin + lightUrl(selectedId, selectedMode);
+    let copied = false;
     try {
-      await navigator.clipboard.writeText(href);
+      if (window.TFAShare && TFAShare.copyText) {
+        await TFAShare.copyText(href);
+        copied = true;
+      } else {
+        await navigator.clipboard.writeText(href);
+        copied = true;
+      }
     } catch (err) {
       const area = document.createElement("textarea");
       area.value = href;
       document.body.appendChild(area);
       area.select();
-      document.execCommand("copy");
+      copied = document.execCommand("copy");
       area.remove();
+    }
+    if (!copied) {
+      if (window.TFAShare && TFAShare.showManualCopy) TFAShare.showManualCopy(href, copyBtn);
+      else window.prompt("Copy this link", href);
+      return;
     }
     copyBtn.textContent = "Link copied.";
     copyBtn.classList.add("is-copied");
