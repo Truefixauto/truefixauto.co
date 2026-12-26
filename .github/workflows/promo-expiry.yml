@@ -1,0 +1,48 @@
+name: Promo expiry rebuild
+
+# GitHub Pages caches the last Jekyll build. Rebuild shortly after midnight UTC
+# (5:05 PM MST) so expired promo HTML is omitted even when JavaScript is off.
+on:
+  schedule:
+    - cron: "5 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check promo expiry in America/Denver
+        id: promo
+        uses: actions/checkout@v4
+      - name: Read promo.yml
+        id: read
+        run: |
+          python3 - << 'PY'
+          from pathlib import Path
+          from datetime import datetime, timezone
+          text = Path("_data/promo.yml").read_text(encoding="utf-8")
+          iso = ""
+          for line in text.splitlines():
+              if line.startswith("expires_iso:"):
+                  iso = line.split(":", 1)[1].strip().strip('"')
+          print(f"expires_iso={iso}")
+          expired = False
+          if iso:
+              end = datetime.fromisoformat(iso)
+              expired = datetime.now(timezone.utc) >= end.astimezone(timezone.utc)
+          print(f"expired={str(expired).lower()}")
+          with open(__import__("os").environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"expired={str(expired).lower()}\n")
+              out.write(f"iso={iso}\n")
+          PY
+      - name: Request GitHub Pages rebuild
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "Promo expires ${{ steps.read.outputs.iso }}; expired=${{ steps.read.outputs.expired }}"
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"

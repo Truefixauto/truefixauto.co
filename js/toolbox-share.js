@@ -121,6 +121,9 @@
   }
 
   function copyText(text) {
+    if (window.TFAShare && window.TFAShare.copyText && window.TFAShare.copyText !== copyText) {
+      return window.TFAShare.copyText(text);
+    }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       return navigator.clipboard.writeText(text).catch(function () {
         if (!fallbackCopy(text)) throw new Error("copy");
@@ -148,6 +151,9 @@
   }
 
   function showManualCopy(text, anchor) {
+    if (window.TFAShare && window.TFAShare.showManualCopy && window.TFAShare.showManualCopy !== showManualCopy) {
+      return window.TFAShare.showManualCopy(text, anchor);
+    }
     hideManualCopy();
     var wrap = document.createElement("div");
     wrap.id = "tfa-copy-fallback";
@@ -408,7 +414,7 @@
     document.addEventListener("click", onClick);
   }
 
-  window.TFAShare = {
+  window.TFAShare = Object.assign(window.TFAShare || {}, {
     pack: pack,
     pageUrl: pageUrl,
     canonicalToolUrl: canonicalToolUrl,
@@ -422,7 +428,7 @@
     sharePayload: sharePayload,
     copyPayload: copyPayload,
     PHONE_LINE: PHONE_LINE
-  };
+  });
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
   else bind();

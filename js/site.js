@@ -746,7 +746,7 @@ tfaReady(function () {
       panel.className = "tfa-book-fallback";
       panel.hidden = true;
       var note = document.createElement("p");
-      note.textContent = "Booking did not load here.";
+      note.textContent = "Booking did not load here. You can still book on Tekmetric or call the shop.";
       var actions = document.createElement("div");
       actions.className = "btns";
       var book = document.createElement("a");
@@ -754,11 +754,11 @@ tfaReady(function () {
       book.href = BOOK_URL;
       book.target = "_blank";
       book.rel = "noopener";
-      book.textContent = "Book online";
+      book.textContent = "Book on Tekmetric";
       var call = document.createElement("a");
       call.className = "btn btn-call";
       call.href = "tel:+17198773191";
-      call.textContent = "Call now";
+      call.textContent = "Call TrueFix: (719) 877-3191";
       actions.appendChild(book);
       actions.appendChild(call);
       panel.appendChild(note);
@@ -845,7 +845,11 @@ tfaReady(function () {
   function wrapBooking(fn) {
     if (typeof fn !== "function" || fn.__tfaPatched) return fn;
     function wrapped(shopId, orgId) {
+      var existing = document.getElementById("tekmetricBookingModal");
+      if (existing && existing.style.display && existing.style.display !== "none") return;
       opener = document.activeElement;
+      var loading = document.getElementById("tfa-book-loading");
+      if (loading) loading.hidden = true;
       var result = fn.apply(this, arguments);
       watchModal();
       var els = modalEls();

@@ -167,7 +167,10 @@
           url: compact ? (location.origin + location.pathname) : "https://truefixauto.co/jump-start-a-car.html"
         };
         if (navigator.share) {
-          navigator.share(payload).catch(function () {});
+          navigator.share(payload).catch(function (err) {
+            if (err && err.name === "AbortError") return;
+            copyText(lastText, shareBtn, "Copied to share!");
+          });
           return;
         }
         copyText(lastText, shareBtn, "Copied to share!");

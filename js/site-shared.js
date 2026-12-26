@@ -7,10 +7,101 @@
     else fn();
   }
 
+  /* Shared clipboard + Web Share helpers. Success UI runs only after copy resolves. */
+  (function () {
+    function fallbackCopy(text) {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.top = "0";
+      area.style.left = "-9999px";
+      document.body.appendChild(area);
+      area.focus();
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      area.remove();
+      return ok;
+    }
+    function copyText(text) {
+      var value = String(text || "");
+      if (!value) return Promise.reject(new Error("empty"));
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(value).catch(function () {
+          if (!fallbackCopy(value)) throw new Error("copy");
+        });
+      }
+      return fallbackCopy(value) ? Promise.resolve() : Promise.reject(new Error("copy"));
+    }
+    function hideManualCopy() {
+      var box = document.getElementById("tfa-copy-fallback");
+      if (box) box.remove();
+    }
+    function showManualCopy(text, anchor) {
+      hideManualCopy();
+      var wrap = document.createElement("div");
+      wrap.id = "tfa-copy-fallback";
+      wrap.className = "tfa-copy-fallback";
+      wrap.setAttribute("role", "dialog");
+      wrap.setAttribute("aria-label", "Copy this text manually");
+      var note = document.createElement("p");
+      note.textContent = "Copy is blocked in this browser. Select the text below, then copy it.";
+      var area = document.createElement("textarea");
+      area.readOnly = true;
+      area.value = text;
+      area.setAttribute("aria-label", "Text to copy");
+      var close = document.createElement("button");
+      close.type = "button";
+      close.textContent = "Close";
+      close.addEventListener("click", hideManualCopy);
+      wrap.appendChild(note);
+      wrap.appendChild(area);
+      wrap.appendChild(close);
+      var host = (anchor && anchor.parentNode) || document.body;
+      host.appendChild(wrap);
+      area.focus();
+      area.select();
+      return wrap;
+    }
+    function sharePayload(payload, btn) {
+      if (!payload || !payload.text) return Promise.resolve(false);
+      if (navigator.share) {
+        return navigator.share({
+          title: payload.title,
+          text: payload.text,
+          url: payload.url
+        }).then(function () {
+          return true;
+        }).catch(function (err) {
+          if (err && err.name === "AbortError") return false;
+          return copyText(payload.text).then(function () {
+            return true;
+          }).catch(function () {
+            showManualCopy(payload.text, btn);
+            return false;
+          });
+        });
+      }
+      return copyText(payload.text).then(function () {
+        return true;
+      }).catch(function () {
+        showManualCopy(payload.text, btn);
+        return false;
+      });
+    }
+    var share = window.TFAShare || {};
+    share.copyText = share.copyText || copyText;
+    share.showManualCopy = share.showManualCopy || showManualCopy;
+    share.hideManualCopy = share.hideManualCopy || hideManualCopy;
+    share.sharePayload = share.sharePayload || sharePayload;
+    window.TFAShare = share;
+  })();
+
   /* New Year's marquee: fireworks, copy code, dismiss, hide at Jan 2, 2027 5:00 PM America/Denver */
 (function(){
-  // Jan 2, 2027 17:00:00 America/Denver (MST, UTC-7) = 2027-01-03T00:00:00Z
-  var HIDE_AT=Date.UTC(2027,0,3,0,0,0);
+  // Jan 2, 2027 17:00:00 America/Denver (MST, UTC-7)
+  var HIDE_AT=Date.parse('2027-01-02T17:00:00-07:00');
   var KEY='tfaNyeBannerDismissed';
   var COLORS=['#f6d365','#fff8e1','#7dd87d'];
   function nowMs(){return (typeof window.__tfaNow==='number')?window.__tfaNow:Date.now();}
@@ -181,11 +272,15 @@
           if(copied)copied.hidden=true;
         },1400);
       }
-      if(navigator.clipboard&&navigator.clipboard.writeText){
-        navigator.clipboard.writeText(code).then(done).catch(done);
-      }else{
-        done();
-      }
+      var share=window.TFAShare;
+      var write=share&&share.copyText?share.copyText(code):(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(code):Promise.reject(new Error('copy')));
+      write.then(done).catch(function(){
+        if(share&&share.showManualCopy)share.showManualCopy(code,codeBtn);
+        if(copied){
+          copied.hidden=false;
+          copied.textContent='Copy the code manually';
+        }
+      });
     }
     if(codeBtn)codeBtn.addEventListener('click',copyCode);
     bar.addEventListener('click',function(e){
@@ -1006,15 +1101,114 @@
 })();
 
   /* tekmetric booking stub */
-(function(){var SHOP='3cb3215a-6490-4fc7-a79a-b58e09e67d48',started=false,tries=0,waiting=null;
-function ready(){return !!document.getElementById('tekmetricBookingModal')&&typeof window.onShowBooking==='function'&&!window.onShowBooking.__tfaStub;}
-function loadTek(){if(started)return;started=true;window.tekmetricBooking={shopId:SHOP,orgId:undefined};var s=document.createElement('script');s.src='https://booking.tekmetric.com/iframe/modal.js?time='+Date.now();s.async=true;s.onerror=function(){started=false;if(waiting){clearTimeout(waiting.timer);var w=waiting;waiting=null;location.href='tel:+17198773191';}};document.body.appendChild(s);}
-function stub(shopId,orgId){loadTek();if(waiting)return;var w={timer:0};waiting=w;w.timer=setTimeout(function tick(){if(waiting!==w)return;if(ready()){waiting=null;window.onShowBooking(shopId,orgId);return;}tries++;if(tries>150){waiting=null;location.href='tel:+17198773191';return;}w.timer=setTimeout(tick,100);},0);}
-stub.__tfaStub=true;window.onShowBooking=stub;
-function later(){setTimeout(loadTek,3000);}
-if(document.readyState==='complete'){later();}else{window.addEventListener('load',later);}
-['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
-if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
+(function(){
+  var SHOP='3cb3215a-6490-4fc7-a79a-b58e09e67d48';
+  var BOOK='https://booking.tekmetric.com/?shop='+SHOP;
+  var started=false,tries=0,waiting=null,opening=false,lastOpener=null;
+  function ready(){return !!document.getElementById('tekmetricBookingModal')&&typeof window.onShowBooking==='function'&&!window.onShowBooking.__tfaStub;}
+  function hideLoading(){
+    var el=document.getElementById('tfa-book-loading');
+    if(el)el.hidden=true;
+    opening=false;
+  }
+  function showLoading(){
+    var el=document.getElementById('tfa-book-loading');
+    if(!el){
+      el=document.createElement('div');
+      el.id='tfa-book-loading';
+      el.className='tfa-book-loading';
+      el.setAttribute('role','status');
+      el.setAttribute('aria-live','polite');
+      el.innerHTML='<p>Opening the scheduler…</p>';
+      document.body.appendChild(el);
+    }
+    el.hidden=false;
+  }
+  function hideFallback(){
+    var box=document.getElementById('tfa-book-fail');
+    if(box)box.hidden=true;
+  }
+  function showFallback(){
+    hideLoading();
+    var box=document.getElementById('tfa-book-fail');
+    if(!box){
+      box=document.createElement('div');
+      box.id='tfa-book-fail';
+      box.className='tfa-book-fail';
+      box.setAttribute('role','dialog');
+      box.setAttribute('aria-modal','true');
+      box.setAttribute('aria-labelledby','tfa-book-fail-title');
+      box.innerHTML='<div class="tfa-book-fail-card"><h2 id="tfa-book-fail-title">Booking is temporarily unavailable</h2><p>The online scheduler did not load. You can still book on Tekmetric or call the shop.</p><div class="btns"><a class="btn btn-book" href="'+BOOK+'" target="_blank" rel="noopener">Book on Tekmetric</a><a class="btn btn-call" href="tel:+17198773191">Call TrueFix: (719) 877-3191</a></div><button type="button" class="tfa-book-fail-x">Close</button></div>';
+      document.body.appendChild(box);
+      box.querySelector('.tfa-book-fail-x').addEventListener('click',function(){
+        hideFallback();
+        if(lastOpener&&lastOpener.focus)lastOpener.focus();
+      });
+      box.addEventListener('click',function(e){if(e.target===box){hideFallback();if(lastOpener&&lastOpener.focus)lastOpener.focus();}});
+    }
+    box.hidden=false;
+    var book=box.querySelector('a');
+    if(book)book.focus();
+  }
+  function loadTek(){
+    if(started)return;
+    started=true;
+    window.tekmetricBooking={shopId:SHOP,orgId:undefined};
+    var s=document.createElement('script');
+    s.src='https://booking.tekmetric.com/iframe/modal.js?time='+Date.now();
+    s.async=true;
+    s.onerror=function(){
+      started=false;
+      if(waiting){clearTimeout(waiting.timer);waiting=null;showFallback();}
+    };
+    document.body.appendChild(s);
+  }
+  function stub(shopId,orgId){
+    lastOpener=document.activeElement;
+    var failBox=document.getElementById('tfa-book-fail');
+    if(opening||waiting||(failBox&&!failBox.hidden))return;
+    var modal=document.getElementById('tekmetricBookingModal');
+    if(modal&&modal.style.display&&modal.style.display!=='none')return;
+    opening=true;
+    showLoading();
+    hideFallback();
+    loadTek();
+    var w={timer:0};
+    waiting=w;
+    tries=0;
+    w.timer=setTimeout(function tick(){
+      if(waiting!==w)return;
+      if(ready()){
+        waiting=null;
+        hideLoading();
+        window.onShowBooking(shopId,orgId);
+        return;
+      }
+      tries++;
+      if(tries>150){waiting=null;showFallback();return;}
+      w.timer=setTimeout(tick,100);
+    },0);
+  }
+  stub.__tfaStub=true;
+  window.onShowBooking=stub;
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    var fail=document.getElementById('tfa-book-fail');
+    if(fail&&!fail.hidden){
+      e.preventDefault();
+      hideFallback();
+      if(lastOpener&&lastOpener.focus)lastOpener.focus();
+    }
+    var loading=document.getElementById('tfa-book-loading');
+    if(loading&&!loading.hidden){
+      hideLoading();
+      waiting=null;
+    }
+  });
+  function later(){setTimeout(loadTek,3000);}
+  if(document.readyState==='complete'){later();}else{window.addEventListener('load',later);}
+  ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
+  if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();
 
 })();

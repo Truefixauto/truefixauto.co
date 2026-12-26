@@ -1,9 +1,10 @@
 <!-- TrueFix Auto New Year's marquee. Include directly after the opening <body> tag
      (above <nav class="nav">). Slim scrolling ticker with luxury fireworks.
-     Copy and expiry come from _data/promo.yml. Hides at or after the promo
-     expiry, or for the rest of the visit after the visitor dismisses it. -->
-{% assign promo = site.data.promo %}
-{% if promo.active %}
+     Copy and expiry come from _data/promo.yml. Omitted at build time after expiry,
+     and hidden client-side at or after the promo expiry, or for the rest of the
+     visit after the visitor dismisses it. -->
+{% include promo-live.html %}
+{% if promo_live %}
 <script>
 (function(){
   var HIDE_AT={{ promo.expires_ms }};
