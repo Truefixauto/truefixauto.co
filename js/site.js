@@ -1074,7 +1074,7 @@ tfaReady(function () {
   function armReviewTrust() {
     document.querySelectorAll("[data-review-trust]").forEach(function (block) {
       var num = block.querySelector("[data-review-count]");
-      var end = parseInt(num && num.getAttribute("data-review-count"), 10) || 146;
+      var end = parseInt(num && num.getAttribute("data-review-count"), 10) || 149;
       var playing = false;
       var cancelCount = function () {};
       var resetStars = function () {};
