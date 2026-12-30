@@ -1,0 +1,358 @@
+{
+  "label": "lab",
+  "note": "Local Playwright lab measurements against the built site. Not field data. Analytics blocked.",
+  "measuredAt": "2026-12-30T13:42:03.590Z",
+  "results": [
+    {
+      "label": "lab-webkit-iphone-portrait-reduced-motion",
+      "rows": [
+        {
+          "page": "index.html",
+          "lcpMs": 0,
+          "cls": 0,
+          "domMs": 1037,
+          "bookMs": 400,
+          "overlap": false
+        },
+        {
+          "page": "toolbox.html",
+          "lcpMs": 128,
+          "cls": 0,
+          "domMs": 120,
+          "bookMs": 453,
+          "overlap": false
+        },
+        {
+          "page": "warning-lights.html",
+          "lcpMs": 356,
+          "cls": 0,
+          "domMs": 81,
+          "bookMs": 660,
+          "overlap": false
+        },
+        {
+          "page": "whats-due.html",
+          "lcpMs": 92,
+          "cls": 0,
+          "domMs": 83,
+          "bookMs": 37,
+          "overlap": false
+        },
+        {
+          "page": "recall-checker.html",
+          "lcpMs": 108,
+          "cls": 0,
+          "domMs": 100,
+          "bookMs": 38,
+          "overlap": false
+        },
+        {
+          "page": "pricing.html",
+          "lcpMs": 344,
+          "cls": 0,
+          "domMs": 86,
+          "bookMs": 33,
+          "overlap": false
+        },
+        {
+          "page": "maintenance-colorado-springs.html",
+          "lcpMs": 320,
+          "cls": 0,
+          "domMs": 109,
+          "bookMs": 33,
+          "overlap": false
+        },
+        {
+          "page": "brake-repair-colorado-springs.html",
+          "lcpMs": 368,
+          "cls": 0,
+          "domMs": 87,
+          "bookMs": 34,
+          "overlap": false
+        },
+        {
+          "page": "oil-change-colorado-springs.html",
+          "lcpMs": 440,
+          "cls": 0,
+          "domMs": 100,
+          "bookMs": 49,
+          "overlap": false
+        },
+        {
+          "page": "services.html",
+          "lcpMs": 360,
+          "cls": 0,
+          "domMs": 83,
+          "bookMs": 51,
+          "overlap": false
+        },
+        {
+          "page": "contact.html",
+          "lcpMs": 280,
+          "cls": 0,
+          "domMs": 76,
+          "bookMs": 34,
+          "overlap": false
+        },
+        {
+          "page": "vehicles/toyota-colorado-springs.html",
+          "lcpMs": 292,
+          "cls": 0,
+          "domMs": 81,
+          "bookMs": 34,
+          "overlap": false
+        },
+        {
+          "page": "auto-repair-monument-co.html",
+          "lcpMs": 316,
+          "cls": 0,
+          "domMs": 82,
+          "bookMs": 33,
+          "overlap": false
+        },
+        {
+          "page": "mobile-service-colorado-springs.html",
+          "lcpMs": 296,
+          "cls": 0,
+          "domMs": 88,
+          "bookMs": 52,
+          "overlap": false
+        }
+      ]
+    },
+    {
+      "label": "lab-chromium-android-portrait-reduced-motion",
+      "rows": [
+        {
+          "page": "index.html",
+          "lcpMs": 176,
+          "cls": 0,
+          "domMs": 154,
+          "bookMs": 29,
+          "overlap": false
+        },
+        {
+          "page": "toolbox.html",
+          "lcpMs": 116,
+          "cls": 0,
+          "domMs": 80,
+          "bookMs": 15,
+          "overlap": false
+        },
+        {
+          "page": "warning-lights.html",
+          "lcpMs": 116,
+          "cls": 0,
+          "domMs": 84,
+          "bookMs": 21,
+          "overlap": false
+        },
+        {
+          "page": "whats-due.html",
+          "lcpMs": 96,
+          "cls": 0,
+          "domMs": 69,
+          "bookMs": 28,
+          "overlap": false
+        },
+        {
+          "page": "recall-checker.html",
+          "lcpMs": 100,
+          "cls": 0,
+          "domMs": 70,
+          "bookMs": 13,
+          "overlap": false
+        },
+        {
+          "page": "pricing.html",
+          "lcpMs": 100,
+          "cls": 0,
+          "domMs": 68,
+          "bookMs": 17,
+          "overlap": false
+        },
+        {
+          "page": "maintenance-colorado-springs.html",
+          "lcpMs": 100,
+          "cls": 0,
+          "domMs": 77,
+          "bookMs": 29,
+          "overlap": false
+        },
+        {
+          "page": "brake-repair-colorado-springs.html",
+          "lcpMs": 120,
+          "cls": 0,
+          "domMs": 74,
+          "bookMs": 12,
+          "overlap": false
+        },
+        {
+          "page": "oil-change-colorado-springs.html",
+          "lcpMs": 104,
+          "cls": 0,
+          "domMs": 83,
+          "bookMs": 28,
+          "overlap": false
+        },
+        {
+          "page": "services.html",
+          "lcpMs": 104,
+          "cls": 0,
+          "domMs": 58,
+          "bookMs": 20,
+          "overlap": false
+        },
+        {
+          "page": "contact.html",
+          "lcpMs": 104,
+          "cls": 0,
+          "domMs": 58,
+          "bookMs": 25,
+          "overlap": false
+        },
+        {
+          "page": "vehicles/toyota-colorado-springs.html",
+          "lcpMs": 100,
+          "cls": 0,
+          "domMs": 72,
+          "bookMs": 14,
+          "overlap": false
+        },
+        {
+          "page": "auto-repair-monument-co.html",
+          "lcpMs": 96,
+          "cls": 0,
+          "domMs": 63,
+          "bookMs": 14,
+          "overlap": false
+        },
+        {
+          "page": "mobile-service-colorado-springs.html",
+          "lcpMs": 84,
+          "cls": 0,
+          "domMs": 65,
+          "bookMs": 25,
+          "overlap": false
+        }
+      ]
+    },
+    {
+      "label": "lab-chromium-android-landscape",
+      "rows": [
+        {
+          "page": "index.html",
+          "lcpMs": 140,
+          "cls": 0,
+          "domMs": 136,
+          "bookMs": 26,
+          "overlap": false
+        },
+        {
+          "page": "toolbox.html",
+          "lcpMs": 116,
+          "cls": 0,
+          "domMs": 84,
+          "bookMs": 13,
+          "overlap": false
+        },
+        {
+          "page": "warning-lights.html",
+          "lcpMs": 104,
+          "cls": 0,
+          "domMs": 83,
+          "bookMs": 25,
+          "overlap": false
+        },
+        {
+          "page": "whats-due.html",
+          "lcpMs": 88,
+          "cls": 0,
+          "domMs": 77,
+          "bookMs": 26,
+          "overlap": false
+        },
+        {
+          "page": "recall-checker.html",
+          "lcpMs": 100,
+          "cls": 0,
+          "domMs": 68,
+          "bookMs": 13,
+          "overlap": false
+        },
+        {
+          "page": "pricing.html",
+          "lcpMs": 100,
+          "cls": 0,
+          "domMs": 66,
+          "bookMs": 18,
+          "overlap": false
+        },
+        {
+          "page": "maintenance-colorado-springs.html",
+          "lcpMs": 116,
+          "cls": 0,
+          "domMs": 76,
+          "bookMs": 29,
+          "overlap": false
+        },
+        {
+          "page": "brake-repair-colorado-springs.html",
+          "lcpMs": 104,
+          "cls": 0,
+          "domMs": 65,
+          "bookMs": 13,
+          "overlap": false
+        },
+        {
+          "page": "oil-change-colorado-springs.html",
+          "lcpMs": 116,
+          "cls": 0,
+          "domMs": 76,
+          "bookMs": 15,
+          "overlap": false
+        },
+        {
+          "page": "services.html",
+          "lcpMs": 104,
+          "cls": 0,
+          "domMs": 56,
+          "bookMs": 19,
+          "overlap": false
+        },
+        {
+          "page": "contact.html",
+          "lcpMs": 84,
+          "cls": 0,
+          "domMs": 64,
+          "bookMs": 26,
+          "overlap": false
+        },
+        {
+          "page": "vehicles/toyota-colorado-springs.html",
+          "lcpMs": 100,
+          "cls": 0,
+          "domMs": 61,
+          "bookMs": 16,
+          "overlap": false
+        },
+        {
+          "page": "auto-repair-monument-co.html",
+          "lcpMs": 120,
+          "cls": 0,
+          "domMs": 74,
+          "bookMs": 22,
+          "overlap": false
+        },
+        {
+          "page": "mobile-service-colorado-springs.html",
+          "lcpMs": 100,
+          "cls": 0,
+          "domMs": 56,
+          "bookMs": 18,
+          "overlap": false
+        }
+      ]
+    }
+  ]
+}

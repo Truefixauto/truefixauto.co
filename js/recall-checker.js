@@ -477,7 +477,7 @@
     vehicleName.textContent = [year, String(make || "").toUpperCase(), model].filter(Boolean).join(" ");
     lastVin = vin || "";
     vehicleVin.hidden = !lastVin;
-    vehicleVin.textContent = lastVin;
+    vehicleVin.textContent = lastVin && window.TFAVehicle && TFAVehicle.maskVin ? TFAVehicle.maskVin(lastVin) : (lastVin ? lastVin.slice(0, 3) + "••••••••••" + lastVin.slice(-4) : "");
     if (lastVin) vehicleVin.setAttribute("data-clarity-mask", "true");
     copyBtn.hidden = !lastVin;
     copyNote.hidden = true;
@@ -655,9 +655,11 @@
     savedClear.addEventListener("click", function () {
       var api = vehicleApi();
       if (api) api.clear();
+      if (api && api.stripVinFromUrl) api.stripVinFromUrl();
       showSavedChip();
       abortRecalls();
       lastLookup = null;
+      lastVin = "";
       vinInput.value = "";
       renderTiles("");
       renderCount("");
@@ -672,7 +674,10 @@
     var host = document.getElementById("tb-tool-host");
     var extra = host && host.getAttribute("data-tool-search");
     if (extra) params = new URLSearchParams(extra);
-    var vin = cleanVin(params.get("vin") || "");
+    var api = vehicleApi();
+    var incoming = api && api.consumeIncomingVin ? api.consumeIncomingVin() : "";
+    var vin = cleanVin(params.get("vin") || incoming || "");
+    if (api && api.stripVinFromUrl) api.stripVinFromUrl();
     if (vin.length === 17) {
       vinInput.value = vin;
       renderTiles(vin);
@@ -681,7 +686,6 @@
       runVin();
       return;
     }
-    var api = vehicleApi();
     var saved = api && api.get();
     if (saved && saved.vin && saved.vin.length === 17) {
       vinInput.value = saved.vin;

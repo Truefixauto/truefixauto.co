@@ -1241,8 +1241,7 @@
     results.hidden = false;
     vehicleName.textContent = vehicle.year + " " + vehicle.make + " " + vehicle.model + " · " + fmt(miles) + " mi";
     var href = "recall-checker.html";
-    if (vehicle.vin) href += "?vin=" + encodeURIComponent(vehicle.vin);
-    else href += "?year=" + encodeURIComponent(vehicle.year) + "&make=" + encodeURIComponent(vehicle.make) + "&model=" + encodeURIComponent(vehicle.model);
+    href += "?year=" + encodeURIComponent(vehicle.year) + "&make=" + encodeURIComponent(vehicle.make) + "&model=" + encodeURIComponent(vehicle.model);
     recallPill.href = href;
     recallPill.hidden = true;
     recallPill.textContent = "Safety Recalls";
@@ -1344,8 +1343,9 @@
         recallPill.hidden = false;
         if (recallRetry) recallRetry.hidden = true;
         var href = "recall-checker.html";
-        if (vehicle.vin) href += "?vin=" + encodeURIComponent(vehicle.vin);
-        else href += "?year=" + encodeURIComponent(vehicle.year) + "&make=" + encodeURIComponent(vehicle.make) + "&model=" + encodeURIComponent(vehicle.model);
+        if (vehicle.year && vehicle.make && vehicle.model) {
+          href += "?year=" + encodeURIComponent(vehicle.year) + "&make=" + encodeURIComponent(vehicle.make) + "&model=" + encodeURIComponent(vehicle.model);
+        }
         recallPill.href = href;
         if (!rows.length) {
           recallPill.textContent = "No year/make/model recall campaigns returned. This is not a VIN-specific unrepaired-recall check → Confirm VIN on NHTSA";
@@ -1767,10 +1767,12 @@
     savedClear.addEventListener("click", function () {
       var api = vehicleApi();
       if (api) api.clear();
+      if (api && api.stripVinFromUrl) api.stripVinFromUrl();
       showSavedChip();
       abortRecalls();
       resetHistoryFields();
       state.vehicle = null;
+      if (vinInput) vinInput.value = "";
       results.hidden = true;
       recallPill.hidden = true;
       if (recallRetry) recallRetry.hidden = true;
@@ -1780,6 +1782,10 @@
   fillSelect(makeSel, makes(), "Make");
   fillSelect(modelSel, [], "Model");
   fillYears();
+  (function consumeDueVin() {
+    var api = vehicleApi();
+    if (api && api.consumeIncomingVin) api.consumeIncomingVin();
+  })();
   applySavedVehicle();
   if (window.matchMedia) {
     ["(hover: hover)", "(pointer: fine)", "(pointer: coarse)", "(hover: none)"].forEach(function (query) {

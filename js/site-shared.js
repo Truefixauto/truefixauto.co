@@ -2,6 +2,24 @@
 (function () {
   if (window.__tfaSiteShared) return;
   window.__tfaSiteShared = 1;
+
+  /* Keep legacy ?vin= links working without leaving a full VIN in the address bar. */
+  (function () {
+    try {
+      var url = new URL(window.location.href);
+      if (!url.searchParams.has("vin")) return;
+      var vin = String(url.searchParams.get("vin") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 17);
+      url.searchParams.delete("vin");
+      if (window.history && history.replaceState) history.replaceState(null, "", url.pathname + url.search + url.hash);
+      if (vin.length === 17) {
+        var key = "tfa-toolbox-vehicle";
+        var cur = {};
+        try { cur = JSON.parse(sessionStorage.getItem(key) || "{}") || {}; } catch (err) { cur = {}; }
+        cur.vin = vin;
+        sessionStorage.setItem(key, JSON.stringify(cur));
+      }
+    } catch (err) {}
+  })();
   function onReady(fn) {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
     else fn();

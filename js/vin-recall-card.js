@@ -51,6 +51,7 @@
     var fullEl = root.querySelector("[data-vin-full]");
     var recallEl = root.querySelector("[data-vin-recall]");
     var copyBtn = root.querySelector("[data-vin-copy]");
+    var copyVinBtn = root.querySelector("[data-vin-copy-vin]");
     var shareBtn = root.querySelector("[data-vin-share]");
     var formEl = root.querySelector("[data-vin-form]");
     var result = root.querySelector("[data-vin-result]");
@@ -71,9 +72,10 @@
 
     function setLinks(vin) {
       var ready = vin.length === 17;
-      nhtsaEl.href = ready ? ("https://www.nhtsa.gov/recalls?vin=" + encodeURIComponent(vin)) : "https://www.nhtsa.gov/recalls";
-      fullEl.href = ready ? ("/vin-validator.html?vin=" + encodeURIComponent(vin)) : "/vin-validator.html";
-      recallEl.href = ready ? ("/recall-checker.html?vin=" + encodeURIComponent(vin)) : "/recall-checker.html";
+      nhtsaEl.href = "https://www.nhtsa.gov/recalls";
+      fullEl.href = "/vin-validator.html";
+      recallEl.href = "/recall-checker.html";
+      if (ready && window.TFAVehicle) window.TFAVehicle.set({ vin: vin });
     }
 
     function render() {
@@ -116,18 +118,20 @@
       lastVin = vin;
       if (valid) {
         statusEl.textContent = "VIN checks out";
-        detailEl.textContent = vin;
+        detailEl.textContent = (window.TFAVehicle && TFAVehicle.maskVin) ? TFAVehicle.maskVin(vin) : (vin.slice(0, 3) + "••••••••••" + vin.slice(-4));
+        detailEl.setAttribute("data-clarity-mask", "true");
         setBadge("Valid VIN", "ok");
         setNote("Check digit matches. Open NHTSA or the TrueFix Recall Checker next.");
       } else {
         statusEl.textContent = "Check digit does not match";
-        detailEl.textContent = vin;
+        detailEl.textContent = (window.TFAVehicle && TFAVehicle.maskVin) ? TFAVehicle.maskVin(vin) : (vin.slice(0, 3) + "••••••••••" + vin.slice(-4));
+        detailEl.setAttribute("data-clarity-mask", "true");
         setBadge("Check the VIN", "due");
         setNote("The 9th character should be " + (expected || "a valid check digit") + ". Confirm the VIN from the dash or door jamb.");
       }
       lastText = [
         "TrueFix VIN Decoder",
-        vin,
+        (window.TFAVehicle && TFAVehicle.maskVin) ? TFAVehicle.maskVin(vin) : (vin.slice(0, 3) + "••••••••••" + vin.slice(-4)),
         statusEl.textContent,
         noteEl.hidden ? "" : noteEl.textContent,
         "TrueFix Auto — (719) 877-3191"
@@ -160,14 +164,19 @@
       });
     }
     copyBtn.addEventListener("click", function () {
-      copyText(lastText || lastVin, copyBtn, "Copied!");
+      copyText(lastText, copyBtn, "Copied!");
     });
+    if (copyVinBtn) {
+      copyVinBtn.addEventListener("click", function () {
+        if (lastVin) copyText(lastVin, copyVinBtn, "VIN copied");
+      });
+    }
     shareBtn.addEventListener("click", function () {
       if (!lastText) return;
       var payload = {
         title: "TrueFix VIN Decoder",
         text: lastText,
-        url: lastVin ? (location.origin + "/recall-checker.html?vin=" + encodeURIComponent(lastVin)) : (location.origin + location.pathname)
+        url: location.origin + "/recall-checker.html"
       };
       if (navigator.share) {
         navigator.share(payload).catch(function (err) {

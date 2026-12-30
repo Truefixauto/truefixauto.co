@@ -45,3 +45,4 @@ jobs:
           node scripts/nhtsa-request.test.mjs
           node scripts/promo-expiry-build.test.mjs
           node scripts/site-qa.mjs --site _site --browser
+          node scripts/csp-report-only.test.mjs --site _site
