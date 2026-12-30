@@ -292,7 +292,10 @@
       }
       var share=window.TFAShare;
       var write=share&&share.copyText?share.copyText(code):(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(code):Promise.reject(new Error('copy')));
-      write.then(done).catch(function(){
+      write.then(function(){
+        done();
+        try{document.dispatchEvent(new CustomEvent('tfa:promo-copy'));}catch(err){}
+      }).catch(function(){
         if(share&&share.showManualCopy)share.showManualCopy(code,codeBtn);
         if(copied){
           copied.hidden=false;
@@ -1123,6 +1126,27 @@
   var SHOP='3cb3215a-6490-4fc7-a79a-b58e09e67d48';
   var BOOK='https://booking.tekmetric.com/?shop='+SHOP;
   var started=false,tries=0,waiting=null,opening=false,lastOpener=null;
+  function bookingOpen(){
+    var modal=document.getElementById('tekmetricBookingModal');
+    if(!modal||modal.hidden)return false;
+    var rect=modal.getBoundingClientRect();
+    if(rect.width<40||rect.height<40)return false;
+    var style=window.getComputedStyle?window.getComputedStyle(modal):null;
+    if(!style)return modal.style.display!=='none';
+    return style.display!=='none'&&style.visibility!=='hidden';
+  }
+  function syncBookingBanner(){
+    var open=bookingOpen();
+    document.documentElement.classList.toggle('tfa-booking-open', open);
+  }
+  function watchBookingBanner(){
+    syncBookingBanner();
+    if(window.__tfaBookingBannerWatch)return;
+    window.__tfaBookingBannerWatch=true;
+    var obs=new MutationObserver(syncBookingBanner);
+    obs.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class','hidden']});
+    window.addEventListener('resize',syncBookingBanner);
+  }
   function ready(){return !!document.getElementById('tekmetricBookingModal')&&typeof window.onShowBooking==='function'&&!window.onShowBooking.__tfaStub;}
   function hideLoading(){
     var el=document.getElementById('tfa-book-loading');
@@ -1245,6 +1269,7 @@
   });
   function later(){setTimeout(loadTek,3000);}
   if(document.readyState==='complete'){later();}else{window.addEventListener('load',later);}
+  watchBookingBanner();
   ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
   if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();

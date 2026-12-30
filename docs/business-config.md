@@ -42,6 +42,10 @@ node scripts/site-qa.mjs --site _site
 
 The QA runner flags price, warranty, diagnostic-waiver, promo, footer-social, and Tekmetric drift.
 
+## Staff analytics
+
+Staff and owner checks on the live site can add `?no_analytics=1` to the address, for example `https://truefixauto.co/?no_analytics=1`. That skips the Google Analytics and Clarity loader for that visit. Do not add an IP filter in this repository.
+
 ## Privacy notes
 
 - The shop email may appear in HTML pages and the footer. Cloudflare email obfuscation stays on.

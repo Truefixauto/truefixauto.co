@@ -436,6 +436,7 @@
     if (!codes.length) {
       box.hidden = true;
       box.innerHTML = "";
+      if ($("cl-price")) $("cl-price").hidden = true;
       return;
     }
     var items = [];
@@ -446,6 +447,7 @@
         status.textContent = codes[i] + " is not a 5-character OBD-II code. Use a letter P, B, C, or U plus four characters, such as P0420.";
         box.hidden = true;
         box.innerHTML = "";
+        if ($("cl-price")) $("cl-price").hidden = true;
         return;
       }
       items.push(item);
@@ -482,6 +484,11 @@
     }
     box.hidden = false;
     box.innerHTML = html;
+    var price = $("cl-price");
+    if (price) {
+      var urgent = items.some(function (item) { return item.urgency === "stop"; });
+      price.hidden = urgent;
+    }
     setQuery(codes);
     box.scrollIntoView({ block: "start" });
   }
@@ -634,6 +641,7 @@
       $("cl-input").value = "";
       state.codes = [];
       $("cl-result").hidden = true;
+      if ($("cl-price")) $("cl-price").hidden = true;
       $("cl-status").hidden = true;
       hideSuggest();
       setQuery([]);

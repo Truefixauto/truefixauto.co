@@ -1801,6 +1801,10 @@ aside[aria-label="Call"] { display: contents; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
+.happy-row.happy-row-1 {
+  grid-template-columns: minmax(0, 420px);
+  justify-content: center;
+}
 .happy-card {
   display: flex;
   flex-direction: column;

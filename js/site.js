@@ -569,11 +569,17 @@ tfaReady(function () {
     return value.indexOf("google.com/maps/dir") !== -1 || value.indexOf("google.com/maps/search") !== -1;
   }
 
+  function isMapsListingLink(href) {
+    var value = href.toLowerCase();
+    return /maps\.google\.[^/?#]+\/\?cid=/.test(value);
+  }
+
   function isReviewLink(href) {
     var value = href.toLowerCase();
     if (isDirectionsLink(value)) return false;
     if (value.indexOf("search.google.com/local/writereview") !== -1) return true;
     if (value.indexOf("g.page/r/") !== -1) return true;
+    if (isMapsListingLink(value)) return false;
     if (value.indexOf("maps.google.") !== -1) return true;
     if (value.indexOf("google.com/maps") !== -1) return true;
     if (value.indexOf("share.google/") !== -1) return true;
@@ -652,6 +658,14 @@ tfaReady(function () {
         sendEvent("review_click", href, text);
         return;
       }
+      if (isMapsListingLink(lower)) {
+        sendEvent("maps_click", href, text);
+        return;
+      }
+      if (lower.indexOf("tekmetric") !== -1 && link.closest && link.closest("#tfa-book-fail")) {
+        sendEvent("booking_fallback_click", href, text);
+        return;
+      }
       var platform = socialPlatform(href);
       if (platform) {
         sendEvent("social_click", href, text, platform);
@@ -700,6 +714,73 @@ tfaReady(function () {
     };
     for (var j = 0; j < window.dataLayer.length; j++) reportBooking(window.dataLayer[j]);
   }
+})();
+
+/* Wave 4 events. No names, phones, emails, or VINs are sent. */
+(function () {
+  function track(name, text) {
+    if (typeof window.gtag !== "function" && !(window.dataLayer && window.dataLayer.push)) return;
+    var host = location.hostname;
+    if (host !== "truefixauto.co" && host !== "www.truefixauto.co") return;
+    if (navigator.webdriver) return;
+    if (location.search.indexOf("no_analytics=1") !== -1) return;
+    var params = { page_path: location.pathname, link_text: text || "" };
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: name, page_path: params.page_path, link_text: params.link_text });
+    if (typeof gtag === "function") gtag("event", name, params);
+  }
+
+  function reportForm(formName) {
+    if (formName === "contact") track("contact_form_submit", "Contact form");
+    if (formName === "fleet") track("fleet_form_submit", "Fleet form");
+    if (formName === "careers") track("careers_form_submit", "Careers form");
+  }
+  document.addEventListener("tfa:form-success", function (event) {
+    reportForm(event && event.detail && event.detail.form);
+  });
+  if (window.__tfaPendingFormSuccess) {
+    reportForm(window.__tfaPendingFormSuccess);
+    window.__tfaPendingFormSuccess = "";
+  }
+  document.addEventListener("tfa:promo-copy", function () {
+    track("promo_code_copy", "TRUEFIX27");
+  });
+  document.addEventListener("tfa:referral-share", function () {
+    track("referral_share", "Referral copy");
+  });
+  document.addEventListener("click", function (event) {
+    var details = event.target && event.target.closest && event.target.closest("a.nye-details");
+    if (details) track("promo_details_click", "Details");
+  });
+
+  var tools = {
+    "code-lookup.html": "code_lookup",
+    "vin-validator.html": "vin_decoder",
+    "whats-due.html": "whats_due",
+    "recall-checker.html": "recall_checker",
+    "fluid-check-guide.html": "fluid_check_guide",
+    "sample-inspection.html": "sample_inspection"
+  };
+  var file = (location.pathname.split("/").pop() || "").toLowerCase();
+  var tool = tools[file];
+  if (!tool) return;
+  var key = "tfa-tool-use-" + tool;
+  function markUse() {
+    try {
+      if (sessionStorage.getItem(key) === "1") return;
+      sessionStorage.setItem(key, "1");
+    } catch (err) {}
+    track("tool_use", tool);
+  }
+  if (file === "sample-inspection.html") {
+    markUse();
+    return;
+  }
+  document.addEventListener("submit", markUse, true);
+  document.addEventListener("click", function (event) {
+    var btn = event.target && event.target.closest && event.target.closest("button, .wd-go, .rc-go, #cl-go");
+    if (btn) markUse();
+  }, true);
 })();
 
 /* Booking dialog: label it, keep focus inside, and offer a way to book if the iframe stays blank. */
