@@ -88,6 +88,8 @@ if (siteDir) {
     assert("index includes oil change", urls.includes("/oil-change-colorado-springs.html"));
     assert("index includes a new-style service page", urls.includes("/brake-repair-colorado-springs.html"));
     assert("index includes VIN Decoder page", urls.includes("/vin-validator.html"));
+    const encoded = index.pages.filter((page) => /&amp;|&lt;|&gt;|&quot;/.test([page.title, page.heading, page.description, page.text].join(" ")));
+    assert("built index decodes HTML entities", encoded.length === 0, encoded.slice(0, 3).map((page) => page.url + " " + page.title).join(" | "));
   }
 }
 
@@ -152,6 +154,33 @@ assert("empty state lists common searches", empty.empty && empty.common && empty
 assert("common oil change has price", empty.common[0].price === "$74.99");
 
 assert("escapeHtml encodes markup", engine.escapeHtml('<img src=x onerror=alert(1)>') === "&lt;img src=x onerror=alert(1)&gt;");
+
+function resultUrls(result) {
+  const urls = [];
+  if (result.recommended) urls.push(result.recommended.url);
+  for (const key of ["tools", "guides", "vehicles", "pages"]) {
+    for (const item of result[key] || []) urls.push(item.url);
+  }
+  return urls.join(" ");
+}
+
+const acHot = engine.search("ac blowing hot", index);
+assert("ac blowing hot recommends AC repair", topUrl(acHot).indexOf("/air-conditioning-repair-colorado-springs.html") === 0, topUrl(acHot));
+assert("ac blowing hot drops unrelated wiper results", resultUrls(acHot).indexOf("wiper") === -1, resultUrls(acHot));
+
+const place = engine.search("Colorado Springs", index);
+assert("Colorado Springs does not recommend Chevrolet", topUrl(place).indexOf("/vehicles/chevrolet") === -1, topUrl(place) + " " + resultUrls(place));
+assert("colorado alone does not map to Chevrolet", engine.search("colorado", index).recommended == null || String(engine.search("colorado", index).recommended.url).indexOf("chevrolet") === -1);
+const chevyColorado = engine.search("chevy colorado", index);
+assert("chevy colorado still finds Chevrolet", resultUrls(chevyColorado).indexOf("/vehicles/chevrolet-colorado-springs.html") !== -1, resultUrls(chevyColorado));
+
+const services = engine.search("services", index);
+const servicesTitle = ((services.pages || []).concat(services.recommended ? [services.recommended] : [])).map((item) => item.title).join(" ");
+assert("services titles decode ampersands", servicesTitle.indexOf("&amp;") === -1, servicesTitle);
+
+const rotation = engine.search("tire rotation", index);
+assert("tire rotation copy matches the service page", rotation.recommended && /free tire rotation with every oil change/i.test(rotation.recommended.desc || "") && !/available on its own/i.test(rotation.recommended.desc || ""), rotation.recommended && rotation.recommended.desc);
+assert("hand-written search copy avoids unsupported claims", !/available on its own/i.test(fs.readFileSync(path.join(ROOT, "js/search-engine.js"), "utf8")));
 
 if (siteDir) {
   const home = fs.readFileSync(path.join(siteDir, "index.html"), "utf8");

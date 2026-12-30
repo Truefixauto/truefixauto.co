@@ -383,6 +383,7 @@ html.tfa-lite #tfa-search-overlay * {
   #tfa-search-overlay .ss-close { height: 48px; min-width: 100px; }
   #tfa-search-overlay .ss-inputwrap { height: 52px; padding-left: 14px; gap: 10px; }
   #tfa-search-overlay input { font-size: 16px; }
+  #tfa-search-overlay input::placeholder { font-size: 15px; }
   #tfa-search-overlay .ss-dialog { max-width: 100%; }
   #tfa-search-overlay .ss-action { white-space: normal; text-align: center; }
   #tfa-search-overlay .ss-clear { width: 40px; height: 40px; }
