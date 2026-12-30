@@ -2917,12 +2917,18 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
   .nav-actions .btn { flex: 0 0 auto; }
   .nav-links { grid-area: menu; }
   html.tfa-nav-actions-stack .nav .wrap {
-    grid-template-columns: auto auto auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
       "logo badge hours"
       "actions actions actions"
       "menu menu menu";
-    justify-content: space-between;
+    justify-content: stretch;
+    justify-items: center;
+  }
+  html.tfa-nav-actions-stack .nav-logo,
+  html.tfa-nav-actions-stack .nav .vet-badge,
+  html.tfa-nav-actions-stack .nav .wrap > .sat-cel {
+    justify-self: center;
   }
   html.tfa-nav-actions-stack .nav-actions {
     grid-area: actions;
@@ -2951,6 +2957,12 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
     font-size: clamp(9.5px, 2.3vw, 12px);
     padding: 8px clamp(4px, 1.2vw, 8px);
   }
+}
+@media (max-width: 340px) {
+  html[lang="en"] .nav .wrap { padding-right: 8px; column-gap: 3px; }
+  html[lang="en"] .nav-actions { gap: 3px; }
+  html[lang="en"] .nav-actions .nav-call { min-width: 42px; padding-left: 1px; padding-right: 1px; }
+  html[lang="en"] .nav-actions .btn { padding-left: 5px; padding-right: 5px; font-size: 10px; letter-spacing: 0.02em; }
 }
 main section,
 main header,

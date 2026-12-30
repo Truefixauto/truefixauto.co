@@ -66,9 +66,12 @@
 @media (max-width: 900px) {
   .nav .wrap { position: relative; }
   .nav .tfa-search-btn {
-    position: absolute;
-    right: 8px;
-    bottom: 0;
+    grid-area: menu;
+    justify-self: end;
+    align-self: center;
+    position: relative;
+    right: auto;
+    bottom: auto;
     flex: none;
     width: 44px;
     height: 44px;
@@ -76,9 +79,10 @@
   }
   /* Keep the scrolling menu in its own slot so labels never run under the icon. */
   .nav .nav-links {
-    flex: 1 1 calc(100% - 52px);
-    width: calc(100% - 52px);
-    max-width: calc(100% - 52px);
+    grid-area: menu;
+    justify-self: stretch;
+    width: auto;
+    max-width: none;
     margin-right: 52px;
     padding-right: 0;
     box-sizing: border-box;

@@ -42,7 +42,7 @@
     var link = document.createElement("link");
     link.id = "tfa-search-css";
     link.rel = "stylesheet";
-    link.href = "/css/site-search.css?v=1";
+    link.href = "/css/site-search.css?v=2";
     document.head.appendChild(link);
   }
 
