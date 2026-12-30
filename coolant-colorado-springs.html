@@ -36,7 +36,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/img/hero/shop-bays-780.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
-<link rel="stylesheet" href="css/site.css?v=108">
+<link rel="stylesheet" href="css/site.css?v=109">
 <link rel="stylesheet" href="css/site-shared.css?v=15">
 <link rel="stylesheet" href="css/toolbox-embed.css?v=4">
 <link rel="stylesheet" href="css/compact-fluid-checker.css?v=3">
@@ -82,10 +82,10 @@ layout: null
     <h2>Signs to watch</h2>
     <p>A low level, a sweet smell, a temp gauge that climbs, or coolant on the ground.</p>
     <div class="sign-row">
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Low coolant</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Rusty or muddy coolant</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Sweet smell or a puddle under the car</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Temperature gauge runs high</p></div>
+      <div class="sign" data-why="Low coolant means the engine has less fluid to carry heat away. Finding whether it is a leak, a boil-over, or overdue service keeps the level from dropping again."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Low coolant</p></div>
+      <div class="sign" data-why="Rusty or muddy coolant has broken down and can clog the radiator and heater core. A flush with the correct coolant restores heat transfer."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Rusty or muddy coolant</p></div>
+      <div class="sign" data-why="A sweet smell or a colored puddle usually means coolant is leaking from a hose, the radiator, the water pump, or the heater core. The leak should be found before the engine overheats."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Sweet smell or a puddle under the car</p></div>
+      <div class="sign" data-why="A gauge that runs high can mean low coolant, a stuck thermostat, a weak fan, or a restricted radiator. Checking the cooling system before the engine overheats protects the head gasket."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Temperature gauge runs high</p></div>
     </div>
     {% include warning-light-pill.html light="temp" %}
   </div>
@@ -162,6 +162,6 @@ layout: null
 </main>
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
-<script src="js/site.js?v=43" defer></script>
+<script src="js/site.js?v=44" defer></script>
 </body>
 </html>

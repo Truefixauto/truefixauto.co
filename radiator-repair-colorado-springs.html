@@ -36,7 +36,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/img/hero/shop-bays-780.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
-<link rel="stylesheet" href="css/site.css?v=108">
+<link rel="stylesheet" href="css/site.css?v=109">
 <link rel="stylesheet" href="css/site-shared.css?v=15">
 <link rel="stylesheet" href="css/toolbox-embed.css?v=4">
 <link rel="stylesheet" href="css/compact-fluid-checker.css?v=3">
@@ -109,11 +109,11 @@ layout: null
     <h2>Signs the cooling system needs a look</h2>
     <p>These signs are a reason to check the cooling system.</p>
     <div class="sign-row">
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Overheating</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Temp gauge high</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Sweet smell</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Puddles of green or orange fluid</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Low coolant light</p></div>
+      <div class="sign" data-why="Overheating can come from a leaking or clogged radiator, low coolant, a stuck thermostat, or a weak water pump. Checking the radiator for flow and leaks is part of finding the cause."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Overheating</p></div>
+      <div class="sign" data-why="A temperature gauge that runs high means the cooling system is not shedding heat. The radiator, fans, and coolant level should be checked before the engine is driven farther."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Temp gauge high</p></div>
+      <div class="sign" data-why="A sweet smell often means coolant is leaking, sometimes from the radiator tanks or seams. Finding that leak early helps avoid a roadside overheat."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Sweet smell</p></div>
+      <div class="sign" data-why="Green, orange, or pink puddles under the front of the car are usually coolant. Tracing the drip to the radiator, hoses, or water pump shows what needs repair."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Puddles of green or orange fluid</p></div>
+      <div class="sign" data-why="A low-coolant light means the reservoir has dropped below the sensor. The leak or the consumption needs to be found, not just the bottle refilled."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Low coolant light</p></div>
     </div>
     <div class="ex-grid">
       <article class="ex-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><h3>Radiator Repair</h3></article>
@@ -172,6 +172,6 @@ layout: null
 </main>
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
-<script src="js/site.js?v=43" defer></script>
+<script src="js/site.js?v=44" defer></script>
 </body>
 </html>

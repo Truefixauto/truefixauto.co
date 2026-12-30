@@ -36,7 +36,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/img/hero/shop-bays-780.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
-<link rel="stylesheet" href="css/site.css?v=108">
+<link rel="stylesheet" href="css/site.css?v=109">
 <link rel="stylesheet" href="css/site-shared.css?v=15">
 <link rel="stylesheet" href="css/site-search.css?v=4">
 <link rel="stylesheet" href="css/toolbox-embed.css?v=4">
@@ -117,10 +117,10 @@ layout: null
     <h2>Signs to watch</h2>
     <p>Here is what we look for before we name the repair.</p>
     <div class="sign-row">
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Pull to one side</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Steering wheel off center</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Inside or outside edge wear</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Car wanders on the highway</p></div>
+      <div class="sign" data-why="A pull on a straight road often comes from alignment angles, uneven tire pressure, or a tire that is wearing to one side. Measuring the alignment shows whether the wheels are pointed where they should be."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Pull to one side</p></div>
+      <div class="sign" data-why="If the car tracks straight but the steering wheel sits crooked, the toe or another alignment angle is usually off. Centering the wheel is part of a proper alignment."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Steering wheel off center</p></div>
+      <div class="sign" data-why="Wear on one tire edge is a classic sign that camber or toe is out of range. An alignment check can stop that wear from taking the rest of the tread."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Inside or outside edge wear</p></div>
+      <div class="sign" data-why="Wandering at speed can come from worn steering or suspension parts, or from alignment that will not hold. Checking both the parts and the angles keeps the car from drifting in its lane."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Car wanders on the highway</p></div>
     </div>
   </div>
 </section>
@@ -226,6 +226,6 @@ layout: null
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
 <script src="js/tire-pressure-calculator.js?v=5" defer></script>
-<script src="js/site.js?v=43" defer></script>
+<script src="js/site.js?v=44" defer></script>
 </body>
 </html>

@@ -36,7 +36,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/img/hero/shop-bays-780.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
-<link rel="stylesheet" href="css/site.css?v=108">
+<link rel="stylesheet" href="css/site.css?v=109">
 <link rel="stylesheet" href="css/site-shared.css?v=15">
 <link rel="stylesheet" href="css/toolbox-embed.css?v=4">
 <link rel="stylesheet" href="css/compact-fluid-checker.css?v=3">
@@ -84,7 +84,7 @@ layout: null
   <div class="wrap">
     <h2>Signs to watch</h2>
     <p>These signs point us at the pump and the hoses, and the inspection confirms it.</p>
-    <div class="sign-row"><div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Whine when you turn the wheel</p></div><div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Heavy steering</p></div><div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>A wet hose or a fluid puddle</p></div><div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Fluid that drops again after a top off</p></div></div>
+    <div class="sign-row"><div class="sign" data-why="A whine that rises when you turn the wheel often means the power-steering pump is cavitating from low fluid or wear. Checking the fluid level and the pump noise confirms that."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Whine when you turn the wheel</p></div><div class="sign" data-why="Steering that suddenly feels heavy can mean lost assist from low fluid, a slipping belt, or a failing pump. The car can still be steered, but it takes much more effort."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Heavy steering</p></div><div class="sign" data-why="A wet hose or a puddle of power-steering fluid means a leak at a hose, the pump, or the rack. Low fluid will make the pump noisy and the steering heavy."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>A wet hose or a fluid puddle</p></div><div class="sign" data-why="If the reservoir drops again after a top-off, the fluid is leaking somewhere. Finding that leak is the repair; topping off alone will not hold."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Fluid that drops again after a top off</p></div></div>
     {% include warning-light-pill.html light="steer" %}
   </div>
 </section>
@@ -149,6 +149,6 @@ layout: null
 </main>
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
-<script src="js/site.js?v=43" defer></script>
+<script src="js/site.js?v=44" defer></script>
 </body>
 </html>

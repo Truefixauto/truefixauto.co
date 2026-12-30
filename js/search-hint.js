@@ -176,18 +176,18 @@
     var style = document.createElement("style");
     style.id = STYLE_ID;
     style.textContent =
-      "#" + HINT_ID + "{position:fixed;z-index:49;box-sizing:border-box;width:max-content;max-width:calc(100vw - 20px);margin:0;background:#438B35;color:#fff;font-family:Barlow,\"Barlow Fallback\",sans-serif;font-weight:600;letter-spacing:0;text-align:center;pointer-events:none;opacity:0;}" +
+      "#" + HINT_ID + "{position:fixed;z-index:49;box-sizing:border-box;width:max-content;max-width:calc(100vw - 20px);margin:0;background:#408432;color:#fff;font-family:Barlow,\"Barlow Fallback\",sans-serif;font-weight:600;letter-spacing:0;text-align:center;pointer-events:none;opacity:0;}" +
       "#" + HINT_ID + ".is-in{opacity:1;}" +
       "#" + HINT_ID + ".is-fade{transition:opacity " + FADE_MS + "ms ease;}" +
       "#" + HINT_ID + "[hidden]{display:none!important;}" +
       "#" + HINT_ID + " .tfa-search-hint-tail{display:none;}" +
       "@media (min-width:901px){" +
         "#" + HINT_ID + "{padding:9px 14px;border-radius:10px;font-size:16px;line-height:20px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.28);}" +
-        "#" + HINT_ID + "::before{content:\"\";position:absolute;top:-8px;left:var(--arrow,50%);width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:8px solid #438B35;}" +
+        "#" + HINT_ID + "::before{content:\"\";position:absolute;top:-8px;left:var(--arrow,50%);width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:8px solid #408432;}" +
       "}" +
       "@media (max-width:900px){" +
         "#" + HINT_ID + "{padding:5px 11px;border-radius:16px;font-size:12.5px;line-height:16px;white-space:nowrap;box-shadow:0 3px 9px rgba(0,0,0,.25);}" +
-        "#" + HINT_ID + " .tfa-search-hint-tail{display:block;position:absolute;top:-6px;left:var(--arrow,calc(100% - 30px));width:15px;height:9px;overflow:visible;fill:#438B35;}" +
+        "#" + HINT_ID + " .tfa-search-hint-tail{display:block;position:absolute;top:-6px;left:var(--arrow,calc(100% - 30px));width:15px;height:9px;overflow:visible;fill:#408432;}" +
       "}" +
       "@media (prefers-reduced-motion:reduce){#" + HINT_ID + ".is-fade{transition:none;}}" +
       "@media (max-width:900px) and (max-width:340px){#" + HINT_ID + "{white-space:normal;}}";

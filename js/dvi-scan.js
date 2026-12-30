@@ -40,17 +40,48 @@
       '<a class="dvi-scan-link" href="/sample-inspection.html#' + finding.item + '">Open sample report →</a>';
   }
 
+  function activate(root, dots, dot) {
+    var finding = FINDINGS[dot.getAttribute("data-finding")];
+    if (!finding) return;
+    dots.forEach(function (other) {
+      other.setAttribute("aria-pressed", other === dot ? "true" : "false");
+    });
+    renderReadout(root, finding);
+  }
+
+  function nearestDot(art, dots, clientX, clientY) {
+    var rect = art.getBoundingClientRect();
+    var maxRadius = Math.max(26, Math.min(rect.width, rect.height) * 0.3);
+    var best = null;
+    var bestDist = Infinity;
+    dots.forEach(function (dot) {
+      var box = dot.getBoundingClientRect();
+      var dx = clientX - (box.left + box.width / 2);
+      var dy = clientY - (box.top + box.height / 2);
+      var dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = dot;
+      }
+    });
+    if (!best || bestDist > maxRadius) return null;
+    return best;
+  }
+
   function bind(root) {
     var dots = Array.prototype.slice.call(root.querySelectorAll(".dvi-scan-dot"));
+    var art = root.querySelector(".dvi-scan-art");
     dots.forEach(function (dot) {
-      dot.addEventListener("click", function () {
-        var finding = FINDINGS[dot.getAttribute("data-finding")];
-        if (!finding) return;
-        dots.forEach(function (other) {
-          other.setAttribute("aria-pressed", other === dot ? "true" : "false");
-        });
-        renderReadout(root, finding);
+      dot.addEventListener("click", function (event) {
+        event.stopPropagation();
+        activate(root, dots, dot);
       });
+    });
+    if (!art) return;
+    art.addEventListener("click", function (event) {
+      var nearest = nearestDot(art, dots, event.clientX, event.clientY);
+      if (!nearest) return;
+      activate(root, dots, nearest);
     });
   }
 

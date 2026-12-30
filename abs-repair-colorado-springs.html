@@ -36,7 +36,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/img/hero/shop-bays-780.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
-<link rel="stylesheet" href="css/site.css?v=108">
+<link rel="stylesheet" href="css/site.css?v=109">
 <link rel="stylesheet" href="css/site-shared.css?v=15">
 <link rel="stylesheet" href="css/toolbox-embed.css?v=4">
 <style id="info-sharp">
@@ -87,11 +87,11 @@ layout: null
     <h2>Signs Your ABS Needs Attention</h2>
     <p>We look for these signs before calling it an ABS problem.</p>
     <div class="sign-row">
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>ABS light on</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Brake light on</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Pedal pulsing during normal stops</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Wheels locking on hard stops</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Traction or stability warning lights</p></div>
+      <div class="sign" data-why="An ABS light means the anti-lock system stored a fault and may not pulse the brakes in a hard stop. A scan and a look at the wheel-speed sensors usually show whether the cause is a sensor, wiring, or the ABS module."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>ABS light on</p></div>
+      <div class="sign" data-why="A brake warning light can mean low fluid, worn pads, or a parking-brake switch, and it can show up with an ABS fault. Checking both lights together keeps a simple fluid or pad issue from being missed."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Brake light on</p></div>
+      <div class="sign" data-why="ABS is meant to pulse the pedal only in a panic stop. Pulsing in ordinary braking can mean a wheel-speed sensor, a tone ring, or uneven rotors, so the ABS system needs a check."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Pedal pulsing during normal stops</p></div>
+      <div class="sign" data-why="If a wheel locks on a hard stop, ABS may not be working. That can come from a failed sensor, a hydraulic fault, or worn tires, and it makes the car harder to steer while braking."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Wheels locking on hard stops</p></div>
+      <div class="sign" data-why="Traction and stability systems share wheel-speed data with ABS. A fault in one often lights the others, so the stored codes and the sensors should be checked as a set."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Traction or stability warning lights</p></div>
     </div>
   </div>
 </section>
@@ -160,6 +160,6 @@ layout: null
 </main>
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
-<script src="js/site.js?v=43" defer></script>
+<script src="js/site.js?v=44" defer></script>
 </body>
 </html>

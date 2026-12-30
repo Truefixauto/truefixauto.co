@@ -36,7 +36,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/img/hero/shop-bays-780.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
-<link rel="stylesheet" href="css/site.css?v=108">
+<link rel="stylesheet" href="css/site.css?v=109">
 <link rel="stylesheet" href="css/site-shared.css?v=15">
 <style id="info-sharp">
 .make-intro .make-photo.info-clutch img { max-width: 100%; height: auto; object-fit: contain; }
@@ -84,10 +84,10 @@ layout: null
     <h2>Signs to watch</h2>
     <p>Here is what we look for before we name the repair.</p>
     <div class="sign-row">
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Slip on a hill or in a high gear</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Chatter when pulling away</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Pedal engages very high or very low</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Grinding into gear with the pedal down</p></div>
+      <div class="sign" data-why="If engine rpm rises but the car does not speed up, the clutch is slipping. Worn friction material or oil on the disc are common causes, especially on a hill or in a high gear."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Slip on a hill or in a high gear</p></div>
+      <div class="sign" data-why="Chatter as you let the clutch out can come from a warped disc, oil on the friction surface, or worn mounts. A smooth engagement should not shake the car."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Chatter when pulling away</p></div>
+      <div class="sign" data-why="A clutch that grabs at the top or the bottom of pedal travel is often worn or out of adjustment. Checking free play and engagement point shows how much life is left."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Pedal engages very high or very low</p></div>
+      <div class="sign" data-why="Grinding into gear with the pedal fully down can mean the clutch is not fully releasing. That can be the disc, pressure plate, hydraulics, or a linkage problem."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Grinding into gear with the pedal down</p></div>
     </div>
   </div>
 </section>
@@ -156,6 +156,6 @@ layout: null
 </main>
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
-<script src="js/site.js?v=43" defer></script>
+<script src="js/site.js?v=44" defer></script>
 </body>
 </html>

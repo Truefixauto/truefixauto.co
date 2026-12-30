@@ -1534,6 +1534,13 @@
     }
   }
 
+  function clearMileageFields() {
+    state.miles = 0;
+    if (milesInput) milesInput.value = "";
+    if (vinMiles) vinMiles.value = "";
+    mileChips.forEach(function (chip) { chip.classList.remove("is-on"); });
+  }
+
   function resetHistoryFields() {
     state.history = Logic && Logic.emptyHistory ? Logic.emptyHistory() : {};
     state.historyUnknown = true;
@@ -1886,9 +1893,11 @@
     setMode(true);
   });
   function onVehicleIdentityChange() {
+    var hadVehicle = !!state.vehicle;
     resetHistoryFields();
     abortRecalls();
-    if (state.vehicle) {
+    if (hadVehicle) {
+      clearMileageFields();
       state.vehicle = null;
       state.items = [];
       results.hidden = true;
@@ -2110,8 +2119,17 @@
       showSavedChip();
       abortRecalls();
       resetHistoryFields();
+      clearMileageFields();
       state.vehicle = null;
+      state.items = [];
       if (vinInput) vinInput.value = "";
+      if (makeSel) makeSel.value = "";
+      fillSelect(modelSel, [], "Model");
+      if (yearSel) yearSel.value = "";
+      extra.hidden = true;
+      engineWrap.hidden = true;
+      fuelWrap.hidden = true;
+      driveWrap.hidden = true;
       results.hidden = true;
       recallPill.hidden = true;
       showMakeNext("");
