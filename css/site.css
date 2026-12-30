@@ -2871,6 +2871,87 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
   html[lang="es"] .nav-actions .nav-call { font-size: 10px; }
   html[lang="es"] .nav-actions .btn { padding: 7px 4px; font-size: 9.5px; }
 }
+/* Small tablets: keep the single desktop header row from spilling past the edge. */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .nav .wrap { gap: 4px; padding-left: 10px; padding-right: 10px; }
+  .nav-logo img { height: 46px; }
+  .nav-links { gap: 2px 2px; min-width: 0; flex-shrink: 1; }
+  .nav-links a, .nav-drop-btn, .nav-links a.nav-drop-btn {
+    font-size: 11px;
+    letter-spacing: 0.01em;
+    padding-left: 3px;
+    padding-right: 3px;
+  }
+  .nav .wrap > .sat-cel { width: 58px; height: 38px; }
+  .nav .sat-cel .sat-cel-txt span { font-size: 8px; }
+  .nav-actions { gap: 6px; }
+  .nav-actions .btn { padding: 8px 8px; font-size: 12px; }
+  html[lang="es"] .nav-links a, html[lang="es"] .nav-drop-btn { font-size: 10px; letter-spacing: 0; }
+  html[lang="es"] .nav-actions .btn { padding: 8px 6px; font-size: 11px; }
+}
+/* Phone header: keep logo, badges, Call, and Schedule on one row.
+   The menu row stays a separate full-width row underneath. */
+@media (max-width: 900px) {
+  .nav .wrap {
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+    grid-template-areas:
+      "logo badge hours actions"
+      "menu menu menu menu";
+    align-items: center;
+    justify-content: space-between;
+    column-gap: clamp(4px, 1.4vw, 10px);
+    row-gap: 4px;
+  }
+  .nav-logo { grid-area: logo; min-width: max-content; }
+  .nav-logo img { max-width: none; }
+  .nav .vet-badge { grid-area: badge; margin: 0; }
+  .nav .wrap > .sat-cel { grid-area: hours; margin: 0; }
+  .nav-actions {
+    grid-area: actions;
+    justify-self: end;
+    flex-shrink: 0;
+    width: max-content;
+    max-width: none;
+  }
+  .nav-actions .btn { flex: 0 0 auto; }
+  .nav-links { grid-area: menu; }
+  html.tfa-nav-actions-stack .nav .wrap {
+    grid-template-columns: auto auto auto;
+    grid-template-areas:
+      "logo badge hours"
+      "actions actions actions"
+      "menu menu menu";
+    justify-content: space-between;
+  }
+  html.tfa-nav-actions-stack .nav-actions {
+    grid-area: actions;
+    justify-self: center;
+  }
+  .nav-logo img { height: clamp(36px, 9.6vw, 48px); width: auto; }
+  .nav .vet-badge {
+    width: clamp(32px, 8.4vw, 50px);
+    height: clamp(32px, 8.4vw, 50px);
+  }
+  .nav .wrap > .sat-cel {
+    width: clamp(52px, 14.5vw, 82px);
+    height: clamp(34px, 9.2vw, 52px);
+  }
+  .nav-actions .nav-call {
+    font-size: clamp(11px, 2.7vw, 13px);
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+  .nav-actions .btn {
+    font-size: clamp(10px, 2.5vw, 13px);
+    padding: 8px clamp(6px, 1.6vw, 10px);
+  }
+  html[lang="es"] .nav-actions .nav-call { font-size: clamp(10px, 2.4vw, 12px); }
+  html[lang="es"] .nav-actions .btn {
+    font-size: clamp(9.5px, 2.3vw, 12px);
+    padding: 8px clamp(4px, 1.2vw, 8px);
+  }
+}
 main section,
 main header,
 main h2 {

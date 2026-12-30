@@ -1270,6 +1270,45 @@
   function later(){setTimeout(loadTek,3000);}
   if(document.readyState==='complete'){later();}else{window.addEventListener('load',later);}
   watchBookingBanner();
+  (function fitHeaderActions(){
+    var root=document.documentElement;
+    function fitsOneRow(){
+      var wrap=document.querySelector('.nav .wrap');
+      var logo=document.querySelector('.nav-logo');
+      var badge=document.querySelector('.nav .vet-badge');
+      var hours=document.querySelector('.nav .sat-cel');
+      var actions=document.querySelector('.nav-actions');
+      var call=document.querySelector('.nav-actions .nav-call');
+      var book=document.querySelector('.nav-actions .btn');
+      if(!wrap||!logo||!badge||!hours||!actions||!call||!book)return true;
+      var hoursBox=hours.getBoundingClientRect();
+      var actionsBox=actions.getBoundingClientRect();
+      var callBox=call.getBoundingClientRect();
+      var bookBox=book.getBoundingClientRect();
+      var bookClipped=book.scrollWidth>book.clientWidth+1||bookBox.right>window.innerWidth+1;
+      var overlap=callBox.right>bookBox.left+0.5||hoursBox.right>actionsBox.left+0.5;
+      return !bookClipped&&!overlap&&actionsBox.right<=window.innerWidth+0.5&&logo.getBoundingClientRect().width>24;
+    }
+    function syncNavHeight(){
+      var nav=document.querySelector('.nav');
+      if(nav&&window.innerWidth<=900)root.style.setProperty('--nav-h', Math.ceil(nav.getBoundingClientRect().height)+'px');
+    }
+    function fit(){
+      if(window.innerWidth>900){
+        root.classList.remove('tfa-nav-actions-stack');
+        root.style.removeProperty('--nav-h');
+        return;
+      }
+      root.classList.remove('tfa-nav-actions-stack');
+      if(!fitsOneRow())root.classList.add('tfa-nav-actions-stack');
+      syncNavHeight();
+    }
+    window.TFAFitNav=fit;
+    fit();
+    window.addEventListener('resize',fit);
+    window.addEventListener('load',fit);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  })();
   ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
   if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
 })();
