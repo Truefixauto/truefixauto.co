@@ -47,6 +47,51 @@
   var specs = document.getElementById("vv-specs");
   var specsName = document.getElementById("vv-specs-name");
   var specGrid = document.getElementById("vv-spec-grid");
+  var nextLinks = document.getElementById("vv-next");
+  var makeLink = document.getElementById("vv-make-link");
+  var MAKE_PAGES = {
+    ACURA: "acura", AUDI: "audi", BMW: "bmw", BUICK: "buick", CADILLAC: "cadillac",
+    CHEVROLET: "chevrolet", CHEVY: "chevrolet", CHRYSLER: "chrysler", DODGE: "dodge",
+    FIAT: "fiat", FORD: "ford", GM: "gm", GMC: "gmc", HONDA: "honda", HUMMER: "hummer",
+    HYUNDAI: "hyundai", INFINITI: "infiniti", JEEP: "jeep", KIA: "kia",
+    "LAND ROVER": "land-rover", LEXUS: "lexus", LINCOLN: "lincoln", MAZDA: "mazda",
+    "MERCEDES-BENZ": "mercedes-benz", "MERCEDES BENZ": "mercedes-benz", MERCEDES: "mercedes-benz",
+    MERCURY: "mercury", MINI: "mini", MITSUBISHI: "mitsubishi", NISSAN: "nissan",
+    PLYMOUTH: "plymouth", PONTIAC: "pontiac", RAM: "ram", SAAB: "saab", SATURN: "saturn",
+    SCION: "scion", SUBARU: "subaru", SUZUKI: "suzuki", TOYOTA: "toyota",
+    VOLKSWAGEN: "volkswagen", VW: "volkswagen", VOLVO: "volvo"
+  };
+
+  function makePageHref(make) {
+    var key = String(make || "").trim().toUpperCase().replace(/\s+/g, " ");
+    var slug = MAKE_PAGES[key];
+    return slug ? "vehicles/" + slug + "-colorado-springs.html" : "";
+  }
+
+  function showNextLinks(make) {
+    if (!nextLinks) return;
+    nextLinks.hidden = false;
+    if (!makeLink) return;
+    var href = makePageHref(make);
+    if (href) {
+      makeLink.hidden = false;
+      makeLink.href = href;
+      makeLink.textContent = String(make).trim() + " repair page";
+    } else {
+      makeLink.hidden = true;
+      makeLink.removeAttribute("href");
+      makeLink.textContent = "";
+    }
+  }
+
+  function hideNextLinks() {
+    if (nextLinks) nextLinks.hidden = true;
+    if (makeLink) {
+      makeLink.hidden = true;
+      makeLink.removeAttribute("href");
+      makeLink.textContent = "";
+    }
+  }
   var pasteBtn = document.getElementById("vv-paste");
   var clearBtn = document.getElementById("vv-clear");
   var copyNote = document.getElementById("vv-copy-note");
@@ -314,6 +359,8 @@
     var vin = cleanVin(raw);
     vinInput.value = vin;
     copyNote.hidden = true;
+    if (specs) specs.hidden = true;
+    hideNextLinks();
     renderVerdict(vin);
     if (vin.length === 17 && VIN_OK.test(vin)) rememberVin(vin);
     return vin;
@@ -430,6 +477,7 @@
     if (!VIN_OK.test(vin) || busy) return;
     busy = true;
     specs.hidden = true;
+    hideNextLinks();
     setStatus("Decoding VIN with NHTSA…", "load");
     fetchJson(DECODE_URL + encodeURIComponent(vin) + "?format=json")
       .then(function (data) {
@@ -441,6 +489,7 @@
         specsName.textContent = [year, String(make).toUpperCase(), model].filter(Boolean).join(" ");
         fillSpecs(row);
         specs.hidden = false;
+        showNextLinks(make);
         rememberVin(vin, { year: year, make: make, model: model });
         setStatus("", "");
       })

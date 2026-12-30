@@ -3,6 +3,44 @@
   var DECODE_URL = "https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/";
   var RECALLS_URL = "https://api.nhtsa.gov/recalls/recallsByVehicle";
   var BOOK = "https://booking.tekmetric.com/?shop=3cb3215a-6490-4fc7-a79a-b58e09e67d48";
+  var MAKE_PAGES = {
+    ACURA: "acura", AUDI: "audi", BMW: "bmw", BUICK: "buick", CADILLAC: "cadillac",
+    CHEVROLET: "chevrolet", CHEVY: "chevrolet", CHRYSLER: "chrysler", DODGE: "dodge",
+    FIAT: "fiat", FORD: "ford", GM: "gm", GMC: "gmc", HONDA: "honda", HUMMER: "hummer",
+    HYUNDAI: "hyundai", INFINITI: "infiniti", JEEP: "jeep", KIA: "kia",
+    "LAND ROVER": "land-rover", LEXUS: "lexus", LINCOLN: "lincoln", MAZDA: "mazda",
+    "MERCEDES-BENZ": "mercedes-benz", "MERCEDES BENZ": "mercedes-benz", MERCEDES: "mercedes-benz",
+    MERCURY: "mercury", MINI: "mini", MITSUBISHI: "mitsubishi", NISSAN: "nissan",
+    PLYMOUTH: "plymouth", PONTIAC: "pontiac", RAM: "ram", SAAB: "saab", SATURN: "saturn",
+    SCION: "scion", SUBARU: "subaru", SUZUKI: "suzuki", TOYOTA: "toyota",
+    VOLKSWAGEN: "volkswagen", VW: "volkswagen", VOLVO: "volvo"
+  };
+
+  function makePageHref(make) {
+    var key = String(make || "").trim().toUpperCase().replace(/\s+/g, " ");
+    var slug = MAKE_PAGES[key];
+    return slug ? "vehicles/" + slug + "-colorado-springs.html" : "";
+  }
+
+  function showMakeNext(make) {
+    var box = document.getElementById("wd-make-next");
+    if (!box) return;
+    var href = makePageHref(make);
+    if (!href) {
+      box.hidden = true;
+      box.textContent = "";
+      return;
+    }
+    box.hidden = false;
+    box.innerHTML = "";
+    var link = document.createElement("a");
+    link.href = href;
+    link.textContent = String(make).trim() + " repair page";
+    box.appendChild(document.createTextNode("See the "));
+    box.appendChild(link);
+    box.appendChild(document.createTextNode("."));
+  }
+
   var PAGES = {
     oil: "oil-change-colorado-springs.html",
     rotate: "tire-rotation-colorado-springs.html",
@@ -1246,6 +1284,7 @@
     recallPill.hidden = true;
     recallPill.textContent = "Safety Recalls";
     if (recallRetry) recallRetry.hidden = true;
+    showMakeNext(vehicle.make);
     renderPlan();
     loadRecalls(vehicle);
     if (clearExampleBtn) clearExampleBtn.hidden = !state.example;
@@ -1565,6 +1604,7 @@
       state.items = [];
       results.hidden = true;
       recallPill.hidden = true;
+      showMakeNext("");
       if (recallRetry) recallRetry.hidden = true;
     }
   }
@@ -1785,6 +1825,7 @@
       if (vinInput) vinInput.value = "";
       results.hidden = true;
       recallPill.hidden = true;
+      showMakeNext("");
       if (recallRetry) recallRetry.hidden = true;
     });
   }

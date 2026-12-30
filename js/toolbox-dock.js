@@ -21,8 +21,8 @@
       id: "vin",
       path: "vin-validator.html",
       bodyId: "tfa-vin",
-      css: ["css/vin-validator.css?v=6", "css/copy-notes.css?v=2"],
-      js: ["js/toolbox-vehicle.js?v=3", "js/vin-validator.js?v=7", "js/copy-notes.js?v=4"]
+      css: ["css/vin-validator.css?v=9", "css/copy-notes.css?v=2"],
+      js: ["js/toolbox-vehicle.js?v=3", "js/vin-validator.js?v=8", "js/copy-notes.js?v=4"]
     },
     sample: {
       id: "sample",
@@ -36,21 +36,21 @@
       path: "fluid-check-guide.html",
       bodyId: "tfa-fluids",
       css: ["css/fluid-check-guide.css?v=6"],
-      js: ["js/fluid-check-guide.js?v=11"]
+      js: ["js/fluid-check-guide.js?v=12"]
     },
     due: {
       id: "due",
       path: "whats-due.html",
       bodyId: "tfa-due",
       css: ["css/whats-due.css?v=21"],
-      js: ["js/toolbox-vehicle.js?v=3", "js/nhtsa-request.js?v=1", "js/whats-due-logic.js?v=2", "js/whats-due.js?v=18"]
+      js: ["js/toolbox-vehicle.js?v=3", "js/nhtsa-request.js?v=1", "js/whats-due-logic.js?v=2", "js/whats-due.js?v=19"]
     },
     recall: {
       id: "recall",
       path: "recall-checker.html",
       bodyId: "tfa-recall",
-      css: ["css/recall-checker.css?v=6", "css/copy-notes.css?v=2"],
-      js: ["js/toolbox-vehicle.js?v=3", "js/nhtsa-request.js?v=1", "js/recall-checker.js?v=8", "js/copy-notes.js?v=4"]
+      css: ["css/recall-checker.css?v=7", "css/copy-notes.css?v=2"],
+      js: ["js/toolbox-vehicle.js?v=3", "js/nhtsa-request.js?v=1", "js/recall-checker.js?v=9", "js/copy-notes.js?v=4"]
     },
     safe: {
       id: "safe",

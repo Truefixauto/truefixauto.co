@@ -154,7 +154,9 @@ const FLUIDS = [
       "Spray the windshield and confirm both nozzles hit the glass."
     ],
     local: "Use freeze-rated washer fluid for Colorado Springs sub-zero mornings. Summer mix or plain water can freeze in the lines overnight.",
-    cowboy: "Washer fluid is the easy one. Use the winter mix, aim the nozzles, and replace torn blades if the glass still smears. Every oil change already includes a complimentary washer top-off."
+    cowboy: "Washer fluid is the easy one. Use the winter mix, aim the nozzles, and replace torn blades if the glass still smears. Every oil change already includes a complimentary washer top-off.",
+    serviceHref: "/oil-change-colorado-springs.html",
+    serviceLabel: "Oil change at TrueFix Auto"
   },
   {
     id: "air",
@@ -178,7 +180,9 @@ const FLUIDS = [
       "Drop the filter back in the same direction, seat it fully, and close every clip so dirty air cannot sneak past."
     ],
     local: "Dust from dry Colorado days and grit from winter roads load a filter faster than a mild climate. A packed filter shows up as lazy throttle more often than a warning light.",
-    cowboy: "If the filter is dirty we show it to you. We do not sell a new one just because the lid came off."
+    cowboy: "If the filter is dirty we show it to you. We do not sell a new one just because the lid came off.",
+    serviceHref: "/air-filter-colorado-springs.html",
+    serviceLabel: "Engine air filter at TrueFix Auto"
   },
   {
     id: "cabin",
@@ -202,7 +206,9 @@ const FLUIDS = [
       "Drop the new filter in the same direction and close the cover fully."
     ],
     local: "Pollen, wildfire smoke, and winter grit all land in the cabin filter here. Weak dash airflow or a musty blast on the first AC day is often this filter.",
-    cowboy: "If the vents smell or barely blow, we pull the cabin filter and show you. It is a short job when the cover is not buried."
+    cowboy: "If the vents smell or barely blow, we pull the cabin filter and show you. It is a short job when the cover is not buried.",
+    serviceHref: "/cabin-air-filter-colorado-springs.html",
+    serviceLabel: "Cabin air filter at TrueFix Auto"
   }
 ];
 

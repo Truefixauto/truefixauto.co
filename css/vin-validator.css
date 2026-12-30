@@ -395,6 +395,10 @@
 #tfa-vin .vv-status.is-error { color: #fecaca; }
 #tfa-vin .vv-status.is-load { color: #bbf7d0; }
 #tfa-vin .vv-specs { margin-top: 10px; }
+#tfa-vin .vv-next { margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 10px 16px; }
+#tfa-vin .vv-next[hidden] { display: none !important; }
+#tfa-vin .vv-next a { color: #baf4ad; font-weight: 700; }
+#tfa-vin .vv-next a[hidden] { display: none !important; }
 #tfa-vin .vv-specs-name { margin: 0 0 10px; }
 #tfa-vin .vv-spec-grid {
   display: grid;
