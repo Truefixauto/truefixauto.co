@@ -1618,7 +1618,12 @@
       return;
     }
     historyErrors.hidden = false;
-    historyErrors.textContent = errors.map(function (item) { return item.error; }).join(" ");
+    var seen = {};
+    historyErrors.textContent = errors.map(function (item) { return item.error; }).filter(function (text) {
+      if (!text || seen[text]) return false;
+      seen[text] = true;
+      return true;
+    }).join(" ");
   }
   function applyValidatedHistory(currentMiles) {
     var draft = readHistoryFields();
@@ -1629,7 +1634,7 @@
     var checked = Logic.validateHistory(draft, currentMiles);
     if (!checked.ok) {
       showHistoryErrors(checked.errors);
-      setStatus(checked.errors[0].error, "error");
+      setStatus("", "");
       return false;
     }
     state.history = checked.history;
