@@ -57,7 +57,7 @@
   function loadIndex() {
     if (index) return Promise.resolve(index);
     if (indexPromise) return indexPromise;
-    indexPromise = fetch("/search.json?v=3", { credentials: "same-origin" }).then(function (res) {
+    indexPromise = fetch("/search.json?v=4", { credentials: "same-origin" }).then(function (res) {
       if (!res.ok) throw new Error("index");
       return res.json();
     }).then(function (data) {
@@ -244,6 +244,12 @@
       clearTimeout(debounceTimer);
       debounceTimer = setTimeout(runSearch, 80);
     });
+    input.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        clearTimeout(debounceTimer);
+        runSearch();
+      }
+    });
     overlay.addEventListener("keydown", onKey);
     overlay.setAttribute("data-ready", "1");
     return overlay;
@@ -272,11 +278,11 @@
       return;
     }
     if (event.key === "Enter" && document.activeElement === input) {
+      event.preventDefault();
+      clearTimeout(debounceTimer);
+      runSearch();
       var links = resultLinks();
-      if (links[0]) {
-        event.preventDefault();
-        links[Math.max(0, activeIndex)].click();
-      }
+      if (links[0]) links[Math.max(0, activeIndex)].click();
       return;
     }
     if (event.key === "Tab") {
@@ -314,7 +320,7 @@
 
   function open() {
     ensureOverlay();
-    lastFocus = document.activeElement;
+    lastFocus = document.querySelector(".tfa-search-btn") || document.activeElement;
     overlay.hidden = false;
     document.documentElement.style.overflow = "hidden";
     input.focus({ preventScroll: true });
@@ -340,7 +346,9 @@
     overlay.style.height = "";
     overlay.style.top = "";
     document.documentElement.style.overflow = "";
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    var searchBtn = document.querySelector(".tfa-search-btn");
+    if (searchBtn && searchBtn.focus) searchBtn.focus();
+    else if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
   window.addEventListener("resize", fitViewport);

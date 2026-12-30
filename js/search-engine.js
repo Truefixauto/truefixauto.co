@@ -225,8 +225,24 @@
     return 0;
   }
 
-  function inspectPrivacy(raw) {
+  function decodePercentEncoded(raw) {
     var text = String(raw || "");
+    var i;
+    for (i = 0; i < 3; i++) {
+      if (!/%[0-9A-Fa-f]{2}/.test(text)) break;
+      try {
+        var next = decodeURIComponent(text.replace(/\+/g, "%20"));
+        if (next === text) break;
+        text = next;
+      } catch (err) {
+        break;
+      }
+    }
+    return text;
+  }
+
+  function inspectPrivacy(raw) {
+    var text = decodePercentEncoded(raw);
     if (EMAIL_RE.test(text)) return { blocked: true, kind: "email" };
     if (PHONE_RE.test(text) && text.replace(/\D/g, "").length >= 10) return { blocked: true, kind: "phone" };
     var compact = text.replace(/[\s-]/g, "").toUpperCase();
@@ -237,7 +253,7 @@
   }
 
   function sanitizeForAnalytics(raw) {
-    var text = String(raw || "").trim();
+    var text = decodePercentEncoded(raw).trim();
     if (!text) return "";
     if (inspectPrivacy(text).blocked) return "";
     text = text.replace(EMAIL_RE, "[redacted]").replace(PHONE_RE, "[redacted]").replace(VIN_RE, "[redacted]");
@@ -413,6 +429,28 @@
     return null;
   }
 
+  function serviceName(page) {
+    return normalize(decodeEntities(page.heading || displayTitle(page) || page.title || ""))
+      .replace(/\s+in colorado springs.*$/, "")
+      .replace(/\s*[|,].*$/, "")
+      .trim();
+  }
+
+  function matchExactService(query, index) {
+    var q = normalize(query);
+    var stripped = tokens(q).filter(function (tok) { return !STOPWORDS[tok] && !PLACE_WORDS[tok]; }).join(" ");
+    if (!stripped) return null;
+    var pages = (index && index.pages) || [];
+    var i;
+    for (i = 0; i < pages.length; i++) {
+      var page = pages[i];
+      if (pageKind(page) !== "service") continue;
+      var name = serviceName(page);
+      if (name && (stripped === name || q === name)) return page;
+    }
+    return null;
+  }
+
   function matchHub(query) {
     var q = normalize(query);
     var stripped = tokens(q).filter(function (tok) { return !STOPWORDS[tok] && !PLACE_WORDS[tok]; }).join(" ");
@@ -522,6 +560,7 @@
       };
     }
 
+    raw = decodePercentEncoded(raw);
     var query = normalize(raw);
     if (!query) {
       return { query: "", privacy: privacy, empty: true, noResults: false, recommended: null, tools: [], guides: [], vehicles: [], pages: [], common: commonSearches(index) };
@@ -624,6 +663,32 @@
       }
     }
 
+    var exact = matchExactService(raw, index);
+    if (exact) {
+      var previous = recommended;
+      var sameSymptom = symptom && symptom.service.split("?")[0] === exact.url;
+      recommended = resultFromPage(exact, {
+        kind: "service",
+        score: 98,
+        desc: sameSymptom ? symptom.desc : "",
+        badge: sameSymptom ? symptom.badge : "",
+        price: sameSymptom ? priceFor(index, symptom.priceKey) : ""
+      });
+      if (sameSymptom) note = "This suggestion matches your search and is not a diagnosis.";
+      if (previous && previous.url.split("?")[0] !== exact.url) {
+        if (previous.kind === "tool") uniquePush(tools, previous);
+        else uniquePush(others, previous);
+      }
+      if (/\/(brake-pads|brake-rotors|brake-calipers|drum-brakes)-colorado-springs\.html$/.test(exact.url)) {
+        var repairPage = pageByUrl(index, "/brake-repair-colorado-springs.html");
+        if (repairPage) uniquePush(others, resultFromPage(repairPage, { kind: "service", desc: "Start with an inspection to find the cause." }));
+        var safePage = pageByUrl(index, "/is-it-safe-to-drive.html");
+        if (safePage) uniquePush(tools, resultFromPage(safePage, { kind: "tool" }));
+        var brakeGuide = pageByUrl(index, "/blog/signs-your-brakes-need-attention.html");
+        if (brakeGuide) uniquePush(guides, resultFromPage(brakeGuide, { kind: "guide" }));
+      }
+    }
+
     var make = matchMake(raw);
     if (make) {
       var vehicleUrl = "/vehicles/" + make + "-colorado-springs.html";
@@ -652,6 +717,11 @@
       } else uniquePush(others, item);
     });
 
+    if (exact && /\/(brake-pads|brake-rotors|brake-calipers|drum-brakes)-colorado-springs\.html$/.test(exact.url)) {
+      others = others.filter(function (item) { return item.url !== "/brake-repair-colorado-springs.html"; }).slice(0, 2);
+      var repairKeep = pageByUrl(index, "/brake-repair-colorado-springs.html");
+      if (repairKeep) others.unshift(resultFromPage(repairKeep, { kind: "service", desc: "Start with an inspection to find the cause." }));
+    }
     tools = tools.slice(0, 3);
     guides = guides.slice(0, 3);
     vehicles = vehicles.slice(0, 3);

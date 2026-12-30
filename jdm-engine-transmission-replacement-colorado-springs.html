@@ -77,7 +77,7 @@ layout: null
     <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
   </div>
 </header>
-<section class="band cream intro-lift">
+<section class="band cream intro-lift" data-progress-label="Overview">
   <div class="wrap">
     <div class="intro-card">
       <svg class="intro-card-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6.4 6.1L3 17.7 6.3 21l5.3-5.3a4.5 4.5 0 0 0 6.1-6.4L15 12l-3-3 2.7-2.7z"/></svg>
@@ -107,7 +107,7 @@ layout: null
     {% include warning-light-pill.html light="cel" %}
   </div>
 </section>
-<section class="band white">
+<section class="band white" data-progress-label="Repair">
   <div class="wrap">
     <h2>Repair or replace</h2>
     <div class="ex-grid">
@@ -137,7 +137,7 @@ layout: null
     <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
   </div>
 </section>
-<section class="band cream">
+<section class="band cream" data-progress-label="Vehicles">
   <div class="wrap narrow">
     <h2>Cars people ask about</h2>
     <p class="lede">We look at Honda, Toyota, Nissan, Subaru, and Mazda one car at a time, and that list is not a promise that every JDM engine or transmission is a match.</p>
@@ -183,6 +183,6 @@ layout: null
 </main>
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
-<script src="js/site.js?v=42" defer></script>
+<script src="js/site.js?v=43" defer></script>
 </body>
 </html>

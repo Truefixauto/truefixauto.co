@@ -9,7 +9,24 @@
 
   function $(sel, root) { return (root || document).querySelector(sel); }
 
+  function ensureButton() {
+    var btn = $(".tfa-search-btn");
+    if (btn) return btn;
+    var links = $(".nav .nav-links");
+    var nav = $(".nav");
+    if (!links || !nav) return null;
+    btn = document.createElement("button");
+    btn.className = "tfa-search-btn";
+    btn.type = "button";
+    btn.setAttribute("aria-label", document.documentElement.lang === "es" ? "Buscar en TrueFix Auto" : "Search TrueFix Auto");
+    btn.setAttribute("aria-haspopup", "dialog");
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
+    links.after(btn);
+    return btn;
+  }
+
   function placeButton() {
+    ensureButton();
     var btn = $(".tfa-search-btn");
     var actions = $(".nav-actions");
     var links = $(".nav .nav-links");
@@ -69,8 +86,8 @@
   function preload() {
     if (loading) return loading;
     loadCss();
-    loading = loadScript("/js/search-engine.js?v=3").then(function () {
-      return loadScript("/js/site-search.js?v=3");
+    loading = loadScript("/js/search-engine.js?v=4").then(function () {
+      return loadScript("/js/site-search.js?v=4");
     }).then(function () {
       if (pendingOpen && window.TFASearch && window.TFASearch.open) {
         pendingOpen = false;
@@ -91,6 +108,17 @@
       document.body.appendChild(overlay);
     }
     overlay.hidden = false;
+    if (overlay.getAttribute("data-boot-keys") !== "1") {
+      overlay.setAttribute("data-boot-keys", "1");
+      overlay.addEventListener("keydown", function (event) {
+        if (event.key !== "Escape") return;
+        if (window.TFASearch && window.TFASearch.close) return;
+        event.preventDefault();
+        overlay.hidden = true;
+        var btn = document.querySelector(".tfa-search-btn");
+        if (btn && btn.focus) btn.focus();
+      });
+    }
     var field = overlay.querySelector("#tfa-search-input");
     if (field) field.focus({ preventScroll: true });
   }
@@ -106,6 +134,7 @@
   }
 
   function bind() {
+    loadCss();
     placeButton();
     var btn = $(".tfa-search-btn");
     if (!btn || btn.getAttribute("data-bound") === "1") return;

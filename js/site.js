@@ -1087,7 +1087,7 @@ tfaReady(function () {
     }
     if (document.querySelector('script[data-tfa-progress-js]')) return;
     var script = document.createElement("script");
-    script.src = root + "js/page-progress.js?v=11";
+    script.src = root + "js/page-progress.js?v=12";
     script.defer = true;
     script.setAttribute("data-tfa-progress-js", "1");
     document.body.appendChild(script);

@@ -9,6 +9,24 @@
     return el ? String(el.textContent || "").replace(/\s+/g, " ").trim() : "";
   }
 
+  var JOINING = {
+    a: 1, an: 1, the: 1, and: 1, or: 1, of: 1, to: 1, for: 1, in: 1, on: 1,
+    at: 1, by: 1, with: 1, from: 1, we: 1, our: 1, your: 1, how: 1, what: 1,
+    it: 1, is: 1, are: 1, be: 1, as: 1, if: 1, when: 1, that: 1, this: 1,
+    these: 1, those: 1, my: 1, me: 1, you: 1, they: 1, their: 1, its: 1,
+    can: 1, may: 1, will: 1, do: 1, does: 1, did: 1, not: 1, then: 1
+  };
+
+  function wordKey(word) {
+    return String(word || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+  }
+
+  function trimJoining(words) {
+    var out = words.slice();
+    while (out.length > 1 && JOINING[wordKey(out[out.length - 1])]) out.pop();
+    return out;
+  }
+
   function shortLabel(text, index) {
     var clean = String(text || "").replace(/\s+/g, " ").trim();
     var lower = clean.toLowerCase();
@@ -22,8 +40,22 @@
     if (/\bcheck/.test(lower) && !/checker|checklist/.test(lower)) return "Checks";
     if (/overview|intro/.test(lower)) return "Overview";
     if (index === 0) return "Overview";
-    var words = clean.split(" ").filter(Boolean);
-    return words.slice(0, 2).join(" ");
+    var words = clean.replace(/[?!.]+$/g, "").split(" ").filter(Boolean);
+    if (!words.length) return "Section";
+    var picked;
+    if (words.length <= 3) {
+      picked = trimJoining(words);
+    } else {
+      picked = [];
+      for (var i = 0; i < words.length && picked.length < 3; i++) {
+        if (!picked.length && JOINING[wordKey(words[i])]) continue;
+        picked.push(words[i]);
+      }
+      picked = trimJoining(picked);
+    }
+    if (!picked.length) picked = trimJoining(words.slice(0, 2));
+    if (!picked.length) picked = words.slice(0, 1);
+    return picked.join(" ");
   }
 
   function headingWords(text) {

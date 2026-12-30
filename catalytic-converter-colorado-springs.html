@@ -38,6 +38,7 @@ layout: null
 <link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=108">
 <link rel="stylesheet" href="css/site-shared.css?v=15">
+<link rel="stylesheet" href="css/site-search.css?v=4">
 <link rel="stylesheet" href="css/toolbox-embed.css?v=4">
 <style id="info-sharp">
 .make-intro .make-photo.info-exhaust img { max-width: 100%; height: auto; object-fit: contain; }
@@ -75,6 +76,7 @@ layout: null
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
     </div>
+    <button class="tfa-search-btn" type="button" aria-label="Search TrueFix Auto" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
     {% include sat-cel.html %}<div class="nav-actions">
       <a class="nav-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a>
       <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button>
@@ -90,7 +92,7 @@ layout: null
     <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
   </div>
 </header>
-<section class="band cream">
+<section class="band cream" data-progress-label="Check engine">
   <div class="wrap make-intro">
     <div class="intro-card">
       <svg class="intro-card-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6.4 6.1L3 17.7 6.3 21l5.3-5.3a4.5 4.5 0 0 0 6.1-6.4L15 12l-3-3 2.7-2.7z"/></svg>
@@ -112,7 +114,7 @@ layout: null
     {% include warning-light-pill.html light="cel" %}
   </div>
 </section>
-<section class="band white">
+<section class="band white" data-progress-label="How it works">
   <div class="wrap narrow">
     <span class="eyebrow">The part</span>
     <h2>How a catalytic converter works</h2>
@@ -126,7 +128,7 @@ layout: null
   </div>
 </section>
 
-<section class="band cream">
+<section class="band cream" data-progress-label="Symptoms">
   <div class="wrap split">
     <div>
       <span class="eyebrow">Signs</span>
@@ -165,7 +167,7 @@ layout: null
     </div>
   </div>
 </section>
-<section class="band cream" id="cat-services">
+<section class="band cream" id="cat-services" data-progress-label="Services">
   <div class="wrap">
     <h2>Our Catalytic Converter Services</h2>
     <p>We test first, then do the work the test calls for.</p>
@@ -182,7 +184,7 @@ layout: null
     </div>
   </div>
 </section>
-<section class="band white" id="cat-makes">
+<section class="band white" id="cat-makes" data-progress-label="Makes">
   <div class="wrap">
     <h2>Makes We Work On</h2>
     <p>We service these makes.</p>
@@ -210,7 +212,7 @@ layout: null
     </div>
   </div>
 </section>
-<section class="band cream" id="cat-towns">
+<section class="band cream" id="cat-towns" data-progress-label="Area">
   <div class="wrap">
     <h2>Serving Colorado Springs and Nearby</h2>
     <p>TrueFix Auto works on catalytic converters for drivers from these nearby towns.</p>
@@ -268,6 +270,6 @@ layout: null
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
 <script src="js/code-lookup-data.js?v=2" defer></script>
 <script src="js/obd2-lookup-card.js?v=5" defer></script>
-<script src="js/site.js?v=42" defer></script>
+<script src="js/site.js?v=43" defer></script>
 </body>
 </html>
