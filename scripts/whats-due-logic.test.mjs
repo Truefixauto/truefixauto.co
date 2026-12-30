@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -166,5 +167,10 @@ test("clearing history returns empty unknown fields", () => {
   assert.equal(logic.historyHasAny({ oilMi: "12000" }), true);
   Object.values(empty).forEach((value) => assert.equal(value, ""));
 });
+
+const makes = spawnSync(process.execPath, [path.join(ROOT, "scripts/whats-due-makes.test.mjs")], { encoding: "utf8" });
+process.stdout.write(makes.stdout || "");
+process.stderr.write(makes.stderr || "");
+assert.equal(makes.status, 0);
 
 console.log(passed + " tests passed");
