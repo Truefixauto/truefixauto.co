@@ -1,3 +1,4 @@
+<link rel="stylesheet" href="/css/site-search.css?v=1">
 <nav class="nav" aria-label="{% if include.lang == 'es' %}Principal{% else %}Primary{% endif %}"><div class="wrap"><a class="nav-logo" href="/"><img src="{{ include.prefix }}img/logo-transparent-v2.png?v=7" width="204" height="112" alt="{% if include.lang == 'es' %}TrueFix Auto, Donde la integridad conduce{% else %}TrueFix Auto, Where Integrity Drives{% endif %}"></a><div class="nav-links">
       <div class="nav-drop" data-services>
         <button class="nav-drop-btn" type="button"{% if include.toggle %} data-services-toggle{% endif %} aria-expanded="false" aria-controls="svc-menu"{% if include.current contains "|Services|" %} aria-current="page"{% endif %}>{% if include.lang == "es" %}Servicios{% else %}Services{% endif %}</button>
@@ -23,6 +24,7 @@
       <a href="{{ include.prefix }}about.html"{% if include.current contains "|About|" %} aria-current="page"{% endif %}>{% if include.lang == "es" %}Nosotros{% else %}About{% endif %}</a>
       <a href="{{ include.prefix }}contact.html"{% if include.current contains "|Contact|" %} aria-current="page"{% endif %}>{% if include.lang == "es" %}Contacto{% else %}Contact{% endif %}</a>
     </div>
+    <button class="tfa-search-btn" type="button" aria-label="{% if include.lang == 'es' %}Buscar en TrueFix Auto{% else %}Search TrueFix Auto{% endif %}" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
     {% include vet-badge.html prefix=include.prefix lang=include.lang %}{% include sat-cel.html lang=include.lang %}<div class="nav-actions">
       {% if include.lang == "es" %}<a class="nav-lang" href="/" hreflang="en" lang="en" aria-label="English">EN</a>{% else %}<a class="nav-lang" href="/espanol.html" hreflang="es" lang="es" aria-label="Español">ES</a>{% endif %}
       <a class="nav-call" href="tel:{{ site.data.business.phone_tel }}"{% if include.current contains "|Call|" %} aria-current="page"{% endif %}>{% if include.lang == "es" %}Llamar ahora{% else %}Call now{% endif %}</a>
