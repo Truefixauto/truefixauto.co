@@ -2,6 +2,7 @@
    The only unscoped rules are html and body, so the browser margin does not frame the page. */
 :root {
   --green: #438B35;
+  --green-on-dark: #439735;
   --green-btn: #256A22;
   --green-hover: #1A4B18;
   --cream: #F3EBDD;
@@ -257,7 +258,7 @@ p, li, label, summary { color: inherit; background: transparent; }
 }
 .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
 .nav-links a.nav-toolbox {
-  color: var(--green);
+  color: var(--green-on-dark);
   text-decoration: underline;
   text-decoration-color: rgba(67, 139, 53, 0.85);
   text-underline-offset: 3px;
@@ -550,7 +551,7 @@ a.why-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(17,1
 .why-card p { margin: 0; color: var(--muted); }
 .why-card.feature p { color: var(--cream); }
 .why-card .more { margin-top: auto; padding-top: 16px; color: #205E1E; font-weight: 700; }
-.why-card.feature .more { color: var(--green); }
+.why-card.feature .more { color: var(--green-on-dark); }
 .icon-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; text-align: center; }
 .icon-row svg { width: 36px; height: 36px; margin: 0 auto 14px; stroke: var(--green-btn); fill: none; stroke-width: 1.7; }
 .icon-row h2,
