@@ -34,11 +34,10 @@ layout: null
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="preload" href="../fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="../css/site.css?v=101">
+<link rel="preload" as="image" href="/img/hero/shop-bays-780.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
+<link rel="stylesheet" href="../css/site.css?v=102">
 <link rel="stylesheet" href="../css/site-shared.css?v=14">
 <style>
 header.hero.short {
@@ -178,7 +177,7 @@ header.hero.short {
     <h2 id="blog-cta-h">Need a hand with your car?</h2>
     <p class="lede">Schedule service with TrueFix Auto in Colorado Springs, or give us a call.</p>
     <div class="btns" style="justify-content:center">
-      <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:+17198773191'}">Schedule Service</button>
+      <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button>
       <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a>
     </div>
   </div>

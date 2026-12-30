@@ -33,11 +33,10 @@ layout: null
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="css/site.css?v=101">
+<link rel="preload" as="image" href="/img/hero/shop-bays-780.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css?v=102">
 <link rel="stylesheet" href="css/site-shared.css?v=14">
 <link rel="stylesheet" href="css/toolbox-embed.css?v=4">
 <style id="info-sharp">
@@ -75,7 +74,7 @@ layout: null
     <p class="crumbs"><a href="/">Home</a> / <a href="services.html">Services</a> / <span>American engines</span></p>
     <h1>American Engine and Transmission Replacement in Colorado Springs</h1>
     <a class="g-badge" href="https://maps.google.com/?cid=18315432901524962302"><span class="stars" aria-hidden="true">★★★★★</span> {{ site.data.business.rating }} on Google, {{ site.data.business.review_count }} reviews</a>
-    <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
+    <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
   </div>
 </header>
 <section class="band cream intro-lift">
@@ -135,7 +134,7 @@ layout: null
       <article class="ex-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><h3>Road test</h3><p>After the install we road test for smooth shifts, and ECU and transmission programming is available for American vehicles when the job needs it.</p></article>
     </div>
     <p class="tfa-price">By quote</p>
-    <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
+    <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
   </div>
 </section>
 <section class="band cream">

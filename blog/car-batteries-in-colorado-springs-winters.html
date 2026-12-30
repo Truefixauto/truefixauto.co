@@ -34,11 +34,10 @@ layout: null
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="preload" href="../fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="../css/site.css?v=101">
+<link rel="preload" as="image" href="/img/hero/shop-bays-780.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
+<link rel="stylesheet" href="../css/site.css?v=102">
 <link rel="stylesheet" href="../css/site-shared.css?v=14">
 <link rel="stylesheet" href="../css/blog.css?v=6">
 <link rel="stylesheet" href="../css/toolbox-embed.css?v=4">
@@ -80,7 +79,7 @@ layout: null
     <p>If the car clicks and will not start, a jump can get you to the shop. It is not a repair. If this is the second or third time, have the battery and the charging system tested instead of planning on another jump. A battery warning light, dim headlights at idle, or a burning smell at a cable are reasons to come in rather than wait.</p>
     <p>None of this is a guess at what your car needs until we see it. Cold mornings in Colorado Springs just make a weak battery obvious. If the crank is slow, or the car has started clicking, schedule a visit and we will test it before we sell you a part.</p>
     <p>Related services: <a href="../battery-replacement-colorado-springs.html">Battery replacement</a>, <a href="../alternator-repair-colorado-springs.html">alternator repair</a>, <a href="../starter-repair-colorado-springs.html">starter repair</a>, <a href="../auto-electrical-service-colorado-springs.html">auto electrical service</a>, <a href="../maintenance-colorado-springs.html">maintenance</a>, and <a href="../digital-vehicle-inspection-colorado-springs.html">digital vehicle inspection</a>.</p>
-    <div class="btns end"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
+    <div class="btns end"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
   </div>
 </section>
 {% include toolbox-callout.html kind="battery" %}

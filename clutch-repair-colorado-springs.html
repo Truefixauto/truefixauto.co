@@ -33,11 +33,10 @@ layout: null
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="css/site.css?v=101">
+<link rel="preload" as="image" href="/img/hero/shop-bays-780.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css?v=102">
 <link rel="stylesheet" href="css/site-shared.css?v=14">
 <style id="info-sharp">
 .make-intro .make-photo.info-clutch img { max-width: 100%; height: auto; object-fit: contain; }
@@ -58,7 +57,7 @@ layout: null
     <p class="crumbs"><a href="/">Home</a> / <a href="services.html">Services</a> / <span>Clutch Repair</span></p>
     <h1>Clutch Repair in Colorado Springs</h1>
     <a class="g-badge" href="https://maps.google.com/?cid=18315432901524962302"><span class="stars" aria-hidden="true">★★★★★</span> {{ site.data.business.rating }} on Google, {{ site.data.business.review_count }} reviews</a>
-    <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
+    <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
   </div>
 </header>
 <section class="band cream">
@@ -107,7 +106,7 @@ layout: null
     <p class="lede">We replace the disc, pressure plate, and release bearing together when the clutch is out. A leaking slave cylinder is repaired with that job when it is due.</p>
     <p class="lede">We explain the road test in a <a href="digital-vehicle-inspection-colorado-springs.html">digital vehicle inspection (DVI)</a> with pictures and notes before the transmission is removed.</p>
     <p class="tfa-price">By quote</p>
-    <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
+    <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
   </div>
 </section>
 <section class="band white" id="why-truefix">

@@ -477,7 +477,7 @@
     vehicleName.textContent = [year, String(make || "").toUpperCase(), model].filter(Boolean).join(" ");
     lastVin = vin || "";
     vehicleVin.hidden = !lastVin;
-    vehicleVin.textContent = lastVin && window.TFAVehicle && TFAVehicle.maskVin ? TFAVehicle.maskVin(lastVin) : (lastVin ? lastVin.slice(0, 3) + "••••••••••" + lastVin.slice(-4) : "");
+    vehicleVin.textContent = lastVin;
     if (lastVin) vehicleVin.setAttribute("data-clarity-mask", "true");
     copyBtn.hidden = !lastVin;
     copyNote.hidden = true;

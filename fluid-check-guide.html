@@ -34,11 +34,9 @@ toolbox: true
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/img/fluid-check-engine-bay.webp" type="image/webp">
-<link rel="stylesheet" href="css/site.css?v=101">
+<link rel="stylesheet" href="css/site.css?v=102">
 <link rel="stylesheet" href="css/site-shared.css?v=14">
 <link rel="stylesheet" href="css/fluid-check-guide.css?v=8">
 <link rel="stylesheet" href="css/toolbox-share.css?v=4">
@@ -148,7 +146,7 @@ toolbox: true
             </div>
             <div class="fc-actions">
               <div class="btns">
-                <button class="btn btn-book" type="button" aria-label="Schedule service" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:+17198773191'}">Schedule Service</button>
+                <button class="btn btn-book" type="button" aria-label="Schedule service" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button>
                 <a class="btn btn-call" href="tel:+17198773191" aria-label="Call (719) 877-3191">Call (719) 877-3191</a>
               </div>
             </div>
@@ -191,7 +189,7 @@ toolbox: true
           </div>
           <div class="fc-actions">
             <div class="btns">
-              <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:+17198773191'}">Schedule Service</button>
+              <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button>
               <a class="btn btn-call" href="tel:+17198773191">Call (719) 877-3191</a>
             </div>
           </div>
@@ -215,7 +213,7 @@ toolbox: true
             </div>
             <div class="fc-actions">
               <div class="btns">
-                <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:+17198773191'}">Schedule Service</button>
+                <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button>
                 <a class="btn btn-call" href="tel:+17198773191">Call (719) 877-3191</a>
               </div>
             </div>

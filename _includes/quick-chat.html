@@ -277,7 +277,7 @@
 
   function bookNow() {
     if (typeof onShowBooking === 'function') onShowBooking(SHOP);
-    else location.href = 'tel:+17198773191';
+    else if (window.TFABooking && typeof TFABooking.showFallback === 'function') TFABooking.showFallback();
   }
 
   function makeAction(kind) {

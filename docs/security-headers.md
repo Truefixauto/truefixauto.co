@@ -78,6 +78,36 @@ node scripts/csp-report-only.test.mjs --site _site
 
 That test serves `_site` with the report-only header, opens the main tool and form pages, and fails if the browser reports a blocked first-party script, stylesheet, image, NHTSA request, or Maps frame. It does not turn the policy on for production.
 
+## Site deploy rollback
+
+GitHub Pages publishes whatever is on `main`. A bad deploy is rolled back by restoring the previous `main` commit, not by changing Cloudflare headers.
+
+1. Identify the last good commit on `main`.
+2. Revert the bad merge or commit on `main` (`git revert -m 1 <merge-sha>` for a merge commit).
+3. Push that revert to `main`.
+4. Wait for the GitHub Pages build to finish.
+5. Confirm the live homepage no longer contains the bad change.
+6. Purge the Cloudflare cache for `truefixauto.co` and `www.truefixauto.co` if the old HTML is still served.
+
+Local proof:
+
+```
+node scripts/deploy-rollback.test.mjs
+```
+
+That test serves the current build, builds `origin/main` in a temporary worktree, serves that previous build, and checks that the previous homepage copy returns. It does not change the live site.
+
+## Deploy gating
+
+`.github/workflows/site-qa.yml` fails the Site QA job when checks fail. GitHub Pages still deploys `main` on its own. To make a critical QA failure block production:
+
+1. In GitHub, open Settings → Branches → Branch protection rule for `main`.
+2. Enable **Require status checks to pass before merging**.
+3. Require the **Site QA / qa** check.
+4. Do not allow bypass for administrators if the gate must be strict.
+
+Until that rule exists, a failed Site QA run does not stop Pages from publishing `main`.
+
 ## Safe rollout
 
 1. Add the headers on a Cloudflare preview or a staging hostname.

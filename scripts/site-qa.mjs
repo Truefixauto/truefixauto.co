@@ -298,6 +298,12 @@ function runStatic() {
     if (/diagnostic/i.test(html) && /waived/i.test(html) && !/full recommended repair/i.test(html)) {
       report.fail("policy", rel, "diagnostic waiver wording is missing \"full recommended repair\"");
     }
+    if (/onShowBooking/.test(html) && /location\.href\s*=\s*['"]tel:/.test(html)) {
+      report.fail("booking", rel, "booking control still auto-dials when the scheduler is unavailable");
+    }
+    if (/hero-shop|shop-bays\.webp/.test(html) && /<img\b[^>]*hero-shop[^>]*loading=["']lazy["']/.test(html)) {
+      report.fail("performance", rel, "homepage LCP hero image is lazy-loaded");
+    }
     if (promo && /application\/ld\+json/i.test(html)) {
       const offerBlocks = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
       for (const block of offerBlocks) {
@@ -595,7 +601,8 @@ function printReport(report) {
   }
   console.log(`Result: ${report.failures.length} failures`);
   for (const fail of report.failures.slice(0, 200)) {
-    console.log(`- [${fail.group}] ${fail.file}: ${fail.message}`);
+    const severity = /vin-privacy|booking|links|jsonld|canonical/.test(fail.group) ? "critical" : "warning";
+    console.log(`- [${fail.group}] ${fail.file}: ${fail.message} | severity=${severity} | fix=see docs/qa-findings`);
   }
   if (report.failures.length > 200) console.log(`... ${report.failures.length - 200} more`);
 }

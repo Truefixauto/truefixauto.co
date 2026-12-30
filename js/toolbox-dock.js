@@ -7,7 +7,7 @@
       path: "code-lookup.html",
       bodyId: "tfa-codes",
       css: ["css/code-lookup.css?v=4"],
-      js: ["js/code-lookup-data.js?v=2", "js/code-lookup.js?v=7"]
+      js: ["js/code-lookup-data.js?v=2", "js/code-lookup.js?v=8"]
     },
     lights: {
       id: "lights",
@@ -50,7 +50,7 @@
       path: "recall-checker.html",
       bodyId: "tfa-recall",
       css: ["css/recall-checker.css?v=6", "css/copy-notes.css?v=2"],
-      js: ["js/toolbox-vehicle.js?v=3", "js/nhtsa-request.js?v=1", "js/recall-checker.js?v=7", "js/copy-notes.js?v=4"]
+      js: ["js/toolbox-vehicle.js?v=3", "js/nhtsa-request.js?v=1", "js/recall-checker.js?v=8", "js/copy-notes.js?v=4"]
     },
     safe: {
       id: "safe",

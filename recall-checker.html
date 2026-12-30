@@ -34,10 +34,8 @@ toolbox: true
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=101">
+<link rel="stylesheet" href="css/site.css?v=102">
 <link rel="stylesheet" href="css/site-shared.css?v=14">
 <link rel="stylesheet" href="css/recall-checker.css?v=6">
 <link rel="stylesheet" href="css/copy-notes.css?v=2">
@@ -198,7 +196,7 @@ toolbox: true
         <li>Need a safety inspection, warning light check, or non-recall repair in Colorado Springs? TrueFix Auto has your back.</li>
       </ol>
       <div class="btns">
-        <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
+        <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button>
         <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call {{ site.data.business.phone_display }}</a>
       </div>
     </div>
@@ -211,7 +209,7 @@ toolbox: true
 <script src="js/toolbox-share.js?v=8" defer></script>
 <script src="js/toolbox-vehicle.js?v=3" defer></script>
 <script src="js/nhtsa-request.js?v=1" defer></script>
-<script src="js/recall-checker.js?v=7" defer></script>
+<script src="js/recall-checker.js?v=8" defer></script>
 <script src="js/copy-notes.js?v=4" defer></script>
 <script src="js/site.js?v=41" defer></script>
 </body>

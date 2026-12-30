@@ -2,45 +2,54 @@
 
 These numbers are **lab** measurements from this Cloud Agent VM. They are not field Core Web Vitals and not CrUX data. Google Analytics `G-QNPCPGHSTY` and Microsoft Clarity `znkiz37swa` were blocked.
 
-## Lighthouse mobile, simulated throttling
+## What delayed LCP
 
-Local static server of the Jekyll build. Chrome headless. `--form-factor=mobile`.
+On marketing pages the LCP element was the short hero using `img/hero/shop-bays.webp` (1092×681, 113 KB) as a CSS background, while the page also preloaded five fonts and render-blocking CSS. On the homepage the LCP element was the hero image itself.
 
-| Page | Lab LCP | Lab CLS | Lab TBT | Dec 29 lab LCP |
+Safe fixes applied:
+
+- Added `img/hero/shop-bays-780.webp` (780×486, 34 KB) and used it for mobile hero backgrounds and the homepage `srcset`.
+- Stopped preloading Barlow Condensed 600 and Barlow 600. Those fonts still load from CSS when used.
+- Deferred homepage `toolbox.css` and `dvi-scan.css`, which style below-the-fold widgets. `noscript` still loads them.
+
+Logo, homepage hero source file, Warning Lights 3D assets, and Jump-Starting visuals were not reduced.
+
+## Same-machine Lighthouse mobile, before and after
+
+Local static server, Chrome headless, simulated mobile throttle. Same VM, same day.
+
+| Page | Before LCP | After LCP | After CLS | Dec 29 lab LCP |
 | --- | ---: | ---: | ---: | ---: |
-| `/brake-repair-colorado-springs.html` | 3.60 s | 0.009 | 0 ms | 3.51 s |
-| `/` | 4.13 s | 0.014 | 0 ms | 3.20 s |
-| `/services.html` | 3.38 s | 0.032 | 4 ms | 3.08 s |
-| `/contact.html` | 3.23 s | 0.000 | 2 ms | 2.96 s |
-| `/mobile-service-colorado-springs.html` | 3.23 s | 0.009 | 0 ms | 2.96 s |
-| `/toolbox.html` | 3.23 s | 0.008 | 0 ms | — |
-| `/warning-lights.html` | 2.10 s | 0.009 | 3220 ms | — |
-| `/whats-due.html` | 2.10 s | 0.000 | 3 ms | — |
-| `/recall-checker.html` | 2.10 s | 0.000 | 7 ms | — |
-| `/pricing.html` | 3.53 s | 0.000 | 6 ms | — |
-| `/maintenance-colorado-springs.html` | 3.84 s | 0.009 | 0 ms | — |
-| `/oil-change-colorado-springs.html` | 4.06 s | 0.000 | 16 ms | — |
-| `/vehicles/toyota-colorado-springs.html` | 3.53 s | 0.000 | 3 ms | — |
-| `/auto-repair-monument-co.html` | 3.45 s | 0.008 | 8 ms | — |
+| `/` | 4.13 s | 2.55 s | 0.015 | 3.20 s |
+| `/brake-repair-colorado-springs.html` | 3.61 s | 2.25 s | 0.027 | 3.51 s |
+| `/services.html` | 3.38 s | 2.04 s | 0.050 | 3.08 s |
+| `/contact.html` | 3.30 s | 1.88 s | 0.000 | 2.96 s |
+| `/mobile-service-colorado-springs.html` | 3.31 s | 2.03 s | 0.027 | 2.96 s |
+| `/pricing.html` | 3.53 s | 2.70 s | 0.000 | — |
+| `/maintenance-colorado-springs.html` | 3.68 s | 2.55 s | 0.027 | — |
+| `/oil-change-colorado-springs.html` | 4.05 s | 2.78 s | 0.000 | — |
+| `/toolbox.html` | 3.23 s | 3.38 s | 0.008 | — |
+| `/vehicles/toyota-colorado-springs.html` | 3.53 s | 2.18 s | 0.000 | — |
+| `/auto-repair-monument-co.html` | 3.46 s | 2.18 s | 0.000 | — |
 
-Targets: LCP <= 2.5 s, INP <= 200 ms, CLS <= 0.1. Lighthouse did not report INP on these runs. TBT is the lab stand-in.
+Targets: LCP <= 2.5 s, INP <= 200 ms, CLS <= 0.1. CLS stayed under 0.1. Homepage, pricing, maintenance, oil change, and Toolbox still miss 2.5 s in this lab pass. Toolbox was not given the marketing-page hero change.
 
-CLS stayed under 0.1 on every measured page. Tool pages What's Due, Recall Checker, and Warning Lights met the 2.5 s LCP target in this lab pass. Marketing pages stayed above 2.5 s, in the same range as the 29 Dec lab baseline. Homepage LCP was 4.13 s here versus 3.20 s on 29 Dec. A same-machine rerun with the new VIN URL scrub removed still measured 4.13 s, so that script is not the difference. The homepage LCP element is the shop-bays hero image, already preloaded with `fetchpriority="high"` and not lazy-loaded.
+Warning Lights earlier lab TBT was about 3.2 s because the 3D cluster starts on that page. The cluster was left unchanged.
 
-Warning Lights lab TBT was about 3.2 s because the 3D dashboard cluster starts on that page. The cluster quality, resolution, and behavior were left unchanged.
+## Mobile memory and tool responsiveness
 
-## Unthrottled Playwright lab
+Unthrottled lab, analytics blocked:
 
-`scripts/perf-lab.mjs` loaded the same pages with reduced motion, then clicked Schedule Service. These runs are local and unthrottled, so LCP is much lower than Lighthouse simulated mobile.
+- Chromium homepage JS heap about 1.9 MB. Decoded homepage images about 16 MB.
+- Brake diagram served at 1024×736 on this desktop pass, about 3 MB decoded. The 2x files were resized from 2048 px wide to 1440 px wide.
+- Oil calculator update: 37 ms on iPhone WebKit, 19 ms on Pixel Chromium.
+- What's Due example result: 251 ms on iPhone WebKit, 89 ms on Pixel Chromium.
+- Warning Lights canvas still present.
 
-- iPhone 13 profile in Playwright WebKit, portrait, reduced motion: CLS 0 on every measured page. Homepage LCP was not reported by this WebKit build. Schedule Service click time was 400 ms on the homepage, 453 ms on Toolbox, and 660 ms on Warning Lights. Other measured pages were 33-52 ms.
-- Pixel 7 profile in Chromium, portrait and landscape: CLS 0. Schedule Service click time stayed under 30 ms. No call-bar / booking-button overlap was detected.
-- Keyboard Escape closed the booking UI after the click check.
-
-Slow cellular is represented by the Lighthouse simulated mobile throttle above, not by a real carrier.
+WebKit does not expose `performance.memory` in this build.
 
 ## What was not verified
 
-- Field INP, field LCP, and real iPhone Safari or Android Chrome on a phone.
-- Cloudflare cache behavior on the live hostname.
+- Field INP, field LCP, and real phones.
+- Cloudflare cache on the live hostname.
 - A production Lighthouse run against `truefixauto.co`.

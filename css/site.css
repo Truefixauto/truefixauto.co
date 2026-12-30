@@ -402,14 +402,22 @@ p, li, label, summary { color: inherit; background: transparent; }
 }
 .hero.hero-tools {
   background-color: #0a100c;
-  background-image: url("../img/hero/shop-bays.webp");
+  background-image: url("../img/hero/shop-bays-780.webp");
   background-size: cover;
   background-position: 46% 28%;
   background-repeat: no-repeat;
 }
+@media (min-width: 769px) {
+  .hero.hero-tools {
+    background-image: url("../img/hero/shop-bays.webp");
+  }
+}
 @media (max-width: 768px) {
   .hero.hero-tools {
     background-position: 42% 38%;
+  }
+  .hero.hero-tools[style*="shop-bays.webp"] {
+    background-image: url("../img/hero/shop-bays-780.webp") !important;
   }
 }
 .hero.hero-tools::before {
@@ -432,6 +440,7 @@ p, li, label, summary { color: inherit; background: transparent; }
 }
 @media (max-width: 768px) {
   .hero.hero-service-photo[style*="shop-bays.webp"] {
+    background-image: url("../img/hero/shop-bays-780.webp") !important;
     background-position: 42% 38%;
   }
 }

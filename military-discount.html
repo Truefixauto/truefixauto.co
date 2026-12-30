@@ -33,12 +33,10 @@ layout: null
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/img/military-branches-salute-780.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="/img/military-branches-salute.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
-<link rel="stylesheet" href="css/site.css?v=101">
+<link rel="stylesheet" href="css/site.css?v=102">
 <link rel="stylesheet" href="css/site-shared.css?v=14">
 <style>
 .mission-intro > .wrap > h2,
@@ -221,7 +219,7 @@ layout: null
     <p class="crumbs"><a href="/">Home</a> / <span>Military Discount</span></p>
     <h1>Military &amp; Veteran Auto Repair in Colorado Springs</h1>
     <a class="g-badge" href="https://maps.google.com/?cid=18315432901524962302"><span class="stars" aria-hidden="true">★★★★★</span> {{ site.data.business.rating }} on Google, {{ site.data.business.review_count }} reviews</a>
-    <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
+    <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
   </div>
 </header>
 <p class="dod-photo-caption">U.S. Army photo. Appearance of DoD visual information does not imply or constitute DoD endorsement.</p>
@@ -372,7 +370,7 @@ layout: null
         </ul>
       </article>
     </div>
-    <div class="btns" style="margin-top:22px"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:+17198773191'}">Schedule Service</button></div>
+    <div class="btns" style="margin-top:22px"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button></div>
   </div>
 </section>
 <section class="band white">
@@ -409,7 +407,7 @@ layout: null
     <h2>How to Redeem Your Military Discount</h2>
     <p>Active duty, National Guard, Reserve, veterans, retirees, and military spouses qualify with a military ID or veteran driver's license. Other family members are not eligible. Mention the discount when you schedule, and bring that ID when you arrive.</p>
     <ol class="redeem-steps">
-      <li><strong>Schedule an Appointment:</strong> Call TrueFix Auto at <a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a> or use our <button type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">online scheduling</button> to book your service.</li>
+      <li><strong>Schedule an Appointment:</strong> Call TrueFix Auto at <a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a> or use our <button type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">online scheduling</button> to book your service.</li>
       <li><strong>Mention the Military Discount:</strong> When you schedule your appointment, let us know you are eligible for the Military Discount. You can also show us this page on your phone.</li>
       <li><strong>Show Your ID:</strong> Present a military ID or veteran driver's license when you arrive.</li>
     </ol>

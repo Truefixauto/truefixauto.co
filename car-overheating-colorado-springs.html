@@ -33,11 +33,10 @@ layout: null
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="css/site.css?v=101">
+<link rel="preload" as="image" href="/img/hero/shop-bays-780.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css?v=102">
 <link rel="stylesheet" href="css/site-shared.css?v=14">
 <link rel="stylesheet" href="css/blog.css?v=6">
 <link rel="stylesheet" href="css/toolbox-embed.css?v=4">
@@ -61,7 +60,7 @@ layout: null
     <p>By Cowboy</p>
     <p class="author-bio">Cowboy is the owner of TrueFix Auto. He is a U.S. Army veteran with more than ten years of automotive experience. TrueFix Auto is veteran-owned and family-run.</p>
     <p>Published December 25, 2026</p>
-    <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
+    <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
   </div>
 </header>
 <section class="band cream">
@@ -88,7 +87,7 @@ layout: null
     <span class="eyebrow">Questions</span>
     <h2>Car overheating FAQ</h2>
     <div class="faq" id="faq"><details><summary>What should I do first if the temperature gauge spikes?</summary><p>Pull over when it is safe, turn the engine off, and let it cool. Do not open the radiator cap or the coolant reservoir while the engine is hot. Hot coolant can spray and burn you.</p></details><details><summary>Can I drive a short distance if the car is overheating?</summary><p>No. Extra miles with a hot engine can warp a head or damage a gasket. If the gauge is in the red, steam is coming from the hood, or the temperature light is on, stop and have the car towed.</p></details><details><summary>Why do cars overheat more easily in Colorado Springs?</summary><p>The Springs sit at high altitude, so the air is thinner. Summer heat, stop-and-go traffic, and long grades on I-25, Highway 24, or the road up Pikes Peak add load. A cooling system that is already low on coolant shows that first.</p></details><details><summary>What cooling parts does TrueFix Auto check?</summary><p>We check coolant level and condition, pressure-test for leaks, and inspect the radiator, hoses, water pump, thermostat, and cooling fans. The findings go in a digital vehicle inspection. Cooling work is by quote.</p></details><details><summary>How do I book?</summary><p>Tap Schedule Service, or call (719) 877-3191. We are open Monday to Saturday, 9 AM to 5 PM. Sunday closed.</p></details></div>
-    <div class="btns end"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
+    <div class="btns end"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
   </div>
 </section>
 {% include symptom-toolbox-strip.html kind="cooling" %}

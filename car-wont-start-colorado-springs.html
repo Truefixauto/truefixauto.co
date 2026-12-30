@@ -33,11 +33,10 @@ layout: null
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="css/site.css?v=101">
+<link rel="preload" as="image" href="/img/hero/shop-bays-780.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css?v=102">
 <link rel="stylesheet" href="css/site-shared.css?v=14">
 <link rel="stylesheet" href="css/blog.css?v=6">
 <link rel="stylesheet" href="css/toolbox-embed.css?v=4">
@@ -61,7 +60,7 @@ layout: null
     <p>By Cowboy</p>
     <p class="author-bio">Cowboy is the owner of TrueFix Auto. He is a U.S. Army veteran with more than ten years of automotive experience. TrueFix Auto is veteran-owned and family-run.</p>
     <p>Published December 25, 2026</p>
-    <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
+    <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
   </div>
 </header>
 <section class="band cream">
@@ -89,7 +88,7 @@ layout: null
     <span class="eyebrow">Questions</span>
     <h2>Car won't start FAQ</h2>
     <div class="faq" id="faq"><details><summary>What is the difference between no-crank, clicks, and cranks but will not start?</summary><p>No-crank means the engine does not turn. Clicks often mean the starter is trying and the battery or a cable cannot deliver the current. A crank that will not fire means the engine is turning, so fuel, spark, or a sensor is the next place to look.</p></details><details><summary>Why will my car not start on a cold Colorado Springs morning?</summary><p>Cold slows the chemical reaction in the battery and thickens the oil. A battery that was only slightly weak in warm weather can fail on the first start after a night below freezing.</p></details><details><summary>How much is a no-start diagnostic at TrueFix Auto?</summary><p>A vehicle diagnostic is $159.99. $87.99 applies only on a customer's first visit ever to TrueFix Auto. The diagnostic fee is waived only when you approve the full recommended repair.</p></details><details><summary>Should I keep trying to start the car?</summary><p>One or two tries is enough to hear what the car is doing. Repeated cranking can overheat the starter and drain a weak battery further. If you smell fuel, see smoke, or the starter stays engaged, stop and call.</p></details><details><summary>How do I book?</summary><p>Tap Schedule Service, or call (719) 877-3191. We are open Monday to Saturday, 9 AM to 5 PM. Sunday closed.</p></details></div>
-    <div class="btns end"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
+    <div class="btns end"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
   </div>
 </section>
 {% include symptom-toolbox-strip.html kind="start" %}
