@@ -1059,9 +1059,25 @@
       drawLeads();
     });
   }
+  function whenSearchHintClear(fn) {
+    var hint = window.TFASearchHint;
+    if (!hint || !hint.holding) {
+      fn();
+      return;
+    }
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      window.removeEventListener('tfa-search-hint-done', finish);
+      fn();
+    }
+    window.addEventListener('tfa-search-hint-done', finish);
+    setTimeout(finish, 16000);
+  }
   function boot() {
     place();
-    scheduleLaunchTip();
+    whenSearchHintClear(scheduleLaunchTip);
     window.addEventListener('resize', schedule);
     window.addEventListener('scroll', schedulePanel, { passive: true });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
