@@ -1,9 +1,9 @@
 /* Layout 5. Cream, white, and black bands. Green is the accent, not the page.
    The only unscoped rules are html and body, so the browser margin does not frame the page. */
 :root {
-  --green: #609848;
-  --green-btn: #3F7A32;
-  --green-hover: #2F5D26;
+  --green: #438B35;
+  --green-btn: #256A22;
+  --green-hover: #1A4B18;
   --cream: #F3EBDD;
   --cream-2: #E8DCC8;
   --black: #111111;
@@ -172,7 +172,7 @@ p, li, label, summary { color: inherit; background: transparent; }
   background: var(--white);
   color: var(--black);
   padding: 8px 12px;
-  outline: 3px solid #3F7A32;
+  outline: 3px solid #256A22;
   outline-offset: 3px;
 }
 .eyebrow {
@@ -257,17 +257,17 @@ p, li, label, summary { color: inherit; background: transparent; }
 }
 .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
 .nav-links a.nav-toolbox {
-  color: #609848;
+  color: #438B35;
   text-decoration: underline;
-  text-decoration-color: rgba(96, 152, 72, 0.85);
+  text-decoration-color: rgba(67, 139, 53, 0.85);
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
   white-space: nowrap;
 }
 .nav-links a.nav-toolbox:hover,
 .nav-links a.nav-toolbox[aria-current="page"] {
-  color: #7dba5c;
-  text-decoration-color: #7dba5c;
+  color: #58B83E;
+  text-decoration-color: #58B83E;
 }
 .nav-drop { position: relative; }
 .nav-drop-btn {
@@ -332,7 +332,7 @@ p, li, label, summary { color: inherit; background: transparent; }
   padding: 2px 0 10px;
   border-top: none;
   border-bottom: 1px solid #2a2a2a;
-  color: #7dba5c;
+  color: #58B83E;
   text-transform: uppercase !important;
   letter-spacing: 0.08em !important;
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif !important;
@@ -374,7 +374,7 @@ p, li, label, summary { color: inherit; background: transparent; }
 }
 .hub-card h3 { font-size: 22px; margin: 0; }
 .band.black .hub-card h3 { color: var(--text); }
-.hub-card span { color: #386f2d; font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif; font-weight: 700; }
+.hub-card span { color: #205E1E; font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif; font-weight: 700; }
 .nav-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
 .nav-actions .nav-call {
   color: #fff;
@@ -540,7 +540,7 @@ a.why-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(17,1
 .why-card.feature h3 { font-size: clamp(28px, 3vw, 36px); color: #fff; }
 .why-card p { margin: 0; color: var(--muted); }
 .why-card.feature p { color: var(--cream); }
-.why-card .more { margin-top: auto; padding-top: 16px; color: #386f2d; font-weight: 700; }
+.why-card .more { margin-top: auto; padding-top: 16px; color: #205E1E; font-weight: 700; }
 .why-card.feature .more { color: var(--green); }
 .icon-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; text-align: center; }
 .icon-row svg { width: 36px; height: 36px; margin: 0 auto 14px; stroke: var(--green-btn); fill: none; stroke-width: 1.7; }
@@ -627,7 +627,7 @@ a.why-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(17,1
 }
 .price-card p { margin: 0; font-size: 15px; color: var(--muted); }
 .price-card p:last-child { margin-top: auto; }
-.price-card a { color: #3D7830; font-weight: 700; }
+.price-card a { color: #246721; font-weight: 700; }
 .band.white .price-card {
   background: var(--cream);
   border: 1px solid var(--cream-2);
@@ -1016,7 +1016,7 @@ p.about-closer,
 .partner-link {
   margin-top: auto;
   padding-top: 8px;
-  color: #386f2d;
+  color: #205E1E;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -1110,8 +1110,8 @@ p.about-closer,
 .contact-grid a { text-decoration: none; }
 .crumbs { font-size: 15px; margin: 0 0 8px; }
 .crumbs a { color: var(--green-btn); text-decoration: none; }
-.dvi-hero .crumbs a { color: #2F6626; }
-.hero .crumbs a { color: #d0f2c6; }
+.dvi-hero .crumbs a { color: #195418; }
+.hero .crumbs a { color: #AEF1A7; }
 .hero .crumbs a:hover { color: #fff; }
 .list { margin: 0; padding: 0; list-style: none; }
 .list li { padding: 0.35rem 0 0.35rem 1rem; position: relative; }
@@ -1743,10 +1743,10 @@ p.about-closer,
   .make-intro .make-photo { order: -1; }
 }
 
-.band.cream .eyebrow { color: #386f2d; }
+.band.cream .eyebrow { color: #205E1E; }
 .card > .eyebrow,
 .tfa-card > .eyebrow,
-.oil-more a { color: #386f2d; }
+.oil-more a { color: #205E1E; }
 .card > h2 {
   font-size: 1.17em;
   margin: 1em 0;
@@ -1851,7 +1851,7 @@ aside[aria-label="Call"] { display: contents; }
   background: none;
   border: 0;
   padding: 0;
-  color: #2F6626;
+  color: #195418;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -2210,7 +2210,7 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 /* Veteran owned sticker badge (all pages) */
 .vet-badge { position: absolute; z-index: 3; width: 60px; height: 60px; pointer-events: none; right: 12px; top: calc(100% + 10px); filter: drop-shadow(0 3px 8px rgba(0,0,0,.45)); }
 .vet-badge-link { display: block; width: 100%; height: 100%; pointer-events: auto; cursor: pointer; text-decoration: none; color: inherit; border-radius: 4px; }
-.vet-badge-link:focus-visible { outline: 2px solid #609848; outline-offset: 2px; }
+.vet-badge-link:focus-visible { outline: 2px solid #438B35; outline-offset: 2px; }
 .vet-badge .vet-pic, .vet-badge img { width: 100%; height: 100%; display: block; }
 .vet-badge .vet-pic-t, .vet-badge .vet-pic-d { display: none; }
 @media (min-width: 901px) { .vet-badge { width: 73px; height: 73px; right: 40px; top: calc(var(--nav-h) + 22px); } .vet-badge .vet-pic-m { display: none; } .vet-badge .vet-pic-t { display: block; } }
@@ -2248,7 +2248,7 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 .band.cream .chip strong,
 .band.cream .chip,
 .band.cream .quarts,
-.band.cream .quarts-line { color: #386f2d; }
+.band.cream .quarts-line { color: #205E1E; }
 .band.black .tfa-price,
 .why-card.feature .tfa-price { color: var(--green-btn); }
 
@@ -2428,12 +2428,12 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
   margin: 8px 0 0;
 }
 .sign.is-open,
-.sign.is-tap:focus-visible { box-shadow: 0 0 0 2px rgba(63,122,50,.35); }
+.sign.is-tap:focus-visible { box-shadow: 0 0 0 2px rgba(37,106,34,.35); }
 @media (hover: hover) and (pointer: fine) {
   .sign.is-tap::after { content: "Hover for details ▾"; }
   .sign.is-tap:hover,
   .sign.is-tap:focus-visible {
-    box-shadow: 0 0 0 2px rgba(63,122,50,.45);
+    box-shadow: 0 0 0 2px rgba(37,106,34,.45);
     transform: translateY(-1px);
   }
   .sign.is-tap:hover .sign-why,
@@ -2494,7 +2494,7 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 }
 .card.is-expand.is-open,
 .card.is-expand:focus-visible {
-  box-shadow: 0 0 0 2px rgba(63,122,50,.35);
+  box-shadow: 0 0 0 2px rgba(37,106,34,.35);
 }
 .card.is-expand:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 .card.is-expand::after {
@@ -2515,7 +2515,7 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
   .card.is-expand::after { content: "Hover for details ▾"; }
   .card.is-expand:hover,
   .card.is-expand:focus-within {
-    box-shadow: 0 0 0 2px rgba(63,122,50,.45);
+    box-shadow: 0 0 0 2px rgba(37,106,34,.45);
     transform: translateY(-1px);
   }
   .card.is-expand:hover .tfa-expand-body,
@@ -2542,7 +2542,7 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 }
 .partner.is-expand.is-open,
 .partner.is-expand:focus-visible {
-  box-shadow: 0 0 0 2px rgba(63,122,50,.35);
+  box-shadow: 0 0 0 2px rgba(37,106,34,.35);
 }
 .partner.is-expand:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 .partner.is-expand::after {
@@ -2577,7 +2577,7 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
   .partner.is-expand::after { content: "Hover for details ▾"; }
   .partner.is-expand:hover,
   .partner.is-expand:focus-within {
-    box-shadow: 0 0 0 2px rgba(63,122,50,.45);
+    box-shadow: 0 0 0 2px rgba(37,106,34,.45);
     transform: translateY(-1px);
   }
   .partner.is-expand:hover .tfa-expand-body,

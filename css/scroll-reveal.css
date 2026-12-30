@@ -11,7 +11,7 @@
   z-index: 10000;
   transform: scaleX(0);
   transform-origin: 0 50%;
-  background: #609848;
+  background: #438B35;
 }
 
 html.has-scroll-reveal .hero,
@@ -57,8 +57,8 @@ html.has-scroll-reveal .faq details.tfa-reveal.is-glow,
 html.has-scroll-reveal .glovebox-card.tfa-reveal.is-glow,
 html.has-scroll-reveal .finance-panel.tfa-reveal.is-glow {
   box-shadow:
-    0 0 0 1px rgba(96, 152, 72, 0.72),
-    0 0 12px rgba(96, 152, 72, 0.18);
+    0 0 0 1px rgba(67, 139, 53, 0.72),
+    0 0 12px rgba(67, 139, 53, 0.18);
 }
 
 html.has-scroll-reveal .path-step.tfa-reveal,
