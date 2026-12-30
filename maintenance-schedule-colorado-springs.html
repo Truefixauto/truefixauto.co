@@ -40,7 +40,7 @@ layout: null
 <link rel="stylesheet" href="css/site-shared.css?v=14">
 <link rel="stylesheet" href="css/oil-change-calculator.css?v=6">
 <link rel="stylesheet" href="css/toolbox-embed.css?v=4">
-<link rel="stylesheet" href="css/maintenance-cards.css?v=3">
+<link rel="stylesheet" href="css/maintenance-cards.css?v=4">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["AutoRepair","LocalBusiness"],"@id":"https://truefixauto.co/#business","name":"TrueFix Auto","alternateName":["True Fix Auto","TrueFix Auto Colorado Springs"],"telephone":"{{ site.data.business.phone_e164 }}","image":"https://truefixauto.co/img/logo.png","logo":"https://truefixauto.co/img/logo.png","url":"https://truefixauto.co/","sameAs":["https://www.instagram.com/truefixauto_","https://www.tiktok.com/@truefixauto_","https://www.youtube.com/@TrueFix_Auto","https://www.facebook.com/Truefixauto/","https://www.yelp.com/biz/true-fix-auto-colorado-springs","https://www.linkedin.com/company/truefix-auto","https://maps.google.com/?cid=18315432901524962302"],"hasMap":"https://maps.google.com/?cid=18315432901524962302","priceRange":"$$","paymentAccepted":"Cash, Credit Card, Financing","address":{"@type":"PostalAddress","streetAddress":"{{ site.data.business.street }}","addressLocality":"Colorado Springs","addressRegion":"CO","postalCode":"80909","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":38.832315,"longitude":-104.756284},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification",{{ site.data.business.hours_spec }}}],"specialOpeningHoursSpecification":{{ site.data.business.special_hours_spec }},"areaServed":[{"@type":"City","name":"Colorado Springs"},{"@type":"City","name":"Fountain"},{"@type":"City","name":"Security-Widefield"},{"@type":"City","name":"Manitou Springs"},{"@type":"City","name":"Cimarron Hills"},{"@type":"City","name":"Falcon"},{"@type":"City","name":"Monument"},{"@type":"City","name":"Black Forest"},{"@type":"City","name":"Peyton"},{"@type":"City","name":"Woodmoor"},{"@type":"City","name":"Gleneagle"},{"@type":"City","name":"Air Force Academy"},{"@type":"City","name":"Stratmoor"},{"@type":"City","name":"Fort Carson"},{"@type":"City","name":"Peterson SFB"},{"@type":"City","name":"Cheyenne Mountain SFS"},{"@type":"City","name":"Schriever SFB"},{"@type":"City","name":"Ramah"},{"@type":"City","name":"Calhan"},{"@type":"City","name":"Palmer Lake"},{"@type":"City","name":"Crystola"},{"@type":"City","name":"Cascade-Chipita Park"},{"@type":"City","name":"Green Mountain Falls"},{"@type":"City","name":"Woodland Park"},{"@type":"City","name":"Divide"},{"@type":"City","name":"Florissant"},{"@type":"City","name":"Pueblo"},{"@type":"City","name":"Penrose"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"{{ site.data.business.rating }}","reviewCount":"{{ site.data.business.review_count }}","ratingCount":"{{ site.data.business.review_count }}"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Maintenance Schedule","serviceType":"Maintenance Schedule","areaServed":{"@type":"City","name":"Colorado Springs"},"provider":{"@id":"https://truefixauto.co/#business"},"url":"https://truefixauto.co/maintenance-schedule-colorado-springs.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://truefixauto.co/services.html"},{"@type":"ListItem","position":3,"name":"Maintenance Schedule","item":"https://truefixauto.co/maintenance-schedule-colorado-springs.html"}]}</script>
@@ -48,6 +48,36 @@ layout: null
 
 <style id="info-sharp">
 .sched-figs { max-width: 1080px; margin: 0 auto; }
+.sched-figs .tfa-maint-cards a {
+  color: var(--green-hover);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.sched-figs .tfa-maint-card.is-dark a,
+.sched-figs .tfa-maint-hero a { color: #baeeaa; }
+.sched-figs .tfa-maint-card.is-dark .tfa-maint-note a { color: #1A4B18; }
+.sched-figs .tfa-maint-sub h4 a.heading-link {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.sched-figs .tfa-maint-subs {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+.sched-figs .tfa-maint-subs .tfa-maint-sub { margin-top: 0; }
+.sched-figs .tfa-maint-card > p:last-of-type { margin-bottom: 0; }
+@media (min-width: 720px) {
+  .sched-figs .tfa-maint-subs.cols-2,
+  .sched-figs .tfa-maint-subs.cols-3 { grid-template-columns: 1fr 1fr; }
+  .sched-figs .tfa-maint-subs.cols-2 .tfa-maint-sub:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (min-width: 960px) {
+  .sched-figs .tfa-maint-subs.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+}
 </style>
 </head>
 <body>
@@ -70,74 +100,17 @@ layout: null
     {% include warning-light-pill.html light="maint" copy="The oil life monitor is a reminder, not a sudden failure. Seeing this light on your dash?" %}
   </div>
 </section>
-<section class="band white">
-  <div class="wrap narrow">
-    <h2>Every oil change</h2>
-    <p>Come in when the oil life monitor says it is due, or a year has passed. Full Synthetic Oil Change: {{ site.data.business.oil_price }}. Includes up to 5 quarts. Additional quarts are $10.99 each. Specialty filters may cost extra. European Full Synthetic Oil Change: $84.99. For European vehicles. Includes up to 5 quarts. Additional quarts are $10.99 each. Specialty filters may cost extra.</p>
-    <p>The oil change includes a complimentary inspection, a complimentary windshield washer fluid top off, a free tire rotation, and an 18-point maintenance check. Just ask for your free tire rotation! If the check finds something to show, you get photos and notes on the <a href="digital-vehicle-inspection-colorado-springs.html">digital inspection</a>. A <a href="brake-repair-colorado-springs.html">brake repair</a> is separate from the brake fluid check. See the <a href="oil-change-colorado-springs.html">oil change</a> page and the <a href="brake-fluid-colorado-springs.html">brake fluid</a> page.</p>
-    <ul class="list"><li>Air filter</li><li>Automatic transmission fluid</li><li>Battery test</li><li>Brake fluid</li><li>Cabin air filter (if requested)</li><li>Differential fluids (if requested)</li><li>Headlights</li><li>Lubricate chassis (where applicable)</li><li>Power steering fluid</li><li>Radiator fluid</li><li>Reset oil change light</li><li>Taillights</li><li>Tire pressure</li><li>Transfer case fluid (if requested)</li><li>Under chassis visual inspection</li><li>Under hood visual inspection</li><li>Windshield washer fluid</li><li>Wiper blades</li></ul>
-    <p>Need your tire pressure checked between visits? Stop in and ask, and we will check it.</p>
+<section class="band white" id="maintenance-schedule-graphic">
+  <div class="wrap sched-figs">
+    {% include maintenance-schedule-combined.html %}
+  </div>
+</section>
+<section class="band cream">
+  <div class="wrap">
     {% include oil-change-calculator.html %}
   </div>
 </section>
-<section class="band cream">
-  <div class="wrap narrow">
-    <h2>Around 30,000 miles</h2>
-    <p>Around this mileage, many drivers are due for an <a href="air-filter-colorado-springs.html">engine air filter</a>, a <a href="cabin-air-filter-colorado-springs.html">cabin air filter</a>, and a <a href="brake-fluid-colorado-springs.html">brake fluid</a> check. Dust around Colorado Springs can fill a filter sooner. Your owner's manual is the list we follow.</p>
-    <h3>Engine air filter</h3>
-    <ul class="list"><li>Due when the element is packed with dust or your manual lists it.</li><li>We take it out and show it to you before a new one is sold.</li><li>A filter that still flows goes back in.</li></ul>
-    <h3>Cabin air filter</h3>
-    <ul class="list"><li>Due when airflow is weak or the filter is full of leaves and dust.</li><li>Dry, dusty air loads it and cuts airflow at the vents.</li><li>We open the housing so you can see it.</li></ul>
-    <h3>Brake fluid check</h3>
-    <ul class="list"><li>We check the level and color of the fluid.</li><li>Dark fluid, a soft pedal, or a leak means it needs a look.</li><li>Moisture can show up as a soft pedal on a long grade.</li><li>A leak is repaired before a flush.</li></ul>
-  </div>
-</section>
-<section class="band white">
-  <div class="wrap narrow">
-    <h2>Around 45,000 miles</h2>
-    <p>Around 45,000 miles is a good time to ask for a brake inspection. Just ask, and we will take a look.</p>
-    <ul class="list"><li>Free brake inspection. We check your brake pads, rotors, calipers, and brake fluid and tell you exactly what we find. No obligation.</li><li>Grades around town wear the front pads first.</li><li>You can ask for a brake inspection at any visit.</li></ul>
-  </div>
-</section>
-<section class="band cream">
-  <div class="wrap narrow">
-    <h2>Around 60,000 miles</h2>
-    <p>Around 60,000 miles, the manual often calls for <a href="coolant-colorado-springs.html">coolant</a>, <a href="transmission-fluid-colorado-springs.html">transmission fluid</a>, and spark plugs on many vehicles. Spark plugs are on the <a href="tune-ups-colorado-springs.html">tune-up</a> page. Some vehicles use a different interval. We follow the manual for your car.</p>
-    <h3>Coolant</h3>
-    <ul class="list"><li>Due when the coolant is rusty, the level keeps dropping, or the engine runs hot.</li><li>Altitude and long grades make a low cooling system show up as a hot gauge.</li><li>We pressure test for leaks before a flush.</li></ul>
-    <h3>Transmission fluid</h3>
-    <ul class="list"><li>Due when shifts are late, the fluid smells burnt, or your manual calls for it.</li><li>We check the level, color, smell, and leaks first.</li><li>Grades and towing heat the fluid, but the interval still comes from your manual.</li></ul>
-    <h3>Spark plugs</h3>
-    <ul class="list"><li>A misfire, rough idle, or hard start is a sign.</li><li>We follow the plug interval in your owner's manual.</li><li>Coils or wires are replaced only when they fail the test.</li></ul>
-    <h3><a href="battery-replacement-colorado-springs.html">Battery Replacement</a></h3>
-    <ul class="list"><li>Around 60,000 miles is a good time to ask us to check your battery.</li><li>We check it as part of Battery Replacement. If it is weak, we replace it.</li><li>You can ask for a battery check at any visit.</li></ul>
-  </div>
-</section>
-<section class="band white">
-  <div class="wrap narrow">
-    <h2>Around 90,000 miles</h2>
-    <p>Around 90,000 miles, a <a href="timing-belt-replacement-colorado-springs.html">timing belt</a> is due if the engine is equipped with one. A chain-driven engine does not use that belt. This is also a sensible time for a full <a href="digital-vehicle-inspection-colorado-springs.html">inspection</a>. The <a href="maintenance-colorado-springs.html">maintenance</a> page is where we match the visit to the manual.</p>
-    <h3>Timing belt</h3>
-    <ul class="list"><li>We confirm the engine uses a belt, not a chain, before that job is quoted.</li><li>We inspect the belt, tensioner, and idlers.</li><li>We replace the belt with the tensioner and idlers.</li></ul>
-    <h3>Full inspection</h3>
-    <ul class="list"><li>We inspect filters, belts, and fluids.</li><li>We check brakes, tires, and lights.</li><li>We match the visit to the list in your owner's manual.</li></ul>
-    <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
-  </div>
-</section>
-<section class="band cream">
-  <div class="wrap narrow">
-    <h2>Owner's manual interval</h2>
-    <p>Some items follow the interval in your owner's manual, not one mileage for every car.</p>
-    <h3><a href="serpentine-belt-colorado-springs.html">Serpentine belt</a> inspection</h3>
-    <ul class="list"><li>The replacement interval comes from your owner's manual.</li><li>Just ask at any visit, and we will check it.</li><li>We look for cracks, wear, fraying, and tension, and check the tensioner and pulleys.</li></ul>
-  </div>
-</section>
-<section class="band white" id="maintenance-schedule-graphic">
-  <div class="wrap sched-figs">
-    {% include maintenance-schedule-cards.html %}
-  </div>
-</section>
-<section class="band cream" id="why-truefix">
+<section class="band white" id="why-truefix">
   <div class="wrap">
     <h2>Why Choose TrueFix Auto</h2>
     <div class="why-points">
