@@ -38,6 +38,7 @@ layout: null
 <link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=108">
 <link rel="stylesheet" href="css/site-shared.css?v=15">
+<link rel="stylesheet" href="css/site-search.css?v=4">
 <link rel="stylesheet" href="css/toolbox-embed.css?v=4">
 <style id="info-sharp">
 .make-intro .make-photo.info-injectors img { max-width: 100%; height: auto; object-fit: contain; }
@@ -78,6 +79,7 @@ layout: null
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
     </div>
+    <button class="tfa-search-btn" type="button" aria-label="Search TrueFix Auto" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
     {% include sat-cel.html %}<div class="nav-actions">
       <a class="nav-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a>
       <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button>
@@ -201,6 +203,6 @@ layout: null
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
 <script src="js/code-lookup-data.js?v=2" defer></script>
 <script src="js/obd2-lookup-card.js?v=5" defer></script>
-<script src="js/site.js?v=42" defer></script>
+<script src="js/site.js?v=43" defer></script>
 </body>
 </html>

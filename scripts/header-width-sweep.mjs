@@ -61,6 +61,15 @@ const engines = [["chromium", playwright.chromium]];
 if (playwright.webkit) engines.push(["webkit", playwright.webkit]);
 
 const pages = ["/", "/oil-change-colorado-springs.html", "/espanol.html"];
+const searchPages = [
+  "/alignment-colorado-springs.html",
+  "/catalytic-converter-colorado-springs.html",
+  "/differential-repair-colorado-springs.html",
+  "/ecu-transmission-programming-colorado-springs.html",
+  "/exhaust-repair-colorado-springs.html",
+  "/injector-services-colorado-springs.html",
+  "/rideshare-inspection-colorado-springs.html"
+];
 const modes = [
   { name: "default", apply: null },
   {
@@ -79,6 +88,13 @@ const modes = [
         const size = parseFloat(getComputedStyle(el).fontSize) || 12;
         el.style.fontSize = (size * 1.2) + "px";
       });
+      if (window.TFAFitNav) window.TFAFitNav();
+    }
+  },
+  {
+    name: "zoom",
+    apply: () => {
+      document.documentElement.style.zoom = "1.2";
       if (window.TFAFitNav) window.TFAFitNav();
     }
   }
@@ -176,6 +192,62 @@ try {
         }
         assert(
           `${engineName} ${pagePath} ${mode.name} keeps header text readable from 320 to 1024`,
+          bad.length === 0,
+          bad.join(" | ")
+        );
+        if (mode.apply) {
+          await page.goto(origin + pagePath + "?no_analytics=1", { waitUntil: "domcontentloaded" });
+          await page.evaluate(() => { if (window.TFAFitNav) window.TFAFitNav(); });
+        }
+      }
+    }
+    const searchWidths = [];
+    for (let w = 320; w <= 480; w += 8) searchWidths.push(w);
+    if (searchWidths[searchWidths.length - 1] !== 480) searchWidths.push(480);
+    for (const pagePath of searchPages) {
+      await page.goto(origin + pagePath + "?no_analytics=1", { waitUntil: "domcontentloaded" });
+      for (const mode of modes) {
+        if (mode.apply) await page.evaluate(mode.apply);
+        const bad = [];
+        for (const width of searchWidths) {
+          await page.setViewportSize({ width, height: 844 });
+          await page.evaluate(() => { if (window.TFAFitNav) window.TFAFitNav(); });
+          const info = await page.evaluate(() => {
+            const logo = document.querySelector(".nav-logo");
+            const search = document.querySelector(".tfa-search-btn");
+            const call = document.querySelector(".nav-actions .nav-call");
+            const book = document.querySelector(".nav-actions .btn");
+            const actions = document.querySelector(".nav-actions");
+            const nav = document.querySelector(".nav");
+            if (!logo || !search || !call || !book || !actions || !nav) return { missing: true };
+            const visible = (el) => {
+              const r = el.getBoundingClientRect();
+              const style = getComputedStyle(el);
+              return r.width > 8 && r.height > 8 && style.visibility !== "hidden" && style.display !== "none";
+            };
+            const zoom = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+            const sr = search.getBoundingClientRect();
+            const br = book.getBoundingClientRect();
+            const cr = call.getBoundingClientRect();
+            const nr = nav.getBoundingClientRect();
+            const viewRight = window.innerWidth * zoom;
+            const clipped = search.scrollWidth > search.clientWidth + 1 || book.scrollWidth > book.clientWidth + 1 || call.scrollWidth > call.clientWidth + 1 || sr.right > viewRight + 1 || sr.left < -1 || br.right > viewRight + 1 || cr.right > viewRight + 1;
+            const wrap = (nr.height / zoom) > 160;
+            return {
+              missing: false,
+              clipped,
+              wrap,
+              overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+              items: visible(logo) && visible(search) && visible(book) && visible(call)
+            };
+          });
+          if (info.missing || info.clipped || info.wrap || info.overflow || !info.items) {
+            bad.push(width + ":" + JSON.stringify(info));
+            if (bad.length > 4) break;
+          }
+        }
+        assert(
+          `${engineName} ${pagePath} ${mode.name} keeps search header readable from 320 to 480`,
           bad.length === 0,
           bad.join(" | ")
         );

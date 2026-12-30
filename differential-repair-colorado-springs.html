@@ -38,6 +38,7 @@ layout: null
 <link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=108">
 <link rel="stylesheet" href="css/site-shared.css?v=15">
+<link rel="stylesheet" href="css/site-search.css?v=4">
 <style>
 .diff-choice { margin: 0 0 28px; }
 .diff-choice > p { max-width: 68ch; font-size: 18px; }
@@ -86,6 +87,7 @@ layout: null
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
     </div>
+    <button class="tfa-search-btn" type="button" aria-label="Search TrueFix Auto" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
     {% include sat-cel.html %}<div class="nav-actions">
       <a class="nav-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a>
       <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button>
@@ -119,7 +121,7 @@ layout: null
     </figure>
 </div>
   </section>
-<section class="band white" id="what-a-differential-does">
+<section class="band white" id="what-a-differential-does" data-progress-label="Differential">
   <div class="wrap narrow">
     <h2>What a differential does</h2>
     <p class="lede">A differential lets the wheels on an axle turn at different speeds in a turn.</p>
@@ -142,7 +144,7 @@ layout: null
     </div>
   </div>
 </section>
-<section class="band white" id="repair-or-rebuild">
+<section class="band white" id="repair-or-rebuild" data-progress-label="Repair">
   <div class="wrap">
     <h2>Repair or rebuild?</h2>
     <div class="diff-choice">
@@ -187,7 +189,7 @@ layout: null
     </div>
   </div>
 </section>
-<section class="band white" id="differentials-we-work-on">
+<section class="band white" id="differentials-we-work-on" data-progress-label="Differentials">
   <div class="wrap">
     <h2>Differentials we work on</h2>
     <p class="lede">Front and rear differentials, on 4x4 and AWD vehicles.</p>
@@ -247,7 +249,7 @@ layout: null
     </div>
   </div>
 </section>
-<section class="band cream">
+<section class="band cream" data-progress-label="Bring it in">
   <div class="wrap narrow">
     <h2>Hear a howl or see a leak? Bring it in.</h2>
     <p>We quote differential repair in Colorado Springs. Schedule a time, or call the shop.</p>
@@ -286,6 +288,6 @@ layout: null
 
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
-<script src="js/site.js?v=42" defer></script>
+<script src="js/site.js?v=43" defer></script>
 </body>
 </html>

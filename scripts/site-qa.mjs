@@ -416,6 +416,30 @@ function runStatic() {
     if (pages.length > 1) report.fail("title-unique", pages.join(", "), `duplicate title "${title}"`);
   }
 
+  const sitemapPath = path.join(siteDir, "sitemap.xml");
+  report.check("search");
+  if (!fs.existsSync(sitemapPath)) {
+    report.fail("search", "sitemap.xml", "missing sitemap.xml");
+  } else {
+    const sitemap = fs.readFileSync(sitemapPath, "utf8");
+    const locs = [...sitemap.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/gi)].map((m) => m[1].trim());
+    for (const loc of locs) {
+      let pathname = "/";
+      try { pathname = new URL(loc).pathname || "/"; } catch { pathname = loc.replace(/^https?:\/\/[^/]+/, "") || "/"; }
+      const rel = pathname === "/" ? "index.html" : pathname.replace(/^\//, "").replace(/\/$/, "/index.html");
+      const file = path.join(siteDir, rel);
+      report.check("search");
+      if (!fs.existsSync(file)) {
+        report.fail("search", rel, `sitemap page is missing: ${loc}`);
+        continue;
+      }
+      const html = fs.readFileSync(file, "utf8");
+      if (isRedirect(html)) continue;
+      if (!html.includes("tfa-search-btn")) report.fail("search", rel, "sitemap page is missing the site search button");
+      if (!html.includes("search-boot.js")) report.fail("search", rel, "sitemap page is missing search-boot.js");
+    }
+  }
+
   for (const txt of ["llms.txt", "llms-full.txt"]) {
     const full = path.join(siteDir, txt);
     report.check("llms");

@@ -133,6 +133,11 @@ assert("privacy blocks VIN", engine.inspectPrivacy("1HGCM82633A004352").blocked 
 assert("privacy blocks phone", engine.inspectPrivacy("call me at 719-555-0199").blocked === true);
 assert("privacy blocks email", engine.inspectPrivacy("owner@example.com").blocked === true);
 assert("privacy allows symptom search", engine.inspectPrivacy("car shakes when braking").blocked === false);
+assert("privacy blocks percent-encoded VIN", engine.inspectPrivacy("1HGCM82633A004352".split("").map((ch) => "%" + ch.charCodeAt(0).toString(16).toUpperCase()).join("")).blocked === true);
+assert("privacy blocks percent-encoded phone", engine.inspectPrivacy("719%2D555%2D0199").blocked === true);
+assert("privacy blocks percent-encoded email", engine.inspectPrivacy("owner%40example.com").blocked === true);
+assert("privacy decode ignores malformed percents", engine.inspectPrivacy("10% off oil change").blocked === false);
+assert("encoded VIN search stays blocked", engine.search("owner%40example.com", index).privacy.blocked === true);
 assert("analytics sanitizer drops VIN", engine.sanitizeForAnalytics("1HGCM82633A004352") === "");
 assert("analytics sanitizer drops phone", engine.sanitizeForAnalytics("719-555-0199") === "");
 assert("analytics sanitizer drops email", engine.sanitizeForAnalytics("owner@example.com") === "");
@@ -208,14 +213,118 @@ assert("services ranks the services hub first", topUrl(engine.search("services",
 assert("Colorado Springs leads with the home page", topUrl(engine.search("Colorado Springs", index)) === "/");
 assert("mechanic near me leads with the home page", topUrl(engine.search("mechanic near me", index)) === "/");
 
-if (siteDir) {
+const exactServices = [
+  ["brake pads", "/brake-pads-colorado-springs.html"],
+  ["brake rotors", "/brake-rotors-colorado-springs.html"],
+  ["brake calipers", "/brake-calipers-colorado-springs.html"],
+  ["drum brakes", "/drum-brakes-colorado-springs.html"]
+];
+for (const [query, url] of exactServices) {
+  const result = engine.search(query, index);
+  const urls = resultUrls(result);
+  assert("exact service ranks first: " + query, topUrl(result) === url, topUrl(result) + " | " + urls);
+  assert("exact service keeps Brake Repair below: " + query, urls.indexOf("/brake-repair-colorado-springs.html") !== -1, urls);
+}
+
+const keep = [
+  ["squeaky brakes", "/brake-repair-colorado-springs.html"],
+  ["allignment", "/alignment-colorado-springs.html"],
+  ["chevy", "/vehicles/chevrolet-colorado-springs.html"],
+  ["P0420", "/code-lookup.html"],
+  ["tire pressure light", "/warning-lights.html"],
+  ["oil change", "/oil-change-colorado-springs.html"],
+  ["fleet", "/fleet-auto-repair-colorado-springs.html"]
+];
+for (const [query, url] of keep) {
+  const result = engine.search(query, index);
+  const hit = topUrl(result) + " " + resultUrls(result);
+  assert("keeps query: " + query, hit.indexOf(url) !== -1 && (query === "fleet" || topUrl(result).indexOf(url) === 0), hit);
+}
+assert("battery replacement title is the service name", /Battery Replacement/.test(((index.pages || []).find((page) => page.url === "/battery-replacement-colorado-springs.html") || {}).title || ""));
+assert("battery testing is not a separate indexed service", !((index.pages || []).some((page) => /battery test/i.test(page.title || "") && /battery-replacement/.test(page.url || ""))));
+
+async function runBrowserChecks() {
+  if (!siteDir) return;
   const home = fs.readFileSync(path.join(siteDir, "index.html"), "utf8");
   const inner = fs.readFileSync(path.join(siteDir, "oil-change-colorado-springs.html"), "utf8");
   assert("homepage has search button", home.includes("tfa-search-btn"));
   assert("inner page has search button", inner.includes("tfa-search-btn"));
   assert("search boot is present", home.includes("search-boot.js"));
   assert("search index is not loaded on page HTML", !home.includes("search.json") && !home.includes("site-search.js"));
+  for (const rel of [
+    "alignment-colorado-springs.html",
+    "catalytic-converter-colorado-springs.html",
+    "differential-repair-colorado-springs.html",
+    "ecu-transmission-programming-colorado-springs.html",
+    "exhaust-repair-colorado-springs.html",
+    "injector-services-colorado-springs.html",
+    "rideshare-inspection-colorado-springs.html"
+  ]) {
+    const html = fs.readFileSync(path.join(siteDir, rel), "utf8");
+    assert(rel + " has search button", html.includes("tfa-search-btn"));
+  }
+
+  let playwright;
+  try {
+    playwright = await import("playwright");
+  } catch {
+    assert("playwright available for search dialog checks", false, "Playwright is not installed");
+    return;
+  }
+  const http = await import("node:http");
+  const server = await new Promise((resolve) => {
+    const srv = http.createServer((req, res) => {
+      const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
+      let file = path.join(siteDir, urlPath === "/" ? "index.html" : urlPath);
+      if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
+      if (!fs.existsSync(file) || !fs.statSync(file).isFile()) {
+        res.writeHead(404);
+        res.end("missing");
+        return;
+      }
+      const ext = path.extname(file).toLowerCase();
+      const type = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2" }[ext] || "application/octet-stream";
+      res.writeHead(200, { "content-type": type });
+      fs.createReadStream(file).pipe(res);
+    });
+    srv.listen(0, "127.0.0.1", () => resolve(srv));
+  });
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  const browser = await playwright.chromium.launch({ headless: true });
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await context.route("**/*", (route) => {
+    const url = route.request().url();
+    if (/googletagmanager\.com|google-analytics\.com|clarity\.ms|analytics\.google\.com|G-QNPCPGHSTY|znkiz37swa/i.test(url)) return route.abort();
+    return route.continue();
+  });
+  const page = await context.newPage();
+  try {
+    await page.goto(origin + "/alignment-colorado-springs.html?no_analytics=1", { waitUntil: "domcontentloaded" });
+    await page.click(".tfa-search-btn");
+    await page.waitForSelector("#tfa-search-input", { timeout: 5000 });
+    await page.fill("#tfa-search-input", "oil change");
+    await page.waitForTimeout(150);
+    await page.fill("#tfa-search-input", "");
+    await page.type("#tfa-search-input", "brake pads", { delay: 0 });
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(400);
+    assert("Enter after fast typing opens the current query", page.url().includes("brake-pads-colorado-springs.html"), page.url());
+
+    await page.goto(origin + "/alignment-colorado-springs.html?no_analytics=1", { waitUntil: "domcontentloaded" });
+    await page.click(".tfa-search-btn");
+    await page.waitForSelector("#tfa-search-overlay[data-ready='1'] #tfa-search-input", { timeout: 5000 });
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(100);
+    const focused = await page.evaluate(() => document.activeElement && document.activeElement.classList.contains("tfa-search-btn"));
+    assert("Escape returns focus to the search button", focused);
+  } catch (err) {
+    assert("search dialog browser checks", false, err.message);
+  } finally {
+    await browser.close();
+    server.close();
+  }
 }
 
+await runBrowserChecks();
 console.log("\n" + passed + " passed, " + failed + " failed");
 if (failed) process.exit(1);
