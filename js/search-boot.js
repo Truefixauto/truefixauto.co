@@ -42,7 +42,7 @@
     var link = document.createElement("link");
     link.id = "tfa-search-css";
     link.rel = "stylesheet";
-    link.href = "/css/site-search.css?v=3";
+    link.href = "/css/site-search.css?v=4";
     document.head.appendChild(link);
   }
 
@@ -69,8 +69,8 @@
   function preload() {
     if (loading) return loading;
     loadCss();
-    loading = loadScript("/js/search-engine.js?v=2").then(function () {
-      return loadScript("/js/site-search.js?v=2");
+    loading = loadScript("/js/search-engine.js?v=3").then(function () {
+      return loadScript("/js/site-search.js?v=3");
     }).then(function () {
       if (pendingOpen && window.TFASearch && window.TFASearch.open) {
         pendingOpen = false;
