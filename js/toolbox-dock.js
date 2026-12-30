@@ -15,7 +15,7 @@
       bodyId: "tfa-lights",
       css: ["css/warning-lights.css?v=1", "css/copy-notes.css?v=2"],
       js: ["js/copy-notes.js?v=4"],
-      modules: ["js/warning-lights.js?v=8"]
+      modules: ["js/warning-lights.js?v=9"]
     },
     vin: {
       id: "vin",
@@ -84,8 +84,8 @@
   var active = "";
   var opening = false;
   var moduleNonce = 0;
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var saveData = navigator.connection && navigator.connection.saveData;
+  var reduce = (window.TFA_LITE && TFA_LITE.quiet && TFA_LITE.quiet()) || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var saveData = (navigator.connection && navigator.connection.saveData) || (window.TFA_LITE && TFA_LITE.isLite && TFA_LITE.isLite());
 
   function fileOf(href) {
     try {

@@ -1,5 +1,3 @@
-import * as ThreeNS from "./vendor/three.module.min.js";
-
 const TONES = {
   red: "#ff3b30",
   amber: "#ffb020",
@@ -238,7 +236,7 @@ function bindDom() {
   mobileSlot = document.getElementById("wl-mobile-slot");
 }
 
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduceMotion = (window.TFA_LITE && TFA_LITE.quiet && TFA_LITE.quiet()) || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const iconCache = {};
 let THREE = null;
 let sceneApi = null;
@@ -914,10 +912,24 @@ window.__tfaLightsDispose = function () {
   sceneApi = null;
 };
 
-if (!canvas || !window.WebGLRenderingContext) {
-  if (fallback) fallback.hidden = false;
-} else {
-  THREE = ThreeNS;
+function liteCluster() {
+  return !!(window.TFA_LITE && TFA_LITE.isLite && TFA_LITE.isLite());
+}
+
+function showLiteCluster() {
+  if (fallback) {
+    fallback.hidden = false;
+    const library = document.querySelector(".wl-library");
+    if (library && library.parentNode) library.parentNode.insertBefore(fallback, library);
+  }
+  if (stage) stage.classList.add("is-ready", "is-lite");
+  const card = document.querySelector(".wl-stage-card");
+  const toolbar = document.querySelector(".wl-toolbar");
+  if (card) card.hidden = true;
+  if (toolbar) toolbar.hidden = true;
+}
+
+function bootFullCluster() {
   const bootScene = () => {
     Promise.resolve(startScene()).catch(() => {
       if (fallback) fallback.hidden = false;
@@ -929,6 +941,28 @@ if (!canvas || !window.WebGLRenderingContext) {
     window.setTimeout(bootScene, 0);
   }
 }
+
+if (liteCluster() || !canvas || !window.WebGLRenderingContext) {
+  showLiteCluster();
+} else {
+  import("./vendor/three.module.min.js").then((mod) => {
+    if (liveDisposed || liteCluster()) {
+      showLiteCluster();
+      return;
+    }
+    THREE = mod;
+    bootFullCluster();
+    if (window.TFA_LITE && typeof TFA_LITE.watchFrames === "function") TFA_LITE.watchFrames();
+  }).catch(() => {
+    showLiteCluster();
+  });
+}
+
+window.addEventListener("tfa-lite-change", () => {
+  if (!liteCluster()) return;
+  if (typeof window.__tfaLightsDispose === "function") window.__tfaLightsDispose();
+  showLiteCluster();
+});
 }
 
 if (document.readyState === "loading") {
