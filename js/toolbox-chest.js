@@ -8,7 +8,7 @@
   var readout = document.getElementById("tb-readout");
   var idle = readout ? readout.textContent : "Tap a tool on the chest";
   var hoverOk = window.matchMedia && window.matchMedia("(hover: hover)").matches;
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduce = (window.TFA_LITE && TFA_LITE.quiet && TFA_LITE.quiet()) || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   var raf = 0;
   var pendingX = 50;
   var pendingY = 40;
