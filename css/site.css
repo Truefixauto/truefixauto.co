@@ -2,7 +2,7 @@
    The only unscoped rules are html and body, so the browser margin does not frame the page. */
 :root {
   --green: #438B35;
-  --green-on-dark: #438C35;
+  --green-on-dark: #439735;
   --green-btn: #256A22;
   --green-hover: #1A4B18;
   --cream: #F3EBDD;

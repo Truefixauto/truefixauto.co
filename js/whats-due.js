@@ -1633,8 +1633,13 @@
     }
     var checked = Logic.validateHistory(draft, currentMiles);
     if (!checked.ok) {
+      var historyBox = document.getElementById("wd-history");
+      if (historyBox) historyBox.open = true;
       showHistoryErrors(checked.errors);
       setStatus("", "");
+      if (historyErrors && historyErrors.scrollIntoView) {
+        historyErrors.scrollIntoView({ block: "nearest" });
+      }
       return false;
     }
     state.history = checked.history;
