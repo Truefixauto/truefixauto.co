@@ -528,6 +528,8 @@
 #tfa-recall .rc-next-card p,
 #tfa-recall .rc-next-card li { margin: 0; color: var(--rc-muted); }
 #tfa-recall .rc-next-card ol { margin: 0 0 16px; padding-left: 18px; }
+#tfa-recall .rc-next-card #rc-make-next { margin: 0 0 16px; }
+#tfa-recall .rc-next-card #rc-make-next a { color: var(--rc-green-dark); font-weight: 700; }
 #tfa-recall .rc-next-card li { margin: 0 0 8px; }
 #tfa-recall .rc-next-card .btns { margin: 0; }
 #tfa-recall .rc-next .btn-book {

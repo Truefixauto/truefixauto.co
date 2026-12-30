@@ -26,6 +26,43 @@
     N: 5, P: 7, R: 9, S: 2, T: 3, U: 4, V: 5, W: 6, X: 7, Y: 8, Z: 9
   };
   var WEIGHTS = [8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2];
+  var MAKE_PAGES = {
+    ACURA: "acura", AUDI: "audi", BMW: "bmw", BUICK: "buick", CADILLAC: "cadillac",
+    CHEVROLET: "chevrolet", CHEVY: "chevrolet", CHRYSLER: "chrysler", DODGE: "dodge",
+    FIAT: "fiat", FORD: "ford", GM: "gm", GMC: "gmc", HONDA: "honda", HUMMER: "hummer",
+    HYUNDAI: "hyundai", INFINITI: "infiniti", JEEP: "jeep", KIA: "kia",
+    "LAND ROVER": "land-rover", LEXUS: "lexus", LINCOLN: "lincoln", MAZDA: "mazda",
+    "MERCEDES-BENZ": "mercedes-benz", "MERCEDES BENZ": "mercedes-benz", MERCEDES: "mercedes-benz",
+    MERCURY: "mercury", MINI: "mini", MITSUBISHI: "mitsubishi", NISSAN: "nissan",
+    PLYMOUTH: "plymouth", PONTIAC: "pontiac", RAM: "ram", SAAB: "saab", SATURN: "saturn",
+    SCION: "scion", SUBARU: "subaru", SUZUKI: "suzuki", TOYOTA: "toyota",
+    VOLKSWAGEN: "volkswagen", VW: "volkswagen", VOLVO: "volvo"
+  };
+
+  function makePageHref(make) {
+    var key = String(make || "").trim().toUpperCase().replace(/\s+/g, " ");
+    var slug = MAKE_PAGES[key];
+    return slug ? "vehicles/" + slug + "-colorado-springs.html" : "";
+  }
+
+  function showMakeNext(make) {
+    var box = document.getElementById("rc-make-next");
+    if (!box) return;
+    var href = makePageHref(make);
+    if (!href) {
+      box.hidden = true;
+      box.textContent = "";
+      return;
+    }
+    box.hidden = false;
+    box.innerHTML = "";
+    var link = document.createElement("a");
+    link.href = href;
+    link.textContent = String(make).trim() + " repair page";
+    box.appendChild(document.createTextNode("See the "));
+    box.appendChild(link);
+    box.appendChild(document.createTextNode("."));
+  }
 
   var vinInput = document.getElementById("rc-vin");
   var vinForm = document.getElementById("rc-vin-form");
@@ -489,6 +526,7 @@
     list.innerHTML = "";
     for (var i = 0; i < recalls.length; i++) list.appendChild(renderCard(recalls[i]));
     results.hidden = false;
+    showMakeNext(make);
     results.scrollIntoView({ block: "start" });
   }
 
