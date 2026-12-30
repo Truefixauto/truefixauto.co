@@ -56,12 +56,26 @@
     return { ok: true, blank: false, value: text };
   }
 
+  function daysInMonth(year, month) {
+    return new Date(year, month, 0).getDate();
+  }
+
   function monthsSince(dateStr, now) {
     if (!dateStr) return null;
-    var then = new Date(dateStr + "T00:00:00");
-    if (isNaN(then.getTime())) return null;
+    var parts = String(dateStr).split("-");
+    if (parts.length !== 3) return null;
+    var y1 = Number(parts[0]);
+    var m1 = Number(parts[1]);
+    var d1 = Number(parts[2]);
+    if (!y1 || !m1 || !d1) return null;
     var current = now instanceof Date ? now : new Date();
-    return (current.getFullYear() - then.getFullYear()) * 12 + (current.getMonth() - then.getMonth());
+    var y2 = current.getFullYear();
+    var m2 = current.getMonth() + 1;
+    var d2 = current.getDate();
+    var months = (y2 - y1) * 12 + (m2 - m1);
+    var anniversaryDay = Math.min(d1, daysInMonth(y2, m2));
+    if (d2 < anniversaryDay) months -= 1;
+    return months;
   }
 
   function emptyHistory() {
@@ -176,6 +190,7 @@
     item.timeDue = false;
     item.dueReason = "";
 
+    if (!historyUnknown && lastMi != null && lastMi > miles) lastMi = null;
     if (!historyUnknown && lastMi != null && item.interval) {
       item.next = lastMi + item.interval;
       item.status = statusFor(miles, item.next, item.interval);

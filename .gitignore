@@ -1,4 +1,5 @@
 _site/
+_site-promo-expired/
 .jekyll-cache/
 .jekyll-metadata
 node_modules/

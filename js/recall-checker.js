@@ -207,8 +207,15 @@
   }
 
   function fetchJson(url, controller) {
+    if (window.TFANhtsaRequest && typeof window.TFANhtsaRequest.fetchJson === "function") {
+      return window.TFANhtsaRequest.fetchJson(url, { controller: controller });
+    }
     var ctrl = controller || (typeof AbortController === "function" ? new AbortController() : null);
-    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    var timedOut = false;
+    var timer = setTimeout(function () {
+      timedOut = true;
+      if (ctrl) ctrl.abort();
+    }, 15000);
     return fetch(url, { signal: ctrl ? ctrl.signal : undefined, headers: { Accept: "application/json" } })
       .then(function (res) {
         if (!res.ok) throw new Error("bad status");
@@ -219,7 +226,30 @@
           return data;
         });
       })
+      .catch(function (err) {
+        if (err && err.name === "AbortError") {
+          var next = new Error(timedOut ? "timeout" : "aborted");
+          next.name = timedOut ? "TimeoutError" : "AbortError";
+          throw next;
+        }
+        throw err;
+      })
       .finally(function () { clearTimeout(timer); });
+  }
+
+  function isIntentionalAbort(err) {
+    if (window.TFANhtsaRequest && window.TFANhtsaRequest.isIntentionalAbort) {
+      return window.TFANhtsaRequest.isIntentionalAbort(err);
+    }
+    return !!(err && err.name === "AbortError");
+  }
+
+  function invalidateLookup() {
+    abortRecalls();
+    busy = false;
+    results.hidden = true;
+    if (retryBtn) retryBtn.hidden = true;
+    if (statusEl && /Checking|Decoding|Loading/i.test(statusEl.textContent || "")) setStatus("", "");
   }
 
   function uniqueSorted(items, key) {
@@ -518,7 +548,7 @@
       })
       .catch(function (err) {
         if (seq !== recallSeq) return;
-        if (err && err.name === "AbortError") return;
+        if (isIntentionalAbort(err)) return;
         results.hidden = true;
         if (err && err.message === "decode") setStatus("That VIN did not decode. Check the 17 characters and try again. This is not a recall result.", "error");
         else failNhtsa();
@@ -547,7 +577,7 @@
     loadRecalls(year, make, model, "", null)
       .catch(function (err) {
         if (seq !== recallSeq) return;
-        if (err && err.name === "AbortError") return;
+        if (isIntentionalAbort(err)) return;
         failNhtsa();
       })
       .finally(function () { if (seq === recallSeq) busy = false; });
@@ -575,8 +605,17 @@
     if (open) yearSel.focus();
   });
 
-  yearSel.addEventListener("change", loadMakes);
-  makeSel.addEventListener("change", loadModels);
+  yearSel.addEventListener("change", function () {
+    invalidateLookup();
+    loadMakes();
+  });
+  makeSel.addEventListener("change", function () {
+    invalidateLookup();
+    loadModels();
+  });
+  modelSel.addEventListener("change", invalidateLookup);
+  makeFallback.addEventListener("input", invalidateLookup);
+  modelFallback.addEventListener("input", invalidateLookup);
   vinForm.addEventListener("submit", runVin);
   ymmForm.addEventListener("submit", runYmm);
 

@@ -316,7 +316,7 @@
   var SHOP = '3cb3215a-6490-4fc7-a79a-b58e09e67d48';
   function book() {
     if (typeof onShowBooking === 'function') onShowBooking(SHOP);
-    else location.href = 'tel:+17198773191';
+    else if (window.TFABooking && typeof window.TFABooking.showFallback === 'function') window.TFABooking.showFallback();
   }
 
   var cel = document.querySelector('.tfa-cel');
@@ -1191,6 +1191,16 @@
   }
   stub.__tfaStub=true;
   window.onShowBooking=stub;
+  window.TFABooking={showFallback:showFallback,hideFallback:hideFallback};
+  document.addEventListener('click',function(e){
+    var t=e.target&&e.target.closest&&e.target.closest('[onclick*="onShowBooking"], .btn-book, .tfa-cel-book, .tfa-insider-book, .tfa-drive-book');
+    if(!t)return;
+    if(typeof window.onShowBooking==='function')return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    showFallback();
+  },true);
   document.addEventListener('keydown',function(e){
     if(e.key!=='Escape')return;
     var fail=document.getElementById('tfa-book-fail');

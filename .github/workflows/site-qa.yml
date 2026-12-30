@@ -39,5 +39,9 @@ jobs:
           npm install --no-save playwright
           npx playwright install --with-deps chromium
 
-      - name: Run static and browser QA
-        run: node scripts/site-qa.mjs --site _site --browser
+      - name: Run unit, promo-expiry, and static/browser QA
+        run: |
+          node scripts/whats-due-logic.test.mjs
+          node scripts/nhtsa-request.test.mjs
+          node scripts/promo-expiry-build.test.mjs
+          node scripts/site-qa.mjs --site _site --browser

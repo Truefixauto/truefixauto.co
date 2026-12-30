@@ -43,14 +43,14 @@
       path: "whats-due.html",
       bodyId: "tfa-due",
       css: ["css/whats-due.css?v=21"],
-      js: ["js/toolbox-vehicle.js?v=2", "js/whats-due-logic.js?v=1", "js/whats-due.js?v=14"]
+      js: ["js/toolbox-vehicle.js?v=2", "js/nhtsa-request.js?v=1", "js/whats-due-logic.js?v=2", "js/whats-due.js?v=15"]
     },
     recall: {
       id: "recall",
       path: "recall-checker.html",
       bodyId: "tfa-recall",
       css: ["css/recall-checker.css?v=6", "css/copy-notes.css?v=2"],
-      js: ["js/recall-checker.js?v=5", "js/copy-notes.js?v=4"]
+      js: ["js/nhtsa-request.js?v=1", "js/recall-checker.js?v=6", "js/copy-notes.js?v=4"]
     },
     safe: {
       id: "safe",

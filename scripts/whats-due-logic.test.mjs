@@ -132,6 +132,34 @@ test("tire rotation is routine maintenance", () => {
   assert.equal(logic.actionLabel(item), "Routine maintenance");
 });
 
+test("elapsed months use complete calendar dates", () => {
+  assert.equal(logic.monthsSince("2025-12-27", new Date("2026-12-26T12:00:00")), 11);
+  assert.equal(logic.monthsSince("2025-12-27", new Date("2026-12-27T12:00:00")), 12);
+  assert.equal(logic.monthsSince("2025-12-26", new Date("2026-12-26T12:00:00")), 12);
+});
+
+test("leap-year and end-of-month anniversaries use complete dates", () => {
+  assert.equal(logic.monthsSince("2024-02-29", new Date("2025-02-28T12:00:00")), 12);
+  assert.equal(logic.monthsSince("2024-02-29", new Date("2025-02-27T12:00:00")), 11);
+  assert.equal(logic.monthsSince("2025-01-31", new Date("2025-02-28T12:00:00")), 1);
+  assert.equal(logic.monthsSince("2025-01-31", new Date("2025-02-27T12:00:00")), 0);
+  assert.equal(logic.monthsSince("2024-01-31", new Date("2024-02-29T12:00:00")), 1);
+});
+
+test("rejected last-service mileage is not applied to the next interval", () => {
+  const checked = logic.validateHistory({ oilMi: "70000" }, 60000, NOW);
+  assert.equal(checked.ok, false);
+  const oil = logic.applyHistory(
+    { id: "oil", kind: "mile", interval: 6000, next: 60000, status: "now", timeMonths: 12 },
+    60000,
+    { oilMi: "70000" },
+    false,
+    NOW
+  );
+  assert.notEqual(oil.next, 76000);
+  assert.equal(oil.historyNote, undefined);
+});
+
 test("clearing history returns empty unknown fields", () => {
   const empty = logic.emptyHistory();
   assert.equal(logic.historyHasAny(empty), false);

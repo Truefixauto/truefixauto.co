@@ -1,0 +1,162 @@
+#!/usr/bin/env node
+import fs from "node:fs";
+import path from "node:path";
+import http from "node:http";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const args = process.argv.slice(2);
+const siteDir = path.resolve(ROOT, args.includes("--site") ? args[args.indexOf("--site") + 1] : "_site");
+
+let passed = 0;
+let failed = 0;
+function assert(name, cond, detail) {
+  if (cond) {
+    passed += 1;
+    console.log("ok  " + name);
+  } else {
+    failed += 1;
+    console.log("FAIL  " + name + (detail ? " — " + detail : ""));
+  }
+}
+
+function contentType(file) {
+  const ext = path.extname(file).toLowerCase();
+  return {
+    ".html": "text/html; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".js": "text/javascript; charset=utf-8",
+    ".webp": "image/webp",
+    ".svg": "image/svg+xml",
+    ".woff2": "font/woff2"
+  }[ext] || "application/octet-stream";
+}
+
+function startServer() {
+  return new Promise((resolve) => {
+    const server = http.createServer((req, res) => {
+      const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
+      let file = path.join(siteDir, urlPath === "/" ? "index.html" : urlPath);
+      if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
+      if (!fs.existsSync(file) || !fs.statSync(file).isFile()) {
+        res.writeHead(404);
+        res.end("not found");
+        return;
+      }
+      res.writeHead(200, { "content-type": contentType(file) });
+      fs.createReadStream(file).pipe(res);
+    });
+    server.listen(0, "127.0.0.1", () => resolve(server));
+  });
+}
+
+const playwright = await import("playwright");
+const server = await startServer();
+const { port } = server.address();
+const origin = `http://127.0.0.1:${port}`;
+const browser = await playwright.chromium.launch({ headless: true });
+const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+await context.route("**/*", (route) => {
+  const url = route.request().url();
+  if (/googletagmanager\.com|google-analytics\.com|clarity\.ms|analytics\.google\.com|G-QNPCPGHSTY|znkiz37swa/i.test(url)) {
+    return route.abort();
+  }
+  return route.continue();
+});
+
+try {
+  const due = await context.newPage();
+  await due.goto(origin + "/whats-due.html?no_analytics=1", { waitUntil: "domcontentloaded" });
+  await due.click("#wd-example");
+  await due.waitForSelector("#wd-results:not([hidden])", { timeout: 10000 });
+  await due.locator("#wd-history").evaluate((el) => { el.open = true; });
+  await due.click("#wd-hist-known");
+  await due.fill("#wd-last-oil-mi", "70000");
+  await due.click("#wd-panel-ymm .wd-go");
+  const err = ((await due.locator("#wd-status").textContent()) || "") + " " + ((await due.locator("#wd-history-errors").textContent()) || "");
+  assert("invalid last oil mileage shows a validation error", /cannot be higher/i.test(err), err);
+
+  await due.click("#wd-drive-severe");
+  await due.waitForTimeout(200);
+  const oilAfterSevere = await due.evaluate(() => {
+    const row = [...document.querySelectorAll("#wd-rows .wd-row")].find((el) => /Engine oil/.test(el.textContent || ""));
+    return row ? row.textContent : "";
+  });
+  assert("severe-service recalc does not use rejected 70,000 history", !/76,000|76000|Last recorded at 70,000/.test(oilAfterSevere), oilAfterSevere.slice(0, 220));
+
+  await due.fill("#wd-last-oil-mi", "54000");
+  await due.waitForTimeout(100);
+  const cleared = ((await due.locator("#wd-history-errors").textContent()) || "").trim();
+  assert("validation error clears once the mileage is corrected", cleared === "", cleared);
+
+  await due.fill("#wd-last-oil-mi", "54000");
+  await due.click("#wd-panel-ymm .wd-go");
+  await due.click("#wd-tab-vin");
+  const vinHistory = await due.inputValue("#wd-last-oil-mi");
+  assert("switching to VIN lookup clears unrelated history", vinHistory === "", vinHistory);
+  await due.close();
+
+  const timeoutDue = await context.newPage();
+  await timeoutDue.route("https://api.nhtsa.gov/recalls/recallsByVehicle**", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 16000));
+    return route.abort();
+  });
+  await timeoutDue.goto(origin + "/whats-due.html?no_analytics=1", { waitUntil: "domcontentloaded" });
+  await timeoutDue.click("#wd-example");
+  await timeoutDue.waitForSelector("#wd-recall-retry:not([hidden])", { timeout: 20000 });
+  const dueTimeoutText = (await timeoutDue.locator("#wd-recall-pill").textContent()) || "";
+  assert("What's Due timeout shows unavailable with retry", /temporarily unavailable/i.test(dueTimeoutText), dueTimeoutText);
+  await timeoutDue.close();
+
+  const recall = await context.newPage();
+  await recall.route("https://api.nhtsa.gov/products/vehicle/makes**", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ results: [{ make: "SUBARU" }] }) })
+  );
+  await recall.route("https://api.nhtsa.gov/products/vehicle/models**", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ results: [{ model: "OUTBACK" }] }) })
+  );
+  await recall.route("https://api.nhtsa.gov/recalls/recallsByVehicle**", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 16000));
+    return route.abort();
+  });
+  await recall.goto(origin + "/recall-checker.html?no_analytics=1", { waitUntil: "domcontentloaded" });
+  await recall.click("#rc-toggle-ymm");
+  await recall.selectOption("#rc-year", "2018");
+  await recall.waitForSelector("#rc-make:not([disabled])", { timeout: 5000 });
+  await recall.selectOption("#rc-make", "SUBARU");
+  await recall.waitForSelector("#rc-model:not([disabled])", { timeout: 5000 });
+  await recall.selectOption("#rc-model", "OUTBACK");
+  await recall.click("#rc-ymm-form .rc-go");
+  await recall.waitForSelector("#rc-retry:not([hidden])", { timeout: 20000 });
+  const recallTimeout = (await recall.locator("#rc-status").textContent()) || "";
+  assert("Recall Checker timeout shows unavailable with retry", /temporarily unavailable/i.test(recallTimeout), recallTimeout);
+  assert("Recall Checker timeout does not stick on Checking", !/Checking NHTSA recalls/i.test(recallTimeout), recallTimeout);
+  await recall.close();
+
+  const book = await context.newPage();
+  await book.goto(origin + "/contact.html?no_analytics=1", { waitUntil: "domcontentloaded" });
+  await book.evaluate(() => {
+    window.onShowBooking = undefined;
+  });
+  const telNav = [];
+  book.on("framenavigated", (frame) => {
+    if (frame === book.mainFrame() && frame.url().startsWith("tel:")) telNav.push(frame.url());
+  });
+  await book.evaluate(() => {
+    const btn = document.querySelector(".tfa-cel-book") || document.querySelector("button.btn-book");
+    if (btn) btn.click();
+  });
+  await book.waitForTimeout(300);
+  const fallbackVisible = await book.locator("#tfa-book-fail:not([hidden])").count();
+  assert("missing booking function shows choice fallback", fallbackVisible > 0);
+  assert("missing booking function does not auto-navigate to tel:", telNav.length === 0, telNav.join(","));
+  const shared = fs.readFileSync(path.join(ROOT, "js/site-shared.js"), "utf8");
+  assert("footer helper no longer auto-dials", !/location\.href\s*=\s*['"]tel:\+17198773191['"]/.test(shared));
+  await book.close();
+} finally {
+  await browser.close();
+  server.close();
+}
+
+console.log(`Follow-up checks: ${passed} passed, ${failed} failed`);
+process.exit(failed ? 1 : 0);

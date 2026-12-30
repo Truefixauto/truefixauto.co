@@ -338,9 +338,16 @@
   }
 
   function fetchJson(url, options) {
+    if (window.TFANhtsaRequest && typeof window.TFANhtsaRequest.fetchJson === "function") {
+      return window.TFANhtsaRequest.fetchJson(url, options);
+    }
     var opts = options || {};
     var ctrl = opts.controller || (typeof AbortController === "function" ? new AbortController() : null);
-    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    var timedOut = false;
+    var timer = setTimeout(function () {
+      timedOut = true;
+      if (ctrl) ctrl.abort();
+    }, 15000);
     return fetch(url, { signal: ctrl ? ctrl.signal : undefined, headers: { Accept: "application/json" } })
       .then(function (res) {
         if (!res.ok) throw new Error("bad status");
@@ -351,7 +358,22 @@
           return data;
         });
       })
+      .catch(function (err) {
+        if (err && err.name === "AbortError") {
+          var next = new Error(timedOut ? "timeout" : "aborted");
+          next.name = timedOut ? "TimeoutError" : "AbortError";
+          throw next;
+        }
+        throw err;
+      })
       .finally(function () { clearTimeout(timer); });
+  }
+
+  function isIntentionalAbort(err) {
+    if (window.TFANhtsaRequest && window.TFANhtsaRequest.isIntentionalAbort) {
+      return window.TFANhtsaRequest.isIntentionalAbort(err);
+    }
+    return !!(err && err.name === "AbortError");
   }
 
   function makes() {
@@ -463,7 +485,13 @@
     state.chips.tow = !!severe;
     state.chips.dust = !!severe;
     syncDriveUi();
-    if (state.vehicle) renderPlan();
+    if (state.vehicle) recalculatePlan();
+  }
+
+  function recalculatePlan() {
+    if (!state.vehicle) return;
+    if (!state.historyUnknown && !applyValidatedHistory(state.miles)) return;
+    renderPlan();
   }
 
   function canHoverFine() {
@@ -1232,6 +1260,7 @@
   }
 
   function loadExample() {
+    resetHistoryFields();
     setMode(false);
     makeSel.value = EXAMPLE.make;
     fillSelect(modelSel, modelsFor(EXAMPLE.make), "Model");
@@ -1326,7 +1355,7 @@
       })
       .catch(function (err) {
         if (seq !== recallSeq) return;
-        if (err && (err.name === "AbortError" || err.message === "AbortError")) return;
+        if (isIntentionalAbort(err)) return;
         recallPill.hidden = false;
         recallPill.textContent = "Recalls temporarily unavailable. This is not a zero-recall result → Confirm VIN on NHTSA";
         recallPill.href = "https://www.nhtsa.gov/recalls";
@@ -1514,8 +1543,20 @@
     el.textContent = msg || "";
   }
 
-  tabYmm.addEventListener("click", function () { setMode(false); });
-  tabVin.addEventListener("click", function () { setMode(true); });
+  tabYmm.addEventListener("click", function () {
+    if (vinMode) {
+      resetHistoryFields();
+      abortRecalls();
+    }
+    setMode(false);
+  });
+  tabVin.addEventListener("click", function () {
+    if (!vinMode) {
+      resetHistoryFields();
+      abortRecalls();
+    }
+    setMode(true);
+  });
   function onVehicleIdentityChange() {
     resetHistoryFields();
     abortRecalls();
@@ -1541,14 +1582,14 @@
   vinForm.addEventListener("submit", runVin);
   vinInput.addEventListener("input", function () {
     vinInput.value = cleanVin(vinInput.value);
-    if (state.vehicle && state.vehicle.vin && state.vehicle.vin !== vinInput.value) onVehicleIdentityChange();
+    if (state.vehicle && (!state.vehicle.vin || state.vehicle.vin !== vinInput.value)) onVehicleIdentityChange();
   });
   chips.forEach(function (chip) {
     chip.addEventListener("click", function () {
       var key = chip.getAttribute("data-chip");
       state.chips[key] = !state.chips[key];
       syncDriveUi();
-      if (state.vehicle) renderPlan();
+      if (state.vehicle) recalculatePlan();
     });
   });
   if (driveNormal) driveNormal.addEventListener("click", function () { setDriveMode(false); });
@@ -1558,7 +1599,7 @@
   var histKnown = document.getElementById("wd-hist-known");
   var histFields = document.getElementById("wd-history-fields");
   function readHistoryFields() {
-    state.history = {
+    return {
       oilMi: (document.getElementById("wd-last-oil-mi") || {}).value || "",
       oilDate: (document.getElementById("wd-last-oil-date") || {}).value || "",
       brakeMi: (document.getElementById("wd-last-brake-mi") || {}).value || "",
@@ -1580,9 +1621,12 @@
     historyErrors.textContent = errors.map(function (item) { return item.error; }).join(" ");
   }
   function applyValidatedHistory(currentMiles) {
-    readHistoryFields();
-    if (!Logic || !Logic.validateHistory) return true;
-    var checked = Logic.validateHistory(state.history, currentMiles);
+    var draft = readHistoryFields();
+    if (!Logic || !Logic.validateHistory) {
+      state.history = draft;
+      return true;
+    }
+    var checked = Logic.validateHistory(draft, currentMiles);
     if (!checked.ok) {
       showHistoryErrors(checked.errors);
       setStatus(checked.errors[0].error, "error");
@@ -1590,6 +1634,9 @@
     }
     state.history = checked.history;
     showHistoryErrors([]);
+    if (statusEl && /cannot be higher|future|whole number|negative|calendar date|current mileage/i.test(statusEl.textContent || "")) {
+      setStatus("", "");
+    }
     return true;
   }
   function setHistoryMode(unknown) {
@@ -1603,18 +1650,26 @@
       histKnown.setAttribute("aria-pressed", state.historyUnknown ? "false" : "true");
     }
     if (histFields) histFields.hidden = state.historyUnknown;
-    if (!state.historyUnknown) readHistoryFields();
     if (state.vehicle && (state.historyUnknown || applyValidatedHistory(state.miles))) renderPlan();
   }
   if (histUnknown) histUnknown.addEventListener("click", function () { setHistoryMode(true); });
   if (histKnown) histKnown.addEventListener("click", function () { setHistoryMode(false); });
   if (histFields) {
     histFields.addEventListener("change", function () {
-      if (!state.vehicle) {
-        readHistoryFields();
-        return;
-      }
+      if (!state.vehicle) return;
       if (applyValidatedHistory(state.miles)) renderPlan();
+    });
+    histFields.addEventListener("input", function () {
+      if (!state.vehicle || state.historyUnknown) return;
+      var draft = readHistoryFields();
+      if (!Logic || !Logic.validateHistory) return;
+      var checked = Logic.validateHistory(draft, state.miles);
+      if (checked.ok) {
+        showHistoryErrors([]);
+        if (statusEl && /cannot be higher|future|whole number|negative|calendar date/i.test(statusEl.textContent || "")) {
+          setStatus("", "");
+        }
+      }
     });
   }
   if (recallRetry) {
