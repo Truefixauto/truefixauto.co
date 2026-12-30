@@ -125,6 +125,39 @@ function fileExistsForUrl(target) {
   return false;
 }
 
+function imageSize(file) {
+  try {
+    const buf = fs.readFileSync(file);
+    if (buf.length < 24) return null;
+    if (buf[0] === 0x89 && buf[1] === 0x50) return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+    if (buf[0] === 0xff && buf[1] === 0xd8) {
+      let i = 2;
+      while (i < buf.length - 8) {
+        if (buf[i] !== 0xff) { i += 1; continue; }
+        const marker = buf[i + 1];
+        if (marker === 0xc0 || marker === 0xc1 || marker === 0xc2) {
+          return { height: buf.readUInt16BE(i + 5), width: buf.readUInt16BE(i + 7) };
+        }
+        if (marker === 0xd8 || marker === 0xd9 || (marker >= 0xd0 && marker <= 0xd7) || marker === 0x01) { i += 2; continue; }
+        const len = buf.readUInt16BE(i + 2);
+        i += 2 + len;
+      }
+    }
+    if (buf.toString("ascii", 0, 4) === "RIFF" && buf.toString("ascii", 8, 12) === "WEBP") {
+      const four = buf.toString("ascii", 12, 16);
+      if (four === "VP8X") return { width: 1 + buf.readUIntLE(24, 3), height: 1 + buf.readUIntLE(27, 3) };
+      if (four === "VP8 ") return { width: buf.readUInt16LE(26) & 0x3fff, height: buf.readUInt16LE(28) & 0x3fff };
+      if (four === "VP8L") {
+        const bits = buf.readUInt32LE(21);
+        return { width: (bits & 0x3fff) + 1, height: ((bits >> 14) & 0x3fff) + 1 };
+      }
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 function collectSrcset(value) {
   return String(value || "")
     .split(",")
@@ -265,6 +298,12 @@ function runStatic() {
     if (/diagnostic/i.test(html) && /waived/i.test(html) && !/full recommended repair/i.test(html)) {
       report.fail("policy", rel, "diagnostic waiver wording is missing \"full recommended repair\"");
     }
+    if (/onShowBooking/.test(html) && /location\.href\s*=\s*['"]tel:/.test(html)) {
+      report.fail("booking", rel, "booking control still auto-dials when the scheduler is unavailable");
+    }
+    if (/hero-shop|shop-bays\.webp/.test(html) && /<img\b[^>]*hero-shop[^>]*loading=["']lazy["']/.test(html)) {
+      report.fail("performance", rel, "homepage LCP hero image is lazy-loaded");
+    }
     if (promo && /application\/ld\+json/i.test(html)) {
       const offerBlocks = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
       for (const block of offerBlocks) {
@@ -300,6 +339,42 @@ function runStatic() {
     report.check("a11y-img");
     for (const tag of html.match(/<img\b[^>]*>/gi) || []) {
       if (!/\balt\s*=/.test(tag)) report.fail("a11y-img", rel, `image missing alt: ${tag.slice(0, 120)}`);
+    }
+
+    report.check("images");
+    for (const tag of html.match(/<img\b[^>]*>/gi) || []) {
+      const src = (attr(tag, "src") || "").split("?")[0];
+      if (!src || /^https?:/i.test(src) || src.startsWith("data:")) continue;
+      const resolved = localPathFromUrl(file, src);
+      if (!resolved || resolved.error || !fileExistsForUrl(resolved.target)) {
+        report.fail("images", rel, `missing image ${src}`);
+        continue;
+      }
+      const width = Number(attr(tag, "width") || 0);
+      const height = Number(attr(tag, "height") || 0);
+      if (!width || !height) {
+        report.fail("images", rel, `image missing width/height: ${src}`);
+        continue;
+      }
+      if (/logo/i.test(src)) continue;
+      const actual = imageSize(resolved.target);
+      if (actual && (actual.width !== width || actual.height !== height)) {
+        report.fail("images", rel, `image dimension mismatch ${src}: html ${width}x${height}, file ${actual.width}x${actual.height}`);
+      }
+    }
+
+    report.check("vin-privacy");
+    if (/\?vin=/i.test(html) || /[?&]vin=/i.test(html)) {
+      report.fail("vin-privacy", rel, "built HTML still contains a VIN query parameter");
+    }
+
+    report.check("pricing");
+    if (/first visit ever/i.test(html) && /diagnostic/i.test(html)) {
+      if (!/\$87\.99/.test(html)) report.fail("pricing", rel, "first-visit diagnostic price $87.99 is missing");
+      if (!/\$159\.99/.test(html)) report.fail("pricing", rel, "standard diagnostic price $159.99 is missing");
+      if (/waived/i.test(html) && !/full recommended repair/i.test(html)) {
+        report.fail("pricing", rel, "diagnostic waiver wording is missing \"full recommended repair\"");
+      }
     }
 
     report.check("a11y-h1");
@@ -462,6 +537,49 @@ async function runPlaywright(report) {
       }
       await context.close();
     }
+
+    const vinContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await vinContext.route("**/*", (route) => {
+      const url = route.request().url();
+      if (/googletagmanager\.com|google-analytics\.com|clarity\.ms|analytics\.google\.com/i.test(url)) return route.abort();
+      return route.continue();
+    });
+    const vin = "1HGCM82633A004352";
+    for (const rel of ["vin-validator.html", "recall-checker.html", "whats-due.html"]) {
+      report.check("browser-vin");
+      const page = await vinContext.newPage();
+      try {
+        await page.goto(`http://127.0.0.1:${port}/${rel}?vin=${vin}&no_analytics=1`, { waitUntil: "domcontentloaded", timeout: 30000 });
+        await page.waitForTimeout(500);
+        const href = page.url();
+        if (href.includes(vin) || /[?&]vin=/.test(href)) {
+          report.fail("browser-vin", rel, `legacy VIN URL was left in the address bar: ${href}`);
+        }
+        const stored = await page.evaluate(() => sessionStorage.getItem("tfa-toolbox-vehicle") || "");
+        if (!stored.includes(vin)) report.fail("browser-vin", rel, "legacy VIN URL was not saved to sessionStorage");
+      } catch (err) {
+        report.fail("browser-vin", rel, err.message);
+      }
+      await page.close();
+    }
+    report.check("browser-vin");
+    const nav = await vinContext.newPage();
+    try {
+      await nav.goto(`http://127.0.0.1:${port}/vin-validator.html?no_analytics=1`, { waitUntil: "domcontentloaded", timeout: 30000 });
+      await nav.fill("#vv-vin", vin);
+      await nav.click("#vv-recall");
+      await nav.waitForTimeout(400);
+      if (nav.url().includes(vin) || /[?&]vin=/.test(nav.url())) {
+        report.fail("browser-vin", "vin-validator.html", `tool navigation put a VIN in the URL: ${nav.url()}`);
+      }
+      await nav.goBack();
+      await nav.waitForTimeout(300);
+      if (nav.url().includes(vin)) report.fail("browser-vin", "vin-validator.html", "Back restored a VIN URL");
+    } catch (err) {
+      report.fail("browser-vin", "vin-validator.html", err.message);
+    }
+    await nav.close();
+    await vinContext.close();
   } finally {
     await browser.close();
     server.close();
@@ -483,7 +601,8 @@ function printReport(report) {
   }
   console.log(`Result: ${report.failures.length} failures`);
   for (const fail of report.failures.slice(0, 200)) {
-    console.log(`- [${fail.group}] ${fail.file}: ${fail.message}`);
+    const severity = /vin-privacy|booking|links|jsonld|canonical/.test(fail.group) ? "critical" : "warning";
+    console.log(`- [${fail.group}] ${fail.file}: ${fail.message} | severity=${severity} | fix=see docs/qa-findings`);
   }
   if (report.failures.length > 200) console.log(`... ${report.failures.length - 200} more`);
 }

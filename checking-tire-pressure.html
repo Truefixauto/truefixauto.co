@@ -5,7 +5,7 @@ hide_safe_drive: true
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};if((location.hostname==='truefixauto.co'||location.hostname==='www.truefixauto.co')&&!navigator.webdriver&&!/HeadlessChrome|Playwright|Puppeteer|bot|crawl|spider|slurp|lighthouse|pagespeed|gtmetrix/i.test(navigator.userAgent||'')&&location.search.indexOf('no_analytics=1')===-1){var tfaLoadStats=function(){if(window.__tfaStatsLoaded)return;window.__tfaStatsLoaded=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-QNPCPGHSTY';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-QNPCPGHSTY');(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","znkiz37swa");};var tfaStatsSoon=function(){if('requestIdleCallback' in window){requestIdleCallback(tfaLoadStats,{timeout:2500});}else{setTimeout(tfaLoadStats,1200);}};if(document.readyState==='complete'){tfaStatsSoon();}else{window.addEventListener('load',tfaStatsSoon);}}</script>
+<script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};try{var tfaVinUrl=new URL(location.href);if(tfaVinUrl.searchParams.has('vin')){var tfaVin=String(tfaVinUrl.searchParams.get('vin')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,17);tfaVinUrl.searchParams.delete('vin');if(history.replaceState)history.replaceState(null,'',tfaVinUrl.pathname+tfaVinUrl.search+tfaVinUrl.hash);if(tfaVin.length===17){var tfaCur={};try{tfaCur=JSON.parse(sessionStorage.getItem('tfa-toolbox-vehicle')||'{}')||{};}catch(e){}tfaCur.vin=tfaVin;sessionStorage.setItem('tfa-toolbox-vehicle',JSON.stringify(tfaCur));}}}catch(e){}if((location.hostname==='truefixauto.co'||location.hostname==='www.truefixauto.co')&&!navigator.webdriver&&!/HeadlessChrome|Playwright|Puppeteer|bot|crawl|spider|slurp|lighthouse|pagespeed|gtmetrix/i.test(navigator.userAgent||'')&&location.search.indexOf('no_analytics=1')===-1){var tfaLoadStats=function(){if(window.__tfaStatsLoaded)return;window.__tfaStatsLoaded=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-QNPCPGHSTY';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-QNPCPGHSTY');(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","znkiz37swa");};var tfaStatsSoon=function(){if('requestIdleCallback' in window){requestIdleCallback(tfaLoadStats,{timeout:2500});}else{setTimeout(tfaLoadStats,1200);}};if(document.readyState==='complete'){tfaStatsSoon();}else{window.addEventListener('load',tfaStatsSoon);}}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -25,7 +25,7 @@ hide_safe_drive: true
 <link rel="icon" href="/favicon.ico?v=3" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
-<link rel="stylesheet" href="css/site.css?v=101">
+<link rel="stylesheet" href="css/site.css?v=102">
 <link rel="stylesheet" href="css/site-shared.css?v=14">
 <link rel="stylesheet" href="css/jump-start.css?v=7">
 <link rel="stylesheet" href="css/toolbox-share.css?v=4">
@@ -83,7 +83,7 @@ hide_safe_drive: true
           <button type="button" data-psi-copy>Copy Result</button>
           <button type="button" data-psi-share>Share</button>
         </div>
-        <button class="js-calc-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:+17198773191'}">Schedule Service</button>
+        <button class="js-calc-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button>
       </div>
     </section>
 
@@ -138,6 +138,6 @@ hide_safe_drive: true
 <script src="js/toolbox-share.js?v=8" defer></script>
 <script src="js/community-guide.js?v=3" defer></script>
 <script src="js/tire-pressure-calculator.js?v=5" defer></script>
-<script src="js/site.js?v=40" defer></script>
+<script src="js/site.js?v=41" defer></script>
 </body>
 </html>

@@ -4,7 +4,7 @@ layout: null
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};if((location.hostname==='truefixauto.co'||location.hostname==='www.truefixauto.co')&&!navigator.webdriver&&!/HeadlessChrome|Playwright|Puppeteer|bot|crawl|spider|slurp|lighthouse|pagespeed|gtmetrix/i.test(navigator.userAgent||'')&&location.search.indexOf('no_analytics=1')===-1){var tfaLoadStats=function(){if(window.__tfaStatsLoaded)return;window.__tfaStatsLoaded=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-QNPCPGHSTY';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-QNPCPGHSTY');(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","znkiz37swa");};var tfaStatsSoon=function(){if('requestIdleCallback' in window){requestIdleCallback(tfaLoadStats,{timeout:2500});}else{setTimeout(tfaLoadStats,1200);}};if(document.readyState==='complete'){tfaStatsSoon();}else{window.addEventListener('load',tfaStatsSoon);}}</script>
+<script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};try{var tfaVinUrl=new URL(location.href);if(tfaVinUrl.searchParams.has('vin')){var tfaVin=String(tfaVinUrl.searchParams.get('vin')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,17);tfaVinUrl.searchParams.delete('vin');if(history.replaceState)history.replaceState(null,'',tfaVinUrl.pathname+tfaVinUrl.search+tfaVinUrl.hash);if(tfaVin.length===17){var tfaCur={};try{tfaCur=JSON.parse(sessionStorage.getItem('tfa-toolbox-vehicle')||'{}')||{};}catch(e){}tfaCur.vin=tfaVin;sessionStorage.setItem('tfa-toolbox-vehicle',JSON.stringify(tfaCur));}}}catch(e){}if((location.hostname==='truefixauto.co'||location.hostname==='www.truefixauto.co')&&!navigator.webdriver&&!/HeadlessChrome|Playwright|Puppeteer|bot|crawl|spider|slurp|lighthouse|pagespeed|gtmetrix/i.test(navigator.userAgent||'')&&location.search.indexOf('no_analytics=1')===-1){var tfaLoadStats=function(){if(window.__tfaStatsLoaded)return;window.__tfaStatsLoaded=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-QNPCPGHSTY';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-QNPCPGHSTY');(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","znkiz37swa");};var tfaStatsSoon=function(){if('requestIdleCallback' in window){requestIdleCallback(tfaLoadStats,{timeout:2500});}else{setTimeout(tfaLoadStats,1200);}};if(document.readyState==='complete'){tfaStatsSoon();}else{window.addEventListener('load',tfaStatsSoon);}}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -37,15 +37,15 @@ layout: null
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" fetchpriority="high">
-<link rel="preload" href="css/site.css?v=101" as="style">
-<link rel="stylesheet" href="css/site.css?v=101">
+<link rel="preload" as="image" href="/img/hero/shop-bays-780.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
+<link rel="preload" href="css/site.css?v=102" as="style">
+<link rel="stylesheet" href="css/site.css?v=102">
 <link rel="stylesheet" href="css/site-shared.css?v=14">
-<link rel="stylesheet" href="css/toolbox.css?v=25">
-<link rel="stylesheet" href="css/dvi-scan.css?v=2">
+<link rel="stylesheet" href="css/toolbox.css?v=25" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/dvi-scan.css?v=2" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="css/toolbox.css?v=25"><link rel="stylesheet" href="css/dvi-scan.css?v=2"></noscript>
 <link rel="stylesheet" href="css/scroll-reveal.css?v=4">
 <script>
 (function () {
@@ -709,13 +709,13 @@ layout: null
 {% include nav.html prefix="" toggle=true current="" financing="#financing" %}
 <main id="content">
 <header class="hero" id="top">
-  <img class="hero-shop" src="img/hero/shop-bays.webp" width="1092" height="681" alt="TrueFix Auto shop bays for diagnostics, alignment, tune-up, and oil change in Colorado Springs" fetchpriority="high">
+  <img class="hero-shop" src="img/hero/shop-bays.webp" srcset="img/hero/shop-bays-780.webp 780w, img/hero/shop-bays.webp 1092w" sizes="100vw" width="1092" height="681" alt="TrueFix Auto shop bays for diagnostics, alignment, tune-up, and oil change in Colorado Springs" fetchpriority="high">
   <div class="hero-inner">
     <img class="hero-logo" src="img/logo-transparent-v2.png?v=7" width="204" height="112" alt="TrueFix Auto, Where Integrity Drives">
     <h1><span class="ln">Expert Auto Repair Services</span><span class="ln">in Colorado Springs</span></h1>
     <p>Honest recommendations. Clear pricing. Repairs you can trust.</p>
     <div class="btns">
-      <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
+      <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button>
       <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now <span class="hero-phone">{{ site.data.business.phone_display }}</span></a>
       <a class="btn btn-toolbox" href="/toolbox.html"><span class="hero-toolbox-dot" aria-hidden="true"></span>TRUEFIX AUTO TOOLBOX</a>
     </div>
@@ -806,7 +806,7 @@ layout: null
   <div class="wrap">
     <span class="eyebrow">Services</span>
     <h2>What we fix</h2>
-    <p class="lede">Everyday drivers, military families, fleets, and enthusiasts.</p>
+    <p class="lede">Your one-stop shop for maintenance and repair, serving everyday drivers, military families, fleets, and enthusiasts.</p>
     <div class="grid">
       <a class="tile" href="air-conditioning-repair-colorado-springs.html"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h16v4H4z"/><path d="M8 14V9h8v5"/></svg><h3>A/C and heating</h3></div><span class="chip">By quote</span></a>
       <a class="tile" href="brake-repair-colorado-springs.html"><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/></svg><h3>Brakes</h3></div><span class="chip">By quote</span></a>
@@ -910,7 +910,7 @@ layout: null
       </div>
       <div class="btns">
         <a class="btn btn-book" href="digital-vehicle-inspection-colorado-springs.html">See how it works</a>
-        <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
+        <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button>
         <a class="dvi-home-sample-more" href="/sample-inspection.html">See a sample report</a>
       </div>
     </div>
@@ -947,7 +947,7 @@ layout: null
       <p class="end"><a class="btn btn-book" href="about.html">Read the story</a></p>
     </div>
     <div class="about-photo">
-      <img src="img/about-shop.webp" srcset="img/about-shop-780.webp 780w, img/about-shop-1200.webp 1200w, img/about-shop.webp 1520w" sizes="(max-width: 900px) calc(100vw - 40px), 520px" width="1920" height="1080" alt="Inside the TrueFix Auto shop in Colorado Springs" loading="lazy" decoding="async">
+      <img src="img/about-shop.webp" srcset="img/about-shop-780.webp 780w, img/about-shop-1200.webp 1200w, img/about-shop.webp 1520w" sizes="(max-width: 900px) calc(100vw - 40px), 520px" width="1520" height="855" alt="Inside the TrueFix Auto shop in Colorado Springs" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
@@ -1223,7 +1223,7 @@ layout: null
       </div>
       <p data-hours>{{ site.data.business.hours }}</p>
       <div class="btns" style="margin-top:22px">
-        <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button>
+        <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button>
         <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a>
         <a class="btn btn-call" href="https://www.google.com/maps/dir/?api=1&amp;destination=3826%20E%20Pikes%20Peak%20Ave%2C%20Colorado%20Springs%2C%20CO%2080909">Get directions</a>
       </div>
@@ -1256,7 +1256,7 @@ layout: null
       <details><summary>What does a repair cost?</summary><p>Full Synthetic Oil Change: {{ site.data.business.oil_price }}. Includes up to 5 quarts. Additional quarts are $10.99 each. Specialty filters may cost extra. Alignments are {{ site.data.business.price_99_99 }}. A vehicle diagnostic is {{ site.data.business.diagnostic_price }}. {{ site.data.business.diagnostic_first_price }} applies only on a customer's first visit ever to TrueFix Auto. The standard diagnostic is {{ site.data.business.diagnostic_price }}. The fee is waived only when you approve the full recommended repair. A pre-purchase inspection is {{ site.data.business.price_99_99 }}. Other jobs are quoted after a look. There is no deposit.</p></details><details><summary>How long will it take?</summary><p>An oil change takes up to 45 minutes, brake work is usually done the same day within a couple of hours, and an alignment usually takes about an hour. Diagnostic time depends on the vehicle. We let you know when your vehicle is ready.</p></details><details><summary>What is the warranty?</summary><p>{{ site.data.business.warranty_sentence }} Your warranty starts the day your repair is completed. If something isn't right, call us at <a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a> and we'll take care of it.</p></details><details><summary>What vehicles do you service?</summary><p>Most domestic, Asian, and European vehicles, and diesel trucks. Call with the year, make, and model if you want to check first.</p></details><details><summary>How do I book?</summary><p>Tap Schedule Service to pick a time, or call {{ site.data.business.phone_display }}.</p></details><details><summary>How will I know my appointment is booked?</summary><p>After you book with Schedule Service, you'll get a text message within 5 minutes confirming your appointment time and location.</p></details><details><summary>Do you come to me?</summary><p>Yes, for select maintenance. TrueFix Auto offers <a href="mobile-service-colorado-springs.html">mobile maintenance</a> in Colorado Springs, including oil changes, select brake services, <a href="spark-plug-replacement-colorado-springs.html">spark plug replacement</a>, and battery replacement. Mobile appointments include a $125 service call fee for up to 25 driving miles from our shop. Appointments are subject to vehicle eligibility, location, and availability. All other repairs are performed at our shop at {{ site.data.business.street }}.</p></details><details><summary>Do you take a deposit?</summary><p>No deposits.</p></details><details><summary>Do you charge a credit card fee?</summary><p>No. TrueFix Auto never adds a credit card processing fee. Advertised prices are plus applicable taxes and shop/disposal fees where applicable. Before any work starts, you receive a written estimate with the full total (including taxes and fees) — you pay what you approve, with zero surprise add-ons.</p></details><details><summary>Where are you?</summary><p>{{ site.data.business.street }}, {{ site.data.business.city_line }}. Call {{ site.data.business.phone_display }}.</p></details><details><summary>Can I bring my own parts?</summary><p>We understand wanting to save where you can. To keep every repair up to TrueFix standards and covered by our 24 month / 24,000 mile parts and labor warranty on qualifying repairs, we install only parts we source from suppliers we trust. That way we can stand behind both the part and the work, and you drive away with full peace of mind.</p></details><details><summary>What is a Digital Vehicle Inspection (DVI)?</summary><p>A <a href="digital-vehicle-inspection-colorado-springs.html">Digital Vehicle Inspection</a> is how TrueFix Auto documents the condition of your vehicle. Our technicians inspect key systems and record what they find with <a href="digital-vehicle-inspection-colorado-springs.html">photos and notes</a>, then send the report straight to your phone or email. You see exactly what we see, and no work begins until you approve it.</p></details><details><summary>What if I need to cancel or reschedule?</summary><p>Please let us know at least 24 hours ahead if you can. We understand things come up, and we're happy to reschedule.</p></details><details><summary>Do you take walk-ins?</summary><p>Yes, when we have the space and time to do the job. Scheduling ahead is the best way to get in quickly.</p></details><details><summary>Can I drop my car off after hours?</summary><p>Yes, after-hours drop-off is available. Call us to arrange it.</p></details><details><summary>Do you charge storage fees?</summary><p>Storage is free for 4 days after we let you know the car is ready, then $40 per day.</p></details>
     </div>
     <p>For Colorado emissions rules, read our <a href="emissions-test-colorado-springs.html">Colorado Springs emissions rules guide</a>. TrueFix does not perform emissions tests.</p>
-    <p class="end"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button></p>
+    <p class="end"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button></p>
   </div>
 </section>
 
@@ -1267,7 +1267,7 @@ layout: null
 <script src="js/toolbox-mobile.js?v=2" defer></script>
 <script src="js/home-symptoms.js?v=1" defer></script>
 <script src="js/dvi-scan.js?v=2" defer></script>
-<script src="js/site.js?v=40" defer></script>
+<script src="js/site.js?v=41" defer></script>
 <script src="js/scroll-reveal.js?v=4" defer></script>
 <script>
 (function () {

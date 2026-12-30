@@ -11,7 +11,21 @@ The policy below was written against the live integrations the shop depends on:
 - Google Analytics 4 (`G-QNPCPGHSTY`)
 - Microsoft Clarity (`znkiz37swa`)
 
-Cloudflare email obfuscation stays on. Do not add a header that disables it.
+Cloudflare email obfuscation stays on. Do not add a header that disables it. The obfuscation script is served from this origin under `/cdn-cgi/scripts/`, so `script-src 'self'` covers it.
+
+## Third-party inventory
+
+| Dependency | Where it loads | Data it can see |
+| --- | --- | --- |
+| Google Analytics 4 `G-QNPCPGHSTY` | Live hostname only, skipped for bots, Lighthouse, and `?no_analytics=1` | Page path, click events. VIN query strings are stripped before this tag loads. |
+| Microsoft Clarity `znkiz37swa` | Same live-hostname gate | Session replay. VIN inputs, VIN tiles, and displayed VIN nodes use `data-clarity-mask="true"`. |
+| Tekmetric booking | `booking.tekmetric.com` modal and booking links | Whatever the customer types in Tekmetric after they open booking. |
+| NHTSA vPIC and recalls | Browser `fetch` from VIN Decoder, Recall Checker, and What's Due | The VIN or year/make/model the customer asked to check. |
+| FormSubmit | Contact, Careers, Fleet, Toolbox suggestion, Quick Questions | Name, phone, email, and message fields the customer submits. |
+| Google Maps | Homepage iframe and outbound map links | The shop address query, not customer form data. |
+| Cloudflare email obfuscation | `/cdn-cgi/` on the live hostname | Rewrites the published shop email in HTML. |
+
+Customer names, phones, emails, and VINs are not written into analytics event parameters by `js/site.js`. Form pages mask those fields for Clarity.
 
 ## Recommended headers
 
@@ -45,6 +59,54 @@ When the report-only pass is clean, send the same value as `Content-Security-Pol
 - `form-action` and `connect-src` include `formsubmit.co` for Contact, Careers, Fleet, Toolbox suggestions, and Quick Questions.
 - `frame-src` includes `booking.tekmetric.com` for the Schedule Service modal, plus Google Maps hosts if a map embed is added later. Current pages mostly link out to Google Maps rather than embedding it.
 - `img-src` allows `data:` and `blob:` for inline SVG/canvas tools, plus analytics pixels.
+
+## Rollback
+
+These headers are not set by the Jekyll build or GitHub Pages. Rollback is a Cloudflare change only:
+
+1. In Cloudflare, open the Transform Rule, Worker, or Snippet that adds the response headers.
+2. Delete the `Content-Security-Policy-Report-Only` header, or disable that rule.
+3. Purge the Cloudflare cache for `truefixauto.co` and `www.truefixauto.co`.
+4. Reload Home, Contact, and Toolbox and confirm the response no longer includes the CSP header.
+5. If an enforcing `Content-Security-Policy` was added later by mistake, remove that header the same way. Do not leave an enforcing policy in place while rolling back.
+
+Local proof that the report-only value does not break the built site:
+
+```
+node scripts/csp-report-only.test.mjs --site _site
+```
+
+That test serves `_site` with the report-only header, opens the main tool and form pages, and fails if the browser reports a blocked first-party script, stylesheet, image, NHTSA request, or Maps frame. It does not turn the policy on for production.
+
+## Site deploy rollback
+
+GitHub Pages publishes whatever is on `main`. A bad deploy is rolled back by restoring the previous `main` commit, not by changing Cloudflare headers.
+
+1. Identify the last good commit on `main`.
+2. Revert the bad merge or commit on `main` (`git revert -m 1 <merge-sha>` for a merge commit).
+3. Push that revert to `main`.
+4. Wait for the GitHub Pages build to finish.
+5. Confirm the live homepage no longer contains the bad change.
+6. Purge the Cloudflare cache for `truefixauto.co` and `www.truefixauto.co` if the old HTML is still served.
+
+Local proof:
+
+```
+node scripts/deploy-rollback.test.mjs
+```
+
+That test serves the current build, builds `origin/main` in a temporary worktree, serves that previous build, and checks that the previous homepage copy returns. It does not change the live site.
+
+## Deploy gating
+
+`.github/workflows/site-qa.yml` fails the Site QA job when checks fail. GitHub Pages still deploys `main` on its own. To make a critical QA failure block production:
+
+1. In GitHub, open Settings → Branches → Branch protection rule for `main`.
+2. Enable **Require status checks to pass before merging**.
+3. Require the **Site QA / qa** check.
+4. Do not allow bypass for administrators if the gate must be strict.
+
+Until that rule exists, a failed Site QA run does not stop Pages from publishing `main`.
 
 ## Safe rollout
 

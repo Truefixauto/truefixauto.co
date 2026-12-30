@@ -4,7 +4,7 @@ layout: null
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};if((location.hostname==='truefixauto.co'||location.hostname==='www.truefixauto.co')&&!navigator.webdriver&&!/HeadlessChrome|Playwright|Puppeteer|bot|crawl|spider|slurp|lighthouse|pagespeed|gtmetrix/i.test(navigator.userAgent||'')&&location.search.indexOf('no_analytics=1')===-1){var tfaLoadStats=function(){if(window.__tfaStatsLoaded)return;window.__tfaStatsLoaded=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-QNPCPGHSTY';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-QNPCPGHSTY');(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","znkiz37swa");};var tfaStatsSoon=function(){if('requestIdleCallback' in window){requestIdleCallback(tfaLoadStats,{timeout:2500});}else{setTimeout(tfaLoadStats,1200);}};if(document.readyState==='complete'){tfaStatsSoon();}else{window.addEventListener('load',tfaStatsSoon);}}</script>
+<script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};try{var tfaVinUrl=new URL(location.href);if(tfaVinUrl.searchParams.has('vin')){var tfaVin=String(tfaVinUrl.searchParams.get('vin')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,17);tfaVinUrl.searchParams.delete('vin');if(history.replaceState)history.replaceState(null,'',tfaVinUrl.pathname+tfaVinUrl.search+tfaVinUrl.hash);if(tfaVin.length===17){var tfaCur={};try{tfaCur=JSON.parse(sessionStorage.getItem('tfa-toolbox-vehicle')||'{}')||{};}catch(e){}tfaCur.vin=tfaVin;sessionStorage.setItem('tfa-toolbox-vehicle',JSON.stringify(tfaCur));}}}catch(e){}if((location.hostname==='truefixauto.co'||location.hostname==='www.truefixauto.co')&&!navigator.webdriver&&!/HeadlessChrome|Playwright|Puppeteer|bot|crawl|spider|slurp|lighthouse|pagespeed|gtmetrix/i.test(navigator.userAgent||'')&&location.search.indexOf('no_analytics=1')===-1){var tfaLoadStats=function(){if(window.__tfaStatsLoaded)return;window.__tfaStatsLoaded=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-QNPCPGHSTY';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-QNPCPGHSTY');(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","znkiz37swa");};var tfaStatsSoon=function(){if('requestIdleCallback' in window){requestIdleCallback(tfaLoadStats,{timeout:2500});}else{setTimeout(tfaLoadStats,1200);}};if(document.readyState==='complete'){tfaStatsSoon();}else{window.addEventListener('load',tfaStatsSoon);}}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -33,12 +33,10 @@ layout: null
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/img/military-branches-salute-780.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="/img/military-branches-salute.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
-<link rel="stylesheet" href="css/site.css?v=101">
+<link rel="stylesheet" href="css/site.css?v=102">
 <link rel="stylesheet" href="css/site-shared.css?v=14">
 <style>
 .mission-intro > .wrap > h2,
@@ -221,7 +219,7 @@ layout: null
     <p class="crumbs"><a href="/">Home</a> / <span>Military Discount</span></p>
     <h1>Military &amp; Veteran Auto Repair in Colorado Springs</h1>
     <a class="g-badge" href="https://maps.google.com/?cid=18315432901524962302"><span class="stars" aria-hidden="true">★★★★★</span> {{ site.data.business.rating }} on Google, {{ site.data.business.review_count }} reviews</a>
-    <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
+    <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
   </div>
 </header>
 <p class="dod-photo-caption">U.S. Army photo. Appearance of DoD visual information does not imply or constitute DoD endorsement.</p>
@@ -372,7 +370,7 @@ layout: null
         </ul>
       </article>
     </div>
-    <div class="btns" style="margin-top:22px"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:+17198773191'}">Schedule Service</button></div>
+    <div class="btns" style="margin-top:22px"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button></div>
   </div>
 </section>
 <section class="band white">
@@ -409,7 +407,7 @@ layout: null
     <h2>How to Redeem Your Military Discount</h2>
     <p>Active duty, National Guard, Reserve, veterans, retirees, and military spouses qualify with a military ID or veteran driver's license. Other family members are not eligible. Mention the discount when you schedule, and bring that ID when you arrive.</p>
     <ol class="redeem-steps">
-      <li><strong>Schedule an Appointment:</strong> Call TrueFix Auto at <a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a> or use our <button type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">online scheduling</button> to book your service.</li>
+      <li><strong>Schedule an Appointment:</strong> Call TrueFix Auto at <a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a> or use our <button type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">online scheduling</button> to book your service.</li>
       <li><strong>Mention the Military Discount:</strong> When you schedule your appointment, let us know you are eligible for the Military Discount. You can also show us this page on your phone.</li>
       <li><strong>Show Your ID:</strong> Present a military ID or veteran driver's license when you arrive.</li>
     </ol>
@@ -453,6 +451,6 @@ layout: null
   </span>
 </a>
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
-<script src="js/site.js?v=40" defer></script>
+<script src="js/site.js?v=41" defer></script>
 </body>
 </html>

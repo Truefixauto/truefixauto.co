@@ -596,12 +596,16 @@ tfaReady(function () {
     return host === "truefixauto.co" || host === "www.truefixauto.co";
   }
 
+  function scrubVin(value) {
+    return String(value || "").replace(/([?&]vin=)[^&]*/gi, "$1").replace(/\b[A-HJ-NPR-Z0-9]{17}\b/g, "[vin]");
+  }
+
   function sendEvent(name, linkUrl, linkText, platform, provider) {
     if (!liveSite()) return;
     var params = {
-      link_url: linkUrl || "",
+      link_url: scrubVin(linkUrl || ""),
       page_path: location.pathname,
-      link_text: linkText || ""
+      link_text: scrubVin(linkText || "")
     };
     if (platform) params.platform = platform;
     if (provider) params.provider = provider;

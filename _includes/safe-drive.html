@@ -100,7 +100,7 @@
           </div>
           <div class="tfa-drive-actions">
             <div class="btns">
-              <button class="btn btn-book tfa-drive-book" type="button" aria-label="{% if include.lang == "es" %}Agendar una inspección{% else %}Book an inspection{% endif %}" onclick="if (typeof onShowBooking==='function'){onShowBooking('{{ site.data.business.tekmetric_shop_id }}')} else {location.href='tel:{{ site.data.business.phone_tel }}'}">{% if include.lang == "es" %}Agendar una inspección{% else %}Book an inspection{% endif %}</button>
+              <button class="btn btn-book tfa-drive-book" type="button" aria-label="{% if include.lang == "es" %}Agendar una inspección{% else %}Book an inspection{% endif %}" onclick="if (typeof onShowBooking==='function'){onShowBooking('{{ site.data.business.tekmetric_shop_id }}')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">{% if include.lang == "es" %}Agendar una inspección{% else %}Book an inspection{% endif %}</button>
               <a class="btn btn-call tfa-drive-call" href="tel:{{ site.data.business.phone_tel }}" aria-label="{% if include.lang == 'es' %}Llamar al taller {{ site.data.business.phone_display }}{% else %}Call the shop {{ site.data.business.phone_display }}{% endif %}">{% if include.lang == "es" %}Llamar al taller{% else %}Call the shop{% endif %}</a>
             </div>
             <p class="tfa-drive-shop">{% if include.lang == "es" %}Visita al taller en {{ site.data.business.street }}, {{ site.data.business.city_line }}.{% else %}Shop visit at {{ site.data.business.street }}, {{ site.data.business.city_line }}.{% endif %}</p>

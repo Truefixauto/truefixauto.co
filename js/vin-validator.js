@@ -240,7 +240,7 @@
   function setHandoff(vin, ready) {
     handoff.hidden = !ready;
     if (ready) {
-      recallLink.href = "recall-checker.html?vin=" + encodeURIComponent(vin);
+      recallLink.href = "recall-checker.html";
     } else {
       recallLink.href = "recall-checker.html";
     }
@@ -391,18 +391,37 @@
     }
   });
 
-  clearBtn.addEventListener("click", function () {
+  function clearVinTool() {
+    var api = vehicleApi();
+    if (api) api.clear();
+    if (api && api.stripVinFromUrl) api.stripVinFromUrl();
+    showSavedChip();
     applyVin("");
+    specs.hidden = true;
     vinInput.focus();
-  });
+  }
+
+  clearBtn.addEventListener("click", clearVinTool);
 
   if (savedClear) {
-    savedClear.addEventListener("click", function () {
-      var api = vehicleApi();
-      if (api) api.clear();
-      showSavedChip();
-      applyVin("");
-      vinInput.focus();
+    savedClear.addEventListener("click", clearVinTool);
+  }
+
+  var copyVinBtn = document.getElementById("vv-copy-vin");
+  if (copyVinBtn) {
+    copyVinBtn.addEventListener("click", function () {
+      var vin = cleanVin(vinInput.value);
+      if (vin.length !== 17) return;
+      var write = window.TFAShare && TFAShare.copyText ? TFAShare.copyText(vin) : (
+        navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(vin) : Promise.reject(new Error("copy"))
+      );
+      write.then(function () {
+        copyNote.hidden = false;
+        copyNote.textContent = "VIN copied.";
+      }).catch(function () {
+        copyNote.hidden = false;
+        copyNote.textContent = "Copy blocked. Use Copy VIN again after allowing clipboard access.";
+      });
     });
   }
 
@@ -434,9 +453,16 @@
 
   (function bootSaved() {
     var api = vehicleApi();
+    var incoming = api && api.consumeIncomingVin ? api.consumeIncomingVin() : "";
     var data = api && api.get();
     showSavedChip();
-    if (data && data.vin) applyVin(data.vin);
+    if (incoming && incoming.length === 17) applyVin(incoming);
+    else if (data && data.vin) applyVin(data.vin);
     else applyVin("");
+    var copyVinBtn = document.getElementById("vv-copy-vin");
+    if (copyVinBtn) copyVinBtn.hidden = cleanVin(vinInput.value).length !== 17;
+    vinInput.addEventListener("input", function () {
+      if (copyVinBtn) copyVinBtn.hidden = cleanVin(vinInput.value).length !== 17;
+    });
   })();
 })();
