@@ -55,7 +55,9 @@
     braks: "brakes",
     brak: "brake",
     breake: "brake",
-    breakes: "brakes"
+    breakes: "brakes",
+    chnage: "change",
+    chek: "check"
   };
 
   var MAKE_ALIASES = {
@@ -64,7 +66,6 @@
     silverado: "chevrolet",
     tahoe: "chevrolet",
     suburban: "chevrolet",
-    colorado: "chevrolet",
     equinox: "chevrolet",
     malibu: "chevrolet",
     camaro: "chevrolet",
@@ -130,16 +131,16 @@
     { keys: ["shakes when braking", "shake when braking", "shaking when braking", "vibrat", "steering wheel shakes when braking", "car shakes when i brake", "pulsing brake"], service: "/brake-repair-colorado-springs.html", title: "Brake Repair", desc: "Start with an inspection to find the cause.", badge: "Free brake inspection available", tools: ["/is-it-safe-to-drive.html", "/warning-lights.html"], guides: ["/car-shaking-when-braking-colorado-springs.html", "/blog/signs-your-brakes-need-attention.html"] },
     { keys: ["squeal", "squeak", "grind", "grinding brakes", "brakes squeak", "metal on metal", "brakes", "brake repair", "braks"], service: "/brake-repair-colorado-springs.html", title: "Brake Repair", desc: "Start with an inspection to find the cause.", badge: "Free brake inspection available", tools: ["/is-it-safe-to-drive.html"], guides: ["/blog/signs-your-brakes-need-attention.html"] },
     { keys: ["soft pedal", "spongy brake", "brake pedal to the floor", "low brake fluid"], service: "/brake-repair-colorado-springs.html", title: "Brake Repair", desc: "A soft pedal needs a brake check before more driving.", badge: "Free brake inspection available", tools: ["/is-it-safe-to-drive.html", "/fluid-check-guide.html?fluid=brake"], guides: ["/blog/signs-your-brakes-need-attention.html"] },
-    { keys: ["pulls to the right", "pulls to the left", "pulls right", "pulls left", "car pulls", "steering wheel off center", "off-center steering", "vehicle pulls"], service: "/alignment-colorado-springs.html", title: "Wheel Alignment", desc: "A pull or off-center wheel is a common alignment check.", tools: ["/is-it-safe-to-drive.html"], guides: [] },
-    { keys: ["heater blowing cold", "heater blows cold", "no heat", "heater not working", "heat not working", "cold air from heater", "heater blowing cool"], service: "/car-heater-repair-colorado-springs.html", title: "Car Heater Repair", desc: "Heating and cooling checks start with the cause of the cold air.", tools: ["/checking-coolant.html", "/fluid-check-guide.html?fluid=coolant"], guides: [] },
-    { keys: ["ac blowing warm", "a/c blowing warm", "ac not cold", "no cold air", "air conditioning not working", "ac not working"], service: "/air-conditioning-repair-colorado-springs.html", title: "Air Conditioning Repair", desc: "Warm air from the vents is a common A/C check.", tools: [], guides: [] },
+    { keys: ["pulls to the right", "pulls to the left", "pulls right", "pulls left", "car pulls", "steering wheel off center", "off-center steering", "vehicle pulls"], service: "/alignment-colorado-springs.html", title: "Wheel Alignment", desc: "Alignment is for a pull, an off-center wheel, or uneven tire wear.", tools: ["/is-it-safe-to-drive.html"], guides: [] },
+    { keys: ["heater blowing cold", "heater blows cold", "no heat", "heater not working", "heat not working", "cold air from heater", "heater blowing cool"], service: "/car-heater-repair-colorado-springs.html", title: "Car Heater Repair", desc: "No heat can be low coolant, a thermostat, a blend door, or a heater core.", tools: ["/checking-coolant.html", "/fluid-check-guide.html?fluid=coolant"], guides: [] },
+    { keys: ["ac blowing warm", "a/c blowing warm", "ac blowing hot", "a/c blowing hot", "ac not cold", "no cold air", "air conditioning not working", "ac not working"], service: "/air-conditioning-repair-colorado-springs.html", title: "Air Conditioning Repair", desc: "Warm air from the vents is a common A/C check.", tools: [], guides: [] },
     { keys: ["clicking when turning", "click when turning", "clicking while turning", "clicking noise when turning", "cv axle", "cv joint"], service: "/cv-axle-repair-colorado-springs.html", title: "CV Axle Repair", desc: "Clicking on turns is a common CV axle check.", tools: ["/is-it-safe-to-drive.html"], guides: ["/blog/clicking-when-you-turn-bad-cv-axle.html"] },
     { keys: ["won't start", "wont start", "will not start", "car wont start", "no crank", "clicking when starting", "click click start"], service: "/battery-replacement-colorado-springs.html", title: "Battery Replacement", desc: "Starting trouble often begins with the battery and charging system.", tools: ["/jump-start-a-car.html", "/is-it-safe-to-drive.html"], guides: ["/car-wont-start-colorado-springs.html", "/blog/battery-or-alternator-how-to-tell-which-one-failed.html"] },
     { keys: ["overheating", "engine overheating", "temp gauge high", "steam from hood", "running hot"], service: "/radiator-repair-colorado-springs.html", title: "Radiator Repair", desc: "An overheating engine needs a cooling-system check.", tools: ["/is-it-safe-to-drive.html", "/checking-coolant.html", "/warning-lights.html?light=temp"], guides: ["/car-overheating-colorado-springs.html"] },
     { keys: ["check engine", "engine light on", "service engine soon"], service: "/check-engine-light-colorado-springs.html", title: "Check Engine Light", desc: "A stored code is a starting point, not a diagnosis.", tools: ["/code-lookup.html", "/warning-lights.html?light=cel"], guides: ["/blog/what-your-check-engine-light-is-telling-you.html"] },
     { keys: ["oil change", "how much for an oil change", "oil change price", "oil change cost", "synthetic oil"], service: "/oil-change-colorado-springs.html", title: "Oil Change", desc: "Full synthetic oil change with the current shop price.", priceKey: "oil", tools: ["/checking-engine-oil.html", "/whats-due.html"], guides: ["/blog/why-full-synthetic-oil-matters.html"] },
     { keys: ["alignment", "wheel alignment", "need an alignment"], service: "/alignment-colorado-springs.html", title: "Wheel Alignment", desc: "Alignment pricing is listed on the service page.", priceKey: "alignment", tools: [], guides: [] },
-    { keys: ["battery died", "dead battery", "battery replacement", "needs a battery"], service: "/battery-replacement-colorado-springs.html", title: "Battery Replacement", desc: "Battery testing and replacement at the shop.", tools: ["/jump-start-a-car.html"], guides: ["/blog/car-batteries-in-colorado-springs-winters.html"] },
+    { keys: ["battery died", "dead battery", "battery replacement", "needs a battery"], service: "/battery-replacement-colorado-springs.html", title: "Battery Replacement", desc: "We check the battery and connections before replacing it.", tools: ["/jump-start-a-car.html"], guides: ["/blog/car-batteries-in-colorado-springs-winters.html"] },
     { keys: ["alternator", "battery light on", "not charging"], service: "/alternator-repair-colorado-springs.html", title: "Alternator Repair", desc: "Charging-system checks start with the battery and alternator.", tools: ["/warning-lights.html?light=battery"], guides: ["/blog/battery-or-alternator-how-to-tell-which-one-failed.html"] },
     { keys: ["transmission slip", "slipping transmission", "hard shift", "won't shift", "transmission repair"], service: "/transmission-repair-colorado-springs.html", title: "Transmission Repair", desc: "Shift problems need a transmission check.", tools: ["/fluid-check-guide.html?fluid=trans"], guides: [] },
     { keys: ["abs light", "abs warning"], service: "/abs-repair-colorado-springs.html", title: "ABS Repair", desc: "An ABS light is a starting point for a brake-system check.", tools: ["/warning-lights.html?light=abs"], guides: [] },
@@ -154,7 +155,7 @@
     { keys: ["serpentine belt", "squealing belt"], service: "/serpentine-belt-colorado-springs.html", title: "Serpentine Belt", desc: "Belt noise and visible wear.", tools: [], guides: [] },
     { keys: ["cabin filter", "musty vents"], service: "/cabin-air-filter-colorado-springs.html", title: "Cabin Air Filter", desc: "Cabin filter replacement.", tools: [], guides: [] },
     { keys: ["engine air filter", "dirty air filter"], service: "/air-filter-colorado-springs.html", title: "Air Filter", desc: "Engine air filter replacement.", tools: [], guides: [] },
-    { keys: ["tire rotation", "rotate tires"], service: "/tire-rotation-colorado-springs.html", title: "Tire Rotation", desc: "Tire rotation is included with an oil change, and available on its own.", tools: ["/checking-tire-pressure.html"], guides: [] },
+    { keys: ["tire rotation", "rotate tires"], service: "/tire-rotation-colorado-springs.html", title: "Tire Rotation", desc: "Free tire rotation with every oil change.", tools: ["/checking-tire-pressure.html"], guides: [] },
     { keys: ["wiper", "streaking windshield"], service: "/windshield-wipers-colorado-springs.html", title: "Windshield Wipers", desc: "Wiper blade replacement.", tools: ["/replacing-wiper-blades.html"], guides: [] },
     { keys: ["pre purchase", "prepurchase", "used car inspection"], service: "/pre-purchase-inspection-colorado-springs.html", title: "Pre-Purchase Inspection", desc: "Inspection before you buy a used vehicle.", priceKey: "prepurchase", tools: ["/sample-inspection.html"], guides: [] },
     { keys: ["rideshare inspection", "uber inspection", "lyft inspection"], service: "/rideshare-inspection-colorado-springs.html", title: "Rideshare Inspections", desc: "Rideshare inspection at the shop.", priceKey: "rideshare", tools: [], guides: [] },
@@ -264,10 +265,19 @@
     return "page";
   }
 
+  function decodeEntities(value) {
+    return String(value == null ? "" : value)
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;|&apos;/g, "'")
+      .replace(/&amp;/g, "&");
+  }
+
   function displayTitle(page) {
-    var title = String(page.heading || page.title || "").replace(/\s*[|,].*$/, "").replace(/\s+in Colorado Springs.*$/i, "").trim();
+    var title = decodeEntities(page.heading || page.title || "").replace(/\s*[|,].*$/, "").replace(/\s+in Colorado Springs.*$/i, "").trim();
     if (/vin decoder/i.test(page.title || "") || /vin-validator/.test(page.url || "")) return "VIN Decoder";
-    return title || page.title || page.url;
+    return title || decodeEntities(page.title || "") || page.url;
   }
 
   function pageByUrl(index, url) {
@@ -279,33 +289,67 @@
     return null;
   }
 
+  var STOPWORDS = {
+    a: 1, an: 1, the: 1, and: 1, or: 1, for: 1, to: 1, of: 1, in: 1, on: 1,
+    my: 1, me: 1, is: 1, it: 1, car: 1, auto: 1, when: 1, with: 1, from: 1,
+    blowing: 1, hot: 1, warm: 1, cold: 1
+  };
+
+  var PLACE_WORDS = {
+    colorado: 1, springs: 1, fountain: 1, monument: 1, pueblo: 1, falcon: 1,
+    peyton: 1, fountain: 1, woodland: 1, park: 1, manitou: 1, divide: 1,
+    florissant: 1, penrose: 1, security: 1, widefield: 1
+  };
+
+  function distinctiveTokens(query) {
+    return tokens(query).filter(function (tok) {
+      return tok.length > 1 && !STOPWORDS[tok] && !PLACE_WORDS[tok];
+    });
+  }
+
+  function wordHit(token, words) {
+    for (var i = 0; i < words.length; i++) {
+      if (words[i] === token) return 1;
+      if (token.length >= 4 && fuzzyToken(token, words[i]) >= 0.78) return 0.8;
+    }
+    return 0;
+  }
+
   function scorePage(page, query, expanded) {
-    var hay = normalize([page.title, page.heading, page.description, page.text, page.url].join(" "));
-    var qTokens = tokens(expanded);
+    var title = normalize(decodeEntities(page.heading || page.title || ""));
+    var url = normalize(String(page.url || "").replace(/[\/.-]/g, " "));
+    var desc = normalize(decodeEntities(page.description || ""));
+    var hay = normalize(decodeEntities([page.title, page.heading, page.description, page.text, page.url].join(" ")));
+    var qTokens = distinctiveTokens(expanded).filter(function (tok) { return !SYNONYMS[tok] || SYNONYMS[tok] === tok; });
+    if (!qTokens.length) qTokens = tokens(expanded).filter(function (tok) { return tok.length > 1 && (!SYNONYMS[tok] || SYNONYMS[tok] === tok); });
     if (!qTokens.length) return 0;
+    var titleWords = tokens(title + " " + url);
+    var descWords = tokens(desc);
+    var hayWords = tokens(hay);
     var score = 0;
-    var title = normalize(page.heading || page.title || "");
-      if (title === query || title.indexOf(query) !== -1) score += 40;
-      tokens(title).forEach(function (word) {
-        qTokens.forEach(function (tok) {
-          if (fuzzyToken(tok, word) >= 0.7) score += 16;
-        });
-      });
-    if (hay.indexOf(query) !== -1) score += 18;
+    var matched = 0;
+    if (title === query || title.indexOf(query) !== -1) score += 40;
     qTokens.forEach(function (tok) {
-      if (tok.length < 2) return;
-      if (title.indexOf(tok) !== -1) score += 10;
-      else if (hay.indexOf(tok) !== -1) score += 4;
-      else {
-        var words = hay.split(" ");
-        var best = 0;
-        for (var i = 0; i < words.length; i++) best = Math.max(best, fuzzyToken(tok, words[i]));
-        score += best * 8;
+      var titleHit = wordHit(tok, titleWords);
+      var descHit = wordHit(tok, descWords);
+      var hayHit = wordHit(tok, hayWords);
+      if (titleHit) {
+        score += 18 * titleHit;
+        matched += 1;
+      } else if (descHit) {
+        score += 8 * descHit;
+        matched += 1;
+      } else if (hayHit && tok.length >= 5) {
+        score += 4 * hayHit;
+        matched += 0.5;
       }
     });
+    if (matched < Math.min(qTokens.length, qTokens.length > 1 ? 1 : 1)) return 0;
+    if (qTokens.length >= 2 && matched < 1.5) return 0;
     var kind = pageKind(page);
     if (kind === "service") score += 3;
     if (kind === "tool") score += 2;
+    if (/\/services\.html$/.test(page.url || "") && qTokens.indexOf("services") !== -1) score += 24;
     return score;
   }
 
@@ -354,10 +398,15 @@
 
   function matchMake(query) {
     var parts = tokens(query);
+    var meaningful = parts.filter(function (part) { return !STOPWORDS[part]; });
+    if (meaningful.length && meaningful.every(function (part) { return PLACE_WORDS[part]; })) return "";
+    var hasMakeWord = parts.some(function (part) { return part === "chevy" || part === "chevrolet" || part === "truck"; });
     for (var i = 0; i < parts.length; i++) {
+      if (parts[i] === "colorado" && !hasMakeWord) continue;
       if (MAKE_ALIASES[parts[i]]) return MAKE_ALIASES[parts[i]];
     }
     var q = normalize(query);
+    if (q === "colorado" || q === "colorado springs") return "";
     if (MAKE_ALIASES[q]) return MAKE_ALIASES[q];
     return "";
   }
@@ -391,7 +440,7 @@
     return {
       url: extra.url || page.url,
       title: extra.title || displayTitle(page),
-      desc: shortDesc(extra.desc || page.description || ""),
+      desc: shortDesc(decodeEntities(extra.desc || page.description || "")),
       kind: extra.kind || pageKind(page),
       price: extra.price || "",
       badge: extra.badge || "",
@@ -468,7 +517,11 @@
     });
     var scored = pages.map(function (page) {
       return { page: page, score: scorePage(page, query, expanded) };
-    }).filter(function (row) { return row.score >= 8; }).sort(function (a, b) { return b.score - a.score; });
+    }).filter(function (row) { return row.score >= 16; }).sort(function (a, b) { return b.score - a.score; });
+    if (scored.length) {
+      var floor = Math.max(16, scored[0].score * 0.45);
+      scored = scored.filter(function (row) { return row.score >= floor; });
+    }
 
     var recommended = null;
     var tools = [];

@@ -42,7 +42,7 @@
     var link = document.createElement("link");
     link.id = "tfa-search-css";
     link.rel = "stylesheet";
-    link.href = "/css/site-search.css?v=2";
+    link.href = "/css/site-search.css?v=3";
     document.head.appendChild(link);
   }
 
@@ -69,8 +69,8 @@
   function preload() {
     if (loading) return loading;
     loadCss();
-    loading = loadScript("/js/search-engine.js?v=1").then(function () {
-      return loadScript("/js/site-search.js?v=1");
+    loading = loadScript("/js/search-engine.js?v=2").then(function () {
+      return loadScript("/js/site-search.js?v=2");
     }).then(function () {
       if (pendingOpen && window.TFASearch && window.TFASearch.open) {
         pendingOpen = false;
@@ -87,7 +87,7 @@
     if (!overlay) {
       overlay = document.createElement("div");
       overlay.id = "tfa-search-overlay";
-      overlay.innerHTML = '<div class="ss-dialog" role="dialog" aria-modal="true" aria-labelledby="tfa-search-title"><div class="ss-head"><div class="ss-titlebar"><h2 class="ss-title" id="tfa-search-title">Search TrueFix Auto</h2><button class="ss-close" type="button" aria-label="Close search">Close</button></div><div class="ss-inputwrap"><input id="tfa-search-input" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search services, symptoms, or codes" placeholder="Search services, symptoms, or codes" data-clarity-mask="true"><button class="ss-clear" type="button" aria-label="Clear search" hidden>×</button></div></div><div class="ss-body" id="tfa-search-body"></div><div class="ss-footer"><div class="ss-actions"><button class="ss-action ss-book" type="button">Schedule Service</button><a class="ss-action ss-call" href="tel:+17198773191">Call TrueFix</a></div></div></div>';
+      overlay.innerHTML = '<div class="ss-dialog" role="dialog" aria-modal="true" aria-labelledby="tfa-search-title"><div class="ss-head"><div class="ss-titlebar"><h2 class="ss-title" id="tfa-search-title">Search TrueFix Auto</h2><button class="ss-close" type="button" aria-label="Close search">Close</button></div><div class="ss-inputwrap"><input id="tfa-search-input" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search services, symptoms, or codes" placeholder="Search services or codes" data-clarity-mask="true"><button class="ss-clear" type="button" aria-label="Clear search" hidden>×</button></div></div><div class="ss-body" id="tfa-search-body"></div><div class="ss-footer"><div class="ss-actions"><button class="ss-action ss-book" type="button">Schedule Service</button><a class="ss-action ss-call" href="tel:+17198773191">Call TrueFix</a></div></div></div>';
       document.body.appendChild(overlay);
     }
     overlay.hidden = false;

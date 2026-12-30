@@ -57,7 +57,7 @@
   function loadIndex() {
     if (index) return Promise.resolve(index);
     if (indexPromise) return indexPromise;
-    indexPromise = fetch("/search.json", { credentials: "same-origin" }).then(function (res) {
+    indexPromise = fetch("/search.json?v=2", { credentials: "same-origin" }).then(function (res) {
       if (!res.ok) throw new Error("index");
       return res.json();
     }).then(function (data) {
@@ -201,7 +201,7 @@
         '<div class="ss-head"><div class="ss-titlebar"><h2 class="ss-title" id="tfa-search-title">Search TrueFix Auto</h2>' +
         '<button class="ss-close" type="button" aria-label="Close search">' + ICONS.close + " Close</button></div>" +
         '<div class="ss-inputwrap">' + ICONS.search +
-        '<input id="tfa-search-input" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Search services, symptoms, or codes" placeholder="Search services, symptoms, or codes" data-clarity-mask="true">' +
+        '<input id="tfa-search-input" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Search services, symptoms, or codes" placeholder="Search services or codes" data-clarity-mask="true">' +
         '<button class="ss-clear" type="button" aria-label="Clear search" hidden>×</button></div></div>' +
         '<div class="ss-body" id="tfa-search-body"></div>' +
         '<div class="ss-footer"><div class="ss-actions">' +

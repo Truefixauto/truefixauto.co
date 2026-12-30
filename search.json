@@ -34,6 +34,7 @@ sitemap: false
 {% assign title_parts = raw | split: "<title>" %}
 {% if title_parts.size > 1 %}{% assign title = title_parts[1] | split: "</title>" | first | strip_html | strip %}{% endif %}
 {% endif %}
+{% assign title = title | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&#39;", "'" | replace: "&apos;", "'" | replace: "&amp;", "&" %}
 {% assign desc = page.description | default: "" | strip %}
 {% if desc == "" %}
 {% assign desc_parts = raw | split: 'name="description" content="' %}
@@ -43,12 +44,15 @@ sitemap: false
 {% assign desc_parts = raw | split: "name='description' content='" %}
 {% if desc_parts.size > 1 %}{% assign desc = desc_parts[1] | split: "'" | first | strip %}{% endif %}
 {% endif %}
+{% assign desc = desc | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&#39;", "'" | replace: "&apos;", "'" | replace: "&amp;", "&" %}
 {% assign heading = "" %}
 {% assign h1_parts = raw | split: "<h1" %}
 {% if h1_parts.size > 1 %}
 {% assign heading = h1_parts[1] | split: "</h1>" | first | split: ">" | last | strip_html | strip %}
 {% endif %}
+{% assign heading = heading | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&#39;", "'" | replace: "&apos;", "'" | replace: "&amp;", "&" %}
 {% assign body = raw | strip_html | normalize_whitespace | truncate: 720 %}
+{% assign body = body | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&#39;", "'" | replace: "&apos;", "'" | replace: "&amp;", "&" %}
 {% assign url = page.url | default: "" %}
 {% if url == "/index.html" %}{% assign url = "/" %}{% endif %}
 {% if url contains "/index.html" %}{% assign url = url | replace: "index.html", "" %}{% endif %}
