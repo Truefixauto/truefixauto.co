@@ -1213,7 +1213,17 @@
   document.addEventListener('click',function(e){
     var t=e.target&&e.target.closest&&e.target.closest('[onclick*="onShowBooking"], .btn-book, .tfa-cel-book, .tfa-insider-book, .tfa-drive-book');
     if(!t)return;
+    /* The fallback dialog's own Tekmetric link uses .btn-book. Let that
+       direct booking link, and the Call option beside it, work normally. */
+    if(t.closest&&t.closest('#tfa-book-fail'))return;
     if(typeof window.onShowBooking==='function')return;
+    /* Direct Tekmetric links, including the brake cards, should still open
+       the booking page when the scheduler function is unavailable. */
+    if(t.tagName==='A'){
+      var href=t.getAttribute('href')||'';
+      if(href.indexOf('booking.tekmetric.com')!==-1)return;
+      if(href&&href.charAt(0)!=='#'&&href.indexOf('javascript:')!==0&&href.indexOf('tel:')!==0)return;
+    }
     e.preventDefault();
     e.stopPropagation();
     if (e.stopImmediatePropagation) e.stopImmediatePropagation();
