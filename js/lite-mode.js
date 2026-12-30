@@ -3,6 +3,7 @@
   if (window.TFA_LITE) return;
 
   var KEY = "tfa-lite";
+  var SESSION = "tfa-lite-session";
   var root = document.documentElement;
   var nativeMatchMedia = window.matchMedia ? window.matchMedia.bind(window) : null;
   var patched = false;
@@ -15,6 +16,17 @@
     try {
       if (value) localStorage.setItem(KEY, value);
       else localStorage.removeItem(KEY);
+    } catch (err) {}
+  }
+
+  function readSession() {
+    try { return sessionStorage.getItem(SESSION) || ""; } catch (err) { return ""; }
+  }
+
+  function writeSession(value) {
+    try {
+      if (value) sessionStorage.setItem(SESSION, value);
+      else sessionStorage.removeItem(SESSION);
     } catch (err) {}
   }
 
@@ -31,13 +43,11 @@
     return navigator.connection || navigator.mozConnection || navigator.webkitConnection || null;
   }
 
-  function hasWebGL() {
-    try {
-      var canvas = document.createElement("canvas");
-      return !!(canvas.getContext("webgl") || canvas.getContext("experimental-webgl"));
-    } catch (err) {
-      return false;
-    }
+  function isPhone() {
+    var coarse = !!(nativeMatchMedia && nativeMatchMedia("(pointer: coarse)").matches);
+    var shortSide = Math.min(window.screen && window.screen.width || 0, window.screen && window.screen.height || 0);
+    var narrow = (window.innerWidth || 0) <= 900 || shortSide <= 900;
+    return coarse && narrow;
   }
 
   function reducedMotion() {
@@ -45,33 +55,46 @@
   }
 
   function detect() {
-    var forced = queryFlag();
-    if (forced === "lite") return { on: true, reason: "query", saved: readStore() };
-    if (forced === "full") return { on: false, reason: "query", saved: readStore() };
-
     var saved = readStore();
+    var forced = queryFlag();
+    if (forced === "lite") {
+      writeSession("lite");
+      return { on: true, reason: "query", saved: saved };
+    }
+    if (forced === "full") {
+      writeSession("");
+      return { on: false, reason: "query", saved: saved };
+    }
+
     if (saved === "lite") return { on: true, reason: "saved", saved: saved };
     if (saved === "full") return { on: false, reason: "saved", saved: saved };
 
+    if (readSession() === "lite") return { on: true, reason: "session", saved: saved };
+
+    if (!isPhone()) return { on: false, reason: "default", saved: saved };
+
     var conn = connection();
-    if (conn && conn.saveData) return { on: true, reason: "save-data", saved: saved };
+    if (conn && conn.saveData) {
+      writeSession("lite");
+      return { on: true, reason: "save-data", saved: saved };
+    }
     if (conn && (conn.effectiveType === "slow-2g" || conn.effectiveType === "2g")) {
+      writeSession("lite");
       return { on: true, reason: "slow-network", saved: saved };
     }
 
     var memory = navigator.deviceMemory;
     if (typeof memory === "number" && memory > 0 && memory <= 2) {
+      writeSession("lite");
       return { on: true, reason: "low-memory", saved: saved };
     }
-
-    if (!hasWebGL()) return { on: true, reason: "no-webgl", saved: saved };
 
     return { on: false, reason: "default", saved: saved };
   }
 
   function fakeReduceQuery(query) {
     var listeners = [];
-    var mql = {
+    return {
       matches: true,
       media: query,
       onchange: null,
@@ -83,7 +106,6 @@
       },
       dispatchEvent: function () { return false; }
     };
-    return mql;
   }
 
   function patchMotion() {
@@ -105,15 +127,15 @@
       "animation-duration:.01ms!important;animation-iteration-count:1!important;" +
       "transition-duration:.01ms!important;scroll-behavior:auto!important}" +
       "html.tfa-lite .tfa-reveal,html.tfa-lite .has-scroll-reveal .tfa-reveal{opacity:1!important;transform:none!important}" +
-      ".tfa-lite-switch{margin:8px 0 0;font-size:13px;line-height:1.35}" +
+      ".tfa-lite-switch{margin:12px auto 0;text-align:center;font-size:13px;line-height:1.35}" +
       ".tfa-lite-switch button{padding:0;border:0;background:none;color:#438B35;font:inherit;" +
       "text-decoration:underline;cursor:pointer;min-height:44px}" +
       "#tfa-lights .tfa-lite-switch button,#tfa-toolbox .tfa-lite-switch button," +
       "#tfa-codes .tfa-lite-switch button,#tfa-sample .tfa-lite-switch button," +
       "#tfa-fluids .tfa-lite-switch button{color:#B2D1A4}" +
+      ".footer .tfa-lite-switch button{color:#B2D1A4}" +
       "html.tfa-lite #tfa-lights .wl-stage-card,html.tfa-lite #tfa-lights .wl-toolbar{display:none!important}" +
-      "html.tfa-lite #tfa-lights #wl-fallback{display:block;margin:12px 0 0;padding:14px 16px;" +
-      "border:1px solid rgba(67,139,53,.55);border-radius:16px;background:#12181f;color:#F3EBDD}" +
+      "html.tfa-lite #tfa-lights #wl-fallback{display:none!important}" +
       "html.tfa-lite #tfa-lights .wl-stage:not(.is-ready)::after{content:none}" +
       "html.tfa-lite .tb-glow,html.tfa-lite .tb-beacon,html.tfa-lite .tb-hit,html.tfa-lite .tb-beacon::after," +
       "html.tfa-lite .dvi-scan-laser,html.tfa-lite .dvi-scan-sonar{animation:none!important}";
@@ -122,11 +144,10 @@
 
   function applyClass() {
     root.classList.toggle("tfa-lite", !!state.on);
-    root.classList.toggle("tfa-full", !state.on);
-    root.setAttribute("data-tfa-lite", state.on ? "1" : "0");
     if (state.on) {
       root.classList.remove("has-scroll-reveal");
       patchMotion();
+      injectCss();
     }
   }
 
@@ -134,35 +155,35 @@
     return !!(state.on || reducedMotion());
   }
 
-  function setMode(mode, persist) {
+  function reloadPage() {
+    try {
+      var url = new URL(window.location.href);
+      var changed = url.searchParams.has("lite") || url.searchParams.has("full");
+      url.searchParams.delete("lite");
+      url.searchParams.delete("full");
+      if (changed) history.replaceState(null, "", url.pathname + url.search + url.hash);
+    } catch (err) {}
+    window.location.reload();
+  }
+
+  function setMode(mode) {
     var next = mode === "lite" ? "lite" : "full";
-    if (persist !== false) writeStore(next);
+    writeStore(next);
+    writeSession("");
     state.on = next === "lite";
     state.reason = "saved";
     state.saved = next;
     applyClass();
-    try {
-      var url = new URL(window.location.href);
-      url.searchParams.delete("lite");
-      url.searchParams.delete("full");
-      window.location.replace(url.pathname + url.search + url.hash);
-    } catch (err) {
-      window.location.reload();
-    }
-  }
-
-  function heavierPage() {
-    var id = document.body && document.body.id;
-    return id === "tfa-lights" || id === "tfa-toolbox" || id === "tfa-home" ||
-      id === "tfa-sample" || id === "tfa-fluids" || id === "tfa-codes" ||
-      id === "tfa-vin" || id === "tfa-due" || id === "tfa-recall" || id === "tfa-safe";
+    reloadPage();
   }
 
   function mountSwitch() {
     if (!document.body || document.getElementById("tfa-lite-switch")) return;
-    if (!heavierPage() && !state.on) return;
-    var host = document.querySelector("main .hero .hero-inner") || document.querySelector("main .hero") || document.querySelector("main");
-    if (!host) return;
+    var home = document.body.id === "tfa-home";
+    var showLiteExit = !!state.on;
+    var showReturn = !state.on && state.saved === "full";
+    if (!showLiteExit && !showReturn) return;
+
     var wrap = document.createElement("p");
     wrap.className = "tfa-lite-switch";
     wrap.id = "tfa-lite-switch";
@@ -171,14 +192,24 @@
     btn.textContent = state.on ? "Use full visuals" : "Use lite mode";
     btn.setAttribute("aria-pressed", state.on ? "true" : "false");
     btn.addEventListener("click", function () {
-      setMode(state.on ? "full" : "lite", true);
+      setMode(state.on ? "full" : "lite");
     });
     wrap.appendChild(btn);
-    host.appendChild(wrap);
+
+    if (showReturn || (showLiteExit && home)) {
+      injectCss();
+      var foot = document.querySelector(".footer .wrap") || document.querySelector(".footer");
+      if (foot) foot.appendChild(wrap);
+      return;
+    }
+
+    injectCss();
+    var host = document.querySelector("main .hero .hero-inner") || document.querySelector("main .hero") || document.querySelector("main");
+    if (host) host.appendChild(wrap);
   }
 
   function watchFrames() {
-    if (state.on || state.saved === "full" || navigator.webdriver) return;
+    if (state.on || state.saved === "full" || !isPhone() || navigator.webdriver) return;
     if (typeof window.requestAnimationFrame !== "function") return;
     var startAt = 0;
     var last = 0;
@@ -211,9 +242,8 @@
       if (avg < 20 && slow / frames >= 0.45) {
         state.on = true;
         state.reason = "slow-frames";
-        writeStore("lite");
+        writeSession("lite");
         applyClass();
-        injectCss();
         mountSwitch();
         try { window.dispatchEvent(new Event("tfa-lite-change")); } catch (err) {}
       }
@@ -235,15 +265,15 @@
     isLite: function () { return !!state.on; },
     quiet: quiet,
     setMode: setMode,
-    watchFrames: watchFrames
+    watchFrames: watchFrames,
+    isPhone: isPhone
   };
 
   applyClass();
-  injectCss();
 
   function ready() {
     mountSwitch();
-    if (heavierPage() || document.getElementById("wl-canvas") || document.getElementById("tb-stage")) {
+    if (isPhone() && (document.getElementById("wl-canvas") || document.getElementById("tb-stage") || document.body.id === "tfa-home")) {
       watchFrames();
     }
   }

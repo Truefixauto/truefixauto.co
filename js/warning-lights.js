@@ -236,7 +236,7 @@ function bindDom() {
   mobileSlot = document.getElementById("wl-mobile-slot");
 }
 
-const reduceMotion = (window.TFA_LITE && TFA_LITE.quiet && TFA_LITE.quiet()) || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduceMotion = document.documentElement.classList.contains("tfa-lite") || (window.TFA_LITE && TFA_LITE.quiet && TFA_LITE.quiet()) || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const iconCache = {};
 let THREE = null;
 let sceneApi = null;
@@ -913,15 +913,21 @@ window.__tfaLightsDispose = function () {
 };
 
 function liteCluster() {
-  return !!(window.TFA_LITE && TFA_LITE.isLite && TFA_LITE.isLite());
+  return document.documentElement.classList.contains("tfa-lite") || !!(window.TFA_LITE && TFA_LITE.isLite && TFA_LITE.isLite());
+}
+
+function hasWebGL() {
+  if (!window.WebGLRenderingContext) return false;
+  try {
+    const probe = document.createElement("canvas");
+    return !!(probe.getContext("webgl") || probe.getContext("experimental-webgl"));
+  } catch (err) {
+    return false;
+  }
 }
 
 function showLiteCluster() {
-  if (fallback) {
-    fallback.hidden = false;
-    const library = document.querySelector(".wl-library");
-    if (library && library.parentNode) library.parentNode.insertBefore(fallback, library);
-  }
+  if (fallback) fallback.hidden = true;
   if (stage) stage.classList.add("is-ready", "is-lite");
   const card = document.querySelector(".wl-stage-card");
   const toolbar = document.querySelector(".wl-toolbar");
@@ -942,7 +948,7 @@ function bootFullCluster() {
   }
 }
 
-if (liteCluster() || !canvas || !window.WebGLRenderingContext) {
+if (liteCluster() || !canvas || !hasWebGL()) {
   showLiteCluster();
 } else {
   import("./vendor/three.module.min.js").then((mod) => {
