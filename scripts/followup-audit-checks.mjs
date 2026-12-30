@@ -61,6 +61,9 @@ await context.route("**/*", (route) => {
   if (/googletagmanager\.com|google-analytics\.com|clarity\.ms|analytics\.google\.com|G-QNPCPGHSTY|znkiz37swa/i.test(url)) {
     return route.abort();
   }
+  if (/booking\.tekmetric\.com/i.test(url)) {
+    return route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>Tekmetric booking</title><p>Direct booking page</p>" });
+  }
   return route.continue();
 });
 
@@ -150,9 +153,70 @@ try {
   const fallbackVisible = await book.locator("#tfa-book-fail:not([hidden])").count();
   assert("missing booking function shows choice fallback", fallbackVisible > 0);
   assert("missing booking function does not auto-navigate to tel:", telNav.length === 0, telNav.join(","));
+  const callHref = await book.locator("#tfa-book-fail a.btn-call").getAttribute("href");
+  assert("fallback keeps a separate Call TrueFix option", callHref === "tel:+17198773191", callHref || "");
+  const tekHref = await book.locator("#tfa-book-fail a.btn-book").getAttribute("href");
+  assert("fallback Tekmetric link points at the shop booking page", /booking\.tekmetric\.com\/\?shop=3cb3215a-6490-4fc7-a79a-b58e09e67d48/.test(tekHref || ""), tekHref || "");
+
+  const popupPromise = book.waitForEvent("popup", { timeout: 5000 }).catch(() => null);
+  await book.locator("#tfa-book-fail a.btn-book").click();
+  const popup = await popupPromise;
+  await book.waitForTimeout(300);
+  const popupUrl = popup ? popup.url() : "";
+  const fallbackStillOnly = !popup && (await book.locator("#tfa-book-fail:not([hidden])").count()) > 0 && book.url().includes("/contact.html");
+  assert("fallback Tekmetric link opens direct booking when the booking function is undefined", /booking\.tekmetric\.com/.test(popupUrl), popupUrl || "no popup");
+  assert("fallback Tekmetric link does not reopen the fallback dialog", !fallbackStillOnly, book.url());
+  if (popup) await popup.close();
+  await book.close();
+
+  async function assertDirectBookingLink(pagePath, selector, label) {
+    const page = await context.newPage();
+    await page.goto(origin + pagePath + "?no_analytics=1", { waitUntil: "domcontentloaded" });
+    await page.evaluate(() => {
+      window.onShowBooking = undefined;
+    });
+    const link = page.locator(selector).first();
+    assert(label + " is present", (await link.count()) > 0);
+    const href = (await link.getAttribute("href")) || "";
+    assert(label + " points at Tekmetric booking", /booking\.tekmetric\.com/.test(href), href);
+    const cardPopupPromise = page.waitForEvent("popup", { timeout: 1500 }).catch(() => null);
+    await link.click();
+    const cardPopup = await cardPopupPromise;
+    await page.waitForTimeout(400);
+    const opened = (cardPopup && cardPopup.url()) || page.url();
+    const trapped = !/booking\.tekmetric\.com/.test(opened) && (await page.locator("#tfa-book-fail:not([hidden])").count()) > 0;
+    assert(label + " opens Tekmetric when the booking function is undefined", /booking\.tekmetric\.com/.test(opened), opened);
+    assert(label + " is not trapped by the booking fallback", !trapped, opened);
+    if (cardPopup) await cardPopup.close();
+    await page.close();
+  }
+
+  async function assertScheduleButtonFallback(pagePath, label) {
+    const page = await context.newPage();
+    await page.goto(origin + pagePath + "?no_analytics=1", { waitUntil: "domcontentloaded" });
+    await page.evaluate(() => {
+      window.onShowBooking = undefined;
+    });
+    await page.locator("button.btn-book").first().click();
+    await page.waitForSelector("#tfa-book-fail:not([hidden])", { timeout: 3000 });
+    assert(label + " shows the booking fallback when the booking function is undefined", (await page.locator("#tfa-book-fail:not([hidden])").count()) > 0);
+    const schedulePopupPromise = page.waitForEvent("popup", { timeout: 5000 }).catch(() => null);
+    await page.locator("#tfa-book-fail a.btn-book").click();
+    const schedulePopup = await schedulePopupPromise;
+    const scheduleUrl = schedulePopup ? schedulePopup.url() : page.url();
+    assert(label + " fallback Tekmetric link opens direct booking", /booking\.tekmetric\.com/.test(scheduleUrl), scheduleUrl);
+    if (schedulePopup) await schedulePopup.close();
+    await page.close();
+  }
+
+  await assertDirectBookingLink("/brake-repair-colorado-springs.html", 'a.ex-card[href*="booking.tekmetric.com"]', "brake repair card");
+  await assertDirectBookingLink("/", 'a.why-card[href*="booking.tekmetric.com"]', "homepage brake card");
+  await assertScheduleButtonFallback("/blog/clicking-when-you-turn-bad-cv-axle.html", "CV axle post");
+  await assertScheduleButtonFallback("/blog/battery-or-alternator-how-to-tell-which-one-failed.html", "battery post");
+
   const shared = fs.readFileSync(path.join(ROOT, "js/site-shared.js"), "utf8");
   assert("footer helper no longer auto-dials", !/location\.href\s*=\s*['"]tel:\+17198773191['"]/.test(shared));
-  await book.close();
+  assert("booking handler excludes the fallback dialog", /closest\('#tfa-book-fail'\)/.test(shared));
 } finally {
   await browser.close();
   server.close();
