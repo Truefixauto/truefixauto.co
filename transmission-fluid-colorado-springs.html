@@ -36,7 +36,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/img/hero/shop-bays-780.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
-<link rel="stylesheet" href="css/site.css?v=108">
+<link rel="stylesheet" href="css/site.css?v=109">
 <link rel="stylesheet" href="css/site-shared.css?v=15">
 <link rel="stylesheet" href="css/toolbox-embed.css?v=4">
 <link rel="stylesheet" href="css/compact-fluid-checker.css?v=3">
@@ -81,10 +81,10 @@ layout: null
     <h2>Signs to watch</h2>
     <p>Late shifts, a burnt smell, or a service the owner's manual calls for.</p>
     <div class="sign-row">
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Late or harsh shifts</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Burnt smell from the fluid</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>A spot under the transmission</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Service light or a maintenance message</p></div>
+      <div class="sign" data-why="Late or harsh shifts can mean the fluid is old, low, or burnt. Checking the level and condition shows whether a fluid service is the right first step."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Late or harsh shifts</p></div>
+      <div class="sign" data-why="Burnt-smelling fluid has been overheated and no longer protects the transmission well. Dark, burnt fluid is a reason to service it and look for the cause of the heat."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Burnt smell from the fluid</p></div>
+      <div class="sign" data-why="A red or brown spot under the transmission can be a fluid leak from a pan, line, or seal. Low fluid causes shift problems, so the leak should be found."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>A spot under the transmission</p></div>
+      <div class="sign" data-why="A service light or maintenance message can include the transmission-fluid interval. Checking the fluid against that reminder keeps the service from being skipped."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Service light or a maintenance message</p></div>
     </div>
     {% include warning-light-pill.html light="trans" copy="Low or burnt fluid can overheat the transmission. Seeing this light on your dash?" %}
   </div>
@@ -156,6 +156,6 @@ layout: null
 </main>
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
-<script src="js/site.js?v=43" defer></script>
+<script src="js/site.js?v=44" defer></script>
 </body>
 </html>

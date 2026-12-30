@@ -416,6 +416,48 @@ function runStatic() {
     if (pages.length > 1) report.fail("title-unique", pages.join(", "), `duplicate title "${title}"`);
   }
 
+  const genericSign = /This sign is worth a look|This note is here so the reason for the check stays clear/i;
+  const siteJsPath = path.join(siteDir, "js", "site.js");
+  report.check("sign-why");
+  if (!fs.existsSync(siteJsPath)) {
+    report.fail("sign-why", "js/site.js", "built site.js is missing");
+  } else {
+    const siteJs = fs.readFileSync(siteJsPath, "utf8");
+    if (genericSign.test(siteJs)) {
+      report.fail("sign-why", "js/site.js", "generic symptom fallback text is still in site.js");
+    }
+    if (!/data-why/.test(siteJs)) {
+      report.fail("sign-why", "js/site.js", "armSigns no longer reads data-why from each card");
+    }
+  }
+  for (const file of htmlFiles) {
+    const rel = relSite(file);
+    const html = fs.readFileSync(file, "utf8");
+    if (isRedirect(html)) continue;
+    const cards = [...html.matchAll(/<div\b([^>]*)>/gi)].filter((card) => {
+      const className = attr(`<div${card[1]}>`, "class") || "";
+      return className.split(/\s+/).includes("sign");
+    });
+    if (!cards.length) continue;
+    for (const card of cards) {
+      report.check("sign-why");
+      const tag = `<div${card[1]}>`;
+      const className = attr(tag, "class") || "";
+      const after = html.slice(card.index + card[0].length, card.index + card[0].length + 800);
+      const label = stripTags((after.match(/<p\b[^>]*>([\s\S]*?)<\/p>/i) || [])[1] || "").replace(/\s+/g, " ").trim();
+      if (/\bsign-plain\b/.test(className)) {
+        if (attr(tag, "data-why")) {
+          report.fail("sign-why", rel, `plain card "${label}" should not carry expandable details`);
+        }
+        continue;
+      }
+      const why = decodeEntities(attr(tag, "data-why") || "").replace(/\s+/g, " ").trim();
+      if (!why) report.fail("sign-why", rel, `symptom card "${label}" is missing a specific data-why explanation`);
+      else if (genericSign.test(why)) report.fail("sign-why", rel, `symptom card "${label}" still uses generic fallback text`);
+      else if (why.length < 40) report.fail("sign-why", rel, `symptom card "${label}" explanation is too short`);
+    }
+  }
+
   const sitemapPath = path.join(siteDir, "sitemap.xml");
   report.check("search");
   if (!fs.existsSync(sitemapPath)) {
@@ -530,7 +572,7 @@ async function runPlaywright(report) {
       });
       await context.route("**/*", (route) => {
         const url = route.request().url();
-        if (/googletagmanager\.com|google-analytics\.com|clarity\.ms|analytics\.google\.com/i.test(url)) {
+        if (/googletagmanager\.com|google-analytics\.com|clarity\.ms|analytics\.google\.com|G-QNPCPGHSTY|znkiz37swa/i.test(url)) {
           return route.abort();
         }
         return route.continue();
@@ -565,7 +607,7 @@ async function runPlaywright(report) {
     const vinContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
     await vinContext.route("**/*", (route) => {
       const url = route.request().url();
-      if (/googletagmanager\.com|google-analytics\.com|clarity\.ms|analytics\.google\.com/i.test(url)) return route.abort();
+      if (/googletagmanager\.com|google-analytics\.com|clarity\.ms|analytics\.google\.com|G-QNPCPGHSTY|znkiz37swa/i.test(url)) return route.abort();
       return route.continue();
     });
     const vin = "1HGCM82633A004352";

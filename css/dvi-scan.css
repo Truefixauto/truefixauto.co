@@ -73,6 +73,7 @@
   text-align: center;
   text-transform: uppercase;
 }
+.dvi-scan-art { cursor: pointer; }
 .dvi-scan-dot {
   position: absolute;
   left: var(--x);
@@ -80,13 +81,15 @@
   z-index: 2;
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 24px;
+  height: 24px;
   margin: 0;
   padding: 0;
   border: 0;
   border-radius: 50%;
   background: transparent;
+  overflow: visible;
+  pointer-events: none;
   transform: translate(-50%, -50%);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;

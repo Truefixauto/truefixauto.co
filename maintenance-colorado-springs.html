@@ -36,7 +36,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/img/hero/shop-bays-780.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
-<link rel="stylesheet" href="css/site.css?v=108">
+<link rel="stylesheet" href="css/site.css?v=109">
 <link rel="stylesheet" href="css/site-shared.css?v=15">
 <link rel="stylesheet" href="css/oil-change-calculator.css?v=6">
 <link rel="stylesheet" href="css/toolbox-embed.css?v=4">
@@ -86,10 +86,10 @@ layout: null
     <h2>Signs to watch</h2>
     <p>The list in the owner's manual, not a package we invented.</p>
     <div class="sign-row">
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Oil life monitor is on</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>A mileage service is due</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Time has passed since the last visit</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>You want the list checked, not guessed</p></div>
+      <div class="sign" data-why="An oil-life monitor uses mileage, temperature, and driving conditions to say the oil is due. Servicing it when the monitor asks keeps the interval from stretching too far."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Oil life monitor is on</p></div>
+      <div class="sign" data-why="Mileage-based services such as filters, fluids, and inspections come due even when the car still feels fine. Checking the schedule against the odometer shows what is actually due."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>A mileage service is due</p></div>
+      <div class="sign" data-why="Some fluids and inspections are due by time as well as miles. If a year or more has passed, a maintenance visit can catch items the odometer alone would miss."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Time has passed since the last visit</p></div>
+      <div class="sign" data-why="A maintenance visit is a chance to compare the car with the factory schedule and what is actually worn. That list is clearer than guessing from memory."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>You want the list checked, not guessed</p></div>
     </div>
   </div>
 </section>
@@ -172,6 +172,6 @@ layout: null
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
 <script src="js/oil-change-calculator.js?v=7" defer></script>
-<script src="js/site.js?v=43" defer></script>
+<script src="js/site.js?v=44" defer></script>
 </body>
 </html>

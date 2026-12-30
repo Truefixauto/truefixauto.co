@@ -1081,13 +1081,13 @@ tfaReady(function () {
     if (!document.querySelector('link[data-tfa-progress-css]')) {
       var css = document.createElement("link");
       css.rel = "stylesheet";
-      css.href = root + "css/page-progress.css?v=10";
+      css.href = root + "css/page-progress.css?v=11";
       css.setAttribute("data-tfa-progress-css", "1");
       document.head.appendChild(css);
     }
     if (document.querySelector('script[data-tfa-progress-js]')) return;
     var script = document.createElement("script");
-    script.src = root + "js/page-progress.js?v=12";
+    script.src = root + "js/page-progress.js?v=13";
     script.defer = true;
     script.setAttribute("data-tfa-progress-js", "1");
     document.body.appendChild(script);
@@ -1201,48 +1201,25 @@ tfaReady(function () {
     });
   }
 
-  var WHY = {
-    "Squealing or grinding": "A squeal or grind often means the pads or shoes are worn. Checking it early helps us see whether the rotors or drums are still in good shape.",
-    "Soft or low pedal": "A soft or low pedal can mean air, a leak, or worn fluid in the brake system. An early look helps keep stopping power where it should be.",
-    "Pulling when braking": "A pull under braking can come from uneven pads, a sticking caliper, or a tire issue. Finding it early keeps the stop straight and predictable.",
-    "Vibration in the wheel or pedal": "A shake in the wheel or pedal often points to rotor wear or a related brake issue. Checking it early helps avoid extra wear.",
-    "Brake light on": "A brake light is the car asking for a look at fluid, pads, or the parking brake. We check the cause before any work starts.",
-    "Longer stops": "If the car takes longer to stop, the brakes may be worn or the fluid may be tired. An early inspection helps keep the stop short and even.",
-    "Check engine light on": "A check engine light means the computer stored a fault. Testing early helps us find the cause instead of guessing at parts.",
-    "Squeal or grind when stopping": "Noise on a stop often starts with pad wear. Looking early can keep a simple pad job from turning into rotor work.",
-    "Shake in the steering wheel on stops": "A shake while stopping often comes from uneven rotor wear. Checking it early helps us confirm the cause.",
-    "Clicking or popping when turning": "Clicks or pops in a turn often point to a worn CV joint. An early look helps keep the axle from failing on the road.",
-    "Clunk over bumps": "A clunk over bumps can come from worn suspension joints or links. Checking it early helps keep the car planted.",
-    "Overheating": "Overheating can come from low coolant, a stuck thermostat, or a weak water pump. An early check helps protect the engine.",
-    "Sweet smell": "A sweet smell often means coolant is leaking. Finding the leak early helps avoid a roadside overheat.",
-    "Battery light on": "A battery light usually means the charging system needs a test. Checking it early helps avoid a no-start later.",
-    "No start": "A no-start can be the battery, starter, or fuel system. Testing first tells us which one it is.",
-    "Warm air from the vents": "Warm air from the vents often means the AC needs a leak check or a recharge. An early look helps before the heat of the day.",
-    "Uneven tire wear": "Uneven wear can come from alignment, pressure, or worn suspension. Checking it early helps the next set of tires last.",
-    "Pull to one side": "A pull can come from alignment, tire pressure, or a brake issue. An early look helps keep the car tracking straight."
-  };
-
-  function whyFor(label) {
-    if (WHY[label]) return WHY[label];
-    if (label.length > 70) {
-      return "This note is here so the reason for the check stays clear. Looking early helps us confirm what is going on before it grows into a bigger repair.";
-    }
-    return "This sign is worth a look. Checking it early helps TrueFix Auto find the cause and explain the next step before any work starts.";
+  function whyFor(box) {
+    return String(box.getAttribute("data-why") || "").replace(/\s+/g, " ").trim();
   }
 
   function armSigns() {
     document.querySelectorAll(".sign").forEach(function (box) {
-      if (box.classList.contains("is-tap")) return;
+      if (box.classList.contains("is-tap") || box.classList.contains("sign-plain")) return;
       var labelNode = box.querySelector("p");
       var label = labelNode ? (labelNode.textContent || "").replace(/\s+/g, " ").trim() : "";
       if (!label) return;
+      var whyText = whyFor(box);
+      if (!whyText) return;
       box.classList.add("is-tap");
       box.setAttribute("role", "button");
       box.setAttribute("tabindex", "0");
       box.setAttribute("aria-expanded", "false");
       var why = document.createElement("p");
       why.className = "sign-why";
-      why.textContent = whyFor(label);
+      why.textContent = whyText;
       box.appendChild(why);
       var pinned = false;
       var hovering = false;

@@ -36,7 +36,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/img/hero/shop-bays-780.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
-<link rel="stylesheet" href="css/site.css?v=108">
+<link rel="stylesheet" href="css/site.css?v=109">
 <link rel="stylesheet" href="css/site-shared.css?v=15">
 <link rel="stylesheet" href="css/toolbox-embed.css?v=4">
 <style id="info-sharp">
@@ -87,10 +87,10 @@ layout: null
     <h2>Signs to watch</h2>
     <p>Here is what we look for before we name the repair.</p>
     <div class="sign-row">
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Slip or flare between gears</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Harsh or delayed engagement</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Will not move in drive or reverse</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>A whine that changes with speed</p></div>
+      <div class="sign" data-why="A slip or flare between gears means the transmission is not holding the next gear cleanly. Testing shows whether fluid service is enough or the unit needs replacement."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Slip or flare between gears</p></div>
+      <div class="sign" data-why="A harsh or delayed engagement into drive or reverse can come from low fluid, a control fault, or internal wear. Diagnosis comes before any replacement decision."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Harsh or delayed engagement</p></div>
+      <div class="sign" data-why="If the engine runs but the car will not move in drive or reverse, the transmission may have lost hydraulic pressure or a drive path. That needs a test, not more driving."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Will not move in drive or reverse</p></div>
+      <div class="sign" data-why="A whine that changes with road speed can come from the transmission or a related driveline part. Listening in different gears helps locate it."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>A whine that changes with speed</p></div>
     </div>
   </div>
 </section>
@@ -195,6 +195,6 @@ layout: null
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
 <script src="js/code-lookup-data.js?v=2" defer></script>
 <script src="js/obd2-lookup-card.js?v=5" defer></script>
-<script src="js/site.js?v=43" defer></script>
+<script src="js/site.js?v=44" defer></script>
 </body>
 </html>

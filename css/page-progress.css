@@ -78,28 +78,44 @@ main header.hero {
 .tfa-swipe-dots {
   display: none;
   justify-content: center;
-  gap: 6px;
-  margin: 10px 0 0;
+  align-items: center;
+  gap: 0;
+  margin: 4px 0 0;
+  min-height: 40px;
 }
 .tfa-swipe-dot {
-  width: 7px;
-  height: 7px;
+  position: relative;
+  width: 24px;
+  height: 40px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: rgba(17, 17, 17, 0.22);
+  border-radius: 0;
+  background: transparent;
   cursor: pointer;
   touch-action: manipulation;
 }
-.tfa-swipe-dot.is-active { background: var(--green-btn); }
+.tfa-swipe-dot::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: rgba(17, 17, 17, 0.22);
+}
+.tfa-swipe-dot.is-active::before { background: var(--green-btn); }
 #tfa-home .rev-grid:focus {
   outline: 2px solid var(--green-btn);
   outline-offset: 3px;
 }
 #tfa-sample .tfa-swipe-dot,
-#tfa-toolbox .tfa-swipe-dot { background: rgba(243, 236, 220, 0.28); }
-#tfa-sample .tfa-swipe-dot.is-active,
-#tfa-toolbox .tfa-swipe-dot.is-active { background: #4ade80; }
+#tfa-toolbox .tfa-swipe-dot { background: transparent; }
+#tfa-sample .tfa-swipe-dot::before,
+#tfa-toolbox .tfa-swipe-dot::before { background: rgba(243, 236, 220, 0.28); }
+#tfa-sample .tfa-swipe-dot.is-active::before,
+#tfa-toolbox .tfa-swipe-dot.is-active::before { background: #4ade80; }
 #tfa-sample,
 #tfa-sample main,
 #tfa-sample .si-wrap,
@@ -144,14 +160,15 @@ main header.hero {
   .tfa-swipe-wrap {
     position: relative;
     width: 100%;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: visible;
   }
   .tfa-swipe-wrap::after {
     content: "";
     position: absolute;
     top: 0;
     right: 0;
-    bottom: 18px;
+    bottom: 44px;
     width: 28px;
     pointer-events: none;
     background: linear-gradient(90deg, rgba(243, 236, 220, 0) 0%, rgba(243, 236, 220, 0.88) 100%);

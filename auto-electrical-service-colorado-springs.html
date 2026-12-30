@@ -36,7 +36,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/img/hero/shop-bays-780.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
-<link rel="stylesheet" href="css/site.css?v=108">
+<link rel="stylesheet" href="css/site.css?v=109">
 <link rel="stylesheet" href="css/site-shared.css?v=15">
 <link rel="stylesheet" href="css/toolbox-embed.css?v=4">
 <style id="info-sharp">
@@ -87,10 +87,10 @@ layout: null
     <h2>Signs to watch</h2>
     <p>Here is what we look for before we name the repair.</p>
     <div class="sign-row">
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Battery dies while parked</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Lights dim or flicker</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Window, lock, or blower quits</p></div>
-      <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>No crank, or a click only</p></div>
+      <div class="sign" data-why="A battery that goes flat overnight often has a parasitic draw from a light, module, or accessory that stays awake. Measuring the draw after the car sits shows whether something is still pulling current."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Battery dies while parked</p></div>
+      <div class="sign" data-why="Dimming or flickering lights can come from a weak battery, a charging fault, or a poor ground. Voltage and connection checks find which part of the circuit is dropping out."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Lights dim or flicker</p></div>
+      <div class="sign" data-why="A window, lock, or blower that stops can be a switch, motor, fuse, or wiring fault. Testing power and ground at the part keeps a good motor from being replaced by mistake."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>Window, lock, or blower quits</p></div>
+      <div class="sign" data-why="No crank, or a single click, often means the starter is not getting enough current. Battery, cable, and starter tests show whether the fault is in the supply or the starter itself."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p>No crank, or a click only</p></div>
     </div>
   </div>
 </section>
@@ -167,6 +167,6 @@ layout: null
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
 <script src="js/battery-voltage-chart.js?v=6" defer></script>
-<script src="js/site.js?v=43" defer></script>
+<script src="js/site.js?v=44" defer></script>
 </body>
 </html>
