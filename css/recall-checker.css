@@ -1,7 +1,7 @@
 /* Recall Checker: light, high-craft lookup adapted to TrueFix Auto. */
 #tfa-recall {
-  --rc-green: #44822e;
-  --rc-green-dark: #2e6b1e;
+  --rc-green: var(--green-btn);
+  --rc-green-dark: #195418;
   --rc-ink: #111827;
   --rc-muted: #4b5563;
   --rc-line: #e5e7eb;
@@ -17,7 +17,7 @@
 #tfa-recall main { background: var(--rc-soft); }
 #tfa-recall .rc-hero {
   background:
-    radial-gradient(120% 80% at 50% 0%, rgba(96, 152, 72, 0.22), transparent 46%),
+    radial-gradient(120% 80% at 50% 0%, rgba(67, 139, 53, 0.22), transparent 46%),
     linear-gradient(180deg, #121914 0%, #0e130f 100%);
   border-bottom: 1px solid rgba(79, 154, 53, 0.28);
   padding: 28px 0 36px;
@@ -49,15 +49,15 @@
   text-decoration: none;
 }
 #tfa-recall .rc-back {
-  border: 1px solid rgba(125, 186, 92, 0.45);
+  border: 1px solid rgba(88, 184, 62, 0.45);
   background: rgba(68, 130, 46, 0.18);
-  color: #b7e3a4;
+  color: #94e285;
 }
-#tfa-recall .rc-back:hover { color: #fff; border-color: #7dba5c; }
+#tfa-recall .rc-back:hover { color: #fff; border-color: #58b83e; }
 #tfa-recall .rc-pill {
-  border: 1px solid rgba(125, 186, 92, 0.35);
+  border: 1px solid rgba(88, 184, 62, 0.35);
   background: rgba(14, 19, 15, 0.55);
-  color: #d9f5cc;
+  color: #baf4ad;
 }
 #tfa-recall .rc-live-dot {
   width: 8px;
@@ -210,7 +210,7 @@
 }
 #tfa-recall .rc-toggle {
   display: inline-block;
-  color: #b7e3a4;
+  color: #94e285;
   font-weight: 700;
   text-decoration: none;
   background: none;
@@ -277,7 +277,7 @@
 #tfa-recall .rc-retry {
   min-height: 40px;
   padding: 6px 12px;
-  border: 1px solid #44822e;
+  border: 1px solid var(--green-btn);
   border-radius: 10px;
   background: #fff;
   color: #1a2218;
@@ -290,7 +290,7 @@
 }
 #tfa-recall .rc-how {
   background:
-    radial-gradient(120% 80% at 50% 0%, rgba(96, 152, 72, 0.16), transparent 46%),
+    radial-gradient(120% 80% at 50% 0%, rgba(67, 139, 53, 0.16), transparent 46%),
     #111713;
   color: #fff;
 }
@@ -541,7 +541,7 @@
 #tfa-recall .rc-copy-note { margin: 8px 0 0; color: var(--rc-green-dark); font-size: 13px; }
 #tfa-recall .rc-count {
   margin: 8px 0 0;
-  color: #d9f5cc;
+  color: #baf4ad;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -564,7 +564,7 @@
   padding: 8px 12px;
   border-radius: 999px;
   background: #16351c;
-  color: #d9f5cc;
+  color: #baf4ad;
   font-size: 14px;
   font-weight: 700;
 }
@@ -572,7 +572,7 @@
 #tfa-recall .tb-saved-vehicle button {
   min-height: 28px;
   padding: 0 10px;
-  border: 1px solid rgba(183, 227, 164, 0.45);
+  border: 1px solid rgba(148, 226, 133, 0.45);
   border-radius: 999px;
   background: transparent;
   color: #f3ebdd;

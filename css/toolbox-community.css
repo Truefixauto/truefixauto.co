@@ -12,7 +12,7 @@
   width: 100%;
   min-height: 92px;
   padding: 14px 16px 12px;
-  border: 1px solid rgba(96, 152, 72, 0.55);
+  border: 1px solid rgba(67, 139, 53, 0.55);
   border-radius: 14px 14px 10px 10px;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 28%),
@@ -29,7 +29,7 @@
 }
 #tfa-toolbox .tb-drawer.is-open .tb-drawer-face {
   border-radius: 14px 14px 0 0;
-  border-bottom-color: rgba(96, 152, 72, 0.28);
+  border-bottom-color: rgba(67, 139, 53, 0.28);
 }
 #tfa-toolbox .tb-drawer-screws {
   position: absolute;
@@ -109,7 +109,7 @@
   grid-template-rows: 0fr;
   transition: grid-template-rows 220ms ease;
   background: #0c110e;
-  border: 1px solid rgba(96, 152, 72, 0.45);
+  border: 1px solid rgba(67, 139, 53, 0.45);
   border-top: 0;
   border-radius: 0 0 14px 14px;
   overflow: hidden;
@@ -208,7 +208,7 @@
   text-transform: uppercase;
 }
 #tfa-toolbox .tb-foam-sub {
-  color: #cfe3c2;
+  color: #bfe4ac;
   font-size: 12px;
   font-weight: 600;
   line-height: 1.2;
@@ -219,7 +219,7 @@
   padding: 12px 14px 12px;
   border-radius: 12px;
   background: #121814;
-  border: 1px solid rgba(96, 152, 72, 0.4);
+  border: 1px solid rgba(67, 139, 53, 0.4);
   color: #f3ebdd;
 }
 #tfa-toolbox .tb-resource[hidden] { display: none !important; }
@@ -245,7 +245,7 @@
 #tfa-toolbox .tb-resource-lead,
 #tfa-toolbox .tb-resource-note {
   margin: 0 0 10px;
-  color: #e7efe0;
+  color: #d1eaca;
   font-size: 15px;
   line-height: 1.4;
 }
@@ -254,7 +254,7 @@
   padding: 10px 12px;
   border-radius: 10px;
   background: rgba(31, 122, 56, 0.16);
-  border: 1px solid rgba(96, 152, 72, 0.35);
+  border: 1px solid rgba(67, 139, 53, 0.35);
 }
 #tfa-toolbox .tb-progress {
   margin: 0 0 10px;
@@ -288,13 +288,13 @@
   overflow: hidden;
   border-radius: 999px;
   background: #0d120f;
-  border: 1px solid rgba(96, 152, 72, 0.35);
+  border: 1px solid rgba(67, 139, 53, 0.35);
 }
 #tfa-toolbox .tb-progress-fill {
   display: block;
   width: 0;
   height: 100%;
-  background: #3F7A32;
+  background: var(--green-btn);
 }
 #tfa-toolbox .tb-check-list {
   margin: 0;
@@ -386,8 +386,8 @@
   background: #101810;
 }
 #tfa-toolbox .tb-step-row:has(.tb-step-input:checked) .tb-step-mark {
-  background: #3F7A32;
-  border-color: #3F7A32;
+  background: var(--green-btn);
+  border-color: var(--green-btn);
 }
 #tfa-toolbox .tb-step-row:has(.tb-step-input:checked) .tb-step-mark::after {
   opacity: 1;
@@ -398,7 +398,7 @@
   text-decoration-thickness: 1px;
 }
 #tfa-toolbox .tb-step-row:has(.tb-step-input:focus-visible) {
-  outline: 3px solid #609848;
+  outline: 3px solid var(--green);
   outline-offset: 2px;
 }
 #tfa-toolbox .tb-step-link {
@@ -424,7 +424,7 @@
   min-height: 44px;
   padding: 8px 16px;
   border-radius: 999px;
-  border: 1px solid rgba(96, 152, 72, 0.7);
+  border: 1px solid rgba(67, 139, 53, 0.7);
   background: #1a2a18;
   color: #fff;
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
@@ -435,8 +435,8 @@
   cursor: pointer;
 }
 #tfa-toolbox .tb-resource-btn.is-copied {
-  background: #3F7A32;
-  border-color: #3F7A32;
+  background: var(--green-btn);
+  border-color: var(--green-btn);
 }
 #tfa-toolbox .tb-mode {
   display: grid;
@@ -446,7 +446,7 @@
   padding: 4px;
   border-radius: 999px;
   background: #0d120f;
-  border: 1px solid rgba(96, 152, 72, 0.35);
+  border: 1px solid rgba(67, 139, 53, 0.35);
 }
 #tfa-toolbox .tb-mode-btn {
   min-height: 40px;
@@ -454,7 +454,7 @@
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: #d7e8c8;
+  color: #BFE4AC;
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
   font-size: 15px;
   font-weight: 800;
@@ -465,7 +465,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 #tfa-toolbox .tb-mode-btn.is-active {
-  background: #3F7A32;
+  background: var(--green-btn);
   color: #fff;
 }
 #tfa-toolbox .tb-guided[hidden],
@@ -494,7 +494,7 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  border: 1px solid rgba(96, 152, 72, 0.55);
+  border: 1px solid rgba(67, 139, 53, 0.55);
   background: #0d120f;
   color: #f3ebdd;
   font-weight: 800;
@@ -503,15 +503,15 @@
   -webkit-tap-highlight-color: transparent;
 }
 #tfa-toolbox .tb-step-dot.is-active {
-  background: #3F7A32;
-  border-color: #5fa84e;
+  background: var(--green-btn);
+  border-color: var(--green);
   color: #fff;
 }
 #tfa-toolbox .tb-diagram {
   margin: 0 0 10px;
   border-radius: 12px;
   overflow: hidden;
-  border: 1px solid rgba(96, 152, 72, 0.4);
+  border: 1px solid rgba(67, 139, 53, 0.4);
   background: #121814;
 }
 #tfa-toolbox .tb-diagram-svg {
@@ -560,7 +560,7 @@
   min-height: 48px;
   padding: 8px 12px;
   border-radius: 12px;
-  border: 1px solid rgba(96, 152, 72, 0.7);
+  border: 1px solid rgba(67, 139, 53, 0.7);
   background: #1a2a18;
   color: #fff;
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
@@ -576,15 +576,15 @@
   cursor: default;
 }
 #tfa-toolbox .tb-guided-next {
-  background: #3F7A32;
-  border-color: #5fa84e;
+  background: var(--green-btn);
+  border-color: var(--green);
 }
 #tfa-toolbox .tb-guided-done {
   margin: 10px 0 0;
   padding: 10px 12px;
   border-radius: 10px;
   background: rgba(31, 122, 56, 0.16);
-  border: 1px solid rgba(96, 152, 72, 0.35);
+  border: 1px solid rgba(67, 139, 53, 0.35);
 }
 #tfa-toolbox .tb-guided-done-title {
   margin: 0 0 4px;
@@ -593,7 +593,7 @@
 }
 #tfa-toolbox .tb-guided-done-copy {
   margin: 0;
-  color: #e7efe0;
+  color: #d1eaca;
   font-size: 14px;
   line-height: 1.35;
 }
@@ -609,7 +609,7 @@
   min-height: 48px;
   padding: 10px 14px;
   border-radius: 12px;
-  background: #3F7A32;
+  background: var(--green-btn);
   border: 2px solid #86efac;
   color: #fff;
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
@@ -623,7 +623,7 @@
 }
 #tfa-toolbox .tb-call-stuck:hover,
 #tfa-toolbox .tb-call-stuck:focus-visible {
-  background: #2F5D26;
+  background: var(--green-hover);
   color: #fff;
 }
 #tfa-toolbox .tb-resource-book {
@@ -633,7 +633,7 @@
   min-height: 44px;
   padding: 8px 14px;
   border-radius: 12px;
-  border: 1px solid rgba(96, 152, 72, 0.7);
+  border: 1px solid rgba(67, 139, 53, 0.7);
   background: #1a2a18;
   color: #fff;
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;

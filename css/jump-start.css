@@ -8,7 +8,7 @@ html, body { background: #0b0e13; }
 #tfa-jump .js-back, #tfa-guide .js-back {
   display: inline-flex;
   margin: 0 0 12px;
-  color: #d7f5c8;
+  color: #baeeaa;
   font-weight: 700;
   text-decoration: none;
 }
@@ -19,7 +19,7 @@ html, body { background: #0b0e13; }
 }
 #tfa-jump .js-lead, #tfa-guide .js-lead {
   margin: 0 0 16px;
-  color: #d7e8c8;
+  color: #bfe4ac;
   font-size: 16px;
   line-height: 1.4;
 }
@@ -43,7 +43,7 @@ html, body { background: #0b0e13; }
 }
 #tfa-jump .js-badge, #tfa-guide .js-badge {
   margin: 0;
-  color: #d7f5c8;
+  color: #baeeaa;
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
   font-size: 14px;
   font-weight: 800;
@@ -151,7 +151,7 @@ html, body { background: #0b0e13; }
   padding: 0;
   border: 0;
   background: none;
-  color: #d7f5c8;
+  color: #baeeaa;
   font-weight: 700;
   text-align: center;
   cursor: pointer;
@@ -216,7 +216,7 @@ html, body { background: #0b0e13; }
 }
 #tfa-jump .js-calc-lead, #tfa-guide .js-calc-lead {
   margin: 0 0 12px;
-  color: #d7e8c8;
+  color: #bfe4ac;
   font-size: 15px;
   line-height: 1.4;
 }
@@ -246,7 +246,7 @@ html, body { background: #0b0e13; }
   appearance: none;
   -webkit-appearance: none;
   padding-right: 34px;
-  background-image: linear-gradient(45deg, transparent 50%, #d7f5c8 50%), linear-gradient(135deg, #d7f5c8 50%, transparent 50%);
+  background-image: linear-gradient(45deg, transparent 50%, #baeeaa 50%), linear-gradient(135deg, #baeeaa 50%, transparent 50%);
   background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%;
   background-size: 6px 6px, 6px 6px;
   background-repeat: no-repeat;
@@ -294,7 +294,7 @@ html, body { background: #0b0e13; }
 #tfa-guide .js-calc-note[hidden] { display: none !important; }
 #tfa-jump .js-calc-kicker, #tfa-guide .js-calc-kicker {
   margin: 0 0 4px;
-  color: #d7e8c8;
+  color: #bfe4ac;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -302,14 +302,14 @@ html, body { background: #0b0e13; }
 }
 #tfa-jump .js-calc-status, #tfa-guide .js-calc-status {
   margin: 0 0 6px;
-  color: #d7f5c8;
+  color: #baeeaa;
   font-size: 28px;
   font-weight: 800;
   line-height: 1.15;
 }
 #tfa-jump .js-calc-result p, #tfa-guide .js-calc-result p { margin: 0 0 10px; color: #F4F1EA; }
 #tfa-jump .js-calc-note, #tfa-guide .js-calc-note {
-  color: #d7e8c8;
+  color: #bfe4ac;
   font-size: 14px;
   line-height: 1.35;
 }
@@ -374,7 +374,7 @@ html, body { background: #0b0e13; }
   padding: 8px 12px;
   border-radius: 10px;
   background: #0d140f;
-  color: #d7f5c8;
+  color: #baeeaa;
   font-weight: 700;
   text-decoration: none;
 }
@@ -395,7 +395,7 @@ html, body { background: #0b0e13; }
 #tfa-jump .js-toolbox-card span, #tfa-guide .js-toolbox-card span {
   display: block;
   margin-top: 6px;
-  color: #d7f5c8;
+  color: #baeeaa;
   font-size: 14px;
   line-height: 1.4;
 }

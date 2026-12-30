@@ -304,7 +304,7 @@
     (document.documentElement.lang === "es"
       ? "%cTRUEFIX AUTO%c | ¿Mirando bajo el cofre? Lo respetamos. Taller de propiedad de un veterano, familiar, en Colorado Springs. Donde la integridad conduce."
       : "%cTRUEFIX AUTO%c | Looking under the hood? We respect that. Veteran-owned, family-run in Colorado Springs. Where Integrity Drives."),
-    "background:#111;color:#609848;font-weight:700;padding:6px 10px;",
+    "background:#111;color:#438B35;font-weight:700;padding:6px 10px;",
     "background:#111;color:#fff;padding:6px 10px;"
   );
 })();

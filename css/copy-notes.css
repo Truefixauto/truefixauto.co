@@ -12,7 +12,7 @@
   min-height: 44px;
   padding: 8px 16px;
   border-radius: 999px;
-  border: 1px solid rgba(96, 152, 72, 0.7);
+  border: 1px solid rgba(67, 139, 53, 0.7);
   background: #1a2a18;
   color: #fff;
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
@@ -28,8 +28,8 @@
   box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.4), 0 0 12px rgba(74, 222, 128, 0.28);
 }
 .tfa-copy-notes.is-copied {
-  background: #3F7A32;
-  border-color: #3F7A32;
+  background: var(--green-btn);
+  border-color: var(--green-btn);
 }
 .tfa-copy-notes-status {
   margin: 8px 0 0;
@@ -38,10 +38,10 @@
   color: #bbf7d0;
 }
 #tfa-safe .tfa-copy-notes {
-  background: #3F7A32;
-  border-color: #3F7A32;
+  background: var(--green-btn);
+  border-color: var(--green-btn);
 }
-#tfa-safe .tfa-copy-notes-status { color: #245c1c; }
+#tfa-safe .tfa-copy-notes-status { color: var(--green-hover); }
 #tfa-recall .tfa-copy-notes {
   background: #1f6b2c;
   border-color: #1f6b2c;

@@ -11,8 +11,8 @@
   --sd-cream-ink: #162018;
   --sd-cream-muted: #5a564e;
   --sd-cream-line: #e5e0d5;
-  --sd-green: #609848;
-  --sd-green-btn: #3F7A32;
+  --sd-green: var(--green);
+  --sd-green-btn: var(--green-btn);
   --sd-gold: #d4a017;
   background: var(--sd-bg);
   color: var(--sd-ink);
@@ -49,7 +49,7 @@ html:has(#tfa-safe) { background: #12151a; }
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
-#tfa-safe .sd-crumbs a { color: #d7e8cc; }
+#tfa-safe .sd-crumbs a { color: #bbe1bb; }
 #tfa-safe .sd-hero h1 {
   margin: 0 0 6px;
   color: #fff;
@@ -130,7 +130,7 @@ html:has(#tfa-safe) { background: #12151a; }
 #tfa-safe .sd-progress-step.is-active {
   color: #fff;
   border-color: var(--sd-green);
-  background: rgba(96, 152, 72, 0.16);
+  background: rgba(67, 139, 53, 0.16);
 }
 #tfa-safe .sd-progress-step.is-active .sd-progress-num {
   background: var(--sd-green);
@@ -143,7 +143,7 @@ html:has(#tfa-safe) { background: #12151a; }
 #tfa-safe .sd-progress-step.is-done .sd-progress-num {
   background: #2a3328;
   border-color: var(--sd-green);
-  color: #d7e8cc;
+  color: #bbe1bb;
   font-size: 0;
 }
 #tfa-safe .sd-progress-step.is-done .sd-progress-num::after {
@@ -165,7 +165,7 @@ html:has(#tfa-safe) { background: #12151a; }
 }
 #tfa-safe .sd-step.is-active {
   border-color: var(--sd-green);
-  box-shadow: 0 0 0 1px rgba(96, 152, 72, 0.35);
+  box-shadow: 0 0 0 1px rgba(67, 139, 53, 0.35);
 }
 #tfa-safe .sd-step.is-locked {
   opacity: 0.72;
@@ -285,7 +285,7 @@ html:has(#tfa-safe) { background: #12151a; }
   position: absolute;
   top: 8px;
   right: 10px;
-  color: #d7e8cc;
+  color: #bbe1bb;
   font-size: 16px;
 }
 #tfa-safe .sd-picked {
@@ -299,7 +299,7 @@ html:has(#tfa-safe) { background: #12151a; }
 }
 #tfa-safe .sd-picked-kicker {
   margin: 0;
-  color: #d7e8cc;
+  color: #bbe1bb;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -694,7 +694,7 @@ html:has(#tfa-safe) { background: #12151a; }
 }
 #tfa-safe .sd-copy-status {
   margin: 8px 0 0;
-  color: #d7e8cc;
+  color: #bbe1bb;
   font-size: 14px;
 }
 #tfa-safe .sd-more {
@@ -789,7 +789,7 @@ html:has(#tfa-safe) { background: #12151a; }
   border-color: var(--sd-green);
   color: #fff;
 }
-#tfa-safe :focus-visible { outline: 3px solid #609848; outline-offset: 3px; }
+#tfa-safe :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 #tfa-safe .sd-sr {
   position: absolute;
   width: 1px;

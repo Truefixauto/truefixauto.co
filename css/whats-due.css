@@ -89,14 +89,14 @@ html:has(#tfa-due) { background: #07090d; }
   padding: 6px 12px;
   border-radius: 999px;
   background: #16351f;
-  color: #d9f5cc;
+  color: #baf4ad;
   font-size: 14px;
   font-weight: 700;
 }
 #tfa-due .tb-saved-vehicle button {
   min-height: 28px;
   padding: 0 10px;
-  border: 1px solid rgba(183, 227, 164, 0.45);
+  border: 1px solid rgba(148, 226, 133, 0.45);
   border-radius: 999px;
   background: transparent;
   color: #f3ebdd;
@@ -175,7 +175,7 @@ html:has(#tfa-due) { background: #07090d; }
   border: 0;
   border-radius: 10px;
   background: transparent;
-  color: #d7e8d4;
+  color: #bbe1bb;
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
   font-size: 16px;
   font-weight: 700;
@@ -311,7 +311,7 @@ html:has(#tfa-due) { background: #07090d; }
   padding: 0;
   border: 0;
   background: none;
-  color: #b7e3a4;
+  color: #94e285;
   font: inherit;
   font-size: 13px;
   font-weight: 700;
@@ -633,7 +633,7 @@ html:has(#tfa-due) { background: #07090d; }
   padding: 0;
   border: 0;
   background: none;
-  color: #b7e3a4;
+  color: #94e285;
   font-size: 13px;
   letter-spacing: 0.01em;
   text-transform: none;
@@ -708,7 +708,7 @@ html:has(#tfa-due) { background: #07090d; }
 }
 #tfa-due .wd-funnel-copy {
   margin: 6px 0 0;
-  color: #d7e8d4;
+  color: #bbe1bb;
   font-size: 14px;
   line-height: 1.4;
 }

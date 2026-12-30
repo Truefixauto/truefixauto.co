@@ -996,7 +996,7 @@ tfaReady(function () {
     if (!document.querySelector('link[data-tfa-progress-css]')) {
       var css = document.createElement("link");
       css.rel = "stylesheet";
-      css.href = root + "css/page-progress.css?v=9";
+      css.href = root + "css/page-progress.css?v=10";
       css.setAttribute("data-tfa-progress-css", "1");
       document.head.appendChild(css);
     }

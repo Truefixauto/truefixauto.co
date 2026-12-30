@@ -127,10 +127,10 @@ html.tfa-nye-off #tfa-holiday{display:none!important}
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.28), 0 6px 14px rgba(0, 0, 0, 0.32);
 }
 .footer .footer-social a:focus-visible {
-  outline: 3px solid #609848;
+  outline: 3px solid var(--green);
   outline-offset: 3px;
   transform: translateY(-2px);
-  box-shadow: 0 0 0 2px rgba(96, 152, 72, 0.35), 0 6px 14px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 0 0 2px rgba(67, 139, 53, 0.35), 0 6px 14px rgba(0, 0, 0, 0.32);
 }
 .footer .footer-social svg {
   width: 20px;
@@ -224,7 +224,7 @@ html.tfa-nye-off #tfa-holiday{display:none!important}
   background: transparent; color: #8A8178; cursor: pointer;
 }
 .tfa-cel-btn svg { width: 26px; height: 26px; display: block; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.tfa-cel-btn:hover, .tfa-cel-btn:focus-visible, .tfa-cel-btn.is-clear { color: #609848; }
+.tfa-cel-btn:hover, .tfa-cel-btn:focus-visible, .tfa-cel-btn.is-clear { color: var(--green); }
 .tfa-cel-toast {
   position: absolute; left: 0; bottom: calc(100% + 8px); width: 380px;
   box-sizing: border-box; margin: 0; padding: 4px 0 0;
@@ -238,30 +238,30 @@ html.tfa-nye-off #tfa-holiday{display:none!important}
 .tfa-batt-posts { position: relative; height: 12px; margin: 0 28px; }
 .tfa-batt-post {
   position: absolute; bottom: 0; width: 16px; height: 12px; box-sizing: border-box;
-  background: #222; border: 2px solid #609848; border-bottom: 0; border-radius: 3px 3px 0 0;
+  background: #222; border: 2px solid var(--green); border-bottom: 0; border-radius: 3px 3px 0 0;
 }
 .tfa-batt-post-l { left: 10px; }
 .tfa-batt-post-r { right: 10px; }
 .tfa-batt-cap {
   position: absolute; top: 0; left: 3px; right: 3px; height: 5px;
-  background: #609848; border-radius: 2px 2px 0 0;
+  background: var(--green); border-radius: 2px 2px 0 0;
 }
 .tfa-batt-lid {
   height: 10px; box-sizing: border-box; background: #222;
-  border: 2px solid #609848; border-bottom: 0; border-radius: 8px 8px 0 0;
+  border: 2px solid var(--green); border-bottom: 0; border-radius: 8px 8px 0 0;
 }
 .tfa-batt-body {
   margin: 0 8px; box-sizing: border-box; background: #151515; color: #fff;
-  border: 2px solid #609848; border-top: 0; border-radius: 0 0 10px 10px;
+  border: 2px solid var(--green); border-top: 0; border-radius: 0 0 10px 10px;
   padding: 10px 14px 12px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
 }
 .tfa-batt-poles { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 2px; }
 .tfa-batt-neg { color: #9a9288; font-weight: 700; font-size: 16px; line-height: 1; }
-.tfa-batt-pos { color: #609848; font-weight: 700; font-size: 16px; line-height: 1; }
+.tfa-batt-pos { color: var(--green); font-weight: 700; font-size: 16px; line-height: 1; }
 .tfa-batt-poles .tfa-pop-x { float: none; color: #fff; padding: 0; font-size: 14px; line-height: 1; }
 .footer .tfa-cel-toast p { color: #fff; font-size: 14px; line-height: 1.25; margin: 0 0 2px; }
 .tfa-cel-book {
-  background: #3F7A32; color: #fff; border: 0; border-radius: 4px; padding: 5px 12px; font-size: 14px; line-height: 1.2;
+  background: var(--green-btn); color: #fff; border: 0; border-radius: 4px; padding: 5px 12px; font-size: 14px; line-height: 1.2;
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
   font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
 }
@@ -270,13 +270,13 @@ html.tfa-nye-off #tfa-holiday{display:none!important}
   font-weight: 700; cursor: pointer; padding: 0 0 4px 8px;
 }
 .tfa-code {
-  background: #F3EBDD; border: 2px solid #609848; border-radius: 10px;
+  background: #F3EBDD; border: 2px solid var(--green); border-radius: 10px;
   padding: 10px 12px; margin: 0 0 12px; clear: both;
 }
 .footer .tfa-cel-toast .tfa-code p,
 .tfa-insider-card .tfa-code p,
 .tfa-10mm-toast .tfa-code p { margin: 0; line-height: 1.3; }
-.footer .tfa-cel-toast .tfa-code-label { color: #3F7A32; margin-top: 6px; }
+.footer .tfa-cel-toast .tfa-code-label { color: var(--green-btn); margin-top: 6px; }
 .footer .tfa-cel-toast .tfa-code-value { color: #111; margin-top: 2px; }
 .footer .tfa-cel-toast .tfa-code-fine { color: #5A564E; margin-top: 6px; }
 .tfa-code-offer { color: #111; font-weight: 700; font-size: 16px; }
@@ -293,7 +293,7 @@ html.tfa-nye-off #tfa-holiday{display:none!important}
 .footer .tfa-10mm-toast .tfa-code-offer { color: #111111; font-weight: 700; }
 .footer .tfa-cel-toast .tfa-code-value,
 .footer .tfa-10mm-toast .tfa-code-value {
-  color: #3F7A32; font-weight: 800; letter-spacing: 0.06em; font-size: 20px;
+  color: var(--green-btn); font-weight: 800; letter-spacing: 0.06em; font-size: 20px;
 }
 .tfa-code-value {
   margin-top: 2px; color: #111; font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
@@ -314,7 +314,7 @@ html.tfa-nye-off #tfa-holiday{display:none!important}
   background: #111; padding: 14px 16px;
 }
 .tfa-insider-eye {
-  margin: 0; color: #609848; font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  margin: 0; color: var(--green); font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
   font-weight: 700; letter-spacing: 0.14em; font-size: 13px;
 }
 .tfa-insider-x {
@@ -333,7 +333,7 @@ html.tfa-nye-off #tfa-holiday{display:none!important}
 .tfa-elev::after {
   content: attr(data-tip);
   display: none; position: absolute; left: 0; bottom: calc(100% + 8px); width: max-content; max-width: 220px;
-  background: #111; color: #fff; border: 1px solid #609848; border-radius: 8px;
+  background: #111; color: #fff; border: 1px solid var(--green); border-radius: 8px;
   padding: 6px 8px; font-size: 12px; line-height: 1.35; z-index: 8;
 }
 .tfa-elev:hover::after,
@@ -341,14 +341,14 @@ html.tfa-nye-off #tfa-holiday{display:none!important}
 .tfa-elev.is-open::after { display: block; }
 .tfa-stamp {
   position: fixed; z-index: 86; max-width: 260px; background: #111; color: #fff;
-  border: 2px solid #609848; border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.35;
+  border: 2px solid var(--green); border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.35;
   box-shadow: 0 8px 20px rgba(17, 17, 17, 0.22);
 }
 .tfa-stamp[hidden] { display: none !important; }
 .tfa-note {
   position: fixed; z-index: 86; box-sizing: border-box;
   width: min(280px, calc(100vw - 24px)); background: #111; color: #fff;
-  border: 2px solid #609848; border-radius: 10px; padding: 10px 12px;
+  border: 2px solid var(--green); border-radius: 10px; padding: 10px 12px;
   font-size: 14px; line-height: 1.35;
   box-shadow: 0 8px 20px rgba(17, 17, 17, 0.22);
 }
@@ -363,7 +363,7 @@ html.tfa-nye-off #tfa-holiday{display:none!important}
   background: transparent; color: #8A8178; opacity: 0.7; cursor: pointer;
 }
 .tfa-10mm-btn svg { width: 26px; height: 26px; display: block; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.tfa-10mm-btn:hover, .tfa-10mm-btn:focus-visible { color: #609848; opacity: 1; }
+.tfa-10mm-btn:hover, .tfa-10mm-btn:focus-visible { color: var(--green); opacity: 1; }
 .footer > .tfa-10mm .tfa-10mm-toast {
   position: absolute; top: calc(100% + 8px); right: 196px; bottom: auto; left: auto;
   width: min(280px, calc(100vw - 220px)); overflow: visible;
@@ -386,13 +386,13 @@ html.tfa-nye-off #tfa-holiday{display:none!important}
 .tfa-wrench-emblem {
   position: absolute; left: 50%; top: 24px; transform: translate(-50%, -50%);
   width: 46px; height: 46px; box-sizing: border-box; border-radius: 50%;
-  background: #151515; border: 2px solid #609848;
+  background: #151515; border: 2px solid var(--green);
   display: grid; place-items: center; z-index: 2;
 }
 .tfa-wrench-emblem svg { width: 24px; height: 24px; display: block; }
 .tfa-wrench-card {
   position: relative; box-sizing: border-box; background: #151515; color: #fff;
-  border: 2px solid #609848; border-radius: 12px; padding: 28px 14px 14px;
+  border: 2px solid var(--green); border-radius: 12px; padding: 28px 14px 14px;
   text-align: center; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
 }
 .tfa-wrench-card .tfa-pop-x { float: none; position: absolute; top: 8px; right: 10px; color: #fff; padding: 0; }
@@ -403,7 +403,7 @@ html.tfa-nye-off #tfa-holiday{display:none!important}
 .footer .tfa-10mm-toast .tfa-code-offer { color: #111111; font-weight: 700; }
 .footer .tfa-cel-toast .tfa-code-value,
 .footer .tfa-10mm-toast .tfa-code-value {
-  color: #3F7A32; font-weight: 800; letter-spacing: 0.06em; font-size: 20px;
+  color: var(--green-btn); font-weight: 800; letter-spacing: 0.06em; font-size: 20px;
 }
 .footer .tfa-10mm-toast .tfa-code-fine { color: #5A564E; }
 .tfa-10mm-toast[hidden] { display: none !important; }
@@ -738,7 +738,7 @@ html.tfa-nye-off #tfa-holiday{display:none!important}
   min-height: 44px;
   padding: 8px 12px;
   border-radius: 999px;
-  background: #3F7A32;
+  background: var(--green-btn);
   color: #fff;
   text-decoration: none;
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
@@ -747,7 +747,7 @@ html.tfa-nye-off #tfa-holiday{display:none!important}
   text-transform: uppercase;
 }
 .tfa-drive-decoder:hover,
-.tfa-drive-decoder:focus-visible { background: #2F5D26; color: #fff; }
+.tfa-drive-decoder:focus-visible { background: var(--green-hover); color: #fff; }
 .tfa-drive-shop { color: #F3EBDD; font-size: 13px; margin: 6px 0 0; }
 .tfa-drive-else {
   margin: 10px 8px 2px;
@@ -931,14 +931,14 @@ html.tfa-nye-off #tfa-holiday{display:none!important}
   padding: 12px 16px;
   background: #fff;
   border: 1px solid #d9cdb6;
-  border-left: 5px solid #3F7A32;
+  border-left: 5px solid var(--green-btn);
   border-radius: 10px;
   color: #1A1A1A;
   font-size: 16px;
   line-height: 1.45;
 }
 .tb-next a {
-  color: #2F5D26;
+  color: var(--green-hover);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -956,19 +956,19 @@ html.tfa-nye-off #tfa-holiday{display:none!important}
 .tb-next-back a { font-weight: 600; }
 .tb-next.is-dark {
   background: #12181f;
-  border-top: 1px solid rgba(96, 152, 72, 0.38);
+  border-top: 1px solid rgba(67, 139, 53, 0.38);
   border-bottom: 1px solid #2a2a2a;
 }
 .tb-next.is-dark p {
   background: #0b0e13;
-  border-color: rgba(96, 152, 72, 0.38);
+  border-color: rgba(67, 139, 53, 0.38);
   color: #F3EBDD;
 }
-.tb-next.is-dark a { color: #b7e3a4; }
+.tb-next.is-dark a { color: #94E285; }
 .tb-next.is-dark a:hover,
 .tb-next.is-dark a:focus-visible { color: #fff; }
-.tb-next :focus-visible { outline: 3px solid #609848; outline-offset: 3px; }
-.tfa-active-promo .tfa-promo-card { border: 2px solid #609848; }
+.tb-next :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.tfa-active-promo .tfa-promo-card { border: 2px solid var(--green); }
 .tfa-active-promo[hidden] { display: none !important; }
 @media print {
   .tb-next { display: none !important; }
@@ -976,7 +976,7 @@ html.tfa-nye-off #tfa-holiday{display:none!important}
 
 /* Wave 5: keyboard focus, skip link already lives in site.css, reduced motion. */
 :focus-visible {
-  outline: 3px solid #3F7A32;
+  outline: 3px solid var(--green-btn);
   outline-offset: 3px;
 }
 .btn:focus-visible,
@@ -994,7 +994,7 @@ html.tfa-nye-off #tfa-holiday{display:none!important}
   width: min(100%, 420px);
   margin: 10px 0 0;
   padding: 12px;
-  border: 1px solid rgba(96, 152, 72, 0.7);
+  border: 1px solid rgba(67, 139, 53, 0.7);
   border-radius: 12px;
   background: #101612;
   color: #f7f4ec;

@@ -3,8 +3,8 @@
   --mc-cream: #f3ecdc;
   --mc-ink: #1a2218;
   --mc-mist: #3d4a38;
-  --mc-green: #669a4e;
-  --mc-deep: #355c24;
+  --mc-green: var(--green);
+  --mc-deep: var(--green-hover);
   --mc-line: #d9cdb6;
   --mc-black: #111111;
   width: min(1080px, 100%);
@@ -82,7 +82,7 @@
   text-transform: uppercase;
 }
 .tfa-maint-card.is-dark h3,
-.tfa-maint-card.is-dark .tfa-maint-mile { color: #d7f5c8; }
+.tfa-maint-card.is-dark .tfa-maint-mile { color: #baeeaa; }
 .tfa-maint-card p {
   margin: 0 0 10px;
   color: var(--mc-mist);

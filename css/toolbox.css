@@ -67,7 +67,7 @@
   height: 6.11%;
   border-radius: 8px;
   opacity: 0.55;
-  background: radial-gradient(ellipse at 50% 48%, rgba(132, 214, 96, 0.34) 0%, rgba(255, 176, 48, 0.16) 52%, rgba(80, 160, 70, 0) 78%);
+  background: radial-gradient(ellipse at 50% 48%, rgba(87, 218, 60, 0.34) 0%, rgba(255, 176, 48, 0.16) 52%, rgba(51, 147, 54, 0) 78%);
   animation: tb-pulse-tablet 3.6s ease-in-out infinite;
 }
 .tb-hit {
@@ -162,7 +162,7 @@ button.tb-hit {
   margin: -5px 0 0 -5px;
   border-radius: 50%;
   background: #4ade80;
-  box-shadow: 0 0 0 2px rgba(63, 122, 50, 0.95), 0 0 10px rgba(74, 222, 128, 0.85);
+  box-shadow: 0 0 0 2px rgba(37, 106, 34, 0.95), 0 0 10px rgba(74, 222, 128, 0.85);
 }
 .tb-beacon::after {
   content: "";
@@ -351,7 +351,7 @@ button.tb-hit {
 #glovebox .tb-tools button.tb-soon { width: 100%; }
 #tfa-toolbox .tb-tools a.tb-tile .tb-tool-sub,
 #glovebox .tb-tools a.tb-tile .tb-tool-sub {
-  color: #d7e8c8;
+  color: #BFE4AC;
   font-family: "Barlow", "Barlow Fallback", sans-serif;
   font-size: 12px;
   font-weight: 600;
@@ -461,7 +461,7 @@ button.tb-hit {
   margin-top: 6px;
   padding: 10px;
   border-radius: 10px;
-  border: 1px solid rgba(96, 152, 72, 0.55);
+  border: 1px solid rgba(67, 139, 53, 0.55);
   background: #0b0e13;
   color: #fff;
   resize: vertical;
@@ -478,7 +478,7 @@ button.tb-hit {
   padding: 0 16px;
   border: 0;
   border-radius: 999px;
-  background: #3F7A32;
+  background: var(--green-btn);
   color: #fff;
   font-weight: 700;
   cursor: pointer;
@@ -546,7 +546,7 @@ body.tb-modal-open { overflow: hidden; }
     width: 6.5px;
     height: 6.5px;
     margin: -3.25px 0 0 -3.25px;
-    box-shadow: 0 0 0 1.5px rgba(63, 122, 50, 0.95), 0 0 7px rgba(74, 222, 128, 0.85);
+    box-shadow: 0 0 0 1.5px rgba(37, 106, 34, 0.95), 0 0 7px rgba(74, 222, 128, 0.85);
   }
   .tb-beacon::after {
     inset: -3px;
@@ -655,7 +655,7 @@ body.tb-modal-open { overflow: hidden; }
   align-items: center;
   gap: 2px;
   background: linear-gradient(180deg, #16351c 0%, #102616 100%);
-  border-color: rgba(96, 152, 72, 0.55);
+  border-color: rgba(67, 139, 53, 0.55);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   z-index: 40;
 }
@@ -711,7 +711,7 @@ body.tb-modal-open { overflow: hidden; }
 .tb-dock-label {
   display: block;
   max-width: 100%;
-  color: #e8f6dc;
+  color: #D0F3BF;
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
   font-size: 11px;
   font-weight: 700;
@@ -736,7 +736,7 @@ body.tb-modal-open { overflow: hidden; }
   padding: 8px 12px;
   border-radius: 999px;
   background: #16351c;
-  color: #d9f5cc;
+  color: #BAF4AD;
   font-size: 14px;
   font-weight: 700;
 }
@@ -744,7 +744,7 @@ body.tb-modal-open { overflow: hidden; }
 .tb-saved-vehicle button {
   min-height: 28px;
   padding: 0 10px;
-  border: 1px solid rgba(183, 227, 164, 0.45);
+  border: 1px solid rgba(148, 226, 133, 0.45);
   border-radius: 999px;
   background: transparent;
   color: #f3ebdd;
@@ -798,7 +798,7 @@ body.tb-modal-open { overflow: hidden; }
     max-width: 100%;
     height: 88px;
     padding: 6px 10px 6px 6px;
-    border-bottom: 1px solid rgba(96, 152, 72, 0.55);
+    border-bottom: 1px solid rgba(67, 139, 53, 0.55);
     overflow-x: auto;
     overflow-y: hidden;
     scroll-snap-type: x proximity;
@@ -846,7 +846,7 @@ body.tb-modal-open { overflow: hidden; }
     width: 88px;
     min-height: calc(100vh - var(--tb-chrome-h, var(--nav-h, 73px)));
     padding: 10px 6px;
-    border-left: 1px solid rgba(96, 152, 72, 0.55);
+    border-left: 1px solid rgba(67, 139, 53, 0.55);
   }
   #tfa-toolbox.tb-docked #tb-tool-host { order: 1; }
   #tfa-toolbox.tb-docked .tb-dock-btn {
