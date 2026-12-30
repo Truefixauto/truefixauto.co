@@ -458,6 +458,37 @@ function runStatic() {
     }
   }
 
+  const closingHeading = /<h2\b[^>]*>\s*(Why Choose TrueFix Auto|Before you come in|Other work we do)\s*<\/h2>/i;
+  const otherWorkHeading = /<h2\b[^>]*>\s*Other work we do\s*<\/h2>/i;
+  const allowedAfterOtherWork = /^(happy customers)$/i;
+  for (const file of htmlFiles) {
+    const rel = relSite(file);
+    const html = fs.readFileSync(file, "utf8");
+    if (isRedirect(html)) continue;
+    const main = (html.match(/<main\b[\s\S]*?<\/main>/i) || [])[0];
+    if (!main) continue;
+    report.check("section-order");
+    const closer = closingHeading.exec(main);
+    if (closer) {
+      const afterCloser = main.slice(closer.index);
+      if (/class=["'][^"']*\bsign-row\b/.test(afterCloser)) {
+        report.fail("section-order", rel, `sign-row cards appear after "${closer[1]}"`);
+      }
+    }
+    const otherWork = otherWorkHeading.exec(main);
+    if (otherWork) {
+      const afterOther = main.slice(otherWork.index + otherWork[0].length);
+      const laterHeadings = [...afterOther.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)]
+        .map((match) => stripTags(match[1]).replace(/\s+/g, " ").trim())
+        .filter(Boolean);
+      for (const heading of laterHeadings) {
+        if (!allowedAfterOtherWork.test(heading)) {
+          report.fail("section-order", rel, `service content "${heading}" appears after "Other work we do"`);
+        }
+      }
+    }
+  }
+
   const sitemapPath = path.join(siteDir, "sitemap.xml");
   report.check("search");
   if (!fs.existsSync(sitemapPath)) {
