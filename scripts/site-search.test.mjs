@@ -182,6 +182,32 @@ const rotation = engine.search("tire rotation", index);
 assert("tire rotation copy matches the service page", rotation.recommended && /free tire rotation with every oil change/i.test(rotation.recommended.desc || "") && !/available on its own/i.test(rotation.recommended.desc || ""), rotation.recommended && rotation.recommended.desc);
 assert("hand-written search copy avoids unsupported claims", !/available on its own/i.test(fs.readFileSync(path.join(ROOT, "js/search-engine.js"), "utf8")));
 
+const hubs = [
+  ["all services", "/services.html"],
+  ["services", "/services.html"],
+  ["prices", "/pricing.html"],
+  ["cost", "/pricing.html"],
+  ["contact", "/contact.html"],
+  ["hours", "/contact.html"],
+  ["location", "/contact.html"],
+  ["address", "/contact.html"],
+  ["reviews", "/reviews.html"],
+  ["coupons", "/coupons.html"],
+  ["discounts", "/coupons.html"],
+  ["financing", "/financing-colorado-springs.html"],
+  ["vehicles", "/vehicles.html"],
+  ["tools", "/toolbox.html"],
+  ["warranty", "/warranty-and-repair-terms.html"],
+  ["about", "/about.html"]
+];
+for (const [query, url] of hubs) {
+  const result = engine.search(query, index);
+  assert("hub: " + query, topUrl(result) === url, topUrl(result));
+}
+assert("services ranks the services hub first", topUrl(engine.search("services", index)) === "/services.html");
+assert("Colorado Springs leads with the home page", topUrl(engine.search("Colorado Springs", index)) === "/");
+assert("mechanic near me leads with the home page", topUrl(engine.search("mechanic near me", index)) === "/");
+
 if (siteDir) {
   const home = fs.readFileSync(path.join(siteDir, "index.html"), "utf8");
   const inner = fs.readFileSync(path.join(siteDir, "oil-change-colorado-springs.html"), "utf8");

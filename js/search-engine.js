@@ -292,8 +292,24 @@
   var STOPWORDS = {
     a: 1, an: 1, the: 1, and: 1, or: 1, for: 1, to: 1, of: 1, in: 1, on: 1,
     my: 1, me: 1, is: 1, it: 1, car: 1, auto: 1, when: 1, with: 1, from: 1,
-    blowing: 1, hot: 1, warm: 1, cold: 1
+    blowing: 1, hot: 1, warm: 1, cold: 1, all: 1, near: 1
   };
+
+  var HUBS = [
+    { keys: ["services", "service list", "all services"], url: "/services.html", title: "Services", desc: "See the repair and maintenance services." },
+    { keys: ["prices", "price", "pricing", "cost", "costs"], url: "/pricing.html", title: "Prices", desc: "See listed prices for common services." },
+    { keys: ["contact", "contact us", "call"], url: "/contact.html", title: "Contact", desc: "Phone, address, and shop contact details." },
+    { keys: ["hours", "open", "opening hours", "shop hours"], url: "/contact.html", title: "Contact", desc: "Shop hours are listed with the contact details." },
+    { keys: ["location", "address", "directions", "map"], url: "/contact.html", title: "Contact", desc: "Shop address and directions." },
+    { keys: ["reviews", "review", "google reviews"], url: "/reviews.html", title: "Reviews", desc: "Read customer reviews." },
+    { keys: ["coupons", "coupon", "discounts", "discount", "specials"], url: "/coupons.html", title: "Coupons", desc: "See current coupons and discounts." },
+    { keys: ["financing", "finance"], url: "/financing-colorado-springs.html", title: "Financing", desc: "See repair financing options." },
+    { keys: ["vehicles", "makes", "vehicle makes"], url: "/vehicles.html", title: "Vehicles", desc: "See the makes the shop works on." },
+    { keys: ["tools", "toolbox", "tool"], url: "/toolbox.html", title: "Toolbox", desc: "Open the free TrueFix Toolbox." },
+    { keys: ["warranty"], url: "/warranty-and-repair-terms.html", title: "Warranty", desc: "Read the warranty and repair terms." },
+    { keys: ["about", "about us"], url: "/about.html", title: "About", desc: "About TrueFix Auto." },
+    { keys: ["mechanic", "mechanic near me", "near me", "auto repair", "repair shop"], url: "/", title: "TrueFix Auto", desc: "Auto repair in Colorado Springs." }
+  ];
 
   var PLACE_WORDS = {
     colorado: 1, springs: 1, fountain: 1, monument: 1, pueblo: 1, falcon: 1,
@@ -322,6 +338,7 @@
     var hay = normalize(decodeEntities([page.title, page.heading, page.description, page.text, page.url].join(" ")));
     var qTokens = distinctiveTokens(expanded).filter(function (tok) { return !SYNONYMS[tok] || SYNONYMS[tok] === tok; });
     if (!qTokens.length) qTokens = tokens(expanded).filter(function (tok) { return tok.length > 1 && (!SYNONYMS[tok] || SYNONYMS[tok] === tok); });
+    if (!qTokens.length) qTokens = tokens(query).filter(function (tok) { return tok.length > 1; });
     if (!qTokens.length) return 0;
     var titleWords = tokens(title + " " + url);
     var descWords = tokens(desc);
@@ -393,6 +410,20 @@
         if (q.indexOf(normalize(LIGHTS[i].keys[j])) !== -1) return LIGHTS[i];
       }
     }
+    return null;
+  }
+
+  function matchHub(query) {
+    var q = normalize(query);
+    var stripped = tokens(q).filter(function (tok) { return !STOPWORDS[tok] && !PLACE_WORDS[tok]; }).join(" ");
+    for (var i = 0; i < HUBS.length; i++) {
+      for (var j = 0; j < HUBS[i].keys.length; j++) {
+        var key = normalize(HUBS[i].keys[j]);
+        if (q === key || stripped === key) return HUBS[i];
+      }
+    }
+    var placeOnly = tokens(q).length > 0 && tokens(q).every(function (tok) { return PLACE_WORDS[tok] || STOPWORDS[tok]; });
+    if (placeOnly) return HUBS[HUBS.length - 1];
     return null;
   }
 
@@ -552,6 +583,18 @@
         desc: "Open this dash light in Warning Lights.",
         kind: "tool",
         score: 90
+      });
+    }
+
+    var hub = matchHub(raw);
+    if (!recommended && hub) {
+      var hubPage = pageByUrl(index, hub.url) || { url: hub.url, title: hub.title, description: hub.desc };
+      recommended = resultFromPage(hubPage, {
+        url: hub.url,
+        title: hub.title,
+        desc: hub.desc,
+        kind: hub.url === "/toolbox.html" ? "tool" : "page",
+        score: 96
       });
     }
 
