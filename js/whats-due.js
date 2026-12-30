@@ -130,7 +130,71 @@
     ["BMW", "3 Series", "BMW", "3 SERIES", "rwd", "auto", "gas", { drivePick: true, plugs: 60000, turbo: true, euro: true }],
     ["Mercedes-Benz", "GLC", "MERCEDES-BENZ", "GLC", "awd", "auto", "gas", { plugs: 60000, turbo: true, euro: true }],
     ["Mercedes-Benz", "GLE", "MERCEDES-BENZ", "GLE", "awd", "auto", "gas", { plugs: 60000, turbo: true, euro: true }],
-    ["Mercedes-Benz", "C-Class", "MERCEDES-BENZ", "C-CLASS", "rwd", "auto", "gas", { drivePick: true, plugs: 60000, turbo: true, euro: true }]
+    ["Mercedes-Benz", "C-Class", "MERCEDES-BENZ", "C-CLASS", "rwd", "auto", "gas", { drivePick: true, plugs: 60000, turbo: true, euro: true }],
+    ["Acura", "MDX", "ACURA", "MDX", "awd", "auto", "gas", { drivePick: true, plugs: 105000, belt: true }],
+    ["Acura", "RDX", "ACURA", "RDX", "awd", "auto", "gas", { drivePick: true, plugs: 105000, turbo: true }],
+    ["Acura", "TLX", "ACURA", "TLX", "fwd", "auto", "gas", { drivePick: true, plugs: 105000 }],
+    ["Acura", "Integra", "ACURA", "INTEGRA", "fwd", "cvt", "gas", { plugs: 100000 }],
+    ["Buick", "Enclave", "BUICK", "ENCLAVE", "awd", "auto", "gas", { drivePick: true, plugs: 100000 }],
+    ["Buick", "Encore", "BUICK", "ENCORE", "fwd", "auto", "gas", { drivePick: true, plugs: 100000, turbo: true }],
+    ["Buick", "Envision", "BUICK", "ENVISION", "awd", "auto", "gas", { drivePick: true, plugs: 100000, turbo: true }],
+    ["Cadillac", "Escalade", "CADILLAC", "ESCALADE", "4wd", "auto", "gas", { drivePick: true, plugs: 100000 }],
+    ["Cadillac", "XT5", "CADILLAC", "XT5", "awd", "auto", "gas", { drivePick: true, plugs: 100000 }],
+    ["Cadillac", "CT5", "CADILLAC", "CT5", "rwd", "auto", "gas", { drivePick: true, plugs: 100000, turbo: true }],
+    ["Chrysler", "Pacifica", "CHRYSLER", "PACIFICA", "fwd", "auto", "gas", { drivePick: true, plugs: 100000 }],
+    ["Chrysler", "300", "CHRYSLER", "300", "rwd", "auto", "gas", { drivePick: true, plugs: 100000 }],
+    ["Chrysler", "Voyager", "CHRYSLER", "VOYAGER", "fwd", "auto", "gas", { plugs: 100000 }],
+    ["Dodge", "Charger", "DODGE", "CHARGER", "rwd", "auto", "gas", { drivePick: true, plugs: 100000 }],
+    ["Dodge", "Durango", "DODGE", "DURANGO", "4wd", "auto", "gas", { drivePick: true, plugs: 100000 }],
+    ["Dodge", "Challenger", "DODGE", "CHALLENGER", "rwd", "auto", "gas", { plugs: 100000 }],
+    ["Fiat", "500", "FIAT", "500", "fwd", "auto", "gas", { plugs: 30000, turbo: true, euro: true }],
+    ["Fiat", "500X", "FIAT", "500X", "awd", "auto", "gas", { drivePick: true, plugs: 30000, turbo: true, euro: true }],
+    ["Fiat", "124 Spider", "FIAT", "124 SPIDER", "rwd", "auto", "gas", { plugs: 30000, turbo: true, euro: true }],
+    ["Hummer", "H2", "HUMMER", "H2", "4wd", "auto", "gas", { drivePick: true, plugs: 100000 }],
+    ["Hummer", "H3", "HUMMER", "H3", "4wd", "auto", "gas", { drivePick: true, plugs: 100000 }],
+    ["Hummer", "H3T", "HUMMER", "H3T", "4wd", "auto", "gas", { drivePick: true, plugs: 100000 }],
+    ["Infiniti", "QX60", "INFINITI", "QX60", "awd", "cvt", "gas", { drivePick: true, plugs: 105000 }],
+    ["Infiniti", "Q50", "INFINITI", "Q50", "rwd", "auto", "gas", { drivePick: true, plugs: 105000, turbo: true }],
+    ["Infiniti", "QX50", "INFINITI", "QX50", "awd", "cvt", "gas", { drivePick: true, plugs: 105000, turbo: true }],
+    ["Land Rover", "Range Rover", "LAND ROVER", "RANGE ROVER", "awd", "auto", "gas", { plugs: 60000, turbo: true, euro: true }],
+    ["Land Rover", "Discovery", "LAND ROVER", "DISCOVERY", "awd", "auto", "gas", { plugs: 60000, turbo: true, euro: true, dieselOk: true }],
+    ["Land Rover", "Defender", "LAND ROVER", "DEFENDER", "awd", "auto", "gas", { plugs: 60000, turbo: true, euro: true, dieselOk: true }],
+    ["Lexus", "RX", "LEXUS", "RX", "awd", "auto", "gas", { drivePick: true, plugs: 120000 }],
+    ["Lexus", "ES", "LEXUS", "ES", "fwd", "auto", "gas", { drivePick: true, plugs: 120000 }],
+    ["Lexus", "NX", "LEXUS", "NX", "awd", "auto", "gas", { drivePick: true, plugs: 120000, turbo: true }],
+    ["Lincoln", "Navigator", "LINCOLN", "NAVIGATOR", "4wd", "auto", "gas", { drivePick: true, plugs: 100000, turbo: true }],
+    ["Lincoln", "Aviator", "LINCOLN", "AVIATOR", "awd", "auto", "gas", { drivePick: true, plugs: 100000, turbo: true }],
+    ["Lincoln", "Corsair", "LINCOLN", "CORSAIR", "awd", "auto", "gas", { drivePick: true, plugs: 100000, turbo: true }],
+    ["Mercury", "Grand Marquis", "MERCURY", "GRAND MARQUIS", "rwd", "auto", "gas", { plugs: 100000 }],
+    ["Mercury", "Milan", "MERCURY", "MILAN", "fwd", "auto", "gas", { drivePick: true, plugs: 100000 }],
+    ["Mercury", "Mariner", "MERCURY", "MARINER", "awd", "auto", "gas", { drivePick: true, plugs: 100000 }],
+    ["Mini", "Cooper", "MINI", "COOPER", "fwd", "auto", "gas", { plugs: 60000, turbo: true, euro: true }],
+    ["Mini", "Countryman", "MINI", "COUNTRYMAN", "awd", "auto", "gas", { drivePick: true, plugs: 60000, turbo: true, euro: true }],
+    ["Mini", "Clubman", "MINI", "CLUBMAN", "fwd", "auto", "gas", { drivePick: true, plugs: 60000, turbo: true, euro: true }],
+    ["Mitsubishi", "Outlander", "MITSUBISHI", "OUTLANDER", "awd", "cvt", "gas", { drivePick: true, plugs: 60000, beltUntil: 2006 }],
+    ["Mitsubishi", "Outlander Sport", "MITSUBISHI", "OUTLANDER SPORT", "awd", "cvt", "gas", { drivePick: true, plugs: 60000 }],
+    ["Mitsubishi", "Eclipse Cross", "MITSUBISHI", "ECLIPSE CROSS", "awd", "cvt", "gas", { drivePick: true, plugs: 60000, turbo: true }],
+    ["Plymouth", "Neon", "PLYMOUTH", "NEON", "fwd", "auto", "gas", { plugs: 30000, belt: true }],
+    ["Plymouth", "Breeze", "PLYMOUTH", "BREEZE", "fwd", "auto", "gas", { plugs: 30000 }],
+    ["Plymouth", "Voyager", "PLYMOUTH", "VOYAGER", "fwd", "auto", "gas", { plugs: 30000 }],
+    ["Pontiac", "G6", "PONTIAC", "G6", "fwd", "auto", "gas", { plugs: 100000 }],
+    ["Pontiac", "G8", "PONTIAC", "G8", "rwd", "auto", "gas", { plugs: 100000 }],
+    ["Pontiac", "Vibe", "PONTIAC", "VIBE", "fwd", "auto", "gas", { drivePick: true, plugs: 120000 }],
+    ["Saab", "9-3", "SAAB", "9-3", "fwd", "auto", "gas", { plugs: 60000, turbo: true, euro: true }],
+    ["Saab", "9-5", "SAAB", "9-5", "fwd", "auto", "gas", { plugs: 60000, turbo: true, euro: true }],
+    ["Saab", "9-4X", "SAAB", "9-4X", "awd", "auto", "gas", { drivePick: true, plugs: 100000 }],
+    ["Saturn", "Aura", "SATURN", "AURA", "fwd", "auto", "gas", { plugs: 100000 }],
+    ["Saturn", "Vue", "SATURN", "VUE", "fwd", "auto", "gas", { drivePick: true, plugs: 100000 }],
+    ["Saturn", "Outlook", "SATURN", "OUTLOOK", "awd", "auto", "gas", { drivePick: true, plugs: 100000 }],
+    ["Scion", "tC", "SCION", "TC", "fwd", "auto", "gas", { plugs: 120000 }],
+    ["Scion", "xB", "SCION", "XB", "fwd", "auto", "gas", { plugs: 120000 }],
+    ["Scion", "FR-S", "SCION", "FR-S", "rwd", "auto", "gas", { plugs: 60000 }],
+    ["Suzuki", "SX4", "SUZUKI", "SX4", "awd", "cvt", "gas", { drivePick: true, plugs: 60000 }],
+    ["Suzuki", "Grand Vitara", "SUZUKI", "GRAND VITARA", "4wd", "auto", "gas", { drivePick: true, plugs: 60000 }],
+    ["Suzuki", "Kizashi", "SUZUKI", "KIZASHI", "fwd", "cvt", "gas", { drivePick: true, plugs: 60000 }],
+    ["Volvo", "XC60", "VOLVO", "XC60", "awd", "auto", "gas", { drivePick: true, plugs: 60000, turbo: true, euro: true }],
+    ["Volvo", "XC90", "VOLVO", "XC90", "awd", "auto", "gas", { drivePick: true, plugs: 60000, turbo: true, euro: true }],
+    ["Volvo", "S60", "VOLVO", "S60", "fwd", "auto", "gas", { drivePick: true, plugs: 60000, turbo: true, euro: true }]
   ];
 
   var MAKE_SPEC = {
@@ -297,6 +361,220 @@
       coolFirst: 100000, coolThen: 50000,
       plugs: "Spark plugs around 60,000 mi on most turbo Mercedes engines (confirm by VIN).",
       diff: "Mercedes gear oil for the rear differential / transfer unit."
+    },
+    Acura: {
+      oil: "Acura 0W-20 on most late gas engines. Maintenance Minder sets the oil interval, and it can run sooner than 12 months. Confirm the viscosity on the oil cap and in the owner's manual.",
+      oilMi: 7500, oilSevere: 5000,
+      trans: "Acura automatic fluid specified for that transmission. ATF type varies by model and year — confirm in the owner's manual.",
+      cvt: "Acura CVT fluid specified for that Integra or other CVT model — confirm in the owner's manual.",
+      transMi: 30000,
+      coolant: "Acura Long Life Coolant Type 2. Maintenance Minder calls for coolant service; many manuals also use a first interval near 120,000 mi, then later services. Confirm by model year.",
+      coolFirst: 120000, coolThen: 60000,
+      plugs: "Spark plugs and, on belt-driven engines, the timing belt follow Maintenance Minder. Intervals vary by engine — confirm in the owner's manual.",
+      diff: "Acura SH-AWD rear differential fluid where fitted. Mountain driving and towing call for more frequent changes — confirm in the owner's manual."
+    },
+    Buick: {
+      oil: "dexos full synthetic, viscosity on the oil cap. The GM oil life monitor sets the interval, capped near 7,500 mi or 12 months on most late gas engines — confirm by VIN.",
+      oilMi: 7500, oilSevere: 5000,
+      trans: "DEXRON HP or DEXRON VI, depending on the transmission.",
+      transMi: 45000,
+      coolant: "DEX-COOL. Many GM manuals list about 150,000 mi or 5 years for the first coolant service.",
+      coolFirst: 150000, coolThen: 50000,
+      plugs: "Iridium spark plugs around 100,000 mi on most GM gas engines (confirm by VIN).",
+      diff: "GM gear oil for axles, PTU, and transfer case where fitted."
+    },
+    Cadillac: {
+      oil: "dexos full synthetic, viscosity on the oil cap. Some Cadillac engines specify dexosR. The GM oil life monitor sets the interval — confirm by VIN and the owner's manual.",
+      oilMi: 7500, oilSevere: 5000,
+      trans: "DEXRON HP or DEXRON VI, depending on the transmission.",
+      transMi: 45000,
+      coolant: "DEX-COOL. Many GM manuals list about 150,000 mi or 5 years for the first coolant service.",
+      coolFirst: 150000, coolThen: 50000,
+      plugs: "Iridium spark plugs around 100,000 mi on most Cadillac gas engines (confirm by VIN).",
+      diff: "GM gear oil for axles, PTU, and transfer case where fitted."
+    },
+    Chrysler: {
+      oil: "Full synthetic oil matched to the oil-cap viscosity. The oil-change indicator sets the interval, and the cap varies by engine and year — confirm in the owner's manual.",
+      oilMi: 10000, oilSevere: 5000,
+      trans: "Mopar ATF+4 or the specified later automatic fluid, per the transmission.",
+      transMi: 60000,
+      coolant: "Mopar OAT coolant. The first coolant interval varies by model year — confirm in the owner's manual.",
+      coolFirst: 100000, coolThen: 50000,
+      plugs: "Spark plug interval varies by Chrysler engine — confirm in the owner's manual.",
+      diff: "Mopar gear oil for axles and the transfer case where fitted."
+    },
+    Dodge: {
+      oil: "Full synthetic oil matched to the oil-cap viscosity. The oil-change indicator sets the interval, and the cap varies by engine and year — confirm in the owner's manual.",
+      oilMi: 10000, oilSevere: 5000,
+      trans: "Mopar ATF+4 or the specified 8-speed fluid, per the transmission.",
+      transMi: 60000,
+      coolant: "Mopar OAT coolant. The first coolant interval varies by model year — confirm in the owner's manual.",
+      coolFirst: 100000, coolThen: 50000,
+      plugs: "Spark plug interval varies by Dodge engine. Belt versus chain also depends on the engine — confirm in the owner's manual.",
+      diff: "Mopar gear oil for axles and the transfer case where fitted."
+    },
+    Fiat: {
+      oil: "Fiat oil spec depends on the engine: many 1.4 MultiAir cars use 5W-30, turbo MultiAir cars often use 5W-40, and later 500X engines differ. Use the oil cap and owner's manual. The oil indicator governs, and Fiat caps many US intervals at 10,000 mi or 12 months.",
+      oilMi: 10000, oilSevere: 4000,
+      trans: "Fiat automatic or automated-manual fluid specified for that transmission — confirm in the owner's manual.",
+      transMi: 60000,
+      coolant: "Mopar OAT coolant on most US Fiats. The first coolant interval varies by model — confirm in the owner's manual.",
+      coolFirst: 100000, coolThen: 50000,
+      plugs: "Spark plug and timing-belt intervals vary by Fiat engine. Some engines use a belt and some use a chain — confirm in the owner's manual.",
+      diff: "Fiat gear oil for the rear drive unit on AWD 500X models — confirm by VIN."
+    },
+    Hummer: {
+      oil: "GM oil for that H2, H3, or H3T engine, matched to the oil cap. The oil life monitor sets the interval — confirm in the owner's manual for that year.",
+      oilMi: 7500, oilSevere: 5000,
+      trans: "GM automatic fluid specified for that Hummer transmission.",
+      transMi: 45000,
+      coolant: "DEX-COOL on these GM-based Hummers. Confirm the coolant interval in the owner's manual for that year.",
+      coolFirst: 150000, coolThen: 50000,
+      plugs: "Spark plug interval varies by Hummer engine and year — confirm in the owner's manual.",
+      diff: "GM gear oil for axles and the transfer case."
+    },
+    Infiniti: {
+      oil: "Genuine Nissan / Infiniti 0W-20 on most late gas engines. Oil interval varies by engine, often 7,500 or 10,000 mi — confirm in the owner's manual.",
+      oilMi: 7500, oilSevere: 5000,
+      trans: "Infiniti automatic fluid specified for that transmission. Q50 and some other models are not CVTs — confirm by VIN.",
+      cvt: "Nissan / Infiniti CVT fluid NS-3 on CVT models. Replacement interval varies; some guides list 60,000 mi, and severe use can be sooner.",
+      transMi: 60000,
+      coolant: "Nissan Long Life Coolant (blue). Many Infiniti manuals list a first coolant change near 105,000 mi, then every 75,000 mi.",
+      coolFirst: 105000, coolThen: 75000,
+      plugs: "Spark plug interval varies by Infiniti engine — confirm in the owner's manual.",
+      diff: "Infiniti gear oil for the rear differential / transfer unit on AWD models."
+    },
+    "Land Rover": {
+      oil: "Land Rover petrol engines commonly specify 0W-20 to the Jaguar Land Rover spec; diesels differ. Oil interval varies by engine, often by time as well as miles — confirm in the owner's manual.",
+      oilMi: 10000, oilSevere: 5000,
+      trans: "Land Rover / ZF automatic fluid specified for that transmission. Some manuals call the fill long-life under normal use and list a change for severe use — confirm in the owner's manual.",
+      transMi: 60000,
+      coolant: "Land Rover coolant meeting the Jaguar Land Rover spec, commonly a Havoline XLC mix. Coolant interval varies by model — confirm in the owner's manual.",
+      coolFirst: 100000, coolThen: 50000,
+      plugs: "Spark plug interval varies by Land Rover engine — confirm in the owner's manual.",
+      diff: "Land Rover axle and transfer-case oil specified for that model. Confirm the fluid and interval by VIN."
+    },
+    Lexus: {
+      oil: "Lexus / Toyota 0W-20 or 0W-16, per the oil cap. Many Lexus guides list oil and filter every 10,000 mi or 12 months, or 5,000 mi / 6 months under special operating conditions.",
+      oilMi: 10000, oilSevere: 5000,
+      trans: "Toyota WS automatic transmission fluid on most Lexus automatics — confirm by VIN.",
+      transMi: 60000,
+      coolant: "Toyota Super Long Life Coolant (pink). First at 100,000 mi or 120 months, then every 50,000 mi or 60 months on the Lexus maintenance guides.",
+      coolFirst: 100000, coolThen: 50000,
+      plugs: "Iridium spark plugs around 120,000 mi on most Lexus models (sooner on some turbo engines — confirm by VIN).",
+      diff: "Toyota hypoid gear oil for differentials and transfer units."
+    },
+    Lincoln: {
+      oil: "Motorcraft oil matched to the oil cap. The Intelligent Oil-Life Monitor sets the interval, often up to about 10,000 mi or 12 months — confirm by VIN.",
+      oilMi: 10000, oilSevere: 5000,
+      trans: "Ford Mercon ULV or Mercon LV, depending on the transmission.",
+      transMi: 60000,
+      coolant: "Motorcraft coolant specified for that Lincoln. The first coolant interval varies by model year — confirm in the owner's manual.",
+      coolFirst: 100000, coolThen: 50000,
+      plugs: "Spark plug interval varies by Lincoln engine — confirm in the owner's manual.",
+      diff: "Ford gear oil for axles, PTU, and transfer case where fitted."
+    },
+    Mercury: {
+      oil: "Motorcraft oil matched to the oil cap for that Mercury year. Oil interval depends on the model year and any oil-life monitor — confirm in the owner's manual.",
+      oilMi: 7500, oilSevere: 5000,
+      trans: "Motorcraft automatic fluid specified for that Mercury transmission.",
+      transMi: 60000,
+      coolant: "Motorcraft coolant specified for that Mercury year. Confirm the coolant type and interval in the owner's manual.",
+      coolFirst: 100000, coolThen: 50000,
+      plugs: "Spark plug interval varies by Mercury engine and year — confirm in the owner's manual.",
+      diff: "Ford gear oil for axles and the transfer case on AWD Mariners."
+    },
+    Mini: {
+      oil: "MINI / BMW Longlife oil, viscosity on the cap. Condition Based Service sets the oil interval, often near 10,000 mi or 12 months — confirm by year.",
+      oilMi: 10000, oilSevere: 5000,
+      trans: "MINI automatic or manual fluid specified for that transmission. Many MINI manuals treat the fill as long-term unless the car or the manual calls for a change.",
+      transMi: 60000,
+      coolant: "MINI coolant. Many MINI manuals list coolant as a long-term fill and ask for a level check rather than a routine mileage change — confirm in the owner's manual.",
+      coolFirst: 100000, coolThen: 50000,
+      plugs: "MINI ties spark plugs to the Condition Based Service count. The mileage varies by engine — confirm in the owner's manual.",
+      diff: "MINI ALL4 rear drive and transfer oil where fitted — confirm by VIN."
+    },
+    Mitsubishi: {
+      oil: "Mitsubishi oil matched to the oil cap. Normal oil interval varies by model and year, often 7,500 or 10,000 mi — confirm in the owner's manual.",
+      oilMi: 7500, oilSevere: 3750,
+      trans: "Mitsubishi automatic fluid specified for that transmission.",
+      cvt: "Mitsubishi CVT fluid, CVTF-J4 on many late CVTs. Severe use, including towing and rough roads, can require an earlier inspection or change — confirm in the owner's manual.",
+      transMi: 30000,
+      coolant: "Mitsubishi Super Long Life Coolant. First coolant interval varies by model, often near 105,000 or 120,000 mi — confirm in the owner's manual.",
+      coolFirst: 105000, coolThen: 75000,
+      plugs: "Spark plug interval varies by Mitsubishi engine. Timing belt versus chain also depends on the engine and year — confirm in the owner's manual.",
+      diff: "Mitsubishi gear oil for the rear differential / transfer unit on AWD models."
+    },
+    Plymouth: {
+      oil: "Oil grade and interval are the ones in that Plymouth year's owner's manual. These cars share Chrysler or Dodge running gear, and the spec changed across years.",
+      oilMi: 5000, oilSevere: 3000,
+      trans: "Mopar automatic fluid specified for that Plymouth transmission and year.",
+      transMi: 30000,
+      coolant: "Coolant type and interval are the ones in that Plymouth year's owner's manual.",
+      coolFirst: 60000, coolThen: 30000,
+      plugs: "Spark plug and timing-belt intervals vary by Plymouth engine and year — confirm in the owner's manual.",
+      diff: "Gear oil specified for that Plymouth drivetrain, if the model has a separate differential."
+    },
+    Pontiac: {
+      oil: "Most Pontiacs use GM dexos-era or earlier GM oil matched to the cap. The Vibe follows Toyota oil guidance. Confirm by model and the owner's manual.",
+      oilMi: 7500, oilSevere: 5000,
+      trans: "GM automatic fluid on most Pontiacs. The Vibe uses the Toyota fluid specified for that year — confirm by VIN.",
+      transMi: 45000,
+      coolant: "DEX-COOL on most Pontiacs. The Vibe uses Toyota coolant. Confirm by model and year.",
+      coolFirst: 150000, coolThen: 50000,
+      plugs: "Spark plug interval varies. Many GM Pontiac engines are near 100,000 mi; the Vibe follows the Toyota interval — confirm in the owner's manual.",
+      diff: "Gear oil specified for that Pontiac drivetrain. The Vibe AWD rear unit uses the Toyota fluid for that year."
+    },
+    Saab: {
+      oil: "Saab oil spec varies by model and year. Many turbo cars require a Saab / GM long-life oil, and the 9-4X follows GM dexos guidance. Confirm in the owner's manual.",
+      oilMi: 10000, oilSevere: 5000,
+      trans: "Automatic fluid specified for that Saab transmission and year — confirm in the owner's manual.",
+      transMi: 60000,
+      coolant: "Coolant type and interval vary by Saab model and year — confirm in the owner's manual.",
+      coolFirst: 100000, coolThen: 50000,
+      plugs: "Spark plug interval varies by Saab engine. Many 9-3 and 9-5 engines use a timing chain — confirm in the owner's manual.",
+      diff: "Gear oil specified for that Saab drivetrain. The 9-4X AWD unit follows the GM fluid for that year."
+    },
+    Saturn: {
+      oil: "GM oil matched to the oil cap for that Saturn year. Later Saturns use the GM oil life monitor — confirm in the owner's manual.",
+      oilMi: 7500, oilSevere: 5000,
+      trans: "GM automatic fluid specified for that Saturn transmission.",
+      transMi: 45000,
+      coolant: "DEX-COOL on most Saturns. Confirm the coolant interval in the owner's manual for that year.",
+      coolFirst: 150000, coolThen: 50000,
+      plugs: "Spark plug interval varies by Saturn engine and year — confirm in the owner's manual.",
+      diff: "GM gear oil for the rear drive unit on AWD Vue and Outlook models."
+    },
+    Scion: {
+      oil: "Most Scions use Toyota 0W-20 and Toyota oil intervals. The FR-S uses the Subaru boxer oil spec — confirm by model and the owner's manual.",
+      oilMi: 10000, oilSevere: 5000,
+      trans: "Toyota automatic fluid on most Scions. Confirm the FR-S transmission fluid in the owner's manual.",
+      transMi: 60000,
+      coolant: "Toyota Super Long Life Coolant on most Scions. The FR-S uses Subaru coolant — confirm by model.",
+      coolFirst: 100000, coolThen: 50000,
+      plugs: "Most Scions follow the Toyota spark plug interval. The FR-S follows the Subaru interval — confirm in the owner's manual.",
+      diff: "Toyota gear oil on Scion models with a separate differential. The FR-S uses the fluid specified for that car."
+    },
+    Suzuki: {
+      oil: "Suzuki oil matched to the oil cap. Oil interval varies by model and market schedule — confirm in the owner's manual for that year.",
+      oilMi: 7500, oilSevere: 3750,
+      trans: "Suzuki automatic fluid specified for that transmission.",
+      cvt: "Suzuki CVT fluid specified for that SX4 or Kizashi — confirm in the owner's manual.",
+      transMi: 30000,
+      coolant: "Suzuki coolant. Green and blue Suzuki coolants have different intervals — confirm which coolant is in the car and follow the owner's manual.",
+      coolFirst: 100000, coolThen: 50000,
+      plugs: "Spark plug interval varies by Suzuki engine and year — confirm in the owner's manual.",
+      diff: "Suzuki gear oil for differentials and the transfer case on 4WD and i-AWD models. Severe use can shorten the interval."
+    },
+    Volvo: {
+      oil: "Volvo oil meeting the spec for that engine and year. Many US Volvo schedules list oil and filter every 10,000 mi or 12 months — confirm in the owner's manual.",
+      oilMi: 10000, oilSevere: 5000,
+      trans: "Volvo automatic fluid specified for that transmission, often AW-1 or AW-2. Many Volvo manuals say normal driving does not require a fluid change; adverse use can. Confirm in the owner's manual.",
+      transMi: 60000,
+      coolant: "Volvo-approved coolant. Coolant interval varies by model year — confirm in the owner's manual.",
+      coolFirst: 100000, coolThen: 50000,
+      plugs: "Spark plug interval varies by Volvo engine — confirm in the owner's manual.",
+      diff: "Volvo gear oil for the rear drive unit on AWD models — confirm by VIN."
     }
   };
 
@@ -420,6 +698,7 @@
     CATALOG.forEach(function (row) {
       if (!seen[row[0]]) { seen[row[0]] = true; out.push(row[0]); }
     });
+    out.sort(function (a, b) { return a.localeCompare(b); });
     return out;
   }
 
@@ -430,14 +709,24 @@
   function findCatalog(make, model) {
     var mk = String(make || "").toLowerCase();
     var md = String(model || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+    var prefix = null;
+    var prefixLen = -1;
     for (var i = 0; i < CATALOG.length; i++) {
       var row = CATALOG[i];
       var rowMake = row[0].toLowerCase();
       var rowModel = row[1].toLowerCase().replace(/[^a-z0-9]+/g, "");
       var nhtsaModel = row[3].toLowerCase().replace(/[^a-z0-9]+/g, "");
-      if (rowMake === mk && (rowModel === md || nhtsaModel === md || md.indexOf(rowModel) === 0 || rowModel.indexOf(md) === 0)) return row;
+      if (rowMake !== mk) continue;
+      if (rowModel === md || nhtsaModel === md) return row;
+      if (md.indexOf(rowModel) === 0 || rowModel.indexOf(md) === 0 || md.indexOf(nhtsaModel) === 0 || nhtsaModel.indexOf(md) === 0) {
+        var len = Math.max(rowModel.length, nhtsaModel.length);
+        if (len > prefixLen) {
+          prefix = row;
+          prefixLen = len;
+        }
+      }
     }
-    return null;
+    return prefix;
   }
 
   function fillSelect(sel, values, placeholder) {
