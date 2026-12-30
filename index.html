@@ -67,6 +67,12 @@ layout: null
   #top .hero-phone { display: inline; margin-left: 6px; }
 }
 #top .hero-addr { margin: 8px 0 0; color: #F3EBDD; font-size: 16px; }
+#tfa-home #top .hero-inner > p a {
+  color: #AEF1A7;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#tfa-home #top .hero-inner > p a:hover { color: #fff; }
 #top .btn-toolbox {
   display: inline-flex;
   align-items: center;
@@ -712,7 +718,7 @@ layout: null
   <div class="hero-inner">
     <img class="hero-logo" src="img/logo-transparent-v2.png?v=7" width="204" height="112" alt="TrueFix Auto, Where Integrity Drives">
     <h1><span class="ln">Expert Auto Repair Services</span><span class="ln">in Colorado Springs</span></h1>
-    <p>Honest recommendations. Clear pricing. Repairs you can trust.</p>
+    <p>Honest recommendations. <a href="/pricing.html">Clear pricing.</a> Repairs you can trust.</p>
     <div class="btns">
       <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button>
       <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now <span class="hero-phone">{{ site.data.business.phone_display }}</span></a>
@@ -815,6 +821,7 @@ layout: null
       <a class="tile" href="auto-electrical-service-colorado-springs.html"><div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8" width="17" height="12" rx="1.5"/><path d="M7 8V6h3.2v2M13.8 8V6H17v2"/><path d="M7.2 14h3.2M8.8 12.4v3.2M13.6 14h3.2"/></svg><h3>Electrical and battery</h3></div><span class="chip">By quote</span></a>
       <a class="tile" href="oil-change-colorado-springs.html"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h8v14H8z"/><path d="M8 9h8M8 13h8"/></svg><h3>Maintenance</h3></div><span class="chip">Full Synthetic Oil Change: <strong>{{ site.data.business.oil_price }}</strong>. <strong class="quarts">Includes up to 5 quarts. Additional quarts are $10.99 each. Specialty filters may cost extra.</strong></span></a>
     </div>
+    <p class="lede" style="margin-top:16px">Need an alignment? <a href="alignment-colorado-springs.html">See alignment</a>.</p>
     <div class="vehicle-strip">
       <span class="eyebrow">Vehicles we work on</span>
       <p>Domestic, Asian imports, European, and <a href="/diesel/">diesel trucks</a>.</p>
