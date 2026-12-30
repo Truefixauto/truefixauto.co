@@ -46,8 +46,8 @@
   box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.4), 0 0 12px rgba(74, 222, 128, 0.28);
 }
 .tfa-share-btn.is-copied {
-  background: #256A22;
-  border-color: #256A22;
+  background: var(--green-btn);
+  border-color: var(--green-btn);
 }
 .tfa-share-row.is-light .tfa-share-btn {
   background: #1f6b2c;
@@ -75,8 +75,8 @@
   text-transform: uppercase;
 }
 #tfa-fluids .fc-share-btn.is-copied {
-  background: #256A22;
-  border-color: #256A22;
+  background: var(--green-btn);
+  border-color: var(--green-btn);
   color: #fff;
 }
 #tfa-safe .sd-copy,

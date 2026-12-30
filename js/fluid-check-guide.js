@@ -304,7 +304,7 @@ function gaugeSvg(kind, fill) {
   const y = 118 - level * 78;
   return (
     '<svg class="fc-gauge" viewBox="0 0 92 148" role="img" aria-label="' + top + " and " + bot + ' gauge">' +
-    '<rect x="28" y="16" width="36" height="108" rx="8" fill="#0b0e13" stroke="#609848" stroke-width="2"/>' +
+    '<rect x="28" y="16" width="36" height="108" rx="8" fill="#0b0e13" stroke="#438B35" stroke-width="2"/>' +
     '<rect x="32" y="' + y + '" width="28" height="' + (120 - y) + '" rx="4" fill="#F5B800"/>' +
     '<text x="46" y="14" text-anchor="middle" fill="#F5B800" font-size="11" font-family="Barlow Condensed, sans-serif">' + top + "</text>" +
     '<text x="46" y="142" text-anchor="middle" fill="#F3EBDD" font-size="11" font-family="Barlow Condensed, sans-serif">' + bot + "</text>" +

@@ -1,6 +1,6 @@
 (function () {
-  var GREEN = "#3f7a32";
-  var GREEN2 = "#5fa84e";
+  var GREEN = "#256a22";
+  var GREEN2 = "#438b35";
   var RED = "#e05252";
   var AMBER = "#e5a93c";
   var WHITE = "#f4f7f2";
@@ -30,8 +30,8 @@
     inner += label(84, 22, "DEAD CAR", WHITE, 11);
     inner += label(276, 22, "HELPER CAR", WHITE, 11);
     inner += label(180, 70, "GAP", MUTED, 10);
-    inner += '<rect x="36" y="46" width="96" height="42" rx="6" fill="#0d120f" stroke="#d7e8c8" stroke-width="1.6"/>';
-    inner += '<rect x="228" y="46" width="96" height="42" rx="6" fill="#0d120f" stroke="#d7e8c8" stroke-width="1.6"/>';
+    inner += '<rect x="36" y="46" width="96" height="42" rx="6" fill="#0d120f" stroke="#bfe4ac" stroke-width="1.6"/>';
+    inner += '<rect x="228" y="46" width="96" height="42" rx="6" fill="#0d120f" stroke="#bfe4ac" stroke-width="1.6"/>';
     inner += '<circle cx="58" cy="67" r="11" fill="' + (deadPlus || posts ? RED : "#5a2424") + '" stroke="' + (deadPlus ? GREEN2 : RED) + '" stroke-width="' + (deadPlus ? 3 : 1.5) + '"/>';
     inner += label(58, 71, "+", WHITE, 13);
     inner += '<circle cx="110" cy="67" r="11" fill="#2a2f2c" stroke="' + (posts ? WHITE : MUTED) + '" stroke-width="1.5"/>';
@@ -49,7 +49,7 @@
     inner += '<path d="M121 122l14 14M135 122l-14 14" stroke="' + RED + '" stroke-width="2.4" stroke-linecap="round"/>';
     inner += label(128, 156, "NO dead −", RED, 10);
     if (deadPlus) inner += '<path d="M58 56 C 90 18, 210 18, 250 56" fill="none" stroke="' + RED + '" stroke-width="3"/>';
-    if (helpMinus) inner += '<path d="M302 78 C 280 112, 120 150, 71 140" fill="none" stroke="#d7e8c8" stroke-width="3"/>';
+    if (helpMinus) inner += '<path d="M302 78 C 280 112, 120 150, 71 140" fill="none" stroke="#bfe4ac" stroke-width="3"/>';
     if (run) {
       inner += label(180, 128, "HELPER RUNNING", GREEN2, 12);
       inner += label(180, 146, "WAIT, THEN START", AMBER, 11);

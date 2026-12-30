@@ -14,19 +14,19 @@ The earlier "one black band per page" rule does not apply.
 | Black | `#111111` | Header, footer, alternating bands, logo panel. |
 | Ink | `#1a2218` | Body text. Near-black, tinted toward green. |
 | Mist | `#3d4a38` | Secondary text on cream. |
-| Logo green | `#669a4e` | Buttons, stars, rules. Sampled from the logo (average green pixel about rgb 102, 153, 77). |
-| Green deep | `#355c24` | Text links and button hover. |
+| Logo green | `#438b35` | Buttons, stars, rules. Approved brand green. |
+| Green deep | `#1a4b18` | Text links and button hover. |
 
 ## Contrast (WCAG AA)
 
 | Pair | Ratio |
 | --- | --- |
 | Ink `#1a2218` on cream `#f3ecdc` | above 14:1 |
-| Green deep `#355c24` on cream | 6.59:1 |
-| Green deep on white | 7.76:1 |
-| Black `#111111` on logo green `#669a4e` | 5.94:1 (solid green button, white label) |
-| White on green deep | 7.76:1 (hover) |
-| Logo green on black | about 5.7:1 |
+| Green deep `#1a4b18` on cream | 8.65:1 |
+| Green deep on white | 10.18:1 |
+| Black `#111111` on logo green `#438b35` | 4.48:1 (solid green button, white label) |
+| White on green deep | 10.18:1 (hover) |
+| Logo green on black | about 4.5:1 |
 
 Logo green is not used for small text on cream. Links and eyebrows use green deep.
 

@@ -50,7 +50,7 @@
 }
 .tfa-tb-card-cue {
   margin: 0;
-  color: #d7e8d4;
+  color: #bbe1bb;
   font-size: 13px;
   font-weight: 600;
 }
@@ -134,7 +134,7 @@
 .tfa-tb-card-pill[data-tone="low"].is-on { background: #f59e0b; border-color: #facc15; color: #101512; }
 .tfa-tb-card-pill[data-tone="weak"].is-on { background: #ef4444; border-color: #fca5a5; color: #fff; }
 .tfa-tb-card-pill[data-tone="run"].is-on { background: #38bdf8; border-color: #7dd3fc; color: #08202b; }
-.tfa-tb-card-chip { color: #d7e8d4; border-color: rgba(74, 222, 128, 0.35); }
+.tfa-tb-card-chip { color: #bbe1bb; border-color: rgba(74, 222, 128, 0.35); }
 .tfa-tb-card-chip.is-on { background: #22c55e; border-color: #86efac; color: #052e16; }
 .tfa-tb-card-swatch { justify-content: flex-start; }
 .tfa-tb-card-swatch.is-on {
@@ -155,7 +155,7 @@
   align-items: center;
   gap: 6px;
   margin: 0;
-  color: #d7e8d4;
+  color: #bbe1bb;
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
@@ -211,7 +211,7 @@
 }
 .tfa-tb-card-live.is-wait {
   background: rgba(215, 232, 212, 0.08);
-  color: #d7e8d4;
+  color: #bbe1bb;
 }
 .tfa-tb-card-answer,
 .tfa-tb-card-result {
@@ -260,11 +260,11 @@
 }
 .tfa-tb-card-result p,
 .tfa-tb-card-answer p { margin: 0 0 8px; color: #fff; font-size: 14px; line-height: 1.4; }
-.tfa-tb-card-note { color: #d7e8d4; font-size: 13px; }
+.tfa-tb-card-note { color: #bbe1bb; font-size: 13px; }
 .tfa-tb-card-note[hidden] { display: none !important; }
 .tfa-tb-card-count {
   margin: 0;
-  color: #d7e8d4;
+  color: #bbe1bb;
   font-size: 12px;
   font-weight: 700;
 }
@@ -377,7 +377,7 @@ a.tfa-wl-pill {
   flex: 1 1 auto;
 }
 .tfa-wl-pill-kicker {
-  color: #d7e8d4;
+  color: #bbe1bb;
   font-size: 12px;
   font-weight: 600;
   line-height: 1.25;

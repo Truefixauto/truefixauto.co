@@ -61,7 +61,7 @@
   overflow: hidden;
   border-radius: 12px;
   background: #141D18;
-  border: 1px solid rgba(96, 152, 72, 0.45);
+  border: 1px solid rgba(67, 139, 53, 0.45);
 }
 .tfa-cwg-stage svg,
 .make-intro .make-photo .tfa-cwg-stage svg {
@@ -87,7 +87,7 @@
 }
 .tfa-cwg-copy {
   margin: 0 0 6px;
-  color: #d7e8d4;
+  color: #bbe1bb;
   font-size: 12px;
   line-height: 1.3;
 }

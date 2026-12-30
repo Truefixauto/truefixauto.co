@@ -6,14 +6,14 @@
       id: "code",
       path: "code-lookup.html",
       bodyId: "tfa-codes",
-      css: ["css/code-lookup.css?v=3"],
+      css: ["css/code-lookup.css?v=4"],
       js: ["js/code-lookup-data.js?v=2", "js/code-lookup.js?v=7"]
     },
     lights: {
       id: "lights",
       path: "warning-lights.html",
       bodyId: "tfa-lights",
-      css: ["css/warning-lights.css?v=1", "css/copy-notes.css?v=1"],
+      css: ["css/warning-lights.css?v=1", "css/copy-notes.css?v=2"],
       js: ["js/copy-notes.js?v=4"],
       modules: ["js/warning-lights.js?v=8"]
     },
@@ -21,14 +21,14 @@
       id: "vin",
       path: "vin-validator.html",
       bodyId: "tfa-vin",
-      css: ["css/vin-validator.css?v=6", "css/copy-notes.css?v=1"],
+      css: ["css/vin-validator.css?v=6", "css/copy-notes.css?v=2"],
       js: ["js/vin-validator.js?v=6", "js/copy-notes.js?v=4"]
     },
     sample: {
       id: "sample",
       path: "sample-inspection.html",
       bodyId: "tfa-sample",
-      css: ["css/sample-inspection.css?v=13"],
+      css: ["css/sample-inspection.css?v=14"],
       js: ["js/sample-inspection.js?v=11"]
     },
     fluids: {
@@ -36,20 +36,20 @@
       path: "fluid-check-guide.html",
       bodyId: "tfa-fluids",
       css: ["css/fluid-check-guide.css?v=6"],
-      js: ["js/fluid-check-guide.js?v=10"]
+      js: ["js/fluid-check-guide.js?v=11"]
     },
     due: {
       id: "due",
       path: "whats-due.html",
       bodyId: "tfa-due",
-      css: ["css/whats-due.css?v=20"],
+      css: ["css/whats-due.css?v=21"],
       js: ["js/toolbox-vehicle.js?v=2", "js/whats-due-logic.js?v=1", "js/whats-due.js?v=14"]
     },
     recall: {
       id: "recall",
       path: "recall-checker.html",
       bodyId: "tfa-recall",
-      css: ["css/recall-checker.css?v=5", "css/copy-notes.css?v=1"],
+      css: ["css/recall-checker.css?v=6", "css/copy-notes.css?v=2"],
       js: ["js/recall-checker.js?v=5", "js/copy-notes.js?v=4"]
     },
     safe: {

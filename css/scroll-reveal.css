@@ -11,7 +11,7 @@
   z-index: 10000;
   transform: scaleX(0);
   transform-origin: 0 50%;
-  background: #438B35;
+  background: var(--green);
 }
 
 html.has-scroll-reveal .hero,
