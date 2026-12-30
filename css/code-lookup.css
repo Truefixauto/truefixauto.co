@@ -473,6 +473,12 @@ html:has(#tfa-codes) { background: #07090d; }
 #tfa-codes .cl-drive.is-stop { background: rgba(239, 68, 68, 0.12); color: #fecaca; }
 #tfa-codes .cl-drive.is-soon { background: rgba(245, 158, 11, 0.12); color: #fde68a; }
 #tfa-codes .cl-drive.is-low { background: rgba(34, 197, 94, 0.12); color: #bbf7d0; }
+#tfa-codes .cl-price {
+  margin: 14px 0 0;
+  color: #f3ebdd;
+  font-size: 15px;
+  line-height: 1.45;
+}
 #tfa-codes .cl-reality {
   margin: 8px 0 12px;
   padding: 10px 12px;

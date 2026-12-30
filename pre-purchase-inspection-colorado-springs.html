@@ -36,8 +36,8 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/img/hero/shop-bays-780.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
-<link rel="stylesheet" href="css/site.css?v=104">
-<link rel="stylesheet" href="css/site-shared.css?v=14">
+<link rel="stylesheet" href="css/site.css?v=105">
+<link rel="stylesheet" href="css/site-shared.css?v=15">
 <link rel="stylesheet" href="css/toolbox-embed.css?v=4">
 <style>
 .ppi-compression {
@@ -409,11 +409,26 @@ layout: null
     <div class="hub-grid"><a class="hub-card" href="brake-repair-colorado-springs.html"><h3>Brake Repair</h3><span>By quote</span></a><a class="hub-card" href="computer-diagnostics-colorado-springs.html"><h3>Computer Diagnostics</h3><span>By quote</span></a><a class="hub-card" href="maintenance-colorado-springs.html"><h3>Maintenance</h3><span>By quote</span></a></div>
   </div>
 </section>
+<section class="band white happy" aria-labelledby="happy-customers">
+  <div class="wrap">
+    <h2 id="happy-customers">Happy Customers</h2>
+    <p class="happy-sub">{{ site.data.business.rating }} stars on Google</p>
+    <div class="happy-row happy-row-1">
+      <article class="happy-card">
+        <p class="happy-stars" aria-label="5 stars">★★★★★</p>
+        <blockquote class="happy-quote"><p>The staff is super friendly! I brought my car in for an inspection, and they were incredibly attentive to all my needs. I would definitely come back to this shop, and I highly recommend everyone give them a visit!</p></blockquote>
+        <p class="happy-name">Iris Mendoza</p>
+        <p class="happy-src">Google review</p>
+      </article>
+    </div>
+    <p class="happy-more"><a class="btn btn-book" href="https://maps.google.com/?cid=18315432901524962302">Read more reviews on Google</a></p>
+  </div>
+</section>
 </main>
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
 <script src="js/toolbox-vehicle.js?v=3" defer></script>
 <script src="js/vin-recall-card.js?v=6" defer></script>
-<script src="js/site.js?v=41" defer></script>
+<script src="js/site.js?v=42" defer></script>
 </body>
 </html>

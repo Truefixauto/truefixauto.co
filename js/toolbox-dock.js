@@ -6,8 +6,8 @@
       id: "code",
       path: "code-lookup.html",
       bodyId: "tfa-codes",
-      css: ["css/code-lookup.css?v=4"],
-      js: ["js/code-lookup-data.js?v=2", "js/code-lookup.js?v=8"]
+      css: ["css/code-lookup.css?v=5"],
+      js: ["js/code-lookup-data.js?v=2", "js/code-lookup.js?v=9"]
     },
     lights: {
       id: "lights",
