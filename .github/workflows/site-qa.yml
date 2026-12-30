@@ -44,6 +44,7 @@ jobs:
           node scripts/whats-due-logic.test.mjs
           node scripts/nhtsa-request.test.mjs
           node scripts/promo-expiry-build.test.mjs
+          node scripts/site-search.test.mjs --site _site
           node scripts/toolbox-calc.test.mjs --site _site
           node scripts/vin-privacy.test.mjs --site _site
           node scripts/followup-audit-checks.mjs --site _site
