@@ -2894,25 +2894,40 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 @media (max-width: 900px) {
   .nav .wrap {
     display: grid;
-    grid-template-columns: auto auto auto minmax(0, 1fr);
+    grid-template-columns: auto auto auto auto;
     grid-template-areas:
       "logo badge hours actions"
       "menu menu menu menu";
     align-items: center;
-    justify-content: stretch;
-    column-gap: clamp(2px, 1vw, 6px);
+    justify-content: space-between;
+    column-gap: clamp(4px, 1.4vw, 10px);
     row-gap: 4px;
   }
-  .nav-logo { grid-area: logo; }
+  .nav-logo { grid-area: logo; min-width: max-content; }
+  .nav-logo img { max-width: none; }
   .nav .vet-badge { grid-area: badge; margin: 0; }
   .nav .wrap > .sat-cel { grid-area: hours; margin: 0; }
   .nav-actions {
     grid-area: actions;
     justify-self: end;
-    min-width: 0;
-    max-width: 100%;
+    flex-shrink: 0;
+    width: max-content;
+    max-width: none;
   }
+  .nav-actions .btn { flex: 0 0 auto; }
   .nav-links { grid-area: menu; }
+  html.tfa-nav-actions-stack .nav .wrap {
+    grid-template-columns: auto auto auto;
+    grid-template-areas:
+      "logo badge hours"
+      "actions actions actions"
+      "menu menu menu";
+    justify-content: space-between;
+  }
+  html.tfa-nav-actions-stack .nav-actions {
+    grid-area: actions;
+    justify-self: center;
+  }
   .nav-logo img { height: clamp(36px, 9.6vw, 48px); width: auto; }
   .nav .vet-badge {
     width: clamp(32px, 8.4vw, 50px);

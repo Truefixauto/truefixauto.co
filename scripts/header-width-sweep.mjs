@@ -69,15 +69,17 @@ const modes = [
       const style = document.createElement("style");
       style.textContent = "*, *::before, *::after { font-family: Arial, sans-serif !important; }";
       document.head.appendChild(style);
+      if (window.TFAFitNav) window.TFAFitNav();
     }
   },
   {
     name: "larger-text",
     apply: () => {
-      document.documentElement.style.fontSize = "18px";
       document.querySelectorAll(".nav-actions .nav-call, .nav-actions .btn").forEach((el) => {
-        el.style.fontSize = "15px";
+        const size = parseFloat(getComputedStyle(el).fontSize) || 12;
+        el.style.fontSize = (size * 1.2) + "px";
       });
+      if (window.TFAFitNav) window.TFAFitNav();
     }
   }
 ];
@@ -122,6 +124,7 @@ try {
         const bad = [];
         for (const width of widths()) {
           await page.setViewportSize({ width, height: width >= 700 ? 480 : 844 });
+          await page.evaluate(() => { if (window.TFAFitNav) window.TFAFitNav(); });
           const info = await page.evaluate(() => {
             const logo = document.querySelector(".nav-logo");
             const badge = document.querySelector(".nav .vet-badge");
@@ -140,10 +143,25 @@ try {
               return r.width > 8 && r.height > 8 && style.visibility !== "hidden" && style.display !== "none";
             };
             const phone = window.innerWidth <= 900;
+            const cr = call.getBoundingClientRect();
+            const br = book.getBoundingClientRect();
+            const stacked = phone && ar.top > lr.bottom - 2;
+            const centered = Math.abs((ar.left + ar.right) / 2 - window.innerWidth / 2) <= 16;
+            const clipped = book.scrollWidth > book.clientWidth + 1 || call.scrollWidth > call.clientWidth + 1 || br.right > window.innerWidth + 1 || br.left < -1 || cr.right > window.innerWidth + 1;
+            const overlap = phone && getComputedStyle(call).display !== "none" && cr.right > br.left + 0.5 && Math.abs(cr.top - br.top) < 12;
+            let unbalanced = false;
+            if (phone && !stacked && window.innerWidth >= 768) {
+              const rects = [logo, badge, hours, actions].map((el) => el.getBoundingClientRect());
+              const gaps = [rects[1].left - rects[0].right, rects[2].left - rects[1].right, rects[3].left - rects[2].right];
+              unbalanced = gaps[0] < 16 && gaps[1] < 16 && gaps[2] > 120;
+            }
             return {
               missing: false,
-              wrapped: ar.top > lr.bottom - 2,
-              leftAlignedAlone: ar.top > lr.bottom - 2 && ar.left < 24,
+              stacked,
+              centered: !stacked || centered,
+              clipped,
+              overlap,
+              unbalanced,
               menuBelow: phone ? mr.top >= Math.min(ar.bottom, lr.bottom) - 2 : true,
               overflow: ar.right > window.innerWidth + 1 || lr.left < -1,
               items: visible(logo) && visible(book) && (!phone || (visible(badge) && visible(hours) && visible(call))),
@@ -151,18 +169,19 @@ try {
               book: (book.textContent || "").trim()
             };
           });
-          if (info.missing || info.wrapped || info.overflow || !info.items || !info.menuBelow) {
+          if (info.missing || !info.centered || info.clipped || info.overlap || info.unbalanced || info.overflow || !info.items || !info.menuBelow) {
             bad.push(width + ":" + JSON.stringify(info));
             if (bad.length > 4) break;
           }
         }
         assert(
-          `${engineName} ${pagePath} ${mode.name} keeps header actions on the first row from 320 to 1024`,
+          `${engineName} ${pagePath} ${mode.name} keeps header text readable from 320 to 1024`,
           bad.length === 0,
           bad.join(" | ")
         );
         if (mode.apply) {
           await page.goto(origin + pagePath + "?no_analytics=1", { waitUntil: "domcontentloaded" });
+          await page.evaluate(() => { if (window.TFAFitNav) window.TFAFitNav(); });
         }
       }
     }
