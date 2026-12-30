@@ -405,7 +405,7 @@ p, li, label, summary { color: inherit; background: transparent; }
   background-color: #0a100c;
   background-image: url("../img/hero/shop-bays-780.webp");
   background-size: cover;
-  background-position: 46% 28%;
+  background-position: 46% 40%;
   background-repeat: no-repeat;
 }
 @media (min-width: 769px) {
@@ -437,7 +437,7 @@ p, li, label, summary { color: inherit; background: transparent; }
   background-repeat: no-repeat;
 }
 .hero.hero-service-photo[style*="shop-bays.webp"] {
-  background-position: 46% 28%;
+  background-position: 46% 40%;
 }
 @media (max-width: 768px) {
   .hero.hero-service-photo[style*="shop-bays.webp"] {
