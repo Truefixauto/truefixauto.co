@@ -654,7 +654,7 @@ body.tb-modal-open { overflow: hidden; }
   display: flex;
   align-items: center;
   gap: 2px;
-  background: linear-gradient(180deg, #0B2012 0%, #102616 100%);
+  background: linear-gradient(180deg, #16351c 0%, #102616 100%);
   border-color: rgba(67, 139, 53, 0.55);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   z-index: 40;
@@ -735,7 +735,7 @@ body.tb-modal-open { overflow: hidden; }
   margin: 0 0 12px;
   padding: 8px 12px;
   border-radius: 999px;
-  background: #0B2012;
+  background: #16351c;
   color: #BAF4AD;
   font-size: 14px;
   font-weight: 700;
