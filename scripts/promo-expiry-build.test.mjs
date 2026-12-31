@@ -30,7 +30,7 @@ try {
   if (expired === original) throw new Error("could not simulate expiry in promo.yml");
   fs.writeFileSync(promoPath, expired);
   fs.rmSync(dest, { recursive: true, force: true });
-  const build = spawnSync("jekyll", ["build", "--source", ROOT, "--destination", dest], {
+  const build = spawnSync("bundle", ["exec", "jekyll", "build", "--source", ROOT, "--destination", dest], {
     encoding: "utf8"
   });
   if (build.status !== 0) {
