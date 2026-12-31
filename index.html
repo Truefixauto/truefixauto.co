@@ -43,7 +43,7 @@ layout: null
 <link rel="stylesheet" href="css/site.css?v=110">
 <link rel="stylesheet" href="css/site-shared.css?v=15">
 <link rel="stylesheet" href="css/toolbox.css?v=26" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="css/toolbox-community.css?v=15">
+<link rel="stylesheet" href="css/toolbox-community.css?v=16">
 <link rel="stylesheet" href="css/dvi-scan.css?v=3" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="css/toolbox.css?v=26"><link rel="stylesheet" href="css/dvi-scan.css?v=3"></noscript>
 <link rel="stylesheet" href="css/scroll-reveal.css?v=4">
@@ -236,7 +236,7 @@ layout: null
 }
 #tfa-home .home-symptom-pills button[data-symptom="dash"] { color: #FACC15; border-color: rgba(245, 158, 11, 0.55); }
 #tfa-home .home-symptom-pills button[data-symptom="brake"] { color: #FCA5A5; border-color: rgba(239, 68, 68, 0.55); }
-#tfa-home .home-symptom-pills button[data-symptom="ac"] { color: #7DD3FC; border-color: rgba(56, 189, 248, 0.55); }
+#tfa-home .home-symptom-pills button[data-symptom="heat"] { color: #F9A8D4; border-color: rgba(244, 114, 182, 0.55); }
 #tfa-home .home-symptom-pills button[data-symptom="start"] { color: #FDBA74; border-color: rgba(249, 115, 22, 0.55); }
 #tfa-home .home-symptom-pills button:hover {
   transform: translateY(-2px);
@@ -280,13 +280,13 @@ layout: null
   color: #fff;
   box-shadow: 0 0 0 2px #fff, 0 0 0 4px #EF4444, 0 0 16px rgba(239, 68, 68, 0.45);
 }
-#tfa-home .home-symptom-pills button[data-symptom="ac"].is-on,
-#tfa-home .home-symptom-pills button[data-symptom="ac"][aria-pressed="true"] {
+#tfa-home .home-symptom-pills button[data-symptom="heat"].is-on,
+#tfa-home .home-symptom-pills button[data-symptom="heat"][aria-pressed="true"] {
   background-image: none;
-  background-color: #38BDF8;
-  border-color: #7DD3FC;
-  color: #08202b;
-  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #38BDF8, 0 0 16px rgba(56, 189, 248, 0.45);
+  background-color: #EC4899;
+  border-color: #F9A8D4;
+  color: #fff;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #EC4899, 0 0 16px rgba(236, 72, 153, 0.45);
 }
 #tfa-home .home-symptom-pills button[data-symptom="start"].is-on,
 #tfa-home .home-symptom-pills button[data-symptom="start"][aria-pressed="true"] {
@@ -807,9 +807,9 @@ layout: null
           Brake Noise
           <span class="home-symptom-cue-mark" aria-hidden="true"></span>
         </button>
-        <button type="button" data-symptom="ac" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5.2 7.2l13.6 9.6M18.8 7.2L5.2 16.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="2.1" fill="currentColor"/></svg>
-          AC Warm
+        <button type="button" data-symptom="heat" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 19c0-2.4 1.8-3.2 1.8-5.6S8 10.2 8 7.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 19c0-2.4 1.8-3.2 1.8-5.6S12 10.2 12 7.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 19c0-2.4 1.8-3.2 1.8-5.6S16 10.2 16 7.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          No Heat
           <span class="home-symptom-cue-mark" aria-hidden="true"></span>
         </button>
         <button type="button" data-symptom="start" aria-pressed="false">
@@ -1343,7 +1343,7 @@ layout: null
 <script src="js/toolbox-chest.js?v=6" defer></script>
 <script src="js/toolbox-community.js?v=11" defer></script>
 <script src="js/toolbox-mobile.js?v=3" defer></script>
-<script src="js/home-symptoms.js?v=1" defer></script>
+<script src="js/home-symptoms.js?v=2" defer></script>
 <script src="js/dvi-scan.js?v=3" defer></script>
 <script src="js/site.js?v=45" defer></script>
 <script src="js/scroll-reveal.js?v=4" defer></script>

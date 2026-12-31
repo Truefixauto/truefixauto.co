@@ -17,12 +17,12 @@
       extraHref: "#trust",
       extraLabel: "Free Brake Inspection"
     },
-    ac: {
-      copy: "Warm air from the vents usually means the A/C is low, blocked, or not switching on. We can test the system and find the cause.",
-      href: "air-conditioning-repair-colorado-springs.html",
-      label: "Open A/C and Heating",
-      extraHref: "",
-      extraLabel: ""
+    heat: {
+      copy: "No heat from the vents often comes from low coolant, a thermostat stuck open, a clogged heater core, or a blend door or actuator that will not move. Low coolant can also let the engine overheat, so the cooling system is worth a check.",
+      href: "car-heater-repair-colorado-springs.html",
+      label: "Open Heater Repair",
+      extraHref: "checking-coolant.html",
+      extraLabel: "Checking Coolant"
     },
     start: {
       copy: "If the car will not crank or start, the battery, starter, or a safety switch is often involved. Check whether it is safe to keep trying, then we can test starting and charging.",
