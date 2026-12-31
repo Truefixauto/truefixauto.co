@@ -381,7 +381,7 @@
       var path = activeTrack();
       var len = path.getTotalLength();
       if (!len) return;
-      var gap = mobile.matches ? 78 : 168;
+      var gap = mobile.matches ? 52 : 78;
       vehicles[0].lag = 0;
       vehicles[1].lag = Math.min(0.28, gap / len);
     }
@@ -410,58 +410,26 @@
         var p = step.querySelector("p").getBoundingClientRect();
         return {
           left: Math.min(h3.left, p.left) - boardBox.left,
-          right: Math.max(h3.right, p.right) - boardBox.left,
-          top: h3.top - boardBox.top,
-          bottom: p.bottom - boardBox.top
+          right: Math.max(h3.right, p.right) - boardBox.left
         };
       });
       var halfLen = Math.max(van.offsetWidth, pickup.offsetWidth) / 2;
       var halfThick = Math.max(van.offsetHeight, pickup.offsetHeight) / 2;
-      var turn = Math.hypot(halfLen, halfThick);
-      var gap = 12;
-      function gutterX(index) {
-        return (textBoxes[index].right + textBoxes[index + 1].left) / 2;
+      var clear = Math.hypot(halfLen, halfThick) + 8;
+      var d = "M" + fmt(nodes[0].cx) + " " + fmt(nodes[0].cy);
+      for (var i = 0; i < nodes.length - 1; i++) {
+        var from = nodes[i];
+        var to = nodes[i + 1];
+        var descending = to.cy > from.cy;
+        var leaveX = descending ? textBoxes[i].right + clear : from.cx;
+        var arriveX = descending ? to.cx : textBoxes[i + 1].left - clear;
+        if (descending) leaveX = Math.min(Math.max(leaveX, from.cx + 8), to.cx - 24);
+        else arriveX = Math.max(Math.min(arriveX, to.cx - 8), from.cx + 24);
+        var midX = (leaveX + arriveX) / 2;
+        d += " L" + fmt(leaveX) + " " + fmt(from.cy);
+        d += " C" + fmt(midX) + " " + fmt(from.cy) + ", " + fmt(midX) + " " + fmt(to.cy) + ", " + fmt(arriveX) + " " + fmt(to.cy);
+        d += " L" + fmt(to.cx) + " " + fmt(to.cy);
       }
-      var points = [];
-      points.push({ x: gutterX(0), y: turn + 8 });
-      for (var g = 0; g < nodes.length - 1; g++) {
-        var fromX = gutterX(g);
-        var toX = g < nodes.length - 2 ? gutterX(g + 1) : fromX;
-        var next = nodes[g + 1];
-        var exitY = next.cy > nodes[g].cy
-          ? next.top - turn - gap
-          : textBoxes[g + 1].bottom + turn + gap;
-        points.push({ x: fromX, y: exitY });
-        if (Math.abs(toX - fromX) > 1) points.push({ x: toX, y: exitY });
-      }
-      var lastX = gutterX(nodes.length - 2);
-      points.push({
-        x: lastX,
-        y: Math.min(height - turn - 8, nodes[nodes.length - 1].bottom + turn + gap)
-      });
-      var clean = [points[0]];
-      for (var p = 1; p < points.length; p++) {
-        var prev = clean[clean.length - 1];
-        if (Math.abs(points[p].x - prev.x) > 0.5 || Math.abs(points[p].y - prev.y) > 0.5) clean.push(points[p]);
-      }
-      var radius = 12;
-      var d = "M" + fmt(clean[0].x) + " " + fmt(clean[0].y);
-      for (var i = 1; i < clean.length - 1; i++) {
-        var before = clean[i - 1];
-        var corner = clean[i];
-        var after = clean[i + 1];
-        var inLen = Math.hypot(corner.x - before.x, corner.y - before.y);
-        var outLen = Math.hypot(after.x - corner.x, after.y - corner.y);
-        var r = Math.min(radius, inLen / 2, outLen / 2);
-        var inX = corner.x - (corner.x - before.x) / inLen * r;
-        var inY = corner.y - (corner.y - before.y) / inLen * r;
-        var outX = corner.x + (after.x - corner.x) / outLen * r;
-        var outY = corner.y + (after.y - corner.y) / outLen * r;
-        d += " L" + fmt(inX) + " " + fmt(inY);
-        d += " Q" + fmt(corner.x) + " " + fmt(corner.y) + " " + fmt(outX) + " " + fmt(outY);
-      }
-      var last = clean[clean.length - 1];
-      d += " L" + fmt(last.x) + " " + fmt(last.y);
       track.setAttribute("d", d);
       if (center) center.setAttribute("d", d);
     }
@@ -474,26 +442,36 @@
       var pad = 16;
       sizeSvg(mobileSvg, width, height, pad);
       var nodes = nodeCenters();
+      var labels = Array.prototype.slice.call(board.querySelectorAll(".path-step h3, .path-step p"));
       if (nodes.length < 2) return;
-      var laneRight = nodes.reduce(function (min, node) {
-        return Math.min(min, node.cx - node.r);
-      }, width) - 16;
-      var laneX = Math.max(16, Math.min(26, laneRight - 14));
+      var labelLeft = labels.reduce(function (min, label) {
+        return Math.min(min, label.getBoundingClientRect().left - boardBox.left);
+      }, width);
+      var strokeClear = 12;
+      var minX = Math.max(-pad + strokeClear, strokeClear - boardBox.left + 4);
+      var maxX = Math.min(width - strokeClear, labelLeft - 20);
       function curve(c1x, c1y, c2x, c2y, x, y) {
         return " C" + fmt(c1x) + " " + fmt(c1y) + ", " + fmt(c2x) + " " + fmt(c2y) + ", " + fmt(x) + " " + fmt(y);
       }
       var outer = nodes.map(function (node, index) {
-        var sway = index % 2 === 0 ? 3 : -3;
-        var x = Math.max(14, Math.min(laneRight - 12, laneX + sway));
-        return { x: x, y: node.cy };
+        var side = index % 2 === 0 ? 1 : -1;
+        var outX = node.cx + side * (node.r + 12);
+        if (side > 0) outX = Math.min(outX, maxX);
+        else outX = Math.max(outX, minX);
+        return { x: outX, y: node.cy };
       });
-      var d = "M" + fmt(outer[0].x) + " " + fmt(outer[0].y);
+      var first = nodes[0];
+      var last = nodes[nodes.length - 1];
+      var lead = 14;
+      var d = "M" + fmt(first.cx) + " " + fmt(first.cy);
+      d += curve(first.cx + lead, first.cy, outer[0].x, outer[0].y - lead, outer[0].x, outer[0].y);
       for (var i = 0; i < outer.length - 1; i++) {
         var from = outer[i];
         var to = outer[i + 1];
         var dy = Math.max(22, Math.abs(to.y - from.y) * 0.5);
         d += curve(from.x, from.y + dy, to.x, to.y - dy, to.x, to.y);
       }
+      d += curve(outer[outer.length - 1].x, last.cy + 8, last.cx - 8, last.cy, last.cx, last.cy);
       mobileTrack.setAttribute("d", d);
       mobileCenter.setAttribute("d", d);
     }

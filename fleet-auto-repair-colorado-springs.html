@@ -257,23 +257,23 @@ html.fleet-js .fleet-industry-body { display: none !important; }
   top: 0;
   height: 340px;
 }
-#fleet-how .path-step { z-index: 3; padding-left: 4px; padding-right: 4px; }
-#fleet-how .path-step:nth-child(even) { margin-top: 168px; }
+#fleet-how .path-step { z-index: 3; }
+#fleet-how .path-step:nth-child(even) { margin-top: 156px; }
 #fleet-how .path-node { margin: 0 auto 12px; }
 #fleet-how .path-step h3 {
-  max-width: 118px;
+  max-width: 16ch;
   font-size: clamp(16px, 1.7vw, 20px);
   overflow-wrap: anywhere;
 }
 #fleet-how .path-step p {
-  max-width: 124px;
+  max-width: 24ch;
   overflow-wrap: anywhere;
 }
 #fleet-how .path-car {
-  width: 74px;
-  height: 28px;
-  margin: -14px 0 0 -37px;
-  z-index: 4;
+  width: 50px;
+  height: 20px;
+  margin: -10px 0 0 -25px;
+  z-index: 1;
 }
 #fleet-how .path-car svg,
 #fleet-how .path-car .path-car-side {
@@ -283,9 +283,9 @@ html.fleet-js .fleet-industry-body { display: none !important; }
 }
 #fleet-how .path-car .path-car-top { display: none; }
 #fleet-how .fleet-convoy-van {
-  width: 78px;
-  height: 32px;
-  margin: -16px 0 0 -39px;
+  width: 54px;
+  height: 22px;
+  margin: -11px 0 0 -27px;
 }
 .fleet-calc {
   box-sizing: border-box;
@@ -439,31 +439,31 @@ body.fleet-page #request-fleet-account {
   #fleet-how .path-board { min-height: 0; }
   #fleet-how .path {
     min-height: 0;
-    padding: 4px 0 4px 58px;
+    padding: 0 0 0 8px;
     gap: 26px;
   }
   #fleet-how .path-step,
   #fleet-how .path-step:nth-child(even) {
     margin-top: 0;
-    grid-template-columns: 72px minmax(0, 1fr);
-    column-gap: 14px;
+    grid-template-columns: 84px minmax(0, 1fr);
+    column-gap: 16px;
   }
   #fleet-how .path-node,
   #fleet-how .path-icon {
-    width: 72px;
-    height: 72px;
+    width: 84px;
+    height: 84px;
   }
   #fleet-how .path-node { margin: 0; }
-  #fleet-how .path-road-mobile-track { stroke-width: 12; }
+  #fleet-how .path-road-mobile-track { stroke-width: 16; }
   #fleet-how .path-car,
   #fleet-how .fleet-convoy-van {
-    width: 50px;
-    height: 20px;
-    margin: -10px 0 0 -25px;
+    width: 34px;
+    height: 15px;
+    margin: -7.5px 0 0 -17px;
   }
-  #fleet-how .fleet-convoy-van { width: 54px; height: 20px; margin: -10px 0 0 -27px; }
-  #fleet-how .path-car .path-car-side { display: none; }
-  #fleet-how .path-car .path-car-top { display: block; width: 100%; height: 100%; }
+  #fleet-how .fleet-convoy-van { width: 36px; height: 16px; margin: -8px 0 0 -18px; }
+  #fleet-how .path-car .path-car-side { display: block; width: 100%; height: 100%; }
+  #fleet-how .path-car .path-car-top { display: none; }
   #fleet-how .path-step h3,
   #fleet-how .path-step p { max-width: none; margin-left: 0; }
 }
@@ -720,7 +720,7 @@ body.fleet-page #request-fleet-account {
       <span class="path-car fleet-convoy-van" aria-hidden="true">
         <svg class="path-car-side" viewBox="6 36 146 64" width="152" height="66">
           <ellipse cx="82" cy="97" rx="70" ry="4.2" fill="#000" opacity=".35"/>
-          <path d="M10 76.5V50.5Q10 40.2 21 40.2H110.4L123.2 59.2L138.6 67.6Q143.4 69 143.4 73.2V79.2H138.1A12.3 12.3 0 0 1 113.5 79.2H58.1A12.3 12.3 0 0 1 33.5 79.2H10Z" fill="#F2C230" stroke="#f3ecdc" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M10 76.5V50.5Q10 40.2 21 40.2H110.4L123.2 59.2L138.6 67.6Q143.4 69 143.4 73.2V79.2H138.1A12.3 12.3 0 0 1 113.5 79.2H58.1A12.3 12.3 0 0 1 33.5 79.2H10Z" fill="#9AA3AB" stroke="#f3ecdc" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
           <path d="M111.8 42.2 122.4 58.6 136.6 66.4 132.2 68.4 119.2 60.2 109.2 44.2Z" fill="#d7e2d6"/>
           <path d="M93.4 44.4h15.6l7.6 13.6H93.4Z" fill="#c5d3c6"/>
           <path d="M109.8 41.8 120.2 58.4" stroke="#1b2126" stroke-width="1.25"/>
@@ -728,7 +728,8 @@ body.fleet-page #request-fleet-account {
           <path d="M47 58.6H88" stroke="#1c2226" stroke-width="1.15"/>
           <path d="M27.4 42.2V76.6" stroke="#e7eee8" stroke-width="1.25"/>
           <path d="M30.6 44.2V74.8" stroke="#1c2226" stroke-width="1"/>
-          <path d="M122.2 51.6h6.6v4.4h-5.6z" fill="#F2C230" stroke="#f3ecdc" stroke-width="1"/>
+          <path d="M122.2 51.6h6.6v4.4h-5.6z" fill="#9AA3AB" stroke="#f3ecdc" stroke-width="1"/>
+          <path d="M12 75.4H112" stroke="#7E878F" stroke-width="3.4" stroke-linecap="round"/>
           <path d="M14 69.4H108" stroke="#438B35" stroke-width="2.6"/>
           <path d="M133.2 65.2h7l1.4 4h-8z" fill="#f4e3a2"/>
           <path d="M139.2 73.6h3.4v4.8h-3.6z" fill="#1a1f22"/>
@@ -745,11 +746,11 @@ body.fleet-page #request-fleet-account {
         </svg>
         <svg class="path-car-top" viewBox="0 0 156 50" width="76" height="25">
           <ellipse cx="78" cy="44" rx="66" ry="3.4" fill="#000" opacity=".3"/>
-          <rect x="6" y="9" width="118" height="30" rx="8" fill="#F2C230" stroke="#f3ecdc" stroke-width="1.4"/>
-          <path d="M116 11.2h14.2c3.4 0 6.4 2 7.6 5.1l2.2 6.7-2.2 6.7c-1.2 3.1-4.2 5.1-7.6 5.1H116Z" fill="#E0B01C" stroke="#f3ecdc" stroke-width="1.4" stroke-linejoin="round"/>
+          <rect x="6" y="9" width="118" height="30" rx="8" fill="#9AA3AB" stroke="#f3ecdc" stroke-width="1.4"/>
+          <path d="M116 11.2h14.2c3.4 0 6.4 2 7.6 5.1l2.2 6.7-2.2 6.7c-1.2 3.1-4.2 5.1-7.6 5.1H116Z" fill="#7E878F" stroke="#f3ecdc" stroke-width="1.4" stroke-linejoin="round"/>
           <path d="M118.2 12.6h11.4l4.4 11.4-4.4 11.4h-11.4z" fill="#d7e2d6"/>
-          <rect x="16" y="13" width="96" height="22" rx="3.5" fill="#F6D15A"/>
-          <path d="M30 14.2v19.6M54 14.2v19.6M78 14.2v19.6" stroke="#D4A61A" stroke-width="1.35"/>
+          <rect x="16" y="13" width="96" height="22" rx="3.5" fill="#B4BCC3"/>
+          <path d="M30 14.2v19.6M54 14.2v19.6M78 14.2v19.6" stroke="#7A838C" stroke-width="1.35"/>
           <path d="M18.2 33.4V14.6" stroke="#e7eee8" stroke-width="1.2"/>
           <path d="M12 24h116" stroke="#438B35" stroke-width="2"/>
           <rect x="140.4" y="20.2" width="3.2" height="6.4" rx=".6" fill="#f4e3a2"/>
@@ -758,8 +759,8 @@ body.fleet-page #request-fleet-account {
           <rect x="1.8" y="31.3" width="4.9" height="4.1" rx="1" fill="#161616"/>
           <rect x="137.2" y="11.7" width="5.3" height="3.9" rx="1" fill="#161616"/>
           <rect x="137.2" y="32.4" width="5.3" height="3.9" rx="1" fill="#161616"/>
-          <rect x="114.5" y="5.2" width="5.2" height="3.4" rx=".7" fill="#F2C230" stroke="#f3ecdc" stroke-width=".8"/>
-          <rect x="114.5" y="39.4" width="5.2" height="3.4" rx=".7" fill="#F2C230" stroke="#f3ecdc" stroke-width=".8"/>
+          <rect x="114.5" y="5.2" width="5.2" height="3.4" rx=".7" fill="#9AA3AB" stroke="#f3ecdc" stroke-width=".8"/>
+          <rect x="114.5" y="39.4" width="5.2" height="3.4" rx=".7" fill="#9AA3AB" stroke="#f3ecdc" stroke-width=".8"/>
         </svg>
       </span>
       <span class="path-car fleet-convoy-pickup" aria-hidden="true">
