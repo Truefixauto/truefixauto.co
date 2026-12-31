@@ -14,7 +14,7 @@ locale: en-US
 currency: USD
 
 rating: "5.0"
-review_count: "149"
+review_count: "154"
 phone_display: "(719) 877-3191"
 phone_tel: "+17198773191"
 phone_e164: "+1-719-877-3191"
@@ -163,7 +163,7 @@ locations:
     phone_e164: "+1-719-877-3191"
     hours: "Monday to Saturday, 9:00 AM to 5:00 PM. Sunday closed."
     rating: "5.0"
-    review_count: "149"
+    review_count: "154"
     gbp_url: "https://maps.google.com/?cid=18315432901524962302"
     gbp_review_url: "https://g.page/r/Cf675UIvfS3-EAE/review"
     booking_url: "https://booking.tekmetric.com/?shop=3cb3215a-6490-4fc7-a79a-b58e09e67d48"
