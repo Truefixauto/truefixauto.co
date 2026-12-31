@@ -1,0 +1,17 @@
+name = "garage-claims"
+main = "src/index.js"
+compatibility_date = "2026-12-31"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+
+[secrets]
+required = [ "PEPPER" ]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "garage-claims"
+database_id = "REPLACE_AFTER_D1_CREATE"

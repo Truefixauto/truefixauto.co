@@ -23,6 +23,7 @@ exclude:
   - package.json
   - package-lock.json
   - node_modules
+  - workers
 include:
   - .well-known
 holiday_bar: true

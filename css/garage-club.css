@@ -633,7 +633,9 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
 .tfa-gc-claim-form label, .tfa-gc-claim-form legend { font-size: 14px; color: #1a2218; }
 .tfa-gc-claim-form input[type="text"],
 .tfa-gc-claim-form input[name="name"],
-.tfa-gc-claim-form input[name="phone"] {
+.tfa-gc-claim-form input[name="phone"],
+.tfa-gc-claim-form input[name="email"],
+.tfa-gc-claim-form input[name="vehicle"] {
   display: block;
   width: 100%;
   min-height: 44px;

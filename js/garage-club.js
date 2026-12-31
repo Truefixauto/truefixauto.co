@@ -4,6 +4,7 @@
   window.__tfaGarageClub = 1;
 
   var KEY = "tfa-garage-club";
+  var CLAIMS_CHECKER_URL = "https://GARAGE_CLAIMS_WORKER_URL_PLACEHOLDER";
   var CSS_ID = "tfa-gc-css";
   var ES = (document.documentElement.lang || "").toLowerCase().indexOf("es") === 0;
   if (ES) return;
@@ -454,6 +455,70 @@
     while (out.length < 4) out += alphabet.charAt(out.length % alphabet.length);
     return out;
   }
+  function checkerReady() {
+    return CLAIMS_CHECKER_URL.indexOf("PLACEHOLDER") === -1;
+  }
+  function checkerLabel(result) {
+    if (!result || !result.status) return "UNVERIFIED - checker offline";
+    if (result.status === "approved") return "APPROVED #" + result.number;
+    if (result.status === "waitlist") return "WAITLIST #" + result.position;
+    if (result.status === "duplicate") return "DUPLICATE";
+    return "UNVERIFIED - checker offline";
+  }
+  function checkerMessage(result) {
+    if (!result || !result.status) return "Thanks. The shop will confirm your claim. The prize checker is offline right now.";
+    if (result.status === "approved") return "You're approved. You are winner " + result.number + " of 3 this month. The shop has your claim.";
+    if (result.status === "waitlist") return "This month's 3 prizes are already claimed. You are first in line next month, position " + result.position + ". The shop has your claim.";
+    if (result.status === "duplicate") return "This phone number already received a Garage Club prize. Limit one prize per person.";
+    return "Thanks. The shop will confirm your claim.";
+  }
+  function checkClaim(payload) {
+    if (!checkerReady()) {
+      return Promise.resolve({ status: "", label: "UNVERIFIED - checker offline", message: checkerMessage(null) });
+    }
+    return fetch(CLAIMS_CHECKER_URL.replace(/\/$/, "") + "/claim", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (res.status === 429) {
+          var busy = new Error("rate");
+          busy.visitor = "Please try again later.";
+          throw busy;
+        }
+        if (!res.ok || !data.status) throw new Error("checker");
+        return { status: data.status, number: data.number, position: data.position, label: checkerLabel(data), message: checkerMessage(data) };
+      });
+    }).catch(function (err) {
+      if (err && err.visitor) throw err;
+      return { status: "", label: "UNVERIFIED - checker offline", message: checkerMessage(null) };
+    });
+  }
+  function sendClaimEmail(body) {
+    return fetch("https://formsubmit.co/ajax/service@truefixauto.co", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(body)
+    }).then(function (res) {
+      if (!res.ok) throw new Error("send");
+      return res.json();
+    }).then(function (data) {
+      if (!data || !(data.success === "true" || data.success === true)) throw new Error("send");
+    });
+  }
+  function showPrizeLeft(el) {
+    if (!el || !checkerReady()) return;
+    fetch(CLAIMS_CHECKER_URL.replace(/\/$/, "") + "/status", { headers: { Accept: "application/json" } }).then(function (res) {
+      if (!res.ok) throw new Error("status");
+      return res.json();
+    }).then(function (data) {
+      if (!data || typeof data.remaining !== "number") return;
+      el.hidden = false;
+      el.textContent = data.remaining + " of 3 left this month";
+    }).catch(function () {});
+  }
+
   function claimCode() {
     if (testClaimMode()) {
       state.claim = "TF-TEST-CODE";
@@ -644,9 +709,12 @@
       "<li>TrueFix Auto may verify claim codes and may change or end this contest at any time.</li>" +
       "<li>Show this screen or your claim code at TrueFix Auto.</li>" +
       '</ul><p><a href="/terms.html#garage-club-prize-rules">Garage Club prize rules</a></p></details>' +
+      '<p class="tfa-gc-prize-left" hidden></p>' +
       '<form class="tfa-gc-claim-form" hidden>' +
       '<label>Name <input name="name" autocomplete="name" required></label>' +
       '<label>Phone <input name="phone" type="tel" autocomplete="tel" required></label>' +
+      '<label>Email <input name="email" type="email" autocomplete="email"></label>' +
+      '<label>Vehicle <input name="vehicle" autocomplete="off" required></label>' +
       '<button type="submit">Send claim</button>' +
       '<p class="tfa-gc-claim-status" role="status" hidden></p>' +
       "</form>" +
@@ -672,6 +740,7 @@
       win.querySelector(".tfa-gc-claim-form").hidden = false;
       win.querySelector('[name="name"]').focus();
     });
+    showPrizeLeft(win.querySelector(".tfa-gc-prize-left"));
     win.querySelector(".tfa-gc-back-grid").addEventListener("click", function () {
       win.hidden = true;
       card.classList.remove("is-winner");
@@ -684,35 +753,37 @@
       e.preventDefault();
       var form = e.target;
       var status = form.querySelector(".tfa-gc-claim-status");
-      if (!form.querySelector('[name="name"]').value.trim() || !form.querySelector('[name="phone"]').value.trim()) {
+      var claimName = form.querySelector('[name="name"]').value.trim();
+      var claimPhone = form.querySelector('[name="phone"]').value.trim();
+      var claimEmail = form.querySelector('[name="email"]').value.trim();
+      var claimVehicle = form.querySelector('[name="vehicle"]').value.trim();
+      if (!claimName || !claimPhone || !claimVehicle) {
         status.hidden = false;
-        status.textContent = "Enter your name and phone.";
+        status.textContent = "Enter your name, phone, and vehicle.";
         return;
       }
       status.hidden = false;
-      status.textContent = "Sending...";
-      fetch("https://formsubmit.co/ajax/service@truefixauto.co", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name: form.querySelector('[name="name"]').value.trim(),
-          phone: form.querySelector('[name="phone"]').value.trim(),
+      status.textContent = "Checking your claim...";
+      checkClaim({ name: claimName, phone: claimPhone, email: claimEmail, vehicle: claimVehicle, code: code }).then(function (checker) {
+        status.textContent = "Sending...";
+        return sendClaimEmail({
+          name: claimName,
+          phone: claimPhone,
+          email: claimEmail,
+          vehicle: claimVehicle,
           prize: "alignment",
           claim_code: code,
           month: when,
+          checker_status: checker.label,
           page: window.location.href,
           _subject: "Garage Legend prize claim from truefixauto.co",
           _template: "table"
-        })
-      }).then(function (res) {
-        if (!res.ok) throw new Error("send");
-        return res.json();
-      }).then(function (data) {
-        if (!data || !(data.success === "true" || data.success === true)) throw new Error("send");
+        }).then(function () { return checker; });
+      }).then(function (checker) {
         track("prize_claimed");
-        status.textContent = "Thanks. The shop has your claim.";
-      }).catch(function () {
-        status.textContent = "Could not send right now. Please call (719) 877-3191.";
+        status.textContent = checker.message;
+      }).catch(function (err) {
+        status.textContent = (err && err.visitor) || "Could not send right now. Please call (719) 877-3191.";
       });
     });
   }
