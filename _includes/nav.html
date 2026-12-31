@@ -34,8 +34,8 @@
     <button class="tfa-search-btn" type="button" aria-label="{% if include.lang == 'es' %}Buscar en TrueFix Auto{% else %}Search TrueFix Auto{% endif %}" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
     {% include vet-badge.html prefix=include.prefix lang=include.lang %}{% include sat-cel.html lang=include.lang %}<div class="nav-actions">
       {% if include.lang == "es" %}<a class="nav-lang" href="/" hreflang="en" lang="en" aria-label="English">EN</a>{% else %}<a class="nav-lang" href="/espanol.html" hreflang="es" lang="es" aria-label="Español">ES</a>{% endif %}
-      <a class="nav-call" href="tel:{{ site.data.business.phone_tel }}"{% if include.current contains "|Call|" %} aria-current="page"{% endif %}>{% if include.lang == "es" %}Llamar ahora{% else %}Call now{% endif %}</a>
-      {% unless include.hide_book %}<button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('{{ site.data.business.tekmetric_shop_id }}')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}"{% if include.current contains "|Schedule Service|" %} aria-current="page"{% endif %}>{% if include.lang == "es" %}Agendar servicio{% else %}Schedule Service{% endif %}</button>{% endunless %}
+      <a class="nav-call" href="tel:{{ site.data.business.phone_tel }}"{% if include.current contains "|Call|" %} aria-current="page"{% endif %}>{% if include.lang == "es" %}Llamar{% else %}Call now{% endif %}</a>
+      {% unless include.hide_book %}<button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('{{ site.data.business.tekmetric_shop_id }}')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}"{% if include.current contains "|Schedule Service|" %} aria-current="page"{% endif %}>{% if include.lang == "es" %}Agendar{% else %}Schedule Service{% endif %}</button>{% endunless %}
     </div>
   </div>
 </nav>
