@@ -106,10 +106,12 @@
   55% { transform: scale(1.08); box-shadow: 0 0 0 10px rgba(74, 222, 128, 0); }
   100% { transform: scale(1); }
 }
+html.tfa-gc-open .tfa-drive,
+html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events: none !important; }
 .tfa-gc-panel {
   position: fixed;
   inset: 0;
-  z-index: 88;
+  z-index: 920;
   display: grid;
   place-items: end center;
   padding: 10px;
@@ -317,10 +319,68 @@
   font-size: 22px;
   cursor: pointer;
 }
+.tfa-gc-winner { text-align: center; padding: 8px 4px 4px; }
+.tfa-gc-trophy {
+  width: 84px;
+  height: 84px;
+  margin: 8px auto 10px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #8a6410;
+  background: #fff4d2;
+  box-shadow: 0 0 0 3px rgba(201, 150, 42, 0.35), 0 0 22px rgba(232, 184, 74, 0.55);
+}
+.tfa-gc-trophy svg { width: 44px; height: 44px; }
+.tfa-gc-winner h2 { margin: 0 0 6px; color: #1a2218; font-size: 26px; text-transform: none; }
+.tfa-gc-prize { margin: 0 0 10px; color: #3d4a38; font-weight: 700; }
+.tfa-gc-code { margin: 0; color: #8a6410; font-size: 28px; font-weight: 800; letter-spacing: 0.06em; }
+.tfa-gc-when { margin: 4px 0 12px; color: #5c564c; }
+.tfa-gc-winner-acts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.tfa-gc-claim, .tfa-gc-call, .tfa-gc-claim-form button, .tfa-gc-back-grid {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.tfa-gc-claim, .tfa-gc-claim-form button { border: 0; background: #438B35; color: #fff; }
+.tfa-gc-call { border: 1px solid #438B35; background: #fff; color: #1a2218; }
+.tfa-gc-fine { margin: 12px 0 0; color: #5c564c; font-size: 13px; line-height: 1.35; }
+.tfa-gc-grid[hidden],
+.tfa-gc-meter[hidden],
+.tfa-gc-head[hidden],
+.tfa-gc-winner[hidden] { display: none !important; }
+.tfa-gc-rules { margin: 10px 0 0; text-align: left; }
+.tfa-gc-rules summary { cursor: pointer; font-weight: 700; color: #256A22; }
+.tfa-gc-rules ul { margin: 8px 0 0; padding-left: 18px; color: #3d4a38; font-size: 13px; line-height: 1.4; }
+.tfa-gc-rules a { color: #256A22; }
+.tfa-gc-claim-form { display: grid; gap: 8px; margin-top: 12px; text-align: left; }
+.tfa-gc-claim-form[hidden] { display: none !important; }
+.tfa-gc-claim-form label, .tfa-gc-claim-form legend { font-size: 14px; color: #1a2218; }
+.tfa-gc-claim-form input[type="text"],
+.tfa-gc-claim-form input[name="name"],
+.tfa-gc-claim-form input[name="phone"] {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid #d5cdbf;
+  border-radius: 8px;
+  font: inherit;
+}
+.tfa-gc-claim-form fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; }
+.tfa-gc-back-grid { margin-top: 10px; border: 0; background: transparent; color: #256A22; }
 .tfa-gc-foot {
   margin: 10px 0 0;
-  padding-right: 76px;
-  padding-bottom: 56px;
+  padding-right: 12px;
+  padding-bottom: 64px;
   color: #A39A90;
   font-size: 13px;
   line-height: 1.4;
@@ -367,10 +427,8 @@
 .tfa-gc-peek-diesel-oil { right: 8px; bottom: -8px; }
 .tfa-gc-peek-diesel-toolbox { right: 12px; bottom: 10px; }
 .tfa-gc-peek-diesel-404 { right: 8px; bottom: 4px; }
-.tfa-gc-peek-princess-reviews { right: 8px; bottom: 4px; left: auto; width: 56px; scroll-margin-bottom: 140px; }
-.tfa-gc-peek-princess-reviews img { width: 56px; }
-.tfa-gc-peek-princess-contact { right: 10px; bottom: 4px; width: 56px; scroll-margin-bottom: 140px; }
-.tfa-gc-peek-princess-contact img { width: 56px; }
+.tfa-gc-peek-princess-careers { right: 8px; bottom: 4px; left: auto; width: 56px; scroll-margin-bottom: 140px; }
+.tfa-gc-peek-princess-careers img { width: 56px; }
 .tfa-gc-line {
   margin: 10px 0 0;
   padding: 10px 12px;

@@ -45,11 +45,11 @@
     { id: "integrity-tap", name: "Integrity Drive", hint: "The shop motto rewards a persistent tap.", line: "You tapped the shop motto.", icon: "shield" },
     { id: "reviews-tap", name: "Neighbor Proof", hint: "The Google rating on the home page has more to say.", line: "You tapped the review line.", icon: "star" },
     { id: "veteran-tap", name: "Service Thanks", hint: "A home-page card about service has a thank-you underneath.", line: "You found the veteran thank-you.", icon: "heart" },
-    { id: "military-tap", name: "Service Salute", hint: "The military discount headline answers a triple tap.", line: "You found the service salute.", icon: "shield" },
+    { id: "military-tap", name: "Service Salute", hint: "Rare. Keep exploring.", line: "You found the service salute.", icon: "shield", rare: true },
     { id: "warranty-stamp", name: "Warranty Stamp", hint: "The warranty line likes a double tap.", line: "You stamped the warranty.", icon: "stamp" },
     { id: "empty-bay", name: "Open Bay", hint: "An empty bay on a missing page still opens.", line: "You opened the empty bay.", icon: "door" },
     { id: "diesel", name: "Dog Whisperer", hint: "A shop dog peeks out on a few pages.", line: "Diesel checked the bay. The wrench stays. You can keep looking.", icon: "paw" },
-    { id: "princess", name: "Princess Spotter", hint: "A smaller shop dog is harder to spot.", line: "Princess, 16 years young, has supervised this garage longer than most mechanics.", icon: "bow" },
+    { id: "princess", name: "Princess Spotter", hint: "Rare. Keep exploring.", line: "Princess, 16 years young, has supervised this garage longer than most mechanics.", icon: "bow", rare: true },
     { id: "socket", name: "Socket Hunter", hint: "Every mechanic has lost one of these near the footer.", line: "You found it! Every mechanic has lost one of these.", icon: "wrench" },
     { id: "search-turbo", name: "First Gear", hint: "Try searching for a boost.", line: "Turbo engaged.", icon: "bolt" },
     { id: "search-socket", name: "Toolbox Scout", hint: "Search for the missing shop tool.", line: "We've been looking for that too.", icon: "search" },
@@ -57,10 +57,10 @@
     { id: "search-flux", name: "Code Breaker", hint: "Search for a time-travel part.", line: "Please return when you reach 88 MPH.", icon: "clock" },
     { id: "search-wallet", name: "Wallet Light", hint: "Search for a warning light that is not official.", line: "Unfortunately, that isn't an official warning light.", icon: "wallet" },
     { id: "search-diesel", name: "Name Drop", hint: "Search for the black shop dog.", line: "Diesel heard his name and trotted into search.", icon: "paw" },
-    { id: "search-princess", name: "Royal Search", hint: "Search for the white shop dog.", line: "Princess, 16 years young, has supervised this garage longer than most mechanics.", icon: "bow" },
+    { id: "search-princess", name: "Royal Search", hint: "Rare. Keep exploring.", line: "Princess, 16 years young, has supervised this garage longer than most mechanics.", icon: "bow", rare: true },
     { id: "search-integrity", name: "Detective", hint: "Search the shop motto.", line: "Thanks for stopping by. We're glad you're here.", icon: "search" },
     { id: "million-mile", name: "Million Miler", hint: "What's Due can go farther than most odometers.", line: "At this point, your car deserves its own retirement plan.", icon: "gauge" },
-    { id: "sport-mode", name: "Redline", hint: "The speedometer on the 3D cluster likes a triple tap.", line: "Sport Mode: the cluster just woke up.", icon: "gauge" },
+    { id: "sport-mode", name: "Redline", hint: "Rare. Keep exploring.", line: "Sport Mode: the cluster just woke up.", icon: "gauge", rare: true },
     { id: "garage-legend", name: "Garage Legend", hint: "Find every other Easter egg in the shop.", line: "You found every TrueFix Easter egg.", icon: "trophy", legend: true }
   ];
   var BY_ID = {};
@@ -95,10 +95,12 @@
       return {
         unlocked: raw.unlocked && typeof raw.unlocked === "object" ? raw.unlocked : {},
         fresh: raw.fresh && typeof raw.fresh === "object" ? raw.fresh : {},
-        celebrated: raw.celebrated ? 1 : 0
+        celebrated: raw.celebrated ? 1 : 0,
+        claim: typeof raw.claim === "string" ? raw.claim : "",
+        claimMonth: typeof raw.claimMonth === "string" ? raw.claimMonth : ""
       };
     } catch (err) {
-      return { unlocked: {}, fresh: {}, celebrated: 0 };
+      return { unlocked: {}, fresh: {}, celebrated: 0, claim: "", claimMonth: "" };
     }
   }
   function save() {
@@ -131,7 +133,7 @@
     var link = document.createElement("link");
     link.id = CSS_ID;
     link.rel = "stylesheet";
-    link.href = "/css/garage-club.css?v=3";
+    link.href = "/css/garage-club.css?v=4";
     document.head.appendChild(link);
   }
   function track(id) {
@@ -146,6 +148,9 @@
     state.fresh["garage-legend"] = 1;
     save();
     track("garage-legend");
+    try {
+      if (typeof window.gtag === "function") window.gtag("event", "garage_club_complete", { achievement_id: "garage-legend" });
+    } catch (err) {}
     pendingLegend = true;
   }
   function unlock(id) {
@@ -252,11 +257,130 @@
     btn.setAttribute("aria-label", item.name + (unlocked ? ", unlocked. " : ", locked. ") + (on ? "Showing front." : (unlocked ? "Found! " + item.line : item.hint)));
   }
 
+  function monthLabel() {
+    var d = new Date();
+    var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    return months[d.getMonth()] + " " + d.getFullYear();
+  }
+
+  function claimCode() {
+    if (state.claim) return state.claim;
+    var alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    var chunk = function () {
+      var out = "";
+      for (var i = 0; i < 4; i++) out += alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+      return out;
+    };
+    state.claim = "TF-" + chunk() + "-" + chunk();
+    state.claimMonth = monthLabel();
+    save();
+    return state.claim;
+  }
+
+  function showWinner() {
+    if (!panelEl || !state.unlocked["garage-legend"]) return;
+    var card = panelEl.querySelector(".tfa-gc-card");
+    var grid = panelEl.querySelector(".tfa-gc-grid");
+    var meter = panelEl.querySelector(".tfa-gc-meter");
+    var head = panelEl.querySelector(".tfa-gc-head");
+    if (grid) grid.hidden = true;
+    if (meter) meter.hidden = true;
+    if (head) head.hidden = true;
+    var win = card.querySelector(".tfa-gc-winner");
+    if (!win) {
+      win = document.createElement("div");
+      win.className = "tfa-gc-winner";
+      card.appendChild(win);
+    }
+    var code = claimCode();
+    var when = state.claimMonth || monthLabel();
+    win.hidden = false;
+    win.innerHTML = '<div class="tfa-gc-trophy" aria-hidden="true">' + ICO.trophy + '</div>' +
+      '<h2>You found every Easter egg!</h2>' +
+      '<p class="tfa-gc-prize">Claim your free oil change or alignment</p>' +
+      '<p class="tfa-gc-code">' + code + "</p>" +
+      '<p class="tfa-gc-when">' + when + "</p>" +
+      '<div class="tfa-gc-winner-acts">' +
+      '<button type="button" class="tfa-gc-claim">Claim my prize</button>' +
+      '<a class="tfa-gc-call" href="tel:+17198773191">Call (719) 877-3191</a>' +
+      "</div>" +
+      '<p class="tfa-gc-fine">First 5 finders each month. One per person. Terms apply.</p>' +
+      '<details class="tfa-gc-rules"><summary>Prize rules</summary><ul>' +
+      "<li>First 5 finders each month.</li>" +
+      "<li>Limit one prize per person.</li>" +
+      "<li>Free oil change covers our standard full synthetic oil change, up to 5 quarts. Extra quarts, European vehicles, and diesel cost extra.</li>" +
+      "<li>Any parts needed for the alignment are paid separately.</li>" +
+      "<li>No cash value. Can't be transferred or combined with other discounts.</li>" +
+      "<li>TrueFix Auto may verify claim codes and may change or end this contest at any time.</li>" +
+      "<li>Show this screen or your claim code at TrueFix Auto.</li>" +
+      '</ul><p><a href="/terms.html#garage-club-prize-rules">Garage Club prize rules</a></p></details>' +
+      '<form class="tfa-gc-claim-form" hidden>' +
+      '<label>Name <input name="name" autocomplete="name" required></label>' +
+      '<label>Phone <input name="phone" type="tel" autocomplete="tel" required></label>' +
+      '<fieldset><legend>Prize choice</legend>' +
+      '<label><input type="radio" name="prize" value="oil change" required> Free oil change</label>' +
+      '<label><input type="radio" name="prize" value="alignment"> Free alignment</label>' +
+      "</fieldset>" +
+      '<button type="submit">Send claim</button>' +
+      '<p class="tfa-gc-claim-status" role="status" hidden></p>' +
+      "</form>" +
+      '<button type="button" class="tfa-gc-back-grid">Back to badges</button>';
+    win.querySelector(".tfa-gc-claim").addEventListener("click", function () {
+      win.querySelector(".tfa-gc-claim-form").hidden = false;
+      win.querySelector('[name="name"]').focus();
+    });
+    win.querySelector(".tfa-gc-back-grid").addEventListener("click", function () {
+      win.hidden = true;
+      if (grid) grid.hidden = false;
+      if (meter) meter.hidden = false;
+      if (head) head.hidden = false;
+    });
+    win.querySelector(".tfa-gc-claim-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var form = e.target;
+      var status = form.querySelector(".tfa-gc-claim-status");
+      var prize = (form.querySelector('input[name="prize"]:checked') || {}).value || "";
+      if (!form.querySelector('[name="name"]').value.trim() || !form.querySelector('[name="phone"]').value.trim() || !prize) {
+        status.hidden = false;
+        status.textContent = "Enter your name, phone, and prize choice.";
+        return;
+      }
+      status.hidden = false;
+      status.textContent = "Sending...";
+      fetch("https://formsubmit.co/ajax/service@truefixauto.co", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: form.querySelector('[name="name"]').value.trim(),
+          phone: form.querySelector('[name="phone"]').value.trim(),
+          prize: prize,
+          claim_code: code,
+          month: when,
+          page: window.location.href,
+          _subject: "Garage Legend prize claim from truefixauto.co",
+          _template: "table"
+        })
+      }).then(function (res) {
+        if (!res.ok) throw new Error("send");
+        status.textContent = "Thanks. The shop has your claim.";
+      }).catch(function () {
+        status.textContent = "Could not send right now. Please call (719) 877-3191.";
+      });
+    });
+  }
+
   function celebrateLegend() {
-    if (!panelEl || state.celebrated || !state.unlocked["garage-legend"]) return;
+    if (!panelEl || !state.unlocked["garage-legend"]) return;
+    if (state.celebrated) {
+      showWinner();
+      return;
+    }
     state.celebrated = 1;
     save();
-    if (reducedMotion()) return;
+    if (reducedMotion()) {
+      showWinner();
+      return;
+    }
     var card = panelEl.querySelector(".tfa-gc-card");
     var old = card.querySelector(".tfa-gc-confetti");
     if (old) old.remove();
@@ -272,7 +396,10 @@
       box.appendChild(bit);
     }
     card.appendChild(box);
-    setTimeout(function () { if (box.parentNode) box.remove(); }, 1400);
+    setTimeout(function () {
+      if (box.parentNode) box.remove();
+      showWinner();
+    }, 1400);
   }
 
   function renderPanel() {
@@ -334,6 +461,7 @@
     }
     renderPanel();
     panelEl.hidden = false;
+    document.documentElement.classList.add("tfa-gc-open");
     fillMeter();
     celebrateLegend();
     var pulsed = false;
@@ -364,6 +492,7 @@
   function closePanel() {
     if (!panelEl || panelEl.hidden) return;
     panelEl.hidden = true;
+    document.documentElement.classList.remove("tfa-gc-open");
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
@@ -372,7 +501,7 @@
     if (!legal || document.querySelector(".tfa-gc-foot")) return;
     var p = document.createElement("p");
     p.className = "tfa-gc-foot";
-    p.innerHTML = '<button type="button">Not everything under the hood is visible. How many Easter eggs can you find?</button>';
+    p.innerHTML = '<button type="button">Not everything under the hood is visible. How many Easter eggs can you find? Find them all for a free oil change or alignment.</button>';
     legal.parentNode.insertBefore(p, legal.nextSibling);
     p.querySelector("button").addEventListener("click", openPanel);
 
@@ -418,8 +547,7 @@
     if (file === "oil-change-colorado-springs.html") addPeek("diesel", ".intro-lift", "tfa-gc-peek-diesel-oil", "Something peeking from the service card");
     if (file === "toolbox.html") addPeek("diesel", ".tb-stage-card", "tfa-gc-peek-diesel-toolbox", "Something peeking from the toolbox");
     if (file === "404.html" || document.body.id === "tfa-404") addPeek("diesel", "#content .wrap", "tfa-gc-peek-diesel-404", "Something peeking from the empty bay");
-    if (file === "reviews.html") addPeek("princess", "section.band.cream .wrap", "tfa-gc-peek-princess-reviews", "Something small peeking nearby");
-    if (file === "contact.html") addPeek("princess", "section.band.cream .wrap", "tfa-gc-peek-princess-contact", "Something small peeking nearby");
+    if (file === "careers.html") addPeek("princess", "main .wrap.narrow", "tfa-gc-peek-princess-careers", "Something small peeking nearby");
   }
 
   function matchSearch(query) {
@@ -524,10 +652,7 @@
       var text = (note.textContent || "").replace(/\s+/g, " ");
       if (/turning wrenches the right way/i.test(text)) unlock("integrity-tap");
       if (/Zero paid reviews/i.test(text)) unlock("reviews-tap");
-      if (/Thank you for your service/i.test(text)) {
-        if (/military-discount/.test(location.pathname)) unlock("military-tap");
-        else unlock("veteran-tap");
-      }
+      if (/Thank you for your service/i.test(text) && !/military-discount/.test(location.pathname)) unlock("veteran-tap");
       var stamp = document.querySelector(".tfa-stamp");
       if (stamp && !stamp.hidden) unlock("warranty-stamp");
     });
@@ -546,6 +671,21 @@
     watchDue();
     watchExisting();
     watchSport();
+    if (/military-discount/.test(location.pathname)) {
+      var mission = document.querySelector("header.hero h1");
+      if (mission) {
+        var taps = [];
+        mission.addEventListener("pointerup", function () {
+          var now = Date.now();
+          taps = taps.filter(function (t) { return now - t < 2200; });
+          taps.push(now);
+          if (taps.length >= 5) {
+            taps = [];
+            unlock("military-tap");
+          }
+        });
+      }
+    }
     window.addEventListener("resize", placeToast);
     window.TFAGarageClub = { unlock: unlock, open: openPanel, count: count, total: N };
   }

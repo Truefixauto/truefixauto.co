@@ -1517,7 +1517,7 @@ async function startScene() {
     const now = Date.now();
     sportTaps = sportTaps.filter((t) => now - t < 1500);
     sportTaps.push(now);
-    if (sportTaps.length < 3) return;
+    if (sportTaps.length < 5) return;
     sportTaps = [];
     startSport();
   }
