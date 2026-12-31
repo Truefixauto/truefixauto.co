@@ -70,7 +70,7 @@
     { id: "turbo-boost", name: "Turbo Boost", hints: ["Search can wake a boost gauge.", "Open search and type a short car word.", "Search for turbo, then hold the accelerator until the gauge is full."], line: "Full boost. Nice and easy.", flavor: "The needle hit the top.", icon: "boost", rarity: "common" },
     { id: "secret-toolbox", name: "Secret Toolbox", hints: ["A small red toolbox is hiding on the Toolbox page.", "Look in the top-left corner of the green chest frame, not on its drawers.", "Tap the small red toolbox, open a drawer, and tap the golden wrench."], line: "You found the golden wrench.", flavor: "The golden wrench was in the drawer.", icon: "drawers", rarity: "common" },
     { id: "start-engine", name: "Start Your Engine", hints: ["The warning-light cluster can wake up.", "Open Dashboard Warning Lights.", "On Warning Lights, press the small START button."], line: "The cluster lit up and settled at idle.", flavor: "Bulb check. Then a smooth idle.", icon: "ignition", rarity: "rare" },
-    { id: "million-mile", name: "Million Miler", hints: ["What's Due can go farther than most odometers.", "Open What's Due and enter a very high mileage.", "Enter 1,000,000 miles on What's Due."], line: "At this point, your car deserves its own retirement plan.", flavor: "This odometer deserves a retirement party.", icon: "odo", rarity: "rare" },
+    { id: "million-mile", name: "Million Miler", hints: ["What's Due can go farther than most odometers.", "Open What's Due and enter a very high mileage.", "Enter 1,000,000 miles, pick a vehicle, and tap Show What's Due."], line: "At this point, your car deserves its own retirement plan.", flavor: "This odometer deserves a retirement party.", icon: "odo", rarity: "rare" },
     { id: "sport-mode", name: "Redline", hints: ["This one takes patience.", "The warning-light cluster has a hidden control.", "On Warning Lights, tap the speedometer 5 times."], line: "Sport Mode: the cluster just woke up.", flavor: "The cluster just woke up.", icon: "tach", rarity: "epic", mystery: true },
     { id: "garage-legend", name: "Garage Legend", hints: ["Find the other 15 Easter eggs.", "Keep flipping badges and following the hints.", "Unlock every other badge to earn Garage Legend."], line: "You found every TrueFix Easter egg.", flavor: "Every Easter egg. The shop is impressed.", icon: "trophy", rarity: "legendary", legend: true }
   ];
@@ -172,10 +172,11 @@
   }
   function rankLine() {
     var n = count();
+    var hunt = huntCount();
     var rank = rankFor(n);
-    var pct = Math.round((n / TOTAL) * 100);
+    var pct = Math.round((hunt / HUNT) * 100);
     var next = nextRank(n);
-    var line = rank.name + " · " + n + " of " + TOTAL + " found · " + pct + "% complete";
+    var line = rank.name + " · " + hunt + " of " + HUNT + " found · " + pct + "% complete";
     if (next) line += " · " + (next.min - n) + " more to reach the next rank";
     return line;
   }
@@ -198,7 +199,7 @@
     var link = document.createElement("link");
     link.id = CSS_ID;
     link.rel = "stylesheet";
-    link.href = "/css/garage-club.css?v=22";
+    link.href = "/css/garage-club.css?v=24";
     document.head.appendChild(link);
   }
   function track(name, params) {
@@ -284,8 +285,26 @@
     obs.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
   }
 
+  function panelIsOpen() {
+    return !!(panelEl && !panelEl.hidden);
+  }
+
   function placeToast() {
     if (!toastEl || toastEl.hidden) return;
+    if (panelIsOpen()) {
+      toastEl.classList.add("is-panel-open");
+      toastEl.style.top = "auto";
+      var callbar = document.querySelector(".callbar");
+      var bottom = 12;
+      if (callbar) {
+        var callBox = callbar.getBoundingClientRect();
+        if (callBox.height > 2 && callBox.top < window.innerHeight) bottom = Math.max(12, Math.round(window.innerHeight - callBox.top + 8));
+      }
+      toastEl.style.bottom = bottom + "px";
+      return;
+    }
+    toastEl.classList.remove("is-panel-open");
+    toastEl.style.bottom = "";
     var nav = document.querySelector("nav.nav");
     var top = (nav ? nav.getBoundingClientRect().bottom : 64) + 8;
     var hint = document.getElementById("tfa-search-hint");
@@ -340,18 +359,20 @@
         openPanel(egg);
       };
     }
-    var found = count();
+    var found = huntCount();
     var rarity = rarityOf(item);
+    var prog = item.legend ? "Garage Legend unlocked" : (found + " of " + HUNT + " Easter eggs");
+    var bar = item.legend ? 1 : (found / HUNT);
     toastEl.className = "tfa-gc-toast is-rarity-" + rarity;
     toastEl.querySelector(".tfa-gc-toast-badge").innerHTML = ICO[item.icon] || ICO.trophy;
     toastEl.querySelector(".tfa-gc-toast-kicker").textContent = "ACHIEVEMENT UNLOCKED";
     toastEl.querySelector(".tfa-gc-toast-name").textContent = item.name;
     toastEl.querySelector(".tfa-gc-toast-flavor").textContent = item.flavor || item.line;
-    toastEl.querySelector(".tfa-gc-toast-prog").textContent = found + " of " + TOTAL + " Easter eggs";
-    toastEl.querySelector(".tfa-gc-toast-bar i").style.transform = "scaleX(" + (found / TOTAL) + ")";
+    toastEl.querySelector(".tfa-gc-toast-prog").textContent = prog;
+    toastEl.querySelector(".tfa-gc-toast-bar i").style.transform = "scaleX(" + bar + ")";
     toastEl.setAttribute("data-egg", item.id);
     toastEl.setAttribute("data-rank", "0");
-    toastEl.setAttribute("aria-label", "Achievement unlocked: " + item.name + ". " + (item.flavor || item.line) + " " + found + " of " + TOTAL + " Easter eggs. Open Garage Club.");
+    toastEl.setAttribute("aria-label", "Achievement unlocked: " + item.name + ". " + (item.flavor || item.line) + " " + prog + ". Open Garage Club.");
     toastEl.hidden = false;
     toastEl.classList.remove("is-out");
     var badge = toastEl.querySelector(".tfa-gc-toast-badge");
@@ -366,7 +387,7 @@
       });
     }
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { hideToast(); }, 3500);
+    toastTimer = setTimeout(function () { hideToast(); }, panelIsOpen() ? 1800 : 3500);
   }
 
   function showRankToast(rank) {
@@ -396,7 +417,7 @@
       requestAnimationFrame(function () { toastEl.classList.add("is-in"); });
     }
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { hideToast(); }, 3500);
+    toastTimer = setTimeout(function () { hideToast(); }, panelIsOpen() ? 1800 : 3500);
   }
 
   function foundLabel(id) {
@@ -404,8 +425,16 @@
     if (!iso) return "Found earlier";
     var d = new Date(iso);
     if (isNaN(d.getTime())) return "Found earlier";
-    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    return "Found " + months[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
+    var parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/Denver", month: "short", day: "numeric", year: "numeric" }).formatToParts(d);
+    var month = "";
+    var day = "";
+    var year = "";
+    parts.forEach(function (part) {
+      if (part.type === "month") month = part.value;
+      if (part.type === "day") day = part.value;
+      if (part.type === "year") year = part.value;
+    });
+    return "Found " + month + " " + day + ", " + year;
   }
 
   function hintLevel(id) {
@@ -460,6 +489,31 @@
     return months[Number(month) - 1] + " " + year;
   }
 
+  function denverDay(date) {
+    var parts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Denver", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
+    var year = "";
+    var month = "";
+    var day = "";
+    parts.forEach(function (part) {
+      if (part.type === "year") year = part.value;
+      if (part.type === "month") month = part.value;
+      if (part.type === "day") day = part.value;
+    });
+    return year + "-" + month + "-" + day;
+  }
+  function foundBeforeJan2027() {
+    var iso = state.foundAt && (state.foundAt["garage-legend"] || "");
+    if (!iso) {
+      ACHIEVEMENTS.forEach(function (item) {
+        var stamp = state.foundAt && state.foundAt[item.id];
+        if (stamp && (!iso || stamp > iso)) iso = stamp;
+      });
+    }
+    var d = iso ? new Date(iso) : new Date();
+    if (isNaN(d.getTime())) d = new Date();
+    return denverDay(d) < "2027-01-01";
+  }
+
   function testClaimMode() {
     try {
       var params = new URL(window.location.href).searchParams;
@@ -498,7 +552,7 @@
   function checkerMessage(result) {
     if (!result || !result.status) return "Thanks. The shop will confirm your claim. The prize checker is offline right now.";
     if (result.status === "approved") return "You're approved. You are winner " + result.number + " of 3 this month. The shop has your claim.";
-    if (result.status === "waitlist") return "This month's 3 prizes are already claimed. You are first in line next month, position " + result.position + ". The shop has your claim.";
+    if (result.status === "waitlist") return "If this month's 3 prizes are already claimed, you'll move to the front of next month's list, in the order you finished. You are position " + result.position + ". The shop has your claim.";
     if (result.status === "duplicate") return "This phone number already received a Garage Club prize. Limit one prize per person.";
     return "Thanks. The shop will confirm your claim.";
   }
@@ -537,16 +591,44 @@
       if (!data || !(data.success === "true" || data.success === true)) throw new Error("send");
     });
   }
+  function hidePrizeLeft(el) {
+    if (!el) return;
+    el.hidden = true;
+    el.textContent = "";
+  }
   function showPrizeLeft(el) {
-    if (!el || !checkerReady()) return;
-    fetch(CLAIMS_CHECKER_URL.replace(/\/$/, "") + "/status", { headers: { Accept: "application/json" } }).then(function (res) {
+    if (!el) return;
+    hidePrizeLeft(el);
+    if (!checkerReady()) return;
+    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    var settled = false;
+    var timer = setTimeout(function () {
+      if (settled) return;
+      settled = true;
+      if (ctrl) ctrl.abort();
+      hidePrizeLeft(el);
+    }, 4000);
+    var opts = { headers: { Accept: "application/json" } };
+    if (ctrl) opts.signal = ctrl.signal;
+    fetch(CLAIMS_CHECKER_URL.replace(/\/$/, "") + "/status", opts).then(function (res) {
       if (!res.ok) throw new Error("status");
       return res.json();
     }).then(function (data) {
-      if (!data || typeof data.remaining !== "number") return;
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      if (!data || typeof data.remaining !== "number" || !isFinite(data.remaining)) {
+        hidePrizeLeft(el);
+        return;
+      }
       el.hidden = false;
-      el.textContent = data.remaining + " of 3 left this month";
-    }).catch(function () {});
+      el.textContent = data.remaining + " of 3 prizes left this month";
+    }).catch(function () {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      hidePrizeLeft(el);
+    });
   }
 
   function claimCode() {
@@ -568,7 +650,7 @@
     return "https://truefixauto.co/#garage-club";
   }
   function shareText() {
-    return "I found all 16 TrueFix Garage Club Easter eggs. Think you can find them all?";
+    return "I found all 15 TrueFix Garage Club Easter eggs. Think you can find them all?";
   }
   function drawShareCard(done) {
     var canvas = document.createElement("canvas");
@@ -623,7 +705,7 @@
       ctx.fillText("GARAGE LEGEND", 540, 600);
       ctx.fillStyle = "#1a2218";
       ctx.font = "800 72px Barlow, sans-serif";
-      ctx.fillText("16 / 16", 540, 700);
+      ctx.fillText("15 / 15", 540, 700);
       ctx.font = "700 40px Barlow, sans-serif";
       ctx.fillText("All Easter eggs found.", 540, 780);
       ctx.fillStyle = "#3d4a38";
@@ -647,7 +729,7 @@
     } else fail();
   }
   function challengeFriend(status) {
-    var text = "I found " + count() + " of 16 Easter eggs on truefixauto.co. Think you can find them all?";
+    var text = "I found " + huntCount() + " of 15 Easter eggs on truefixauto.co. Think you can find them all?";
     var link = shareUrl();
     if (navigator.share) {
       navigator.share({ title: "TrueFix Garage Club", text: text, url: link }).catch(function () {
@@ -705,11 +787,13 @@
       '<div class="tfa-gc-trophy" aria-hidden="true">' + ICO.trophy + '</div>' +
       '<p class="tfa-gc-legend-kicker">LEGENDARY ACHIEVEMENT</p>' +
       '<h2>Welcome to the Legends.</h2>' +
-      '<p class="tfa-gc-legend-count">16 / 16</p>' +
+      '<p class="tfa-gc-legend-count">15 / 15</p>' +
       '<p class="tfa-gc-prize">You\'ve explored every corner of TrueFix.</p>' +
       '<p class="tfa-gc-legend-line">You\'re officially a Garage Legend.</p>' +
       '<p class="tfa-gc-code">' + code + "</p>" +
       '<p class="tfa-gc-when">' + when + "</p>" +
+      (foundBeforeJan2027() ? '<p class="tfa-gc-month-note">Found before January 1? Your claim counts toward January 2027.</p>' : "") +
+      '<p class="tfa-gc-prize-left" hidden></p>' +
       '<div class="tfa-gc-winner-acts">' +
       '<button type="button" class="tfa-gc-claim">Claim my free alignment</button>' +
       '<button type="button" class="tfa-gc-share">Share my achievement</button>' +
@@ -720,7 +804,7 @@
       '<img src="/img/logo-transparent-v2.png?v=7" alt="TrueFix Auto" width="204" height="112">' +
       '<div class="tfa-gc-share-trophy" aria-hidden="true">' + ICO.trophy + "</div>" +
       "<strong>GARAGE LEGEND</strong>" +
-      "<b>16 / 16</b>" +
+      "<b>15 / 15</b>" +
       "<p>All Easter eggs found.</p>" +
       "<p>Think you can find them all?</p>" +
       "<span>truefixauto.co</span>" +
@@ -731,7 +815,7 @@
       '<details class="tfa-gc-rules"><summary>Prize rules</summary><ul>' +
       "<li>No purchase necessary.</li>" +
       "<li>First 3 verified claims received each month win. The count resets on the 1st of each month (Mountain Time).</li>" +
-      "<li>If that month's 3 prizes are already claimed, your claim is first in line for next month.</li>" +
+      "<li>If this month's 3 prizes are already claimed, you'll move to the front of next month's list, in the order you finished.</li>" +
       "<li>Limit one prize per person.</li>" +
       "<li>Free alignment is available only if the vehicle can be aligned.</li>" +
       "<li>Any parts needed for the alignment are paid separately.</li>" +
@@ -739,7 +823,6 @@
       "<li>TrueFix Auto may verify claim codes and may change or end this contest at any time.</li>" +
       "<li>Show this screen or your claim code at TrueFix Auto.</li>" +
       '</ul><p><a href="/terms.html#garage-club-prize-rules">Garage Club prize rules</a></p></details>' +
-      '<p class="tfa-gc-prize-left" hidden></p>' +
       '<form class="tfa-gc-claim-form" hidden>' +
       '<label>Name <input name="name" autocomplete="name" required></label>' +
       '<label>Phone <input name="phone" type="tel" autocomplete="tel" required></label>' +
@@ -813,7 +896,7 @@
         track("prize_claimed");
         status.textContent = checker.message;
       }).catch(function (err) {
-        status.textContent = (err && err.visitor) || ((window.TFAFormsDown && window.TFAFormsDown.message) || "The online form is temporarily down. Please call (719) 877-3191 or book online.");
+        status.textContent = (err && err.visitor) || ((window.TFAFormsDown && window.TFAFormsDown.claimMessage) || "The claim form is temporarily down. Call (719) 877-3191 with your code to claim your free alignment.");
       });
     });
   }
@@ -880,11 +963,15 @@
       if (!on) html += '<button type="button" class="tfa-gc-morehint" data-egg="' + item.id + '"' + (hintLevel(item.id) >= 3 ? " hidden" : "") + ">Need another hint?</button>";
       html += "</div>";
     });
+    if (!html) {
+      if (filter === "found") html = '<p class="tfa-gc-empty">No Easter eggs found yet. Check the hints to get started.</p>';
+      else if (filter === "missing") html = '<p class="tfa-gc-empty">You found them all. Garage Legend!</p>';
+    }
     grid.innerHTML = html;
     var rankEl = panelEl.querySelector(".tfa-gc-rankline");
     if (rankEl) rankEl.textContent = rankLine();
     var countEl = panelEl.querySelector(".tfa-gc-count");
-    if (countEl) countEl.textContent = count() + " / " + TOTAL;
+    if (countEl) countEl.textContent = huntCount() + " / " + HUNT;
     var ladder = panelEl.querySelector(".tfa-gc-ladder");
     if (ladder) {
       var n = count();
@@ -913,7 +1000,7 @@
   function fillMeter() {
     var bar = panelEl && panelEl.querySelector(".tfa-gc-meter i");
     if (!bar) return;
-    var pct = count() / TOTAL;
+    var pct = huntCount() / HUNT;
     if (reducedMotion()) {
       bar.style.transform = "scaleX(" + pct + ")";
       return;
@@ -933,7 +1020,7 @@
       panelEl.id = "tfa-gc-panel";
       panelEl.className = "tfa-gc-panel";
       panelEl.hidden = true;
-      panelEl.innerHTML = '<div class="tfa-gc-card" role="dialog" aria-modal="true" aria-labelledby="tfa-gc-title"><div class="tfa-gc-sticky"><button type="button" class="tfa-gc-close" aria-label="Close Garage Club">&times;</button><div class="tfa-gc-head"><h2 id="tfa-gc-title">' + ICO.trophy + " TrueFix Garage Club</h2><p class=\"tfa-gc-count\"></p></div><p class=\"tfa-gc-rankline\"></p><div class=\"tfa-gc-meter\" aria-hidden=\"true\"><i></i></div></div><div class=\"tfa-gc-ladder\" aria-label=\"Rank ladder\"></div><p class=\"tfa-gc-flip-hint\">Tap a badge to flip it for a hint.</p><div class=\"tfa-gc-filters\" role=\"group\" aria-label=\"Filter badges\"><button type=\"button\" data-filter=\"all\" aria-pressed=\"true\">All</button><button type=\"button\" data-filter=\"found\" aria-pressed=\"false\">Found</button><button type=\"button\" data-filter=\"missing\" aria-pressed=\"false\">Not found</button></div><button type=\"button\" class=\"tfa-gc-challenge\">Challenge a friend</button><p class=\"tfa-gc-challenge-status\" role=\"status\"></p><div class=\"tfa-gc-grid\"></div></div>";
+      panelEl.innerHTML = '<div class="tfa-gc-card" role="dialog" aria-modal="true" aria-labelledby="tfa-gc-title"><div class="tfa-gc-sticky"><button type="button" class="tfa-gc-close" aria-label="Close Garage Club">&times;</button><div class="tfa-gc-head"><h2 id="tfa-gc-title">' + ICO.trophy + " TrueFix Garage Club</h2><p class=\"tfa-gc-count\"></p></div><p class=\"tfa-gc-rankline\"></p><div class=\"tfa-gc-meter\" aria-hidden=\"true\"><i></i></div><p class=\"tfa-gc-rules-link\"><a href=\"/terms.html#garage-club-prize-rules\">Prize rules &amp; FAQ</a></p></div><div class=\"tfa-gc-ladder\" aria-label=\"Rank ladder\"></div><p class=\"tfa-gc-flip-hint\">Tap a badge to flip it for a hint.</p><div class=\"tfa-gc-filters\" role=\"group\" aria-label=\"Filter badges\"><button type=\"button\" data-filter=\"all\" aria-pressed=\"true\">All</button><button type=\"button\" data-filter=\"found\" aria-pressed=\"false\">Found</button><button type=\"button\" data-filter=\"missing\" aria-pressed=\"false\">Not found</button></div><button type=\"button\" class=\"tfa-gc-challenge\">Challenge a friend</button><p class=\"tfa-gc-challenge-status\" role=\"status\"></p><div class=\"tfa-gc-grid\"></div></div>";
       panelEl.querySelector(".tfa-gc-challenge").addEventListener("click", function () {
         challengeFriend(panelEl.querySelector(".tfa-gc-challenge-status"));
       });
@@ -1015,7 +1102,7 @@
     var card = document.createElement("div");
     card.className = "tfa-gc-foot";
     card.id = "garage-club";
-    card.innerHTML = '<div class="tfa-gc-foot-top">' + ICO.trophy + '<strong>TrueFix Garage Club</strong></div><p>16 Easter eggs are hidden around our site. Find them all for a chance at a free alignment. The first 3 verified claims each month win.</p><div class="tfa-gc-foot-acts"><button type="button">Explore the Garage Club</button></div><p class="tfa-gc-foot-fine">Free to play. No account needed.</p>';
+    card.innerHTML = '<div class="tfa-gc-foot-top">' + ICO.trophy + '<strong>TrueFix Garage Club</strong></div><p>15 hidden Easter eggs + the Garage Legend badge. Find them all for a chance at a free alignment. The first 3 verified claims each month win.</p><div class="tfa-gc-foot-acts"><button type="button">Explore the Garage Club</button></div><p class="tfa-gc-foot-fine">Free to play. No account needed.</p>';
     legal.parentNode.insertBefore(card, legal.nextSibling);
     card.querySelector("button").addEventListener("click", function () { openPanel(); });
 
@@ -1369,10 +1456,15 @@
     var read = root.querySelector(".tfa-gc-boost-read");
     var pct = root.querySelector(".tfa-gc-boost-pct");
     if (!box || !btn || !needle || !fill) return;
+    var HOLD_MS = 2500;
     var level = state.unlocked["turbo-boost"] ? 1 : 0;
     var holding = false;
     var raf = 0;
     var last = 0;
+    var holdStarted = 0;
+    var holdTimer = 0;
+    var decayStarted = 0;
+    var decayFrom = 0;
     var fullAt = 0;
     var limiterOn = false;
     var soundOn = false;
@@ -1412,10 +1504,9 @@
     }
     function step(now) {
       if (!holding && level <= 0 && !limiterOn) return;
-      var dt = Math.min(0.05, (now - last) / 1000 || 0.016);
       last = now;
       if (holding) {
-        if (level < 1) level = Math.min(1, level + dt / 1.15);
+        if (level < 1) level = Math.min(1, (now - holdStarted) / HOLD_MS);
         else {
           if (!fullAt) fullAt = now;
           if (!state.unlocked["turbo-boost"]) finish();
@@ -1424,7 +1515,8 @@
       } else {
         limiterOn = false;
         fullAt = 0;
-        level = Math.max(0, level - dt / 0.7);
+        var gone = Math.min(1, (now - decayStarted) / 700);
+        level = Math.max(0, decayFrom * (1 - gone));
         if (read) {
           if (level <= 0.01) read.textContent = "Hold the accelerator to spool the turbo.";
           else if (level < 1) read.textContent = "Boost dropping.";
@@ -1435,10 +1527,20 @@
     }
     function startHold(e) {
       if (e) e.preventDefault();
+      if (holding) return;
       holding = true;
-      last = performance.now();
-      fullAt = level >= 1 ? performance.now() : 0;
+      holdStarted = performance.now();
+      last = holdStarted;
+      fullAt = level >= 1 ? holdStarted : 0;
+      if (e && e.currentTarget && e.pointerId != null && e.currentTarget.setPointerCapture) {
+        try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+      }
       if (soundOn) beep("boost");
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = 0; }
+      holdTimer = setTimeout(function () {
+        holdTimer = 0;
+        if (holding && level < 1) finish();
+      }, HOLD_MS);
       if (reducedMotion()) {
         finish();
         if (holding) hitLimiter();
@@ -1452,16 +1554,24 @@
       holding = false;
       limiterOn = false;
       fullAt = 0;
-      last = performance.now();
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = 0; }
+      decayStarted = performance.now();
+      decayFrom = level;
+      last = decayStarted;
       if (read && level < 1) read.textContent = level <= 0.01 ? "Hold the accelerator to spool the turbo." : "Boost dropping.";
       else if (read && limiterOn === false && level >= 1) read.textContent = "Full boost.";
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(step);
     }
-    btn.addEventListener("pointerdown", startHold);
-    btn.addEventListener("pointerup", endHold);
-    btn.addEventListener("pointerleave", endHold);
-    btn.addEventListener("pointercancel", endHold);
+    function bindHold(el) {
+      if (!el) return;
+      el.addEventListener("pointerdown", startHold);
+      el.addEventListener("pointerup", endHold);
+      el.addEventListener("pointerleave", endHold);
+      el.addEventListener("pointercancel", endHold);
+    }
+    bindHold(btn);
+    bindHold(gauge);
     btn.addEventListener("keydown", function (e) {
       if (e.key !== " " && e.key !== "Enter") return;
       if (e.repeat) return;
