@@ -225,8 +225,17 @@
     return !(a.right < b.left - pad || a.left > b.right + pad || a.bottom < b.top - pad || a.top > b.bottom + pad);
   }
 
+  function nearTop() {
+    if ((window.scrollY || window.pageYOffset || 0) > 32) return false;
+    var btn = searchButton();
+    var box = btn && visibleBox(btn);
+    if (!box) return false;
+    return box.bottom > 8 && box.top < window.innerHeight - 8;
+  }
+
   function placeTip() {
     if (!tip || tip.hidden) return false;
+    if (!nearTop()) return false;
     var btn = searchButton();
     var nav = document.querySelector("nav.nav");
     if (!btn || !nav) return false;
@@ -269,9 +278,16 @@
     top = floor;
 
     if (top < navBox.bottom + 4) top = navBox.bottom + 4;
-    if (top + th > window.innerHeight - 8) top = Math.max(navBox.bottom + 4, window.innerHeight - 8 - th);
+    if (top + th > window.innerHeight - 8) return false;
     if (left < 10) left = 10;
     if (left + tw > window.innerWidth - 10) left = Math.max(10, window.innerWidth - 10 - tw);
+
+    var placed = { left: left, right: left + tw, top: top, bottom: top + th };
+    var blockers = document.querySelectorAll(".footer-social, .footer, #garage-club, .tfa-gc-foot, .callbar");
+    for (var b = 0; b < blockers.length; b++) {
+      var blockBox = visibleBox(blockers[b]);
+      if (blockBox && overlaps(placed, blockBox, 2)) return false;
+    }
 
     tip.style.left = Math.round(left) + "px";
     tip.style.top = Math.round(top) + "px";
@@ -343,12 +359,16 @@
       waitTimer = setTimeout(showTip, 200);
       return;
     }
+    if (!nearTop()) {
+      finishHint();
+      return;
+    }
     ensureTip();
     fillTip();
     tip.hidden = false;
     if (!placeTip()) {
       tip.hidden = true;
-      waitTimer = setTimeout(showTip, 200);
+      finishHint();
       return;
     }
     markSeen();
@@ -394,7 +414,7 @@
         return;
       }
       if (visible && panelOpen()) hideNow(true);
-      else if (visible) placeTip();
+      else if (visible && (!nearTop() || !placeTip())) hideNow(true);
     });
   }
 
@@ -405,7 +425,10 @@
       if (event.key === "Escape" && visible) hideNow(true);
     });
     window.addEventListener("resize", function () { if (visible) placeTip(); });
-    window.addEventListener("scroll", function () { if (visible) placeTip(); }, { passive: true });
+    window.addEventListener("scroll", function () {
+      if (!visible) return;
+      if (!nearTop() || !placeTip()) hideNow(true);
+    }, { passive: true });
     if (window.visualViewport) {
       window.visualViewport.addEventListener("resize", function () { if (visible) placeTip(); });
       window.visualViewport.addEventListener("scroll", function () { if (visible) placeTip(); });
