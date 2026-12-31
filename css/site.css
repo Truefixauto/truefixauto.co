@@ -19,6 +19,15 @@
   font-weight: 400;
   font-display: swap;
   src: url("../fonts/barlow-400.woff2?v=2") format("woff2");
+  unicode-range: U+0000-009F, U+2000-206F;
+}
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/barlow-400.woff2?v=2") format("woff2");
+  unicode-range: U+00A0-00FF;
 }
 @font-face {
   font-family: "Barlow";
@@ -26,6 +35,15 @@
   font-weight: 500;
   font-display: swap;
   src: url("../fonts/barlow-500.woff2?v=2") format("woff2");
+  unicode-range: U+0000-009F, U+2000-206F;
+}
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/barlow-500.woff2?v=2") format("woff2");
+  unicode-range: U+00A0-00FF;
 }
 @font-face {
   font-family: "Barlow";
@@ -33,6 +51,15 @@
   font-weight: 600;
   font-display: swap;
   src: url("../fonts/barlow-600.woff2?v=2") format("woff2");
+  unicode-range: U+0000-009F, U+2000-206F;
+}
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/barlow-600.woff2?v=2") format("woff2");
+  unicode-range: U+00A0-00FF;
 }
 @font-face {
   font-family: "Barlow Condensed";
@@ -40,6 +67,15 @@
   font-weight: 600;
   font-display: swap;
   src: url("../fonts/barlow-condensed-600.woff2?v=2") format("woff2");
+  unicode-range: U+0000-009F, U+2000-206F;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/barlow-condensed-600.woff2?v=2") format("woff2");
+  unicode-range: U+00A0-00FF;
 }
 @font-face {
   font-family: "Barlow Condensed";
@@ -47,6 +83,15 @@
   font-weight: 700;
   font-display: swap;
   src: url("../fonts/barlow-condensed-700.woff2?v=2") format("woff2");
+  unicode-range: U+0000-009F, U+2000-206F;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/barlow-condensed-700.woff2?v=2") format("woff2");
+  unicode-range: U+00A0-00FF;
 }
 @font-face {
   font-family: "Barlow Condensed";
@@ -54,6 +99,15 @@
   font-weight: 800;
   font-display: swap;
   src: url("../fonts/barlow-condensed-800.woff2?v=2") format("woff2");
+  unicode-range: U+0000-009F, U+2000-206F;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../fonts/barlow-condensed-800.woff2?v=2") format("woff2");
+  unicode-range: U+00A0-00FF;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h, 73px) + 44px); }
@@ -3305,4 +3359,79 @@ form.tfa-form-disabled button {
 }
 #active-promo {
   scroll-margin-top: calc(var(--nav-h, 73px) + 56px);
+}
+
+/* Desktop nav items share one font, size, spacing, padding, and baseline. */
+@media (min-width: 901px) {
+  .nav .nav-links > a,
+  .nav .nav-links > .nav-drop > .nav-drop-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 32px;
+    margin: 0;
+    padding: 0 2px;
+    border: 0;
+    font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    font-style: normal;
+    font-variant: normal;
+    line-height: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    vertical-align: middle;
+    white-space: nowrap;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .nav .nav-links > .nav-drop {
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+  }
+  .nav .nav-links > .nav-es-more {
+    display: none;
+  }
+  .nav .nav-es-more .nav-drop-btn::after {
+    content: "▾";
+    margin-left: 4px;
+    letter-spacing: 0;
+  }
+}
+@media (min-width: 901px) and (max-width: 1439px) {
+  .nav .nav-links > a,
+  .nav .nav-links > .nav-drop > .nav-drop-btn {
+    font-size: 12px;
+    line-height: 12px;
+    letter-spacing: 0px;
+  }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .nav .nav-links > a,
+  .nav .nav-links > .nav-drop > .nav-drop-btn {
+    font-size: 11px;
+    line-height: 11px;
+    letter-spacing: 0px;
+    padding: 0 1px;
+  }
+  html[lang="es"] .nav .nav-links > a,
+  html[lang="es"] .nav .nav-links > .nav-drop > .nav-drop-btn {
+    font-size: 10px;
+    line-height: 10px;
+    letter-spacing: 0px;
+  }
+}
+@media (min-width: 1440px) {
+  html[lang="es"] .nav .nav-links > a.nav-es-more-item {
+    display: none;
+  }
+  html[lang="es"] .nav .nav-links > .nav-es-more {
+    display: inline-flex;
+  }
+  html[lang="es"] .nav .nav-links > a,
+  html[lang="es"] .nav .nav-links > .nav-drop > .nav-drop-btn {
+    letter-spacing: 1px;
+  }
 }
