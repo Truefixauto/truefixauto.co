@@ -85,14 +85,20 @@
   var panelEl = null;
   var lastFocus = null;
   var pendingLegend = false;
+  var focusEgg = "";
   var state = load();
+  if (!state.fresh) state.fresh = {};
 
   function load() {
     try {
       var raw = JSON.parse(localStorage.getItem(KEY) || "{}") || {};
-      return { unlocked: raw.unlocked && typeof raw.unlocked === "object" ? raw.unlocked : {} };
+      return {
+        unlocked: raw.unlocked && typeof raw.unlocked === "object" ? raw.unlocked : {},
+        fresh: raw.fresh && typeof raw.fresh === "object" ? raw.fresh : {},
+        celebrated: raw.celebrated ? 1 : 0
+      };
     } catch (err) {
-      return { unlocked: {} };
+      return { unlocked: {}, fresh: {}, celebrated: 0 };
     }
   }
   function save() {
@@ -125,7 +131,7 @@
     var link = document.createElement("link");
     link.id = CSS_ID;
     link.rel = "stylesheet";
-    link.href = "/css/garage-club.css?v=2";
+    link.href = "/css/garage-club.css?v=3";
     document.head.appendChild(link);
   }
   function track(id) {
@@ -137,6 +143,7 @@
     if (state.unlocked["garage-legend"]) return;
     if (huntCount() < N - 1) return;
     state.unlocked["garage-legend"] = 1;
+    state.fresh["garage-legend"] = 1;
     save();
     track("garage-legend");
     pendingLegend = true;
@@ -145,6 +152,7 @@
     var item = BY_ID[id];
     if (!item || item.legend || state.unlocked[id]) return false;
     state.unlocked[id] = 1;
+    state.fresh[id] = 1;
     save();
     track(id);
     maybeLegend();
@@ -205,8 +213,9 @@
       toastEl.innerHTML = '<span class="tfa-gc-toast-badge"></span><span class="tfa-gc-toast-copy"><span class="tfa-gc-toast-kicker">ACHIEVEMENT UNLOCKED</span><strong class="tfa-gc-toast-name"></strong><span class="tfa-gc-toast-bar"><i></i></span><span class="tfa-gc-toast-prog"></span></span><span class="tfa-gc-toast-shine" aria-hidden="true"></span>';
       document.body.appendChild(toastEl);
       toastEl.addEventListener("click", function () {
+        var egg = toastEl.getAttribute("data-egg") || "";
         hideToast();
-        openPanel();
+        openPanel(egg);
       });
     }
     var found = count();
@@ -214,6 +223,7 @@
     toastEl.querySelector(".tfa-gc-toast-name").textContent = item.name;
     toastEl.querySelector(".tfa-gc-toast-prog").textContent = found + " / " + N + " Easter eggs";
     toastEl.querySelector(".tfa-gc-toast-bar i").style.width = Math.round((found / N) * 100) + "%";
+    toastEl.setAttribute("data-egg", item.id);
     toastEl.setAttribute("aria-label", "Achievement unlocked: " + item.name + ". " + found + " of " + N + " Easter eggs. Open Garage Club.");
     toastEl.hidden = false;
     toastEl.classList.remove("is-out");
@@ -232,35 +242,89 @@
     toastTimer = setTimeout(hideToast, 4000);
   }
 
+  function flipBadge(btn) {
+    var on = btn.classList.contains("is-flipped");
+    btn.classList.toggle("is-flipped", !on);
+    btn.setAttribute("aria-pressed", on ? "false" : "true");
+    var item = BY_ID[btn.getAttribute("data-egg")];
+    if (!item) return;
+    var unlocked = !!state.unlocked[item.id];
+    btn.setAttribute("aria-label", item.name + (unlocked ? ", unlocked. " : ", locked. ") + (on ? "Showing front." : (unlocked ? "Found! " + item.line : item.hint)));
+  }
+
+  function celebrateLegend() {
+    if (!panelEl || state.celebrated || !state.unlocked["garage-legend"]) return;
+    state.celebrated = 1;
+    save();
+    if (reducedMotion()) return;
+    var card = panelEl.querySelector(".tfa-gc-card");
+    var old = card.querySelector(".tfa-gc-confetti");
+    if (old) old.remove();
+    var box = document.createElement("div");
+    box.className = "tfa-gc-confetti";
+    box.setAttribute("aria-hidden", "true");
+    var colors = ["#c9962a", "#4ade80", "#438B35", "#f4f1ea", "#e8b84a"];
+    for (var i = 0; i < 18; i++) {
+      var bit = document.createElement("i");
+      bit.style.left = (6 + (i * 5) % 90) + "%";
+      bit.style.background = colors[i % colors.length];
+      bit.style.animationDelay = (i % 6) * 40 + "ms";
+      box.appendChild(bit);
+    }
+    card.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.remove(); }, 1400);
+  }
+
   function renderPanel() {
     if (!panelEl) return;
     var grid = panelEl.querySelector(".tfa-gc-grid");
     var html = "";
     ACHIEVEMENTS.forEach(function (item) {
       var on = !!state.unlocked[item.id];
-      html += '<button type="button" class="tfa-gc-badge' + (on ? " is-on" : " is-locked") + '" data-egg="' + item.id + '">';
+      var fresh = !!state.fresh[item.id];
+      var cls = "tfa-gc-badge" + (on ? " is-on" : " is-locked") + (item.legend ? " is-legend" : "") + (fresh ? " is-fresh" : "");
+      html += '<button type="button" class="' + cls + '" data-egg="' + item.id + '" aria-pressed="false" aria-label="' + item.name + (on ? ", unlocked" : ", locked") + '. Tap to flip.">';
+      html += '<span class="tfa-gc-flip"><span class="tfa-gc-face tfa-gc-front">';
       html += ICO[item.icon] ? ICO[item.icon].replace("<svg ", '<svg class="tfa-gc-ico" ') : "";
       html += "<strong>" + item.name + "</strong>";
       if (on) html += '<span class="tfa-gc-state">Unlocked</span>';
       else html += '<span class="tfa-gc-state">' + ICO.lock.replace("<svg ", '<svg class="tfa-gc-lock" ') + "Locked</span>";
-      html += '<span class="tfa-gc-hint">' + (on ? item.line : item.hint) + "</span></button>";
+      html += '</span><span class="tfa-gc-face tfa-gc-back">';
+      if (on) html += '<span class="tfa-gc-found">Found!</span><p>' + item.line + "</p>";
+      else html += "<p>" + item.hint + "</p>";
+      html += "</span></span></button>";
     });
     grid.innerHTML = html;
     panelEl.querySelector(".tfa-gc-count").textContent = count() + " / " + N;
-    Array.prototype.forEach.call(grid.querySelectorAll(".tfa-gc-badge.is-locked"), function (btn) {
-      btn.addEventListener("click", function () { btn.classList.toggle("is-hint"); });
+    Array.prototype.forEach.call(grid.querySelectorAll(".tfa-gc-badge"), function (btn) {
+      btn.addEventListener("click", function () { flipBadge(btn); });
     });
   }
 
-  function openPanel() {
+  function fillMeter() {
+    var bar = panelEl && panelEl.querySelector(".tfa-gc-meter i");
+    if (!bar) return;
+    var pct = Math.round((count() / N) * 100) + "%";
+    if (reducedMotion()) {
+      bar.style.width = pct;
+      return;
+    }
+    bar.style.width = "0%";
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { bar.style.width = pct; });
+    });
+  }
+
+  function openPanel(eggId) {
     ensureCss();
     lastFocus = document.activeElement;
+    focusEgg = eggId || "";
     if (!panelEl) {
       panelEl = document.createElement("div");
       panelEl.id = "tfa-gc-panel";
       panelEl.className = "tfa-gc-panel";
       panelEl.hidden = true;
-      panelEl.innerHTML = '<div class="tfa-gc-card" role="dialog" aria-modal="true" aria-labelledby="tfa-gc-title"><button type="button" class="tfa-gc-close" aria-label="Close Garage Club">&times;</button><div class="tfa-gc-head"><h2 id="tfa-gc-title">' + ICO.trophy + " TrueFix Garage Club</h2><p class=\"tfa-gc-count\"></p></div><div class=\"tfa-gc-grid\"></div></div>";
+      panelEl.innerHTML = '<div class="tfa-gc-card" role="dialog" aria-modal="true" aria-labelledby="tfa-gc-title"><button type="button" class="tfa-gc-close" aria-label="Close Garage Club">&times;</button><div class="tfa-gc-head"><h2 id="tfa-gc-title">' + ICO.trophy + " TrueFix Garage Club</h2><p class=\"tfa-gc-count\"></p></div><div class=\"tfa-gc-meter\" aria-hidden=\"true\"><i></i></div><div class=\"tfa-gc-grid\"></div></div>";
       document.body.appendChild(panelEl);
       panelEl.querySelector(".tfa-gc-close").addEventListener("click", closePanel);
       panelEl.addEventListener("click", function (e) { if (e.target === panelEl) closePanel(); });
@@ -270,6 +334,31 @@
     }
     renderPanel();
     panelEl.hidden = false;
+    fillMeter();
+    celebrateLegend();
+    var pulsed = false;
+    Array.prototype.forEach.call(panelEl.querySelectorAll(".tfa-gc-badge.is-fresh"), function (btn) {
+      pulsed = true;
+    });
+    if (pulsed) {
+      state.fresh = {};
+      save();
+      setTimeout(function () {
+        if (!panelEl) return;
+        Array.prototype.forEach.call(panelEl.querySelectorAll(".tfa-gc-badge.is-fresh"), function (btn) {
+          btn.classList.remove("is-fresh");
+        });
+      }, reducedMotion() ? 0 : 1000);
+    }
+    if (focusEgg) {
+      var spot = panelEl.querySelector('.tfa-gc-badge[data-egg="' + focusEgg + '"]');
+      if (spot) {
+        spot.classList.add("is-spot");
+        spot.scrollIntoView({ block: "nearest", inline: "nearest" });
+        spot.focus();
+        return;
+      }
+    }
     panelEl.querySelector(".tfa-gc-close").focus();
   }
   function closePanel() {
