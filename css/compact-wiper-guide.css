@@ -1,5 +1,12 @@
 /* Compact Replacing Wiper Blades guide for the service-page photo slot. */
 .make-intro:has(.tfa-cwg) { align-items: start; }
+.diy-guide-band {
+  background: #eaf2e7;
+  border-top: 1px solid rgba(67, 139, 53, 0.18);
+  border-bottom: 1px solid rgba(67, 139, 53, 0.18);
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
 .make-intro.diy-guide-row {
   align-items: stretch;
   margin-bottom: 0;

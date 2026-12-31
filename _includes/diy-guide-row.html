@@ -1,6 +1,5 @@
 {%- comment -%}
-  Two-column DIY row: light card on the left, compact guide card on the right.
-  Place this inside the same section as the service intro row so the background stays continuous.
+  Full-width DIY band: light card on the left, compact guide card on the right.
   Usage:
     {% include diy-guide-row.html guide="engine-air-filter" title="Want to try it yourself?" text="..." %}
   guide: compact guide id. title: DIY card heading. text: DIY card copy.
@@ -9,20 +8,22 @@
 {%- assign diy_title = include.title | default: "Want to try it yourself?" -%}
 {%- assign diy_text = include.text | default: "Follow the steps in the guide. Bring it in if the airbox, clips, or intake look damaged, or if the filter is soaked or oily." -%}
 {%- assign diy_uid = include.uid | default: diy_guide | append: "-guide-title" -%}
-<div class="wrap make-intro make-intro-keep diy-guide-row">
-  <div class="intro-card diy-guide-card">
-    <div class="diy-guide-copy">
-      <svg class="intro-card-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6.4 6.1L3 17.7 6.3 21l5.3-5.3a4.5 4.5 0 0 0 6.1-6.4L15 12l-3-3 2.7-2.7z"/></svg>
-      <h2>{{ diy_title }}</h2>
-      <p class="lede">{{ diy_text }}</p>
-      <p class="diy-guide-need">You'll need a new filter, a screwdriver if the airbox uses screws, and about 10 minutes.</p>
-      <div class="btns">
-        <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('{{ site.data.business.tekmetric_shop_id }}')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button>
-        <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a>
+<section class="band diy-guide-band">
+  <div class="wrap make-intro make-intro-keep diy-guide-row">
+    <div class="intro-card diy-guide-card">
+      <div class="diy-guide-copy">
+        <svg class="intro-card-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6.4 6.1L3 17.7 6.3 21l5.3-5.3a4.5 4.5 0 0 0 6.1-6.4L15 12l-3-3 2.7-2.7z"/></svg>
+        <h2>{{ diy_title }}</h2>
+        <p class="lede">{{ diy_text }}</p>
+        <p class="diy-guide-need">You'll need a new filter, a screwdriver if the airbox uses screws, and about 10 minutes.</p>
+        <div class="btns">
+          <button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('{{ site.data.business.tekmetric_shop_id }}')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button>
+          <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a>
+        </div>
       </div>
     </div>
+    {%- if diy_guide == "engine-air-filter" -%}
+      {% include compact-engine-air-filter-guide.html uid=diy_uid %}
+    {%- endif -%}
   </div>
-  {%- if diy_guide == "engine-air-filter" -%}
-    {% include compact-engine-air-filter-guide.html uid=diy_uid %}
-  {%- endif -%}
-</div>
+</section>
