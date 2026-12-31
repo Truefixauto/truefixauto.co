@@ -58,8 +58,8 @@
     { id: "truecrew", name: "Secret Agent", hints: ["The shop mark likes a little attention.", "Try the logo on the home page.", "Triple-tap the TrueFix logo in the top bar on the home page."], line: "You opened the hidden bay.", flavor: "Triple tap. The bay door noticed.", icon: "shades", rarity: "common" },
     { id: "integrity-tap", name: "Integrity Drive", hints: ["The shop motto rewards patience.", "Find the line that says where integrity drives.", "Triple-tap “TrueFix Auto. Where Integrity Drives.”"], line: "You tapped the shop motto.", flavor: "Persistent tapping. Integrity approved.", icon: "wheel", rarity: "rare" },
     { id: "veteran-tap", name: "Service Thanks", hints: ["A home-page card has a thank-you underneath.", "Look for the card about being veteran-owned.", "Triple-tap the Veteran-owned card on the home page."], line: "You found the veteran thank-you.", flavor: "A thank-you was waiting under the card.", icon: "flag", rarity: "rare" },
-    { id: "military-tap", name: "Service Salute", hints: ["This one takes patience.", "A military page has a headline worth tapping.", "On the military discount page, tap the main headline 5 times."], line: "You found the service salute.", flavor: "Five taps. Salute received.", icon: "salute", rarity: "epic" },
-    { id: "empty-bay", name: "Open Bay", hints: ["A missing page still has a door.", "Visit a page that is not there.", "On the missing-page screen, tap the empty shop bay."], line: "You opened the empty bay.", flavor: "Even a missing page has an open bay.", icon: "garage", rarity: "rare" },
+    { id: "military-tap", name: "Service Salute", hints: ["This one takes patience.", "A military page has a headline worth tapping.", "On the military discount page, tap the main headline 3 times."], line: "You found the service salute.", flavor: "Three taps. Salute received.", icon: "salute", rarity: "epic" },
+    { id: "empty-bay", name: "Open Bay", hints: ["Every shop has a bay with a local number.", "Check the list of everything we do.", "Tap Bay 719 on the Services page."], line: "You opened the empty bay.", flavor: "Even a missing page has an open bay.", icon: "garage", rarity: "rare" },
     { id: "diesel", name: "Dog Whisperer", hints: ["A shop dog peeks out on a few pages.", "Check About, Oil Change, Toolbox, or a missing page.", "Tap Diesel when he peeks from the edge of one of those pages."], line: "Diesel checked the bay. The wrench stays. You can keep looking.", flavor: "Diesel checked the bay and approved.", icon: "paw", rarity: "common" },
     { id: "princess", name: "Princess Spotter", hints: ["This one is well hidden.", "She is not on every page.", "On Careers, tap Princess when she peeks nearby."], line: "Princess, 16 years young, has supervised this garage longer than most mechanics.", flavor: "Princess has been supervising longer than most of us.", icon: "crown", rarity: "epic" },
     { id: "socket", name: "Socket Hunter", hints: ["Every mechanic has lost one.", "Sometimes things fall to the bottom.", "Look near the website footer."], line: "You found it! Every mechanic has lost one of these.", flavor: "You finally found the missing 10mm!", icon: "socket", rarity: "common" },
@@ -185,7 +185,7 @@
     var link = document.createElement("link");
     link.id = CSS_ID;
     link.rel = "stylesheet";
-    link.href = "/css/garage-club.css?v=14";
+    link.href = "/css/garage-club.css?v=15";
     document.head.appendChild(link);
   }
   function track(name, params) {
@@ -957,6 +957,24 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
+  function addBay719() {
+    if (fileOf() !== "services.html" || document.querySelector(".tfa-gc-bay719")) return;
+    var host = document.querySelector("#repair .wrap") || document.querySelector("main .wrap");
+    if (!host) return;
+    ensureCss();
+    var sign = document.createElement("button");
+    sign.type = "button";
+    sign.className = "tfa-gc-bay719";
+    sign.setAttribute("aria-label", "Bay 719");
+    sign.innerHTML = '<span class="tfa-gc-bay719-frame" aria-hidden="true"><span class="tfa-gc-bay719-door"></span></span><span class="tfa-gc-bay719-label">Bay 719</span>';
+    sign.addEventListener("click", function () {
+      sign.classList.add("is-open");
+      sign.setAttribute("aria-label", "Bay 719, open");
+      unlock("empty-bay");
+    });
+    host.appendChild(sign);
+  }
+
   function addFooter() {
     var legal = document.querySelector(".footer-legal");
     if (!legal || document.querySelector(".tfa-gc-foot")) return;
@@ -1172,6 +1190,7 @@
     watchExisting();
     watchSport();
     watchPopups();
+    addBay719();
     if (/military-discount/.test(location.pathname)) {
       var mission = document.querySelector("header.hero h1");
       if (mission) {
@@ -1180,7 +1199,7 @@
           var now = Date.now();
           taps = taps.filter(function (t) { return now - t < 2200; });
           taps.push(now);
-          if (taps.length >= 5) {
+          if (taps.length >= 3) {
             taps = [];
             unlock("military-tap");
           }

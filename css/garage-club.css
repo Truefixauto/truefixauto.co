@@ -253,7 +253,9 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
 }
 .tfa-gc-badge {
   position: relative;
-  min-height: 156px;
+  display: flex;
+  min-height: 0;
+  height: 100%;
   padding: 0;
   border: 0;
   background: transparent;
@@ -264,9 +266,10 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
 }
 .tfa-gc-flip {
   position: relative;
-  display: block;
+  display: grid;
   width: 100%;
-  min-height: 156px;
+  height: 100%;
+  min-height: 0;
   padding: 0;
   border: 0;
   background: transparent;
@@ -277,12 +280,13 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
   transition: transform 420ms cubic-bezier(.2, .7, .2, 1);
 }
 .tfa-gc-face {
+  grid-area: 1 / 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 156px;
-  padding: 10px 8px 28px;
+  min-height: 0;
+  padding: 10px 8px;
   border-radius: 12px;
   border: 1px solid #e2dbcf;
   background: #fff;
@@ -290,10 +294,11 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
   -webkit-backface-visibility: hidden;
 }
 .tfa-gc-back {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  inset: auto;
   transform: rotateY(180deg);
   background: #f7f4ee;
+  padding: 8px 8px 30px;
 }
 .tfa-gc-badge.is-flipped .tfa-gc-flip { transform: rotateY(180deg); }
 .tfa-gc-badge.is-rarity-common .tfa-gc-face { border-color: rgba(67, 139, 53, 0.45); }
@@ -600,7 +605,41 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
 .tfa-gc-prize { margin: 0 0 10px; color: #3d4a38; font-weight: 700; }
 .tfa-gc-code { margin: 0; color: #8a6410; font-size: 28px; font-weight: 800; letter-spacing: 0.06em; }
 .tfa-gc-when { margin: 4px 0 12px; color: #5c564c; }
-.tfa-gc-winner-acts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.tfa-gc-winner-acts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+  margin: 0 auto;
+}
+.tfa-gc-winner-acts .tfa-gc-claim,
+.tfa-gc-winner-acts .tfa-gc-call {
+  grid-column: 1 / -1;
+}
+.tfa-gc-winner-acts .tfa-gc-claim,
+.tfa-gc-winner-acts .tfa-gc-share,
+.tfa-gc-winner-acts .tfa-gc-save,
+.tfa-gc-winner-acts .tfa-gc-call {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.2;
+  font-size: 15px;
+  white-space: nowrap;
+}
+@media (min-width: 360px) and (max-width: 419px) {
+  .tfa-gc-winner-acts .tfa-gc-share,
+  .tfa-gc-winner-acts .tfa-gc-save {
+    font-size: 13px;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+}
 .tfa-gc-claim, .tfa-gc-call, .tfa-gc-claim-form button, .tfa-gc-back-grid {
   min-height: 44px;
   padding: 8px 12px;
@@ -774,8 +813,57 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
   .tfa-gc-toast-badge { width: 44px; height: 44px; }
   .tfa-gc-toast-name { font-size: 14px; }
   .tfa-gc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tfa-gc-badge { min-height: 100px; }
   .tfa-gc-head h2 { font-size: 18px; }
+}
+@media (max-width: 359px) {
+  .tfa-gc-winner-acts { grid-template-columns: 1fr; }
+  .tfa-gc-winner-acts .tfa-gc-share,
+  .tfa-gc-winner-acts .tfa-gc-save { grid-column: 1 / -1; }
+}
+.tfa-gc-bay719 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  min-height: 44px;
+  padding: 8px 12px 8px 8px;
+  border: 1px solid #d5cdbf;
+  border-radius: 8px;
+  background: #f7f4ee;
+  color: #3d4a38;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.tfa-gc-bay719:focus-visible { outline: 3px solid #438B35; outline-offset: 2px; }
+.tfa-gc-bay719-frame {
+  position: relative;
+  display: block;
+  width: 28px;
+  height: 22px;
+  overflow: hidden;
+  border: 1px solid #8a8478;
+  border-radius: 3px 3px 1px 1px;
+  background: #ece7dc;
+}
+.tfa-gc-bay719-door {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(180deg, #cfc6b6 0 3px, #b7ae9e 3px 4px);
+  transform: translateY(0);
+  opacity: 1;
+  transition: transform 640ms cubic-bezier(.22, .61, .36, 1), opacity 640ms ease;
+}
+.tfa-gc-bay719.is-open .tfa-gc-bay719-door {
+  transform: translateY(-100%);
+  opacity: 0.2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tfa-gc-bay719-door { transition: none; }
+  .tfa-gc-bay719.is-open .tfa-gc-bay719-door { transform: none; opacity: 0; }
 }
 @media (max-width: 430px) {
   .tfa-gc-toast { top: calc(var(--nav-h, 64px) + 8px); }
