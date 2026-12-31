@@ -521,10 +521,14 @@ html.tfa-nye-off #tfa-holiday{display:none!important}
   transition: opacity 0.4s ease, visibility 0.4s ease;
 }
 .tfa-drive.is-tip-on .tfa-drive-tip,
-.tfa-drive-launch:hover + .tfa-drive-tip,
-.tfa-drive-launch:focus-visible + .tfa-drive-tip {
+.tfa-drive.is-tip-clear .tfa-drive-launch:hover + .tfa-drive-tip,
+.tfa-drive.is-tip-clear .tfa-drive-launch:focus-visible + .tfa-drive-tip {
   opacity: 1;
   visibility: visible;
+}
+.tfa-drive.is-dock-right .tfa-drive-tip {
+  left: auto;
+  right: 0;
 }
 .tfa-drive.is-open .tfa-drive-tip {
   opacity: 0;
@@ -805,12 +809,12 @@ html.tfa-nye-off #tfa-holiday{display:none!important}
   .tfa-drive { left: 16px; bottom: 68px; }
 }
 @media (max-width: 640px) {
-  .tfa-drive { left: 10px; bottom: 58px; }
+  .tfa-drive { left: 10px; bottom: 68px; }
   .tfa-drive-launch { width: 44px; height: 44px; padding: 3px; border-radius: 20%; }
   .tfa-drive-icon,
   .tfa-drive-icon img { max-width: 34px; }
   .tfa-drive-q { top: 2px; right: 4px; font-size: 10px; }
-  .tfa-drive-tip { font-size: 12px; left: 0; width: max-content; max-width: min(210px, calc(100vw - 32px)); white-space: nowrap; }
+  .tfa-drive-tip { font-size: 12px; left: 0; width: max-content; max-width: min(168px, calc(100vw - 32px)); white-space: normal; }
   .tfa-drive-title { font-size: 22px; }
   .tfa-drive-prompt { font-size: 13px; }
   .tfa-drive-canvas { padding: 44px 8px 48px; }

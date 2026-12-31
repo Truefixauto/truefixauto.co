@@ -2367,6 +2367,12 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
   transform: translateZ(0);
   transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease, border-color .12s ease;
 }
+.callbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
 .btn-book::after, .btn-call::after, .nav-actions .btn-book::after {
   content: "";
   position: absolute;
