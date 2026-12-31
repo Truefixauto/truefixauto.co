@@ -53,7 +53,7 @@
     ignition: svg('<circle cx="12" cy="12" r="7"/><path d="M12 8v4"/><path d="M9.2 14.2a3.4 3.4 0 0 0 5.6 0"/>'),
     drawers: svg('<rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M4 10h16M4 14.5h16"/><path d="M10 7.5h4M10 12.2h4M10 16.7h4"/>'),
     boost: svg('<path d="M5 16a7 7 0 1 1 14 0"/><path d="M12 16l5-7"/><path d="M7.2 12.2 5.8 11"/>'),
-    horn: svg('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M12 4.2v3.2M12 16.6v3.2M4.2 12h3.2M16.6 12h3.2"/>')
+    horn: svg('<circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="2.4"/><path d="M12 4.2v5.2M7.1 16.4 10.2 13.4M16.9 16.4 13.8 13.4"/>')
   };
 
   var ACHIEVEMENTS = [
@@ -193,7 +193,7 @@
     var link = document.createElement("link");
     link.id = CSS_ID;
     link.rel = "stylesheet";
-    link.href = "/css/garage-club.css?v=16";
+    link.href = "/css/garage-club.css?v=17";
     document.head.appendChild(link);
   }
   function track(name, params) {
@@ -212,7 +212,7 @@
     track("achievement_unlocked", { egg_id: "garage-legend", rarity: "legendary" });
     track("garage_club_completed");
   }
-  function unlock(id) {
+  function unlock(id, opts) {
     var item = BY_ID[id];
     if (!item || item.legend || state.unlocked[id]) return false;
     state.unlocked[id] = 1;
@@ -225,21 +225,28 @@
     maybeLegend();
     var nowRank = rankFor(count());
     if (state.rankSeen < 0) state.rankSeen = 0;
-    toastQueue.push({ item: item });
-    if (nowRank.min > state.rankSeen) {
+    var rankUp = nowRank.min > state.rankSeen;
+    if (rankUp) {
       state.rankSeen = nowRank.min;
       save();
       track("garage_rank_up", { rank: nowRank.name });
-      toastQueue.push({ rank: nowRank });
     }
-    if (!hadLegend && state.unlocked["garage-legend"]) toastQueue.push({ item: BY_ID["garage-legend"] });
-    pumpToasts();
+    var legendNow = !hadLegend && state.unlocked["garage-legend"];
+    function announce() {
+      toastQueue.push({ item: item });
+      if (rankUp) toastQueue.push({ rank: nowRank });
+      if (legendNow) toastQueue.push({ item: BY_ID["garage-legend"] });
+      pumpToasts();
+    }
+    var delay = opts && opts.toastDelay ? opts.toastDelay : 0;
+    if (delay) setTimeout(announce, delay);
+    else announce();
     renderPanel();
     return true;
   }
 
   function eggPopupOpen() {
-    var nodes = document.querySelectorAll(".tfa-note, .tfa-stamp, .tfa-10mm-toast, .tfa-cel-toast, .tfa-insider, #tfa-search-overlay, #tfa-search-hint");
+    var nodes = document.querySelectorAll(".tfa-note, .tfa-stamp, .tfa-10mm-toast, .tfa-cel-toast, .tfa-insider, #tfa-search-overlay, #tfa-search-hint, .tfa-gc-game");
     for (var i = 0; i < nodes.length; i++) {
       if (!nodes[i].hidden) return true;
     }
@@ -1069,6 +1076,7 @@
     lastSearchPaint = stamp;
     if (existing) existing.remove();
     if (overlay) overlay.classList.toggle("tfa-gc-boost", !!(egg && egg.boost && !reducedMotion()));
+    if (overlay) overlay.classList.toggle("tfa-gc-turbo-on", !!(egg && egg.game));
     if (!egg && !dog) return;
     var box = document.createElement("div");
     box.className = "tfa-gc-search-egg";
@@ -1212,13 +1220,73 @@
       osc.stop(ctx.currentTime + 0.16);
     } catch (err) {}
   }
+  function wheelArt() {
+    return '<svg class="tfa-gc-wheelart" viewBox="0 0 80 80" aria-hidden="true" focusable="false">' +
+      '<circle cx="40" cy="40" r="36" fill="#1b211e" stroke="#d5dde0" stroke-width="5"/>' +
+      '<circle cx="40" cy="40" r="29" fill="none" stroke="#2c3531" stroke-width="7"/>' +
+      '<path d="M40 14.5v16.5" stroke="#c5ced1" stroke-width="5.5" stroke-linecap="round"/>' +
+      '<path d="M16.8 51.2 30.4 43.2" stroke="#c5ced1" stroke-width="5.5" stroke-linecap="round"/>' +
+      '<path d="M63.2 51.2 49.6 43.2" stroke="#c5ced1" stroke-width="5.5" stroke-linecap="round"/>' +
+      '<circle cx="40" cy="40" r="13.5" fill="#2a322e" stroke="#e8eef0" stroke-width="2.2"/>' +
+      '<circle cx="40" cy="40" r="6.2" fill="#438B35"/>' +
+      '<circle cx="40" cy="40" r="2.2" fill="#d7f5cf"/>' +
+      "</svg>";
+  }
+  function chestArt() {
+    return '<svg class="tfa-gc-chestart" viewBox="0 0 72 64" aria-hidden="true" focusable="false">' +
+      '<rect x="24" y="3" width="24" height="8" rx="3" fill="#8d1b13"/>' +
+      '<rect x="28" y="5" width="16" height="4" rx="2" fill="#f0c9c4"/>' +
+      '<rect x="6" y="12" width="60" height="40" rx="5" fill="#c62828"/>' +
+      '<rect x="8" y="14" width="56" height="8" rx="1.5" fill="#9e1c16"/>' +
+      '<rect x="8" y="24" width="56" height="8" rx="1.5" fill="#9e1c16"/>' +
+      '<rect x="8" y="34" width="56" height="8" rx="1.5" fill="#9e1c16"/>' +
+      '<rect x="28" y="16.5" width="16" height="3" rx="1.5" fill="#e8eef0"/>' +
+      '<rect x="28" y="26.5" width="16" height="3" rx="1.5" fill="#e8eef0"/>' +
+      '<rect x="28" y="36.5" width="16" height="3" rx="1.5" fill="#e8eef0"/>' +
+      '<rect x="10" y="50" width="52" height="5" rx="1" fill="#8d1b13"/>' +
+      '<circle cx="18" cy="57" r="5" fill="#1b1f1c" stroke="#c5ced1" stroke-width="1.4"/>' +
+      '<circle cx="54" cy="57" r="5" fill="#1b1f1c" stroke="#c5ced1" stroke-width="1.4"/>' +
+      "</svg>";
+  }
+  function boostTicks() {
+    var html = "";
+    var i;
+    for (i = 0; i <= 10; i++) {
+      var psi = i * 2;
+      var ang = (-120 + (psi / 20) * 240) * Math.PI / 180;
+      var major = psi % 5 === 0;
+      var inner = major ? 58 : 64;
+      var x1 = 100 + Math.sin(ang) * inner;
+      var y1 = 96 - Math.cos(ang) * inner;
+      var x2 = 100 + Math.sin(ang) * 72;
+      var y2 = 96 - Math.cos(ang) * 72;
+      html += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#d7f5cf" stroke-width="' + (major ? 2.2 : 1.2) + '"/>';
+    }
+    [0, 5, 10, 15, 20].forEach(function (psi) {
+      var ang = (-120 + (psi / 20) * 240) * Math.PI / 180;
+      var lx = 100 + Math.sin(ang) * 46;
+      var ly = 96 - Math.cos(ang) * 46 + 4;
+      html += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" fill="#f4f1ea" font-size="11" font-weight="700">' + psi + "</text>";
+    });
+    return html;
+  }
   function turboMarkup() {
     var done = !!state.unlocked["turbo-boost"];
     return '<div class="tfa-gc-turbo" data-boost="0">' +
       '<p class="tfa-gc-game-kicker">TURBO BOOST</p>' +
-      '<div class="tfa-gc-boost-gauge" aria-hidden="true"><i></i><b></b></div>' +
-      '<p class="tfa-gc-boost-pct">0%</p>' +
-      '<p class="tfa-gc-boost-read" aria-live="polite">' + (done ? "Full boost." : "Hold the accelerator.") + "</p>" +
+      '<div class="tfa-gc-boost-gauge" aria-hidden="true">' +
+        '<svg viewBox="0 0 200 150" focusable="false">' +
+          '<circle cx="100" cy="96" r="86" fill="#0c1410" stroke="#c5ced1" stroke-width="5"/>' +
+          '<circle cx="100" cy="96" r="78" fill="#121a16"/>' +
+          '<path class="tfa-gc-boost-track" d="M32.5 135 A78 78 0 1 1 167.5 135" pathLength="100" fill="none" stroke="#24352c" stroke-width="12" stroke-linecap="round"/>' +
+          '<path class="tfa-gc-boost-fill" d="M32.5 135 A78 78 0 1 1 167.5 135" pathLength="100" fill="none" stroke="#438B35" stroke-width="12" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100"/>' +
+          boostTicks() +
+          '<g class="tfa-gc-boost-needle"><polygon points="100,26 95,96 105,96" fill="#f7f4ea"/><circle cx="100" cy="96" r="8" fill="#438B35" stroke="#f4f1ea" stroke-width="2"/></g>' +
+          '<text x="100" y="128" text-anchor="middle" fill="#8fdf7a" font-size="11" font-weight="800">PSI</text>' +
+        "</svg>" +
+      "</div>" +
+      '<p class="tfa-gc-boost-pct">0 PSI</p>' +
+      '<p class="tfa-gc-boost-read" aria-live="polite">' + (done ? "Full boost." : "Hold the accelerator to spool the turbo.") + "</p>" +
       '<button type="button" class="tfa-gc-accel"' + (done ? " disabled" : "") + ">Hold to boost</button>" +
       '<button type="button" class="tfa-gc-sound" aria-pressed="false">Sound off</button>' +
       "</div>";
@@ -1227,19 +1295,26 @@
     var box = root.querySelector(".tfa-gc-turbo");
     var btn = root.querySelector(".tfa-gc-accel");
     var sound = root.querySelector(".tfa-gc-sound");
-    var needle = root.querySelector(".tfa-gc-boost-gauge b");
+    var needle = root.querySelector(".tfa-gc-boost-needle");
+    var fill = root.querySelector(".tfa-gc-boost-fill");
+    var gauge = root.querySelector(".tfa-gc-boost-gauge");
     var read = root.querySelector(".tfa-gc-boost-read");
     var pct = root.querySelector(".tfa-gc-boost-pct");
-    if (!box || !btn || !needle) return;
+    if (!box || !btn || !needle || !fill) return;
     var level = state.unlocked["turbo-boost"] ? 1 : 0;
     var holding = false;
     var raf = 0;
     var last = 0;
     var soundOn = false;
     function paint() {
-      needle.style.transform = "rotate(" + (-120 + level * 240) + "deg)";
+      var psi = Math.round(level * 20);
+      needle.setAttribute("transform", "rotate(" + (-120 + level * 240) + " 100 96)");
+      fill.style.strokeDashoffset = String(100 - level * 100);
+      fill.style.opacity = level <= 0.01 ? "0" : "1";
+      fill.style.stroke = level >= 0.78 ? "#d64545" : (level >= 0.48 ? "#d4a017" : "#438B35");
       box.setAttribute("data-boost", String(Math.round(level * 100)));
-      if (pct) pct.textContent = Math.round(level * 100) + "%";
+      if (gauge) gauge.classList.toggle("is-full", level >= 1);
+      if (pct) pct.textContent = psi + " PSI";
     }
     function finish() {
       holding = false;
@@ -1314,13 +1389,15 @@
     btn.type = "button";
     btn.className = "tfa-gc-ignition";
     btn.setAttribute("aria-label", "Start the warning-light cluster");
-    btn.textContent = "START";
+    btn.innerHTML = '<span class="tfa-gc-ignition-ring" aria-hidden="true"></span><span class="tfa-gc-ignition-label">START</span>';
     btn.addEventListener("click", function () {
+      if (btn.classList.contains("is-on")) return;
       btn.classList.add("is-on");
-      btn.textContent = "IDLE";
+      btn.querySelector(".tfa-gc-ignition-label").textContent = "STOP";
+      btn.setAttribute("aria-label", "Cluster started, now at idle");
       try { window.dispatchEvent(new CustomEvent("tfa-garage-ignition")); } catch (err) {}
       track("garage_start_engine");
-      unlock("start-engine");
+      unlock("start-engine", { toastDelay: reducedMotion() ? 560 : 2500 });
     });
     host.appendChild(btn);
   }
@@ -1333,43 +1410,64 @@
     launch.type = "button";
     launch.className = "tfa-gc-mini-chest";
     launch.setAttribute("aria-label", "Small red toolbox");
-    launch.innerHTML = '<span aria-hidden="true"></span>';
+    launch.innerHTML = chestArt();
     var panel = null;
+    function drawerTools(n) {
+      if (n === "1") {
+        return '<svg class="tfa-gc-toolsvg" viewBox="0 0 72 36" aria-hidden="true"><rect x="6" y="6" width="8" height="24" rx="2" fill="#e0b43a"/><rect x="8" y="16" width="4" height="16" rx="1" fill="#d5dee2"/><path d="M28 10h18l6 8-6 8H28l-4-8z" fill="none" stroke="#d5dee2" stroke-width="3"/></svg>';
+      }
+      if (n === "3") {
+        return '<svg class="tfa-gc-toolsvg" viewBox="0 0 88 36" aria-hidden="true"><circle cx="16" cy="18" r="9" fill="none" stroke="#d5dee2" stroke-width="4"/><circle cx="38" cy="18" r="7" fill="none" stroke="#d5dee2" stroke-width="3"/><rect x="52" y="14" width="28" height="8" rx="3" fill="#d5dee2"/></svg>';
+      }
+      return '<svg class="tfa-gc-toolsvg" viewBox="0 0 36 36" aria-hidden="true"><rect x="14" y="4" width="8" height="18" rx="2" fill="#e0b43a"/><rect x="16" y="18" width="4" height="14" rx="1" fill="#d5dee2"/></svg>';
+    }
     launch.addEventListener("click", function () {
       if (!panel) {
         panel = document.createElement("div");
         panel.className = "tfa-gc-game";
-        panel.innerHTML = '<div class="tfa-gc-game-card" role="dialog" aria-modal="true" aria-labelledby="tfa-gc-chest-title">' +
+        panel.innerHTML = '<div class="tfa-gc-game-card tfa-gc-chest-card" role="dialog" aria-modal="true" aria-labelledby="tfa-gc-chest-title">' +
           '<button type="button" class="tfa-gc-game-x" aria-label="Close toolbox">&times;</button>' +
           '<p class="tfa-gc-game-kicker">SECRET TOOLBOX</p>' +
           '<h2 id="tfa-gc-chest-title">Open a drawer</h2>' +
-          '<div class="tfa-gc-drawers">' +
-          '<button type="button" class="tfa-gc-drawer" data-drawer="1">Top drawer</button>' +
-          '<button type="button" class="tfa-gc-drawer" data-drawer="2">Middle drawer</button>' +
-          '<button type="button" class="tfa-gc-drawer" data-drawer="3">Bottom drawer</button>' +
+          '<div class="tfa-gc-rollchest">' +
+            '<div class="tfa-gc-rollchest-lid" aria-hidden="true"><i></i></div>' +
+            '<div class="tfa-gc-rollchest-body">' +
+              '<div class="tfa-gc-bay" data-drawer="1"><div class="tfa-gc-cavity">' + drawerTools("1") + '</div><button type="button" class="tfa-gc-drawer" data-drawer="1" aria-expanded="false">Top drawer</button></div>' +
+              '<div class="tfa-gc-bay" data-drawer="2"><div class="tfa-gc-cavity">' + drawerTools("2") + '<button type="button" class="tfa-gc-gold" hidden><svg viewBox="0 0 64 24" aria-hidden="true"><path d="M4 7.5C4 4.5 6.2 3 9 3h4v4.2H11c-.8 0-1.4.6-1.4 1.4v6.8c0 .8.6 1.4 1.4 1.4h2V21H9c-2.8 0-5-1.6-5-4.6V7.5z" fill="#3a2a08"/><rect x="12" y="9" width="34" height="6" rx="2" fill="#3a2a08"/><circle cx="52" cy="12" r="8" fill="none" stroke="#3a2a08" stroke-width="4.2"/></svg><span>Golden wrench</span></button></div><button type="button" class="tfa-gc-drawer" data-drawer="2" aria-expanded="false">Middle drawer</button></div>' +
+              '<div class="tfa-gc-bay" data-drawer="3"><div class="tfa-gc-cavity">' + drawerTools("3") + '</div><button type="button" class="tfa-gc-drawer" data-drawer="3" aria-expanded="false">Bottom drawer</button></div>' +
+            "</div>" +
+            '<div class="tfa-gc-rollchest-base" aria-hidden="true"><i></i><i></i></div>' +
           "</div></div>";
         document.body.appendChild(panel);
-        panel.querySelector(".tfa-gc-game-x").addEventListener("click", function () { panel.hidden = true; });
-        panel.addEventListener("click", function (e) { if (e.target === panel) panel.hidden = true; });
+        function closeChest() {
+          panel.hidden = true;
+          document.documentElement.classList.remove("tfa-gc-game-open");
+        }
+        panel.querySelector(".tfa-gc-game-x").addEventListener("click", closeChest);
+        panel.addEventListener("click", function (e) { if (e.target === panel) closeChest(); });
         Array.prototype.forEach.call(panel.querySelectorAll(".tfa-gc-drawer"), function (drawer) {
           drawer.addEventListener("click", function () {
-            drawer.classList.add("is-open");
-            if (drawer.getAttribute("data-drawer") !== "2" || drawer.querySelector(".tfa-gc-gold")) return;
-            var gold = document.createElement("button");
-            gold.type = "button";
-            gold.className = "tfa-gc-gold";
-            gold.textContent = "Golden wrench";
-            gold.addEventListener("click", function (e) {
-              e.stopPropagation();
-              track("garage_secret_toolbox");
-              unlock("secret-toolbox");
-              gold.textContent = "Found";
-            });
-            drawer.appendChild(gold);
+            var bay = drawer.parentNode;
+            var open = !bay.classList.contains("is-open");
+            bay.classList.toggle("is-open", open);
+            drawer.classList.toggle("is-open", open);
+            drawer.setAttribute("aria-expanded", open ? "true" : "false");
+            if (drawer.getAttribute("data-drawer") !== "2") return;
+            var gold = bay.querySelector(".tfa-gc-gold");
+            if (!gold) return;
+            gold.hidden = !open;
+            if (state.unlocked["secret-toolbox"]) gold.querySelector("span").textContent = "Found";
           });
+        });
+        panel.querySelector(".tfa-gc-gold").addEventListener("click", function (e) {
+          e.stopPropagation();
+          track("garage_secret_toolbox");
+          unlock("secret-toolbox");
+          this.querySelector("span").textContent = "Found";
         });
       }
       panel.hidden = false;
+      document.documentElement.classList.add("tfa-gc-game-open");
       panel.querySelector(".tfa-gc-game-x").focus();
     });
     host.parentNode.insertBefore(launch, host.nextSibling);
@@ -1384,7 +1482,7 @@
     launch.type = "button";
     launch.className = "tfa-gc-wheel";
     launch.setAttribute("aria-label", "Small steering wheel");
-    launch.innerHTML = ICO.horn;
+    launch.innerHTML = wheelArt();
     var panel = null;
     launch.addEventListener("click", function () {
       if (!panel) {
@@ -1394,24 +1492,34 @@
           '<button type="button" class="tfa-gc-game-x" aria-label="Close horn">&times;</button>' +
           '<p class="tfa-gc-game-kicker">HONK IF YOU KNOW</p>' +
           '<h2 id="tfa-gc-honk-title">Tap the horn</h2>' +
-          '<button type="button" class="tfa-gc-hornbtn" aria-label="Honk the horn">' + ICO.horn + "</button>" +
+          '<div class="tfa-gc-honk-stage">' +
+            '<span class="tfa-gc-honk-burst" aria-hidden="true">HONK!</span>' +
+            '<button type="button" class="tfa-gc-hornbtn" aria-label="Honk the horn">' + wheelArt() + "</button>" +
+          "</div>" +
           '<p class="tfa-gc-honk-copy" aria-live="polite"></p>' +
           '<button type="button" class="tfa-gc-sound" aria-pressed="false">Sound off</button>' +
           "</div>";
         document.body.appendChild(panel);
         var soundOn = false;
-        panel.querySelector(".tfa-gc-game-x").addEventListener("click", function () { panel.hidden = true; });
-        panel.addEventListener("click", function (e) { if (e.target === panel) panel.hidden = true; });
+        function closeHonk() {
+          panel.hidden = true;
+          document.documentElement.classList.remove("tfa-gc-game-open");
+        }
+        panel.querySelector(".tfa-gc-game-x").addEventListener("click", closeHonk);
+        panel.addEventListener("click", function (e) { if (e.target === panel) closeHonk(); });
         panel.querySelector(".tfa-gc-sound").addEventListener("click", function () {
           soundOn = !soundOn;
           this.setAttribute("aria-pressed", soundOn ? "true" : "false");
           this.textContent = soundOn ? "Sound on" : "Sound off";
         });
         panel.querySelector(".tfa-gc-hornbtn").addEventListener("click", function () {
-          var card = panel.querySelector(".tfa-gc-game-card");
-          card.classList.remove("is-honk");
-          void card.offsetWidth;
-          card.classList.add("is-honk");
+          var stage = panel.querySelector(".tfa-gc-honk-stage");
+          var horn = panel.querySelector(".tfa-gc-hornbtn");
+          stage.classList.remove("is-honk");
+          horn.classList.remove("is-honk");
+          void stage.offsetWidth;
+          stage.classList.add("is-honk");
+          horn.classList.add("is-honk");
           panel.querySelector(".tfa-gc-honk-copy").textContent = "Honk honk. The bay heard that.";
           if (soundOn) beep("honk");
           track("garage_honk");
@@ -1419,6 +1527,7 @@
         });
       }
       panel.hidden = false;
+      document.documentElement.classList.add("tfa-gc-game-open");
       panel.querySelector(".tfa-gc-hornbtn").focus();
     });
     host.appendChild(launch);
