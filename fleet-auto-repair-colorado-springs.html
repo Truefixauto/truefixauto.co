@@ -654,6 +654,7 @@ html.fleet-js .fleet-step-details p.is-active { display: block; }
 
     <div id="fleet-form-live">
       <p class="lede">Tell us about your fleet. We will follow up with a customized maintenance proposal. We do not publish negotiated rates.</p>
+      <a class="fleet-down-call" href="tel:{{ site.data.business.phone_tel }}">Call our team: {{ site.data.business.phone_display }}</a>
       <form class="card" id="fleet-inquiry-form" action="https://formsubmit.co/service@truefixauto.co" method="POST">
         <input type="hidden" name="_subject" value="Fleet account request from truefixauto.co">
         <input type="hidden" name="_template" value="table">
@@ -691,7 +692,6 @@ html.fleet-js .fleet-step-details p.is-active { display: block; }
           <a class="tfa-forms-down-call" href="tel:{{ site.data.business.phone_tel }}">Call {{ site.data.business.phone_display }}</a>
         </div>
       </div>
-      <a class="fleet-down-call" href="tel:{{ site.data.business.phone_tel }}">Call our team: {{ site.data.business.phone_display }}</a>
       <h3>Fleet info sheet</h3>
       <p class="lede">Fill this in on screen, then copy it, email it, or print it. Nothing is sent from this page while the online form is down.</p>
       <form class="card" id="fleet-sheet" action="#" method="get">
