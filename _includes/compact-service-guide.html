@@ -1,0 +1,74 @@
+{%- comment -%}
+  Compact step guide card. Reuses the existing guide scene art for the given guide id.
+  Usage: {% include compact-service-guide.html guide="coolant" uid="coolant-guide-title" %}
+{%- endcomment -%}
+{%- assign csg_guide = include.guide | default: "engine-air-filter" -%}
+{%- assign csg_uid = include.uid | default: "csg-title" -%}
+{%- if csg_guide == "cabin-air-filter" -%}
+  {%- assign csg_title = "Replacing Cabin Air Filter" -%}
+  {%- assign csg_href = "/replacing-cabin-air-filter.html" -%}
+  {%- assign csg_link = "Open full Cabin Air Filter Guide →" -%}
+  {%- assign csg_scene = "/js/cabin-air-filter-scenes.js?v=3" -%}
+  {%- assign csg_first = "Check the owner's manual for the filter location" -%}
+  {%- assign csg_copy = "Look up the cabin filter in the owner's manual. Most sit behind the glove box or under the passenger-side cowl." -%}
+  {%- assign csg_count = 7 -%}
+{%- elsif csg_guide == "brake-fluid" -%}
+  {%- assign csg_title = "Checking Brake Fluid" -%}
+  {%- assign csg_href = "/checking-brake-fluid.html" -%}
+  {%- assign csg_link = "Open full Brake Fluid Guide →" -%}
+  {%- assign csg_scene = "/js/brake-fluid-scenes.js?v=3" -%}
+  {%- assign csg_first = "Park level, set the brake, and shut the engine off" -%}
+  {%- assign csg_copy = "Park on level ground, set the parking brake, and shut the engine off." -%}
+  {%- assign csg_count = 6 -%}
+{%- elsif csg_guide == "battery-corrosion" -%}
+  {%- assign csg_title = "Battery Corrosion Removal" -%}
+  {%- assign csg_href = "/cleaning-battery-corrosion.html" -%}
+  {%- assign csg_link = "Open full Battery Corrosion Guide →" -%}
+  {%- assign csg_scene = "/js/battery-corrosion-scenes.js?v=3" -%}
+  {%- assign csg_first = "Park, engine off, keys out, and put on gloves" -%}
+  {%- assign csg_copy = "Park, shut the engine off, and take the keys out. Put on gloves and eye protection. Take off metal rings and watches." -%}
+  {%- assign csg_count = 7 -%}
+{%- elsif csg_guide == "engine-oil" -%}
+  {%- assign csg_title = "Checking Engine Oil" -%}
+  {%- assign csg_href = "/checking-engine-oil.html" -%}
+  {%- assign csg_link = "Open full Engine Oil Guide →" -%}
+  {%- assign csg_scene = "/js/engine-oil-scenes.js?v=6" -%}
+  {%- assign csg_first = "Park level and shut the engine off" -%}
+  {%- assign csg_copy = "Park on level ground, set the parking brake, and shut the engine off." -%}
+  {%- assign csg_count = 7 -%}
+{%- elsif csg_guide == "coolant" -%}
+  {%- assign csg_title = "Checking Coolant" -%}
+  {%- assign csg_href = "/checking-coolant.html" -%}
+  {%- assign csg_link = "Open full Coolant Guide →" -%}
+  {%- assign csg_scene = "/js/coolant-scenes.js?v=7" -%}
+  {%- assign csg_first = "Wait until the engine is completely cold" -%}
+  {%- assign csg_copy = "Park, shut the engine off, and wait until the engine is completely cold. Never open a hot coolant cap." -%}
+  {%- assign csg_count = 6 -%}
+{%- else -%}
+  {%- assign csg_title = "Replacing Engine Air Filter" -%}
+  {%- assign csg_href = "/replacing-engine-air-filter.html" -%}
+  {%- assign csg_link = "Open full Engine Air Filter Guide →" -%}
+  {%- assign csg_scene = "/js/engine-air-filter-scenes.js?v=4" -%}
+  {%- assign csg_first = "Park, set the brake, and shut the engine off" -%}
+  {%- assign csg_copy = "Park on level ground, set the parking brake, and shut the engine off. Let the bay cool enough to touch." -%}
+  {%- assign csg_count = 7 -%}
+{%- endif -%}
+<figure class="make-photo tfa-cwg-slot">
+  <section class="tfa-cwg" data-compact-service-guide data-guide="{{ csg_guide }}" aria-labelledby="{{ csg_uid }}">
+    <p class="tfa-cwg-eyebrow" data-csg-eyebrow>TRUEFIX GUIDE · STEP 1 OF {{ csg_count }}</p>
+    <h2 class="tfa-cwg-title" id="{{ csg_uid }}">{{ csg_title }}</h2>
+    <div class="tfa-cwg-stage" data-csg-stage aria-live="polite"></div>
+    <div class="tfa-cwg-body">
+      <h3 class="tfa-cwg-step" data-csg-title>{{ csg_first }}</h3>
+      <p class="tfa-cwg-copy" data-csg-copy>{{ csg_copy }}</p>
+      <div class="tfa-cwg-nav">
+        <button class="tfa-cwg-btn" type="button" data-csg-back disabled>← Back</button>
+        <button class="tfa-cwg-btn tfa-cwg-btn-next" type="button" data-csg-next>Next step →</button>
+      </div>
+      <a class="tfa-cwg-full" href="{{ csg_href }}">{{ csg_link }}</a>
+    </div>
+  </section>
+</figure>
+<script src="/js/guide-scene-kit.js?v=6" defer></script>
+<script src="{{ csg_scene }}" defer></script>
+<script src="/js/compact-service-guide.js?v=1" defer></script>

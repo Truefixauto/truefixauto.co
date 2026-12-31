@@ -91,7 +91,8 @@
       || section.hasAttribute("data-oil-calc")
       || section.hasAttribute("data-compact-fluid-checker")
       || section.hasAttribute("data-compact-wiper-guide")
-      || section.hasAttribute("data-compact-engine-air-filter-guide");
+      || section.hasAttribute("data-compact-engine-air-filter-guide")
+      || section.hasAttribute("data-compact-service-guide");
   }
 
   function isNestedSection(section, main) {
