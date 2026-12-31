@@ -21,6 +21,8 @@
     toggle.addEventListener("click", function () {
       setList(!nav.classList.contains("is-open"));
     });
+  } else if (nav && bodyId === "tfa-home") {
+    nav.classList.add("is-open");
   }
 
   if (scroller) {
@@ -34,6 +36,7 @@
 
   if (mobile && mobile.addEventListener) {
     mobile.addEventListener("change", function () {
+      if (!toggle) return;
       if (!mobile.matches) setList(true);
       else setList(false);
     });
