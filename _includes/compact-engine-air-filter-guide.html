@@ -4,10 +4,11 @@
   Usage: {% include compact-engine-air-filter-guide.html uid="ceaf-title" %}
 {%- endcomment -%}
 {%- assign ceaf_uid = include.uid | default: "ceaf-title" -%}
+{%- assign ceaf_title = include.title | default: "Replacing Engine Air Filter" -%}
 <figure class="make-photo tfa-cwg-slot">
   <section class="tfa-cwg" data-compact-engine-air-filter-guide aria-labelledby="{{ ceaf_uid }}">
     <p class="tfa-cwg-eyebrow" data-ceaf-eyebrow>TRUEFIX GUIDE · STEP 1 OF 7</p>
-    <h2 class="tfa-cwg-title" id="{{ ceaf_uid }}">Replacing Engine Air Filter</h2>
+    <h2 class="tfa-cwg-title" id="{{ ceaf_uid }}">{{ ceaf_title }}</h2>
     <div class="tfa-cwg-stage" data-ceaf-stage aria-live="polite"></div>
     <div class="tfa-cwg-body">
       <h3 class="tfa-cwg-step" data-ceaf-title>Park, set the brake, and shut the engine off</h3>
