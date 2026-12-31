@@ -8,21 +8,21 @@ layout: null
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Fleet Services in Colorado Springs | TrueFix Auto</title>
-<meta name="description" content="Fleet auto repair in Colorado Springs at veteran-owned TrueFix Auto. 5.0 from 154 Google reviews. 24 mo / 24,000 mi warranty. Call (719) 877-3191.">
+<title>Fleet Maintenance &amp; Repair in Colorado Springs | TrueFix Auto</title>
+<meta name="description" content="Fleet maintenance and fleet repair in Colorado Springs, with priority scheduling. Veteran-owned TrueFix Auto, {{ site.data.business.rating }} from {{ site.data.business.review_count }} Google reviews. Call today.">
 <link rel="canonical" href="https://truefixauto.co/fleet-auto-repair-colorado-springs.html">
 <meta property="og:url" content="https://truefixauto.co/fleet-auto-repair-colorado-springs.html">
-<meta property="og:title" content="Fleet Services in Colorado Springs | TrueFix Auto">
-<meta property="og:description" content="Fleet auto repair in Colorado Springs at veteran-owned TrueFix Auto. 5.0 from 154 Google reviews. 24 mo / 24,000 mi warranty. Call (719) 877-3191.">
+<meta property="og:title" content="Fleet Maintenance &amp; Repair in Colorado Springs | TrueFix Auto">
+<meta property="og:description" content="Fleet maintenance and fleet repair in Colorado Springs, with priority scheduling. Veteran-owned TrueFix Auto, {{ site.data.business.rating }} from {{ site.data.business.review_count }} Google reviews. Call today.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TrueFix Auto">
-<meta property="og:image" content="https://truefixauto.co/img/fleet-van.jpg">
-<meta property="og:image:width" content="1152">
-<meta property="og:image:height" content="864">
+<meta property="og:image" content="https://truefixauto.co/img/shop-exterior.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Fleet Services in Colorado Springs | TrueFix Auto">
-<meta name="twitter:description" content="Fleet auto repair in Colorado Springs at veteran-owned TrueFix Auto. 5.0 from 154 Google reviews. 24 mo / 24,000 mi warranty. Call (719) 877-3191.">
-<meta name="twitter:image" content="https://truefixauto.co/img/fleet-van.jpg">
+<meta name="twitter:title" content="Fleet Maintenance &amp; Repair in Colorado Springs | TrueFix Auto">
+<meta name="twitter:description" content="Fleet maintenance and fleet repair in Colorado Springs, with priority scheduling. Veteran-owned TrueFix Auto, {{ site.data.business.rating }} from {{ site.data.business.review_count }} Google reviews. Call today.">
+<meta name="twitter:image" content="https://truefixauto.co/img/shop-exterior.jpg">
 <link rel="icon" href="/favicon.ico?v=3" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=3">
@@ -34,175 +34,611 @@ layout: null
 <link rel="preload" href="fonts/barlow-condensed-800.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-700.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/img/hero/shop-bays-780.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
-<link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=121">
 <link rel="stylesheet" href="css/site-shared.css?v=19">
 <style>
-.fleet-overview-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 40px;
-  align-items: center;
+body.fleet-page { background: #111; }
+.fleet-hero {
+  background: #111;
+  min-height: 0;
+  align-items: stretch;
+  text-align: left;
 }
-.fleet-overview-grid .lede { margin-bottom: 8px; }
-.fleet-overview-grid img { width: 100%; height: auto; display: block; border-radius: 14px; }
-.fleet-types {
+.fleet-hero::before { background: none; }
+.fleet-hero .hero-inner { width: min(720px, calc(100% - 40px)); padding: 28px 0 12px; }
+.fleet-hero-sub { max-width: 42rem; margin: 0 0 18px; color: #c8c8c8; font-size: clamp(16px, 2.2vw, 20px); line-height: 1.45; }
+.fleet-hero h1 { font-size: clamp(32px, 8vw, 64px); color: #fff; }
+.fleet-hero h1 .ln { display: block; }
+.fleet-hero-actions { display: grid; gap: 12px; margin-top: 8px; }
+.fleet-hero-actions .btn-book {
+  width: 100%;
+  min-height: 56px;
+  background: #438B35;
+  border-color: #438B35;
+  font-size: 18px;
+  white-space: normal;
+}
+.fleet-hero-call {
+  display: block;
+  text-align: center;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 8px 0;
+}
+.fleet-hero-call:hover { color: #439735; }
+.fleet-dark { background: #111; color: #fff; padding: 36px 0 36px; scroll-margin-top: calc(var(--nav-h, 73px) + 56px); }
+.fleet-dark h2 { scroll-margin-top: calc(var(--nav-h, 73px) + 56px); }
+.fleet-dark h2 { color: #fff; }
+.fleet-divider { border: 0; border-top: 1px solid #2a2a2a; margin: 8px 0 22px; }
+.fleet-community {
+  margin: 0 0 18px;
+  color: #fff;
+  font-weight: 800;
+  font-size: clamp(22px, 4vw, 32px);
+  line-height: 1.2;
+  hyphens: none;
+  word-break: keep-all;
+}
+.fleet-mode-hidden { display: none !important; }
+.fleet-benefits,
+.fleet-industries,
+.fleet-trust-grid,
+.fleet-photo-slots,
+.fleet-steps {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
-.fleet-type {
+.fleet-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; align-items: stretch; }
+.fleet-industries { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 768px) {
+  .fleet-industries { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .fleet-benefits { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.fleet-trust-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; gap: 28px; }
+.fleet-photo-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 22px; }
+.fleet-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; padding: 0; margin: 0; counter-reset: fleet-step; }
+.fleet-card,
+.fleet-industry,
+.fleet-slot {
+  background: #1f1f1f;
+  border: 1px solid #2c2c2c;
+  border-radius: 18px;
+  padding: 22px 14px 18px;
+  text-align: center;
+  min-width: 0;
+  height: 100%;
+  box-sizing: border-box;
+}
+.fleet-slot { background: #1a1a1a; color: #e6e6e6; border-style: dashed; }
+.fleet-page .tfa-forms-down-call,
+.fleet-down-call { background: #256A22; border-color: #256A22; color: #fff; }
+.fleet-card h3,
+.fleet-industry h3,
+.fleet-industry-label {
+  font-size: clamp(16px, 2.4vw, 22px);
+  margin: 0 0 6px;
+  line-height: 1.2;
+  color: #fff;
+  font-weight: 800;
+  hyphens: none;
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+.fleet-card p { margin: 0; color: #9a9a9a; line-height: 1.4; font-size: 14px; }
+.fleet-card svg,
+.fleet-industry svg {
+  width: 36px;
+  height: 36px;
+  margin: 0 auto 12px;
+  display: block;
+  stroke: #439735;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fleet-card {
+  transition: opacity .35s ease, transform .35s ease, box-shadow .18s ease;
+}
+html.fleet-js .fleet-card.fleet-reveal { opacity: 0; transform: translateY(14px); }
+html.fleet-js .fleet-card.fleet-reveal.is-in { opacity: 1; transform: none; }
+.fleet-card:hover { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(17,17,17,.08); }
+.fleet-card.is-in:hover { transform: translateY(-4px); }
+.fleet-industry {
+  cursor: pointer;
+  position: relative;
+  touch-action: manipulation;
+  transition: box-shadow .18s ease, transform .18s ease;
+}
+.fleet-industry.is-open,
+.fleet-industry:focus-visible { box-shadow: 0 0 0 2px rgba(37,106,34,.35); }
+.fleet-industry:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.fleet-industry::after {
+  content: "Tap for details ▾";
+  display: block;
+  margin-top: 8px;
+  color: #8a8478;
+  font-size: 13px;
+  font-weight: 600;
+}
+.fleet-industry.is-open::after { content: "Hide details ▴"; }
+.fleet-industry-body { display: none; margin-top: 10px; text-align: left; color: #c8c8c8; }
+.fleet-industry.is-open .fleet-industry-body { display: block; }
+.fleet-industry-body ul { margin: 0 0 10px; padding-left: 18px; }
+.fleet-industry-body a { font-weight: 700; color: #439735; }
+@media (hover: hover) and (pointer: fine) {
+  .fleet-industry::after { content: "Hover for details ▾"; }
+  .fleet-industry:hover,
+  .fleet-industry:focus-within {
+    box-shadow: 0 0 0 2px rgba(37,106,34,.45);
+    transform: translateY(-1px);
+  }
+  .fleet-industry:hover .fleet-industry-body,
+  .fleet-industry:focus-within .fleet-industry-body { display: block; }
+  .fleet-industry:hover::after,
+  .fleet-industry:focus-within::after,
+  .fleet-industry.is-open::after { content: none; display: none; }
+}
+@media (hover: none), (pointer: coarse), (max-width: 900px) {
+  .fleet-industry::after { content: "Tap for details ▾"; }
+  .fleet-industry.is-open::after { content: "Hide details ▴"; }
+}
+.fleet-stepper { position: relative; }
+.fleet-steps {
+  position: relative;
+  z-index: 1;
+}
+.fleet-steps li { min-width: 0; }
+.fleet-stepper-line {
+  display: none;
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 34px;
+  height: 4px;
+  background: var(--cream-2);
+  border-radius: 99px;
+  z-index: 0;
+}
+.fleet-stepper-line span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #438B35;
+  border-radius: 99px;
+  transition: width .25s ease;
+}
+.fleet-step {
+  appearance: none;
+  width: 100%;
   background: var(--white);
   border: 1px solid var(--cream-2);
   border-radius: 14px;
-  padding: 26px 16px 22px;
+  padding: 18px 12px 16px;
   text-align: center;
+  min-width: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
 }
-.fleet-type svg {
-  width: 42px;
-  height: 42px;
-  margin: 0 auto 14px;
-  display: block;
-  stroke: var(--green-btn);
-  fill: none;
-  stroke-width: 1.7;
+.fleet-step.is-active {
+  border-color: #438B35;
+  box-shadow: 0 0 0 2px rgba(67,139,53,.25);
 }
-.fleet-type h3 { font-size: 22px; margin: 0; }
-.fleet-close a { color: inherit; font-weight: 700; }
+.fleet-step h3 { font-size: clamp(16px, 1.8vw, 20px); margin: 0; line-height: 1.25; }
+.fleet-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: #438B35;
+  color: #fff;
+  font-weight: 700;
+}
+.fleet-step-detail {
+  margin: 16px 0 0;
+  text-align: center;
+  font-weight: 600;
+}
+.fleet-calc {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 800px;
+  margin: 22px auto 0;
+  padding: 16px 16px 14px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #141b16 0%, #101512 100%);
+  border: 1px solid #2e7d32;
+  border-top: 3px solid #4ade80;
+  box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.18), 0 0 18px rgba(74, 222, 128, 0.12), 0 10px 22px rgba(16, 21, 18, 0.22);
+  color: #fff;
+}
+.fleet-calc h3 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: clamp(22px, 3vw, 28px);
+}
+.fleet-calc p { margin: 0 0 12px; color: #d7ead7; }
+.fleet-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.fleet-calc label { display: grid; gap: 6px; font-weight: 600; color: #fff; }
+.fleet-calc input {
+  min-height: 48px;
+  border: 1px solid #2e7d32;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font: inherit;
+  background: #0d1410;
+  color: #fff;
+}
+.fleet-calc-result {
+  margin: 14px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #baeeaa;
+}
+.fleet-calc-note { margin: 8px 0 0; color: #d7ead7; }
+@media (min-width: 901px) {
+  .fleet-stepper-line { display: block; }
+}
+.fleet-trust-grid img { width: 100%; height: auto; display: block; border-radius: 14px; }
+.fleet-slot {
+  min-height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-style: dashed;
+  color: #e6e6e6;
+  font-weight: 600;
+}
+.fleet-down-call {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 56px;
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: #256A22;
+  border: 2px solid #256A22;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  white-space: normal;
+}
+.fleet-sheet-acts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.fleet-sheet-acts .btn,
+.fleet-sheet-acts a.btn { width: 100%; justify-content: center; text-align: center; white-space: normal; }
+#fleet-sheet-status { margin: 10px 0 0; font-weight: 600; }
+#fleet-request { scroll-margin-top: calc(var(--nav-h, 73px) + 16px); }
+.fleet-close .btns { justify-content: flex-start; }
 @media (max-width: 900px) {
-  .fleet-overview-grid { grid-template-columns: 1fr; }
-  .fleet-types { grid-template-columns: 1fr 1fr; }
+  .fleet-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 560px) {
-  .fleet-types { grid-template-columns: 1fr; }
+@media (max-width: 900px) {
+  .fleet-trust-grid { grid-template-columns: 1fr; }
+  .fleet-photo-slots { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .fleet-sheet-acts { grid-template-columns: 1fr; }
+  .fleet-calc-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fleet-card,
+  .fleet-card.is-in,
+  .fleet-card:hover,
+  .fleet-card.is-in:hover,
+  .fleet-industry,
+  .fleet-stepper-line span {
+    transition: none;
+    transform: none;
+  }
+  html.fleet-js .fleet-card.fleet-reveal,
+  html.fleet-js .fleet-card.fleet-reveal.is-in { opacity: 1; transform: none; }
+}
+.fleet-step-details p { margin: 16px 0 0; text-align: center; font-weight: 600; }
+html.fleet-js .fleet-step-details p { display: none; }
+html.fleet-js .fleet-step-details p.is-active { display: block; }
+.fleet-areas { margin-top: 16px; }
+@media (max-width: 430px) {
+  .fleet-benefits,
+  .fleet-industries,
+  .fleet-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media print {
+  body.fleet-print-sheet * { visibility: hidden; }
+  body.fleet-print-sheet #fleet-form-down,
+  body.fleet-print-sheet #fleet-form-down * { visibility: visible; }
+  body.fleet-print-sheet #fleet-form-down { position: absolute; left: 0; top: 0; width: 100%; }
+  body.fleet-print-sheet .fleet-sheet-acts,
+  body.fleet-print-sheet .fleet-down-call,
+  body.fleet-print-sheet .tfa-forms-down { display: none !important; }
 }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["AutoRepair","LocalBusiness"],"@id":"https://truefixauto.co/#business","name":"TrueFix Auto","alternateName":["True Fix Auto","TrueFix Auto Colorado Springs"],"telephone":"{{ site.data.business.phone_e164 }}","image":"https://truefixauto.co/img/logo.png","logo":"https://truefixauto.co/img/logo.png","url":"https://truefixauto.co/","sameAs":["https://www.instagram.com/truefixauto_","https://www.facebook.com/Truefixauto/","https://www.tiktok.com/@truefixauto_","https://www.youtube.com/@TrueFix_Auto","https://www.threads.com/@truefixauto_","https://maps.google.com/?cid=18315432901524962302"],"hasMap":"https://maps.google.com/?cid=18315432901524962302","priceRange":"$$","paymentAccepted":"Cash, Credit Card, Financing","address":{"@type":"PostalAddress","streetAddress":"{{ site.data.business.street }}","addressLocality":"Colorado Springs","addressRegion":"CO","postalCode":"80909","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":38.832315,"longitude":-104.756284},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification",{{ site.data.business.hours_spec }}}],"specialOpeningHoursSpecification":{{ site.data.business.special_hours_spec }},"areaServed":[{"@type":"City","name":"Colorado Springs"},{"@type":"City","name":"Fountain"},{"@type":"City","name":"Security-Widefield"},{"@type":"City","name":"Manitou Springs"},{"@type":"City","name":"Cimarron Hills"},{"@type":"City","name":"Falcon"},{"@type":"City","name":"Monument"},{"@type":"City","name":"Black Forest"},{"@type":"City","name":"Peyton"},{"@type":"City","name":"Woodmoor"},{"@type":"City","name":"Gleneagle"},{"@type":"City","name":"Air Force Academy"},{"@type":"City","name":"Stratmoor"},{"@type":"City","name":"Fort Carson"},{"@type":"City","name":"Peterson SFB"},{"@type":"City","name":"Cheyenne Mountain SFS"},{"@type":"City","name":"Schriever SFB"},{"@type":"City","name":"Ramah"},{"@type":"City","name":"Calhan"},{"@type":"City","name":"Palmer Lake"},{"@type":"City","name":"Crystola"},{"@type":"City","name":"Cascade-Chipita Park"},{"@type":"City","name":"Green Mountain Falls"},{"@type":"City","name":"Woodland Park"},{"@type":"City","name":"Divide"},{"@type":"City","name":"Florissant"},{"@type":"City","name":"Pueblo"},{"@type":"City","name":"Penrose"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"{{ site.data.business.rating }}","reviewCount":"{{ site.data.business.review_count }}","ratingCount":"{{ site.data.business.review_count }}"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Fleet Services","serviceType":"Fleet Services","description":"Service for business and work vehicles: cars, trucks, vans, and diesel. Maintenance, oil changes, brakes, diagnostics, inspections, and diesel repair. Photos sent to the fleet manager.","areaServed":{"@type":"City","name":"Colorado Springs"},"provider":{"@id":"https://truefixauto.co/#business"},"url":"https://truefixauto.co/fleet-auto-repair-colorado-springs.html"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do fleet vehicles get priority?","acceptedAnswer":{"@type":"Answer","text":"Yes. Fleet vehicles get priority at the shop so they get back on the road faster."}},{"@type":"Question","name":"What do fleet accounts get?","acceptedAnswer":{"@type":"Answer","text":"Fleet accounts get priority scheduling and a fleet discount. Call us at {{ site.data.business.phone_display }} or book online with Schedule Service."}},{"@type":"Question","name":"Do you schedule preventive maintenance?","acceptedAnswer":{"@type":"Answer","text":"Fleet customers get priority scheduling for preventive maintenance. Call us at {{ site.data.business.phone_display }} to set up a regular service schedule for your vehicles."}},{"@type":"Question","name":"What size fleet vehicles do you service?","acceptedAnswer":{"@type":"Answer","text":"We service fleet vehicles up to medium duty diesel trucks, including all the maintenance services listed on our site."}},{"@type":"Question","name":"How do I see what you found?","acceptedAnswer":{"@type":"Answer","text":"We send a digital vehicle inspection with pictures and notes to the fleet manager. They decide what to approve."}},{"@type":"Question","name":"What is the warranty?","acceptedAnswer":{"@type":"Answer","text":"{{ site.data.business.warranty_sentence }} Your warranty starts the day your repair is completed. If something isn't right, call us at {{ site.data.business.phone_display }} and we'll take care of it."}},{"@type":"Question","name":"How do I reach the shop?","acceptedAnswer":{"@type":"Answer","text":"Call {{ site.data.business.phone_display }} or use the form on this page. Hours are {{ site.data.business.hours }}"}},{"@type":"Question","name":"Do you offer mobile fleet service?","acceptedAnswer":{"@type":"Answer","text":"Yes. Mobile fleet service covers the same services as our regular mobile appointments: oil changes, select brake services, spark plug replacement, and battery replacement. Mobile appointments include a $125 service call fee for up to 25 driving miles from our shop. Work that needs a lift is done at our shop."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://truefixauto.co/services.html"},{"@type":"ListItem","position":3,"name":"Fleet Services","item":"https://truefixauto.co/fleet-auto-repair-colorado-springs.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Fleet Maintenance and Repair","serviceType":"Fleet Maintenance and Repair","description":"Reliable fleet maintenance and repair for Colorado Springs businesses. Less downtime, transparent pricing and one trusted automotive partner. Commercial vehicle repair, work truck repair, diesel fleet service, and preventive maintenance, with priority scheduling, digital inspections, and fleet account pricing customized to your business. We service fleet vehicles up to medium duty diesel trucks, including all the maintenance services listed on our site.","areaServed":[{"@type":"City","name":"Colorado Springs"},{"@type":"City","name":"Fountain"},{"@type":"City","name":"Monument"},{"@type":"City","name":"Falcon"},{"@type":"City","name":"Security-Widefield"},{"@type":"City","name":"Manitou Springs"}],"provider":{"@id":"https://truefixauto.co/#business"},"url":"https://truefixauto.co/fleet-auto-repair-colorado-springs.html","hasOfferCatalog":{"@type":"OfferCatalog","name":"Fleet Maintenance Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Fleet maintenance"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Fleet repair"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Commercial vehicle repair"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Work truck repair"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Diesel fleet service"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Preventive maintenance"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Oil changes"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Brakes"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Digital inspections"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Mobile fleet service"}}]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do you service medium-duty diesel trucks?","acceptedAnswer":{"@type":"Answer","text":"Yes. We service fleet vehicles up to medium duty diesel trucks, including all the maintenance services listed on our site."}},{"@type":"Question","name":"How fast can you get my work truck back on the road?","acceptedAnswer":{"@type":"Answer","text":"We start on fleet vehicles as soon as they arrive. Oil changes and regular maintenance are done same day, usually back on the road in about 1 to 1.5 hours."}},{"@type":"Question","name":"Do you offer fleet discounts?","acceptedAnswer":{"@type":"Answer","text":"Fleet accounts get customized fleet account pricing and a customized maintenance proposal. We do not publish negotiated rates. Call us at {{ site.data.business.phone_display }} or request a fleet account on this page."}},{"@type":"Question","name":"How do I pay?","acceptedAnswer":{"@type":"Answer","text":"Payment is due at pickup."}},{"@type":"Question","name":"Do you offer mobile service for fleets?","acceptedAnswer":{"@type":"Answer","text":"Yes. Mobile fleet service covers the same services as our regular mobile appointments: oil changes, select brake services, spark plug replacement, and battery replacement. Mobile appointments include a $125 service call fee for up to 25 driving miles from our shop. Work that needs a lift is done at our shop."}},{"@type":"Question","name":"Do you do digital inspections?","acceptedAnswer":{"@type":"Answer","text":"Yes. We send a digital vehicle inspection with pictures and notes so you can see findings before approving repairs."}},{"@type":"Question","name":"Do fleet vehicles get priority?","acceptedAnswer":{"@type":"Answer","text":"Yes. Fleet vehicles get priority at the shop so they get back on the road faster. We start on fleet vehicles as soon as they arrive."}},{"@type":"Question","name":"Do you schedule preventive maintenance?","acceptedAnswer":{"@type":"Answer","text":"Fleet customers get priority scheduling for preventive maintenance. Call us at {{ site.data.business.phone_display }} to set up a regular service schedule for your vehicles."}},{"@type":"Question","name":"What is the warranty?","acceptedAnswer":{"@type":"Answer","text":"{{ site.data.business.warranty_sentence }} Your warranty starts the day your repair is completed. If something isn't right, call us at {{ site.data.business.phone_display }} and we'll take care of it."}},{"@type":"Question","name":"How do I reach the shop?","acceptedAnswer":{"@type":"Answer","text":"Call {{ site.data.business.phone_display }} or request a fleet account on this page. Hours are {{ site.data.business.hours }}"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://truefixauto.co/services.html"},{"@type":"ListItem","position":3,"name":"Fleet Maintenance","item":"https://truefixauto.co/fleet-auto-repair-colorado-springs.html"}]}</script>
 </head>
-<body>
+<body class="fleet-page">
 <a class="skip" href="#content">Skip to content</a>
 {% if site.holiday_bar %}{% include holiday-bar.html %}{% endif %}
 {% include nav.html prefix="" toggle=true current="|Fleet|" financing="/#financing" %}
 <main id="content">
-<header class="hero short hero-tools hero-intro" style="background-image: url('/img/hero/shop-bays.webp')">
+<header class="hero fleet-hero">
   <div class="hero-inner">
-    <p class="crumbs"><a href="/">Home</a> / <a href="services.html">Services</a> / <span>Fleet Services</span></p>
-    <h1>Keep Your Fleet on the Road in Colorado Springs</h1>
+    <p class="crumbs"><a href="/">Home</a> / <a href="services.html">Services</a> / <span>Fleet Maintenance</span></p>
+    <h1><span class="ln">Your Business Moves.</span> <span class="ln">We Keep It Moving.</span></h1>
+    <p class="fleet-hero-sub">Reliable fleet maintenance and repair for Colorado Springs businesses. Less downtime, transparent pricing and one trusted automotive partner.</p>
     <a class="g-badge" href="https://maps.google.com/?cid=18315432901524962302"><span class="stars" aria-hidden="true">★★★★★</span> {{ site.data.business.rating }} on Google, {{ site.data.business.review_count }} reviews</a>
-    <div class="btns"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
+    <div class="fleet-hero-actions">
+      <a class="btn btn-book" href="#fleet-request">Request a Fleet Account</a>
+      <a class="fleet-hero-call" href="tel:{{ site.data.business.phone_tel }}">Call our team: {{ site.data.business.phone_display }}</a>
+    </div>
   </div>
 </header>
-<section class="band cream" data-progress-label="Overview">
-  <div class="wrap fleet-overview-grid">
-    <div>
-      <span class="eyebrow">Fleet Services</span>
-      <h2>Overview</h2>
-      <p class="lede">We do maintenance and repairs for business and work vehicles.</p>
-      <p class="lede">TrueFix Auto takes on that work so you can focus on running your business.</p>
-    </div>
-    <picture>
-      <source srcset="img/fleet-van.webp" type="image/webp">
-      <img src="img/fleet-van.jpg" width="1152" height="864" alt="White work van" loading="lazy" decoding="async">
-    </picture>
-  </div>
-</section>
-<section class="band cream" data-progress-label="Types">
+
+<section class="fleet-dark" data-progress-label="Benefits">
   <div class="wrap">
-    <span class="eyebrow">Who We Serve</span>
-    <h2>Types of Fleets We Service</h2>
-    <div class="fleet-types">
-      <article class="fleet-type"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg><h3>Local Business Fleets</h3></article>
-      <article class="fleet-type"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h13l3-4h2v4h1"/><path d="M3 15V9h9v6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><h3>Work Trucks and Vans</h3></article>
-      <article class="fleet-type"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16h2l2-5h8l3 3h5v2"/><path d="M4 11V8h6v3"/><circle cx="7" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg><h3>Diesel Fleets</h3></article>
-      <article class="fleet-type"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9h4V5h8v4h4v11"/><path d="M9 20v-4h6v4M8 12h2M14 12h2"/></svg><h3>Government Fleets</h3></article>
+    <hr class="fleet-divider">
+    <h2>Fleet Maintenance Services in Colorado Springs</h2>
+    <p class="fleet-hero-sub">Fleet maintenance and fleet repair for local businesses, with priority scheduling so work trucks spend less time sitting.</p>
+    <div class="fleet-benefits">
+      <article class="fleet-card fleet-reveal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+        <h3>Priority Scheduling</h3>
+        <p>Minimize vehicle downtime. Oil changes and regular maintenance done same day, usually back on the road in about 1 to 1.5 hours. We start on fleet vehicles as soon as they arrive.</p>
+      </article>
+      <article class="fleet-card fleet-reveal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3z"/></svg>
+        <h3>24 Month / 24,000 Mile Warranty</h3>
+        <p>On qualifying repairs.</p>
+      </article>
+      <article class="fleet-card fleet-reveal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h5"/></svg>
+        <h3>Digital Inspections</h3>
+        <p>See findings before approving repairs.</p>
+      </article>
+      <article class="fleet-card fleet-reveal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v10H4z"/><path d="M8 7V5h8v2M9 12h6"/></svg>
+        <h3>Fleet Account Pricing</h3>
+        <p>Customized to your business.</p>
+      </article>
     </div>
   </div>
 </section>
-<section class="band white" data-progress-label="Services">
+
+<section class="fleet-dark" data-progress-label="Industries">
+  <div class="wrap">
+    <h2>Fleet Services by Industry</h2>
+    <p class="fleet-community">We maintain the vehicles that build our community.</p>
+    <div class="fleet-industries">
+      <article class="fleet-industry" tabindex="0" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="4"/><path d="M12 9V6M8 11L5 9M16 11l3-2M8 15l-3 2M16 15l3 2M9 7c1-2 5-2 6 0"/></svg>
+        <h3 class="fleet-industry-label">Pest Control</h3>
+        <div class="fleet-industry-body"><p>Pest Control Fleet Maintenance. These vans usually need:</p><ul><li>Oil changes</li><li>Brakes</li><li>Inspections</li></ul><a href="#fleet-request">Request a Fleet Account</a></div>
+      </article>
+      <article class="fleet-industry" tabindex="0" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h16v3H4z"/><path d="M7 14V10a5 5 0 0 1 10 0v4"/><path d="M12 5v2"/></svg>
+        <h3 class="fleet-industry-label">Construction</h3>
+        <div class="fleet-industry-body"><p>Construction Truck Repair. These work trucks usually need:</p><ul><li>Diesel maintenance</li><li>Brakes</li><li>Inspections</li></ul><a href="#fleet-request">Request a Fleet Account</a></div>
+      </article>
+      <article class="fleet-industry" tabindex="0" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M12 4c2 3 2 5 0 6-2-1-2-3 0-6zM20 12c-3 2-5 2-6 0 1-2 3-2 6 0zM12 20c-2-3-2-5 0-6 2 1 2 3 0 6zM4 12c3-2 5-2 6 0-1 2-3 2-6 0z"/></svg>
+        <h3 class="fleet-industry-label">HVAC</h3>
+        <div class="fleet-industry-body"><p>HVAC Fleet Maintenance. These service vans usually need:</p><ul><li>Oil changes</li><li>Brakes</li><li>Diagnostics</li></ul><a href="#fleet-request">Request a Fleet Account</a></div>
+      </article>
+      <article class="fleet-industry" tabindex="0" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.6 5.6L4 17l3 3 5.1-5.1a4 4 0 0 0 5.6-5.6L15 12l-3-3 2.7-2.7z"/></svg>
+        <h3 class="fleet-industry-label">Plumbing</h3>
+        <div class="fleet-industry-body"><p>Plumbing Fleet Maintenance. These vans usually need:</p><ul><li>Oil changes</li><li>Brakes</li><li>Battery checks</li></ul><a href="#fleet-request">Request a Fleet Account</a></div>
+      </article>
+      <article class="fleet-industry" tabindex="0" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16h11V8H3z"/><path d="M14 11h4l3 3v2h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+        <h3 class="fleet-industry-label">Delivery</h3>
+        <div class="fleet-industry-body"><p>Delivery Van Maintenance. These vans usually need:</p><ul><li>Brakes</li><li>Oil changes</li><li>Tire rotation</li></ul><a href="#fleet-request">Request a Fleet Account</a></div>
+      </article>
+      <article class="fleet-industry" tabindex="0" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c-4.5 0-7-3.2-7-7 4.2.2 7 2.6 7 7z"/><path d="M12 12c4.5 0 7-3.2 7-7-4.2.2-7 2.6-7 7z"/></svg>
+        <h3 class="fleet-industry-label">Landscaping</h3>
+        <div class="fleet-industry-body"><p>Landscaping Truck Repair. These trucks usually need:</p><ul><li>Diesel maintenance</li><li>Oil changes</li><li>Brakes</li></ul><a href="#fleet-request">Request a Fleet Account</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band cream" data-progress-label="Services">
   <div class="wrap">
     <span class="eyebrow">Fleet Maintenance Services</span>
-    <h2>What we handle</h2>
+    <h2>Commercial Vehicle Repair for Local Businesses</h2>
+    <p class="lede">We provide commercial vehicle repair and work truck repair for fleet vehicles up to medium duty diesel trucks, including all the maintenance services listed on our site. Diesel fleet service covers the trucks those businesses rely on.</p>
     <ul class="check-grid">
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Preventative maintenance</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Preventive maintenance</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Oil changes</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Brakes</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Diagnostics</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Inspections</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Diesel repair</span></li>
     </ul>
-    <p class="lede">Related services: <a href="oil-change-colorado-springs.html">Oil changes</a>, <a href="brake-repair-colorado-springs.html">brake repair</a>, and <a href="maintenance-colorado-springs.html">maintenance</a>.</p>
+    <p class="lede">Related services: <a href="oil-change-colorado-springs.html">Oil changes</a>, <a href="brake-repair-colorado-springs.html">brake repair</a>, <a href="maintenance-colorado-springs.html">maintenance</a>, and <a href="diesel/">diesel truck repair</a>.</p>
+    <p class="lede">Yes. Mobile fleet service covers the same services as our regular mobile appointments: oil changes, select brake services, spark plug replacement, and battery replacement. Mobile appointments include a $125 service call fee for up to 25 driving miles from our shop. Work that needs a lift is done at our shop.</p>
+    <p class="lede fleet-areas">We serve Colorado Springs and nearby communities with area pages, including <a href="auto-repair-fountain-co.html">Fountain</a>, <a href="auto-repair-monument-co.html">Monument</a>, <a href="auto-repair-falcon-co.html">Falcon</a>, <a href="auto-repair-security-widefield-co.html">Security-Widefield</a>, and <a href="auto-repair-manitou-springs-co.html">Manitou Springs</a>.</p>
   </div>
 </section>
-<section class="band cream" data-progress-label="Photos">
+
+<section class="band white" data-progress-label="Downtime">
   <div class="wrap narrow">
-    <span class="eyebrow">See the same thing we see</span>
-    <h2>Photos for the fleet manager</h2>
-    <p class="lede">TrueFix Auto photographs what we find in Colorado Springs and sends a <a href="digital-vehicle-inspection-colorado-springs.html">digital vehicle inspection (DVI)</a> with pictures and notes to the fleet manager. They see the issue and decide what to approve.</p>
-  </div>
-</section>
-<section class="band white" id="fleet-inquiry" data-progress-label="Inquiry">
-  <div class="wrap narrow">
-    <h2>Send a fleet inquiry</h2>
-    <p id="form-thanks" hidden>Thanks, we got your message. We'll be in touch soon.</p>
-    <form class="card" action="https://formsubmit.co/service@truefixauto.co" method="POST">
-      <input type="hidden" name="_subject" value="Fleet inquiry from truefixauto.co">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" value="https://truefixauto.co/fleet-auto-repair-colorado-springs.html?sent=1">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="field">Company name <input name="company" autocomplete="organization" required data-clarity-mask="true"></label>
-      <label class="field">Contact name <input name="contact" autocomplete="name" required data-clarity-mask="true"></label>
-      <label class="field">Phone <input name="phone" type="tel" autocomplete="tel" required data-clarity-mask="true"></label>
-      <label class="field">Email <input name="email" type="email" autocomplete="email" data-clarity-mask="true"></label>
-      <label class="field">Number of vehicles <input name="vehicles" type="number" min="1" step="1" data-clarity-mask="true"></label>
-      <label class="field">Vehicle types <input name="vehicle_types" type="text" data-clarity-mask="true"></label>
-      <label class="field">Message <textarea name="message" data-clarity-mask="true"></textarea></label>
-      <p class="end"><button class="btn btn-book" type="submit">Send fleet inquiry</button></p>
-    </form>
-    <p>This form is delivered through FormSubmit so we can reply. We use these details only to respond to you. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
-  </div>
-</section>
-<section class="band cream" data-progress-label="Priority">
-  <div class="wrap narrow">
-    <h2>Fleet vehicles come first</h2>
-    <p>Fleet vehicles get priority at the shop so they get back on the road faster.</p>
-    <p>Fleet accounts get priority scheduling and a fleet discount. Call us at <a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a> or book online with Schedule Service.</p>
-    <p>We still quote each job before we start, and we send a <a href="digital-vehicle-inspection-colorado-springs.html">digital vehicle inspection</a> so the fleet manager can approve the work.</p>
-  </div>
-</section>
-<section class="band white" data-progress-label="FAQ">
-  <div class="wrap narrow">
-    <h2>Fleet questions</h2>
-    <div class="faq">
-      <details><summary>Do fleet vehicles get priority?</summary><p>Yes. Fleet vehicles get priority at the shop so they get back on the road faster.</p></details>
-      <details><summary>What do fleet accounts get?</summary><p>Fleet accounts get priority scheduling and a fleet discount. Call us at <a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a> or book online with Schedule Service.</p></details>
-      <details><summary>Do you schedule preventive maintenance?</summary><p>Fleet customers get priority scheduling for preventive maintenance. Call us at <a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a> to set up a regular service schedule for your vehicles.</p></details>
-      <details><summary>What size fleet vehicles do you service?</summary><p>We service fleet vehicles up to medium duty diesel trucks, including all the maintenance services listed on our site.</p></details>
-      <details><summary>How do I see what you found?</summary><p>We send a <a href="digital-vehicle-inspection-colorado-springs.html">digital vehicle inspection</a> with pictures and notes to the fleet manager. They decide what to approve.</p></details>
-      <details><summary>What is the warranty?</summary><p>{{ site.data.business.warranty_sentence }} Your warranty starts the day your repair is completed. If something isn't right, call us at <a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a> and we'll take care of it.</p></details>
-      <details><summary>How do I reach the shop?</summary><p>Call <a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a> or use the form on this page. Hours are {{ site.data.business.hours }}</p></details>
-      <details><summary>Do you offer mobile fleet service?</summary><p>Yes. Mobile fleet service covers the same services as our regular mobile appointments: oil changes, select brake services, spark plug replacement, and battery replacement. Mobile appointments include a $125 service call fee for up to 25 driving miles from our shop. Work that needs a lift is done at our shop.</p></details>
+    <span class="eyebrow">The cost of a sitting truck</span>
+    <h2>Why downtime costs you</h2>
+    <p class="lede">When a work vehicle sits, the job does not wait. Missed jobs mean missed income. Crews sit idle while the truck is down. Customers notice when you cannot show up, and some of them call someone else.</p>
+    <p class="lede">Keeping fleet vehicles on a regular maintenance schedule, and getting repairs started quickly, is how a business protects that work. TrueFix Auto is set up to help Colorado Springs businesses do that with one shop for the fleet.</p>
+    <div class="fleet-calc" id="fleet-calc">
+      <h3>What does downtime cost you?</h3>
+      <p>Enter your own numbers. Nothing here is a TrueFix price.</p>
+      <div class="fleet-calc-grid">
+        <label>Trucks down per month <input id="fleet-calc-trucks" type="number" min="0" step="1" inputmode="decimal" placeholder="Example: 2"></label>
+        <label>Hours each truck is down <input id="fleet-calc-hours" type="number" min="0" step="0.5" inputmode="decimal" placeholder="Example: 4"></label>
+        <label>Revenue per truck per hour <input id="fleet-calc-rate" type="number" min="0" step="1" inputmode="decimal" placeholder="Example: 50"></label>
+      </div>
+      <p class="fleet-calc-result" id="fleet-calc-result" aria-live="polite">Enter your numbers to see estimated monthly lost revenue.</p>
+      <p class="fleet-calc-note">Same-day maintenance helps cut that downtime.</p>
     </div>
   </div>
 </section>
-<section class="band cream fleet-close" data-progress-label="Support">
+
+<section class="band cream" data-progress-label="Start">
+  <div class="wrap">
+    <span class="eyebrow">Fleet accounts</span>
+    <h2>How Our Fleet Accounts Work</h2>
+    <p class="lede">Getting started is simple.</p>
+    <div class="fleet-stepper" id="fleet-stepper">
+      <div class="fleet-stepper-line" aria-hidden="true"><span id="fleet-stepper-progress"></span></div>
+      <ol class="fleet-steps">
+        <li><button class="fleet-step is-active" type="button" data-step="1" aria-pressed="true"><span class="fleet-step-num" aria-hidden="true">1</span><h3>Tell us about your fleet.</h3></button></li>
+        <li><button class="fleet-step" type="button" data-step="2" aria-pressed="false"><span class="fleet-step-num" aria-hidden="true">2</span><h3>Receive your customized maintenance proposal.</h3></button></li>
+        <li><button class="fleet-step" type="button" data-step="3" aria-pressed="false"><span class="fleet-step-num" aria-hidden="true">3</span><h3>Establish your fleet account.</h3></button></li>
+        <li><button class="fleet-step" type="button" data-step="4" aria-pressed="false"><span class="fleet-step-num" aria-hidden="true">4</span><h3>Let TrueFix handle your vehicle maintenance.</h3></button></li>
+      </ol>
+      <div class="fleet-step-details" id="fleet-step-details">
+        <p data-step="1" class="is-active">Share how many vehicles you run and the work they do.</p>
+        <p data-step="2">We send a customized maintenance proposal. Negotiated rates stay off this page.</p>
+        <p data-step="3">We set up the fleet account so scheduling stays simple.</p>
+        <p data-step="4">We handle the maintenance so your vehicles can get back to work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band white" data-progress-label="Trust">
+  <div class="wrap">
+    <span class="eyebrow">Why businesses call TrueFix</span>
+    <h2>Veteran-owned fleet repair in Colorado Springs</h2>
+    <div class="fleet-trust-grid">
+      <div>
+        <p class="lede">TrueFix Auto is veteran-owned and family-run. Drivers in Colorado Springs have left {{ site.data.business.review_count }} Google reviews, with a {{ site.data.business.rating }} rating.</p>
+        <p class="lede">We send photo inspection reports so you can see findings before approving repairs. Fleet stories will go here as accounts come on. We do not publish made-up testimonials.</p>
+        <p class="lede"><a href="digital-vehicle-inspection-colorado-springs.html">See how digital inspections work</a> or <a href="reviews.html">read Google reviews</a>.</p>
+      </div>
+      <picture>
+        <source srcset="img/about-shop-780.webp 780w, img/about-shop-1200.webp 1200w, img/about-shop.webp 1520w" type="image/webp" sizes="(max-width: 900px) calc(100vw - 40px), 520px">
+        <img src="img/about-shop.webp" width="1520" height="855" alt="Inside the TrueFix Auto shop in Colorado Springs" loading="lazy" decoding="async">
+      </picture>
+    </div>
+    <div class="fleet-photo-slots" aria-label="Fleet photo slots">
+      <div class="fleet-slot">Fleet photo slot</div>
+      <div class="fleet-slot">Fleet photo slot</div>
+      <div class="fleet-slot">Fleet photo slot</div>
+    </div>
+  </div>
+</section>
+
+<section class="band cream" id="fleet-request" data-progress-label="Request">
   <div class="wrap narrow">
-    <h2>How Can We Support Your Fleet?</h2>
-    <p>We start by asking what the vehicle needs.</p>
-    <p>We quote each job before we start.</p>
-    <p>Call TrueFix Auto at <a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a> or email <a href="mailto:service@truefixauto.co">service@truefixauto.co</a></p>
-    <div class="btns end"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button></div>
+    <span class="eyebrow">Fleet accounts</span>
+    <h2>Request a Fleet Account</h2>
+    <p id="form-thanks" hidden>Thanks, we got your message. We'll be in touch soon.</p>
+
+    <div id="fleet-form-live">
+      <p class="lede">Tell us about your fleet. We will follow up with a customized maintenance proposal. We do not publish negotiated rates.</p>
+      <form class="card" id="fleet-inquiry-form" action="https://formsubmit.co/service@truefixauto.co" method="POST">
+        <input type="hidden" name="_subject" value="Fleet account request from truefixauto.co">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://truefixauto.co/fleet-auto-repair-colorado-springs.html?sent=1">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="field">Company name <input name="company" autocomplete="organization" required data-clarity-mask="true"></label>
+        <label class="field">Contact name <input name="contact" autocomplete="name" required data-clarity-mask="true"></label>
+        <label class="field">Phone <input name="phone" type="tel" autocomplete="tel" required data-clarity-mask="true"></label>
+        <label class="field">Email <input name="email" type="email" autocomplete="email" data-clarity-mask="true"></label>
+        <label class="field">Number of vehicles <input name="vehicles" type="number" min="1" step="1" data-clarity-mask="true"></label>
+        <label class="field">Vehicle types <input name="vehicle_types" type="text" data-clarity-mask="true"></label>
+        <label class="field">Message <textarea name="message" data-clarity-mask="true"></textarea></label>
+        <p class="end"><button class="btn btn-book" type="submit">Request a Fleet Account</button></p>
+      </form>
+      <p>This form is delivered through FormSubmit so we can reply. We use these details only to respond to you. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+    </div>
+
+    <div id="fleet-form-down" class="fleet-mode-hidden">
+      <div class="tfa-forms-down" role="status">
+        <p id="fleet-down-notice-text">The online form is temporarily down. Please call {{ site.data.business.phone_display }} or book online.</p>
+        <div class="tfa-forms-down-acts">
+          <a class="tfa-forms-down-call" href="tel:{{ site.data.business.phone_tel }}">Call {{ site.data.business.phone_display }}</a>
+        </div>
+      </div>
+      <a class="fleet-down-call" href="tel:{{ site.data.business.phone_tel }}">Call our team: {{ site.data.business.phone_display }}</a>
+      <h3>Fleet info sheet</h3>
+      <p class="lede">Fill this in on screen, then copy it, email it, or print it. Nothing is sent from this page while the online form is down.</p>
+      <form class="card" id="fleet-sheet" action="#" method="get">
+        <label class="field">Company name <input name="company" autocomplete="organization" data-clarity-mask="true"></label>
+        <label class="field">Contact name <input name="contact" autocomplete="name" data-clarity-mask="true"></label>
+        <label class="field">Phone <input name="phone" type="tel" autocomplete="tel" data-clarity-mask="true"></label>
+        <label class="field">Email <input name="email" type="email" autocomplete="email" data-clarity-mask="true"></label>
+        <label class="field">Number of vehicles <input name="vehicles" type="number" min="1" step="1" data-clarity-mask="true"></label>
+        <label class="field">Vehicle types <input name="vehicle_types" type="text" data-clarity-mask="true"></label>
+        <label class="field">Message <textarea name="message" data-clarity-mask="true"></textarea></label>
+        <div class="fleet-sheet-acts">
+          <button class="btn btn-book" type="button" id="fleet-sheet-copy">Copy</button>
+          <a class="btn btn-call" id="fleet-sheet-email" href="mailto:service@truefixauto.co?subject=Fleet%20account%20request%20from%20truefixauto.co">Email</a>
+          <button class="btn btn-call" type="button" id="fleet-sheet-print">Print</button>
+        </div>
+        <p id="fleet-sheet-status" hidden aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band white" data-progress-label="FAQ">
+  <div class="wrap narrow">
+    <h2>Fleet Maintenance FAQs</h2>
+    <div class="faq">
+      <details><summary>Do you service medium-duty diesel trucks?</summary><p>Yes. We service fleet vehicles up to medium duty diesel trucks, including all the maintenance services listed on our site.</p></details>
+      <details><summary>How fast can you get my work truck back on the road?</summary><p>We start on fleet vehicles as soon as they arrive. Oil changes and regular maintenance are done same day, usually back on the road in about 1 to 1.5 hours.</p></details>
+      <details><summary>Do you offer fleet discounts?</summary><p>Fleet accounts get customized fleet account pricing and a customized maintenance proposal. We do not publish negotiated rates. Call us at <a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a> or request a fleet account on this page.</p></details>
+      <details><summary>How do I pay?</summary><p>Payment is due at pickup.</p></details>
+      <details><summary>Do you offer mobile service for fleets?</summary><p>Yes. Mobile fleet service covers the same services as our regular mobile appointments: oil changes, select brake services, spark plug replacement, and battery replacement. Mobile appointments include a $125 service call fee for up to 25 driving miles from our shop. Work that needs a lift is done at our shop.</p></details>
+      <details><summary>Do you do digital inspections?</summary><p>Yes. We send a <a href="digital-vehicle-inspection-colorado-springs.html">digital vehicle inspection</a> with pictures and notes so you can see findings before approving repairs.</p></details>
+      <details><summary>Do fleet vehicles get priority?</summary><p>Yes. Fleet vehicles get priority at the shop so they get back on the road faster. We start on fleet vehicles as soon as they arrive.</p></details>
+      <details><summary>Do you schedule preventive maintenance?</summary><p>Fleet customers get priority scheduling for preventive maintenance. Call us at <a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a> to set up a regular service schedule for your vehicles.</p></details>
+      <details><summary>What is the warranty?</summary><p>{{ site.data.business.warranty_sentence }} Your warranty starts the day your repair is completed. If something isn't right, call us at <a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a> and we'll take care of it.</p></details>
+      <details><summary>How do I reach the shop?</summary><p>Call <a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a> or request a fleet account on this page. Hours are {{ site.data.business.hours }}</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band cream fleet-close" data-progress-label="Close">
+  <div class="wrap narrow">
+    <h2>Ready to set up a fleet account?</h2>
+    <p class="lede">Request a fleet account, or call our team and we will walk you through the next step.</p>
+    <div class="btns">
+      <a class="btn btn-book" href="#fleet-request">Request a Fleet Account</a>
+      <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call our team: {{ site.data.business.phone_display }}</a>
+    </div>
   </div>
 </section>
 </main>
 
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
-<script>(function(){var K="tfa_fleet_sent";var f=document.getElementById("form-thanks");var fm=f?f.parentNode.querySelector("form"):document.querySelector("form");if(fm)fm.addEventListener("submit",function(){try{sessionStorage.setItem(K,"1");}catch(e){}});if(new URLSearchParams(location.search).get("sent")==="1"){var ok=false;try{ok=sessionStorage.getItem(K)==="1";sessionStorage.removeItem(K);}catch(e){}if(ok&&f){f.hidden=false;window.__tfaPendingFormSuccess="fleet";}try{var u=new URL(location.href);u.searchParams.delete("sent");history.replaceState(null,"",u.pathname+u.search+u.hash);}catch(e){}}})();</script>
+<script>(function(){var K="tfa_fleet_sent";var f=document.getElementById("form-thanks");var fm=document.getElementById("fleet-inquiry-form");if(fm)fm.addEventListener("submit",function(){try{sessionStorage.setItem(K,"1");}catch(e){}});if(new URLSearchParams(location.search).get("sent")==="1"){var ok=false;try{ok=sessionStorage.getItem(K)==="1";sessionStorage.removeItem(K);}catch(e){}if(ok&&f){f.hidden=false;window.__tfaPendingFormSuccess="fleet";}try{var u=new URL(location.href);u.searchParams.delete("sent");history.replaceState(null,"",u.pathname+u.search+u.hash);}catch(e){}}})();</script>
 <script src="js/site.js?v=48" defer></script>
+<script src="js/fleet-page.js?v=5" defer></script>
 </body>
 </html>
