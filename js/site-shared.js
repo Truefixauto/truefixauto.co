@@ -884,8 +884,9 @@
   }
   function liftLauncher(bottom) {
     var guard = 0;
+    var maxLift = Math.max(18, Math.ceil((window.innerHeight || 800) / 8));
     root.style.bottom = bottom + 'px';
-    while (guard < 18 && hitsTappable(launch.getBoundingClientRect())) {
+    while (guard < maxLift && hitsTappable(launch.getBoundingClientRect())) {
       bottom += 8;
       root.style.bottom = bottom + 'px';
       guard++;
@@ -901,18 +902,6 @@
     root.style.left = mobileTuck ? '10px' : '16px';
     root.classList.remove('is-dock-right');
     liftLauncher(bottom);
-    if (hitsTappable(launch.getBoundingClientRect())) {
-      root.style.left = 'auto';
-      root.style.right = mobileTuck ? '10px' : '16px';
-      root.classList.add('is-dock-right');
-      liftLauncher(bottom);
-    }
-    if (hitsTappable(launch.getBoundingClientRect())) {
-      root.style.right = 'auto';
-      root.style.left = mobileTuck ? '10px' : '16px';
-      root.classList.remove('is-dock-right');
-      liftLauncher(bottom);
-    }
     syncTipClear();
   }
   function drawLeads() {
