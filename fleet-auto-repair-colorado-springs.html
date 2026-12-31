@@ -345,6 +345,58 @@ html.fleet-js .fleet-industry-body { display: none !important; }
 @media (min-width: 901px) {
   .fleet-stepper-line { display: block; }
 }
+.fleet-see { color: #1a1a1a; }
+.fleet-see h2 { color: #111; }
+.fleet-see-grid {
+  display: grid;
+  gap: 28px;
+  align-items: center;
+}
+.fleet-see-copy .lede { color: #1a1a1a; }
+.fleet-see-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.fleet-see-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.fleet-see-pill::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.fleet-see-pill.is-good { color: #1f7a38; background: #e5f6ea; }
+.fleet-see-pill.is-monitor { color: #9a6700; background: #fff4d6; }
+.fleet-see-pill.is-attention { color: #b42318; background: #fde8e6; }
+.fleet-see-checks { margin: 0 0 18px; grid-template-columns: 1fr; }
+@media (min-width: 901px) {
+  .fleet-see-checks { grid-template-columns: 1fr 1fr; }
+}
+.fleet-see-cta { margin: 0; }
+.fleet-see-cta .btn { min-height: 48px; }
+.fleet-see-preview { margin: 0; }
+.fleet-see-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid #e5e0d5;
+  background: #f7f4ee;
+}
+@media (min-width: 901px) {
+  .fleet-see-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
+}
 .fleet-trust-point {
   margin: 0 0 14px;
   padding: 12px 14px;
@@ -553,6 +605,31 @@ html.fleet-js .fleet-step-details p.is-active { display: block; }
         <p>Customized to your business.</p>
       </article>
     </div>
+  </div>
+</section>
+
+<section class="band cream fleet-see" id="fleet-see-what-we-see">
+  <div class="wrap fleet-see-grid">
+    <div class="fleet-see-copy">
+      <span class="eyebrow">Digital Inspections</span>
+      <h2>See What We See.</h2>
+      <p class="lede">Know what your fleet needs, why it needs it and what you're approving before repairs begin.</p>
+      <p class="fleet-see-pills" aria-label="Sample inspection status">
+        <span class="fleet-see-pill is-good">Good</span>
+        <span class="fleet-see-pill is-monitor">Monitor</span>
+        <span class="fleet-see-pill is-attention">Needs Attention</span>
+      </p>
+      <ul class="check-grid fleet-see-checks">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Actual inspection photos</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Clearly documented findings</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Prioritized repair recommendations</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Approve repairs before work begins</span></li>
+      </ul>
+      <p class="fleet-see-cta"><a class="btn btn-book" href="sample-inspection.html">View Sample Inspection</a></p>
+    </div>
+    <figure class="fleet-see-preview">
+      <img src="img/fleet-sample-inspection-780.webp" width="780" height="620" alt="Sample TrueFix digital inspection report showing vehicle findings and Approve or Decline choices" loading="lazy" decoding="async">
+    </figure>
   </div>
 </section>
 
