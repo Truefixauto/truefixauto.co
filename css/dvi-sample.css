@@ -146,6 +146,18 @@
 .dvi-sample-embed .si-gauge svg { display: block; width: 100%; max-width: 240px; height: auto; }
 .dvi-sample .si-gauge-cap,
 .dvi-sample-embed .si-gauge-cap { margin: 4px 0 0; color: var(--si-muted-light); font-size: 11px; }
+.dvi-sample .si-gauge-cap.is-scale-dup,
+.dvi-sample-embed .si-gauge-cap.is-scale-dup {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 .dvi-sample-cta {
   display: inline-flex;
   align-items: center;
@@ -174,5 +186,6 @@
   .dvi-sample-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 799px) {
-  .dvi-sample-grid { grid-auto-rows: 1fr; }
+  .dvi-sample-grid { align-items: start; }
+  .dvi-sample-card { height: auto; }
 }
