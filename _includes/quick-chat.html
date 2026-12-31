@@ -415,7 +415,7 @@
         submit.textContent = 'Send question';
         var msg = document.createElement('p');
         msg.className = 'tfa-qq-err';
-        msg.textContent = 'Could not send right now. Please call us at (719) 877-3191.';
+        msg.textContent = (window.TFAFormsDown && window.TFAFormsDown.message) || 'The online form is temporarily down. Please call (719) 877-3191 or book online.';
         f.appendChild(msg);
       });
     });

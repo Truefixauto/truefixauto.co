@@ -813,7 +813,7 @@
         track("prize_claimed");
         status.textContent = checker.message;
       }).catch(function (err) {
-        status.textContent = (err && err.visitor) || "Could not send right now. Please call (719) 877-3191.";
+        status.textContent = (err && err.visitor) || ((window.TFAFormsDown && window.TFAFormsDown.message) || "The online form is temporarily down. Please call (719) 877-3191 or book online.");
       });
     });
   }

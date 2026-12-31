@@ -63,7 +63,7 @@
       }
       if (err) {
         err.hidden = false;
-        err.textContent = "Could not send right now. Please call us at (719) 877-3191.";
+        err.textContent = (window.TFAFormsDown && window.TFAFormsDown.message) || "The online form is temporarily down. Please call (719) 877-3191 or book online.";
       }
     });
   });

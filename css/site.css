@@ -3163,3 +3163,45 @@ main h2 {
   }
   .footer .tfa-foot-eggs { margin-top: 0; }
 }
+.tfa-forms-down {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid #438B35;
+  border-radius: 10px;
+  background: #f7f1e4;
+  color: #1a2218;
+  text-align: left;
+}
+.tfa-forms-down p,
+#tfa-toolbox .tb-modal-card .tfa-forms-down p {
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 1.35;
+  color: #1a2218;
+}
+.tfa-forms-down-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tfa-forms-down-call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  min-height: 48px;
+  min-width: 160px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: #438B35;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.tfa-forms-down-book {
+  min-height: 48px;
+}
+@media (max-width: 640px) {
+  .tfa-forms-down { padding-left: 58px; }
+}
