@@ -367,7 +367,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 100%;
+    min-width: 0;
     font-size: 13px;
+    letter-spacing: 0.02em;
+    text-wrap: balance;
   }
   .tb-foam-sub { font-size: 12px; }
   .tb-foam:focus-visible { outline: 2px solid #4ade80; outline-offset: -2px; }
@@ -389,6 +393,26 @@
   .tb-drawer-cue { color: #b6c8ad; font-size: 13px; letter-spacing: 0.08em; }
   #glovebox .tb-drawer { margin: 12px 10px 0; }
   #tfa-toolbox .tb-drawer { margin: 10px 10px 0; }
+}
+@media (max-width: 360px) {
+  .tb-foam-slot,
+  .tb-foam-slot:nth-child(5),
+  .tb-foam-slot:nth-child(6),
+  .tb-foam-slot:nth-child(7) {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+}
+@media (max-width: 340px) {
+  .tb-foam-slot,
+  .tb-foam-slot:nth-child(5),
+  .tb-foam-slot:nth-child(6),
+  .tb-foam-slot:nth-child(7) {
+    flex-basis: 50%;
+    width: 50%;
+    padding-left: 5px;
+    padding-right: 5px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
