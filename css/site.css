@@ -267,6 +267,22 @@ html[lang="es"] .nav-logo img {
   flex-shrink: 0;
   max-width: none;
 }
+.nav-es-more { display: none; }
+@media (min-width: 1440px) {
+  html[lang="es"] .nav .wrap { gap: 6px; }
+  html[lang="es"] .nav-links { gap: 6px 8px; }
+  html[lang="es"] .nav-links a,
+  html[lang="es"] .nav-drop-btn,
+  html[lang="es"] .nav-links a.nav-drop-btn { letter-spacing: 0.05em; }
+  html[lang="es"] .nav-es-more-item { display: none; }
+  html[lang="es"] .nav-es-more { display: block; }
+  html[lang="es"] .nav-es-more .nav-mega {
+    width: 180px;
+    grid-template-columns: 1fr;
+    left: auto;
+    right: 0;
+  }
+}
 .nav-links a.nav-toolbox:hover,
 .nav-links a.nav-toolbox[aria-current="page"] {
   color: #58B83E;
