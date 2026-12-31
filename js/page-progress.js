@@ -375,7 +375,17 @@
   }
   if ("ResizeObserver" in window) {
     var navEl = document.querySelector(".nav");
-    if (navEl) new ResizeObserver(syncProgressMetrics).observe(navEl);
+    if (navEl) {
+      var progressQueued = false;
+      new ResizeObserver(function () {
+        if (progressQueued) return;
+        progressQueued = true;
+        requestAnimationFrame(function () {
+          progressQueued = false;
+          syncProgressMetrics();
+        });
+      }).observe(navEl);
+    }
   }
   if ("MutationObserver" in window && document.body) {
     var chromeObserver = new MutationObserver(function () { syncProgressMetrics(); });

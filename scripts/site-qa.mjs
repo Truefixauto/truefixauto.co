@@ -428,6 +428,31 @@ function runStatic() {
     if (pages.length > 1) report.fail("title-unique", pages.join(", "), `duplicate title "${title}"`);
   }
 
+  report.check("asset-versions");
+  const assetVersions = new Map();
+  for (const page of htmlFiles) {
+    const html = fs.readFileSync(page, "utf8");
+    const rel = path.relative(siteDir, page);
+    if (rel.startsWith("artifacts/")) continue;
+    if (!/<head>\s*<meta http-equiv="Content-Security-Policy"/.test(html)) {
+      report.fail("asset-versions", rel, "CSP meta tag is not immediately after <head>");
+    }
+    for (const match of html.matchAll(/(?:href|src)="([^"]+\.(?:css|js))\?v=([^"&]+)"/g)) {
+      const asset = match[1].replace(/^\.\.\//, "").replace(/^\//, "");
+      const version = match[2];
+      if (!assetVersions.has(asset)) assetVersions.set(asset, new Map());
+      const seen = assetVersions.get(asset);
+      if (!seen.has(version)) seen.set(version, []);
+      seen.get(version).push(rel);
+    }
+  }
+  for (const [asset, seen] of assetVersions) {
+    if (seen.size > 1) {
+      const detail = [...seen.entries()].map(([version, pages]) => `v=${version} on ${pages.slice(0, 3).join(", ")}`).join("; ");
+      report.fail("asset-versions", asset, `multiple cache versions: ${detail}`);
+    }
+  }
+
   report.check("fleet-hub-nav");
   const fleetHtml = fs.readFileSync(path.join(siteDir, "fleet-auto-repair-colorado-springs.html"), "utf8");
   if (!/Fleet Hub/.test(fleetHtml)) report.fail("fleet-hub-nav", "fleet-auto-repair-colorado-springs.html", "Fleet Hub nav label is missing");

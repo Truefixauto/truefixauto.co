@@ -43,13 +43,13 @@ Customer names, phones, emails, and VINs are not written into analytics event pa
 
 ## Content-Security-Policy
 
-Start in report-only mode:
+Every public HTML page now includes this enforcing policy as a meta tag immediately after `<head>`. GitHub Pages cannot set response headers, and a meta policy cannot enforce `frame-ancestors`, `report-uri`, or `sandbox`. Keep the existing Cloudflare `X-Frame-Options` header.
 
 ```
-Content-Security-Policy-Report-Only: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self' https://formsubmit.co; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com https://*.tekmetric.com https://maps.gstatic.com https://maps.googleapis.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://*.clarity.ms https://booking.tekmetric.com; connect-src 'self' https://formsubmit.co https://vpic.nhtsa.dot.gov https://api.nhtsa.gov https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com https://booking.tekmetric.com; frame-src 'self' https://booking.tekmetric.com https://www.google.com https://maps.google.com; worker-src 'self' blob:
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms https://*.clarity.ms https://booking.tekmetric.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.clarity.ms https://c.bing.com; font-src 'self'; connect-src 'self' https://formsubmit.co https://garage-claims.truefixauto.workers.dev https://vpic.nhtsa.dot.gov https://api.nhtsa.gov https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://clarity.ms https://*.clarity.ms https://c.bing.com https://cloudflareinsights.com; frame-src 'self' https://booking.tekmetric.com https://maps.google.com https://www.google.com https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co;
 ```
 
-When the report-only pass is clean, send the same value as `Content-Security-Policy`.
+Cloudflare may send the same value as `Content-Security-Policy-Report-Only` during a preview. Do not add a second, different enforcing header.
 
 ### Why these exceptions exist
 

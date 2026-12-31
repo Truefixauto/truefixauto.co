@@ -4,6 +4,7 @@ layout: null
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms https://*.clarity.ms https://booking.tekmetric.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.clarity.ms https://c.bing.com; font-src 'self'; connect-src 'self' https://formsubmit.co https://garage-claims.truefixauto.workers.dev https://vpic.nhtsa.dot.gov https://api.nhtsa.gov https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://clarity.ms https://*.clarity.ms https://c.bing.com https://cloudflareinsights.com; frame-src 'self' https://booking.tekmetric.com https://maps.google.com https://www.google.com https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co;">
 <script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};try{var tfaVinUrl=new URL(location.href);if(tfaVinUrl.searchParams.has('vin')){var tfaVin=String(tfaVinUrl.searchParams.get('vin')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,17);tfaVinUrl.searchParams.delete('vin');if(history.replaceState)history.replaceState(null,'',tfaVinUrl.pathname+tfaVinUrl.search+tfaVinUrl.hash);if(tfaVin.length===17){var tfaCur={};try{tfaCur=JSON.parse(sessionStorage.getItem('tfa-toolbox-vehicle')||'{}')||{};}catch(e){}tfaCur.vin=tfaVin;sessionStorage.setItem('tfa-toolbox-vehicle',JSON.stringify(tfaCur));}}}catch(e){}if((location.hostname==='truefixauto.co'||location.hostname==='www.truefixauto.co')&&!navigator.webdriver&&!/HeadlessChrome|Playwright|Puppeteer|bot|crawl|spider|slurp|lighthouse|pagespeed|gtmetrix/i.test(navigator.userAgent||'')&&location.search.indexOf('no_analytics=1')===-1){var tfaLoadStats=function(){if(window.__tfaStatsLoaded)return;window.__tfaStatsLoaded=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-QNPCPGHSTY';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-QNPCPGHSTY');(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","znkiz37swa");};var tfaStatsSoon=function(){if('requestIdleCallback' in window){requestIdleCallback(tfaLoadStats,{timeout:2500});}else{setTimeout(tfaLoadStats,1200);}};if(document.readyState==='complete'){tfaStatsSoon();}else{window.addEventListener('load',tfaStatsSoon);}}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -39,15 +40,15 @@ layout: null
 <link rel="preload" href="fonts/barlow-condensed-700.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/img/hero/shop-bays.webp" imagesrcset="/img/hero/shop-bays-780.webp 780w, /img/hero/shop-bays.webp 1092w" imagesizes="100vw" fetchpriority="high">
-<link rel="preload" href="css/site.css?v=128" as="style">
-<link rel="stylesheet" href="css/site.css?v=128">
-<link rel="stylesheet" href="css/site-shared.css?v=20">
-<link rel="stylesheet" href="css/toolbox.css?v=26" media="print" onload="this.media='all'">
+<link rel="preload" href="css/site.css?v=129" as="style">
+<link rel="stylesheet" href="css/site.css?v=129">
+<link rel="stylesheet" href="css/site-shared.css?v=21">
+<link rel="stylesheet" href="css/toolbox.css?v=27" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="css/toolbox-community.css?v=16">
 <style>.dvi-home-scan .dvi-scan-stage--vertical{width:118px;height:176px;min-width:118px;min-height:176px}@media (min-width:901px){.dvi-home-scan .dvi-scan-stage--vertical{width:136px;height:198px;min-width:136px;min-height:198px}}@media (max-width:420px){.dvi-home-scan .dvi-scan-stage--vertical{width:114px;height:172px;min-width:114px;min-height:172px}}</style>
 <link rel="stylesheet" href="css/dvi-scan.css?v=5" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="css/toolbox.css?v=26"><link rel="stylesheet" href="css/dvi-scan.css?v=5"></noscript>
-<link rel="stylesheet" href="css/scroll-reveal.css?v=4">
+<noscript><link rel="stylesheet" href="css/toolbox.css?v=27"><link rel="stylesheet" href="css/dvi-scan.css?v=5"></noscript>
+<link rel="stylesheet" href="css/scroll-reveal.css?v=5">
 <script>
 (function () {
   try {
@@ -778,7 +779,7 @@ layout: null
 <header class="hero" id="top">
   <img class="hero-shop" src="img/hero/shop-bays.webp" srcset="img/hero/shop-bays-780.webp 780w, img/hero/shop-bays.webp 1092w" sizes="100vw" width="1092" height="681" alt="TrueFix Auto shop bays for diagnostics, alignment, tune-up, and oil change in Colorado Springs" fetchpriority="high">
   <div class="hero-inner">
-    <img class="hero-logo" src="img/logo-transparent-v2.png?v=7" width="1210" height="664" alt="TrueFix Auto, Where Integrity Drives">
+    <img class="hero-logo" src="img/logo-hero-440.webp" srcset="img/logo-hero-440.webp 440w, img/logo-hero-880.webp 880w, img/logo-hero-1210.webp 1210w" sizes="(max-width: 700px) 220px, 400px" width="1210" height="664" alt="TrueFix Auto, Where Integrity Drives">
     <h1><span class="ln">Expert Auto Repair Services</span><span class="ln">in Colorado Springs</span></h1>
     <p>Honest recommendations. <a href="/pricing.html">Clear pricing.</a> Repairs you can trust.</p>
     <div class="btns">
@@ -1342,12 +1343,12 @@ layout: null
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
 <script src="js/toolbox-chest.js?v=6" defer></script>
-<script src="js/toolbox-community.js?v=11" defer></script>
+<script src="js/toolbox-community.js?v=12" defer></script>
 <script src="js/toolbox-mobile.js?v=3" defer></script>
 <script src="js/home-symptoms.js?v=2" defer></script>
 <script src="js/dvi-scan.js?v=4" defer></script>
-<script src="js/site.js?v=50" defer></script>
-<script src="js/scroll-reveal.js?v=4" defer></script>
+<script src="js/site.js?v=51" defer></script>
+<script src="js/scroll-reveal.js?v=5" defer></script>
 <script>
 (function () {
   var section = document.getElementById("dvi");

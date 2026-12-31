@@ -157,7 +157,15 @@
   else syncCompactNav();
   window.addEventListener("load", syncCompactNav);
   if (window.ResizeObserver) {
-    var overflowWatch = new ResizeObserver(function () { syncCompactNav(); });
+    var overflowQueued = false;
+    var overflowWatch = new ResizeObserver(function () {
+      if (overflowQueued) return;
+      overflowQueued = true;
+      requestAnimationFrame(function () {
+        overflowQueued = false;
+        syncCompactNav();
+      });
+    });
     overflowWatch.observe(document.documentElement);
   }
 })();

@@ -1122,7 +1122,7 @@ tfaReady(function () {
     }
     if (document.querySelector('script[data-tfa-progress-js]')) return;
     var script = document.createElement("script");
-    script.src = root + "js/page-progress.js?v=13";
+    script.src = root + "js/page-progress.js?v=14";
     script.defer = true;
     script.setAttribute("data-tfa-progress-js", "1");
     document.body.appendChild(script);
@@ -1304,9 +1304,13 @@ tfaReady(function () {
   function expandCard(card, bodyNodes) {
     if (card.classList.contains("is-expand")) return;
     card.classList.add("is-expand");
-    card.setAttribute("tabindex", "0");
-    card.setAttribute("role", "button");
     card.setAttribute("aria-expanded", "false");
+    var toggleBtn = document.createElement("button");
+    toggleBtn.type = "button";
+    toggleBtn.className = "tfa-expand-toggle";
+    toggleBtn.setAttribute("aria-expanded", "false");
+    toggleBtn.textContent = "Tap for details";
+    card.insertBefore(toggleBtn, card.firstChild);
     var body = document.createElement("div");
     body.className = "tfa-expand-body";
     bodyNodes.forEach(function (node) { if (node) body.appendChild(node); });
@@ -1334,13 +1338,15 @@ tfaReady(function () {
     function setOpen(open) {
       card.classList.toggle("is-open", open);
       card.setAttribute("aria-expanded", open ? "true" : "false");
+      toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      toggleBtn.textContent = open ? "Hide details" : (hoverCapable() ? "Hover for details" : "Tap for details");
     }
     function syncOpen() {
       if (hoverCapable()) setOpen(pinned || hovering || focused);
       else setOpen(pinned);
     }
     function toggle(event) {
-      if (event && event.target && event.target.closest && event.target.closest("a, button")) return;
+      if (event && event.target && event.target.closest && event.target.closest("a, button") && !event.target.closest(".tfa-expand-toggle")) return;
       pinned = !pinned;
       card.classList.toggle("is-pinned", pinned);
       syncOpen();

@@ -1769,10 +1769,16 @@ async function startScene() {
     requestRender();
   });
   if (typeof ResizeObserver === "function" && stage) {
+    let stageQueued = false;
     const stageWatch = new ResizeObserver(() => {
-      resize();
-      if (selectedId) placePanel(sheetOpen);
-      requestRender();
+      if (stageQueued) return;
+      stageQueued = true;
+      requestAnimationFrame(() => {
+        stageQueued = false;
+        resize();
+        if (selectedId) placePanel(sheetOpen);
+        requestRender();
+      });
     });
     stageWatch.observe(stage);
   }

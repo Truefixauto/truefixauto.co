@@ -204,7 +204,9 @@
     tip.id = HINT_ID;
     tip.setAttribute("role", "tooltip");
     tip.hidden = true;
-    document.body.appendChild(tip);
+    var landmark = document.querySelector("header, nav, main") || document.body;
+    if (landmark === document.body) tip.setAttribute("role", "region");
+    landmark.appendChild(tip);
     return tip;
   }
 
