@@ -49,13 +49,17 @@
     toolbox: svg('<rect x="3" y="9" width="18" height="11" rx="1.5"/><path d="M8 9V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>'),
     odo: svg('<rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 12h2M11 12h2M15 12h2"/>'),
     tach: svg('<path d="M5 16a7 7 0 1 1 14 0"/><path d="M12 16l5-6"/><path d="M16.5 8.2 18 7"/>'),
-    mystery: svg('<path d="M9.2 9a2.8 2.8 0 1 1 4.2 2.4c-.8.5-1.4 1.1-1.4 2.1"/><path d="M12 17.2h.01"/>')
+    mystery: svg('<path d="M9.2 9a2.8 2.8 0 1 1 4.2 2.4c-.8.5-1.4 1.1-1.4 2.1"/><path d="M12 17.2h.01"/>'),
+    ignition: svg('<circle cx="12" cy="12" r="7"/><path d="M12 8v4"/><path d="M9.2 14.2a3.4 3.4 0 0 0 5.6 0"/>'),
+    drawers: svg('<rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M4 10h16M4 14.5h16"/><path d="M10 7.5h4M10 12.2h4M10 16.7h4"/>'),
+    boost: svg('<path d="M5 16a7 7 0 1 1 14 0"/><path d="M12 16l5-7"/><path d="M7.2 12.2 5.8 11"/>'),
+    horn: svg('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M12 4.2v3.2M12 16.6v3.2M4.2 12h3.2M16.6 12h3.2"/>')
   };
 
   var ACHIEVEMENTS = [
     { id: "octopus", name: "Under the Hood", hints: ["A tool is hiding in the shop.", "It sits low, near the bottom of the page.", "Look for the small wrench by the footer."], line: "You found the hidden wrench.", flavor: "The wrench was hiding in plain sight.", icon: "octopus", rarity: "common" },
     { id: "mater", name: "Night Mechanic", hints: ["Something that stores a charge is nearby.", "It waits by the copyright line.", "Tap the battery icon near the bottom of the page."], line: "You found the hidden battery.", flavor: "That battery still has some charge left.", icon: "night", rarity: "common" },
-    { id: "truecrew", name: "Secret Agent", hints: ["The shop mark likes a little attention.", "Try the logo on the home page.", "Triple-tap the TrueFix logo in the top bar on the home page."], line: "You opened the hidden bay.", flavor: "Triple tap. The bay door noticed.", icon: "shades", rarity: "common" },
+    { id: "honk", name: "Honk If You Know", hints: ["A steering wheel is parked somewhere quiet.", "Look near the bottom of the home page.", "On the home page, tap the small steering wheel, then tap the horn."], line: "Honk. The shop heard you.", flavor: "A friendly honk from the bay.", icon: "horn", rarity: "common" },
     { id: "integrity-tap", name: "Integrity Drive", hints: ["The shop motto rewards patience.", "Find the line that says where integrity drives.", "Triple-tap “TrueFix Auto. Where Integrity Drives.”"], line: "You tapped the shop motto.", flavor: "Persistent tapping. Integrity approved.", icon: "wheel", rarity: "rare" },
     { id: "veteran-tap", name: "Service Thanks", hints: ["A home-page card has a thank-you underneath.", "Look for the card about being veteran-owned.", "Triple-tap the Veteran-owned card on the home page."], line: "You found the veteran thank-you.", flavor: "A thank-you was waiting under the card.", icon: "flag", rarity: "rare" },
     { id: "military-tap", name: "Service Salute", hints: ["This one takes patience.", "A military page has a headline worth tapping.", "On the military discount page, tap the main headline 3 times."], line: "You found the service salute.", flavor: "Three taps. Salute received.", icon: "salute", rarity: "epic" },
@@ -63,9 +67,9 @@
     { id: "diesel", name: "Dog Whisperer", hints: ["A shop dog peeks out on a few pages.", "Check About, Oil Change, Toolbox, or a missing page.", "Tap Diesel when he peeks from the edge of one of those pages."], line: "Diesel checked the bay. The wrench stays. You can keep looking.", flavor: "Diesel checked the bay and approved.", icon: "paw", rarity: "common" },
     { id: "princess", name: "Princess Spotter", hints: ["This one is well hidden.", "She is not on every page.", "On Careers, tap Princess when she peeks nearby."], line: "Princess, 16 years young, has supervised this garage longer than most mechanics.", flavor: "Princess has been supervising longer than most of us.", icon: "crown", rarity: "epic" },
     { id: "socket", name: "Socket Hunter", hints: ["Every mechanic has lost one.", "Sometimes things fall to the bottom.", "Look near the website footer."], line: "You found it! Every mechanic has lost one of these.", flavor: "You finally found the missing 10mm!", icon: "socket", rarity: "common" },
-    { id: "search-turbo", name: "First Gear", hints: ["Try searching for a boost.", "Open search and type a short car word.", "Search for turbo."], line: "Turbo engaged.", flavor: "Turbo engaged. Try not to grin.", icon: "shifter", rarity: "common" },
-    { id: "search-socket", name: "Toolbox Scout", hints: ["Search for the missing shop tool.", "Mechanics are always looking for this size.", "Search for 10mm."], line: "We've been looking for that too.", flavor: "We've been looking for that too.", icon: "toolbox", rarity: "common" },
-    { id: "search-integrity", name: "Detective", hints: ["Search the shop motto.", "Use the words from the tagline.", "Search for Where Integrity Drives."], line: "Thanks for stopping by. We're glad you're here.", flavor: "The motto still drives.", icon: "search", rarity: "rare" },
+    { id: "turbo-boost", name: "Turbo Boost", hints: ["Search can wake a boost gauge.", "Open search and type a short car word.", "Search for turbo, then hold the accelerator until the gauge is full."], line: "Full boost. Nice and easy.", flavor: "The needle hit the top.", icon: "boost", rarity: "common" },
+    { id: "secret-toolbox", name: "Secret Toolbox", hints: ["A small red toolbox is hiding with the helpers.", "Open the Toolbox page.", "On Toolbox, open the little red toolbox and tap the golden wrench."], line: "You found the golden wrench.", flavor: "The golden wrench was in the drawer.", icon: "drawers", rarity: "common" },
+    { id: "start-engine", name: "Start Your Engine", hints: ["The warning-light cluster can wake up.", "Open Dashboard Warning Lights.", "On Warning Lights, press the small START button."], line: "The cluster lit up and settled at idle.", flavor: "Bulb check. Then a smooth idle.", icon: "ignition", rarity: "rare" },
     { id: "million-mile", name: "Million Miler", hints: ["What's Due can go farther than most odometers.", "Open What's Due and enter a very high mileage.", "Enter 1,000,000 miles on What's Due."], line: "At this point, your car deserves its own retirement plan.", flavor: "This odometer deserves a retirement party.", icon: "odo", rarity: "rare" },
     { id: "sport-mode", name: "Redline", hints: ["This one takes patience.", "The warning-light cluster has a hidden control.", "On Warning Lights, tap the speedometer 5 times."], line: "Sport Mode: the cluster just woke up.", flavor: "The cluster just woke up.", icon: "tach", rarity: "epic", mystery: true },
     { id: "garage-legend", name: "Garage Legend", hints: ["Find the other 15 Easter eggs.", "Keep flipping badges and following the hints.", "Unlock every other badge to earn Garage Legend."], line: "You found every TrueFix Easter egg.", flavor: "Every Easter egg. The shop is impressed.", icon: "trophy", rarity: "legendary", legend: true }
@@ -83,12 +87,16 @@
   ACHIEVEMENTS.forEach(function (item) { BY_ID[item.id] = item; });
 
   var SEARCH_EGGS = [
-    { id: "search-turbo", test: /^(turbo|turbo boost)$/i, boost: true },
-    { id: "search-socket", test: /^(10mm|10 mm|10mm socket|10 mm socket)$/i },
-    { id: "search-integrity", test: /where integrity drives/i, sign: true },
+    { id: "turbo-boost", test: /^(turbo|turbo boost)$/i, boost: true, game: true },
     { id: "octopus", test: /^octopus$/i },
     { id: "mater", test: /^mater$/i }
   ];
+  var ID_MIGRATE = {
+    truecrew: "honk",
+    "search-turbo": "turbo-boost",
+    "search-socket": "secret-toolbox",
+    "search-integrity": "start-engine"
+  };
   var DOG_SEARCH = [
     { dog: "diesel", need: "diesel", test: /^diesel$/i, line: "Diesel checked the bay. The wrench stays. You can keep looking." },
     { dog: "princess", need: "princess", test: /^princess$/i, line: "Princess, 16 years young, has supervised this garage longer than most mechanics." }
@@ -185,7 +193,7 @@
     var link = document.createElement("link");
     link.id = CSS_ID;
     link.rel = "stylesheet";
-    link.href = "/css/garage-club.css?v=15";
+    link.href = "/css/garage-club.css?v=16";
     document.head.appendChild(link);
   }
   function track(name, params) {
@@ -1068,6 +1076,8 @@
     if (dog) {
       html = "<p>" + dog.line + "</p>";
       html += '<img src="/img/garage-club/' + dog.dog + '.webp" alt="" width="' + (dog.dog === "diesel" ? 146 : 164) + '" height="220">';
+    } else if (egg.game) {
+      html = turboMarkup();
     } else {
       var item = BY_ID[egg.id];
       unlock(egg.id);
@@ -1076,6 +1086,7 @@
     }
     box.innerHTML = html;
     body.insertBefore(box, body.firstChild);
+    if (egg && egg.game) armTurbo(box);
   }
 
   function armSearchInput() {
@@ -1132,13 +1143,6 @@
       if (t.closest(".tfa-bay")) unlock("empty-bay");
     }, true);
 
-    var insider = document.querySelector(".tfa-insider");
-    if (insider) {
-      new MutationObserver(function () {
-        if (!insider.hidden) unlock("truecrew");
-      }).observe(insider, { attributes: true, attributeFilter: ["hidden"] });
-    }
-
     var noteWatch = new MutationObserver(function () {
       var note = document.querySelector(".tfa-note");
       if (!note || note.hidden) return;
@@ -1153,8 +1157,24 @@
     window.addEventListener("tfa-garage-sport", function () { unlock("sport-mode"); });
   }
 
+  function migrateIds(map) {
+    if (!map || typeof map !== "object") return false;
+    var changed = false;
+    Object.keys(ID_MIGRATE).forEach(function (oldId) {
+      if (!map[oldId]) return;
+      var next = ID_MIGRATE[oldId];
+      if (!map[next]) map[next] = map[oldId];
+      delete map[oldId];
+      changed = true;
+    });
+    return changed;
+  }
   function pruneRemoved() {
     var changed = false;
+    if (migrateIds(state.unlocked)) changed = true;
+    if (migrateIds(state.fresh)) changed = true;
+    if (migrateIds(state.hints)) changed = true;
+    if (migrateIds(state.foundAt)) changed = true;
     Object.keys(state.unlocked).forEach(function (id) {
       if (!BY_ID[id]) {
         delete state.unlocked[id];
@@ -1176,6 +1196,234 @@
     if (changed) save();
   }
 
+  function beep(kind) {
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      var ctx = new Ctx();
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = kind === "honk" ? 420 : 180;
+      gain.gain.value = 0.04;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.16);
+    } catch (err) {}
+  }
+  function turboMarkup() {
+    var done = !!state.unlocked["turbo-boost"];
+    return '<div class="tfa-gc-turbo" data-boost="0">' +
+      '<p class="tfa-gc-game-kicker">TURBO BOOST</p>' +
+      '<div class="tfa-gc-boost-gauge" aria-hidden="true"><i></i><b></b></div>' +
+      '<p class="tfa-gc-boost-pct">0%</p>' +
+      '<p class="tfa-gc-boost-read" aria-live="polite">' + (done ? "Full boost." : "Hold the accelerator.") + "</p>" +
+      '<button type="button" class="tfa-gc-accel"' + (done ? " disabled" : "") + ">Hold to boost</button>" +
+      '<button type="button" class="tfa-gc-sound" aria-pressed="false">Sound off</button>' +
+      "</div>";
+  }
+  function armTurbo(root) {
+    var box = root.querySelector(".tfa-gc-turbo");
+    var btn = root.querySelector(".tfa-gc-accel");
+    var sound = root.querySelector(".tfa-gc-sound");
+    var needle = root.querySelector(".tfa-gc-boost-gauge b");
+    var read = root.querySelector(".tfa-gc-boost-read");
+    var pct = root.querySelector(".tfa-gc-boost-pct");
+    if (!box || !btn || !needle) return;
+    var level = state.unlocked["turbo-boost"] ? 1 : 0;
+    var holding = false;
+    var raf = 0;
+    var last = 0;
+    var soundOn = false;
+    function paint() {
+      needle.style.transform = "rotate(" + (-120 + level * 240) + "deg)";
+      box.setAttribute("data-boost", String(Math.round(level * 100)));
+      if (pct) pct.textContent = Math.round(level * 100) + "%";
+    }
+    function finish() {
+      holding = false;
+      level = 1;
+      paint();
+      if (read) read.textContent = "Full boost.";
+      btn.disabled = true;
+      track("garage_turbo_boost");
+      unlock("turbo-boost");
+    }
+    function step(now) {
+      if (!holding && level <= 0) return;
+      var dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+      last = now;
+      if (holding) level = Math.min(1, level + dt / 1.15);
+      else level = Math.max(0, level - dt / 0.7);
+      paint();
+      if (holding && level >= 1) {
+        finish();
+        return;
+      }
+      if (holding || level > 0) raf = requestAnimationFrame(step);
+    }
+    function startHold(e) {
+      if (btn.disabled) return;
+      if (e) e.preventDefault();
+      holding = true;
+      last = performance.now();
+      if (soundOn) beep("boost");
+      if (reducedMotion()) {
+        finish();
+        return;
+      }
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(step);
+    }
+    function endHold() {
+      if (!holding || btn.disabled) return;
+      holding = false;
+      last = performance.now();
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(step);
+    }
+    btn.addEventListener("pointerdown", startHold);
+    btn.addEventListener("pointerup", endHold);
+    btn.addEventListener("pointerleave", endHold);
+    btn.addEventListener("pointercancel", endHold);
+    btn.addEventListener("keydown", function (e) {
+      if (e.key !== " " && e.key !== "Enter") return;
+      if (e.repeat) return;
+      startHold(e);
+    });
+    btn.addEventListener("keyup", function (e) {
+      if (e.key !== " " && e.key !== "Enter") return;
+      endHold();
+    });
+    if (sound) {
+      sound.addEventListener("click", function () {
+        soundOn = !soundOn;
+        sound.setAttribute("aria-pressed", soundOn ? "true" : "false");
+        sound.textContent = soundOn ? "Sound on" : "Sound off";
+      });
+    }
+    paint();
+  }
+  function addStartEngine() {
+    if (fileOf() !== "warning-lights.html" || document.querySelector(".tfa-gc-ignition")) return;
+    var host = document.querySelector(".wl-toolbar") || document.querySelector(".wl-stage-card") || document.querySelector("#tfa-lights");
+    if (!host) return;
+    ensureCss();
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tfa-gc-ignition";
+    btn.setAttribute("aria-label", "Start the warning-light cluster");
+    btn.textContent = "START";
+    btn.addEventListener("click", function () {
+      btn.classList.add("is-on");
+      btn.textContent = "IDLE";
+      try { window.dispatchEvent(new CustomEvent("tfa-garage-ignition")); } catch (err) {}
+      track("garage_start_engine");
+      unlock("start-engine");
+    });
+    host.appendChild(btn);
+  }
+  function addSecretToolbox() {
+    if (fileOf() !== "toolbox.html" || document.querySelector(".tfa-gc-mini-chest")) return;
+    var host = document.querySelector(".tb-stage-card");
+    if (!host || !host.parentNode) return;
+    ensureCss();
+    var launch = document.createElement("button");
+    launch.type = "button";
+    launch.className = "tfa-gc-mini-chest";
+    launch.setAttribute("aria-label", "Small red toolbox");
+    launch.innerHTML = '<span aria-hidden="true"></span>';
+    var panel = null;
+    launch.addEventListener("click", function () {
+      if (!panel) {
+        panel = document.createElement("div");
+        panel.className = "tfa-gc-game";
+        panel.innerHTML = '<div class="tfa-gc-game-card" role="dialog" aria-modal="true" aria-labelledby="tfa-gc-chest-title">' +
+          '<button type="button" class="tfa-gc-game-x" aria-label="Close toolbox">&times;</button>' +
+          '<p class="tfa-gc-game-kicker">SECRET TOOLBOX</p>' +
+          '<h2 id="tfa-gc-chest-title">Open a drawer</h2>' +
+          '<div class="tfa-gc-drawers">' +
+          '<button type="button" class="tfa-gc-drawer" data-drawer="1">Top drawer</button>' +
+          '<button type="button" class="tfa-gc-drawer" data-drawer="2">Middle drawer</button>' +
+          '<button type="button" class="tfa-gc-drawer" data-drawer="3">Bottom drawer</button>' +
+          "</div></div>";
+        document.body.appendChild(panel);
+        panel.querySelector(".tfa-gc-game-x").addEventListener("click", function () { panel.hidden = true; });
+        panel.addEventListener("click", function (e) { if (e.target === panel) panel.hidden = true; });
+        Array.prototype.forEach.call(panel.querySelectorAll(".tfa-gc-drawer"), function (drawer) {
+          drawer.addEventListener("click", function () {
+            drawer.classList.add("is-open");
+            if (drawer.getAttribute("data-drawer") !== "2" || drawer.querySelector(".tfa-gc-gold")) return;
+            var gold = document.createElement("button");
+            gold.type = "button";
+            gold.className = "tfa-gc-gold";
+            gold.textContent = "Golden wrench";
+            gold.addEventListener("click", function (e) {
+              e.stopPropagation();
+              track("garage_secret_toolbox");
+              unlock("secret-toolbox");
+              gold.textContent = "Found";
+            });
+            drawer.appendChild(gold);
+          });
+        });
+      }
+      panel.hidden = false;
+      panel.querySelector(".tfa-gc-game-x").focus();
+    });
+    host.parentNode.insertBefore(launch, host.nextSibling);
+  }
+  function addHonk() {
+    var path = String(location.pathname || "");
+    if (!(fileOf() === "index.html" || path === "/" || path === "")) return;
+    if (document.querySelector(".tfa-gc-wheel")) return;
+    var host = document.getElementById("garage-club") || document.querySelector(".footer") || document.body;
+    ensureCss();
+    var launch = document.createElement("button");
+    launch.type = "button";
+    launch.className = "tfa-gc-wheel";
+    launch.setAttribute("aria-label", "Small steering wheel");
+    launch.innerHTML = ICO.horn;
+    var panel = null;
+    launch.addEventListener("click", function () {
+      if (!panel) {
+        panel = document.createElement("div");
+        panel.className = "tfa-gc-game";
+        panel.innerHTML = '<div class="tfa-gc-game-card" role="dialog" aria-modal="true" aria-labelledby="tfa-gc-honk-title">' +
+          '<button type="button" class="tfa-gc-game-x" aria-label="Close horn">&times;</button>' +
+          '<p class="tfa-gc-game-kicker">HONK IF YOU KNOW</p>' +
+          '<h2 id="tfa-gc-honk-title">Tap the horn</h2>' +
+          '<button type="button" class="tfa-gc-hornbtn" aria-label="Honk the horn">' + ICO.horn + "</button>" +
+          '<p class="tfa-gc-honk-copy" aria-live="polite"></p>' +
+          '<button type="button" class="tfa-gc-sound" aria-pressed="false">Sound off</button>' +
+          "</div>";
+        document.body.appendChild(panel);
+        var soundOn = false;
+        panel.querySelector(".tfa-gc-game-x").addEventListener("click", function () { panel.hidden = true; });
+        panel.addEventListener("click", function (e) { if (e.target === panel) panel.hidden = true; });
+        panel.querySelector(".tfa-gc-sound").addEventListener("click", function () {
+          soundOn = !soundOn;
+          this.setAttribute("aria-pressed", soundOn ? "true" : "false");
+          this.textContent = soundOn ? "Sound on" : "Sound off";
+        });
+        panel.querySelector(".tfa-gc-hornbtn").addEventListener("click", function () {
+          var card = panel.querySelector(".tfa-gc-game-card");
+          card.classList.remove("is-honk");
+          void card.offsetWidth;
+          card.classList.add("is-honk");
+          panel.querySelector(".tfa-gc-honk-copy").textContent = "Honk honk. The bay heard that.";
+          if (soundOn) beep("honk");
+          track("garage_honk");
+          unlock("honk");
+        });
+      }
+      panel.hidden = false;
+      panel.querySelector(".tfa-gc-hornbtn").focus();
+    });
+    host.appendChild(launch);
+  }
+
   function boot() {
     pruneRemoved();
     if (state.rankSeen < 0) {
@@ -1191,6 +1439,9 @@
     watchSport();
     watchPopups();
     addBay719();
+    addStartEngine();
+    addSecretToolbox();
+    addHonk();
     if (/military-discount/.test(location.pathname)) {
       var mission = document.querySelector("header.hero h1");
       if (mission) {

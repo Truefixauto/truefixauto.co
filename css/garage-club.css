@@ -870,6 +870,164 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
   .tfa-gc-peek { width: 54px; }
   .tfa-gc-peek img { width: 54px; }
 }
+.tfa-gc-ignition {
+  position: static;
+  z-index: 4;
+  min-width: 64px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid rgba(67, 139, 53, 0.7);
+  border-radius: 999px;
+  background: #102016;
+  color: #d7f5cf;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+.tfa-gc-ignition.is-on { background: #438B35; color: #fff; }
+.wl-stage-card { position: relative; }
+.tfa-gc-mini-chest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 8px 0 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+.tb-stage-card { position: relative; }
+.tfa-gc-mini-chest span {
+  display: block;
+  width: 28px;
+  height: 20px;
+  margin: 0 auto;
+  border-radius: 3px;
+  background: #b42318;
+  box-shadow: inset 0 -6px 0 #8d1b13, 0 0 0 1px #7a160f;
+}
+.tfa-gc-wheel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #8d9a88;
+  cursor: pointer;
+}
+.tfa-gc-foot { position: relative; }
+.tfa-gc-wheel svg { width: 22px; height: 22px; }
+.tfa-gc-game {
+  position: fixed;
+  inset: 0;
+  z-index: 930;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(8, 12, 10, 0.62);
+}
+.tfa-gc-game[hidden] { display: none !important; }
+.tfa-gc-game-card {
+  position: relative;
+  width: min(360px, 100%);
+  padding: 18px 16px 16px;
+  border-radius: 16px;
+  background: #102016;
+  color: #f4f1ea;
+  text-align: center;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+}
+.tfa-gc-game-x {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: #1b3324;
+  color: #f4f1ea;
+  font-size: 22px;
+  cursor: pointer;
+}
+.tfa-gc-game-kicker { margin: 0 0 4px; color: #8fdf7a; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; }
+.tfa-gc-game-card h2 { margin: 0 0 12px; color: #fff; font-size: 22px; text-transform: none; }
+.tfa-gc-drawers { display: grid; gap: 8px; }
+.tfa-gc-drawer, .tfa-gc-accel, .tfa-gc-hornbtn, .tfa-gc-sound, .tfa-gc-gold {
+  min-height: 44px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tfa-gc-drawer {
+  border: 1px solid #2f5a3a;
+  background: #b42318;
+  color: #fff;
+  transition: transform 280ms ease;
+}
+.tfa-gc-drawer.is-open { transform: translateX(10px); background: #8d1b13; }
+.tfa-gc-gold { display: block; width: 100%; margin-top: 8px; border: 0; background: #c9962a; color: #1a2218; }
+.tfa-gc-hornbtn {
+  width: 88px;
+  height: 88px;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 50%;
+  background: #438B35;
+  color: #fff;
+}
+.tfa-gc-hornbtn svg { width: 42px; height: 42px; }
+.tfa-gc-game-card.is-honk { animation: tfa-gc-honk 420ms ease; }
+@keyframes tfa-gc-honk {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px) rotate(-2deg); }
+  75% { transform: translateX(6px) rotate(2deg); }
+}
+.tfa-gc-honk-copy { min-height: 1.3em; margin: 10px 0; }
+.tfa-gc-sound { margin-top: 8px; border: 1px solid #2f5a3a; background: transparent; color: #d7f5cf; padding: 6px 10px; }
+.tfa-gc-turbo { text-align: center; }
+.tfa-gc-boost-gauge {
+  position: relative;
+  width: 140px;
+  height: 78px;
+  margin: 8px auto;
+  overflow: hidden;
+}
+.tfa-gc-boost-gauge i {
+  display: block;
+  width: 140px;
+  height: 140px;
+  border: 10px solid #1b3324;
+  border-bottom-color: #438B35;
+  border-radius: 50%;
+}
+.tfa-gc-boost-gauge b {
+  position: absolute;
+  left: 66px;
+  bottom: 4px;
+  width: 8px;
+  height: 58px;
+  border-radius: 4px;
+  background: #f4f1ea;
+  transform-origin: 50% 100%;
+  transform: rotate(-120deg);
+}
+.tfa-gc-accel { width: 100%; border: 0; background: #438B35; color: #fff; }
+.tfa-gc-boost-read { margin: 8px 0; }
+.tfa-gc-boost-pct { margin: 0; color: #8fdf7a; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) {
+  .tfa-gc-drawer, .tfa-gc-drawer.is-open { transition: none; transform: none; }
+  .tfa-gc-game-card.is-honk { animation: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   .tfa-gc-flip,
   .tfa-gc-meter > i { transition: none; }

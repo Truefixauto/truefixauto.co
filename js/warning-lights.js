@@ -1442,6 +1442,8 @@ async function startScene() {
     return tops.every(Boolean);
   }
 
+  let ignitionUntil = 0;
+  let ignitionStart = 0;
   let sportUntil = 0;
   let sportTaps = [];
   const speedoRest = {
@@ -1502,6 +1504,46 @@ async function startScene() {
       const t = Math.min(1, Math.max(0, 1 - (sportUntil - performance.now()) / span));
       pivot.rotation.z = leftGauge.userData.restZ - Math.sin(t * Math.PI) * 2.15;
     }
+  }
+
+  function ignitionActive() {
+    return ignitionUntil > 0 && performance.now() < ignitionUntil;
+  }
+
+  function applyIgnition() {
+    const t = performance.now() - ignitionStart;
+    const bulb = reduceMotion ? t < 420 : t < 900;
+    if (bulb) {
+      Object.keys(lightNodes).forEach((key) => {
+        const item = lightNodes[key];
+        item.plate.material.opacity = 1;
+        item.glow.material.opacity = 0.42;
+        item.glow.scale.setScalar(1.38);
+        if (item.halo) {
+          item.halo.material.opacity = 0.28;
+          item.halo.visible = true;
+        }
+      });
+    }
+    const pivot = rightGauge.userData.pivot;
+    if (!pivot || reduceMotion) return;
+    let needleT = 0.1;
+    if (t > 700 && t < 1500) needleT = 0.1 + 0.75 * ((t - 700) / 800);
+    else if (t >= 1500) needleT = 0.85 - 0.75 * Math.min(1, (t - 1500) / 700);
+    pivot.rotation.z = THREE.MathUtils.degToRad(135 - needleT * 270);
+  }
+
+  function restoreIgnition() {
+    const pivot = rightGauge.userData.pivot;
+    if (pivot) pivot.rotation.z = rightGauge.userData.restZ;
+    paintLights(selectedId);
+  }
+
+  function startIgnition() {
+    ignitionStart = performance.now();
+    ignitionUntil = ignitionStart + (reduceMotion ? 500 : 2400);
+    animating = true;
+    requestRender();
   }
 
   function startSport() {
@@ -1680,6 +1722,7 @@ async function startScene() {
     visWatch.observe(stage || canvas);
   }
 
+  window.addEventListener("tfa-garage-ignition", () => startIgnition());
   window.addEventListener("resize", () => {
     resize();
     if (selectedId) placePanel(sheetOpen);
@@ -1758,6 +1801,11 @@ async function startScene() {
       restoreSport();
       sportUntil = 0;
     }
+    if (ignitionActive()) applyIgnition();
+    else if (ignitionUntil) {
+      restoreIgnition();
+      ignitionUntil = 0;
+    }
     applyCamera();
     syncScreenOverlay();
     if (hoverId && tip && !tip.hidden) {
@@ -1778,7 +1826,7 @@ async function startScene() {
       ready = true;
       stage.classList.add("is-ready");
     }
-    if (animating || dragging || flashing || sportActive()) requestRender();
+    if (animating || dragging || flashing || sportActive() || ignitionActive()) requestRender();
   }
   await yieldFrame();
   requestRender();
