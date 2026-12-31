@@ -80,7 +80,7 @@ try {
   assert("invalid last oil mileage shows a validation error", /cannot be higher/i.test(err), err);
 
   await due.click("#wd-drive-severe");
-  await due.waitForTimeout(200);
+  await due.waitForFunction(() => document.getElementById("wd-drive-severe")?.getAttribute("aria-pressed") === "true");
   const oilAfterSevere = await due.evaluate(() => {
     const row = [...document.querySelectorAll("#wd-rows .wd-row")].find((el) => /Engine oil/.test(el.textContent || ""));
     return row ? row.textContent : "";
@@ -88,7 +88,7 @@ try {
   assert("severe-service recalc does not use rejected 70,000 history", !/76,000|76000|Last recorded at 70,000/.test(oilAfterSevere), oilAfterSevere.slice(0, 220));
 
   await due.fill("#wd-last-oil-mi", "54000");
-  await due.waitForTimeout(100);
+  await due.waitForFunction(() => !((document.getElementById("wd-history-errors") || {}).textContent || "").trim());
   const cleared = ((await due.locator("#wd-history-errors").textContent()) || "").trim();
   assert("validation error clears once the mileage is corrected", cleared === "", cleared);
 
@@ -99,42 +99,48 @@ try {
   assert("switching to VIN lookup clears unrelated history", vinHistory === "", vinHistory);
   await due.close();
 
-  const timeoutDue = await context.newPage();
-  await timeoutDue.route("https://api.nhtsa.gov/recalls/recallsByVehicle**", async (route) => {
-    await new Promise((resolve) => setTimeout(resolve, 16000));
-    return route.abort();
-  });
-  await timeoutDue.goto(origin + "/whats-due.html?no_analytics=1", { waitUntil: "domcontentloaded" });
-  await timeoutDue.click("#wd-example");
-  await timeoutDue.waitForSelector("#wd-recall-retry:not([hidden])", { timeout: 20000 });
-  const dueTimeoutText = (await timeoutDue.locator("#wd-recall-pill").textContent()) || "";
-  assert("What's Due timeout shows unavailable with retry", /temporarily unavailable/i.test(dueTimeoutText), dueTimeoutText);
-  await timeoutDue.close();
+  async function checkDueTimeout() {
+    const timeoutDue = await context.newPage();
+    await timeoutDue.route("https://api.nhtsa.gov/recalls/recallsByVehicle**", async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 16000));
+      return route.abort();
+    });
+    await timeoutDue.goto(origin + "/whats-due.html?no_analytics=1", { waitUntil: "domcontentloaded" });
+    await timeoutDue.click("#wd-example");
+    await timeoutDue.waitForSelector("#wd-recall-retry:not([hidden])", { timeout: 20000 });
+    const dueTimeoutText = (await timeoutDue.locator("#wd-recall-pill").textContent()) || "";
+    assert("What's Due timeout shows unavailable with retry", /temporarily unavailable/i.test(dueTimeoutText), dueTimeoutText);
+    await timeoutDue.close();
+  }
 
-  const recall = await context.newPage();
-  await recall.route("https://api.nhtsa.gov/products/vehicle/makes**", (route) =>
-    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ results: [{ make: "SUBARU" }] }) })
-  );
-  await recall.route("https://api.nhtsa.gov/products/vehicle/models**", (route) =>
-    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ results: [{ model: "OUTBACK" }] }) })
-  );
-  await recall.route("https://api.nhtsa.gov/recalls/recallsByVehicle**", async (route) => {
-    await new Promise((resolve) => setTimeout(resolve, 16000));
-    return route.abort();
-  });
-  await recall.goto(origin + "/recall-checker.html?no_analytics=1", { waitUntil: "domcontentloaded" });
-  await recall.click("#rc-toggle-ymm");
-  await recall.selectOption("#rc-year", "2018");
-  await recall.waitForSelector("#rc-make:not([disabled])", { timeout: 5000 });
-  await recall.selectOption("#rc-make", "SUBARU");
-  await recall.waitForSelector("#rc-model:not([disabled])", { timeout: 5000 });
-  await recall.selectOption("#rc-model", "OUTBACK");
-  await recall.click("#rc-ymm-form .rc-go");
-  await recall.waitForSelector("#rc-retry:not([hidden])", { timeout: 20000 });
-  const recallTimeout = (await recall.locator("#rc-status").textContent()) || "";
-  assert("Recall Checker timeout shows unavailable with retry", /temporarily unavailable/i.test(recallTimeout), recallTimeout);
-  assert("Recall Checker timeout does not stick on Checking", !/Checking NHTSA recalls/i.test(recallTimeout), recallTimeout);
-  await recall.close();
+  async function checkRecallTimeout() {
+    const recall = await context.newPage();
+    await recall.route("https://api.nhtsa.gov/products/vehicle/makes**", (route) =>
+      route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ results: [{ make: "SUBARU" }] }) })
+    );
+    await recall.route("https://api.nhtsa.gov/products/vehicle/models**", (route) =>
+      route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ results: [{ model: "OUTBACK" }] }) })
+    );
+    await recall.route("https://api.nhtsa.gov/recalls/recallsByVehicle**", async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 16000));
+      return route.abort();
+    });
+    await recall.goto(origin + "/recall-checker.html?no_analytics=1", { waitUntil: "domcontentloaded" });
+    await recall.click("#rc-toggle-ymm");
+    await recall.selectOption("#rc-year", "2018");
+    await recall.waitForSelector("#rc-make:not([disabled])", { timeout: 5000 });
+    await recall.selectOption("#rc-make", "SUBARU");
+    await recall.waitForSelector("#rc-model:not([disabled])", { timeout: 5000 });
+    await recall.selectOption("#rc-model", "OUTBACK");
+    await recall.click("#rc-ymm-form .rc-go");
+    await recall.waitForSelector("#rc-retry:not([hidden])", { timeout: 20000 });
+    const recallTimeout = (await recall.locator("#rc-status").textContent()) || "";
+    assert("Recall Checker timeout shows unavailable with retry", /temporarily unavailable/i.test(recallTimeout), recallTimeout);
+    assert("Recall Checker timeout does not stick on Checking", !/Checking NHTSA recalls/i.test(recallTimeout), recallTimeout);
+    await recall.close();
+  }
+
+  await Promise.all([checkDueTimeout(), checkRecallTimeout()]);
 
   const book = await context.newPage();
   await book.goto(origin + "/contact.html?no_analytics=1", { waitUntil: "domcontentloaded" });
@@ -149,7 +155,7 @@ try {
     const btn = document.querySelector(".tfa-cel-book") || document.querySelector("button.btn-book");
     if (btn) btn.click();
   });
-  await book.waitForTimeout(300);
+  await book.waitForSelector("#tfa-book-fail:not([hidden])", { timeout: 3000 });
   const fallbackVisible = await book.locator("#tfa-book-fail:not([hidden])").count();
   assert("missing booking function shows choice fallback", fallbackVisible > 0);
   assert("missing booking function does not auto-navigate to tel:", telNav.length === 0, telNav.join(","));
@@ -161,7 +167,7 @@ try {
   const popupPromise = book.waitForEvent("popup", { timeout: 5000 }).catch(() => null);
   await book.locator("#tfa-book-fail a.btn-book").click();
   const popup = await popupPromise;
-  await book.waitForTimeout(300);
+  if (popup) await popup.waitForLoadState("domcontentloaded").catch(() => {});
   const popupUrl = popup ? popup.url() : "";
   const fallbackStillOnly = !popup && (await book.locator("#tfa-book-fail:not([hidden])").count()) > 0 && book.url().includes("/contact.html");
   assert("fallback Tekmetric link opens direct booking when the booking function is undefined", /booking\.tekmetric\.com/.test(popupUrl), popupUrl || "no popup");
@@ -182,7 +188,7 @@ try {
     const cardPopupPromise = page.waitForEvent("popup", { timeout: 1500 }).catch(() => null);
     await link.click();
     const cardPopup = await cardPopupPromise;
-    await page.waitForTimeout(400);
+    if (cardPopup) await cardPopup.waitForLoadState("domcontentloaded").catch(() => {});
     const opened = (cardPopup && cardPopup.url()) || page.url();
     const trapped = !/booking\.tekmetric\.com/.test(opened) && (await page.locator("#tfa-book-fail:not([hidden])").count()) > 0;
     assert(label + " opens Tekmetric when the booking function is undefined", /booking\.tekmetric\.com/.test(opened), opened);
