@@ -757,6 +757,19 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
 .tfa-gc-peek-diesel-404 { right: 8px; bottom: 4px; }
 .tfa-gc-peek-princess-careers { right: 8px; bottom: 4px; left: auto; width: 56px; scroll-margin-bottom: 140px; }
 .tfa-gc-peek-princess-careers img { width: 56px; }
+.tfa-gc-peek.is-wag img { animation: tfa-gc-wag 520ms ease; transform-origin: 70% 90%; }
+.tfa-gc-peek.is-bow img { animation: tfa-gc-bow 560ms ease; transform-origin: 50% 100%; }
+@keyframes tfa-gc-wag {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(10deg); }
+  50% { transform: rotate(-8deg); }
+  75% { transform: rotate(6deg); }
+}
+@keyframes tfa-gc-bow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  40% { transform: translateY(6px) rotate(-8deg); }
+  70% { transform: translateY(2px) rotate(4deg); }
+}
 .tfa-gc-line {
   margin: 10px 0 0;
   padding: 10px 12px;
@@ -1046,7 +1059,15 @@ html.tfa-gc-game-open .footer-social { visibility: hidden; }
   background: #2a1a12;
   box-shadow: inset 0 6px 10px rgba(0, 0, 0, 0.45);
 }
-.tfa-gc-bay.is-open .tfa-gc-cavity { display: flex; }
+.tfa-gc-bay.is-open .tfa-gc-cavity { display: flex; flex-wrap: wrap; }
+.tfa-gc-drawer-note {
+  flex: 1 0 100%;
+  margin: 0;
+  color: #f4e7c8;
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: center;
+}
 .tfa-gc-drawer {
   display: block;
   width: 100%;
@@ -1207,6 +1228,18 @@ html.tfa-gc-game-open .footer-social { visibility: hidden; }
 .tfa-gc-accel { width: 100%; border: 0; background: #438B35; color: #fff; }
 .tfa-gc-boost-read { margin: 8px 0; }
 .tfa-gc-boost-pct { margin: 0; color: #8fdf7a; font-weight: 800; }
+.tfa-gc-limiter {
+  margin: 6px 0 0;
+  color: #ffe58a;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+.tfa-gc-turbo.is-limiter .tfa-gc-limiter { animation: tfa-gc-limiter 420ms ease-in-out infinite; }
+@keyframes tfa-gc-limiter {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
 #tfa-search-overlay.tfa-gc-turbo-on .ss-status { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .tfa-gc-drawer, .tfa-gc-drawer.is-open { transition: none; transform: none; }
@@ -1214,6 +1247,9 @@ html.tfa-gc-game-open .footer-social { visibility: hidden; }
   .tfa-gc-honk-stage.is-honk .tfa-gc-honk-burst { opacity: 1; transform: translateX(-50%); }
   .tfa-gc-boost-gauge.is-full { animation: none; }
   .tfa-gc-boost-fill { transition: none; }
+  .tfa-gc-peek.is-wag img,
+  .tfa-gc-peek.is-bow img,
+  .tfa-gc-turbo.is-limiter .tfa-gc-limiter { animation: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tfa-gc-flip,

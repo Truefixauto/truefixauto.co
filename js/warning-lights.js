@@ -1444,6 +1444,8 @@ async function startScene() {
 
   let ignitionUntil = 0;
   let ignitionStart = 0;
+  let shutdownUntil = 0;
+  let shutdownStart = 0;
   let sportUntil = 0;
   let sportTaps = [];
   const speedoRest = {
@@ -1510,6 +1512,10 @@ async function startScene() {
     return ignitionUntil > 0 && performance.now() < ignitionUntil;
   }
 
+  function shutdownActive() {
+    return shutdownUntil > 0 && performance.now() < shutdownUntil;
+  }
+
   function applyIgnition() {
     const t = performance.now() - ignitionStart;
     const bulb = reduceMotion ? t < 420 : t < 900;
@@ -1540,8 +1546,41 @@ async function startScene() {
   }
 
   function startIgnition() {
+    shutdownUntil = 0;
     ignitionStart = performance.now();
     ignitionUntil = ignitionStart + (reduceMotion ? 500 : 2400);
+    animating = true;
+    requestRender();
+  }
+
+  function applyShutdown() {
+    const t = performance.now() - shutdownStart;
+    const span = reduceMotion ? 1 : 900;
+    const p = Math.min(1, t / span);
+    Object.keys(lightNodes).forEach((key) => {
+      const item = lightNodes[key];
+      item.plate.material.opacity = 0;
+      item.glow.material.opacity = 0;
+      if (item.halo) {
+        item.halo.material.opacity = 0;
+        item.halo.visible = false;
+      }
+    });
+    const ease = 1 - p;
+    [leftGauge, rightGauge].forEach((gauge) => {
+      const pivot = gauge.userData.pivot;
+      if (!pivot) return;
+      const from = gauge.userData.shutdownFrom == null ? pivot.rotation.z : gauge.userData.shutdownFrom;
+      pivot.rotation.z = gauge.userData.restZ + (from - gauge.userData.restZ) * ease;
+    });
+  }
+
+  function startShutdown() {
+    ignitionUntil = 0;
+    shutdownStart = performance.now();
+    shutdownUntil = shutdownStart + (reduceMotion ? 80 : 900);
+    leftGauge.userData.shutdownFrom = leftGauge.userData.pivot ? leftGauge.userData.pivot.rotation.z : leftGauge.userData.restZ;
+    rightGauge.userData.shutdownFrom = rightGauge.userData.pivot ? rightGauge.userData.pivot.rotation.z : rightGauge.userData.restZ;
     animating = true;
     requestRender();
   }
@@ -1723,6 +1762,7 @@ async function startScene() {
   }
 
   window.addEventListener("tfa-garage-ignition", () => startIgnition());
+  window.addEventListener("tfa-garage-shutdown", () => startShutdown());
   window.addEventListener("resize", () => {
     resize();
     if (selectedId) placePanel(sheetOpen);
@@ -1801,7 +1841,13 @@ async function startScene() {
       restoreSport();
       sportUntil = 0;
     }
-    if (ignitionActive()) applyIgnition();
+    if (shutdownActive()) applyShutdown();
+    else if (shutdownUntil) {
+      restoreIgnition();
+      shutdownUntil = 0;
+      leftGauge.userData.shutdownFrom = null;
+      rightGauge.userData.shutdownFrom = null;
+    } else if (ignitionActive()) applyIgnition();
     else if (ignitionUntil) {
       restoreIgnition();
       ignitionUntil = 0;
@@ -1826,7 +1872,7 @@ async function startScene() {
       ready = true;
       stage.classList.add("is-ready");
     }
-    if (animating || dragging || flashing || sportActive() || ignitionActive()) requestRender();
+    if (animating || dragging || flashing || sportActive() || ignitionActive() || shutdownActive()) requestRender();
   }
   await yieldFrame();
   requestRender();
