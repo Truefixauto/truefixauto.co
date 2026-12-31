@@ -794,9 +794,29 @@
     clearTipTimers();
     root.classList.remove('is-tip-on');
   }
+  function tipHitsFooterCard() {
+    var tip = document.getElementById('tfa-drive-tip');
+    var card = document.getElementById('garage-club');
+    if (!tip || !card) return false;
+    var tipBox = tip.getBoundingClientRect();
+    var cardBox = card.getBoundingClientRect();
+    if (cardBox.bottom < 0 || cardBox.top > window.innerHeight) return false;
+    var probe = {
+      left: tipBox.width > 2 ? tipBox.left : 10,
+      right: tipBox.width > 2 ? tipBox.right : 160,
+      top: tipBox.height > 2 ? tipBox.top : (launch.getBoundingClientRect().top - 40),
+      bottom: tipBox.height > 2 ? tipBox.bottom : launch.getBoundingClientRect().top
+    };
+    return !(probe.right < cardBox.left || probe.left > cardBox.right || probe.bottom < cardBox.top || probe.top > cardBox.bottom);
+  }
   function showLaunchTip() {
     if (!panel.hidden) return;
+    if (tipHitsFooterCard()) return;
     root.classList.add('is-tip-on');
+    if (tipHitsFooterCard()) {
+      root.classList.remove('is-tip-on');
+      return;
+    }
     tipHideTimer = setTimeout(function () {
       tipHideTimer = 0;
       root.classList.remove('is-tip-on');
@@ -1083,7 +1103,10 @@
     place();
     whenSearchHintClear(scheduleLaunchTip);
     window.addEventListener('resize', schedule);
-    window.addEventListener('scroll', schedulePanel, { passive: true });
+    window.addEventListener('scroll', function () {
+      schedulePanel();
+      if (root.classList.contains('is-tip-on') && tipHitsFooterCard()) hideLaunchTip();
+    }, { passive: true });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
       place();
       if (!panel.hidden) drawLeads();
