@@ -40,6 +40,7 @@ layout: null
 <link rel="stylesheet" href="css/site.css?v=123">
 <link rel="stylesheet" href="css/site-shared.css?v=19">
 <link rel="stylesheet" href="css/dvi-sample.css?v=2">
+<link rel="stylesheet" href="css/compact-fluid-checker.css?v=4">
 <style>
 body.fleet-page{margin:0;background:#111;font-family:Barlow,"Barlow Fallback",sans-serif}
 .nav{background:#111;color:#fff}
@@ -725,9 +726,7 @@ html.fleet-js .fleet-step-details p.is-active { display: block; }
       <figure>
         <img src="img/shop-exterior-780.webp" srcset="img/shop-exterior-780.webp 780w, img/shop-exterior-1200.webp 1200w" sizes="(max-width: 900px) calc(100vw - 40px), 360px" width="780" height="439" alt="TrueFix Auto shop exterior with the mobile service van at 3826 E Pikes Peak Ave, Colorado Springs" loading="lazy" decoding="async">
       </figure>
-      <figure>
-        <img src="assets/img/fluid-check-engine-bay.webp" width="1024" height="768" alt="Open-hood engine bay with the battery, coolant reservoir, oil cap, and dipsticks" loading="lazy" decoding="async">
-      </figure>
+      {% include fleet-fluid-tile.html %}
       <figure>
         <img src="img/hero/ac-compressor.webp" width="1920" height="1440" alt="Air conditioning manifold gauges in front of a vehicle in the TrueFix Auto shop" loading="lazy" decoding="async">
       </figure>
@@ -850,5 +849,6 @@ html.fleet-js .fleet-step-details p.is-active { display: block; }
 <script>(function(){var K="tfa_fleet_sent";var f=document.getElementById("form-thanks");var fm=document.getElementById("fleet-inquiry-form");if(fm)fm.addEventListener("submit",function(){try{sessionStorage.setItem(K,"1");}catch(e){}});if(new URLSearchParams(location.search).get("sent")==="1"){var ok=false;try{ok=sessionStorage.getItem(K)==="1";sessionStorage.removeItem(K);}catch(e){}if(ok&&f){f.hidden=false;window.__tfaPendingFormSuccess="fleet";}try{var u=new URL(location.href);u.searchParams.delete("sent");history.replaceState(null,"",u.pathname+u.search+u.hash);}catch(e){}}})();</script>
 <script src="js/site.js?v=49" defer></script>
 <script src="js/fleet-page.js?v=9" defer></script>
+<script src="js/compact-fluid-checker.js?v=2" defer></script>
 </body>
 </html>

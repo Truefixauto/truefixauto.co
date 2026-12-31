@@ -258,3 +258,57 @@
   .tfa-cfc-title { font-size: 17px; }
   .tfa-cfc-swatch { min-height: 38px; }
 }
+.fleet-fluid-tile.tfa-cfc {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #10161c;
+  box-shadow: none;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+.fleet-fluid-tile .tfa-cfc-stage {
+  height: 100%;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 14px;
+}
+.fleet-fluid-tile .tfa-cfc-pin {
+  width: 44px;
+  height: 44px;
+}
+.fleet-fluid-tip {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 36px;
+  z-index: 3;
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(13, 25, 18, 0.94);
+  color: #f4f1ea;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.fleet-fluid-link {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(13, 25, 18, 0.92);
+  color: #8bc34a;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.fleet-fluid-link:hover,
+.fleet-fluid-link:focus-visible { text-decoration: underline; }
