@@ -6,6 +6,7 @@
   var PHONE_DISPLAY = "(719) 877-3191";
   var SHOP = "3cb3215a-6490-4fc7-a79a-b58e09e67d48";
   var MESSAGE = "The online form is temporarily down. Please call " + PHONE_DISPLAY + " or book online.";
+  var CLAIM_MESSAGE = "The claim form is temporarily down. Call " + PHONE_DISPLAY + " with your code to claim your free alignment.";
 
   function bookOnline() {
     if (typeof window.onShowBooking === "function") {
@@ -19,26 +20,36 @@
     window.location.href = "https://booking.tekmetric.com/?shop=" + SHOP;
   }
 
-  function notice() {
+  function kindFor(el) {
+    if (el.classList.contains("tfa-qq-sendform")) return "text";
+    if (el.classList.contains("tfa-gc-claim-form")) return "claim";
+    return "full";
+  }
+
+  function notice(kind) {
     var box = document.createElement("div");
-    box.className = "tfa-forms-down";
+    box.className = "tfa-forms-down" + (kind === "text" ? " tfa-forms-down-text" : "") + (kind === "claim" ? " tfa-forms-down-claim" : "");
     box.setAttribute("role", "status");
     var text = document.createElement("p");
-    text.textContent = MESSAGE;
+    text.textContent = kind === "claim" ? CLAIM_MESSAGE : MESSAGE;
+    box.appendChild(text);
+    if (kind === "text") return box;
+
     var acts = document.createElement("div");
     acts.className = "tfa-forms-down-acts";
     var call = document.createElement("a");
     call.className = "tfa-forms-down-call";
     call.href = "tel:" + PHONE_TEL;
     call.textContent = "Call " + PHONE_DISPLAY;
-    var book = document.createElement("button");
-    book.type = "button";
-    book.className = "btn btn-book tfa-forms-down-book";
-    book.textContent = "Book online";
-    book.addEventListener("click", bookOnline);
     acts.appendChild(call);
-    acts.appendChild(book);
-    box.appendChild(text);
+    if (kind !== "claim") {
+      var book = document.createElement("button");
+      book.type = "button";
+      book.className = "tfa-forms-down-book";
+      book.textContent = "Book online";
+      book.addEventListener("click", bookOnline);
+      acts.appendChild(book);
+    }
     box.appendChild(acts);
     return box;
   }
@@ -49,17 +60,38 @@
     return true;
   }
 
+  function buttonsOverflow(acts) {
+    if (!acts || acts.children.length < 2) return false;
+    var call = acts.children[0];
+    var book = acts.children[1];
+    return call.scrollWidth > call.clientWidth + 1 || book.scrollWidth > book.clientWidth + 1;
+  }
+
+  function syncStack(box) {
+    var acts = box && box.querySelector(".tfa-forms-down-acts");
+    if (!acts || acts.children.length < 2) return;
+    acts.classList.remove("is-stack");
+    var narrow = window.innerWidth <= 340;
+    var largeText = false;
+    try {
+      largeText = (parseFloat(window.getComputedStyle(document.documentElement).fontSize) || 16) >= 22;
+    } catch (err) {}
+    if (narrow || largeText || buttonsOverflow(acts)) acts.classList.add("is-stack");
+  }
+
   function mountBefore(el) {
     if (!window.TFA_FORMS_DOWN || !el || !el.parentNode) return null;
     var prev = el.previousElementSibling;
     var shown = formVisible(el);
     if (prev && prev.classList.contains("tfa-forms-down")) {
       prev.hidden = !shown;
+      if (shown) syncStack(prev);
       return prev;
     }
     if (!shown) return null;
-    var box = notice();
+    var box = notice(kindFor(el));
     el.parentNode.insertBefore(box, el);
+    syncStack(box);
     if (el.id === "tb-suggest-form" || el.classList.contains("tfa-gc-claim-form") || el.classList.contains("tfa-qq-sendform")) {
       if (box.scrollIntoView) box.scrollIntoView({ block: "nearest", inline: "nearest" });
     }
@@ -75,12 +107,14 @@
   window.TFAFormsDown = {
     down: true,
     message: MESSAGE,
+    claimMessage: CLAIM_MESSAGE,
     mountBefore: mountBefore,
     scan: scan
   };
 
   function boot() {
     scan();
+    window.addEventListener("resize", scan);
     if (!window.MutationObserver) return;
     var obs = new MutationObserver(scan);
     obs.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
