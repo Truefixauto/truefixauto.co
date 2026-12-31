@@ -25,6 +25,25 @@
     else fn();
   }
 
+  /* Cross-document view transitions throw InvalidStateError when the next URL
+     carries a hash or query, which is how the fluid guide and sample report open. */
+  (function () {
+    function skipHashedTransition(event) {
+      if (!event.viewTransition) return;
+      var next = "";
+      try {
+        next = (event.activation && event.activation.entry && event.activation.entry.url) || "";
+      } catch (err) { next = ""; }
+      if (!next) return;
+      try {
+        var url = new URL(next, location.href);
+        if (url.hash || url.search) event.viewTransition.skipTransition();
+      } catch (err) {}
+    }
+    window.addEventListener("pageswap", skipHashedTransition);
+    window.addEventListener("pagereveal", skipHashedTransition);
+  })();
+
   /* Shared clipboard + Web Share helpers. Success UI runs only after copy resolves. */
   (function () {
     function fallbackCopy(text) {
@@ -1453,8 +1472,16 @@
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
     if(window.ResizeObserver){
       var navEl=document.querySelector('.nav');
-      if(navEl)new ResizeObserver(function(){fit();}).observe(navEl);
-      new ResizeObserver(function(){fit();}).observe(document.documentElement);
+      var fitQueued=false;
+      var scheduleFit=function(){
+        if(fitQueued||fitting)return;
+        fitQueued=true;
+        requestAnimationFrame(function(){
+          fitQueued=false;
+          fit();
+        });
+      };
+      if(navEl)new ResizeObserver(scheduleFit).observe(navEl);
     }
   })();
   ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});

@@ -203,6 +203,10 @@
   grid-row: 1;
   width: 118px;
   height: 176px;
+  min-width: 118px;
+  min-height: 176px;
+  aspect-ratio: 118 / 176;
+  contain: layout;
   padding: 5px 5px 0;
   border: 1px solid #D4A843;
   border-radius: 14px;

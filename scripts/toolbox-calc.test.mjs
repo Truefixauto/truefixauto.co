@@ -86,6 +86,21 @@ try {
   assert("oil calculator rejects current miles below last change", /above the current mileage/i.test(bad) && hiddenAfterBad, bad);
   await oil.close();
 
+  const psi = await context.newPage();
+  await psi.goto(`${origin}/checking-tire-pressure.html?no_analytics=1`, { waitUntil: "domcontentloaded" });
+  await psi.fill("[data-psi-target]", "32");
+  await psi.fill("[data-psi-gauge]", "32");
+  await psi.fill("[data-psi-temp]", "20");
+  await psi.waitForFunction(() => {
+    const status = document.querySelector("[data-psi-status]");
+    return status && /Good/.test(status.textContent || "");
+  });
+  const psiStatus = (await psi.locator("[data-psi-status]").textContent()) || "";
+  const psiNote = (await psi.locator("[data-psi-note]").textContent()) || "";
+  assert("cold reading equal to door-jamb PSI stays Good", /Good/.test(psiStatus), psiStatus);
+  assert("temperature stays an explanatory note", /door-jamb PSI is the cold target/i.test(psiNote), psiNote);
+  await psi.close();
+
   const recall = await context.newPage();
   await recall.goto(`${origin}/recall-checker.html?no_analytics=1`, { waitUntil: "domcontentloaded" });
   await recall.fill("#rc-vin", "1HGCM82633A004352");

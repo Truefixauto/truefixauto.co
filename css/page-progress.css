@@ -43,8 +43,9 @@ main header.hero {
 .tfa-progress-steps::-webkit-scrollbar { display: none; }
 .tfa-progress-btn {
   flex: 0 0 auto;
-  min-height: 28px;
-  padding: 0;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 4px 2px;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -86,7 +87,9 @@ main header.hero {
 .tfa-swipe-dot {
   position: relative;
   width: 24px;
+  min-width: 24px;
   height: 40px;
+  min-height: 24px;
   padding: 0;
   border: 0;
   border-radius: 0;

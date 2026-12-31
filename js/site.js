@@ -1116,7 +1116,7 @@ tfaReady(function () {
     if (!document.querySelector('link[data-tfa-progress-css]')) {
       var css = document.createElement("link");
       css.rel = "stylesheet";
-      css.href = root + "css/page-progress.css?v=11";
+      css.href = root + "css/page-progress.css?v=12";
       css.setAttribute("data-tfa-progress-css", "1");
       document.head.appendChild(css);
     }
@@ -1556,7 +1556,15 @@ tfaReady(function () {
     }
     var nav = document.querySelector(".nav");
     if (nav && "ResizeObserver" in window) {
-      new ResizeObserver(syncNavH).observe(nav);
+      var navHQueued = false;
+      new ResizeObserver(function () {
+        if (navHQueued) return;
+        navHQueued = true;
+        requestAnimationFrame(function () {
+          navHQueued = false;
+          syncNavH();
+        });
+      }).observe(nav);
     }
     armReviewTrust();
     armSigns();

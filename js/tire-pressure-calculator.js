@@ -67,16 +67,13 @@
       }
 
       var coldEq = warmOn ? gauge - 4 : gauge;
-      var adjusted = target;
       var notes = [];
       if (warmOn) notes.push("Warm tires read about 3–4 PSI higher than cold, so this uses a 4 PSI correction.");
       if (isFinite(temp)) {
-        var drop = (BASE_F - temp) / 10;
-        adjusted = target + drop;
-        notes.push("Colorado Springs cold mornings drop about 1 PSI per 10°F from 70°F.");
+        notes.push("The door-jamb PSI is the cold target. Temperature does not change that target. Colorado Springs cold mornings can drop about 1 PSI per 10°F from 70°F, so recheck when the tires are cold.");
       }
 
-      var delta = adjusted - coldEq;
+      var delta = target - coldEq;
       var status;
       var action;
       var kind;

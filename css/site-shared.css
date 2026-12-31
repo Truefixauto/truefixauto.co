@@ -491,6 +491,7 @@ html.tfa-nye-off #tfa-holiday{display:none!important}
   background: #0d0f12;
   pointer-events: none;
 }
+.tfa-drive-q::before { content: "?"; }
 .tfa-drive-q {
   position: absolute;
   top: 3px;

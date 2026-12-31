@@ -317,7 +317,7 @@
   }
 
   function resultUrl() {
-    return pageUrl();
+    return canonicalToolUrl();
   }
 
   function toolPayload() {

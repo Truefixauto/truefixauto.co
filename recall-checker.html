@@ -35,8 +35,8 @@ toolbox: true
 <link rel="preload" href="fonts/barlow-condensed-800.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-700.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=123">
-<link rel="stylesheet" href="css/site-shared.css?v=19">
+<link rel="stylesheet" href="css/site.css?v=124">
+<link rel="stylesheet" href="css/site-shared.css?v=20">
 <link rel="stylesheet" href="css/recall-checker.css?v=7">
 <link rel="stylesheet" href="css/copy-notes.css?v=2">
 <link rel="stylesheet" href="css/toolbox-share.css?v=4">
@@ -82,7 +82,7 @@ toolbox: true
       <div class="rc-search">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <label class="skip" for="rc-vin" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">17-character VIN</label>
-        <input id="rc-vin" name="vin" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="e.g. 19XFC2F59JE000001" data-clarity-mask="true">
+        <input id="rc-vin" name="vin" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="e.g. 19XFC2F5XJE000001" data-clarity-mask="true">
         <button class="rc-go" type="submit">Check →</button>
       </div>
       <p class="rc-count" id="rc-count" aria-live="polite">0 / 17</p>
@@ -207,11 +207,11 @@ toolbox: true
 </main>
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
-<script src="js/toolbox-share.js?v=8" defer></script>
+<script src="js/toolbox-share.js?v=9" defer></script>
 <script src="js/toolbox-vehicle.js?v=3" defer></script>
 <script src="js/nhtsa-request.js?v=1" defer></script>
 <script src="js/recall-checker.js?v=9" defer></script>
 <script src="js/copy-notes.js?v=4" defer></script>
-<script src="js/site.js?v=48" defer></script>
+<script src="js/site.js?v=50" defer></script>
 </body>
 </html>

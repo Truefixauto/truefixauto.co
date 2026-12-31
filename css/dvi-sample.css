@@ -10,7 +10,7 @@
   --si-muted-light: #3d4a38;
   --si-gauge-track: #efe8d8;
   --si-good-ink: #1f7a38;
-  --si-monitor-ink: #9a6700;
+  --si-monitor-ink: #7a5200;
   --si-attention-ink: #b42318;
   --si-good-bg: #e5f6ea;
   --si-monitor-bg: #fff4d6;
@@ -166,8 +166,8 @@
   min-height: 48px;
   padding: 12px 18px;
   border-radius: 8px;
-  background: #22c55e;
-  color: #052e16;
+  background: #438B35;
+  color: #000;
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
   font-size: 18px;
   font-weight: 800;
@@ -179,7 +179,7 @@
   white-space: normal;
 }
 .dvi-sample-cta:hover,
-.dvi-sample-cta:focus-visible { background: #4ade80; }
+.dvi-sample-cta:focus-visible { background: #4f9a40; color: #000; }
 .dvi-sample-embed { margin-top: 8px; }
 @media (min-width: 800px) {
   .dvi-sample { padding: 44px 0; }
