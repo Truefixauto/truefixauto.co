@@ -36,6 +36,11 @@ const TOOLBOX_PAGES = new Set([
   "checking-coolant.html",
   "replacing-wiper-blades.html",
   "first-car-checklist.html",
+  "replacing-engine-air-filter.html",
+  "replacing-cabin-air-filter.html",
+  "topping-off-washer-fluid.html",
+  "checking-brake-fluid.html",
+  "cleaning-battery-corrosion.html",
 ]);
 const FOOTER_SOCIAL_ORDER = [
   "instagram.com/truefixauto_",
@@ -551,7 +556,7 @@ function runStatic() {
       report.fail("toolbox-home", "index.html", "homepage is missing the Community Resources drawer");
     }
     const homeSlots = [...indexHtml.matchAll(/class="tb-foam-slot"/g)];
-    if (homeSlots.length !== 7) report.fail("toolbox-home", "index.html", `homepage drawer has ${homeSlots.length} guide slots, expected 7`);
+    if (homeSlots.length !== 12) report.fail("toolbox-home", "index.html", `homepage drawer has ${homeSlots.length} guide slots, expected 12`);
     if (/data-resource-card=/.test(indexHtml)) {
       report.fail("toolbox-home", "index.html", "homepage drawer should link to the existing guide pages");
     }
@@ -566,7 +571,7 @@ function runStatic() {
       report.fail("toolbox-drawer", "toolbox.html", "toolbox drawer is missing the shared metal-front markup");
     }
     const toolboxSlots = [...toolboxHtml.matchAll(/class="tb-foam-slot"/g)];
-    if (toolboxSlots.length !== 7) report.fail("toolbox-drawer", "toolbox.html", `toolbox drawer has ${toolboxSlots.length} guide slots, expected 7`);
+    if (toolboxSlots.length !== 12) report.fail("toolbox-drawer", "toolbox.html", `toolbox drawer has ${toolboxSlots.length} guide slots, expected 12`);
   }
 
   return report;
@@ -835,8 +840,8 @@ async function runDrawerBrowsers(report) {
             if (closed.panelH > 2) {
               report.fail(`drawer-${engineName}`, rel, `${viewport.name}: closed drawer left ${Math.round(closed.panelH)}px of empty tray space`);
             }
-            if (closed.slots !== 7) {
-              report.fail(`drawer-${engineName}`, rel, `${viewport.name}: expected 7 guide slots`);
+            if (closed.slots !== 12) {
+              report.fail(`drawer-${engineName}`, rel, `${viewport.name}: expected 12 guide slots`);
             }
             if (viewport.width >= 360 && closed.overflow > 1) {
               report.fail(`drawer-${engineName}`, rel, `${viewport.name}: horizontal overflow of ${closed.overflow}px`);
@@ -957,7 +962,7 @@ async function runDrawerBrowsers(report) {
         await largePage.goto(`http://127.0.0.1:${port}/?no_analytics=1`, { waitUntil: "domcontentloaded", timeout: 30000 });
         await largePage.waitForFunction(() => document.getElementById("tb-drawer-panel")?.hasAttribute("aria-hidden"), { timeout: 10000 });
         await largePage.addStyleTag({ content: "html { font-size: 20px !important; }" });
-        await largePage.waitForFunction(() => document.getElementById("tb-community-foam")?.querySelectorAll(".tb-foam-slot").length === 7);
+        await largePage.waitForFunction(() => document.getElementById("tb-community-foam")?.querySelectorAll(".tb-foam-slot").length === 12);
         const overflow = await largePage.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - window.innerWidth);
         if (overflow > 2) report.fail(`drawer-${engineName}`, "index.html", `larger text overflow of ${overflow}px at 390px`);
         await largePage.locator("#tb-drawer-toggle").scrollIntoViewIfNeeded();

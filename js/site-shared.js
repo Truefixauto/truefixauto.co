@@ -745,7 +745,12 @@
     "checking-tire-pressure.html": 1, "checking-tire-pressure": 1,
     "checking-coolant.html": 1, "checking-coolant": 1,
     "replacing-wiper-blades.html": 1, "replacing-wiper-blades": 1,
-    "first-car-checklist.html": 1, "first-car-checklist": 1
+    "first-car-checklist.html": 1, "first-car-checklist": 1,
+    "replacing-engine-air-filter.html": 1, "replacing-engine-air-filter": 1,
+    "replacing-cabin-air-filter.html": 1, "replacing-cabin-air-filter": 1,
+    "topping-off-washer-fluid.html": 1, "topping-off-washer-fluid": 1,
+    "checking-brake-fluid.html": 1, "checking-brake-fluid": 1,
+    "cleaning-battery-corrosion.html": 1, "cleaning-battery-corrosion": 1
   };
   var ids = { "tfa-toolbox": 1, "tfa-codes": 1, "tfa-lights": 1, "tfa-vin": 1, "tfa-sample": 1, "tfa-fluids": 1, "tfa-due": 1, "tfa-recall": 1, "tfa-safe": 1, "tfa-jump": 1, "tfa-guide": 1 };
   var path = String(location.pathname || "").split("?")[0].replace(/\/+$/, "");

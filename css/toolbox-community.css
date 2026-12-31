@@ -137,9 +137,6 @@
     0 1px 0 rgba(255, 255, 255, 0.06),
     0 0 0 1px rgba(67, 139, 53, 0.35);
 }
-.tb-foam-slot:nth-child(5) { grid-column: 2 / span 2; }
-.tb-foam-slot:nth-child(6) { grid-column: 4 / span 2; }
-.tb-foam-slot:nth-child(7) { grid-column: 6 / span 2; }
 .tb-foam-slot:hover,
 .tb-foam-slot:focus-visible {
   box-shadow:
