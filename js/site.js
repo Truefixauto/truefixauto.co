@@ -1141,36 +1141,8 @@ tfaReady(function () {
   }
 
   var homeReviews = !!document.getElementById("reviews");
-  var COUNT_MS = homeReviews ? 280 : 1400;
   var STAR_STAGGER_MS = homeReviews ? 50 : 240;
   var REVIEW_ROOT_MARGIN = homeReviews ? "250px 0px" : "0px";
-
-  function runCount(el, end, duration) {
-    var raf = 0;
-    var start = 0;
-    if (!el) return function () {};
-    if (reduce) {
-      el.textContent = String(end);
-      return function () {};
-    }
-    el.textContent = String(end);
-    function frame(now) {
-      if (!start) start = now;
-      var t = Math.min(1, (now - start) / duration);
-      var eased = 1 - Math.pow(1 - t, 3);
-      el.textContent = String(Math.round(end * eased));
-      if (t < 1) raf = window.requestAnimationFrame(frame);
-      else {
-        raf = 0;
-        el.textContent = String(end);
-      }
-    }
-    raf = window.requestAnimationFrame(frame);
-    return function () {
-      if (raf) window.cancelAnimationFrame(raf);
-      raf = 0;
-    };
-  }
 
   function fillStars(root) {
     var stars = Array.prototype.slice.call(root.querySelectorAll(".tfa-review-stars span"));
@@ -1194,12 +1166,9 @@ tfaReady(function () {
       var num = block.querySelector("[data-review-count]");
       var end = parseInt(num && num.getAttribute("data-review-count"), 10) || 149;
       var playing = false;
-      var cancelCount = function () {};
       var resetStars = function () {};
       function reset() {
-        cancelCount();
         resetStars();
-        cancelCount = function () {};
         resetStars = function () {};
         playing = false;
         if (num) num.textContent = String(end);
@@ -1212,7 +1181,7 @@ tfaReady(function () {
       function go() {
         if (playing) return;
         playing = true;
-        cancelCount = runCount(num, end, COUNT_MS);
+        if (num) num.textContent = String(end);
         resetStars = fillStars(block);
       }
       if (reduce) {

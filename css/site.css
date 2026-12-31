@@ -262,9 +262,10 @@ p, li, label, summary { color: inherit; background: transparent; }
   text-decoration: none;
   white-space: nowrap;
 }
-html[lang="es"] .nav-links a.nav-toolbox {
-  white-space: normal;
-  line-height: 1.15;
+html[lang="es"] .nav-logo,
+html[lang="es"] .nav-logo img {
+  flex-shrink: 0;
+  max-width: none;
 }
 .nav-links a.nav-toolbox:hover,
 .nav-links a.nav-toolbox[aria-current="page"] {
