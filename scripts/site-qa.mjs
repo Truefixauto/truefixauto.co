@@ -501,6 +501,31 @@ function runStatic() {
     }
   }
 
+  for (const file of htmlFiles) {
+    const rel = relSite(file);
+    const html = fs.readFileSync(file, "utf8");
+    if (isRedirect(html) || !html.includes("tfa-tb-strip")) continue;
+    report.check("toolbox-strip");
+    const main = (html.match(/<main\b[\s\S]*?<\/main>/i) || [])[0] || html;
+    const stripRe = /<(?:aside|section)\b[^>]*class="[^"]*\btfa-tb-strip\b[^"]*"[^>]*>[\s\S]*?<\/(?:aside|section)>/gi;
+    let stripMatch;
+    while ((stripMatch = stripRe.exec(main))) {
+      const before = main.slice(0, stripMatch.index);
+      const after = main.slice(stripMatch.index + stripMatch[0].length);
+      const prevSection = [...before.matchAll(/<section\b[^>]*>/gi)].pop();
+      const nextSection = after.match(/<section\b[^>]*>/i);
+      const prevTag = prevSection ? prevSection[0] : "";
+      const nextTag = nextSection ? nextSection[0] : "";
+      const dark = (tag) => /\bband\b[^"]*\bblack\b|\bdvi-sample\b/i.test(tag);
+      if (dark(prevTag) || dark(nextTag)) {
+        report.fail("toolbox-strip", rel, "Toolbox strip sits directly against a dark warranty, sample, or black section");
+      }
+      if (!nextSection) {
+        report.fail("toolbox-strip", rel, "Toolbox strip is the last block before the footer");
+      }
+    }
+  }
+
   const sitemapPath = path.join(siteDir, "sitemap.xml");
   report.check("search");
   if (!fs.existsSync(sitemapPath)) {

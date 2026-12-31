@@ -1,0 +1,26 @@
+{%- comment -%}
+  Compact Replacing Engine Air Filter guide for the service-page photo slot.
+  Reuses the compact guide card styles and the existing engine air filter scene art.
+  Usage: {% include compact-engine-air-filter-guide.html uid="ceaf-title" %}
+{%- endcomment -%}
+{%- assign ceaf_uid = include.uid | default: "ceaf-title" -%}
+{%- assign ceaf_title = include.title | default: "Replacing Engine Air Filter" -%}
+<figure class="make-photo tfa-cwg-slot">
+  <section class="tfa-cwg" data-compact-engine-air-filter-guide aria-labelledby="{{ ceaf_uid }}">
+    <p class="tfa-cwg-eyebrow" data-ceaf-eyebrow>TRUEFIX GUIDE · STEP 1 OF 7</p>
+    <h2 class="tfa-cwg-title" id="{{ ceaf_uid }}">{{ ceaf_title }}</h2>
+    <div class="tfa-cwg-stage" data-ceaf-stage aria-live="polite"></div>
+    <div class="tfa-cwg-body">
+      <h3 class="tfa-cwg-step" data-ceaf-title>Park, set the brake, and shut the engine off</h3>
+      <p class="tfa-cwg-copy" data-ceaf-copy>Park on level ground, set the parking brake, and shut the engine off. Let the bay cool enough to touch.</p>
+      <div class="tfa-cwg-nav">
+        <button class="tfa-cwg-btn" type="button" data-ceaf-back disabled>← Back</button>
+        <button class="tfa-cwg-btn tfa-cwg-btn-next" type="button" data-ceaf-next>Next step →</button>
+      </div>
+      <a class="tfa-cwg-full" href="/replacing-engine-air-filter.html">Open full Engine Air Filter Guide →</a>
+    </div>
+  </section>
+</figure>
+<script src="/js/guide-scene-kit.js?v=6" defer></script>
+<script src="/js/engine-air-filter-scenes.js?v=4" defer></script>
+<script src="/js/compact-engine-air-filter-guide.js?v=1" defer></script>

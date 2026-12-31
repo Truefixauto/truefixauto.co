@@ -38,7 +38,7 @@ layout: null
 <link rel="preload" as="image" href="/img/hero/shop-bays-780.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
 <link rel="stylesheet" href="../css/site.css?v=110">
-<link rel="stylesheet" href="../css/site-shared.css?v=15">
+<link rel="stylesheet" href="../css/site-shared.css?v=16">
 <link rel="stylesheet" href="../css/blog.css?v=6">
 <link rel="stylesheet" href="/css/oil-change-calculator.css?v=6">
 <link rel="stylesheet" href="../css/toolbox-embed.css?v=4">
@@ -80,11 +80,16 @@ layout: null
     <p>A long pull uphill holds the engine at high load, so the oil absorbs heat the whole way. The ride back down is hard on the brakes, and the oil is still hot from the climb. If the temperature gauge is high after a hard pull, let the engine idle a short time before you shut it off. Shutting a very hot engine off and walking away is how oil cooks on some turbo bearings. We do not guess that from the parking lot. The dipstick after the trip is the proof if the engine used oil.</p>
     <p>The interval in the owner's manual is the schedule. A lot of mountain driving and short trip driving counts as severe service, and that line on the chart is often shorter than the highway number. Read the note under the chart. If you are not sure which line fits, bring the manual or a photo of the maintenance page and we will read it with you.</p>
     <p>The oil still has to be the grade the maker printed. If the dipstick is low, or the oil looks wrong, schedule a visit and we will look before we sell you anything extra.</p>
+  </div>
+</section>
+{% include toolbox-callout.html profile="oil" %}
+<section class="band cream">
+  <div class="wrap narrow">
     <p>Related services: <a href="../oil-change-colorado-springs.html">Oil changes</a>, <a href="../maintenance-colorado-springs.html">maintenance</a>, <a href="../tune-ups-colorado-springs.html">tune-ups</a>, <a href="../engine-repair-colorado-springs.html">engine repair</a>, and <a href="../coolant-colorado-springs.html">coolant service</a>.</p>
     <div class="btns end"><button class="btn btn-book" type="button" onclick="if (typeof onShowBooking==='function'){onShowBooking('3cb3215a-6490-4fc7-a79a-b58e09e67d48')} else {if(window.TFABooking&&typeof TFABooking.showFallback==='function'){TFABooking.showFallback();}}">Schedule Service</button><a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call now</a></div>
   </div>
 </section>
-{% include toolbox-callout.html profile="oil" %}
+
 </main>
 {% include footer.html prefix="../" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
