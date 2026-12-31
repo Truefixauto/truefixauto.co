@@ -11,7 +11,7 @@ html, body { background: #0b0e13; }
 #tfa-lights .hero .wl-planner { margin: 8px 0 0; }
 #tfa-lights .hero .wl-planner a { color: #F5B800; text-decoration: underline; }
 #tfa-lights .nav .wrap > .sat-cel {
-  width: auto; height: auto; min-height: 44px; padding: 6px 2px;
+  width: auto; max-width: 100%; height: auto; min-height: 44px; padding: 6px 2px;
   display: flex; align-items: center; justify-content: center;
 }
 #tfa-lights .sat-cel .sat-cel-svg { display: none !important; }
@@ -19,6 +19,21 @@ html, body { background: #0b0e13; }
   position: static; inset: auto; display: block; color: #fff;
   font-size: 13px; line-height: 1.2; letter-spacing: 0.02em; text-transform: none;
   white-space: nowrap;
+}
+@media (max-width: 360px) {
+  #tfa-lights .nav .wrap > .sat-cel {
+    width: 58px;
+    min-width: 0;
+    padding: 2px 0;
+  }
+  #tfa-lights .sat-cel .sat-cel-txt {
+    font-size: 9px;
+    line-height: 1.15;
+    letter-spacing: 0;
+    white-space: normal;
+    text-align: center;
+    width: 58px;
+  }
 }
 #tfa-lights .wl-band { background: #0b0e13; padding: 4px 0 72px; }
 #tfa-lights .wl-wrap { width: min(1180px, calc(100% - 24px)); margin: 0 auto; }

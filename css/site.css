@@ -2344,6 +2344,7 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
   .nav .wrap { gap: 4px; }
   .nav .wrap > .sat-cel { width: 64px; height: 41px; margin: 0 0 0 4px; }
   .sat-cel .sat-cel-txt span { font-size: 9px; }
+  .sat-cel .sat-cel-txt span:nth-child(2) { font-size: 7.5px; letter-spacing: 0; }
 }
 
 /* Check engine badge: three-line hours "Open / Mon to Sat / 9 to 5" */
@@ -2352,7 +2353,10 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 @media (max-width: 374px) { .sat-cel .sat-cel-txt span { font-size: 8px; } }
 @media (min-width: 901px) { .sat-cel .sat-cel-txt span { font-size: 11.5px; } }
 @media (min-width: 901px) and (max-width: 1239px) { .sat-cel .sat-cel-txt span { font-size: 9.5px; } }
-@media (min-width: 901px) and (max-width: 989px) { .sat-cel .sat-cel-txt span { font-size: 8px; } }
+@media (min-width: 901px) and (max-width: 989px) {
+  .sat-cel .sat-cel-txt span { font-size: 8px; }
+  .sat-cel .sat-cel-txt span:nth-child(2) { font-size: 7px; letter-spacing: 0; }
+}
 
 /* Veteran owned sticker badge (all pages) */
 .vet-badge { position: absolute; z-index: 3; width: 60px; height: 60px; pointer-events: none; right: 12px; top: calc(100% + 10px); filter: drop-shadow(0 3px 8px rgba(0,0,0,.45)); }
@@ -3113,6 +3117,10 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
     font-size: clamp(9.5px, 2.3vw, 12px);
     padding: 8px clamp(4px, 1.2vw, 8px);
   }
+}
+@media (max-width: 360px) {
+  .nav .wrap > .sat-cel { max-width: 100%; min-width: 0; }
+  .nav .sat-cel .sat-cel-txt { max-width: 100%; }
 }
 @media (max-width: 340px) {
   html[lang="en"] .nav .wrap { padding-right: 8px; column-gap: 3px; }
