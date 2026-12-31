@@ -1,41 +1,42 @@
 /* Compact Replacing Wiper Blades guide for the service-page photo slot. */
 .make-intro:has(.tfa-cwg) { align-items: start; }
-.diy-guide-band { padding-top: 8px; }
-.diy-guide-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 40px;
+.make-intro.diy-guide-row {
   align-items: stretch;
+  margin-bottom: 0;
 }
 .diy-guide-row .diy-guide-card,
 .diy-guide-row .tfa-cwg-slot,
 .diy-guide-row .tfa-cwg {
   height: 100%;
+  max-width: none;
+  width: 100%;
+  margin: 0;
 }
 .diy-guide-row .diy-guide-card {
   display: flex;
   flex-direction: column;
-  max-width: none;
-  margin: 0;
+  justify-content: center;
 }
+.diy-guide-row .diy-guide-copy { width: 100%; }
 .diy-guide-row .diy-guide-card h2 {
   margin: 0 0 12px;
   font-size: clamp(26px, 3.2vw, 36px);
 }
-.diy-guide-row .diy-guide-card .lede { margin-bottom: 0; }
-.diy-guide-row .diy-guide-card .btns { margin-top: auto; padding-top: 18px; }
+.diy-guide-row .diy-guide-card .lede { margin-bottom: 12px; }
+.diy-guide-need {
+  margin: 0 0 16px;
+  color: var(--black);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.diy-guide-row .diy-guide-card .btns { margin-top: 0; }
 .diy-guide-row .tfa-cwg {
   display: flex;
   flex-direction: column;
 }
 .diy-guide-row .tfa-cwg-stage { flex: 1 1 auto; }
-.diy-guide-row .tfa-cwg-body { margin-top: auto; }
 @media (max-width: 900px) {
   .make-intro.make-intro-keep .make-photo { order: 0; }
-  .diy-guide-row {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
   .diy-guide-row .diy-guide-card,
   .diy-guide-row .tfa-cwg-slot,
   .diy-guide-row .tfa-cwg { height: auto; }
