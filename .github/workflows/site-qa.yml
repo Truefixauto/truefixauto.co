@@ -62,16 +62,25 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Install Playwright package
+        id: pw
+        run: |
+          npm install --no-save "playwright@${PLAYWRIGHT_VERSION}"
+          version="$(node -p "require('playwright/package.json').version")"
+          if [ "$version" != "$PLAYWRIGHT_VERSION" ]; then
+            echo "Installed Playwright $version does not match $PLAYWRIGHT_VERSION"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
       - uses: actions/cache@v4
         id: pw-cache
         with:
           path: ~/.cache/ms-playwright
-          key: ms-playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-webkit
+          key: ms-playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}-chromium-webkit
 
       - name: Install Playwright browsers
-        run: |
-          npm install --no-save "playwright@${PLAYWRIGHT_VERSION}"
-          npx playwright install --with-deps chromium webkit
+        run: npx playwright install --with-deps chromium webkit
 
   static:
     needs: build
@@ -118,15 +127,24 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Install Playwright package
+        id: pw
+        run: |
+          npm install --no-save "playwright@${PLAYWRIGHT_VERSION}"
+          version="$(node -p "require('playwright/package.json').version")"
+          if [ "$version" != "$PLAYWRIGHT_VERSION" ]; then
+            echo "Installed Playwright $version does not match $PLAYWRIGHT_VERSION"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
       - uses: actions/cache/restore@v4
         with:
           path: ~/.cache/ms-playwright
-          key: ms-playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-webkit
+          key: ms-playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}-chromium-webkit
 
-      - name: Install Playwright Chromium
-        run: |
-          npm install --no-save "playwright@${PLAYWRIGHT_VERSION}"
-          npx playwright install --with-deps chromium
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium webkit
 
       - name: Select browser pages
         id: scope
@@ -162,15 +180,24 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Install Playwright package
+        id: pw
+        run: |
+          npm install --no-save "playwright@${PLAYWRIGHT_VERSION}"
+          version="$(node -p "require('playwright/package.json').version")"
+          if [ "$version" != "$PLAYWRIGHT_VERSION" ]; then
+            echo "Installed Playwright $version does not match $PLAYWRIGHT_VERSION"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
       - uses: actions/cache/restore@v4
         with:
           path: ~/.cache/ms-playwright
-          key: ms-playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-webkit
+          key: ms-playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}-chromium-webkit
 
       - name: Install Playwright
-        run: |
-          npm install --no-save "playwright@${PLAYWRIGHT_VERSION}"
-          npx playwright install --with-deps ${{ matrix.engine }}
+        run: npx playwright install --with-deps ${{ matrix.engine }}
 
       - name: Header width sweep
         run: node scripts/header-width-sweep.mjs --site _site --engine ${{ matrix.engine }}
@@ -191,15 +218,24 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Install Playwright package
+        id: pw
+        run: |
+          npm install --no-save "playwright@${PLAYWRIGHT_VERSION}"
+          version="$(node -p "require('playwright/package.json').version")"
+          if [ "$version" != "$PLAYWRIGHT_VERSION" ]; then
+            echo "Installed Playwright $version does not match $PLAYWRIGHT_VERSION"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
       - uses: actions/cache/restore@v4
         with:
           path: ~/.cache/ms-playwright
-          key: ms-playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-webkit
+          key: ms-playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}-chromium-webkit
 
-      - name: Install Playwright Chromium
-        run: |
-          npm install --no-save "playwright@${PLAYWRIGHT_VERSION}"
-          npx playwright install --with-deps chromium
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium webkit
 
       - name: Tool, privacy, booking, and CSP browser checks
         run: |
