@@ -379,7 +379,7 @@
       var path = activeTrack();
       var len = path.getTotalLength();
       if (!len) return;
-      var gap = mobile.matches ? 108 : 188;
+      var gap = mobile.matches ? 118 : 210;
       vehicles[0].lag = 0;
       vehicles[1].lag = Math.min(0.28, gap / len);
     }
