@@ -1,5 +1,14 @@
+{%- assign sample_cards = include.cards | default: "sample" -%}
 <p class="dvi-sample-bar"><strong>2022 Mazda CX-5</strong> · 27 Points Checked · 21 Good · 4 Monitor · 2 Needs Attention</p>
 <div class="dvi-sample-grid">
+  {%- if sample_cards == "fleet" -%}
+  <a class="dvi-sample-card" id="fleet-sample-good" data-sample-card="good" href="/sample-inspection.html#item-oil">
+    <span class="si-badge is-good">Good</span>
+    <h3>Engine Oil and Filter</h3>
+    <p class="si-measure">Full synthetic service completed · level at the full mark</p>
+    <p class="si-note"><strong>Tech note:</strong> Drained the 2.5L, fitted a new filter, and filled 0W-20 full synthetic. Next reminder set for 53,420 miles or six months.</p>
+  </a>
+  {%- else -%}
   <a class="dvi-sample-card" href="/sample-inspection.html#item-front-brake-pads">
     <span class="si-badge is-attention">Needs attention</span>
     <h3>Front Brake Pads</h3>
@@ -19,7 +28,8 @@
       <p class="si-gauge-cap">3 mm pad · 0 · 3 · 6 · 9 · 12 mm</p>
     </div>
   </a>
-  <a class="dvi-sample-card" href="/sample-inspection.html#item-battery-test">
+  {%- endif -%}
+  <a class="dvi-sample-card"{% if sample_cards == "fleet" %} id="fleet-sample-monitor" data-sample-card="monitor"{% endif %} href="/sample-inspection.html#item-battery-test">
     <span class="si-badge is-monitor">Monitor</span>
     <h3>Battery Test</h3>
     <p class="si-measure">395 / 550 CCA · 12.3 V</p>
@@ -34,6 +44,27 @@
       <p class="si-gauge-cap">72% CCA</p>
     </div>
   </a>
+  {%- if sample_cards == "fleet" -%}
+  <a class="dvi-sample-card" id="fleet-sample-attention" data-sample-card="attention" href="/sample-inspection.html#item-front-brake-pads">
+    <span class="si-badge is-attention">Needs attention</span>
+    <h3>Front Brake Pads</h3>
+    <p class="si-measure">3 mm inner / 4 mm outer</p>
+    <p class="si-note"><strong>Tech note:</strong> Inner pads are at 3 mm. That is the light squeak on the downhill into town. Rotors still measure in spec.</p>
+    <div class="si-gauge" aria-hidden="true">
+      <svg viewBox="0 0 240 42" role="img">
+        <rect x="0" y="8" width="240" height="16" rx="3" fill="#efe8d8" stroke="#d8d0c0" stroke-dasharray="4 3"/>
+        <rect x="2" y="10" width="58" height="12" rx="2" fill="#f87171"/>
+        <line x1="60" y1="6" x2="60" y2="28" stroke="#f87171" stroke-width="1.5"/>
+        <text x="0" y="40" fill="#18201b" font-size="10">0</text>
+        <text x="54" y="40" fill="#18201b" font-size="10">3</text>
+        <text x="114" y="40" fill="#18201b" font-size="10">6</text>
+        <text x="174" y="40" fill="#18201b" font-size="10">9</text>
+        <text x="226" y="40" fill="#18201b" font-size="10">12</text>
+      </svg>
+      <p class="si-gauge-cap">3 mm pad · 0 · 3 · 6 · 9 · 12 mm</p>
+    </div>
+  </a>
+  {%- else -%}
   <a class="dvi-sample-card" href="/sample-inspection.html#item-cabin-air-filter">
     <span class="si-badge is-attention">Needs attention</span>
     <h3>Cabin Air Filter</h3>
@@ -47,5 +78,6 @@
       <p class="si-gauge-cap">15% airflow · 0 = blocked / bad · 100 = like new</p>
     </div>
   </a>
+  {%- endif -%}
 </div>
 <a class="dvi-sample-cta" href="/sample-inspection.html">Open Full Interactive 27-Point Sample Report →</a>

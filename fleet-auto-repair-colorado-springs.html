@@ -39,7 +39,9 @@ layout: null
 <link rel="preload" href="css/site-shared.css?v=19" as="style">
 <link rel="stylesheet" href="css/site.css?v=123">
 <link rel="stylesheet" href="css/site-shared.css?v=19">
-<link rel="stylesheet" href="css/dvi-sample.css?v=2">
+<link rel="stylesheet" href="css/dvi-sample.css?v=3">
+<link rel="stylesheet" href="css/dvi-scan.css?v=4" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="css/dvi-scan.css?v=4"></noscript>
 <link rel="stylesheet" href="css/compact-fluid-checker.css?v=4">
 <style>
 body.fleet-page{margin:0;background:#111;font-family:Barlow,"Barlow Fallback",sans-serif}
@@ -584,7 +586,7 @@ html.fleet-js .fleet-step-details p.is-active { display: block; }
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Prioritized repair recommendations</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Approve repairs before work begins</span></li>
     </ul>
-    {% include dvi-sample-strip.html mode="embed" %}
+    {% include fleet-see-scan.html %}
   </div>
 </section>
 
@@ -847,6 +849,7 @@ html.fleet-js .fleet-step-details p.is-active { display: block; }
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
 <script>(function(){var K="tfa_fleet_sent";var f=document.getElementById("form-thanks");var fm=document.getElementById("fleet-inquiry-form");if(fm)fm.addEventListener("submit",function(){try{sessionStorage.setItem(K,"1");}catch(e){}});if(new URLSearchParams(location.search).get("sent")==="1"){var ok=false;try{ok=sessionStorage.getItem(K)==="1";sessionStorage.removeItem(K);}catch(e){}if(ok&&f){f.hidden=false;window.__tfaPendingFormSuccess="fleet";}try{var u=new URL(location.href);u.searchParams.delete("sent");history.replaceState(null,"",u.pathname+u.search+u.hash);}catch(e){}}})();</script>
+<script src="js/dvi-scan.js?v=4" defer></script>
 <script src="js/site.js?v=49" defer></script>
 <script src="js/fleet-page.js?v=9" defer></script>
 <script src="js/compact-fluid-checker.js?v=2" defer></script>

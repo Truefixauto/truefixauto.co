@@ -70,6 +70,21 @@
   border-color: var(--green-btn, #256A22);
   box-shadow: 0 0 0 1px rgba(37, 106, 34, 0.18);
 }
+.dvi-sample-card.is-linked {
+  border-color: #1B4332;
+  box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.28);
+}
+.dvi-sample-card.is-pulsing {
+  animation: dvi-sample-card-pulse 0.9s ease-out 1;
+}
+@keyframes dvi-sample-card-pulse {
+  0% { box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.28); }
+  45% { box-shadow: 0 0 0 7px rgba(212, 168, 67, 0.42); }
+  100% { box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.28); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dvi-sample-card.is-pulsing { animation: none; }
+}
 .dvi-sample-card h3 {
   margin: 8px 0 6px;
   color: var(--si-ink-light);
