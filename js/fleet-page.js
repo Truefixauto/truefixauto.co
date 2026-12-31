@@ -302,6 +302,15 @@
       event.preventDefault();
       goToFleetRequest(link.getAttribute("data-industry"));
     });
+    window.addEventListener("hashchange", function () {
+      var next = industryFromLocation();
+      var nextHash = String(location.hash || "");
+      if (next) setIndustry(next);
+      if (next && /request-fleet-account|fleet-request/.test(nextHash)) {
+        scrollInstant(requestSection());
+        window.setTimeout(focusFirstEmptyField, 40);
+      }
+    });
   }
 
   function bindCallClearance() {

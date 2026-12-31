@@ -1363,21 +1363,99 @@
       var nav=document.querySelector('.nav');
       if(nav&&window.innerWidth<=900)root.style.setProperty('--nav-h', Math.ceil(nav.getBoundingClientRect().height)+'px');
     }
-    function fit(){
-      if(window.innerWidth>900){
-        root.classList.remove('tfa-nav-actions-stack');
-        root.style.removeProperty('--nav-h');
-        return;
+    function desktopOverflow(){
+      var nav=document.querySelector('.nav');
+      var wrap=document.querySelector('.nav .wrap');
+      if(!nav||!wrap)return false;
+      var logo=document.querySelector('.nav-logo img');
+      var logoH=logo?logo.getBoundingClientRect().height:56;
+      if(nav.getBoundingClientRect().height>logoH+36)return true;
+      var parts=wrap.querySelectorAll('.nav-logo, .nav-links, .vet-badge, .sat-cel, .nav-actions, .tfa-search-btn');
+      for(var i=0;i<parts.length;i++){
+        var box=parts[i].getBoundingClientRect();
+        if(box.width<1||box.height<1)continue;
+        if(box.right>window.innerWidth+1||box.left<-1)return true;
       }
-      root.classList.remove('tfa-nav-actions-stack');
-      if(!fitsOneRow())root.classList.add('tfa-nav-actions-stack');
-      syncNavHeight();
+      var links=wrap.querySelector('.nav-links');
+      if(links){
+        var items=links.children;
+        var firstTop=null;
+        for(var j=0;j<items.length;j++){
+          var ib=items[j].getBoundingClientRect();
+          if(ib.width<1||getComputedStyle(items[j]).display==='none')continue;
+          if(firstTop===null)firstTop=ib.top;
+          else if(Math.abs(ib.top-firstTop)>8)return true;
+        }
+      }
+      return false;
+    }
+    var fitItems=null;
+    var fitting=false;
+    function navFitItems(){
+      if(fitItems)return fitItems;
+      fitItems=[].slice.call(document.querySelectorAll('.nav-links [data-nav-fit]'));
+      return fitItems;
+    }
+    function restoreDesktopNav(){
+      var links=document.querySelector('.nav-links');
+      var more=document.querySelector('.nav-more, .nav-es-more');
+      if(!links||!more)return;
+      var items=navFitItems();
+      for(var i=0;i<items.length;i++)links.insertBefore(items[i], more);
+      more.classList.remove('is-on');
+      var fallback=more.querySelectorAll('.nav-es-more-fallback');
+      for(var f=0;f<fallback.length;f++)fallback[f].hidden=false;
+    }
+    function fitDesktopNav(){
+      var links=document.querySelector('.nav-links');
+      var more=document.querySelector('.nav-more, .nav-es-more');
+      var menu=more?more.querySelector('.nav-mega'):null;
+      if(!links||!more||!menu)return;
+      restoreDesktopNav();
+      if(window.innerWidth<=900)return;
+      var fallback=menu.querySelectorAll('.nav-es-more-fallback');
+      var items=navFitItems();
+      var guard=0;
+      while(desktopOverflow()&&guard<items.length){
+        var candidate=null;
+        for(var j=items.length-1;j>=0;j--){
+          if(items[j].parentNode===links){candidate=items[j];break;}
+        }
+        if(!candidate)break;
+        menu.appendChild(candidate);
+        more.classList.add('is-on');
+        for(var f=0;f<fallback.length;f++)fallback[f].hidden=true;
+        guard+=1;
+      }
+    }
+    function fit(){
+      if(fitting)return;
+      fitting=true;
+      try{
+        if(window.innerWidth>900){
+          root.classList.remove('tfa-nav-actions-stack');
+          root.style.removeProperty('--nav-h');
+          fitDesktopNav();
+          return;
+        }
+        restoreDesktopNav();
+        root.classList.remove('tfa-nav-actions-stack');
+        if(!fitsOneRow())root.classList.add('tfa-nav-actions-stack');
+        syncNavHeight();
+      }finally{
+        fitting=false;
+      }
     }
     window.TFAFitNav=fit;
     fit();
     window.addEventListener('resize',fit);
     window.addEventListener('load',fit);
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+    if(window.ResizeObserver){
+      var navEl=document.querySelector('.nav');
+      if(navEl)new ResizeObserver(function(){fit();}).observe(navEl);
+      new ResizeObserver(function(){fit();}).observe(document.documentElement);
+    }
   })();
   ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[onclick*="onShowBooking"]'))loadTek();},true);});
   if(/[?&]book(=|&|$)/.test(location.search)){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadTek);}else{loadTek();}}
