@@ -555,7 +555,6 @@
       sample = heading ? (heading.textContent || '').replace(/\s+/g, ' ').trim() : '';
     }
     if (!warrantyRe.test(sample)) return;
-    armWarranty((el.closest && el.closest('a')) || el);
   });
 
   var note;

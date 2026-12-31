@@ -414,11 +414,16 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
   font-size: 22px;
   cursor: pointer;
 }
-.tfa-gc-winner { text-align: center; padding: 8px 4px 4px; }
+.tfa-gc-card.is-winner .tfa-gc-sticky {
+  min-height: 48px;
+  padding-bottom: 10px;
+}
+.tfa-gc-winner { text-align: center; padding: 18px 4px 4px; }
 .tfa-gc-trophy {
   width: 84px;
   height: 84px;
-  margin: 8px auto 10px;
+  margin: 12px auto 10px;
+  flex: none;
   border-radius: 50%;
   display: grid;
   place-items: center;

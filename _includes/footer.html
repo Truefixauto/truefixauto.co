@@ -26,7 +26,7 @@
     <p class="tfa-foot-estimate"><a class="btn btn-book" href="{{ site.data.business.booking_url }}" onclick="if (typeof onShowBooking==='function'){event.preventDefault();onShowBooking('{{ site.data.business.tekmetric_shop_id }}')}">{% if include.lang == "es" %}Pedir un estimado{% else %}Get an Estimate{% endif %}</a></p>
     <p><a href="{{ include.prefix }}espanol.html" style="text-decoration:underline">Se habla español.</a></p>
     </div>
-    <p><span class="tfa-elev" tabindex="0" data-tip="{% if include.lang == 'es' %}6,035 pies de elevación. Aire delgado, reparaciones honestas.{% else %}6,035 ft elevation. Thin air, honest repairs.{% endif %}">{{ site.data.business.street }}</span>, {{ site.data.business.city_line }}</p>
+    <p>{{ site.data.business.street }}, {{ site.data.business.city_line }}</p>
     <p>{% if include.lang == "es" %}{{ site.data.business.hours_es }}{% else %}{{ site.data.business.hours }}{% endif %}</p>
     <p><a href="mailto:{{ site.data.business.email }}">{{ site.data.business.email }}</a></p>
     <div class="footer-links footer-social" aria-label="{% if include.lang == 'es' %}Redes sociales{% else %}Social{% endif %}">
@@ -126,7 +126,7 @@
 <script src="{{ include.prefix }}js/eggs.js?v=2" defer></script>
 {% include safe-drive.html lang=include.lang %}
 <script src="/js/lite-mode.js?v=2" defer></script>
-<script src="/js/search-hint.js?v=2" defer></script>
-<script src="/js/site-shared.js?v=18" defer></script>
+<script src="/js/search-hint.js?v=3" defer></script>
+<script src="/js/site-shared.js?v=19" defer></script>
 <script src="/js/search-boot.js?v=5" defer></script>
-<script src="/js/garage-club.js?v=7" defer></script>
+<script src="/js/garage-club.js?v=8" defer></script>
