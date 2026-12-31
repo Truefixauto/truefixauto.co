@@ -532,6 +532,36 @@ function runStatic() {
     report.fail("promo", "_data/promo.yml", `promo ${promo.code} is still active after ${promo.iso}`);
   }
 
+  const indexHtml = fs.existsSync(path.join(siteDir, "index.html")) ? fs.readFileSync(path.join(siteDir, "index.html"), "utf8") : "";
+  const toolboxHtml = fs.existsSync(path.join(siteDir, "toolbox.html")) ? fs.readFileSync(path.join(siteDir, "toolbox.html"), "utf8") : "";
+  report.check("toolbox-home");
+  if (!indexHtml) report.fail("toolbox-home", "index.html", "built homepage is missing");
+  else {
+    if (/id="tb-list-toggle"|view all tools as a list/i.test(indexHtml)) {
+      report.fail("toolbox-home", "index.html", "homepage still uses the view-all-tools list toggle");
+    }
+    if (!/id="tb-community"/.test(indexHtml) || !/tb-drawer-handle/.test(indexHtml) || !/tb-drawer-rail/.test(indexHtml)) {
+      report.fail("toolbox-home", "index.html", "homepage is missing the Community Resources drawer");
+    }
+    const homeSlots = [...indexHtml.matchAll(/class="tb-foam-slot"/g)];
+    if (homeSlots.length !== 7) report.fail("toolbox-home", "index.html", `homepage drawer has ${homeSlots.length} guide slots, expected 7`);
+    if (/data-resource-card=/.test(indexHtml)) {
+      report.fail("toolbox-home", "index.html", "homepage drawer should link to the existing guide pages");
+    }
+    if (!/css\/toolbox-community\.css/.test(indexHtml) || !/js\/toolbox-community\.js/.test(indexHtml)) {
+      report.fail("toolbox-home", "index.html", "homepage is missing community drawer CSS or JS");
+    }
+  }
+  report.check("toolbox-drawer");
+  if (!toolboxHtml) report.fail("toolbox-drawer", "toolbox.html", "built toolbox page is missing");
+  else {
+    if (!/tb-drawer-handle/.test(toolboxHtml) || !/tb-drawer-rail/.test(toolboxHtml) || !/COMMUNITY RESOURCES/.test(toolboxHtml)) {
+      report.fail("toolbox-drawer", "toolbox.html", "toolbox drawer is missing the shared metal-front markup");
+    }
+    const toolboxSlots = [...toolboxHtml.matchAll(/class="tb-foam-slot"/g)];
+    if (toolboxSlots.length !== 7) report.fail("toolbox-drawer", "toolbox.html", `toolbox drawer has ${toolboxSlots.length} guide slots, expected 7`);
+  }
+
   return report;
 }
 
@@ -681,6 +711,175 @@ async function runPlaywright(report) {
     await browser.close();
     server.close();
   }
+
+  await runDrawerBrowsers(report);
+}
+
+async function runDrawerBrowsers(report) {
+  const playwright = await import("playwright");
+  const server = await startServer();
+  const { port } = server.address();
+  const engines = [
+    ["chromium", playwright.chromium],
+    ["webkit", playwright.webkit],
+  ];
+  const viewports = [
+    { name: "phone-320", width: 320, height: 720 },
+    { name: "phone-390", width: 390, height: 844 },
+    { name: "phone-480", width: 480, height: 844 },
+    { name: "desktop", width: 1280, height: 800 },
+  ];
+  for (const [engineName, engine] of engines) {
+    let browser;
+    try {
+      browser = await engine.launch({ headless: true });
+    } catch (err) {
+      report.check(`drawer-${engineName}`);
+      report.fail(`drawer-${engineName}`, engineName, `browser launch failed: ${err.message}`);
+      continue;
+    }
+    try {
+      for (const viewport of viewports) {
+        const context = await browser.newContext({
+          viewport: { width: viewport.width, height: viewport.height },
+          userAgent: `TrueFixSiteQA ${engineName} ${viewport.name}`,
+        });
+        await context.route("**/*", (route) => {
+          const url = route.request().url();
+          if (/googletagmanager\.com|google-analytics\.com|clarity\.ms|analytics\.google\.com|G-QNPCPGHSTY|znkiz37swa/i.test(url)) {
+            return route.abort();
+          }
+          return route.continue();
+        });
+        for (const rel of ["index.html", "toolbox.html"]) {
+          report.check(`drawer-${engineName}`);
+          const page = await context.newPage();
+          const url = `http://127.0.0.1:${port}/${rel === "index.html" ? "" : rel}?no_analytics=1`;
+          try {
+            await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
+            await page.waitForSelector("#tb-community", { timeout: 10000 });
+            await page.waitForFunction(() => document.getElementById("tb-drawer-panel")?.hasAttribute("aria-hidden"), { timeout: 10000 });
+            const closed = await page.evaluate(() => {
+              const drawer = document.getElementById("tb-community");
+              const panel = document.getElementById("tb-drawer-panel");
+              const toggle = document.getElementById("tb-drawer-toggle");
+              const section = document.getElementById(document.body.id === "tfa-home" ? "glovebox" : "tb-landing") || document.body;
+              return {
+                open: drawer.classList.contains("is-open"),
+                expanded: toggle.getAttribute("aria-expanded"),
+                panelH: panel.getBoundingClientRect().height,
+                slots: document.querySelectorAll(".tb-foam-slot").length,
+                overflow: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - window.innerWidth,
+                sectionBottom: section.getBoundingClientRect().bottom,
+              };
+            });
+            if (closed.open || closed.expanded !== "false") {
+              report.fail(`drawer-${engineName}`, rel, `${viewport.name}: drawer did not start closed`);
+            }
+            if (closed.panelH > 2) {
+              report.fail(`drawer-${engineName}`, rel, `${viewport.name}: closed drawer left ${Math.round(closed.panelH)}px of empty tray space`);
+            }
+            if (closed.slots !== 7) {
+              report.fail(`drawer-${engineName}`, rel, `${viewport.name}: expected 7 guide slots`);
+            }
+            if (viewport.width >= 360 && closed.overflow > 1) {
+              report.fail(`drawer-${engineName}`, rel, `${viewport.name}: horizontal overflow of ${closed.overflow}px`);
+            }
+            const drawerBox = await page.evaluate(() => {
+              const drawer = document.getElementById("tb-community");
+              const r = drawer.getBoundingClientRect();
+              return { left: r.left, right: r.right, width: r.width };
+            });
+            if (drawerBox.left < -1 || drawerBox.right > viewport.width + 1) {
+              report.fail(`drawer-${engineName}`, rel, `${viewport.name}: drawer extends outside the viewport`);
+            }
+            if (rel === "index.html") {
+              const tools = await page.evaluate(() => {
+                const list = document.querySelector("#glovebox .tb-tools");
+                const toggle = document.getElementById("tb-list-toggle");
+                const sub = document.querySelector("#glovebox .tb-tool-sub");
+                return {
+                  toggle: !!toggle,
+                  subHidden: !sub || getComputedStyle(sub).display === "none",
+                  display: list ? getComputedStyle(list).display : "",
+                  cols: list ? getComputedStyle(list).gridTemplateColumns : "",
+                };
+              });
+              if (tools.toggle) report.fail(`drawer-${engineName}`, rel, `${viewport.name}: homepage still has the tool list toggle`);
+              if (!tools.subHidden) report.fail(`drawer-${engineName}`, rel, `${viewport.name}: homepage tool pills still show subtitles`);
+              if (viewport.width >= 769 && tools.display !== "grid") {
+                report.fail(`drawer-${engineName}`, rel, `${viewport.name}: desktop tools are not a 4+4 grid`);
+              }
+              if (viewport.width <= 480 && tools.display !== "flex") {
+                report.fail(`drawer-${engineName}`, rel, `${viewport.name}: mobile tools are not a swipeable row`);
+              }
+            }
+            await page.click("#tb-drawer-toggle");
+            await page.waitForTimeout(280);
+            const opened = await page.evaluate(() => {
+              const drawer = document.getElementById("tb-community");
+              const panel = document.getElementById("tb-drawer-panel");
+              const foam = document.getElementById("tb-community-foam");
+              return {
+                open: drawer.classList.contains("is-open"),
+                panelH: panel.getBoundingClientRect().height,
+                foamDisplay: foam ? getComputedStyle(foam).display : "",
+              };
+            });
+            if (!opened.open || opened.panelH < 40) {
+              report.fail(`drawer-${engineName}`, rel, `${viewport.name}: tapping the drawer face did not open the tray`);
+            }
+            if (viewport.width >= 769 && opened.foamDisplay !== "grid") {
+              report.fail(`drawer-${engineName}`, rel, `${viewport.name}: desktop guides are not a 4+3 grid`);
+            }
+            if (viewport.width <= 480 && opened.foamDisplay !== "flex") {
+              report.fail(`drawer-${engineName}`, rel, `${viewport.name}: mobile guides are not a swipeable row`);
+            }
+            await page.keyboard.press("Escape");
+            await page.focus("#tb-drawer-toggle");
+            await page.keyboard.press("ArrowUp");
+            await page.waitForTimeout(280);
+            const closedAgain = await page.evaluate(() => document.getElementById("tb-drawer-toggle").getAttribute("aria-expanded"));
+            if (closedAgain !== "false") {
+              report.fail(`drawer-${engineName}`, rel, `${viewport.name}: keyboard ArrowUp did not close the drawer`);
+            }
+          } catch (err) {
+            report.fail(`drawer-${engineName}`, rel, `${viewport.name}: ${err.message}`);
+          }
+          await page.close();
+        }
+        await context.close();
+      }
+
+      const large = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      await large.route("**/*", (route) => {
+        const url = route.request().url();
+        if (/googletagmanager\.com|google-analytics\.com|clarity\.ms|analytics\.google\.com|G-QNPCPGHSTY|znkiz37swa/i.test(url)) return route.abort();
+        return route.continue();
+      });
+      report.check(`drawer-${engineName}`);
+      const largePage = await large.newPage();
+      try {
+        await largePage.goto(`http://127.0.0.1:${port}/?no_analytics=1`, { waitUntil: "domcontentloaded", timeout: 30000 });
+        await largePage.waitForFunction(() => document.getElementById("tb-drawer-panel")?.hasAttribute("aria-hidden"), { timeout: 10000 });
+        await largePage.addStyleTag({ content: "html { font-size: 20px !important; }" });
+        await largePage.waitForTimeout(200);
+        const overflow = await largePage.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - window.innerWidth);
+        if (overflow > 2) report.fail(`drawer-${engineName}`, "index.html", `larger text overflow of ${overflow}px at 390px`);
+        await largePage.click("#tb-drawer-toggle");
+        await largePage.waitForTimeout(280);
+        const openH = await largePage.evaluate(() => document.getElementById("tb-drawer-panel").getBoundingClientRect().height);
+        if (openH < 40) report.fail(`drawer-${engineName}`, "index.html", "larger text drawer did not open");
+      } catch (err) {
+        report.fail(`drawer-${engineName}`, "index.html", `larger text: ${err.message}`);
+      }
+      await largePage.close();
+      await large.close();
+    } finally {
+      await browser.close();
+    }
+  }
+  server.close();
 }
 
 function printReport(report) {
