@@ -794,27 +794,52 @@
     clearTipTimers();
     root.classList.remove('is-tip-on');
   }
-  function tipHitsFooterCard() {
+  function tipProbe() {
     var tip = document.getElementById('tfa-drive-tip');
+    var tipBox = tip ? tip.getBoundingClientRect() : null;
+    var launchBox = launch.getBoundingClientRect();
+    if (tipBox && tipBox.width > 2 && tipBox.height > 2) {
+      return { left: tipBox.left, right: tipBox.right, top: tipBox.top, bottom: tipBox.bottom };
+    }
+    return {
+      left: launchBox.left,
+      right: launchBox.left + Math.min(210, window.innerWidth - 24),
+      top: launchBox.top - 44,
+      bottom: launchBox.top
+    };
+  }
+  function hitsTappable(box) {
+    if (!box) return false;
+    var nodes = document.querySelectorAll('a[href], button, input, select, textarea, summary, [role="button"], .callbar');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (root.contains(el)) continue;
+      var rect = shown(el);
+      if (rect && hits(box, rect, 4)) return true;
+    }
+    return false;
+  }
+  function tipHitsFooterCard() {
     var card = document.getElementById('garage-club');
-    if (!tip || !card) return false;
-    var tipBox = tip.getBoundingClientRect();
+    if (!card) return false;
     var cardBox = card.getBoundingClientRect();
     if (cardBox.bottom < 0 || cardBox.top > window.innerHeight) return false;
-    var probe = {
-      left: tipBox.width > 2 ? tipBox.left : 10,
-      right: tipBox.width > 2 ? tipBox.right : 160,
-      top: tipBox.height > 2 ? tipBox.top : (launch.getBoundingClientRect().top - 40),
-      bottom: tipBox.height > 2 ? tipBox.bottom : launch.getBoundingClientRect().top
-    };
-    return !(probe.right < cardBox.left || probe.left > cardBox.right || probe.bottom < cardBox.top || probe.top > cardBox.bottom);
+    return hits(tipProbe(), cardBox, 2);
+  }
+  function tipBlocked() {
+    return tipHitsFooterCard() || hitsTappable(tipProbe()) || hitsTappable(launch.getBoundingClientRect());
+  }
+  function syncTipClear() {
+    root.classList.toggle('is-tip-clear', !tipBlocked());
+    if (root.classList.contains('is-tip-on') && tipBlocked()) hideLaunchTip();
   }
   function showLaunchTip() {
     if (!panel.hidden) return;
-    if (tipHitsFooterCard()) return;
+    syncTipClear();
+    if (tipBlocked()) return;
     root.classList.add('is-tip-on');
-    if (tipHitsFooterCard()) {
-      root.classList.remove('is-tip-on');
+    if (tipBlocked()) {
+      hideLaunchTip();
       return;
     }
     tipHideTimer = setTimeout(function () {
@@ -854,15 +879,41 @@
     if (s.display === 'none' || s.visibility === 'hidden' || s.visibility === 'collapse') return null;
     var r = bar.getBoundingClientRect();
     if (r.height < 2 || r.width < 2) return null;
+    if (r.bottom < 0 || r.top > window.innerHeight) return null;
     return r;
+  }
+  function liftLauncher(bottom) {
+    var guard = 0;
+    root.style.bottom = bottom + 'px';
+    while (guard < 18 && hitsTappable(launch.getBoundingClientRect())) {
+      bottom += 8;
+      root.style.bottom = bottom + 'px';
+      guard++;
+    }
+    return bottom;
   }
   function place() {
     var barBox = callbarBox();
     var mobileTuck = window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
-    var gap = mobileTuck ? 6 : 12;
-    var bottom = barBox ? Math.ceil(barBox.height) + gap : (mobileTuck ? 10 : 16);
+    var gap = mobileTuck ? 12 : 14;
+    var bottom = barBox ? Math.ceil(barBox.height) + gap : (mobileTuck ? 12 : 16);
+    root.style.right = 'auto';
     root.style.left = mobileTuck ? '10px' : '16px';
-    root.style.bottom = bottom + 'px';
+    root.classList.remove('is-dock-right');
+    liftLauncher(bottom);
+    if (hitsTappable(launch.getBoundingClientRect())) {
+      root.style.left = 'auto';
+      root.style.right = mobileTuck ? '10px' : '16px';
+      root.classList.add('is-dock-right');
+      liftLauncher(bottom);
+    }
+    if (hitsTappable(launch.getBoundingClientRect())) {
+      root.style.right = 'auto';
+      root.style.left = mobileTuck ? '10px' : '16px';
+      root.classList.remove('is-dock-right');
+      liftLauncher(bottom);
+    }
+    syncTipClear();
   }
   function drawLeads() {
     var svg = root.querySelector('.tfa-drive-leads');
@@ -1105,7 +1156,7 @@
     window.addEventListener('resize', schedule);
     window.addEventListener('scroll', function () {
       schedulePanel();
-      if (root.classList.contains('is-tip-on') && tipHitsFooterCard()) hideLaunchTip();
+      syncTipClear();
     }, { passive: true });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
       place();
