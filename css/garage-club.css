@@ -252,20 +252,27 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
   gap: 8px;
 }
 .tfa-gc-badge {
-  min-height: 118px;
+  position: relative;
+  min-height: 156px;
   padding: 0;
   border: 0;
   background: transparent;
   color: #1a2218;
   text-align: center;
-  cursor: pointer;
   font: inherit;
   perspective: 700px;
 }
 .tfa-gc-flip {
   position: relative;
   display: block;
-  min-height: 118px;
+  width: 100%;
+  min-height: 156px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
   transform-style: preserve-3d;
   transition: transform 420ms cubic-bezier(.2, .7, .2, 1);
 }
@@ -274,8 +281,8 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 118px;
-  padding: 10px 8px 8px;
+  min-height: 156px;
+  padding: 10px 8px 28px;
   border-radius: 12px;
   border: 1px solid #e2dbcf;
   background: #fff;
@@ -366,7 +373,163 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
   height: 28px;
   display: block;
   margin: 0 auto 6px;
-  color: #8a8478;
+  color: #438B35;
+}
+.tfa-gc-badge.is-rarity-rare svg.tfa-gc-ico { color: #2563eb; }
+.tfa-gc-badge.is-rarity-epic svg.tfa-gc-ico { color: #7c3aed; }
+.tfa-gc-badge.is-rarity-legendary svg.tfa-gc-ico { color: #b8860b; }
+.tfa-gc-badge.is-legend svg.tfa-gc-ico {
+  animation: tfa-gc-shimmer 2.4s ease-in-out infinite;
+}
+@keyframes tfa-gc-shimmer {
+  0%, 100% { opacity: 0.78; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+.tfa-gc-morehint {
+  display: none;
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 6px;
+  z-index: 2;
+  min-height: 28px;
+  border: 0;
+  background: transparent;
+  color: #256A22;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tfa-gc-badge.is-flipped.is-locked .tfa-gc-morehint { display: block; }
+.tfa-gc-morehint[hidden] { display: none !important; }
+.tfa-gc-share {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #c9962a;
+  border-radius: 10px;
+  background: #fff8e6;
+  color: #1a2218;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tfa-gc-sharecard {
+  margin: 12px auto 0;
+  max-width: 280px;
+  padding: 12px 12px 14px;
+  border-radius: 14px;
+  background: #f4f1ea;
+  border: 1px solid #e2dbcf;
+  text-align: center;
+}
+.tfa-gc-sharecard img {
+  display: block;
+  width: 168px;
+  height: auto;
+  margin: 0 auto 8px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #101410;
+}
+.tfa-gc-share-trophy {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 6px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #8a6410;
+  background: #fff4d2;
+}
+.tfa-gc-share-trophy svg { width: 28px; height: 28px; }
+.tfa-gc-sharecard strong { display: block; color: #8a6410; letter-spacing: 0.08em; }
+.tfa-gc-sharecard b { display: block; margin-top: 4px; font-size: 22px; }
+.tfa-gc-sharecard p { margin: 4px 0 0; color: #3d4a38; }
+.tfa-gc-sharecard span { display: block; margin-top: 8px; color: #438B35; font-weight: 800; }
+.tfa-gc-sharecard em { display: block; margin-top: 2px; color: #256A22; font-style: normal; font-weight: 700; }
+.tfa-gc-share-status { min-height: 1.2em; margin: 6px 0 0; color: #3d4a38; font-size: 13px; }
+.tfa-gc-found-on { display: block; margin-top: 4px; color: #5c564c; font-size: 11px; }
+.tfa-gc-challenge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  margin: 0 0 8px;
+  padding: 6px 12px;
+  border: 1px solid #438B35;
+  border-radius: 10px;
+  background: #fff;
+  color: #1a2218;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tfa-gc-challenge-status { margin: 0 0 8px; color: #3d4a38; font-size: 13px; }
+.tfa-gc-challenge[hidden],
+.tfa-gc-challenge-status[hidden] { display: none !important; }
+.tfa-gc-rankpop {
+  position: fixed;
+  z-index: 940;
+  left: 10px;
+  right: 10px;
+  top: calc(var(--nav-h, 72px) + 10px);
+  box-sizing: border-box;
+  width: min(360px, calc(100vw - 20px));
+  margin: 0 auto;
+  padding: 12px 14px;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  background: #fff8e6;
+  color: #1a2218;
+  border: 2px solid #c9962a;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  font-family: Barlow, "Barlow Fallback", sans-serif;
+  text-align: left;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-10px);
+}
+.tfa-gc-rankpop[hidden] { display: none !important; }
+.tfa-gc-rankpop.is-in { opacity: 1; transform: none; transition: opacity 220ms ease, transform 280ms ease; }
+.tfa-gc-rankpop.is-out { opacity: 0; transition: opacity 220ms ease; }
+.tfa-gc-rankpop-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #438B35;
+  color: #fff;
+}
+.tfa-gc-rankpop-icon svg { width: 24px; height: 24px; }
+.tfa-gc-rankpop-kicker { display: block; color: #8a6410; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; }
+.tfa-gc-rankpop strong { display: block; margin-top: 2px; font-size: 18px; }
+.tfa-gc-winner-logo {
+  display: block;
+  width: 148px;
+  height: auto;
+  margin: 0 auto 8px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #101410;
+}
+.tfa-gc-legend-kicker { margin: 0 0 4px; color: #8a6410; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; }
+.tfa-gc-legend-count { margin: 0 0 6px; color: #1a2218; font-size: 28px; font-weight: 800; }
+.tfa-gc-legend-line { margin: 0 0 10px; color: #256A22; font-weight: 700; }
+.tfa-gc-save {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #c9962a;
+  border-radius: 10px;
+  background: #fff;
+  color: #1a2218;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
 }
 .tfa-gc-badge strong {
   display: block;
@@ -387,7 +550,7 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
   line-height: 1.25;
   color: #5c564c;
 }
-.tfa-gc-badge.is-on svg.tfa-gc-ico { color: #438B35; }
+.tfa-gc-badge.is-on.is-rarity-common svg.tfa-gc-ico { color: #438B35; }
 .tfa-gc-badge.is-on .tfa-gc-state { color: #256A22; font-weight: 700; }
 .tfa-gc-badge.is-locked .tfa-gc-face { background: #f7f4ee; }
 .tfa-gc-badge.is-locked strong,
@@ -399,7 +562,8 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
   margin-right: 3px;
   vertical-align: -1px;
 }
-.tfa-gc-badge:focus-visible { outline: 3px solid #438B35; outline-offset: 2px; border-radius: 12px; }
+.tfa-gc-flip:focus-visible,
+.tfa-gc-morehint:focus-visible { outline: 3px solid #438B35; outline-offset: 2px; border-radius: 12px; }
 .tfa-gc-close {
   position: absolute;
   top: 10px;
@@ -632,6 +796,10 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
     transition: opacity 180ms ease;
   }
   .tfa-gc-toast.is-in .tfa-gc-toast-shine,
-  .tfa-gc-toast-badge.is-burst { animation: none; }
+  .tfa-gc-toast-badge.is-burst,
+  .tfa-gc-badge.is-legend svg.tfa-gc-ico { animation: none; }
+  .tfa-gc-rankpop,
+  .tfa-gc-rankpop.is-in,
+  .tfa-gc-rankpop.is-out { transform: none; transition: opacity 180ms ease; }
   #tfa-search-overlay.tfa-gc-boost .ss-dialog { animation: none; }
 }

@@ -34,26 +34,40 @@
     clock: svg('<circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/>'),
     wallet: svg('<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M16 13h3"/><path d="M3 10h18"/>'),
     heart: svg('<path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 4.6-7 9-7 9z"/>'),
-    lock: svg('<rect x="6" y="11" width="12" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>')
+    lock: svg('<rect x="6" y="11" width="12" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
+    octopus: svg('<circle cx="12" cy="9" r="4"/><path d="M8 12c-2 1-3 3-3 5M16 12c2 1 3 3 3 5M9 13c-1 2-1 4 0 6M15 13c1 2 1 4 0 6M12 13v7"/><circle cx="10.4" cy="8.6" r="0.6"/><circle cx="13.6" cy="8.6" r="0.6"/>'),
+    night: svg('<path d="M15.5 4A7 7 0 1 0 19 15.5 5.6 5.6 0 0 1 15.5 4z"/><path d="M5 19.5 9.2 15"/><path d="M8.2 13.2a2.2 2.2 0 0 0 3 3"/>'),
+    shades: svg('<path d="M3 11h18"/><path d="M4 11.5c0 2.4 1.6 4 3.6 4s3.2-1.4 3.4-3.2"/><path d="M13 12.3c.2 1.8 1.5 3.2 3.4 3.2s3.6-1.6 3.6-4"/><path d="M11 12.2h2"/>'),
+    wheel: svg('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v6M12 14v6M4.8 9.2 10 12M14 12l5.2-2.8"/>'),
+    flag: svg('<path d="M6 21V4"/><path d="M6 5h11l-2 3.5L17 12H6"/>'),
+    salute: svg('<circle cx="12" cy="6.5" r="2.2"/><path d="M8 20v-5.2c0-1.6 1.6-2.8 4-2.8s4 1.2 4 2.8V20"/><path d="M15.2 11.2 18 8.2"/>'),
+    garage: svg('<path d="M3 10.5 12 4l9 6.5V20H3z"/><path d="M7 20v-6h10v6"/><path d="M7 16h10M7 18h10"/>'),
+    crown: svg('<path d="M4 16 6.5 8l3.2 4L12 6l2.3 6 3.2-4L20 16z"/><path d="M5 16h14v3H5z"/>'),
+    socket: svg('<path d="M8 3h8v4l3 3v8l-3 3H8l-3-3v-8l3-3V3z"/><circle cx="12" cy="13" r="3"/>'),
+    shifter: svg('<path d="M8 20h8"/><path d="M12 20V9"/><circle cx="12" cy="6.5" r="2.2"/><path d="M8 12h8"/>'),
+    toolbox: svg('<rect x="3" y="9" width="18" height="11" rx="1.5"/><path d="M8 9V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>'),
+    odo: svg('<rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 12h2M11 12h2M15 12h2"/>'),
+    tach: svg('<path d="M5 16a7 7 0 1 1 14 0"/><path d="M12 16l5-6"/><path d="M16.5 8.2 18 7"/>'),
+    mystery: svg('<path d="M9.2 9a2.8 2.8 0 1 1 4.2 2.4c-.8.5-1.4 1.1-1.4 2.1"/><path d="M12 17.2h.01"/>')
   };
 
   var ACHIEVEMENTS = [
-    { id: "octopus", name: "Under the Hood", hint: "A tool is waiting near the bottom of the shop.", line: "You found the hidden wrench.", flavor: "The wrench was hiding in plain sight.", icon: "wrench", rarity: "common" },
-    { id: "mater", name: "Night Mechanic", hint: "Something that stores a charge sits near the copyright line.", line: "You found the hidden battery.", flavor: "That battery still has some charge left.", icon: "moon", rarity: "common" },
-    { id: "truecrew", name: "Secret Agent", hint: "The shop mark on the home page likes a triple tap.", line: "You opened the hidden bay.", flavor: "Triple tap. The bay door noticed.", icon: "finger", rarity: "common" },
-    { id: "integrity-tap", name: "Integrity Drive", hint: "The shop motto rewards a persistent tap.", line: "You tapped the shop motto.", flavor: "Persistent tapping. Integrity approved.", icon: "shield", rarity: "rare" },
-    { id: "veteran-tap", name: "Service Thanks", hint: "A home-page card about service has a thank-you underneath.", line: "You found the veteran thank-you.", flavor: "A thank-you was waiting under the card.", icon: "heart", rarity: "rare" },
-    { id: "military-tap", name: "Service Salute", hint: "Keep exploring. This one takes patience.", line: "You found the service salute.", flavor: "Five taps. Salute received.", icon: "shield", rarity: "epic" },
-    { id: "empty-bay", name: "Open Bay", hint: "An empty bay on a missing page still opens.", line: "You opened the empty bay.", flavor: "Even a missing page has an open bay.", icon: "door", rarity: "rare" },
-    { id: "diesel", name: "Dog Whisperer", hint: "A shop dog peeks out on a few pages.", line: "Diesel checked the bay. The wrench stays. You can keep looking.", flavor: "Diesel checked the bay and approved.", icon: "paw", rarity: "common" },
-    { id: "princess", name: "Princess Spotter", hint: "Keep exploring. This one is well hidden.", line: "Princess, 16 years young, has supervised this garage longer than most mechanics.", flavor: "Princess has been supervising longer than most of us.", icon: "bow", rarity: "epic" },
-    { id: "socket", name: "Socket Hunter", hint: "Every mechanic has lost one of these near the footer.", line: "You found it! Every mechanic has lost one of these.", flavor: "You finally found the missing 10mm!", icon: "wrench", rarity: "common" },
-    { id: "search-turbo", name: "First Gear", hint: "Try searching for a boost.", line: "Turbo engaged.", flavor: "Turbo engaged. Try not to grin.", icon: "bolt", rarity: "common" },
-    { id: "search-socket", name: "Toolbox Scout", hint: "Search for the missing shop tool.", line: "We've been looking for that too.", flavor: "We've been looking for that too.", icon: "search", rarity: "common" },
-    { id: "search-integrity", name: "Detective", hint: "Search the shop motto.", line: "Thanks for stopping by. We're glad you're here.", flavor: "The motto still drives.", icon: "search", rarity: "rare" },
-    { id: "million-mile", name: "Million Miler", hint: "What's Due can go farther than most odometers.", line: "At this point, your car deserves its own retirement plan.", flavor: "This odometer deserves a retirement party.", icon: "gauge", rarity: "rare" },
-    { id: "sport-mode", name: "Redline", hint: "Keep exploring. This one takes patience.", line: "Sport Mode: the cluster just woke up.", flavor: "The cluster just woke up.", icon: "gauge", rarity: "epic" },
-    { id: "garage-legend", name: "Garage Legend", hint: "Find the other 15 Easter eggs.", line: "You found every TrueFix Easter egg.", flavor: "Every Easter egg. The shop is impressed.", icon: "trophy", rarity: "legendary", legend: true }
+    { id: "octopus", name: "Under the Hood", hints: ["A tool is hiding in the shop.", "It sits low, near the bottom of the page.", "Look for the small wrench by the footer."], line: "You found the hidden wrench.", flavor: "The wrench was hiding in plain sight.", icon: "octopus", rarity: "common" },
+    { id: "mater", name: "Night Mechanic", hints: ["Something that stores a charge is nearby.", "It waits by the copyright line.", "Tap the battery icon near the bottom of the page."], line: "You found the hidden battery.", flavor: "That battery still has some charge left.", icon: "night", rarity: "common" },
+    { id: "truecrew", name: "Secret Agent", hints: ["The shop mark likes a little attention.", "Try the logo on the home page.", "Triple-tap the TrueFix logo in the top bar on the home page."], line: "You opened the hidden bay.", flavor: "Triple tap. The bay door noticed.", icon: "shades", rarity: "common" },
+    { id: "integrity-tap", name: "Integrity Drive", hints: ["The shop motto rewards patience.", "Find the line that says where integrity drives.", "Triple-tap “TrueFix Auto. Where Integrity Drives.”"], line: "You tapped the shop motto.", flavor: "Persistent tapping. Integrity approved.", icon: "wheel", rarity: "rare" },
+    { id: "veteran-tap", name: "Service Thanks", hints: ["A home-page card has a thank-you underneath.", "Look for the card about being veteran-owned.", "Triple-tap the Veteran-owned card on the home page."], line: "You found the veteran thank-you.", flavor: "A thank-you was waiting under the card.", icon: "flag", rarity: "rare" },
+    { id: "military-tap", name: "Service Salute", hints: ["This one takes patience.", "A military page has a headline worth tapping.", "On the military discount page, tap the main headline 5 times."], line: "You found the service salute.", flavor: "Five taps. Salute received.", icon: "salute", rarity: "epic" },
+    { id: "empty-bay", name: "Open Bay", hints: ["A missing page still has a door.", "Visit a page that is not there.", "On the missing-page screen, tap the empty shop bay."], line: "You opened the empty bay.", flavor: "Even a missing page has an open bay.", icon: "garage", rarity: "rare" },
+    { id: "diesel", name: "Dog Whisperer", hints: ["A shop dog peeks out on a few pages.", "Check About, Oil Change, Toolbox, or a missing page.", "Tap Diesel when he peeks from the edge of one of those pages."], line: "Diesel checked the bay. The wrench stays. You can keep looking.", flavor: "Diesel checked the bay and approved.", icon: "paw", rarity: "common" },
+    { id: "princess", name: "Princess Spotter", hints: ["This one is well hidden.", "She is not on every page.", "On Careers, tap Princess when she peeks nearby."], line: "Princess, 16 years young, has supervised this garage longer than most mechanics.", flavor: "Princess has been supervising longer than most of us.", icon: "crown", rarity: "epic" },
+    { id: "socket", name: "Socket Hunter", hints: ["Every mechanic has lost one.", "Sometimes things fall to the bottom.", "Look near the website footer."], line: "You found it! Every mechanic has lost one of these.", flavor: "You finally found the missing 10mm!", icon: "socket", rarity: "common" },
+    { id: "search-turbo", name: "First Gear", hints: ["Try searching for a boost.", "Open search and type a short car word.", "Search for turbo."], line: "Turbo engaged.", flavor: "Turbo engaged. Try not to grin.", icon: "shifter", rarity: "common" },
+    { id: "search-socket", name: "Toolbox Scout", hints: ["Search for the missing shop tool.", "Mechanics are always looking for this size.", "Search for 10mm."], line: "We've been looking for that too.", flavor: "We've been looking for that too.", icon: "toolbox", rarity: "common" },
+    { id: "search-integrity", name: "Detective", hints: ["Search the shop motto.", "Use the words from the tagline.", "Search for Where Integrity Drives."], line: "Thanks for stopping by. We're glad you're here.", flavor: "The motto still drives.", icon: "search", rarity: "rare" },
+    { id: "million-mile", name: "Million Miler", hints: ["What's Due can go farther than most odometers.", "Open What's Due and enter a very high mileage.", "Enter 1,000,000 miles on What's Due."], line: "At this point, your car deserves its own retirement plan.", flavor: "This odometer deserves a retirement party.", icon: "odo", rarity: "rare" },
+    { id: "sport-mode", name: "Redline", hints: ["This one takes patience.", "The warning-light cluster has a hidden control.", "On Warning Lights, tap the speedometer 5 times."], line: "Sport Mode: the cluster just woke up.", flavor: "The cluster just woke up.", icon: "tach", rarity: "epic", mystery: true },
+    { id: "garage-legend", name: "Garage Legend", hints: ["Find the other 15 Easter eggs.", "Keep flipping badges and following the hints.", "Unlock every other badge to earn Garage Legend."], line: "You found every TrueFix Easter egg.", flavor: "Every Easter egg. The shop is impressed.", icon: "trophy", rarity: "legendary", legend: true }
   ];
   var RANKS = [
     { min: 0, name: "Rookie", icon: "key" },
@@ -100,10 +114,12 @@
         celebrated: raw.celebrated ? 1 : 0,
         claim: typeof raw.claim === "string" ? raw.claim : "",
         claimMonth: typeof raw.claimMonth === "string" ? raw.claimMonth : "",
-        rankSeen: typeof raw.rankSeen === "number" ? raw.rankSeen : -1
+        rankSeen: typeof raw.rankSeen === "number" ? raw.rankSeen : -1,
+        hints: raw.hints && typeof raw.hints === "object" ? raw.hints : {},
+        foundAt: raw.foundAt && typeof raw.foundAt === "object" ? raw.foundAt : {}
       };
     } catch (err) {
-      return { unlocked: {}, fresh: {}, celebrated: 0, claim: "", claimMonth: "", rankSeen: -1 };
+      return { unlocked: {}, fresh: {}, celebrated: 0, claim: "", claimMonth: "", rankSeen: -1, hints: {}, foundAt: {} };
     }
   }
   function save() {
@@ -168,7 +184,7 @@
     var link = document.createElement("link");
     link.id = CSS_ID;
     link.rel = "stylesheet";
-    link.href = "/css/garage-club.css?v=11";
+    link.href = "/css/garage-club.css?v=13";
     document.head.appendChild(link);
   }
   function track(name, params) {
@@ -181,6 +197,8 @@
     if (huntCount() < HUNT) return;
     state.unlocked["garage-legend"] = 1;
     state.fresh["garage-legend"] = 1;
+    if (!state.foundAt) state.foundAt = {};
+    if (!state.foundAt["garage-legend"]) state.foundAt["garage-legend"] = new Date().toISOString();
     save();
     track("achievement_unlocked", { egg_id: "garage-legend", rarity: "legendary" });
     track("garage_club_completed");
@@ -190,6 +208,8 @@
     if (!item || item.legend || state.unlocked[id]) return false;
     state.unlocked[id] = 1;
     state.fresh[id] = 1;
+    if (!state.foundAt) state.foundAt = {};
+    state.foundAt[id] = new Date().toISOString();
     save();
     track("achievement_unlocked", { egg_id: id, rarity: rarityOf(item) });
     var hadLegend = !!state.unlocked["garage-legend"];
@@ -232,7 +252,7 @@
       if (eggPopupOpen()) {
         if (toastBusy && toastEl && !toastEl.hidden) {
           heldToast = toastEl.getAttribute("data-rank") === "1"
-            ? { rank: { min: Number(toastEl.getAttribute("data-rank-min") || 0), name: toastEl.querySelector(".tfa-gc-toast-name").textContent, icon: "star" } }
+            ? { rank: { min: Number(toastEl.getAttribute("data-rank-min") || 0), name: (toastEl.querySelector("strong") || {}).textContent || "", icon: toastEl.getAttribute("data-rank-icon") || "star" } }
             : { item: BY_ID[toastEl.getAttribute("data-egg")] || BY_ID["garage-legend"] };
           hideToast();
         }
@@ -286,17 +306,18 @@
     if (!toastEl) {
       toastEl = document.createElement("button");
       toastEl.id = "tfa-gc-toast";
-      toastEl.className = "tfa-gc-toast";
       toastEl.type = "button";
-      toastEl.setAttribute("aria-live", "polite");
-      toastEl.hidden = true;
-      toastEl.innerHTML = '<span class="tfa-gc-toast-badge"></span><span class="tfa-gc-toast-copy"><span class="tfa-gc-toast-kicker">ACHIEVEMENT UNLOCKED</span><strong class="tfa-gc-toast-name"></strong><span class="tfa-gc-toast-flavor"></span><span class="tfa-gc-toast-bar"><i></i></span><span class="tfa-gc-toast-prog"></span></span><span class="tfa-gc-toast-shine" aria-hidden="true"></span>';
       document.body.appendChild(toastEl);
-      toastEl.addEventListener("click", function () {
+    }
+    if (!toastEl.querySelector(".tfa-gc-toast-badge")) {
+      toastEl.className = "tfa-gc-toast";
+      toastEl.setAttribute("aria-live", "polite");
+      toastEl.innerHTML = '<span class="tfa-gc-toast-badge"></span><span class="tfa-gc-toast-copy"><span class="tfa-gc-toast-kicker">ACHIEVEMENT UNLOCKED</span><strong class="tfa-gc-toast-name"></strong><span class="tfa-gc-toast-flavor"></span><span class="tfa-gc-toast-bar"><i></i></span><span class="tfa-gc-toast-prog"></span></span><span class="tfa-gc-toast-shine" aria-hidden="true"></span>';
+      toastEl.onclick = function () {
         var egg = toastEl.getAttribute("data-egg") || "";
         hideToast();
         openPanel(egg);
-      });
+      };
     }
     var found = count();
     var rarity = rarityOf(item);
@@ -328,31 +349,78 @@
   }
 
   function showRankToast(rank) {
-    showToast({
-      id: "rank-" + rank.min,
-      name: rank.name,
-      flavor: "You reached a new Garage Club rank.",
-      icon: rank.icon,
-      rarity: rank.min >= 16 ? "legendary" : "rare",
-      line: rank.name
-    });
-    if (!toastEl) return;
-    toastEl.querySelector(".tfa-gc-toast-kicker").textContent = "RANK UP";
-    toastEl.setAttribute("aria-label", "Rank up: " + rank.name + ". Open Garage Club.");
+    ensureCss();
+    if (!toastEl) {
+      toastEl = document.createElement("button");
+      toastEl.id = "tfa-gc-toast";
+      toastEl.type = "button";
+      document.body.appendChild(toastEl);
+    }
+    toastEl.className = "tfa-gc-rankpop";
+    toastEl.hidden = false;
+    toastEl.setAttribute("aria-live", "polite");
+    toastEl.innerHTML = '<span class="tfa-gc-rankpop-icon">' + (ICO[rank.icon] || ICO.star) + '</span><span class="tfa-gc-rankpop-copy"><span class="tfa-gc-rankpop-kicker">NEW RANK</span><strong></strong></span>';
+    toastEl.querySelector("strong").textContent = rank.name;
+    toastEl.setAttribute("aria-label", "New rank: " + rank.name);
     toastEl.setAttribute("data-egg", "");
     toastEl.setAttribute("data-rank", "1");
     toastEl.setAttribute("data-rank-min", String(rank.min));
+    toastEl.setAttribute("data-rank-icon", rank.icon || "star");
+    toastEl.onclick = function () { hideToast(); openPanel(); };
+    placeToast();
+    toastEl.classList.remove("is-out");
+    if (reducedMotion()) toastEl.classList.add("is-in");
+    else {
+      toastEl.classList.remove("is-in");
+      requestAnimationFrame(function () { toastEl.classList.add("is-in"); });
+    }
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { hideToast(); }, 3500);
   }
 
+  function foundLabel(id) {
+    var iso = state.foundAt && state.foundAt[id];
+    if (!iso) return "Found earlier";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "Found earlier";
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return "Found " + months[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
+  }
+
+  function hintLevel(id) {
+    var n = state.hints && state.hints[id];
+    return n === 2 || n === 3 ? n : 1;
+  }
+  function hintText(item) {
+    var hints = item.hints || [];
+    return hints[hintLevel(item.id) - 1] || hints[0] || "";
+  }
   function flipBadge(btn) {
-    var on = btn.classList.contains("is-flipped");
-    btn.classList.toggle("is-flipped", !on);
+    var badge = btn.closest(".tfa-gc-badge") || btn;
+    var on = badge.classList.contains("is-flipped");
+    badge.classList.toggle("is-flipped", !on);
     btn.setAttribute("aria-pressed", on ? "false" : "true");
     var item = BY_ID[btn.getAttribute("data-egg")];
     if (!item) return;
     var unlocked = !!state.unlocked[item.id];
     if (!on && !unlocked) track("achievement_hint_viewed", { egg_id: item.id, rarity: rarityOf(item) });
-    btn.setAttribute("aria-label", item.name + (unlocked ? ", unlocked. " : ", locked. ") + (on ? "Showing front." : (unlocked ? "Found! " + item.line : item.hint)));
+    btn.setAttribute("aria-label", item.name + (unlocked ? ", unlocked. " : ", locked. ") + (on ? "Showing front." : (unlocked ? "Found! " + item.line : hintText(item))));
+  }
+  function revealHint(btn) {
+    var id = btn.getAttribute("data-egg");
+    var item = BY_ID[id];
+    if (!item || state.unlocked[id]) return;
+    var next = Math.min(3, hintLevel(id) + 1);
+    if (!state.hints) state.hints = {};
+    state.hints[id] = next;
+    save();
+    track("achievement_hint_viewed", { egg_id: id, rarity: rarityOf(item) });
+    var badge = btn.closest(".tfa-gc-badge");
+    var copy = badge && badge.querySelector(".tfa-gc-hint-copy");
+    if (copy) copy.textContent = hintText(item);
+    if (next >= 3) btn.hidden = true;
+    var flip = badge && badge.querySelector(".tfa-gc-flip");
+    if (flip) flip.setAttribute("aria-label", item.name + ", locked. " + hintText(item));
   }
 
   function monthLabel() {
@@ -401,6 +469,121 @@
     return state.claim;
   }
 
+  function shareUrl() {
+    return "https://truefixauto.co/#garage-club";
+  }
+  function shareText() {
+    return "I found all 16 TrueFix Garage Club Easter eggs. Think you can find them all?";
+  }
+  function drawShareCard(done) {
+    var canvas = document.createElement("canvas");
+    canvas.width = 1080;
+    canvas.height = 1350;
+    var ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#f4f1ea";
+    ctx.fillRect(0, 0, 1080, 1350);
+    ctx.fillStyle = "#101410";
+    ctx.fillRect(0, 0, 1080, 280);
+    var logo = new Image();
+    logo.onload = function () {
+      var w = 520;
+      var h = Math.round(logo.height * (w / logo.width));
+      ctx.drawImage(logo, (1080 - w) / 2, 36, w, h);
+      finish();
+    };
+    logo.onerror = function () { finish(); };
+    logo.src = "/img/logo-transparent-v2.png?v=7";
+    function finish() {
+      ctx.fillStyle = "#fff4d2";
+      ctx.beginPath();
+      ctx.arc(540, 430, 92, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#c9962a";
+      ctx.lineWidth = 8;
+      ctx.stroke();
+      ctx.strokeStyle = "#8a6410";
+      ctx.lineWidth = 8;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(500, 392);
+      ctx.lineTo(580, 392);
+      ctx.lineTo(572, 430);
+      ctx.quadraticCurveTo(540, 468, 508, 430);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(500, 404);
+      ctx.quadraticCurveTo(468, 404, 476, 432);
+      ctx.moveTo(580, 404);
+      ctx.quadraticCurveTo(612, 404, 604, 432);
+      ctx.moveTo(540, 468);
+      ctx.lineTo(540, 492);
+      ctx.moveTo(512, 504);
+      ctx.lineTo(568, 504);
+      ctx.stroke();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#8a6410";
+      ctx.font = "800 64px Barlow, sans-serif";
+      ctx.fillText("GARAGE LEGEND", 540, 600);
+      ctx.fillStyle = "#1a2218";
+      ctx.font = "800 72px Barlow, sans-serif";
+      ctx.fillText("16 / 16", 540, 700);
+      ctx.font = "700 40px Barlow, sans-serif";
+      ctx.fillText("All Easter eggs found.", 540, 780);
+      ctx.fillStyle = "#3d4a38";
+      ctx.font = "600 36px Barlow, sans-serif";
+      ctx.fillText("Think you can find them all?", 540, 860);
+      ctx.fillStyle = "#438B35";
+      ctx.font = "800 40px Barlow, sans-serif";
+      ctx.fillText("truefixauto.co", 540, 980);
+      ctx.fillStyle = "#256A22";
+      ctx.font = "700 34px Barlow, sans-serif";
+      ctx.fillText("Where Integrity Drives.", 540, 1050);
+      canvas.toBlob(function (blob) { done(blob); }, "image/png");
+    }
+  }
+  function copyShareLink(status) {
+    var link = shareUrl();
+    function ok() { if (status) status.textContent = "Link copied."; }
+    function fail() { if (status) status.textContent = link; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(ok).catch(fail);
+    } else fail();
+  }
+  function challengeFriend(status) {
+    var text = "I found " + count() + " of 16 Easter eggs on truefixauto.co. Think you can find them all?";
+    var link = shareUrl();
+    if (navigator.share) {
+      navigator.share({ title: "TrueFix Garage Club", text: text, url: link }).catch(function () {
+        copyShareLink(status);
+      });
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text + " " + link).then(function () {
+        if (status) status.textContent = "Challenge copied.";
+      }).catch(function () { copyShareLink(status); });
+      return;
+    }
+    copyShareLink(status);
+  }
+
+  function shareLegend(status) {
+    var link = shareUrl();
+    var text = shareText();
+    drawShareCard(function (blob) {
+      var file = blob ? new File([blob], "garage-legend.png", { type: "image/png" }) : null;
+      var payload = { title: "Garage Legend", text: text, url: link };
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) payload.files = [file];
+      if (navigator.share) {
+        navigator.share(payload).catch(function () { copyShareLink(status); });
+        return;
+      }
+      copyShareLink(status);
+    });
+  }
+
   function showWinner() {
     if (!panelEl || !state.unlocked["garage-legend"]) return;
     var card = panelEl.querySelector(".tfa-gc-card");
@@ -410,7 +593,7 @@
     if (grid) grid.hidden = true;
     if (meter) meter.hidden = true;
     if (head) head.hidden = true;
-    var extras = panelEl.querySelectorAll(".tfa-gc-rankline, .tfa-gc-ladder, .tfa-gc-flip-hint, .tfa-gc-filters");
+    var extras = panelEl.querySelectorAll(".tfa-gc-rankline, .tfa-gc-ladder, .tfa-gc-flip-hint, .tfa-gc-filters, .tfa-gc-challenge, .tfa-gc-challenge-status");
     Array.prototype.forEach.call(extras, function (el) { el.hidden = true; });
     card.classList.add("is-winner");
     card.scrollTop = 0;
@@ -423,15 +606,32 @@
     var code = claimCode();
     var when = state.claimMonth || monthLabel();
     win.hidden = false;
-    win.innerHTML = '<div class="tfa-gc-trophy" aria-hidden="true">' + ICO.trophy + '</div>' +
-      '<h2>You found every Easter egg!</h2>' +
-      '<p class="tfa-gc-prize">Claim your free alignment</p>' +
+    win.innerHTML = '<img class="tfa-gc-winner-logo" src="/img/logo-transparent-v2.png?v=7" alt="TrueFix Auto" width="204" height="112">' +
+      '<div class="tfa-gc-trophy" aria-hidden="true">' + ICO.trophy + '</div>' +
+      '<p class="tfa-gc-legend-kicker">LEGENDARY ACHIEVEMENT</p>' +
+      '<h2>Welcome to the Legends.</h2>' +
+      '<p class="tfa-gc-legend-count">16 / 16</p>' +
+      '<p class="tfa-gc-prize">You\'ve explored every corner of TrueFix.</p>' +
+      '<p class="tfa-gc-legend-line">You\'re officially a Garage Legend.</p>' +
       '<p class="tfa-gc-code">' + code + "</p>" +
       '<p class="tfa-gc-when">' + when + "</p>" +
       '<div class="tfa-gc-winner-acts">' +
-      '<button type="button" class="tfa-gc-claim">Claim my prize</button>' +
+      '<button type="button" class="tfa-gc-claim">Claim my free alignment</button>' +
+      '<button type="button" class="tfa-gc-share">Share my achievement</button>' +
+      '<button type="button" class="tfa-gc-save">Save image</button>' +
       '<a class="tfa-gc-call" href="tel:+17198773191">Call (719) 877-3191</a>' +
       "</div>" +
+      '<div class="tfa-gc-sharecard">' +
+      '<img src="/img/logo-transparent-v2.png?v=7" alt="TrueFix Auto" width="204" height="112">' +
+      '<div class="tfa-gc-share-trophy" aria-hidden="true">' + ICO.trophy + "</div>" +
+      "<strong>GARAGE LEGEND</strong>" +
+      "<b>16 / 16</b>" +
+      "<p>All Easter eggs found.</p>" +
+      "<p>Think you can find them all?</p>" +
+      "<span>truefixauto.co</span>" +
+      "<em>Where Integrity Drives.</em>" +
+      "</div>" +
+      '<p class="tfa-gc-share-status" role="status"></p>' +
       '<p class="tfa-gc-fine">First 3 verified claims each month. One per person. Terms apply.</p>' +
       '<details class="tfa-gc-rules"><summary>Prize rules</summary><ul>' +
       "<li>No purchase necessary.</li>" +
@@ -451,6 +651,23 @@
       '<p class="tfa-gc-claim-status" role="status" hidden></p>' +
       "</form>" +
       '<button type="button" class="tfa-gc-back-grid">Back to badges</button>';
+    win.querySelector(".tfa-gc-share").addEventListener("click", function () {
+      shareLegend(win.querySelector(".tfa-gc-share-status"));
+    });
+    win.querySelector(".tfa-gc-save").addEventListener("click", function () {
+      var status = win.querySelector(".tfa-gc-share-status");
+      drawShareCard(function (blob) {
+        if (!blob) {
+          status.textContent = "Could not save the image.";
+          return;
+        }
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "truefix-garage-legend.png";
+        a.click();
+        status.textContent = "Image saved.";
+      });
+    });
     win.querySelector(".tfa-gc-claim").addEventListener("click", function () {
       win.querySelector(".tfa-gc-claim-form").hidden = false;
       win.querySelector('[name="name"]').focus();
@@ -461,7 +678,7 @@
       if (grid) grid.hidden = false;
       if (meter) meter.hidden = false;
       if (head) head.hidden = false;
-      Array.prototype.forEach.call(panelEl.querySelectorAll(".tfa-gc-rankline, .tfa-gc-ladder, .tfa-gc-flip-hint, .tfa-gc-filters"), function (el) { el.hidden = false; });
+      Array.prototype.forEach.call(panelEl.querySelectorAll(".tfa-gc-rankline, .tfa-gc-ladder, .tfa-gc-flip-hint, .tfa-gc-filters, .tfa-gc-challenge, .tfa-gc-challenge-status"), function (el) { el.hidden = false; });
     });
     win.querySelector(".tfa-gc-claim-form").addEventListener("submit", function (e) {
       e.preventDefault();
@@ -543,18 +760,24 @@
       if (filter === "missing" && on) return;
       var fresh = !!state.fresh[item.id];
       var rarity = rarityOf(item);
-      var cls = "tfa-gc-badge is-rarity-" + rarity + (on ? " is-on" : " is-locked") + (item.legend ? " is-legend" : "") + (fresh ? " is-fresh" : "");
-      html += '<button type="button" class="' + cls + '" data-egg="' + item.id + '" aria-pressed="false" aria-label="' + item.name + ", " + RARITY_LABEL[rarity] + (on ? ", unlocked" : ", locked") + '. Tap to flip.">';
-      html += '<span class="tfa-gc-flip"><span class="tfa-gc-face tfa-gc-front">';
-      html += ICO[item.icon] ? ICO[item.icon].replace("<svg ", '<svg class="tfa-gc-ico" ') : "";
-      html += "<strong>" + item.name + "</strong>";
+      var mystery = !!item.mystery && !on;
+      var shownName = mystery ? "???" : item.name;
+      var shownIcon = mystery ? "mystery" : item.icon;
+      var cls = "tfa-gc-badge is-rarity-" + rarity + (on ? " is-on" : " is-locked") + (item.legend ? " is-legend" : "") + (mystery ? " is-mystery" : "") + (fresh ? " is-fresh" : "");
+      html += '<div class="' + cls + '" data-egg="' + item.id + '">';
+      html += '<button type="button" class="tfa-gc-flip" data-egg="' + item.id + '" aria-pressed="false" aria-label="' + (mystery ? "Mystery badge" : item.name) + ", " + RARITY_LABEL[rarity] + (on ? ", unlocked" : ", locked") + '. Tap to flip.">';
+      html += '<span class="tfa-gc-face tfa-gc-front">';
+      html += ICO[shownIcon] ? ICO[shownIcon].replace("<svg ", '<svg class="tfa-gc-ico" ') : "";
+      html += "<strong>" + shownName + "</strong>";
       if (on) html += '<span class="tfa-gc-rarity">' + RARITY_LABEL[rarity] + "</span>";
       if (on) html += '<span class="tfa-gc-state">Unlocked</span>';
       else html += '<span class="tfa-gc-state">' + ICO.lock.replace("<svg ", '<svg class="tfa-gc-lock" ') + "Locked</span>";
       html += '</span><span class="tfa-gc-face tfa-gc-back">';
-      if (on) html += '<span class="tfa-gc-found">Found!</span><p>' + item.line + "</p>";
-      else html += "<p>" + item.hint + "</p>";
-      html += "</span></span></button>";
+      if (on) html += '<span class="tfa-gc-found">Found!</span><p>' + item.line + '</p><span class="tfa-gc-found-on">' + foundLabel(item.id) + "</span>";
+      else html += '<p class="tfa-gc-hint-copy">' + hintText(item) + "</p>";
+      html += "</span></button>";
+      if (!on) html += '<button type="button" class="tfa-gc-morehint" data-egg="' + item.id + '"' + (hintLevel(item.id) >= 3 ? " hidden" : "") + ">Need another hint?</button>";
+      html += "</div>";
     });
     grid.innerHTML = html;
     var rankEl = panelEl.querySelector(".tfa-gc-rankline");
@@ -574,8 +797,14 @@
     Array.prototype.forEach.call(panelEl.querySelectorAll(".tfa-gc-filters button"), function (btn) {
       btn.setAttribute("aria-pressed", btn.getAttribute("data-filter") === filter ? "true" : "false");
     });
-    Array.prototype.forEach.call(grid.querySelectorAll(".tfa-gc-badge"), function (btn) {
+    Array.prototype.forEach.call(grid.querySelectorAll(".tfa-gc-flip"), function (btn) {
       btn.addEventListener("click", function () { flipBadge(btn); });
+    });
+    Array.prototype.forEach.call(grid.querySelectorAll(".tfa-gc-morehint"), function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        revealHint(btn);
+      });
     });
   }
 
@@ -602,7 +831,10 @@
       panelEl.id = "tfa-gc-panel";
       panelEl.className = "tfa-gc-panel";
       panelEl.hidden = true;
-      panelEl.innerHTML = '<div class="tfa-gc-card" role="dialog" aria-modal="true" aria-labelledby="tfa-gc-title"><div class="tfa-gc-sticky"><button type="button" class="tfa-gc-close" aria-label="Close Garage Club">&times;</button><div class="tfa-gc-head"><h2 id="tfa-gc-title">' + ICO.trophy + " TrueFix Garage Club</h2><p class=\"tfa-gc-count\"></p></div><p class=\"tfa-gc-rankline\"></p><div class=\"tfa-gc-meter\" aria-hidden=\"true\"><i></i></div></div><div class=\"tfa-gc-ladder\" aria-label=\"Rank ladder\"></div><p class=\"tfa-gc-flip-hint\">Tap a badge to flip it for a hint.</p><div class=\"tfa-gc-filters\" role=\"group\" aria-label=\"Filter badges\"><button type=\"button\" data-filter=\"all\" aria-pressed=\"true\">All</button><button type=\"button\" data-filter=\"found\" aria-pressed=\"false\">Found</button><button type=\"button\" data-filter=\"missing\" aria-pressed=\"false\">Not found</button></div><div class=\"tfa-gc-grid\"></div></div>";
+      panelEl.innerHTML = '<div class="tfa-gc-card" role="dialog" aria-modal="true" aria-labelledby="tfa-gc-title"><div class="tfa-gc-sticky"><button type="button" class="tfa-gc-close" aria-label="Close Garage Club">&times;</button><div class="tfa-gc-head"><h2 id="tfa-gc-title">' + ICO.trophy + " TrueFix Garage Club</h2><p class=\"tfa-gc-count\"></p></div><p class=\"tfa-gc-rankline\"></p><div class=\"tfa-gc-meter\" aria-hidden=\"true\"><i></i></div></div><div class=\"tfa-gc-ladder\" aria-label=\"Rank ladder\"></div><p class=\"tfa-gc-flip-hint\">Tap a badge to flip it for a hint.</p><div class=\"tfa-gc-filters\" role=\"group\" aria-label=\"Filter badges\"><button type=\"button\" data-filter=\"all\" aria-pressed=\"true\">All</button><button type=\"button\" data-filter=\"found\" aria-pressed=\"false\">Found</button><button type=\"button\" data-filter=\"missing\" aria-pressed=\"false\">Not found</button></div><button type=\"button\" class=\"tfa-gc-challenge\">Challenge a friend</button><p class=\"tfa-gc-challenge-status\" role=\"status\"></p><div class=\"tfa-gc-grid\"></div></div>";
+      panelEl.querySelector(".tfa-gc-challenge").addEventListener("click", function () {
+        challengeFriend(panelEl.querySelector(".tfa-gc-challenge-status"));
+      });
       document.body.appendChild(panelEl);
       panelEl.querySelector(".tfa-gc-close").addEventListener("click", closePanel);
       panelEl.querySelector(".tfa-gc-filters").addEventListener("click", function (e) {
@@ -637,7 +869,7 @@
       }, reducedMotion() ? 0 : 1000);
     }
     if (focusEgg) {
-      var spot = panelEl.querySelector('.tfa-gc-badge[data-egg="' + focusEgg + '"]');
+      var spot = panelEl.querySelector('.tfa-gc-flip[data-egg="' + focusEgg + '"]');
       if (spot) {
         spot.classList.add("is-spot");
         spot.scrollIntoView({ block: "nearest", inline: "nearest" });
@@ -659,6 +891,7 @@
     if (!legal || document.querySelector(".tfa-gc-foot")) return;
     var card = document.createElement("div");
     card.className = "tfa-gc-foot";
+    card.id = "garage-club";
     card.innerHTML = '<div class="tfa-gc-foot-top">' + ICO.trophy + '<strong>TrueFix Garage Club</strong></div><p>16 Easter eggs are hidden around our site. Find them all for a chance at a free alignment. The first 3 verified claims each month win.</p><button type="button">Explore the Garage Club</button><p class="tfa-gc-foot-fine">Free to play. No account needed.</p>';
     legal.parentNode.insertBefore(card, legal.nextSibling);
     card.querySelector("button").addEventListener("click", function () { openPanel(); });
@@ -884,6 +1117,20 @@
       }
     }
     window.addEventListener("resize", placeToast);
+    if (location.hash === "#garage-club") {
+      var showEntry = function (tries) {
+        var entry = document.getElementById("garage-club");
+        if (!entry) return;
+        var top = entry.getBoundingClientRect().top + window.scrollY - Math.max(12, (window.innerHeight - entry.offsetHeight) / 2);
+        window.scrollTo(0, Math.max(0, Math.round(top)));
+        if (tries === 0) {
+          var explore = entry.querySelector("button");
+          if (explore) explore.focus({ preventScroll: true });
+        }
+        if (tries < 10) setTimeout(function () { showEntry(tries + 1); }, 160);
+      };
+      showEntry(0);
+    }
     window.TFAGarageClub = { unlock: unlock, open: openPanel, count: count, total: TOTAL };
   }
 
