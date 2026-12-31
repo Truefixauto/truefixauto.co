@@ -91,6 +91,10 @@
     { id: "octopus", test: /^octopus$/i },
     { id: "mater", test: /^mater$/i }
   ];
+  var SEARCH_JOKES = [
+    { test: /^blinker fluid$/i, line: "Blinker fluid is topped off. The turn signal still needs a driver." },
+    { test: /^flux capacitor$/i, line: "Flux capacitor charged. Please keep it under 88 mph." }
+  ];
   var ID_MIGRATE = {
     truecrew: "honk",
     "search-turbo": "turbo-boost",
@@ -185,7 +189,8 @@
   function fileOf() {
     var path = String(location.pathname || "").split("?")[0].replace(/\/+$/, "");
     var file = (path.split("/").pop() || "index.html").toLowerCase();
-    if (!file || file.indexOf(".") === -1) file = "index.html";
+    if (!file) file = "index.html";
+    else if (file.indexOf(".") === -1) file = file + ".html";
     return file;
   }
   function ensureCss() {
@@ -193,7 +198,7 @@
     var link = document.createElement("link");
     link.id = CSS_ID;
     link.rel = "stylesheet";
-    link.href = "/css/garage-club.css?v=19";
+    link.href = "/css/garage-club.css?v=20";
     document.head.appendChild(link);
   }
   function track(name, params) {
@@ -1043,7 +1048,15 @@
     btn.appendChild(img);
     if (kind === "princess") host.style.paddingBottom = "64px";
     host.appendChild(btn);
-    btn.addEventListener("click", function () { unlock(kind); });
+    btn.addEventListener("click", function () {
+      if (state.unlocked[kind]) {
+        btn.classList.remove("is-wag", "is-bow");
+        void btn.offsetWidth;
+        btn.classList.add(kind === "diesel" ? "is-wag" : "is-bow");
+        return;
+      }
+      unlock(kind);
+    });
   }
 
   function addPeeks() {
@@ -1063,6 +1076,14 @@
     }
     return null;
   }
+  function matchJoke(query) {
+    var q = String(query || "").replace(/\s+/g, " ").trim();
+    if (!q) return null;
+    for (var i = 0; i < SEARCH_JOKES.length; i++) {
+      if (SEARCH_JOKES[i].test.test(q)) return SEARCH_JOKES[i];
+    }
+    return null;
+  }
   function matchDogSearch(query) {
     var q = String(query || "").replace(/\s+/g, " ").trim();
     if (!q) return null;
@@ -1079,19 +1100,22 @@
     var overlay = document.getElementById("tfa-search-overlay");
     if (!input || !body) return;
     var egg = matchSearch(input.value);
-    var dog = egg ? null : matchDogSearch(input.value);
-    var stamp = String(input.value || "") + "|" + (egg ? egg.id : "") + "|" + (dog ? dog.dog : "");
+    var joke = egg ? null : matchJoke(input.value);
+    var dog = (egg || joke) ? null : matchDogSearch(input.value);
+    var stamp = String(input.value || "") + "|" + (egg ? egg.id : "") + "|" + (joke ? joke.line : "") + "|" + (dog ? dog.dog : "");
     var existing = body.querySelector(".tfa-gc-search-egg");
-    if (stamp === lastSearchPaint && (((egg || dog) && existing) || (!(egg || dog) && !existing))) return;
+    if (stamp === lastSearchPaint && (((egg || joke || dog) && existing) || (!(egg || joke || dog) && !existing))) return;
     lastSearchPaint = stamp;
     if (existing) existing.remove();
     if (overlay) overlay.classList.toggle("tfa-gc-boost", !!(egg && egg.boost && !reducedMotion()));
     if (overlay) overlay.classList.toggle("tfa-gc-turbo-on", !!(egg && egg.game));
-    if (!egg && !dog) return;
+    if (!egg && !joke && !dog) return;
     var box = document.createElement("div");
     box.className = "tfa-gc-search-egg";
     var html = "";
-    if (dog) {
+    if (joke) {
+      html = "<p>" + joke.line + "</p>";
+    } else if (dog) {
       html = "<p>" + dog.line + "</p>";
       html += '<img src="/img/garage-club/' + dog.dog + '.webp" alt="" width="' + (dog.dog === "diesel" ? 146 : 164) + '" height="220">';
     } else if (egg.game) {
@@ -1296,8 +1320,9 @@
         "</svg>" +
       "</div>" +
       '<p class="tfa-gc-boost-pct">0 PSI</p>' +
+      '<p class="tfa-gc-limiter" hidden>LIMITER</p>' +
       '<p class="tfa-gc-boost-read" aria-live="polite">' + (done ? "Full boost." : "Hold the accelerator to spool the turbo.") + "</p>" +
-      '<button type="button" class="tfa-gc-accel"' + (done ? " disabled" : "") + ">Hold to boost</button>" +
+      '<button type="button" class="tfa-gc-accel">Hold to boost</button>' +
       '<button type="button" class="tfa-gc-sound" aria-pressed="false">Sound off</button>' +
       "</div>";
   }
@@ -1315,55 +1340,81 @@
     var holding = false;
     var raf = 0;
     var last = 0;
+    var fullAt = 0;
+    var limiterOn = false;
     var soundOn = false;
+    var limiterEl = root.querySelector(".tfa-gc-limiter");
     function paint() {
+      var shown = limiterOn && !reducedMotion() ? Math.min(1, level + Math.sin(performance.now() / 70) * 0.06) : level;
       var psi = Math.round(level * 20);
-      needle.setAttribute("transform", "rotate(" + (-120 + level * 240) + " 100 96)");
+      needle.setAttribute("transform", "rotate(" + (-120 + shown * 240) + " 100 96)");
       fill.style.strokeDashoffset = String(100 - level * 100);
       fill.style.opacity = level <= 0.01 ? "0" : "1";
       fill.style.stroke = level >= 0.78 ? "#d64545" : (level >= 0.48 ? "#d4a017" : "#438B35");
       box.setAttribute("data-boost", String(Math.round(level * 100)));
       if (gauge) gauge.classList.toggle("is-full", level >= 1);
+      box.classList.toggle("is-limiter", limiterOn);
+      if (limiterEl) limiterEl.hidden = !limiterOn;
       if (pct) pct.textContent = psi + " PSI";
     }
     function finish() {
-      holding = false;
       level = 1;
       paint();
       if (read) read.textContent = "Full boost.";
-      btn.disabled = true;
-      track("garage_turbo_boost");
-      unlock("turbo-boost");
+      if (!state.unlocked["turbo-boost"]) {
+        track("garage_turbo_boost");
+        unlock("turbo-boost");
+      }
+    }
+    function hitLimiter() {
+      if (limiterOn) return;
+      limiterOn = true;
+      level = 1;
+      paint();
+      if (read) read.textContent = "Boost limiter. Easy on the pedal.";
+      if (!reducedMotion()) {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(step);
+      }
     }
     function step(now) {
-      if (!holding && level <= 0) return;
+      if (!holding && level <= 0 && !limiterOn) return;
       var dt = Math.min(0.05, (now - last) / 1000 || 0.016);
       last = now;
-      if (holding) level = Math.min(1, level + dt / 1.15);
-      else level = Math.max(0, level - dt / 0.7);
-      paint();
-      if (holding && level >= 1) {
-        finish();
-        return;
+      if (holding) {
+        if (level < 1) level = Math.min(1, level + dt / 1.15);
+        else {
+          if (!fullAt) fullAt = now;
+          if (!state.unlocked["turbo-boost"]) finish();
+          if (now - fullAt >= 380) hitLimiter();
+        }
+      } else {
+        limiterOn = false;
+        fullAt = 0;
+        level = Math.max(0, level - dt / 0.7);
       }
-      if (holding || level > 0) raf = requestAnimationFrame(step);
+      paint();
+      if (holding || level > 0 || limiterOn) raf = requestAnimationFrame(step);
     }
     function startHold(e) {
-      if (btn.disabled) return;
       if (e) e.preventDefault();
       holding = true;
       last = performance.now();
+      fullAt = level >= 1 ? performance.now() : 0;
       if (soundOn) beep("boost");
       if (reducedMotion()) {
         finish();
+        if (holding) hitLimiter();
         return;
       }
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(step);
     }
     function endHold() {
-      if (!holding || btn.disabled) return;
+      if (!holding) return;
       holding = false;
+      limiterOn = false;
+      fullAt = 0;
       last = performance.now();
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(step);
@@ -1401,7 +1452,13 @@
     btn.setAttribute("aria-label", "Start the warning-light cluster");
     btn.innerHTML = '<span class="tfa-gc-ignition-ring" aria-hidden="true"></span><span class="tfa-gc-ignition-label">START</span>';
     btn.addEventListener("click", function () {
-      if (btn.classList.contains("is-on")) return;
+      if (btn.classList.contains("is-on")) {
+        btn.classList.remove("is-on");
+        btn.querySelector(".tfa-gc-ignition-label").textContent = "START";
+        btn.setAttribute("aria-label", "Start the warning-light cluster");
+        try { window.dispatchEvent(new CustomEvent("tfa-garage-shutdown")); } catch (err) {}
+        return;
+      }
       btn.classList.add("is-on");
       btn.querySelector(".tfa-gc-ignition-label").textContent = "STOP";
       btn.setAttribute("aria-label", "Cluster started, now at idle");
@@ -1442,9 +1499,9 @@
           '<div class="tfa-gc-rollchest">' +
             '<div class="tfa-gc-rollchest-lid" aria-hidden="true"><i></i></div>' +
             '<div class="tfa-gc-rollchest-body">' +
-              '<div class="tfa-gc-bay" data-drawer="1"><div class="tfa-gc-cavity">' + drawerTools("1") + '</div><button type="button" class="tfa-gc-drawer" data-drawer="1" aria-expanded="false">Top drawer</button></div>' +
+              '<div class="tfa-gc-bay" data-drawer="1"><div class="tfa-gc-cavity">' + drawerTools("1") + '<p class="tfa-gc-drawer-note">Spare 10mm. Last seen helping someone else.</p></div><button type="button" class="tfa-gc-drawer" data-drawer="1" aria-expanded="false">Top drawer</button></div>' +
               '<div class="tfa-gc-bay" data-drawer="2"><div class="tfa-gc-cavity">' + drawerTools("2") + '<button type="button" class="tfa-gc-gold" hidden><svg viewBox="0 0 64 24" aria-hidden="true"><path d="M4 7.5C4 4.5 6.2 3 9 3h4v4.2H11c-.8 0-1.4.6-1.4 1.4v6.8c0 .8.6 1.4 1.4 1.4h2V21H9c-2.8 0-5-1.6-5-4.6V7.5z" fill="#3a2a08"/><rect x="12" y="9" width="34" height="6" rx="2" fill="#3a2a08"/><circle cx="52" cy="12" r="8" fill="none" stroke="#3a2a08" stroke-width="4.2"/></svg><span>Golden wrench</span></button></div><button type="button" class="tfa-gc-drawer" data-drawer="2" aria-expanded="false">Middle drawer</button></div>' +
-              '<div class="tfa-gc-bay" data-drawer="3"><div class="tfa-gc-cavity">' + drawerTools("3") + '</div><button type="button" class="tfa-gc-drawer" data-drawer="3" aria-expanded="false">Bottom drawer</button></div>' +
+              '<div class="tfa-gc-bay" data-drawer="3"><div class="tfa-gc-cavity">' + drawerTools("3") + '<p class="tfa-gc-drawer-note">Zip ties and a clean rag. The shop emergency kit.</p></div><button type="button" class="tfa-gc-drawer" data-drawer="3" aria-expanded="false">Bottom drawer</button></div>' +
             "</div>" +
             '<div class="tfa-gc-rollchest-base" aria-hidden="true"><i></i><i></i></div>' +
           "</div></div>";
