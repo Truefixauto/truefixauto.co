@@ -20,14 +20,14 @@
     return out;
   }
 
-  function airbox(x, y, open) {
+  function airbox(x, y, open, filter) {
     var out = "";
     out += '<rect x="' + x + '" y="' + (y + 36) + '" width="220" height="128" rx="12" fill="#1A2228" stroke="#6A7580" stroke-width="3"/>';
-    out += '<path d="M' + (x + 220) + " " + (y + 78) + " H" + (x + 278) + '" stroke="#8A939C" stroke-width="22" stroke-linecap="round"/>';
-    out += '<path d="M' + (x + 278) + " " + (y + 78) + " H" + (x + 318) + '" stroke="#6D7882" stroke-width="16" stroke-linecap="round"/>';
+    out += '<path d="M' + (x + 220) + " " + (y + 78) + " H" + (x + 268) + '" stroke="#8A939C" stroke-width="22" stroke-linecap="round"/>';
+    out += '<path d="M' + (x + 268) + " " + (y + 78) + " H" + (x + 300) + '" stroke="#6D7882" stroke-width="16" stroke-linecap="round"/>';
     if (open) {
       out += '<path d="M' + x + " " + (y + 36) + " L" + (x + 18) + " " + y + " H" + (x + 202) + " L" + (x + 220) + " " + (y + 36) + '" fill="#2C3834" stroke="#6A7580" stroke-width="3"/>';
-      out += panelFilter(x + 28, y + 58, 164, 84, true);
+      if (filter !== "empty") out += panelFilter(x + 28, y + 58, 164, 84, filter !== "clean");
     } else {
       out += '<rect x="' + x + '" y="' + y + '" width="220" height="44" rx="10" fill="#2C3834" stroke="#6A7580" stroke-width="3"/>';
       out += '<rect x="' + (x + 18) + '" y="' + (y + 16) + '" width="28" height="12" rx="3" fill="#C5CED6"/>';
@@ -54,7 +54,7 @@
   function scene2() {
     return K.wrap(
       K.hoodBay({ hideBattery: true, hideEngineLabel: true }) +
-      airbox(372, 92, false) +
+      airbox(318, 100, false) +
       K.arrow(360, 150, 392, 150, K.AMBER, 4) +
       K.txt(248, 132, "ENGINE", K.MINT, 12) +
       K.txt(320, 42, "FIND THE BLACK INTAKE AIRBOX", K.MINT, 18) +
@@ -79,7 +79,7 @@
 
   function scene4() {
     return K.wrap(
-      airbox(70, 88, true) +
+      airbox(70, 88, true, "dirty") +
       panelFilter(360, 92, 200, 120, true) +
       K.arrow(330, 150, 352, 150, K.AMBER, 4) +
       K.txt(460, 236, "NOTE THE SEAL", K.AMBER, 14) +
@@ -107,8 +107,8 @@
 
   function scene6() {
     return K.wrap(
-      airbox(86, 86, true) +
-      panelFilter(360, 96, 196, 116, false) +
+      airbox(86, 86, true, "clean") +
+      panelFilter(400, 108, 168, 100, false) +
       '<rect x="372" y="228" width="172" height="28" rx="8" fill="' + K.GREEN + '" stroke="' + K.MINT + '" stroke-width="2"/>' +
       K.txt(458, 248, "SEATED FLAT", K.WHITE, 14) +
       K.txt(320, 42, "SEAT THE NEW FILTER AND CLOSE EVERY CLIP", K.MINT, 16) +
@@ -120,7 +120,7 @@
   function scene7() {
     return K.wrap(
       K.hoodBay({ hideBattery: true }) +
-      airbox(372, 100, false) +
+      airbox(318, 108, false) +
       '<rect x="392" y="248" width="180" height="40" rx="12" fill="#2B4D38" stroke="' + K.MINT + '" stroke-width="3"/>' +
       K.txt(482, 274, "NO RATTLE", K.WHITE, 16) +
       K.txt(320, 42, "START THE ENGINE AND LISTEN", K.MINT, 20) +

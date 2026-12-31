@@ -25,7 +25,9 @@ const FLUIDS = [
     local: "Colorado Springs cold starts are hard on oil that is already low. After a freeze, give the engine a moment, then check the stick on level ground before a climb up Ute Pass.",
     cowboy: "If the stick is low, look under the car before you just keep topping it off. Every oil change at TrueFix Auto includes a complimentary 18-point digital vehicle inspection, so we can show you what we find.",
     serviceHref: "/oil-change-colorado-springs.html",
-    serviceLabel: "Oil change at TrueFix Auto"
+    serviceLabel: "Oil change at TrueFix Auto",
+    guideHref: "/checking-engine-oil.html",
+    guideLabel: "Checking Engine Oil"
   },
   {
     id: "coolant",
@@ -52,7 +54,9 @@ const FLUIDS = [
     local: "Colorado Springs nights need coolant freeze protection, and the altitude already lowers the boiling point. Check the cold tank before a freeze, not after the first no-start morning.",
     cowboy: "A sweet smell or a green, orange, pink, or blue puddle is a cooling leak until we prove otherwise. We pressure-test the system and show you the wet hose, tank, or radiator in the inspection photos.",
     serviceHref: "/coolant-colorado-springs.html",
-    serviceLabel: "Coolant service at TrueFix Auto"
+    serviceLabel: "Coolant service at TrueFix Auto",
+    guideHref: "/checking-coolant.html",
+    guideLabel: "Checking Coolant"
   },
   {
     id: "brake",
@@ -79,7 +83,9 @@ const FLUIDS = [
     local: "Check brake fluid before Ute Pass or Pikes Peak. Those grades heat the brakes, and moisture in old fluid is what makes a pedal go long on the way down.",
     cowboy: "Brake fluid that keeps dropping is a leak, not a top-off job. If the pedal feels soft, leave the car parked and call us.",
     serviceHref: "/brake-fluid-colorado-springs.html",
-    serviceLabel: "Brake fluid service at TrueFix Auto"
+    serviceLabel: "Brake fluid service at TrueFix Auto",
+    guideHref: "/checking-brake-fluid.html",
+    guideLabel: "Checking Brake Fluid"
   },
   {
     id: "trans",
@@ -156,7 +162,9 @@ const FLUIDS = [
     local: "Use freeze-rated washer fluid for Colorado Springs sub-zero mornings. Summer mix or plain water can freeze in the lines overnight.",
     cowboy: "Washer fluid is the easy one. Use the winter mix, aim the nozzles, and replace torn blades if the glass still smears. Every oil change already includes a complimentary washer top-off.",
     serviceHref: "/oil-change-colorado-springs.html",
-    serviceLabel: "Oil change at TrueFix Auto"
+    serviceLabel: "Oil change at TrueFix Auto",
+    guideHref: "/topping-off-washer-fluid.html",
+    guideLabel: "Topping Off Windshield Washer Fluid"
   },
   {
     id: "air",
@@ -182,7 +190,9 @@ const FLUIDS = [
     local: "Dust from dry Colorado days and grit from winter roads load a filter faster than a mild climate. A packed filter shows up as lazy throttle more often than a warning light.",
     cowboy: "If the filter is dirty we show it to you. We do not sell a new one just because the lid came off.",
     serviceHref: "/air-filter-colorado-springs.html",
-    serviceLabel: "Engine air filter at TrueFix Auto"
+    serviceLabel: "Engine air filter at TrueFix Auto",
+    guideHref: "/replacing-engine-air-filter.html",
+    guideLabel: "Replacing an Engine Air Filter"
   },
   {
     id: "cabin",
@@ -207,6 +217,8 @@ const FLUIDS = [
     ],
     local: "Pollen, wildfire smoke, and winter grit all land in the cabin filter here. Weak dash airflow or a musty blast on the first AC day is often this filter.",
     cowboy: "If the vents smell or barely blow, we pull the cabin filter and show you. It is a short job when the cover is not buried.",
+    guideHref: "/replacing-cabin-air-filter.html",
+    guideLabel: "Replacing a Cabin Air Filter",
     serviceHref: "/cabin-air-filter-colorado-springs.html",
     serviceLabel: "Cabin air filter at TrueFix Auto"
   }
@@ -422,6 +434,22 @@ function renderPanel(id) {
       if (wrap) wrap.hidden = false;
     } else if (serviceLink.parentElement) {
       serviceLink.parentElement.hidden = true;
+    }
+  }
+  let guideLink = document.getElementById("fc-guide-link");
+  if (!guideLink && serviceLink && serviceLink.parentElement) {
+    guideLink = document.createElement("a");
+    guideLink.id = "fc-guide-link";
+    serviceLink.parentElement.appendChild(document.createTextNode(" · "));
+    serviceLink.parentElement.appendChild(guideLink);
+  }
+  if (guideLink) {
+    if (info.guideHref) {
+      guideLink.href = info.guideHref;
+      guideLink.textContent = info.guideLabel || "Open the how-to guide";
+      guideLink.hidden = false;
+    } else {
+      guideLink.hidden = true;
     }
   }
   if (live) live.textContent = info.name + " selected.";

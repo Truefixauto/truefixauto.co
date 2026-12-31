@@ -5,8 +5,10 @@
     var top = y + 36 + (1 - level) * 110;
     var out = "";
     out += '<rect x="' + (x + 52) + '" y="' + y + '" width="48" height="28" rx="8" fill="#2F6FBF" stroke="#1E4A86" stroke-width="2"/>';
-    out += '<path d="M' + (x + 64) + " " + (y + 18) + " h24" + '" stroke="#D7E8F2" stroke-width="2"/>';
-    out += '<path d="M' + (x + 76) + " " + (y + 10) + " v16" + '" stroke="#D7E8F2" stroke-width="2"/>';
+    out += '<path d="M' + (x + 60) + " " + (y + 20) + " Q" + (x + 76) + " " + (y + 8) + " " + (x + 92) + " " + (y + 20) + '" fill="none" stroke="#D7E8F2" stroke-width="2"/>';
+    out += '<path d="M' + (x + 60) + " " + (y + 20) + " H" + (x + 92) + '" stroke="#D7E8F2" stroke-width="2"/>';
+    out += '<path d="M' + (x + 76) + " " + (y + 20) + " v-6" + '" stroke="#D7E8F2" stroke-width="2"/>';
+    out += '<path d="M' + (x + 70) + " " + (y + 12) + " q6 -6 12 0" + '" fill="none" stroke="#D7E8F2" stroke-width="1.6"/>';
     out += '<rect x="' + x + '" y="' + (y + 26) + '" width="152" height="168" rx="16" fill="url(#tfaTank)" stroke="#D7E8F2" stroke-width="4"/>';
     out += '<rect x="' + (x + 12) + '" y="' + top + '" width="128" height="' + (y + 182 - top) + '" rx="8" fill="#2F7DFF" opacity="0.78"/>';
     out += K.txt(x + 76, y + 214, "WASHER", K.WHITE, 13);
@@ -37,7 +39,7 @@
   function scene2() {
     return K.wrap(
       K.hoodBay({ hideBattery: true }) +
-      washerTank(400, 78, 0.42) +
+      washerTank(392, 78, 0.42) +
       K.arrow(388, 150, 412, 140, K.AMBER, 4) +
       K.txt(320, 42, "FIND THE WINDSHIELD-SPRAY CAP", K.MINT, 18) +
       K.txt(320, 338, "USUALLY A FRONT-CORNER TANK  ·  NOT THE COOLANT CAP", K.WHITE, 13),
