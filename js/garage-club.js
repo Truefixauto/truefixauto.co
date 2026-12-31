@@ -199,7 +199,7 @@
     var link = document.createElement("link");
     link.id = CSS_ID;
     link.rel = "stylesheet";
-    link.href = "/css/garage-club.css?v=24";
+    link.href = "/css/garage-club.css?v=25";
     document.head.appendChild(link);
   }
   function track(name, params) {

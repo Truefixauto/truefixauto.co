@@ -13,7 +13,33 @@
   var VERDICT = { good: "Looks healthy", soon: "Check soon", stop: "Stop and call" };
   var TONE = { good: "good", soon: "soon", stop: "stop" };
 
+  function bindTile(root) {
+    var tip = root.querySelector("[data-cfc-tip]");
+    root.querySelectorAll("[data-cfc-pin]").forEach(function (pin) {
+      pin.addEventListener("click", function () {
+        var on = pin.getAttribute("aria-pressed") !== "true";
+        root.querySelectorAll("[data-cfc-pin]").forEach(function (other) {
+          var active = on && other === pin;
+          other.classList.toggle("is-on", active);
+          other.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        if (!tip) return;
+        if (!on) {
+          tip.hidden = true;
+          tip.textContent = "";
+          return;
+        }
+        tip.hidden = false;
+        tip.textContent = pin.getAttribute("aria-label") + ": " + (pin.getAttribute("data-tip") || "");
+      });
+    });
+  }
+
   function bind(root) {
+    if (root.hasAttribute("data-cfc-tile")) {
+      bindTile(root);
+      return;
+    }
     var nameEl = root.querySelector("[data-cfc-name]");
     var cueEl = root.querySelector("[data-cfc-cue-name]");
     var verdictBox = root.querySelector("[data-cfc-verdict]");
@@ -80,7 +106,20 @@
   }
 
   function start() {
-    document.querySelectorAll("[data-compact-fluid-checker]").forEach(bind);
+    document.querySelectorAll("[data-compact-fluid-checker]").forEach(function (root) {
+      if (root.hasAttribute("data-cfc-lazy") && "IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            io.disconnect();
+            bind(root);
+          });
+        }, { rootMargin: "160px" });
+        io.observe(root);
+        return;
+      }
+      bind(root);
+    });
   }
 
   if (document.readyState === "loading") {
