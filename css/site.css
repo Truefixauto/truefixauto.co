@@ -351,6 +351,20 @@ p, li, label, summary { color: inherit; background: transparent; }
   left: auto;
   right: 0;
 }
+.nav-more .nav-mega > .nav-drop,
+.nav-es-more .nav-mega > .nav-drop {
+  display: block;
+  position: relative;
+  height: auto;
+}
+.nav-more .nav-mega > .nav-drop > .nav-drop-btn,
+.nav-es-more .nav-mega > .nav-drop > .nav-drop-btn {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 4px 0;
+  text-align: left;
+}
 .nav-more.is-on,
 .nav-es-more.is-on,
 .nav .nav-links > .nav-more.is-on,

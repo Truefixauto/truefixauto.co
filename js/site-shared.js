@@ -1414,19 +1414,21 @@
       }
       return false;
     }
-    var fitItems=null;
+    var navOrder=null;
     var fitting=false;
-    function navFitItems(){
-      if(fitItems)return fitItems;
-      fitItems=[].slice.call(document.querySelectorAll('.nav-links [data-nav-fit]'));
-      return fitItems;
+    function rememberNavOrder(){
+      var links=document.querySelector('.nav-links');
+      if(!links||navOrder)return;
+      navOrder=[].slice.call(links.children);
     }
     function restoreDesktopNav(){
       var links=document.querySelector('.nav-links');
       var more=document.querySelector('.nav-more, .nav-es-more');
       if(!links||!more)return;
-      var items=navFitItems();
-      for(var i=0;i<items.length;i++)links.insertBefore(items[i], more);
+      rememberNavOrder();
+      for(var i=0;i<navOrder.length;i++){
+        if(navOrder[i]!==more)links.insertBefore(navOrder[i], more);
+      }
       more.classList.remove('is-on');
       var fallback=more.querySelectorAll('.nav-es-more-fallback');
       for(var f=0;f<fallback.length;f++)fallback[f].hidden=false;
@@ -1439,12 +1441,12 @@
       restoreDesktopNav();
       if(window.innerWidth<=900)return;
       var fallback=menu.querySelectorAll('.nav-es-more-fallback');
-      var items=navFitItems();
       var guard=0;
-      while(desktopOverflow()&&guard<items.length){
+      while(desktopOverflow()&&guard<navOrder.length){
         var candidate=null;
-        for(var j=items.length-1;j>=0;j--){
-          if(items[j].parentNode===links){candidate=items[j];break;}
+        var kids=links.children;
+        for(var j=kids.length-1;j>=0;j--){
+          if(kids[j]!==more){candidate=kids[j];break;}
         }
         if(!candidate)break;
         menu.appendChild(candidate);
