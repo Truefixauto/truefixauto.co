@@ -896,7 +896,7 @@
         track("prize_claimed");
         status.textContent = checker.message;
       }).catch(function (err) {
-        status.textContent = (err && err.visitor) || "Could not send right now. Please call (719) 877-3191.";
+        status.textContent = (err && err.visitor) || ((window.TFAFormsDown && window.TFAFormsDown.claimMessage) || "The claim form is temporarily down. Call (719) 877-3191 with your code to claim your free alignment.");
       });
     });
   }

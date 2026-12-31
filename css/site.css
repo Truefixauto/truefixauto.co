@@ -3169,3 +3169,66 @@ main h2 {
   }
   .footer .tfa-foot-eggs { margin-top: 0; }
 }
+.tfa-forms-down {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid #438B35;
+  border-radius: 10px;
+  background: #f7f1e4;
+  color: #1a2218;
+  text-align: center;
+}
+.tfa-forms-down p,
+#tfa-toolbox .tb-modal-card .tfa-forms-down p {
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 1.35;
+  color: #1a2218;
+  text-align: center;
+}
+.tfa-forms-down-text p,
+#tfa-toolbox .tb-modal-card .tfa-forms-down-text p {
+  margin: 0;
+}
+.tfa-forms-down-acts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.tfa-forms-down-acts.is-stack,
+.tfa-forms-down-claim .tfa-forms-down-acts {
+  grid-template-columns: 1fr;
+}
+.tfa-forms-down-call,
+.tfa-forms-down-book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  min-height: 48px;
+  min-width: 0;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tfa-forms-down-call {
+  border: 2px solid #438B35;
+  background: #438B35;
+  color: #fff;
+}
+.tfa-forms-down-book {
+  border: 2px solid #438B35;
+  background: #fff;
+  color: #438B35;
+}
+@media (max-width: 340px) {
+  .tfa-forms-down-acts { grid-template-columns: 1fr; }
+}
