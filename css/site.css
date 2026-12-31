@@ -2699,6 +2699,26 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
   #tfa-404 .band { padding: 24px 0 168px; }
   #tfa-404 .tfa-bay { width: min(100%, 300px); margin-bottom: 10px; }
 }
+@media (max-width: 600px) {
+  #tfa-404 .band { padding-bottom: 196px; }
+  #tfa-404 h1 { margin: 0 0 8px; }
+  #tfa-404 .lede { margin-bottom: 10px; }
+  #tfa-404 .btns {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  #tfa-404 .btns .btn {
+    box-sizing: border-box;
+    width: min(228px, calc(100% - 72px));
+    min-width: min(228px, calc(100% - 72px));
+    white-space: nowrap;
+    justify-content: center;
+  }
+}
 
 #contact .visit-shop {
   display: grid;
