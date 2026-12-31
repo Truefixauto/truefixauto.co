@@ -379,7 +379,7 @@
       var path = activeTrack();
       var len = path.getTotalLength();
       if (!len) return;
-      var gap = mobile.matches ? 86 : 148;
+      var gap = mobile.matches ? 108 : 188;
       vehicles[0].lag = 0;
       vehicles[1].lag = Math.min(0.28, gap / len);
     }
@@ -403,18 +403,15 @@
       var nodes = nodeCenters();
       if (nodes.length < 2) return;
       var points = nodes.map(function (node) {
-        var y = Math.max(16, Math.min(height - 16, node.bottom + 52));
-        return { x: node.cx, y: y };
+        return { x: node.cx, y: node.cy };
       });
-      var d = "M" + fmt(Math.max(18, points[0].x - 36)) + " " + fmt(points[0].y);
-      d += " L" + fmt(points[0].x) + " " + fmt(points[0].y);
+      var d = "M" + fmt(points[0].x) + " " + fmt(points[0].y);
       for (var i = 0; i < points.length - 1; i++) {
         var from = points[i];
         var to = points[i + 1];
         var midX = (from.x + to.x) / 2;
         d += " C" + fmt(midX) + " " + fmt(from.y) + ", " + fmt(midX) + " " + fmt(to.y) + ", " + fmt(to.x) + " " + fmt(to.y);
       }
-      d += " L" + fmt(Math.min(width - 18, points[points.length - 1].x + 36)) + " " + fmt(points[points.length - 1].y);
       track.setAttribute("d", d);
       if (center) center.setAttribute("d", d);
     }
@@ -440,20 +437,18 @@
       }
       var outer = nodes.map(function (node, index) {
         var side = index % 2 === 0 ? 1 : -1;
-        var outX = node.cx + side * (node.r + 54);
+        var outX = node.cx + side * (node.r + 22);
         if (side > 0) outX = Math.min(outX, maxX);
         else outX = Math.max(outX, minX);
         return { x: outX, y: node.cy };
       });
-      var d = "M" + fmt(outer[0].x) + " " + fmt(Math.max(10, nodes[0].cy - 16));
-      d += " L" + fmt(outer[0].x) + " " + fmt(outer[0].y);
+      var d = "M" + fmt(outer[0].x) + " " + fmt(outer[0].y);
       for (var i = 0; i < outer.length - 1; i++) {
         var from = outer[i];
         var to = outer[i + 1];
         var dy = Math.max(22, Math.abs(to.y - from.y) * 0.5);
         d += curve(from.x, from.y + dy, to.x, to.y - dy, to.x, to.y);
       }
-      d += " L" + fmt(outer[outer.length - 1].x) + " " + fmt(Math.min(height - 10, nodes[nodes.length - 1].cy + 16));
       mobileTrack.setAttribute("d", d);
       mobileCenter.setAttribute("d", d);
     }
