@@ -4,7 +4,7 @@
   window.__tfaGarageClub = 1;
 
   var KEY = "tfa-garage-club";
-  var CLAIMS_CHECKER_URL = "https://GARAGE_CLAIMS_WORKER_URL_PLACEHOLDER";
+  var CLAIMS_CHECKER_URL = "https://garage-claims.truefixauto.workers.dev";
   var CSS_ID = "tfa-gc-css";
   var ES = (document.documentElement.lang || "").toLowerCase().indexOf("es") === 0;
   if (ES) return;
@@ -185,7 +185,7 @@
     var link = document.createElement("link");
     link.id = CSS_ID;
     link.rel = "stylesheet";
-    link.href = "/css/garage-club.css?v=13";
+    link.href = "/css/garage-club.css?v=14";
     document.head.appendChild(link);
   }
   function track(name, params) {

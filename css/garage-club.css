@@ -785,7 +785,8 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
 @media (prefers-reduced-motion: reduce) {
   .tfa-gc-flip,
   .tfa-gc-meter > i { transition: none; }
-  .tfa-gc-badge.is-flipped .tfa-gc-flip { transform: none; }
+  .tfa-gc-badge.is-flipped .tfa-gc-flip,
+  .tfa-gc-badge.is-flipped:hover .tfa-gc-flip { transform: none; }
   .tfa-gc-badge.is-flipped .tfa-gc-front { display: none; }
   .tfa-gc-badge.is-flipped .tfa-gc-back { position: relative; transform: none; }
   .tfa-gc-badge.is-fresh .tfa-gc-front { animation: none; }

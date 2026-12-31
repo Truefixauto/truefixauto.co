@@ -22,7 +22,7 @@ npx wrangler deploy
 
 `wrangler secret put PEPPER` prompts for the secret. Use a long random value. Do not put the pepper in git or in the site code.
 
-After deploy, set `CLAIMS_CHECKER_URL` in `js/garage-club.js` to the Worker URL, for example `https://garage-claims.<your-subdomain>.workers.dev`, then rebuild and publish the site.
+The site reads the Worker URL from `CLAIMS_CHECKER_URL` in `js/garage-club.js`. After a new deploy, update that constant if the Worker URL changes, then rebuild and publish the site.
 
 ## API
 
