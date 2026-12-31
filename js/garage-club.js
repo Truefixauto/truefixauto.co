@@ -64,7 +64,7 @@
     { id: "veteran-tap", name: "Service Thanks", hints: ["A home-page card has a thank-you underneath.", "Look for the card about being veteran-owned.", "Triple-tap the Veteran-owned card on the home page."], line: "You found the veteran thank-you.", flavor: "A thank-you was waiting under the card.", icon: "flag", rarity: "rare" },
     { id: "military-tap", name: "Service Salute", hints: ["This one takes patience.", "A military page has a headline worth tapping.", "On the military discount page, tap the main headline 3 times."], line: "You found the service salute.", flavor: "Three taps. Salute received.", icon: "salute", rarity: "epic" },
     { id: "empty-bay", name: "Open Bay", hints: ["Every shop has a bay with a local number.", "Check the list of everything we do.", "Tap Bay 719 on the Services page."], line: "You opened the empty bay.", flavor: "Even a missing page has an open bay.", icon: "garage", rarity: "rare" },
-    { id: "diesel", name: "Dog Whisperer", hints: ["A shop dog peeks out on a few pages.", "Check About, Oil Change, Toolbox, or a missing page.", "Tap Diesel when he peeks from the edge of one of those pages."], line: "Diesel checked the bay. The wrench stays. You can keep looking.", flavor: "Diesel checked the bay and approved.", icon: "paw", rarity: "common" },
+    { id: "diesel", name: "Dog Whisperer", hints: ["A shop dog peeks out on a few pages.", "Check About, Oil Change, or a missing page.", "Tap Diesel when he peeks from the edge of one of those pages."], line: "Diesel checked the bay. The wrench stays. You can keep looking.", flavor: "Diesel checked the bay and approved.", icon: "paw", rarity: "common" },
     { id: "princess", name: "Princess Spotter", hints: ["This one is well hidden.", "She is not on every page.", "On Careers, tap Princess when she peeks nearby."], line: "Princess, 16 years young, has supervised this garage longer than most mechanics.", flavor: "Princess has been supervising longer than most of us.", icon: "crown", rarity: "epic" },
     { id: "socket", name: "Socket Hunter", hints: ["Every mechanic has lost one.", "Sometimes things fall to the bottom.", "Look near the website footer."], line: "You found it! Every mechanic has lost one of these.", flavor: "You finally found the missing 10mm!", icon: "socket", rarity: "common" },
     { id: "turbo-boost", name: "Turbo Boost", hints: ["Search can wake a boost gauge.", "Open search and type a short car word.", "Search for turbo, then hold the accelerator until the gauge is full."], line: "Full boost. Nice and easy.", flavor: "The needle hit the top.", icon: "boost", rarity: "common" },
@@ -198,7 +198,7 @@
     var link = document.createElement("link");
     link.id = CSS_ID;
     link.rel = "stylesheet";
-    link.href = "/css/garage-club.css?v=20";
+    link.href = "/css/garage-club.css?v=22";
     document.head.appendChild(link);
   }
   function track(name, params) {
@@ -901,6 +901,7 @@
     Array.prototype.forEach.call(grid.querySelectorAll(".tfa-gc-flip"), function (btn) {
       btn.addEventListener("click", function () { flipBadge(btn); });
     });
+    syncPanelPad();
     Array.prototype.forEach.call(grid.querySelectorAll(".tfa-gc-morehint"), function (btn) {
       btn.addEventListener("click", function (e) {
         e.stopPropagation();
@@ -954,6 +955,9 @@
     document.documentElement.classList.add("tfa-gc-open");
     track("garage_club_open");
     fillMeter();
+    syncPanelPad();
+    var card = panelEl.querySelector(".tfa-gc-card");
+    if (card) card.scrollTop = 0;
     celebrateLegend();
     var pulsed = false;
     Array.prototype.forEach.call(panelEl.querySelectorAll(".tfa-gc-badge.is-fresh"), function (btn) {
@@ -1011,7 +1015,7 @@
     var card = document.createElement("div");
     card.className = "tfa-gc-foot";
     card.id = "garage-club";
-    card.innerHTML = '<div class="tfa-gc-foot-top">' + ICO.trophy + '<strong>TrueFix Garage Club</strong></div><p>16 Easter eggs are hidden around our site. Find them all for a chance at a free alignment. The first 3 verified claims each month win.</p><button type="button">Explore the Garage Club</button><p class="tfa-gc-foot-fine">Free to play. No account needed.</p>';
+    card.innerHTML = '<div class="tfa-gc-foot-top">' + ICO.trophy + '<strong>TrueFix Garage Club</strong></div><p>16 Easter eggs are hidden around our site. Find them all for a chance at a free alignment. The first 3 verified claims each month win.</p><div class="tfa-gc-foot-acts"><button type="button">Explore the Garage Club</button></div><p class="tfa-gc-foot-fine">Free to play. No account needed.</p>';
     legal.parentNode.insertBefore(card, legal.nextSibling);
     card.querySelector("button").addEventListener("click", function () { openPanel(); });
 
@@ -1046,7 +1050,7 @@
     img.height = 220;
     img.decoding = "async";
     btn.appendChild(img);
-    if (kind === "princess") host.style.paddingBottom = "64px";
+    if (kind === "princess") host.style.paddingBottom = "48px";
     host.appendChild(btn);
     btn.addEventListener("click", function () {
       if (state.unlocked[kind]) {
@@ -1063,9 +1067,38 @@
     var file = fileOf();
     if (file === "about.html") addPeek("diesel", "#team", "tfa-gc-peek-diesel-about", "Something peeking from the team bay");
     if (file === "oil-change-colorado-springs.html") addPeek("diesel", ".intro-lift", "tfa-gc-peek-diesel-oil", "Something peeking from the service card");
-    if (file === "toolbox.html") addPeek("diesel", ".tb-stage-card", "tfa-gc-peek-diesel-toolbox", "Something peeking from the toolbox");
     if (file === "404.html" || document.body.id === "tfa-404") addPeek("diesel", "#content .wrap", "tfa-gc-peek-diesel-404", "Something peeking from the empty bay");
     if (file === "careers.html") addPeek("princess", "main .wrap.narrow", "tfa-gc-peek-princess-careers", "Something small peeking nearby");
+    placeDiesel404();
+  }
+  function syncPanelPad() {
+    if (!panelEl) return;
+    var card = panelEl.querySelector(".tfa-gc-card");
+    var sticky = panelEl.querySelector(".tfa-gc-sticky");
+    if (!card || !sticky) return;
+    card.style.scrollPaddingTop = Math.ceil(sticky.getBoundingClientRect().height + 8) + "px";
+  }
+  function placeDiesel404() {
+    var peek = document.querySelector(".tfa-gc-peek-diesel-404");
+    var bay = document.querySelector("#tfa-404 .tfa-bay, .tfa-bay");
+    var wrap = document.querySelector("#content .wrap");
+    var btns = document.querySelector("#content .btns");
+    if (!peek || !bay || !wrap) return;
+    var wrapBox = wrap.getBoundingClientRect();
+    var bayBox = bay.getBoundingClientRect();
+    var peekW = peek.offsetWidth || 44;
+    var peekH = peek.offsetHeight || 44;
+    var room = wrapBox.right - bayBox.right;
+    peek.style.left = "auto";
+    peek.style.right = "0px";
+    peek.style.bottom = "auto";
+    if (room >= peekW + 4) {
+      wrap.style.paddingBottom = "";
+      peek.style.top = Math.max(0, Math.round(bayBox.bottom - wrapBox.top - peekH)) + "px";
+    } else if (btns) {
+      wrap.style.paddingBottom = (peekH + 16) + "px";
+      peek.style.top = Math.round(btns.getBoundingClientRect().bottom - wrapBox.top + 10) + "px";
+    }
   }
 
   function matchSearch(query) {
@@ -1392,6 +1425,10 @@
         limiterOn = false;
         fullAt = 0;
         level = Math.max(0, level - dt / 0.7);
+        if (read) {
+          if (level <= 0.01) read.textContent = "Hold the accelerator to spool the turbo.";
+          else if (level < 1) read.textContent = "Boost dropping.";
+        }
       }
       paint();
       if (holding || level > 0 || limiterOn) raf = requestAnimationFrame(step);
@@ -1416,6 +1453,8 @@
       limiterOn = false;
       fullAt = 0;
       last = performance.now();
+      if (read && level < 1) read.textContent = level <= 0.01 ? "Hold the accelerator to spool the turbo." : "Boost dropping.";
+      else if (read && limiterOn === false && level >= 1) read.textContent = "Full boost.";
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(step);
     }
@@ -1543,7 +1582,7 @@
     var path = String(location.pathname || "");
     if (!(fileOf() === "index.html" || path === "/" || path === "")) return;
     if (document.querySelector(".tfa-gc-wheel")) return;
-    var host = document.getElementById("garage-club") || document.querySelector(".footer") || document.body;
+    var host = document.querySelector("#garage-club .tfa-gc-foot-acts") || document.getElementById("garage-club") || document.querySelector(".footer") || document.body;
     ensureCss();
     var launch = document.createElement("button");
     launch.type = "button";
@@ -1609,6 +1648,11 @@
     ensureCss();
     addFooter();
     addPeeks();
+    window.addEventListener("resize", function () {
+      placeDiesel404();
+      syncPanelPad();
+    });
+    window.addEventListener("load", placeDiesel404);
     watchSearch();
     watchDue();
     watchExisting();

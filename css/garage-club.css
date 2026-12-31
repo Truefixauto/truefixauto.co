@@ -127,14 +127,16 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
   display: grid;
   place-items: end center;
   padding: 10px;
+  box-sizing: border-box;
   background: rgba(8, 10, 14, 0.55);
 }
 .tfa-gc-panel[hidden] { display: none !important; }
 .tfa-gc-card {
   position: relative;
   width: min(720px, 100%);
-  max-height: min(86vh, 820px);
+  max-height: min(820px, calc(100% - 4px));
   overflow: auto;
+  scroll-padding-top: 132px;
   background: #f4f1ea;
   color: #1a2218;
   border: 1px solid #ddd6c8;
@@ -147,7 +149,7 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
   top: 0;
   z-index: 4;
   margin: -16px -14px 8px;
-  padding: 16px 52px 8px 14px;
+  padding: 16px 60px 8px 14px;
   background: #f4f1ea;
 }
 .tfa-gc-rankline {
@@ -219,6 +221,7 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
   font-size: 22px;
   letter-spacing: 0.01em;
   text-transform: none;
+  white-space: nowrap;
 }
 .tfa-gc-head h2 svg { width: 22px; height: 22px; color: #438B35; flex: none; }
 .tfa-gc-count {
@@ -254,8 +257,10 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
 .tfa-gc-badge {
   position: relative;
   display: flex;
+  flex-direction: column;
   min-height: 0;
   height: 100%;
+  scroll-margin-top: 12px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -268,7 +273,8 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
   position: relative;
   display: grid;
   width: 100%;
-  height: 100%;
+  flex: 1 1 auto;
+  height: auto;
   min-height: 0;
   padding: 0;
   border: 0;
@@ -298,7 +304,7 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
   inset: auto;
   transform: rotateY(180deg);
   background: #f7f4ee;
-  padding: 8px 8px 30px;
+  padding: 8px;
 }
 .tfa-gc-badge.is-flipped .tfa-gc-flip { transform: rotateY(180deg); }
 .tfa-gc-badge.is-rarity-common .tfa-gc-face { border-color: rgba(67, 139, 53, 0.45); }
@@ -392,10 +398,9 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
 }
 .tfa-gc-morehint {
   display: none;
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: 6px;
+  position: static;
+  width: 100%;
+  margin: 4px 0 0;
   z-index: 2;
   min-height: 28px;
   border: 0;
@@ -574,8 +579,8 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
   top: 10px;
   right: 10px;
   z-index: 5;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border: 0;
   border-radius: 8px;
   background: #ece7dc;
@@ -709,6 +714,15 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
   .tfa-gc-foot { padding: 8px 10px; }
   .tfa-gc-foot p { font-size: 12px; line-height: 1.3; }
   .tfa-gc-foot button { margin-top: 6px; min-height: 38px; }
+  .tfa-gc-foot-acts { margin-top: 6px; }
+  .tfa-gc-foot-acts button:not(.tfa-gc-wheel) { margin-top: 0; }
+}
+.tfa-gc-foot-acts {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
 }
 .tfa-gc-foot button {
   margin-top: 8px;
@@ -722,6 +736,10 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
+}
+.tfa-gc-foot-acts button:not(.tfa-gc-wheel) {
+  margin-top: 0;
+  max-width: calc(100% - 58px);
 }
 .tfa-gc-foot-fine { color: #b7b0a4 !important; font-size: 12px !important; }
 .tfa-gc-socket {
@@ -744,19 +762,24 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
 .tfa-gc-peek {
   position: absolute;
   z-index: 3;
-  width: 64px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 44px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0;
   border: 0;
   background: transparent;
   cursor: pointer;
 }
-.tfa-gc-peek img { display: block; width: 64px; height: auto; }
+.tfa-gc-peek img { display: block; width: 38px; height: auto; }
 .tfa-gc-peek-diesel-about { right: 6px; bottom: -10px; }
 .tfa-gc-peek-diesel-oil { right: 8px; bottom: -8px; }
-.tfa-gc-peek-diesel-toolbox { right: 12px; bottom: 10px; }
-.tfa-gc-peek-diesel-404 { right: 8px; bottom: 4px; }
-.tfa-gc-peek-princess-careers { right: 8px; bottom: 4px; left: auto; width: 56px; scroll-margin-bottom: 140px; }
-.tfa-gc-peek-princess-careers img { width: 56px; }
+.tfa-gc-peek-diesel-404 { right: 0; top: 168px; bottom: auto; }
+#tfa-404 .tfa-bay { width: min(calc(100% - 52px), 300px); }
+.tfa-gc-peek-princess-careers { right: 8px; bottom: 4px; left: auto; width: 44px; scroll-margin-bottom: 140px; }
+.tfa-gc-peek-princess-careers img { width: 34px; }
 .tfa-gc-peek.is-wag img { animation: tfa-gc-wag 520ms ease; transform-origin: 70% 90%; }
 .tfa-gc-peek.is-bow img { animation: tfa-gc-bow 560ms ease; transform-origin: 50% 100%; }
 @keyframes tfa-gc-wag {
@@ -810,11 +833,14 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
 }
 @media (min-width: 720px) {
   .tfa-gc-panel { place-items: center; }
+  .tfa-gc-card { max-height: min(820px, calc(100% - 4px)); }
   .tfa-gc-card { border-radius: 16px; padding: 18px 18px 20px; }
   .tfa-gc-sticky { margin: -18px -18px 8px; padding: 18px 18px 8px; }
   .tfa-gc-head h2 { font-size: 26px; }
-  .tfa-gc-peek { width: 78px; }
-  .tfa-gc-peek img { width: 78px; }
+  .tfa-gc-peek { width: 48px; }
+  .tfa-gc-peek img { width: 47px; }
+  .tfa-gc-peek-princess-careers { width: 44px; }
+  .tfa-gc-peek-princess-careers img { width: 34px; }
   .tfa-gc-toast { border-radius: 18px; }
 }
 @media (max-width: 360px) {
@@ -826,7 +852,10 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
   .tfa-gc-toast-badge { width: 44px; height: 44px; }
   .tfa-gc-toast-name { font-size: 14px; }
   .tfa-gc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tfa-gc-head h2 { font-size: 18px; }
+  .tfa-gc-head { flex-wrap: wrap; margin-right: 48px; }
+  .tfa-gc-head h2 { font-size: 16px; letter-spacing: 0; gap: 6px; }
+  .tfa-gc-head h2 svg { width: 18px; height: 18px; }
+  .tfa-gc-count { width: 100%; margin-top: 2px; }
 }
 @media (max-width: 359px) {
   .tfa-gc-winner-acts { grid-template-columns: 1fr; }
@@ -880,8 +909,9 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
 }
 @media (max-width: 430px) {
   .tfa-gc-toast { top: calc(var(--nav-h, 64px) + 8px); }
-  .tfa-gc-peek { width: 54px; }
-  .tfa-gc-peek img { width: 54px; }
+  .tfa-gc-peek { width: 44px; }
+  .tfa-gc-peek img { width: 32px; }
+  .tfa-gc-peek-princess-careers img { width: 32px; }
 }
 .tfa-gc-ignition {
   position: relative;
@@ -967,9 +997,13 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: 0 0 48px;
   width: 48px;
   height: 48px;
-  margin-top: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  margin-top: 0;
+  margin-left: auto;
   padding: 0;
   border: 0;
   border-radius: 50%;
