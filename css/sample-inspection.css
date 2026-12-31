@@ -405,6 +405,9 @@ html:has(#tfa-sample) { scroll-behavior: smooth; background: #07090d; }
   scroll-margin-top: calc(var(--tfa-progress-top, var(--nav-h, 73px)) + var(--tfa-progress-h, 46px) + 10px);
   transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
+#tfa-sample .si-item.is-open {
+  overflow: visible;
+}
 #tfa-sample .si-item.is-flash {
   border-color: var(--si-green-2);
   box-shadow: 0 0 0 3px #4ade80, 0 0 22px rgba(74, 222, 128, 0.7);
@@ -622,7 +625,7 @@ html:has(#tfa-sample) { scroll-behavior: smooth; background: #07090d; }
 #tfa-sample .si-clipboard .si-stat.is-good strong,
 #tfa-sample .si-clipboard .si-badge.is-good { color: var(--si-good-ink, #1f7a38); }
 #tfa-sample .si-clipboard .si-stat.is-monitor strong,
-#tfa-sample .si-clipboard .si-badge.is-monitor { color: var(--si-monitor-ink, #9a6700); }
+#tfa-sample .si-clipboard .si-badge.is-monitor { color: var(--si-monitor-ink, #7a5200); }
 #tfa-sample .si-clipboard .si-stat.is-attention strong,
 #tfa-sample .si-clipboard .si-badge.is-attention { color: var(--si-attention-ink, #b42318); }
 #tfa-sample .si-clipboard .si-badge.is-good { background: var(--si-good-bg, #e5f6ea); }

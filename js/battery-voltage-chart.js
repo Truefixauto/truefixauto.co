@@ -24,12 +24,12 @@
         return { status: "Alternator Issue", detail: "Engine running: under 13.5V or over 15V = Alternator Issue", kind: "due" };
       }
       if (compact) {
-        if (v >= 12.6) return { status: "Healthy", detail: "Engine off: 12.6V+ = Healthy", kind: "ok" };
+        if (v >= 12.6) return { status: "Fully charged", detail: "Engine off: Fully charged (12.6V+). A load test is needed to judge battery health.", kind: "ok" };
         if (v >= 12.2) return { status: "Low", detail: "Engine off: 12.2–12.4V = Low", kind: "due" };
         if (v >= 12.0) return { status: "Needs Charge", detail: "Engine off: 12.0V = Needs Charge", kind: "due" };
         return { status: "Weak", detail: "Engine off: Under 12.0V = Weak", kind: "due" };
       }
-      if (v >= 12.6) return { status: "100% Healthy", detail: "Engine off: 12.6V+ = 100% Healthy", kind: "ok" };
+      if (v >= 12.6) return { status: "Fully charged (12.6V+)", detail: "Engine off: Fully charged (12.6V+). A load test is needed to judge battery health.", kind: "ok" };
       if (v >= 12.4) return { status: "~75%", detail: "Engine off: 12.4V = ~75%", kind: "ok" };
       if (v >= 12.2) return { status: "~50% Weak", detail: "Engine off: 12.2V = ~50% Weak", kind: "due" };
       if (v >= 12.0) return { status: "~25% Needs Charge", detail: "Engine off: 12.0V = ~25% Needs Charge", kind: "due" };

@@ -428,6 +428,20 @@ function runStatic() {
     if (pages.length > 1) report.fail("title-unique", pages.join(", "), `duplicate title "${title}"`);
   }
 
+  report.check("fleet-hub-nav");
+  const fleetHtml = fs.readFileSync(path.join(siteDir, "fleet-auto-repair-colorado-springs.html"), "utf8");
+  if (!/Fleet Hub/.test(fleetHtml)) report.fail("fleet-hub-nav", "fleet-auto-repair-colorado-springs.html", "Fleet Hub nav label is missing");
+  if (!/aria-current="page"[^>]*>Fleet Hub</.test(fleetHtml) && !/nav-fleet[^>]*aria-current="page"/.test(fleetHtml)) {
+    report.fail("fleet-hub-nav", "fleet-auto-repair-colorado-springs.html", "Fleet Hub link is missing aria-current");
+  }
+  if (/<a\b[^>]*role="listitem"/.test(fleetHtml)) report.fail("fleet-hub-nav", "fleet-auto-repair-colorado-springs.html", "toolbox strip link still uses role=listitem");
+  const oilTitle = (fs.readFileSync(path.join(siteDir, "oil-change-colorado-springs.html"), "utf8").match(/<title>([^<]+)<\/title>/) || [])[1] || "";
+  if (oilTitle.length > 60) report.fail("fleet-hub-nav", "oil-change-colorado-springs.html", "title is longer than 60 characters");
+  const washerTitle = (fs.readFileSync(path.join(siteDir, "topping-off-washer-fluid.html"), "utf8").match(/<title>([^<]+)<\/title>/) || [])[1] || "";
+  if (washerTitle.length > 60) report.fail("fleet-hub-nav", "topping-off-washer-fluid.html", "title is longer than 60 characters");
+  const recallHtml = fs.readFileSync(path.join(siteDir, "recall-checker.html"), "utf8");
+  if (!recallHtml.includes("19XFC2F5XJE000001")) report.fail("fleet-hub-nav", "recall-checker.html", "sample VIN check digit was not updated");
+
   const genericSign = /This sign is worth a look|This note is here so the reason for the check stays clear/i;
   const siteJsPath = path.join(siteDir, "js", "site.js");
   report.check("sign-why");

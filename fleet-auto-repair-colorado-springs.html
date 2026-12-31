@@ -35,14 +35,14 @@ layout: null
 <link rel="preload" href="fonts/barlow-condensed-700.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/img/shop-exterior-780.webp" type="image/webp" media="(min-width: 901px)" fetchpriority="high">
-<link rel="preload" href="css/site.css?v=123" as="style">
-<link rel="preload" href="css/site-shared.css?v=19" as="style">
-<link rel="stylesheet" href="css/site.css?v=123">
-<link rel="stylesheet" href="css/site-shared.css?v=19">
-<link rel="stylesheet" href="css/dvi-sample.css?v=4">
-<link rel="stylesheet" href="css/dvi-scan.css?v=4" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="css/dvi-scan.css?v=4"></noscript>
-<link rel="stylesheet" href="css/compact-fluid-checker.css?v=4">
+<link rel="preload" href="css/site.css?v=124" as="style">
+<link rel="preload" href="css/site-shared.css?v=20" as="style">
+<link rel="stylesheet" href="css/site.css?v=124">
+<link rel="stylesheet" href="css/site-shared.css?v=20">
+<link rel="stylesheet" href="css/dvi-sample.css?v=5">
+<link rel="stylesheet" href="css/dvi-scan.css?v=5" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="css/dvi-scan.css?v=5"></noscript>
+<link rel="stylesheet" href="css/compact-fluid-checker.css?v=5">
 <style>
 body.fleet-page{margin:0;background:#111;font-family:Barlow,"Barlow Fallback",sans-serif}
 .nav{background:#111;color:#fff}
@@ -67,6 +67,7 @@ body.fleet-page { background: #111; }
   align-items: center;
 }
 .fleet-hero-copy { min-width: 0; }
+.fleet-hero-eyebrow { color: #438B35; }
 .fleet-hero-photo { display: none; margin: 0; }
 .fleet-hero-photo img { width: 100%; height: auto; display: block; border-radius: 18px; }
 .fleet-page .tfa-progress { display: none !important; }
@@ -329,8 +330,12 @@ html.fleet-js .fleet-industry-body { display: none !important; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
-.fleet-calc label { display: grid; gap: 6px; font-weight: 600; color: #fff; min-width: 0; overflow-wrap: anywhere; }
+.fleet-calc label { display: grid; gap: 6px; font-weight: 600; color: #fff; min-width: 0; overflow-wrap: anywhere; white-space: normal; }
 .fleet-calc input {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   min-height: 48px;
   border: 1px solid #2e7d32;
   border-radius: 6px;
@@ -484,6 +489,12 @@ html.fleet-js .fleet-step-details p.is-active { display: block; }
   .fleet-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media print {
+  .fleet-fluid-tile .tfa-cfc-pins,
+  .fleet-fluid-tile .fleet-fluid-tip,
+  .fleet-fluid-tile .fleet-fluid-link { display: none !important; }
+  .fleet-fluid-tile .tfa-cfc-photo,
+  .fleet-fluid-tile .tfa-cfc-photo img { display: block !important; visibility: visible !important; }
+  .callbar, .tfa-search-btn, .nav-actions { display: none !important; }
   body.fleet-print-sheet > * { display: none !important; }
   body.fleet-print-sheet > main { display: block !important; }
   body.fleet-print-sheet main > * { display: none !important; }
@@ -531,6 +542,7 @@ html.fleet-js .fleet-step-details p.is-active { display: block; }
   <div class="hero-inner">
     <div class="fleet-hero-copy">
       <p class="crumbs"><a href="/">Home</a> / <a href="services.html">Services</a> / <span>Fleet Maintenance</span></p>
+      <span class="eyebrow fleet-hero-eyebrow">TrueFix Fleet Hub</span>
       <h1><span class="ln">Your Business Moves.</span> <span class="ln">We Keep It Moving.</span></h1>
       <p class="fleet-hero-sub">Reliable fleet maintenance and repair for Colorado Springs businesses. Less downtime, transparent pricing and one trusted automotive partner.</p>
       <a class="g-badge" href="https://maps.google.com/?cid=18315432901524962302"><span class="stars" aria-hidden="true">★★★★★</span> {{ site.data.business.rating }} on Google, {{ site.data.business.review_count }} reviews</a>
@@ -850,7 +862,7 @@ html.fleet-js .fleet-step-details p.is-active { display: block; }
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
 <script>(function(){var K="tfa_fleet_sent";var f=document.getElementById("form-thanks");var fm=document.getElementById("fleet-inquiry-form");if(fm)fm.addEventListener("submit",function(){try{sessionStorage.setItem(K,"1");}catch(e){}});if(new URLSearchParams(location.search).get("sent")==="1"){var ok=false;try{ok=sessionStorage.getItem(K)==="1";sessionStorage.removeItem(K);}catch(e){}if(ok&&f){f.hidden=false;window.__tfaPendingFormSuccess="fleet";}try{var u=new URL(location.href);u.searchParams.delete("sent");history.replaceState(null,"",u.pathname+u.search+u.hash);}catch(e){}}})();</script>
 <script src="js/dvi-scan.js?v=4" defer></script>
-<script src="js/site.js?v=49" defer></script>
+<script src="js/site.js?v=50" defer></script>
 <script src="js/fleet-page.js?v=9" defer></script>
 <script src="js/compact-fluid-checker.js?v=2" defer></script>
 </body>

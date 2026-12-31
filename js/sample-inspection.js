@@ -184,29 +184,50 @@
     return document.getElementById(id) || document.getElementById(aliases[id] || "");
   }
 
+  function revealItem(target) {
+    var section = target.closest("[data-section]");
+    if (section) section.hidden = false;
+    target.hidden = false;
+    target.classList.add("is-open");
+    var details = target.querySelector("details");
+    if (details) details.open = true;
+  }
+
+  function scrollItemIntoPlace(target) {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var top = target.getBoundingClientRect().top + window.pageYOffset - headerOffset();
+    window.scrollTo({
+      top: Math.max(0, top),
+      behavior: reduce ? "auto" : "smooth"
+    });
+  }
+
   function landOnItem(id, updateHash) {
     var target = resolveItem(id);
     if (!target) return false;
     currentStatus = "all";
     currentCategory = "all";
     applyFilters();
-    var top = target.getBoundingClientRect().top + window.pageYOffset - headerOffset();
-    window.scrollTo({
-      top: Math.max(0, top),
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
-    });
+    revealItem(target);
+    scrollItemIntoPlace(target);
     if (typeof target.focus === "function") target.focus({ preventScroll: true });
     flashItem(target);
     if (updateHash && history.replaceState) {
       history.replaceState(null, "", "#" + target.id);
     }
+    window.setTimeout(function () { scrollItemIntoPlace(target); }, 180);
+    window.setTimeout(function () { scrollItemIntoPlace(target); }, 600);
     return true;
   }
 
   function landFromHash() {
     var hash = (location.hash || "").replace(/^#/, "");
     if (!hash) return;
-    window.setTimeout(function () { landOnItem(hash, false); }, 40);
+    var run = function () { landOnItem(hash, false); };
+    if (document.readyState === "complete") run();
+    else window.addEventListener("load", run, { once: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+    window.setTimeout(run, 40);
   }
 
   statusFilters.forEach(function (btn) {

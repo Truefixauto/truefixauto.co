@@ -314,6 +314,14 @@ p, li, label, summary { color: inherit; background: transparent; }
   font-size: 13px;
 }
 .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+.nav-links a.nav-fleet,
+.nav-mega a.nav-fleet { color: #438B35; }
+.nav-links a.nav-fleet:hover,
+.nav-links a.nav-fleet:focus-visible,
+.nav-links a.nav-fleet[aria-current="page"],
+.nav-mega a.nav-fleet:hover,
+.nav-mega a.nav-fleet:focus-visible,
+.nav-mega a.nav-fleet[aria-current="page"] { color: #b7e3a8; }
 .nav-links a.nav-toolbox {
   color: var(--green-on-dark);
   text-decoration: none;
@@ -3201,7 +3209,7 @@ main h2 {
       padding: 0 4px;
     }
     html[lang="en"] .footer .tfa-foot-tagline-short {
-      white-space: nowrap;
+      white-space: normal;
     }
   }
   @media (max-width: 375px) {
@@ -3300,7 +3308,20 @@ main h2 {
     max-width: none;
     font-size: 12.5px;
     line-height: 1.3;
-    white-space: nowrap;
+    white-space: normal;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .footer .tfa-foot-tagline,
+  .footer .tfa-foot-tagline-short {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .footer .tfa-foot-cta > p:last-child,
+  .footer .tfa-foot-cta > p:last-child a {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    min-width: 0;
   }
   .footer p.footer-legal {
     margin-top: 0;
@@ -3364,7 +3385,7 @@ main h2 {
 .tfa-forms-down-call {
   border: 2px solid #438B35;
   background: #438B35;
-  color: #fff;
+  color: #000;
 }
 .tfa-forms-down-book {
   border: 2px solid #438B35;

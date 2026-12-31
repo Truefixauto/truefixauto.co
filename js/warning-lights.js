@@ -658,7 +658,7 @@ function syncCelCard() {
     badge.textContent = view.urgency;
     badge.setAttribute("data-urgency", view.urgency);
   }
-  card.setAttribute("aria-label", view.name);
+  card.removeAttribute("aria-label");
 }
 
 function activeFilterLabels() {
@@ -750,7 +750,7 @@ function buildCards() {
     btn.setAttribute("data-light", info.id);
     btn.setAttribute("data-tone", info.tone);
     btn.setAttribute("aria-pressed", "false");
-    btn.setAttribute("aria-label", info.name);
+    btn.removeAttribute("aria-label");
     btn.innerHTML = '<img alt="" src="' + iconUrl(info.id) + '" loading="lazy" decoding="async"><span class="wl-card-name"></span><span class="wl-card-copy"></span><span class="wl-card-foot"><span class="wl-card-urgency"></span></span>';
     btn.querySelector(".wl-card-name").textContent = info.name;
     btn.querySelector(".wl-card-copy").textContent = info.copy;
@@ -1783,7 +1783,7 @@ async function startScene() {
       btn.type = "button";
       btn.className = "wl-hit";
       btn.setAttribute("data-light", info.id);
-      btn.setAttribute("aria-label", info.name);
+      btn.removeAttribute("aria-label");
       btn.addEventListener("click", () => selectLight(info.id, "", "key", btn));
       hitLayer.appendChild(btn);
     });
