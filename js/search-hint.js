@@ -161,6 +161,9 @@
     var insider = document.querySelector(".tfa-insider");
     if (insider && !insider.hidden && visibleBox(insider)) return true;
 
+    var toast = document.getElementById("tfa-gc-toast");
+    if (toast && !toast.hidden) return true;
+
     var dialogs = document.querySelectorAll('[role="dialog"], [aria-modal="true"]');
     for (var i = 0; i < dialogs.length; i++) {
       var dialog = dialogs[i];

@@ -1724,7 +1724,7 @@
     var model = modelSel.value;
     var miles = parseMiles(milesInput);
     if (!make || !model || !year) { setStatus("Pick a make, model, and year.", "error"); return; }
-    if (!(miles >= 0) || miles > 500000) { setStatus(milesError(milesInput) || "Enter the current mileage.", "error"); return; }
+    if (!(miles >= 0) || miles > 2000000) { setStatus(milesError(milesInput) || "Enter the current mileage.", "error"); return; }
     if (!state.historyUnknown && !applyValidatedHistory(miles)) return;
     var row = findCatalog(make, model);
     if (!row) { setStatus("Pick a vehicle from the list, or use a VIN.", "error"); return; }
@@ -1748,7 +1748,7 @@
     vinInput.value = vin;
     var miles = parseMiles(vinMiles);
     if (!VIN_RE.test(vin)) { setStatus("Enter a 17-character VIN. Do not use I, O, or Q.", "error"); return; }
-    if (!(miles >= 0) || miles > 500000) { setStatus(milesError(vinMiles) || "Enter the current mileage.", "error"); return; }
+    if (!(miles >= 0) || miles > 2000000) { setStatus(milesError(vinMiles) || "Enter the current mileage.", "error"); return; }
     if (!state.historyUnknown && !applyValidatedHistory(miles)) return;
     setStatus("Decoding VIN with NHTSA…", "load");
     fetchJson(DECODE_URL + encodeURIComponent(vin) + "?format=json")

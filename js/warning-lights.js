@@ -1442,6 +1442,128 @@ async function startScene() {
     return tops.every(Boolean);
   }
 
+  let ignitionUntil = 0;
+  let ignitionStart = 0;
+  let sportUntil = 0;
+  let sportTaps = [];
+  const speedoRest = {
+    glow: 0x3d8cff,
+    glowI: 1.05,
+    ring: 0x6eb0ff,
+    lamp: 0x4aa0ff
+  };
+
+  function sportActive() {
+    return sportUntil > 0 && performance.now() < sportUntil;
+  }
+
+  function projectSpeedoBox() {
+    const center = new THREE.Vector3();
+    leftGauge.getWorldPosition(center);
+    const pt = canvasPoint(center);
+    const edge = leftGauge.localToWorld(new THREE.Vector3(0.9, 0, 0.12));
+    const ept = canvasPoint(edge);
+    const r = Math.max(28, Math.hypot(ept.x - pt.x, ept.y - pt.y));
+    return { x: pt.x - r, y: pt.y - r, w: r * 2, h: r * 2 };
+  }
+
+  function pickSpeedo(clientX, clientY) {
+    const box = projectSpeedoBox();
+    const cx = box.x + box.w / 2;
+    const cy = box.y + box.h / 2;
+    return Math.hypot(clientX - cx, clientY - cy) <= box.w / 2;
+  }
+
+  function restoreSport() {
+    const glow = leftGauge.userData.backGlow;
+    const ring = leftGauge.userData.ring;
+    const lamp = leftGauge.userData.lamp;
+    const pivot = leftGauge.userData.pivot;
+    if (glow) {
+      glow.material.emissive.setHex(speedoRest.glow);
+      glow.material.emissiveIntensity = speedoRest.glowI;
+    }
+    if (ring) ring.material.emissive.setHex(speedoRest.ring);
+    if (lamp) lamp.color.setHex(speedoRest.lamp);
+    if (pivot) pivot.rotation.z = leftGauge.userData.restZ;
+  }
+
+  function applySport() {
+    const glow = leftGauge.userData.backGlow;
+    const ring = leftGauge.userData.ring;
+    const lamp = leftGauge.userData.lamp;
+    const pivot = leftGauge.userData.pivot;
+    if (glow) {
+      glow.material.emissive.setHex(0xff2a2a);
+      glow.material.emissiveIntensity = 1.85;
+    }
+    if (ring) ring.material.emissive.setHex(0xff4d4d);
+    if (lamp) lamp.color.setHex(0xff3b30);
+    if (pivot && !reduceMotion) {
+      const span = 3200;
+      const t = Math.min(1, Math.max(0, 1 - (sportUntil - performance.now()) / span));
+      pivot.rotation.z = leftGauge.userData.restZ - Math.sin(t * Math.PI) * 2.15;
+    }
+  }
+
+  function ignitionActive() {
+    return ignitionUntil > 0 && performance.now() < ignitionUntil;
+  }
+
+  function applyIgnition() {
+    const t = performance.now() - ignitionStart;
+    const bulb = reduceMotion ? t < 420 : t < 900;
+    if (bulb) {
+      Object.keys(lightNodes).forEach((key) => {
+        const item = lightNodes[key];
+        item.plate.material.opacity = 1;
+        item.glow.material.opacity = 0.42;
+        item.glow.scale.setScalar(1.38);
+        if (item.halo) {
+          item.halo.material.opacity = 0.28;
+          item.halo.visible = true;
+        }
+      });
+    }
+    const pivot = rightGauge.userData.pivot;
+    if (!pivot || reduceMotion) return;
+    let needleT = 0.1;
+    if (t > 700 && t < 1500) needleT = 0.1 + 0.75 * ((t - 700) / 800);
+    else if (t >= 1500) needleT = 0.85 - 0.75 * Math.min(1, (t - 1500) / 700);
+    pivot.rotation.z = THREE.MathUtils.degToRad(135 - needleT * 270);
+  }
+
+  function restoreIgnition() {
+    const pivot = rightGauge.userData.pivot;
+    if (pivot) pivot.rotation.z = rightGauge.userData.restZ;
+    paintLights(selectedId);
+  }
+
+  function startIgnition() {
+    ignitionStart = performance.now();
+    ignitionUntil = ignitionStart + (reduceMotion ? 500 : 2400);
+    animating = true;
+    requestRender();
+  }
+
+  function startSport() {
+    sportUntil = performance.now() + (reduceMotion ? 900 : 3200);
+    animating = true;
+    requestRender();
+    try {
+      window.dispatchEvent(new CustomEvent("tfa-garage-sport"));
+    } catch (err) {}
+  }
+
+  function onSpeedoTap() {
+    const now = Date.now();
+    sportTaps = sportTaps.filter((t) => now - t < 1500);
+    sportTaps.push(now);
+    if (sportTaps.length < 5) return;
+    sportTaps = [];
+    startSport();
+  }
+
   function pickAt(clientX, clientY) {
     const mobile = window.innerWidth <= 767;
     let best = "";
@@ -1485,6 +1607,14 @@ async function startScene() {
       btn.style.width = box.w + "px";
       btn.style.height = box.h + "px";
     });
+    const speedoBtn = hitLayer.querySelector(".tfa-gc-speedo");
+    const speedoBox = projectSpeedoBox();
+    if (speedoBtn && speedoBox) {
+      speedoBtn.style.left = speedoBox.x + speedoBox.w / 2 - canvasRect.left + "px";
+      speedoBtn.style.top = speedoBox.y + speedoBox.h / 2 - canvasRect.top + "px";
+      speedoBtn.style.width = speedoBox.w + "px";
+      speedoBtn.style.height = speedoBox.h + "px";
+    }
   }
 
   canvas.addEventListener("pointerdown", (event) => {
@@ -1541,6 +1671,7 @@ async function startScene() {
     if (!dragMoved) {
       const id = pickAt(event.clientX, event.clientY);
       if (id) selectLight(id, "", "cluster", clusterButton(id));
+      else if (pickSpeedo(event.clientX, event.clientY)) onSpeedoTap();
     }
   }
 
@@ -1591,6 +1722,7 @@ async function startScene() {
     visWatch.observe(stage || canvas);
   }
 
+  window.addEventListener("tfa-garage-ignition", () => startIgnition());
   window.addEventListener("resize", () => {
     resize();
     if (selectedId) placePanel(sheetOpen);
@@ -1615,6 +1747,12 @@ async function startScene() {
       btn.addEventListener("click", () => selectLight(info.id, "", "key", btn));
       hitLayer.appendChild(btn);
     });
+    const speedoBtn = document.createElement("button");
+    speedoBtn.type = "button";
+    speedoBtn.className = "wl-hit tfa-gc-speedo";
+    speedoBtn.setAttribute("aria-label", "Instrument gauge");
+    speedoBtn.addEventListener("click", () => onSpeedoTap());
+    hitLayer.appendChild(speedoBtn);
   }
   resize();
   camPos.copy(defaultView.pos);
@@ -1658,6 +1796,16 @@ async function startScene() {
         animating = false;
       }
     }
+    if (sportActive()) applySport();
+    else if (sportUntil) {
+      restoreSport();
+      sportUntil = 0;
+    }
+    if (ignitionActive()) applyIgnition();
+    else if (ignitionUntil) {
+      restoreIgnition();
+      ignitionUntil = 0;
+    }
     applyCamera();
     syncScreenOverlay();
     if (hoverId && tip && !tip.hidden) {
@@ -1678,7 +1826,7 @@ async function startScene() {
       ready = true;
       stage.classList.add("is-ready");
     }
-    if (animating || dragging || flashing) requestRender();
+    if (animating || dragging || flashing || sportActive() || ignitionActive()) requestRender();
   }
   await yieldFrame();
   requestRender();
@@ -1875,6 +2023,11 @@ function makeGauge(opts) {
   const lamp = new THREE.PointLight(0x4aa0ff, 0.26, 2.1, 2);
   lamp.position.set(0, 0, 0.4);
   group.add(lamp);
+  group.userData.pivot = pivot;
+  group.userData.backGlow = backGlow;
+  group.userData.ring = ring;
+  group.userData.lamp = lamp;
+  group.userData.restZ = pivot.rotation.z;
   return group;
 }
 

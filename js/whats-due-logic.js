@@ -4,7 +4,7 @@
   if (typeof module === "object" && module.exports) module.exports = api;
   root.TFAWhatsDueLogic = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
-  var MAX_MILES = 500000;
+  var MAX_MILES = 2000000;
 
   function trim(value) {
     return String(value == null ? "" : value).trim();
@@ -26,7 +26,7 @@
     }
     var n = Number(text.replace(/,/g, ""));
     if (!Number.isFinite(n) || n > MAX_MILES) {
-      return { ok: false, blank: false, value: null, error: "Enter " + label + " between 0 and 500,000 miles." };
+      return { ok: false, blank: false, value: null, error: "Enter " + label + " between 0 and 2,000,000 miles." };
     }
     return { ok: true, blank: false, value: n };
   }
