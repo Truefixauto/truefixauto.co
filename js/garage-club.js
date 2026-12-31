@@ -172,10 +172,11 @@
   }
   function rankLine() {
     var n = count();
+    var hunt = huntCount();
     var rank = rankFor(n);
-    var pct = Math.round((n / TOTAL) * 100);
+    var pct = Math.round((hunt / HUNT) * 100);
     var next = nextRank(n);
-    var line = rank.name + " · " + n + " of " + TOTAL + " found · " + pct + "% complete";
+    var line = rank.name + " · " + hunt + " of " + HUNT + " found · " + pct + "% complete";
     if (next) line += " · " + (next.min - n) + " more to reach the next rank";
     return line;
   }
@@ -198,7 +199,7 @@
     var link = document.createElement("link");
     link.id = CSS_ID;
     link.rel = "stylesheet";
-    link.href = "/css/garage-club.css?v=23";
+    link.href = "/css/garage-club.css?v=24";
     document.head.appendChild(link);
   }
   function track(name, params) {
@@ -358,18 +359,20 @@
         openPanel(egg);
       };
     }
-    var found = count();
+    var found = huntCount();
     var rarity = rarityOf(item);
+    var prog = item.legend ? "Garage Legend unlocked" : (found + " of " + HUNT + " Easter eggs");
+    var bar = item.legend ? 1 : (found / HUNT);
     toastEl.className = "tfa-gc-toast is-rarity-" + rarity;
     toastEl.querySelector(".tfa-gc-toast-badge").innerHTML = ICO[item.icon] || ICO.trophy;
     toastEl.querySelector(".tfa-gc-toast-kicker").textContent = "ACHIEVEMENT UNLOCKED";
     toastEl.querySelector(".tfa-gc-toast-name").textContent = item.name;
     toastEl.querySelector(".tfa-gc-toast-flavor").textContent = item.flavor || item.line;
-    toastEl.querySelector(".tfa-gc-toast-prog").textContent = found + " of " + TOTAL + " Easter eggs";
-    toastEl.querySelector(".tfa-gc-toast-bar i").style.transform = "scaleX(" + (found / TOTAL) + ")";
+    toastEl.querySelector(".tfa-gc-toast-prog").textContent = prog;
+    toastEl.querySelector(".tfa-gc-toast-bar i").style.transform = "scaleX(" + bar + ")";
     toastEl.setAttribute("data-egg", item.id);
     toastEl.setAttribute("data-rank", "0");
-    toastEl.setAttribute("aria-label", "Achievement unlocked: " + item.name + ". " + (item.flavor || item.line) + " " + found + " of " + TOTAL + " Easter eggs. Open Garage Club.");
+    toastEl.setAttribute("aria-label", "Achievement unlocked: " + item.name + ". " + (item.flavor || item.line) + " " + prog + ". Open Garage Club.");
     toastEl.hidden = false;
     toastEl.classList.remove("is-out");
     var badge = toastEl.querySelector(".tfa-gc-toast-badge");
@@ -647,7 +650,7 @@
     return "https://truefixauto.co/#garage-club";
   }
   function shareText() {
-    return "I found all 16 TrueFix Garage Club Easter eggs. Think you can find them all?";
+    return "I found all 15 TrueFix Garage Club Easter eggs. Think you can find them all?";
   }
   function drawShareCard(done) {
     var canvas = document.createElement("canvas");
@@ -702,7 +705,7 @@
       ctx.fillText("GARAGE LEGEND", 540, 600);
       ctx.fillStyle = "#1a2218";
       ctx.font = "800 72px Barlow, sans-serif";
-      ctx.fillText("16 / 16", 540, 700);
+      ctx.fillText("15 / 15", 540, 700);
       ctx.font = "700 40px Barlow, sans-serif";
       ctx.fillText("All Easter eggs found.", 540, 780);
       ctx.fillStyle = "#3d4a38";
@@ -726,7 +729,7 @@
     } else fail();
   }
   function challengeFriend(status) {
-    var text = "I found " + count() + " of 16 Easter eggs on truefixauto.co. Think you can find them all?";
+    var text = "I found " + huntCount() + " of 15 Easter eggs on truefixauto.co. Think you can find them all?";
     var link = shareUrl();
     if (navigator.share) {
       navigator.share({ title: "TrueFix Garage Club", text: text, url: link }).catch(function () {
@@ -784,7 +787,7 @@
       '<div class="tfa-gc-trophy" aria-hidden="true">' + ICO.trophy + '</div>' +
       '<p class="tfa-gc-legend-kicker">LEGENDARY ACHIEVEMENT</p>' +
       '<h2>Welcome to the Legends.</h2>' +
-      '<p class="tfa-gc-legend-count">16 / 16</p>' +
+      '<p class="tfa-gc-legend-count">15 / 15</p>' +
       '<p class="tfa-gc-prize">You\'ve explored every corner of TrueFix.</p>' +
       '<p class="tfa-gc-legend-line">You\'re officially a Garage Legend.</p>' +
       '<p class="tfa-gc-code">' + code + "</p>" +
@@ -801,7 +804,7 @@
       '<img src="/img/logo-transparent-v2.png?v=7" alt="TrueFix Auto" width="204" height="112">' +
       '<div class="tfa-gc-share-trophy" aria-hidden="true">' + ICO.trophy + "</div>" +
       "<strong>GARAGE LEGEND</strong>" +
-      "<b>16 / 16</b>" +
+      "<b>15 / 15</b>" +
       "<p>All Easter eggs found.</p>" +
       "<p>Think you can find them all?</p>" +
       "<span>truefixauto.co</span>" +
@@ -968,7 +971,7 @@
     var rankEl = panelEl.querySelector(".tfa-gc-rankline");
     if (rankEl) rankEl.textContent = rankLine();
     var countEl = panelEl.querySelector(".tfa-gc-count");
-    if (countEl) countEl.textContent = count() + " / " + TOTAL;
+    if (countEl) countEl.textContent = huntCount() + " / " + HUNT;
     var ladder = panelEl.querySelector(".tfa-gc-ladder");
     if (ladder) {
       var n = count();
@@ -997,7 +1000,7 @@
   function fillMeter() {
     var bar = panelEl && panelEl.querySelector(".tfa-gc-meter i");
     if (!bar) return;
-    var pct = count() / TOTAL;
+    var pct = huntCount() / HUNT;
     if (reducedMotion()) {
       bar.style.transform = "scaleX(" + pct + ")";
       return;
@@ -1017,7 +1020,7 @@
       panelEl.id = "tfa-gc-panel";
       panelEl.className = "tfa-gc-panel";
       panelEl.hidden = true;
-      panelEl.innerHTML = '<div class="tfa-gc-card" role="dialog" aria-modal="true" aria-labelledby="tfa-gc-title"><div class="tfa-gc-sticky"><button type="button" class="tfa-gc-close" aria-label="Close Garage Club">&times;</button><div class="tfa-gc-head"><h2 id="tfa-gc-title">' + ICO.trophy + " TrueFix Garage Club</h2><p class=\"tfa-gc-count\"></p></div><p class=\"tfa-gc-rankline\"></p><div class=\"tfa-gc-meter\" aria-hidden=\"true\"><i></i></div></div><p class=\"tfa-gc-rules-link\"><a href=\"/terms.html#garage-club-prize-rules\">Prize rules &amp; FAQ</a></p><div class=\"tfa-gc-ladder\" aria-label=\"Rank ladder\"></div><p class=\"tfa-gc-flip-hint\">Tap a badge to flip it for a hint.</p><div class=\"tfa-gc-filters\" role=\"group\" aria-label=\"Filter badges\"><button type=\"button\" data-filter=\"all\" aria-pressed=\"true\">All</button><button type=\"button\" data-filter=\"found\" aria-pressed=\"false\">Found</button><button type=\"button\" data-filter=\"missing\" aria-pressed=\"false\">Not found</button></div><button type=\"button\" class=\"tfa-gc-challenge\">Challenge a friend</button><p class=\"tfa-gc-challenge-status\" role=\"status\"></p><div class=\"tfa-gc-grid\"></div></div>";
+      panelEl.innerHTML = '<div class="tfa-gc-card" role="dialog" aria-modal="true" aria-labelledby="tfa-gc-title"><div class="tfa-gc-sticky"><button type="button" class="tfa-gc-close" aria-label="Close Garage Club">&times;</button><div class="tfa-gc-head"><h2 id="tfa-gc-title">' + ICO.trophy + " TrueFix Garage Club</h2><p class=\"tfa-gc-count\"></p></div><p class=\"tfa-gc-rankline\"></p><div class=\"tfa-gc-meter\" aria-hidden=\"true\"><i></i></div><p class=\"tfa-gc-rules-link\"><a href=\"/terms.html#garage-club-prize-rules\">Prize rules &amp; FAQ</a></p></div><div class=\"tfa-gc-ladder\" aria-label=\"Rank ladder\"></div><p class=\"tfa-gc-flip-hint\">Tap a badge to flip it for a hint.</p><div class=\"tfa-gc-filters\" role=\"group\" aria-label=\"Filter badges\"><button type=\"button\" data-filter=\"all\" aria-pressed=\"true\">All</button><button type=\"button\" data-filter=\"found\" aria-pressed=\"false\">Found</button><button type=\"button\" data-filter=\"missing\" aria-pressed=\"false\">Not found</button></div><button type=\"button\" class=\"tfa-gc-challenge\">Challenge a friend</button><p class=\"tfa-gc-challenge-status\" role=\"status\"></p><div class=\"tfa-gc-grid\"></div></div>";
       panelEl.querySelector(".tfa-gc-challenge").addEventListener("click", function () {
         challengeFriend(panelEl.querySelector(".tfa-gc-challenge-status"));
       });
