@@ -68,7 +68,7 @@
     { id: "princess", name: "Princess Spotter", hints: ["This one is well hidden.", "She is not on every page.", "On Careers, tap Princess when she peeks nearby."], line: "Princess, 16 years young, has supervised this garage longer than most mechanics.", flavor: "Princess has been supervising longer than most of us.", icon: "crown", rarity: "epic" },
     { id: "socket", name: "Socket Hunter", hints: ["Every mechanic has lost one.", "Sometimes things fall to the bottom.", "Look near the website footer."], line: "You found it! Every mechanic has lost one of these.", flavor: "You finally found the missing 10mm!", icon: "socket", rarity: "common" },
     { id: "turbo-boost", name: "Turbo Boost", hints: ["Search can wake a boost gauge.", "Open search and type a short car word.", "Search for turbo, then hold the accelerator until the gauge is full."], line: "Full boost. Nice and easy.", flavor: "The needle hit the top.", icon: "boost", rarity: "common" },
-    { id: "secret-toolbox", name: "Secret Toolbox", hints: ["A small red toolbox is hiding with the helpers.", "Open the Toolbox page.", "On Toolbox, open the little red toolbox and tap the golden wrench."], line: "You found the golden wrench.", flavor: "The golden wrench was in the drawer.", icon: "drawers", rarity: "common" },
+    { id: "secret-toolbox", name: "Secret Toolbox", hints: ["A small red toolbox is hiding on the Toolbox page.", "Look above the big green chest, not on its drawers.", "Tap the small red toolbox, open a drawer, and tap the golden wrench."], line: "You found the golden wrench.", flavor: "The golden wrench was in the drawer.", icon: "drawers", rarity: "common" },
     { id: "start-engine", name: "Start Your Engine", hints: ["The warning-light cluster can wake up.", "Open Dashboard Warning Lights.", "On Warning Lights, press the small START button."], line: "The cluster lit up and settled at idle.", flavor: "Bulb check. Then a smooth idle.", icon: "ignition", rarity: "rare" },
     { id: "million-mile", name: "Million Miler", hints: ["What's Due can go farther than most odometers.", "Open What's Due and enter a very high mileage.", "Enter 1,000,000 miles on What's Due."], line: "At this point, your car deserves its own retirement plan.", flavor: "This odometer deserves a retirement party.", icon: "odo", rarity: "rare" },
     { id: "sport-mode", name: "Redline", hints: ["This one takes patience.", "The warning-light cluster has a hidden control.", "On Warning Lights, tap the speedometer 5 times."], line: "Sport Mode: the cluster just woke up.", flavor: "The cluster just woke up.", icon: "tach", rarity: "epic", mystery: true },
@@ -193,7 +193,7 @@
     var link = document.createElement("link");
     link.id = CSS_ID;
     link.rel = "stylesheet";
-    link.href = "/css/garage-club.css?v=17";
+    link.href = "/css/garage-club.css?v=18";
     document.head.appendChild(link);
   }
   function track(name, params) {
@@ -1403,8 +1403,9 @@
   }
   function addSecretToolbox() {
     if (fileOf() !== "toolbox.html" || document.querySelector(".tfa-gc-mini-chest")) return;
-    var host = document.querySelector(".tb-stage-card");
-    if (!host || !host.parentNode) return;
+    var stage = document.querySelector(".tb-stage-card");
+    var host = (stage && stage.parentNode) || document.querySelector("#tfa-toolbox .tb-wrap");
+    if (!host || !stage) return;
     ensureCss();
     var launch = document.createElement("button");
     launch.type = "button";
@@ -1470,7 +1471,7 @@
       document.documentElement.classList.add("tfa-gc-game-open");
       panel.querySelector(".tfa-gc-game-x").focus();
     });
-    host.parentNode.insertBefore(launch, host.nextSibling);
+    host.insertBefore(launch, stage);
   }
   function addHonk() {
     var path = String(location.pathname || "");
