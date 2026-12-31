@@ -330,27 +330,245 @@
     });
   }
 
-  function bindStepper() {
-    var buttons = document.querySelectorAll(".fleet-step");
-    var details = document.querySelectorAll("#fleet-step-details p");
-    var bar = $("fleet-stepper-progress");
-    function show(step) {
-      for (var i = 0; i < buttons.length; i++) {
-        var on = buttons[i].getAttribute("data-step") === String(step);
-        buttons[i].classList.toggle("is-active", on);
-        buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
-      }
-      for (var j = 0; j < details.length; j++) {
-        details[j].classList.toggle("is-active", details[j].getAttribute("data-step") === String(step));
-      }
-      if (bar) bar.style.width = ((Number(step) - 1) / 3) * 100 + "%";
+  function bindFleetRoad() {
+    var board = document.querySelector("#fleet-how .path-board");
+    var track = document.getElementById("fleet-road-track");
+    var center = document.getElementById("fleet-road-center");
+    var mobileSvg = document.querySelector("#fleet-how .path-road-mobile");
+    var mobileTrack = document.querySelector("#fleet-how .path-road-mobile-track");
+    var mobileCenter = document.querySelector("#fleet-how .path-road-mobile-center");
+    var pickup = document.querySelector("#fleet-how .fleet-convoy-pickup");
+    var van = document.querySelector("#fleet-how .fleet-convoy-van");
+    var box = document.querySelector("#fleet-how .fleet-convoy-box");
+    var steps = Array.prototype.slice.call(document.querySelectorAll("#fleet-how .path-step"));
+    if (!board || !track || !pickup || !van || !box || steps.length < 4) return;
+
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var mobile = window.matchMedia("(max-width: 640px)");
+    var vehicles = [
+      { el: pickup, lag: 0 },
+      { el: van, lag: 0.13 },
+      { el: box, lag: 0.27 }
+    ];
+    var DURATION = 12000;
+    var START = 0.28;
+    var raf = 0;
+    var elapsed = 0;
+    var lastNow = 0;
+    var inView = true;
+    var pageHidden = document.visibilityState === "hidden";
+    var nodeProgress = [0.12, 0.38, 0.64, 0.9];
+
+    function fmt(n) {
+      return (Math.round(n * 10) / 10).toFixed(1);
     }
-    for (var i = 0; i < buttons.length; i++) {
-      buttons[i].addEventListener("click", function () {
-        show(this.getAttribute("data-step"));
+
+    function nodeCenters() {
+      var boardBox = board.getBoundingClientRect();
+      return Array.prototype.slice.call(board.querySelectorAll(".path-node")).map(function (node) {
+        var box = node.getBoundingClientRect();
+        return {
+          cx: box.left + box.width / 2 - boardBox.left,
+          cy: box.top + box.height / 2 - boardBox.top
+        };
       });
     }
-    show(1);
+
+    function sizeSvg(svg, width, height, pad) {
+      svg.setAttribute("viewBox", (-pad) + " " + (-pad) + " " + (width + pad * 2) + " " + (height + pad * 2));
+      svg.setAttribute("preserveAspectRatio", "none");
+      svg.style.left = (-pad) + "px";
+      svg.style.top = (-pad) + "px";
+      svg.style.width = (width + pad * 2) + "px";
+      svg.style.height = (height + pad * 2) + "px";
+    }
+
+    function buildDesktopRoad() {
+      var boardBox = board.getBoundingClientRect();
+      var width = Math.max(1, Math.round(boardBox.width));
+      var height = Math.max(1, Math.round(boardBox.height));
+      var pad = 12;
+      var roadSvg = track.ownerSVGElement;
+      sizeSvg(roadSvg, width, height, pad);
+      var nodes = nodeCenters();
+      if (nodes.length < 2) return;
+      var y = nodes.reduce(function (sum, node) { return sum + node.cy; }, 0) / nodes.length;
+      var startX = Math.max(18, nodes[0].cx - 36);
+      var endX = Math.min(width - 18, nodes[nodes.length - 1].cx + 36);
+      var d = "M" + fmt(startX) + " " + fmt(y) + " H" + fmt(endX);
+      track.setAttribute("d", d);
+      if (center) center.setAttribute("d", d);
+    }
+
+    function buildMobileRoad() {
+      if (!mobileSvg || !mobileTrack || !mobileCenter) return;
+      var boardBox = board.getBoundingClientRect();
+      var width = Math.max(1, Math.round(boardBox.width));
+      var height = Math.max(1, Math.round(boardBox.height));
+      var pad = 16;
+      sizeSvg(mobileSvg, width, height, pad);
+      var nodes = nodeCenters();
+      if (nodes.length < 2) return;
+      var roadX = Math.max(14, Math.min(24, nodes[0].cx - 48));
+      var d = "M" + fmt(roadX) + " " + fmt(Math.max(8, nodes[0].cy - 18));
+      for (var i = 0; i < nodes.length; i++) {
+        d += " L" + fmt(roadX) + " " + fmt(nodes[i].cy);
+      }
+      d += " L" + fmt(roadX) + " " + fmt(Math.min(height - 8, nodes[nodes.length - 1].cy + 18));
+      mobileTrack.setAttribute("d", d);
+      mobileCenter.setAttribute("d", d);
+    }
+
+    function activeTrack() {
+      return mobile.matches && mobileTrack && mobileTrack.getAttribute("d") ? mobileTrack : track;
+    }
+
+    function pointOnPath(path, progress) {
+      var svg = path.ownerSVGElement;
+      var len = path.getTotalLength();
+      if (!len) return null;
+      var clamped = Math.max(0, Math.min(1, progress));
+      var dist = len * clamped;
+      var point = path.getPointAtLength(dist);
+      var look = 3;
+      var ahead = Math.min(len, dist + look);
+      var behind = Math.max(0, ahead - look);
+      if (ahead - behind < 0.5) {
+        ahead = len;
+        behind = Math.max(0, len - look);
+      }
+      var next = path.getPointAtLength(ahead);
+      var prev = path.getPointAtLength(behind);
+      var svgBox = svg.getBoundingClientRect();
+      var boardBox = board.getBoundingClientRect();
+      var vb = svg.viewBox.baseVal;
+      var scaleX = vb.width ? svgBox.width / vb.width : 1;
+      var scaleY = vb.height ? svgBox.height / vb.height : 1;
+      return {
+        x: (point.x - vb.x) * scaleX + (svgBox.left - boardBox.left),
+        y: (point.y - vb.y) * scaleY + (svgBox.top - boardBox.top),
+        angle: Math.atan2((next.y - prev.y) * scaleY, (next.x - prev.x) * scaleX) * 180 / Math.PI
+      };
+    }
+
+    function measureNodes() {
+      var path = activeTrack();
+      var len = path.getTotalLength();
+      if (!len) return;
+      var nodes = nodeCenters();
+      var boardBox = board.getBoundingClientRect();
+      nodeProgress = nodes.map(function (node) {
+        var best = 0;
+        var bestDist = Infinity;
+        for (var i = 0; i <= 80; i++) {
+          var t = i / 80;
+          var pt = path.getPointAtLength(len * t);
+          var svg = path.ownerSVGElement;
+          var svgBox = svg.getBoundingClientRect();
+          var vb = svg.viewBox.baseVal;
+          var scaleX = vb.width ? svgBox.width / vb.width : 1;
+          var scaleY = vb.height ? svgBox.height / vb.height : 1;
+          var x = (pt.x - vb.x) * scaleX + (svgBox.left - boardBox.left);
+          var y = (pt.y - vb.y) * scaleY + (svgBox.top - boardBox.top);
+          var dx = x - node.cx;
+          var dy = y - node.cy;
+          var dist = dx * dx + dy * dy;
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = t;
+          }
+        }
+        return best;
+      });
+    }
+
+    function lightSteps(lead) {
+      for (var i = 0; i < steps.length; i++) {
+        var lit = lead + 0.012 >= nodeProgress[i];
+        steps[i].classList.toggle("is-lit", lit);
+      }
+    }
+
+    function placeVehicle(vehicle, lead) {
+      var pose = pointOnPath(activeTrack(), Math.max(0, lead - vehicle.lag));
+      if (!pose) return;
+      vehicle.el.style.transform = "translate(" + pose.x + "px," + pose.y + "px) rotate(" + pose.angle + "deg)";
+    }
+
+    function paint(lead) {
+      for (var i = 0; i < vehicles.length; i++) placeVehicle(vehicles[i], lead);
+      lightSteps(lead);
+    }
+
+    function canRun() {
+      return inView && !pageHidden && !reduce.matches;
+    }
+
+    function tick(now) {
+      if (!canRun()) {
+        raf = 0;
+        lastNow = 0;
+        return;
+      }
+      if (!lastNow) lastNow = now;
+      elapsed += now - lastNow;
+      lastNow = now;
+      paint(START + ((elapsed / DURATION) % (1 - START)));
+      raf = window.requestAnimationFrame(tick);
+    }
+
+    function pauseLoop() {
+      if (raf) window.cancelAnimationFrame(raf);
+      raf = 0;
+      lastNow = 0;
+    }
+
+    function resumeLoop() {
+      if (raf || !canRun()) return;
+      lastNow = 0;
+      raf = window.requestAnimationFrame(tick);
+    }
+
+    function showFinal() {
+      paint(1);
+      for (var i = 0; i < steps.length; i++) steps[i].classList.add("is-lit");
+    }
+
+    function start() {
+      pauseLoop();
+      if (mobile.matches) buildMobileRoad();
+      else buildDesktopRoad();
+      measureNodes();
+      if (reduce.matches) {
+        showFinal();
+        return;
+      }
+      if (canRun()) resumeLoop();
+      else paint(START + ((elapsed / DURATION) % (1 - START)));
+    }
+
+    start();
+    window.addEventListener("load", start);
+    window.addEventListener("resize", start);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
+    if (reduce.addEventListener) reduce.addEventListener("change", start);
+    if (mobile.addEventListener) mobile.addEventListener("change", start);
+    document.addEventListener("visibilitychange", function () {
+      pageHidden = document.visibilityState === "hidden";
+      if (pageHidden) pauseLoop();
+      else resumeLoop();
+    });
+    if ("IntersectionObserver" in window) {
+      var section = document.getElementById("fleet-how") || board;
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          inView = entry.isIntersecting;
+          if (inView) resumeLoop();
+          else pauseLoop();
+        });
+      }, { rootMargin: "100px", threshold: 0 });
+      observer.observe(section);
+    }
   }
 
   function bindReveal() {
@@ -424,7 +642,7 @@
     bindSheet();
     bindIndustries();
     bindIndustryPrefill();
-    bindStepper();
+    bindFleetRoad();
     bindReveal();
     bindCalc();
     bindCallClearance();
