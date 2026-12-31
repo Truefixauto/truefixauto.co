@@ -392,11 +392,8 @@ p, li, label, summary { color: inherit; background: transparent; }
 }
 .nav-drop-btn[aria-current="page"], .nav-drop-btn:hover { color: #fff; }
 .nav-links a.nav-drop-btn { display: inline-block; line-height: normal; padding: 8px 0; font-size: 13px; letter-spacing: 0.1em; }
-@media (min-width: 901px) and (max-width: 1046px) {
-  .nav-links { column-gap: 8px; }
-  .nav-links a,
-  .nav-drop-btn,
-  .nav-links a.nav-drop-btn { letter-spacing: 0.05em; }
+@media (min-width: 901px) {
+  .nav-links { gap: 8px 11px; }
 }
 .nav-mega {
   display: none;
@@ -2325,15 +2322,12 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 @media (min-width: 901px) and (max-width: 1239px) {
   .nav .wrap { justify-content: flex-start; gap: 8px; }
   .nav-logo, .nav-links { flex-shrink: 0; }
-  .nav-links { margin-left: auto; gap: 6px 6px; }
-  .nav-links a, .nav-drop-btn, .nav-links a.nav-drop-btn { letter-spacing: 0.03em; }
+  .nav-links { margin-left: auto; }
   .nav .wrap > .sat-cel { width: 76px; height: 48px; margin: 0 0 0 6px; }
   .sat-cel .sat-cel-txt span { font-size: 10.5px; }
 }
 @media (min-width: 901px) and (max-width: 989px) {
   .nav .wrap { gap: 4px; }
-  .nav-links { gap: 6px 2px; }
-  .nav-links a, .nav-drop-btn, .nav-links a.nav-drop-btn { letter-spacing: 0.01em; }
   .nav .wrap > .sat-cel { width: 64px; height: 41px; margin: 0 0 0 4px; }
   .sat-cel .sat-cel-txt span { font-size: 9px; }
 }
@@ -2967,8 +2961,6 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
   .nav-actions .btn { padding: 8px 12px; font-size: 13px; }
 }
 @media (min-width: 901px) and (max-width: 1439px) {
-  .nav-links { gap: 6px 7px; }
-  .nav-links a, .nav-drop-btn, .nav-links a.nav-drop-btn { letter-spacing: 0.04em; font-size: 12px; }
   .nav .vet-badge { width: 52px; height: 52px; }
   .nav .wrap > .sat-cel { width: 78px; height: 50px; }
   .nav-actions .nav-call { display: none; }
@@ -3031,13 +3023,7 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 @media (min-width: 901px) and (max-width: 1100px) {
   .nav .wrap { gap: 4px; padding-left: 10px; padding-right: 10px; }
   .nav-logo img { height: 56px; width: auto; }
-  .nav-links { gap: 2px 2px; min-width: 0; flex-shrink: 1; }
-  .nav-links a, .nav-drop-btn, .nav-links a.nav-drop-btn {
-    font-size: 11px;
-    letter-spacing: 0.01em;
-    padding-left: 3px;
-    padding-right: 3px;
-  }
+  .nav-links { min-width: 0; }
   .nav .wrap > .sat-cel { width: 58px; height: 38px; }
   .nav .sat-cel .sat-cel-txt span { font-size: 8px; }
   .nav-actions { gap: 6px; }
@@ -3452,29 +3438,6 @@ form.tfa-form-disabled button {
     content: "▾";
     margin-left: 4px;
     letter-spacing: 0;
-  }
-}
-@media (min-width: 901px) and (max-width: 1439px) {
-  .nav .nav-links > a,
-  .nav .nav-links > .nav-drop > .nav-drop-btn {
-    font-size: 12px;
-    line-height: 12px;
-    letter-spacing: 0px;
-  }
-}
-@media (min-width: 901px) and (max-width: 1100px) {
-  .nav .nav-links > a,
-  .nav .nav-links > .nav-drop > .nav-drop-btn {
-    font-size: 11px;
-    line-height: 11px;
-    letter-spacing: 0px;
-    padding: 0 1px;
-  }
-  html[lang="es"] .nav .nav-links > a,
-  html[lang="es"] .nav .nav-links > .nav-drop > .nav-drop-btn {
-    font-size: 10px;
-    line-height: 10px;
-    letter-spacing: 0px;
   }
 }
 @media (min-width: 1440px) {
