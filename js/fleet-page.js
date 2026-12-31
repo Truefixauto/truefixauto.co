@@ -339,19 +339,17 @@
     var mobileCenter = document.querySelector("#fleet-how .path-road-mobile-center");
     var pickup = document.querySelector("#fleet-how .fleet-convoy-pickup");
     var van = document.querySelector("#fleet-how .fleet-convoy-van");
-    var box = document.querySelector("#fleet-how .fleet-convoy-box");
     var steps = Array.prototype.slice.call(document.querySelectorAll("#fleet-how .path-step"));
-    if (!board || !track || !pickup || !van || !box || steps.length < 4) return;
+    if (!board || !track || !pickup || !van || steps.length < 4) return;
 
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     var mobile = window.matchMedia("(max-width: 640px)");
     var vehicles = [
       { el: pickup, lag: 0 },
-      { el: van, lag: 0.13 },
-      { el: box, lag: 0.27 }
+      { el: van, lag: 0.16 }
     ];
     var DURATION = 12000;
-    var START = 0.28;
+    var START = 0.22;
     var raf = 0;
     var elapsed = 0;
     var lastNow = 0;
@@ -369,9 +367,21 @@
         var box = node.getBoundingClientRect();
         return {
           cx: box.left + box.width / 2 - boardBox.left,
-          cy: box.top + box.height / 2 - boardBox.top
+          cy: box.top + box.height / 2 - boardBox.top,
+          r: box.width / 2,
+          top: box.top - boardBox.top,
+          bottom: box.bottom - boardBox.top
         };
       });
+    }
+
+    function setEvenSpacing() {
+      var path = activeTrack();
+      var len = path.getTotalLength();
+      if (!len) return;
+      var gap = mobile.matches ? 86 : 148;
+      vehicles[0].lag = 0;
+      vehicles[1].lag = Math.min(0.28, gap / len);
     }
 
     function sizeSvg(svg, width, height, pad) {
@@ -392,10 +402,19 @@
       sizeSvg(roadSvg, width, height, pad);
       var nodes = nodeCenters();
       if (nodes.length < 2) return;
-      var y = nodes.reduce(function (sum, node) { return sum + node.cy; }, 0) / nodes.length;
-      var startX = Math.max(18, nodes[0].cx - 36);
-      var endX = Math.min(width - 18, nodes[nodes.length - 1].cx + 36);
-      var d = "M" + fmt(startX) + " " + fmt(y) + " H" + fmt(endX);
+      var points = nodes.map(function (node) {
+        var y = Math.max(16, Math.min(height - 16, node.bottom + 52));
+        return { x: node.cx, y: y };
+      });
+      var d = "M" + fmt(Math.max(18, points[0].x - 36)) + " " + fmt(points[0].y);
+      d += " L" + fmt(points[0].x) + " " + fmt(points[0].y);
+      for (var i = 0; i < points.length - 1; i++) {
+        var from = points[i];
+        var to = points[i + 1];
+        var midX = (from.x + to.x) / 2;
+        d += " C" + fmt(midX) + " " + fmt(from.y) + ", " + fmt(midX) + " " + fmt(to.y) + ", " + fmt(to.x) + " " + fmt(to.y);
+      }
+      d += " L" + fmt(Math.min(width - 18, points[points.length - 1].x + 36)) + " " + fmt(points[points.length - 1].y);
       track.setAttribute("d", d);
       if (center) center.setAttribute("d", d);
     }
@@ -408,13 +427,33 @@
       var pad = 16;
       sizeSvg(mobileSvg, width, height, pad);
       var nodes = nodeCenters();
+      var labels = Array.prototype.slice.call(board.querySelectorAll(".path-step h3"));
       if (nodes.length < 2) return;
-      var roadX = Math.max(14, Math.min(24, nodes[0].cx - 48));
-      var d = "M" + fmt(roadX) + " " + fmt(Math.max(8, nodes[0].cy - 18));
-      for (var i = 0; i < nodes.length; i++) {
-        d += " L" + fmt(roadX) + " " + fmt(nodes[i].cy);
+      var labelLeft = labels.reduce(function (min, label) {
+        return Math.min(min, label.getBoundingClientRect().left - boardBox.left);
+      }, width);
+      var strokeClear = 14;
+      var minX = Math.max(-pad + strokeClear, strokeClear - boardBox.left + 4);
+      var maxX = Math.min(width - strokeClear, labelLeft - 18);
+      function curve(c1x, c1y, c2x, c2y, x, y) {
+        return " C" + fmt(c1x) + " " + fmt(c1y) + ", " + fmt(c2x) + " " + fmt(c2y) + ", " + fmt(x) + " " + fmt(y);
       }
-      d += " L" + fmt(roadX) + " " + fmt(Math.min(height - 8, nodes[nodes.length - 1].cy + 18));
+      var outer = nodes.map(function (node, index) {
+        var side = index % 2 === 0 ? 1 : -1;
+        var outX = node.cx + side * (node.r + 54);
+        if (side > 0) outX = Math.min(outX, maxX);
+        else outX = Math.max(outX, minX);
+        return { x: outX, y: node.cy };
+      });
+      var d = "M" + fmt(outer[0].x) + " " + fmt(Math.max(10, nodes[0].cy - 16));
+      d += " L" + fmt(outer[0].x) + " " + fmt(outer[0].y);
+      for (var i = 0; i < outer.length - 1; i++) {
+        var from = outer[i];
+        var to = outer[i + 1];
+        var dy = Math.max(22, Math.abs(to.y - from.y) * 0.5);
+        d += curve(from.x, from.y + dy, to.x, to.y - dy, to.x, to.y);
+      }
+      d += " L" + fmt(outer[outer.length - 1].x) + " " + fmt(Math.min(height - 10, nodes[nodes.length - 1].cy + 16));
       mobileTrack.setAttribute("d", d);
       mobileCenter.setAttribute("d", d);
     }
@@ -538,6 +577,7 @@
       pauseLoop();
       if (mobile.matches) buildMobileRoad();
       else buildDesktopRoad();
+      setEvenSpacing();
       measureNodes();
       if (reduce.matches) {
         showFinal();
