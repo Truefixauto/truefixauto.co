@@ -42,26 +42,25 @@
     { id: "mater", name: "Night Mechanic", hint: "Something that stores a charge sits near the copyright line.", line: "You found the hidden battery.", flavor: "That battery still has some charge left.", icon: "moon", rarity: "common" },
     { id: "truecrew", name: "Secret Agent", hint: "The shop mark on the home page likes a triple tap.", line: "You opened the hidden bay.", flavor: "Triple tap. The bay door noticed.", icon: "finger", rarity: "common" },
     { id: "integrity-tap", name: "Integrity Drive", hint: "The shop motto rewards a persistent tap.", line: "You tapped the shop motto.", flavor: "Persistent tapping. Integrity approved.", icon: "shield", rarity: "rare" },
-    { id: "reviews-tap", name: "Neighbor Proof", hint: "The Google rating on the home page has more to say.", line: "You tapped the review line.", flavor: "The neighbors had more to say.", icon: "star", rarity: "common" },
     { id: "veteran-tap", name: "Service Thanks", hint: "A home-page card about service has a thank-you underneath.", line: "You found the veteran thank-you.", flavor: "A thank-you was waiting under the card.", icon: "heart", rarity: "rare" },
     { id: "military-tap", name: "Service Salute", hint: "Keep exploring. This one takes patience.", line: "You found the service salute.", flavor: "Five taps. Salute received.", icon: "shield", rarity: "epic" },
     { id: "empty-bay", name: "Open Bay", hint: "An empty bay on a missing page still opens.", line: "You opened the empty bay.", flavor: "Even a missing page has an open bay.", icon: "door", rarity: "rare" },
     { id: "diesel", name: "Dog Whisperer", hint: "A shop dog peeks out on a few pages.", line: "Diesel checked the bay. The wrench stays. You can keep looking.", flavor: "Diesel checked the bay and approved.", icon: "paw", rarity: "common" },
-    { id: "princess", name: "Princess Spotter", hint: "Keep exploring. This one is well hidden.", line: "Princess, 16 years young, has supervised this garage longer than most mechanics.", flavor: "Princess has been supervising longer than most of us.", icon: "bow", rarity: "legendary" },
+    { id: "princess", name: "Princess Spotter", hint: "Keep exploring. This one is well hidden.", line: "Princess, 16 years young, has supervised this garage longer than most mechanics.", flavor: "Princess has been supervising longer than most of us.", icon: "bow", rarity: "epic" },
     { id: "socket", name: "Socket Hunter", hint: "Every mechanic has lost one of these near the footer.", line: "You found it! Every mechanic has lost one of these.", flavor: "You finally found the missing 10mm!", icon: "wrench", rarity: "common" },
     { id: "search-turbo", name: "First Gear", hint: "Try searching for a boost.", line: "Turbo engaged.", flavor: "Turbo engaged. Try not to grin.", icon: "bolt", rarity: "common" },
     { id: "search-socket", name: "Toolbox Scout", hint: "Search for the missing shop tool.", line: "We've been looking for that too.", flavor: "We've been looking for that too.", icon: "search", rarity: "common" },
-    { id: "search-integrity", name: "Detective", hint: "Search the shop motto.", line: "Thanks for stopping by. We're glad you're here.", flavor: "The motto still drives.", icon: "search", rarity: "epic" },
+    { id: "search-integrity", name: "Detective", hint: "Search the shop motto.", line: "Thanks for stopping by. We're glad you're here.", flavor: "The motto still drives.", icon: "search", rarity: "rare" },
     { id: "million-mile", name: "Million Miler", hint: "What's Due can go farther than most odometers.", line: "At this point, your car deserves its own retirement plan.", flavor: "This odometer deserves a retirement party.", icon: "gauge", rarity: "rare" },
-    { id: "sport-mode", name: "Redline", hint: "Keep exploring. This one takes patience.", line: "Sport Mode: the cluster just woke up.", flavor: "The cluster just woke up.", icon: "gauge", rarity: "legendary" },
-    { id: "garage-legend", name: "Garage Legend", hint: "Find every Easter egg in the shop.", line: "You found every TrueFix Easter egg.", flavor: "Every Easter egg. The shop is impressed.", icon: "trophy", rarity: "legendary", legend: true }
+    { id: "sport-mode", name: "Redline", hint: "Keep exploring. This one takes patience.", line: "Sport Mode: the cluster just woke up.", flavor: "The cluster just woke up.", icon: "gauge", rarity: "epic" },
+    { id: "garage-legend", name: "Garage Legend", hint: "Find the other 15 Easter eggs.", line: "You found every TrueFix Easter egg.", flavor: "Every Easter egg. The shop is impressed.", icon: "trophy", rarity: "legendary", legend: true }
   ];
   var RANKS = [
     { min: 0, name: "Rookie", icon: "key" },
     { min: 3, name: "Garage Explorer", icon: "search" },
     { min: 6, name: "Gearhead", icon: "gear" },
     { min: 9, name: "Master Mechanic", icon: "wrench" },
-    { min: 12, name: "TrueFix Elite", icon: "star" },
+    { min: 13, name: "TrueFix Elite", icon: "star" },
     { min: 16, name: "Garage Legend", icon: "trophy" }
   ];
   var RARITY_LABEL = { common: "Common", rare: "Rare", epic: "Epic", legendary: "Legendary" };
@@ -123,9 +122,12 @@
     return n;
   }
   function count() {
-    return huntCount();
+    var n = 0;
+    ACHIEVEMENTS.forEach(function (item) { if (state.unlocked[item.id]) n += 1; });
+    return n;
   }
   var HUNT = huntTotal();
+  var TOTAL = ACHIEVEMENTS.length;
   function rankFor(n) {
     var current = RANKS[0];
     for (var i = 0; i < RANKS.length; i++) {
@@ -142,9 +144,9 @@
   function rankLine() {
     var n = count();
     var rank = rankFor(n);
-    var pct = Math.round((n / HUNT) * 100);
+    var pct = Math.round((n / TOTAL) * 100);
     var next = nextRank(n);
-    var line = rank.name + " · " + n + " of " + HUNT + " found · " + pct + "% complete";
+    var line = rank.name + " · " + n + " of " + TOTAL + " found · " + pct + "% complete";
     if (next) line += " · " + (next.min - n) + " more to reach the next rank";
     return line;
   }
@@ -166,7 +168,7 @@
     var link = document.createElement("link");
     link.id = CSS_ID;
     link.rel = "stylesheet";
-    link.href = "/css/garage-club.css?v=10";
+    link.href = "/css/garage-club.css?v=11";
     document.head.appendChild(link);
   }
   function track(name, params) {
@@ -303,11 +305,11 @@
     toastEl.querySelector(".tfa-gc-toast-kicker").textContent = "ACHIEVEMENT UNLOCKED";
     toastEl.querySelector(".tfa-gc-toast-name").textContent = item.name;
     toastEl.querySelector(".tfa-gc-toast-flavor").textContent = item.flavor || item.line;
-    toastEl.querySelector(".tfa-gc-toast-prog").textContent = found + " of " + HUNT + " Easter eggs";
-    toastEl.querySelector(".tfa-gc-toast-bar i").style.transform = "scaleX(" + (found / HUNT) + ")";
+    toastEl.querySelector(".tfa-gc-toast-prog").textContent = found + " of " + TOTAL + " Easter eggs";
+    toastEl.querySelector(".tfa-gc-toast-bar i").style.transform = "scaleX(" + (found / TOTAL) + ")";
     toastEl.setAttribute("data-egg", item.id);
     toastEl.setAttribute("data-rank", "0");
-    toastEl.setAttribute("aria-label", "Achievement unlocked: " + item.name + ". " + (item.flavor || item.line) + " " + found + " of " + HUNT + " Easter eggs. Open Garage Club.");
+    toastEl.setAttribute("aria-label", "Achievement unlocked: " + item.name + ". " + (item.flavor || item.line) + " " + found + " of " + TOTAL + " Easter eggs. Open Garage Club.");
     toastEl.hidden = false;
     toastEl.classList.remove("is-out");
     var badge = toastEl.querySelector(".tfa-gc-toast-badge");
@@ -558,7 +560,7 @@
     var rankEl = panelEl.querySelector(".tfa-gc-rankline");
     if (rankEl) rankEl.textContent = rankLine();
     var countEl = panelEl.querySelector(".tfa-gc-count");
-    if (countEl) countEl.textContent = huntCount() + " / " + HUNT;
+    if (countEl) countEl.textContent = count() + " / " + TOTAL;
     var ladder = panelEl.querySelector(".tfa-gc-ladder");
     if (ladder) {
       var n = count();
@@ -580,7 +582,7 @@
   function fillMeter() {
     var bar = panelEl && panelEl.querySelector(".tfa-gc-meter i");
     if (!bar) return;
-    var pct = huntCount() / HUNT;
+    var pct = count() / TOTAL;
     if (reducedMotion()) {
       bar.style.transform = "scaleX(" + pct + ")";
       return;
@@ -820,7 +822,6 @@
       if (!note || note.hidden) return;
       var text = (note.textContent || "").replace(/\s+/g, " ");
       if (/turning wrenches the right way/i.test(text)) unlock("integrity-tap");
-      if (/Zero paid reviews/i.test(text)) unlock("reviews-tap");
       if (/Thank you for your service/i.test(text) && !/military-discount/.test(location.pathname)) unlock("veteran-tap");
     });
     noteWatch.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
@@ -856,7 +857,7 @@
   function boot() {
     pruneRemoved();
     if (state.rankSeen < 0) {
-      state.rankSeen = rankFor(huntCount()).min;
+      state.rankSeen = rankFor(count()).min;
       save();
     }
     ensureCss();
@@ -883,7 +884,7 @@
       }
     }
     window.addEventListener("resize", placeToast);
-    window.TFAGarageClub = { unlock: unlock, open: openPanel, count: huntCount, total: HUNT };
+    window.TFAGarageClub = { unlock: unlock, open: openPanel, count: count, total: TOTAL };
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
