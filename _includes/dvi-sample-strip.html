@@ -1,0 +1,14 @@
+{%- assign sample_mode = include.mode | default: "section" -%}
+{%- if sample_mode == "embed" -%}
+<div class="dvi-sample-embed">
+  {% include dvi-sample-cards.html %}
+</div>
+{%- else -%}
+<section class="dvi-sample" id="try-sample-inspection" aria-labelledby="dvi-sample-heading"{% if include.progress %} data-progress-label="{{ include.progress }}"{% endif %}>
+  <div class="wrap">
+    <h2 id="dvi-sample-heading">Try a Live Sample Digital Inspection</h2>
+    <p class="dvi-sample-lead">Open a sample TrueFix report, tap a finding, and see the same measurements and notes a customer gets after the visit.</p>
+    {% include dvi-sample-cards.html %}
+  </div>
+</section>
+{%- endif -%}
