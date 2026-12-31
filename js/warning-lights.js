@@ -105,18 +105,18 @@ const MARKS = {
 };
 
 const SERVICES = {
-  brake: [{ href: "brake-repair-colorado-springs.html", label: "Brake repair" }, { href: "brake-fluid-colorado-springs.html", label: "Brake fluid" }],
+  brake: [{ href: "brake-repair-colorado-springs.html", label: "Brake repair" }, { href: "brake-fluid-colorado-springs.html", label: "Brake fluid" }, { href: "checking-brake-fluid.html", label: "Checking brake fluid" }],
   temp: [{ href: "coolant-colorado-springs.html", label: "Coolant service" }, { href: "radiator-repair-colorado-springs.html", label: "Radiator repair" }],
   oil: [{ href: "oil-change-colorado-springs.html", label: "Oil change" }],
   trans: [{ href: "transmission-repair-colorado-springs.html", label: "Transmission repair" }, { href: "transmission-fluid-colorado-springs.html", label: "Transmission fluid" }],
   cel: [{ href: "check-engine-light-colorado-springs.html", label: "Check engine light" }, { href: "computer-diagnostics-colorado-springs.html", label: "Computer diagnostics" }],
-  battery: [{ href: "battery-replacement-colorado-springs.html", label: "Battery replacement" }, { href: "alternator-repair-colorado-springs.html", label: "Alternator repair" }],
+  battery: [{ href: "battery-replacement-colorado-springs.html", label: "Battery replacement" }, { href: "alternator-repair-colorado-springs.html", label: "Alternator repair" }, { href: "cleaning-battery-corrosion.html", label: "Cleaning battery corrosion" }],
   abs: [{ href: "abs-repair-colorado-springs.html", label: "ABS repair" }],
   steer: [{ href: "power-steering-repair-colorado-springs.html", label: "Power steering repair" }, { href: "steering-repair-colorado-springs.html", label: "Steering repair" }],
   pads: [{ href: "brake-pads-colorado-springs.html", label: "Brake pads" }],
   bulb: [{ href: "headlight-repair-colorado-springs.html", label: "Headlight repair" }],
   maint: [{ href: "maintenance-colorado-springs.html", label: "Maintenance" }],
-  washer: [{ href: "windshield-wipers-colorado-springs.html", label: "Windshield wipers" }],
+  washer: [{ href: "windshield-wipers-colorado-springs.html", label: "Windshield wipers" }, { href: "topping-off-washer-fluid.html", label: "Topping off washer fluid" }],
   glow: [{ href: "computer-diagnostics-colorado-springs.html", label: "Computer diagnostics" }],
   lamps: [{ href: "headlight-repair-colorado-springs.html", label: "Headlight repair" }],
   highbeam: [{ href: "headlight-repair-colorado-springs.html", label: "Headlight repair" }]
