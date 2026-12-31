@@ -879,19 +879,7 @@
     if (s.display === 'none' || s.visibility === 'hidden' || s.visibility === 'collapse') return null;
     var r = bar.getBoundingClientRect();
     if (r.height < 2 || r.width < 2) return null;
-    if (r.bottom < 0 || r.top > window.innerHeight) return null;
     return r;
-  }
-  function liftLauncher(bottom) {
-    var guard = 0;
-    var maxLift = Math.max(18, Math.ceil((window.innerHeight || 800) / 8));
-    root.style.bottom = bottom + 'px';
-    while (guard < maxLift && hitsTappable(launch.getBoundingClientRect())) {
-      bottom += 8;
-      root.style.bottom = bottom + 'px';
-      guard++;
-    }
-    return bottom;
   }
   function place() {
     var barBox = callbarBox();
@@ -900,8 +888,8 @@
     var bottom = barBox ? Math.ceil(barBox.height) + gap : (mobileTuck ? 12 : 16);
     root.style.right = 'auto';
     root.style.left = mobileTuck ? '10px' : '16px';
+    root.style.bottom = bottom + 'px';
     root.classList.remove('is-dock-right');
-    liftLauncher(bottom);
     syncTipClear();
   }
   function drawLeads() {
@@ -1145,7 +1133,6 @@
     window.addEventListener('resize', schedule);
     window.addEventListener('scroll', function () {
       schedulePanel();
-      syncTipClear();
     }, { passive: true });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
       place();
