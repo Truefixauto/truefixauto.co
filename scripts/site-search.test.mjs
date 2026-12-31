@@ -245,6 +245,7 @@ assert("battery testing is not a separate indexed service", !((index.pages || []
 
 async function runBrowserChecks() {
   if (!siteDir) return;
+  const staticOnly = args.includes("--static-only");
   const home = fs.readFileSync(path.join(siteDir, "index.html"), "utf8");
   const inner = fs.readFileSync(path.join(siteDir, "oil-change-colorado-springs.html"), "utf8");
   assert("homepage has search button", home.includes("tfa-search-btn"));
@@ -263,6 +264,7 @@ async function runBrowserChecks() {
     const html = fs.readFileSync(path.join(siteDir, rel), "utf8");
     assert(rel + " has search button", html.includes("tfa-search-btn"));
   }
+  if (staticOnly) return;
 
   let playwright;
   try {
@@ -303,18 +305,18 @@ async function runBrowserChecks() {
     await page.click(".tfa-search-btn");
     await page.waitForSelector("#tfa-search-input", { timeout: 5000 });
     await page.fill("#tfa-search-input", "oil change");
-    await page.waitForTimeout(150);
+    await page.waitForSelector("#tfa-search-overlay[data-ready='1'] #tfa-search-input", { timeout: 5000 });
     await page.fill("#tfa-search-input", "");
     await page.type("#tfa-search-input", "brake pads", { delay: 0 });
     await page.keyboard.press("Enter");
-    await page.waitForTimeout(400);
+    await page.waitForURL(/brake-pads-colorado-springs\.html/, { timeout: 5000 });
     assert("Enter after fast typing opens the current query", page.url().includes("brake-pads-colorado-springs.html"), page.url());
 
     await page.goto(origin + "/alignment-colorado-springs.html?no_analytics=1", { waitUntil: "domcontentloaded" });
     await page.click(".tfa-search-btn");
     await page.waitForSelector("#tfa-search-overlay[data-ready='1'] #tfa-search-input", { timeout: 5000 });
     await page.keyboard.press("Escape");
-    await page.waitForTimeout(100);
+    await page.waitForFunction(() => document.activeElement && document.activeElement.classList.contains("tfa-search-btn"));
     const focused = await page.evaluate(() => document.activeElement && document.activeElement.classList.contains("tfa-search-btn"));
     assert("Escape returns focus to the search button", focused);
   } catch (err) {

@@ -4,6 +4,7 @@
  *
  *   node scripts/site-qa.mjs --site _site
  *   node scripts/site-qa.mjs --site _site --browser
+ *   node scripts/site-qa.mjs --site _site --browser --browser-only --pages-file pages.txt --shard 1/3
  *
  * Static checks need only Node. --browser also needs Playwright Chromium.
  */
@@ -48,7 +49,13 @@ const FOOTER_SOCIAL_ORDER = [
 const args = process.argv.slice(2);
 const siteDir = path.resolve(ROOT, argValue("--site") || "_site");
 const runBrowser = args.includes("--browser");
+const browserOnly = args.includes("--browser-only");
+const skipVin = args.includes("--skip-vin");
+const vinOnly = args.includes("--vin-only");
 const browserLimit = Number(argValue("--browser-limit") || "0");
+const pagesFile = argValue("--pages-file");
+const shardSpec = argValue("--shard");
+const browserConcurrency = Math.max(1, Number(argValue("--browser-concurrency") || process.env.QA_BROWSER_CONCURRENCY || "1"));
 
 function argValue(flag) {
   const i = args.indexOf(flag);
@@ -602,6 +609,33 @@ function startServer() {
   });
 }
 
+async function waitForLayout(page) {
+  await page.evaluate(async () => {
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
+}
+
+async function mapPool(items, limit, worker) {
+  const pending = new Set();
+  for (const item of items) {
+    const task = Promise.resolve().then(() => worker(item)).finally(() => pending.delete(task));
+    pending.add(task);
+    if (pending.size >= limit) await Promise.race(pending);
+  }
+  await Promise.all(pending);
+}
+
+function parseShard(spec) {
+  if (!spec) return null;
+  const match = String(spec).match(/^(\d+)\/(\d+)$/);
+  if (!match) throw new Error(`invalid --shard ${spec}, expected i/n`);
+  const index = Number(match[1]);
+  const total = Number(match[2]);
+  if (index < 1 || total < 1 || index > total) throw new Error(`invalid --shard ${spec}`);
+  return { index, total };
+}
+
 async function runPlaywright(report) {
   let playwright;
   try {
@@ -611,12 +645,23 @@ async function runPlaywright(report) {
     return;
   }
 
-  const htmlFiles = walk(siteDir)
+  let htmlFiles = walk(siteDir)
     .filter((f) => f.endsWith(".html"))
     .filter((f) => !isRedirect(fs.readFileSync(f, "utf8")))
     .map(relSite)
     .sort();
-  const pages = browserLimit > 0 ? htmlFiles.slice(0, browserLimit) : htmlFiles;
+  if (pagesFile) {
+    const wanted = new Set(
+      fs.readFileSync(path.resolve(pagesFile), "utf8")
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean)
+    );
+    htmlFiles = htmlFiles.filter((rel) => wanted.has(rel));
+  }
+  if (browserLimit > 0) htmlFiles = htmlFiles.slice(0, browserLimit);
+  const shard = parseShard(shardSpec);
+  const pages = shard ? htmlFiles.filter((_, idx) => idx % shard.total === shard.index - 1) : htmlFiles;
   const server = await startServer();
   const { port } = server.address();
   const browser = await playwright.chromium.launch({ headless: true });
@@ -624,89 +669,100 @@ async function runPlaywright(report) {
     { name: "desktop", width: 1280, height: 800 },
     { name: "mobile", width: 390, height: 844 },
   ];
+  const runPages = !vinOnly;
+  const runVin = !skipVin && (!shard || shard.index === 1);
 
   try {
-    for (const viewport of viewports) {
-      const context = await browser.newContext({
-        viewport: { width: viewport.width, height: viewport.height },
-        userAgent: `TrueFixSiteQA Playwright ${viewport.name}`,
-      });
-      await context.route("**/*", (route) => {
+    if (runPages) {
+      console.log(`Browser pages: ${pages.length}${shard ? ` (shard ${shard.index}/${shard.total})` : ""}`);
+      for (const viewport of viewports) {
+        const context = await browser.newContext({
+          viewport: { width: viewport.width, height: viewport.height },
+          userAgent: `TrueFixSiteQA Playwright ${viewport.name}`,
+        });
+        await context.route("**/*", (route) => {
+          const url = route.request().url();
+          if (/googletagmanager\.com|google-analytics\.com|clarity\.ms|analytics\.google\.com|G-QNPCPGHSTY|znkiz37swa/i.test(url)) {
+            return route.abort();
+          }
+          return route.continue();
+        });
+        await mapPool(pages, browserConcurrency, async (rel) => {
+          report.check(`browser-${viewport.name}`);
+          const page = await context.newPage();
+          const errors = [];
+          page.on("pageerror", (err) => errors.push(String(err.message || err)));
+          page.on("console", (msg) => {
+            if (msg.type() === "error") errors.push(msg.text());
+          });
+          const url = `http://127.0.0.1:${port}/${rel === "index.html" ? "" : rel}?no_analytics=1`;
+          try {
+            await page.goto(url, { waitUntil: "load", timeout: 30000 });
+            await waitForLayout(page);
+            const overflow = await page.evaluate(() => {
+              const doc = document.documentElement;
+              return Math.max(doc.scrollWidth, document.body ? document.body.scrollWidth : 0) - window.innerWidth;
+            });
+            if (overflow > 1) report.fail(`browser-${viewport.name}`, rel, `horizontal overflow of ${overflow}px at ${viewport.width}x${viewport.height}`);
+            const realErrors = errors.filter((text) => !/googletagmanager|google-analytics|clarity\.ms|net::ERR_FAILED|Failed to load resource/i.test(text));
+            if (realErrors.length) report.fail(`browser-${viewport.name}`, rel, `JS errors: ${realErrors.slice(0, 3).join(" | ")}`);
+          } catch (err) {
+            report.fail(`browser-${viewport.name}`, rel, err.message);
+          }
+          await page.close();
+        });
+        await context.close();
+      }
+    }
+
+    if (runVin) {
+      const vinContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      await vinContext.route("**/*", (route) => {
         const url = route.request().url();
-        if (/googletagmanager\.com|google-analytics\.com|clarity\.ms|analytics\.google\.com|G-QNPCPGHSTY|znkiz37swa/i.test(url)) {
-          return route.abort();
-        }
+        if (/googletagmanager\.com|google-analytics\.com|clarity\.ms|analytics\.google\.com|G-QNPCPGHSTY|znkiz37swa/i.test(url)) return route.abort();
         return route.continue();
       });
-      for (const rel of pages) {
-        report.check(`browser-${viewport.name}`);
-        const page = await context.newPage();
-        const errors = [];
-        page.on("pageerror", (err) => errors.push(String(err.message || err)));
-        page.on("console", (msg) => {
-          if (msg.type() === "error") errors.push(msg.text());
-        });
-        const url = `http://127.0.0.1:${port}/${rel === "index.html" ? "" : rel}?no_analytics=1`;
+      const vin = "1HGCM82633A004352";
+      for (const rel of ["vin-validator.html", "recall-checker.html", "whats-due.html"]) {
+        report.check("browser-vin");
+        const page = await vinContext.newPage();
         try {
-          await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
-          await page.waitForTimeout(400);
-          const overflow = await page.evaluate(() => {
-            const doc = document.documentElement;
-            return Math.max(doc.scrollWidth, document.body ? document.body.scrollWidth : 0) - window.innerWidth;
-          });
-          if (overflow > 1) report.fail(`browser-${viewport.name}`, rel, `horizontal overflow of ${overflow}px at ${viewport.width}x${viewport.height}`);
-          const realErrors = errors.filter((text) => !/googletagmanager|google-analytics|clarity\.ms|net::ERR_FAILED|Failed to load resource/i.test(text));
-          if (realErrors.length) report.fail(`browser-${viewport.name}`, rel, `JS errors: ${realErrors.slice(0, 3).join(" | ")}`);
+          await page.goto(`http://127.0.0.1:${port}/${rel}?vin=${vin}&no_analytics=1`, { waitUntil: "domcontentloaded", timeout: 30000 });
+          await page.waitForFunction(
+            (expected) => !location.search.includes("vin=") && (sessionStorage.getItem("tfa-toolbox-vehicle") || "").includes(expected),
+            vin,
+            { timeout: 5000 }
+          );
+          const href = page.url();
+          if (href.includes(vin) || /[?&]vin=/.test(href)) {
+            report.fail("browser-vin", rel, `legacy VIN URL was left in the address bar: ${href}`);
+          }
+          const stored = await page.evaluate(() => sessionStorage.getItem("tfa-toolbox-vehicle") || "");
+          if (!stored.includes(vin)) report.fail("browser-vin", rel, "legacy VIN URL was not saved to sessionStorage");
         } catch (err) {
-          report.fail(`browser-${viewport.name}`, rel, err.message);
+          report.fail("browser-vin", rel, err.message);
         }
         await page.close();
       }
-      await context.close();
-    }
-
-    const vinContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
-    await vinContext.route("**/*", (route) => {
-      const url = route.request().url();
-      if (/googletagmanager\.com|google-analytics\.com|clarity\.ms|analytics\.google\.com|G-QNPCPGHSTY|znkiz37swa/i.test(url)) return route.abort();
-      return route.continue();
-    });
-    const vin = "1HGCM82633A004352";
-    for (const rel of ["vin-validator.html", "recall-checker.html", "whats-due.html"]) {
       report.check("browser-vin");
-      const page = await vinContext.newPage();
+      const nav = await vinContext.newPage();
       try {
-        await page.goto(`http://127.0.0.1:${port}/${rel}?vin=${vin}&no_analytics=1`, { waitUntil: "domcontentloaded", timeout: 30000 });
-        await page.waitForTimeout(500);
-        const href = page.url();
-        if (href.includes(vin) || /[?&]vin=/.test(href)) {
-          report.fail("browser-vin", rel, `legacy VIN URL was left in the address bar: ${href}`);
+        await nav.goto(`http://127.0.0.1:${port}/vin-validator.html?no_analytics=1`, { waitUntil: "domcontentloaded", timeout: 30000 });
+        await nav.fill("#vv-vin", vin);
+        await nav.click("#vv-recall");
+        await nav.waitForURL(/recall-checker\.html/, { timeout: 5000 });
+        if (nav.url().includes(vin) || /[?&]vin=/.test(nav.url())) {
+          report.fail("browser-vin", "vin-validator.html", `tool navigation put a VIN in the URL: ${nav.url()}`);
         }
-        const stored = await page.evaluate(() => sessionStorage.getItem("tfa-toolbox-vehicle") || "");
-        if (!stored.includes(vin)) report.fail("browser-vin", rel, "legacy VIN URL was not saved to sessionStorage");
+        await nav.goBack();
+        await nav.waitForURL(/vin-validator\.html/, { timeout: 5000 });
+        if (nav.url().includes(vin)) report.fail("browser-vin", "vin-validator.html", "Back restored a VIN URL");
       } catch (err) {
-        report.fail("browser-vin", rel, err.message);
+        report.fail("browser-vin", "vin-validator.html", err.message);
       }
-      await page.close();
+      await nav.close();
+      await vinContext.close();
     }
-    report.check("browser-vin");
-    const nav = await vinContext.newPage();
-    try {
-      await nav.goto(`http://127.0.0.1:${port}/vin-validator.html?no_analytics=1`, { waitUntil: "domcontentloaded", timeout: 30000 });
-      await nav.fill("#vv-vin", vin);
-      await nav.click("#vv-recall");
-      await nav.waitForTimeout(400);
-      if (nav.url().includes(vin) || /[?&]vin=/.test(nav.url())) {
-        report.fail("browser-vin", "vin-validator.html", `tool navigation put a VIN in the URL: ${nav.url()}`);
-      }
-      await nav.goBack();
-      await nav.waitForTimeout(300);
-      if (nav.url().includes(vin)) report.fail("browser-vin", "vin-validator.html", "Back restored a VIN URL");
-    } catch (err) {
-      report.fail("browser-vin", "vin-validator.html", err.message);
-    }
-    await nav.close();
-    await vinContext.close();
   } finally {
     await browser.close();
     server.close();
@@ -942,7 +998,7 @@ function printReport(report) {
   if (report.failures.length > 200) console.log(`... ${report.failures.length - 200} more`);
 }
 
-const report = runStatic();
+const report = browserOnly ? new Report() : runStatic();
 if (runBrowser) await runPlaywright(report);
 printReport(report);
 process.exit(report.failures.length ? 1 : 0);

@@ -83,7 +83,7 @@ try {
       });
     });
     const response = await page.goto(`http://127.0.0.1:${port}/${rel === "index.html" ? "" : rel}?no_analytics=1`, {
-      waitUntil: "domcontentloaded",
+      waitUntil: "load",
       timeout: 30000,
     });
     const header = response.headers()["content-security-policy-report-only"] || "";
@@ -95,7 +95,10 @@ try {
       console.log(`FAIL ${rel}: enforcing CSP header is present`);
       failures += 1;
     }
-    await page.waitForTimeout(600);
+    await page.evaluate(async () => {
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    });
     const reports = await page.evaluate(() => window.__csp || []);
     const serious = reports.filter((row) => !/googletagmanager|google-analytics|clarity\.ms/i.test(row));
     if (serious.length) {

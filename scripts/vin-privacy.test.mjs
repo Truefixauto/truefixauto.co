@@ -71,20 +71,20 @@ await context.route("**/*", (route) => {
 try {
   const decoder = await context.newPage();
   await decoder.goto(`${origin}/vin-validator.html?vin=${VIN}&no_analytics=1`, { waitUntil: "domcontentloaded" });
-  await decoder.waitForTimeout(400);
+  await decoder.waitForFunction((vin) => !location.search.includes("vin=") && document.querySelector("#vv-vin") && document.querySelector("#vv-vin").value === vin, VIN);
   assert("legacy decoder URL drops the VIN", !decoder.url().includes(VIN) && !/[?&]vin=/.test(decoder.url()), decoder.url());
   assert("decoder keeps the full VIN viewable", (await decoder.inputValue("#vv-vin")) === VIN);
   const tileText = await decoder.locator("#vv-tiles").innerText();
   assert("decoder tiles keep the full VIN viewable", tileText.replace(/\s+/g, "").includes(VIN));
   await decoder.reload({ waitUntil: "domcontentloaded" });
-  await decoder.waitForTimeout(400);
+  await decoder.waitForFunction((vin) => document.querySelector("#vv-vin") && document.querySelector("#vv-vin").value === vin && !location.search.includes("vin="), VIN);
   assert("refresh keeps the VIN without putting it back in the URL", (await decoder.inputValue("#vv-vin")) === VIN && !decoder.url().includes(VIN));
   await decoder.click("#vv-copy-vin");
   await decoder.click("#vv-recall");
-  await decoder.waitForTimeout(500);
+  await decoder.waitForURL(/recall-checker\.html/, { timeout: 5000 });
   assert("decoder to recall navigation has no VIN in the URL", decoder.url().includes("recall-checker.html") && !decoder.url().includes(VIN));
   await decoder.goBack();
-  await decoder.waitForTimeout(300);
+  await decoder.waitForURL(/vin-validator\.html/, { timeout: 5000 });
   assert("Back does not restore a VIN URL", !decoder.url().includes(VIN));
   await decoder.click("#vv-clear");
   assert("decoder Clear empties the VIN", (await decoder.inputValue("#vv-vin")) === "");
@@ -108,7 +108,7 @@ try {
     await page.goto(`${origin}/${rel}?no_analytics=1`, { waitUntil: "domcontentloaded" });
     await page.fill("[data-vin-input]", VIN);
     await page.click("[data-vin-form] button[type=submit]");
-    await page.waitForTimeout(300);
+    await page.waitForFunction(() => /••••/.test((document.querySelector("[data-vin-detail]") || {}).textContent || ""));
     const detail = (await page.locator("[data-vin-detail]").textContent()) || "";
     const fullHref = await page.locator("[data-vin-full]").getAttribute("href");
     const recallHref = await page.locator("[data-vin-recall]").getAttribute("href");
@@ -116,7 +116,7 @@ try {
     assert(`${rel} tool links have no VIN query`, !String(fullHref).includes("vin=") && !String(recallHref).includes("vin="));
     assert(`${rel} has an explicit Copy VIN button`, (await page.locator("[data-vin-copy-vin]").count()) === 1);
     await page.locator("[data-vin-recall]").click();
-    await page.waitForTimeout(400);
+    await page.waitForURL(/recall-checker\.html/, { timeout: 5000 });
     assert(`${rel} to recall keeps the VIN out of the URL`, !page.url().includes(VIN));
     await page.close();
   }
