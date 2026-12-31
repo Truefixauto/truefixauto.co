@@ -1,34 +1,52 @@
-/* Shared live sample digital inspection strip. */
+/* Shared live sample digital inspection strip.
+   Light report tokens match the clipboard sheet on sample-inspection.html. */
+:root {
+  --si-paper: #faf7f0;
+  --si-card-paper: #fff;
+  --si-chip: #f6f2e8;
+  --si-line-light: #e4dccb;
+  --si-line-strong-light: #d8d0c0;
+  --si-ink-light: #18201b;
+  --si-muted-light: #3d4a38;
+  --si-gauge-track: #efe8d8;
+  --si-good-ink: #1f7a38;
+  --si-monitor-ink: #9a6700;
+  --si-attention-ink: #b42318;
+  --si-good-bg: #e5f6ea;
+  --si-monitor-bg: #fff4d6;
+  --si-attention-bg: #fde8e6;
+  --si-vehicle: #1A4B18;
+}
 .dvi-sample {
-  background: #07090d;
-  color: #f4f7f4;
+  background: var(--cream, #F3EBDD);
+  color: var(--si-ink-light);
   padding: 30px 0;
-  border-top: 1px solid rgba(74, 222, 128, 0.28);
-  border-bottom: 1px solid rgba(74, 222, 128, 0.28);
+  border-top: 1px solid var(--si-line-strong-light);
+  border-bottom: 1px solid var(--si-line-strong-light);
 }
 .dvi-sample h2 {
   margin: 0 0 8px;
-  color: #fff;
+  color: #111;
   font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
   font-size: clamp(28px, 4vw, 40px);
   font-weight: 800;
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
-.dvi-sample-lead { margin: 0 0 16px; color: #b7c4b8; max-width: 42rem; }
+.dvi-sample-lead { margin: 0 0 16px; color: var(--si-muted-light); max-width: 42rem; }
 .dvi-sample-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 14px;
   margin: 0 0 18px;
   padding: 12px 14px;
-  border: 1px solid rgba(74, 222, 128, 0.45);
+  border: 1px solid var(--si-line-strong-light);
   border-radius: 12px;
-  background: #111613;
-  color: #e8f6e6;
+  background: var(--si-chip);
+  color: var(--si-ink-light);
   font-weight: 700;
 }
-.dvi-sample-bar strong { color: #4ade80; }
+.dvi-sample-bar strong { color: var(--si-vehicle); }
 .dvi-sample-grid {
   display: grid;
   gap: 14px;
@@ -40,35 +58,79 @@
   flex-direction: column;
   height: 100%;
   min-width: 0;
-  padding: 16px;
-  border: 1px solid rgba(74, 222, 128, 0.28);
+  padding: 14px;
+  border: 1px solid var(--si-line-light);
   border-radius: 14px;
-  background: #141a16;
-  color: #f4f7f4;
+  background: var(--si-card-paper);
+  color: var(--si-ink-light);
   text-decoration: none;
 }
 .dvi-sample-card:hover,
 .dvi-sample-card:focus-visible {
-  border-color: #4ade80;
-  box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.45), 0 0 16px rgba(74, 222, 128, 0.22);
+  border-color: var(--green-btn, #256A22);
+  box-shadow: 0 0 0 1px rgba(37, 106, 34, 0.18);
 }
 .dvi-sample-card h3 {
   margin: 8px 0 6px;
-  color: #fff;
+  color: var(--si-ink-light);
+  font-family: "Barlow", "Barlow Fallback", sans-serif;
   font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
 }
-.dvi-sample-pill {
+.dvi-sample .si-badge,
+.dvi-sample-embed .si-badge {
   display: inline-flex;
+  align-items: center;
   align-self: flex-start;
+  gap: 6px;
+  min-height: 24px;
   padding: 2px 8px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 800;
 }
-.dvi-sample-pill.is-attention { color: #f87171; background: rgba(248, 113, 113, 0.12); }
-.dvi-sample-pill.is-monitor { color: #fbbf24; background: rgba(251, 191, 36, 0.12); }
-.dvi-sample-card svg { display: block; width: 100%; max-width: 240px; height: auto; margin-top: 8px; }
-.dvi-sample-cap { margin: 4px 0 0; color: #b7c4b8; font-size: 12px; }
+.dvi-sample .si-badge::before,
+.dvi-sample-embed .si-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.dvi-sample .si-badge.is-good,
+.dvi-sample-embed .si-badge.is-good { color: var(--si-good-ink); background: var(--si-good-bg); }
+.dvi-sample .si-badge.is-monitor,
+.dvi-sample-embed .si-badge.is-monitor { color: var(--si-monitor-ink); background: var(--si-monitor-bg); }
+.dvi-sample .si-badge.is-attention,
+.dvi-sample-embed .si-badge.is-attention { color: var(--si-attention-ink); background: var(--si-attention-bg); }
+.dvi-sample .si-measure,
+.dvi-sample-embed .si-measure {
+  display: inline-block;
+  align-self: flex-start;
+  margin: 0 0 8px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--si-chip);
+  border: 1px solid var(--si-line-strong-light);
+  color: var(--si-ink-light);
+  font-size: 12px;
+  font-weight: 800;
+}
+.dvi-sample .si-note,
+.dvi-sample-embed .si-note {
+  margin: 0 0 8px;
+  color: var(--si-ink-light);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.dvi-sample .si-gauge,
+.dvi-sample-embed .si-gauge { margin: 4px 0 0; }
+.dvi-sample .si-gauge svg,
+.dvi-sample-embed .si-gauge svg { display: block; width: 100%; max-width: 240px; height: auto; }
+.dvi-sample .si-gauge-cap,
+.dvi-sample-embed .si-gauge-cap { margin: 4px 0 0; color: var(--si-muted-light); font-size: 11px; }
 .dvi-sample-cta {
   display: inline-flex;
   align-items: center;
@@ -97,7 +159,5 @@
   .dvi-sample-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 799px) {
-  .dvi-sample-grid {
-    grid-auto-rows: 1fr;
-  }
+  .dvi-sample-grid { grid-auto-rows: 1fr; }
 }

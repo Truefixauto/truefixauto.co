@@ -516,9 +516,9 @@ function runStatic() {
       const nextSection = after.match(/<section\b[^>]*>/i);
       const prevTag = prevSection ? prevSection[0] : "";
       const nextTag = nextSection ? nextSection[0] : "";
-      const dark = (tag) => /\bband\b[^"]*\bblack\b|\bdvi-sample\b/i.test(tag);
+      const dark = (tag) => /\bband\b[^"]*\bblack\b/i.test(tag);
       if (dark(prevTag) || dark(nextTag)) {
-        report.fail("toolbox-strip", rel, "Toolbox strip sits directly against a dark warranty, sample, or black section");
+        report.fail("toolbox-strip", rel, "Toolbox strip sits directly against a dark warranty or black section");
       }
       if (!nextSection) {
         report.fail("toolbox-strip", rel, "Toolbox strip is the last block before the footer");
