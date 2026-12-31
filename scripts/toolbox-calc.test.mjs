@@ -74,13 +74,13 @@ try {
   assert("oil calculator hides the result before a valid answer", hiddenBefore);
   await oil.fill("[data-oil-last]", "42000");
   await oil.fill("[data-oil-now]", "45500");
-  await oil.waitForTimeout(200);
+  await oil.waitForFunction(() => /1,500|1500/.test((document.querySelector("[data-oil-status]") || {}).textContent || ""));
   const status = (await oil.locator("[data-oil-status]").textContent()) || "";
   const next = (await oil.locator("[data-oil-next]").textContent()) || "";
   assert("oil calculator shows miles remaining", /1,500|1500/.test(status), status);
   assert("oil calculator shows next due mileage", /47,000|47000/.test(next), next);
   await oil.fill("[data-oil-now]", "41000");
-  await oil.waitForTimeout(200);
+  await oil.waitForFunction(() => /above the current mileage/i.test((document.querySelector("[data-oil-error]") || {}).textContent || ""));
   const bad = (await oil.locator("[data-oil-error]").textContent()) || "";
   const hiddenAfterBad = await oil.locator("[data-oil-result]").isHidden();
   assert("oil calculator rejects current miles below last change", /above the current mileage/i.test(bad) && hiddenAfterBad, bad);
@@ -90,7 +90,11 @@ try {
   await recall.goto(`${origin}/recall-checker.html?no_analytics=1`, { waitUntil: "domcontentloaded" });
   await recall.fill("#rc-vin", "1HGCM82633A004352");
   await recall.click("#rc-vin-form button[type=submit]");
-  await recall.waitForTimeout(800);
+  await recall.waitForFunction(() => {
+    const text = (document.querySelector("#rc-status") || {}).textContent || "";
+    const retry = document.querySelector("#rc-retry");
+    return /unavailable|try again|temporar/i.test(text) || (retry && !retry.hidden);
+  }, { timeout: 8000 });
   const recallText = (await recall.locator("#rc-status").textContent()) || "";
   const retryHidden = await recall.locator("#rc-retry").isHidden();
   assert("failed recall API shows a recoverable error", /unavailable|try again|temporar/i.test(recallText) || !retryHidden, recallText);

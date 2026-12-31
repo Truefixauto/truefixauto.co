@@ -4,50 +4,244 @@ on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    # Nightly full browser suite, 01:17 America/Denver during MST.
+    - cron: "17 8 * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: site-qa-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  PLAYWRIGHT_VERSION: "1.66.1"
+
 jobs:
-  qa:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+
+      - name: Write Gemfile
+        run: |
+          cat > Gemfile << 'EOF'
+          source "https://rubygems.org"
+          gem "github-pages", group: :jekyll_plugins
+          EOF
 
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.2"
+          bundler-cache: true
 
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
 
       - name: Build the site with Jekyll
-        run: |
-          gem install github-pages --no-document
-          cat > "$RUNNER_TEMP/Gemfile" << 'EOF'
-          source "https://rubygems.org"
-          gem "github-pages", group: :jekyll_plugins
-          EOF
-          BUNDLE_GEMFILE="$RUNNER_TEMP/Gemfile" bundle install
-          BUNDLE_GEMFILE="$RUNNER_TEMP/Gemfile" JEKYLL_ENV=production bundle exec jekyll build --source "$GITHUB_WORKSPACE" --destination "$GITHUB_WORKSPACE/_site"
+        run: JEKYLL_ENV=production bundle exec jekyll build --source "$GITHUB_WORKSPACE" --destination "$GITHUB_WORKSPACE/_site"
 
-      - name: Install Playwright Chromium
+      - name: Promo expiry build
+        run: node scripts/promo-expiry-build.test.mjs
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: _site
+          retention-days: 1
+
+  playwright:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/cache@v4
+        id: pw-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-webkit
+
+      - name: Install Playwright browsers
         run: |
-          npm install --no-save playwright
+          npm install --no-save "playwright@${PLAYWRIGHT_VERSION}"
           npx playwright install --with-deps chromium webkit
 
-      - name: Run unit, promo-expiry, and static/browser QA
+  static:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: _site
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Unit and static QA
         run: |
           node scripts/whats-due-logic.test.mjs
           node scripts/nhtsa-request.test.mjs
-          node scripts/promo-expiry-build.test.mjs
-          node scripts/site-search.test.mjs --site _site
-          node scripts/toolbox-calc.test.mjs --site _site
-          node scripts/vin-privacy.test.mjs --site _site
-          node scripts/followup-audit-checks.mjs --site _site
-          node scripts/header-width-sweep.mjs --site _site
-          node scripts/site-qa.mjs --site _site --browser
-          node scripts/csp-report-only.test.mjs --site _site
+          node scripts/site-search.test.mjs --site _site --static-only
+          node scripts/site-qa.mjs --site _site
+
+  pages:
+    needs: [build, playwright]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(github.event_name == 'pull_request' && '["1/1"]' || '["1/3","2/3","3/3"]') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: _site
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-webkit
+
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save "playwright@${PLAYWRIGHT_VERSION}"
+          npx playwright install --with-deps chromium
+
+      - name: Select browser pages
+        id: scope
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            git fetch origin "$GITHUB_BASE_REF"
+            node scripts/qa-browser-pages.mjs --site _site --scope pr --base "origin/$GITHUB_BASE_REF" --out "$RUNNER_TEMP/browser-pages.txt"
+            echo "pages_args=--pages-file $RUNNER_TEMP/browser-pages.txt" >> "$GITHUB_OUTPUT"
+          else
+            echo "pages_args=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Browser page QA
+        run: node scripts/site-qa.mjs --site _site --browser --browser-only --skip-vin --browser-concurrency 4 --shard "${{ matrix.shard }}" ${{ steps.scope.outputs.pages_args }}
+
+  header:
+    needs: [build, playwright]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: _site
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-webkit
+
+      - name: Install Playwright
+        run: |
+          npm install --no-save "playwright@${PLAYWRIGHT_VERSION}"
+          npx playwright install --with-deps ${{ matrix.engine }}
+
+      - name: Header width sweep
+        run: node scripts/header-width-sweep.mjs --site _site --engine ${{ matrix.engine }}
+
+  tools:
+    needs: [build, playwright]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: _site
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-webkit
+
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save "playwright@${PLAYWRIGHT_VERSION}"
+          npx playwright install --with-deps chromium
+
+      - name: Tool, privacy, booking, and CSP browser checks
+        run: |
+          set -euo pipefail
+          pids=()
+          run_bg() {
+            "$@" &
+            pids+=("$!")
+          }
+          run_bg node scripts/site-search.test.mjs --site _site
+          run_bg node scripts/toolbox-calc.test.mjs --site _site
+          run_bg node scripts/vin-privacy.test.mjs --site _site
+          run_bg node scripts/followup-audit-checks.mjs --site _site
+          run_bg node scripts/site-qa.mjs --site _site --browser --browser-only --vin-only
+          run_bg node scripts/csp-report-only.test.mjs --site _site
+          fail=0
+          for pid in "${pids[@]}"; do
+            if ! wait "$pid"; then
+              fail=1
+            fi
+          done
+          exit "$fail"
+
+  qa:
+    name: qa
+    if: always()
+    needs: [build, playwright, static, pages, header, tools]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Confirm every Site QA job succeeded
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          python3 - << 'PY'
+          import json, os, sys
+          needs = json.loads(os.environ["NEEDS"])
+          failed = [name for name, info in needs.items() if info.get("result") != "success"]
+          for name, info in needs.items():
+              print(f"{name}: {info.get('result')}")
+          if failed:
+              print("Failed jobs:", ", ".join(failed))
+              sys.exit(1)
+          print("All Site QA jobs succeeded")
+          PY
