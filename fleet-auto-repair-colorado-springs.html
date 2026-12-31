@@ -220,7 +220,7 @@ html.fleet-js .fleet-industry-body { display: none !important; }
 .fleet-industry-panel ul { margin: 0 0 10px; padding-left: 18px; }
 .fleet-industry-panel a { font-weight: 700; color: #439735; }
 @media (hover: hover) and (pointer: fine) {
-  .fleet-industry::after { content: "Hover for details ▾"; }
+  .fleet-industry::after { content: "View details ▾"; }
   .fleet-industry:hover,
   .fleet-industry:focus-visible {
     box-shadow: 0 0 0 2px rgba(37,106,34,.45);
@@ -373,8 +373,10 @@ html.fleet-js .fleet-industry-body { display: none !important; }
 .fleet-sheet-acts .btn,
 .fleet-sheet-acts a.btn { width: 100%; justify-content: center; text-align: center; white-space: normal; }
 #fleet-sheet-status { margin: 10px 0 0; font-weight: 600; }
-#fleet-request { scroll-margin-top: calc(var(--nav-h, 73px) + 16px); }
+#fleet-request,
+#request-fleet-account { scroll-margin-top: calc(var(--nav-h, 73px) + 16px); }
 body.fleet-page .field input,
+body.fleet-page .field select,
 body.fleet-page .field textarea,
 body.fleet-page .fleet-sheet-acts,
 body.fleet-page .fleet-sheet-acts .btn,
@@ -383,7 +385,8 @@ body.fleet-page .fleet-industry,
 body.fleet-page .fleet-industry-panel,
 body.fleet-page #fleet-calc,
 body.fleet-page #fleet-calc input,
-body.fleet-page #fleet-request {
+body.fleet-page #fleet-request,
+body.fleet-page #request-fleet-account {
   scroll-margin-bottom: 96px;
   scroll-margin-top: calc(var(--nav-h, 73px) + 12px);
 }
@@ -392,7 +395,8 @@ body.fleet-page #fleet-request {
   body.fleet-page { padding-bottom: 96px; }
   .fleet-industries,
   #fleet-calc,
-  #fleet-request { scroll-margin-bottom: 96px; }
+  #fleet-request,
+  #request-fleet-account { scroll-margin-bottom: 96px; }
 }
 .fleet-close .btns { justify-content: flex-start; }
 @media (max-width: 900px) {
@@ -508,49 +512,49 @@ html.fleet-js .fleet-step-details p.is-active { display: block; }
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="4"/><path d="M12 9V6M8 11L5 9M16 11l3-2M8 15l-3 2M16 15l3 2M9 7c1-2 5-2 6 0"/></svg>
           <h3 class="fleet-industry-label">Pest Control</h3>
         </button>
-        <div class="fleet-industry-body"><p>Pest Control Fleet Maintenance. These vans usually need:</p><ul><li>Oil changes</li><li>Brakes</li><li>Inspections</li></ul><a href="#fleet-request">Request a Fleet Account</a></div>
+        <div class="fleet-industry-body"><p>Pest Control Fleet Maintenance. These vans usually need:</p><ul><li>Oil changes</li><li>Brakes</li><li>Inspections</li></ul><a href="#request-fleet-account" data-industry="pest-control">Request a Fleet Account</a></div>
       </div>
       <div class="fleet-industry-item">
         <button type="button" class="fleet-industry" aria-expanded="false" aria-controls="fleet-industry-panel">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h16v3H4z"/><path d="M7 14V10a5 5 0 0 1 10 0v4"/><path d="M12 5v2"/></svg>
           <h3 class="fleet-industry-label">Construction</h3>
         </button>
-        <div class="fleet-industry-body"><p>Construction Truck Repair. These work trucks usually need:</p><ul><li>Diesel maintenance</li><li>Brakes</li><li>Inspections</li></ul><a href="#fleet-request">Request a Fleet Account</a></div>
+        <div class="fleet-industry-body"><p>Construction Truck Repair. These work trucks usually need:</p><ul><li>Diesel maintenance</li><li>Brakes</li><li>Inspections</li></ul><a href="#request-fleet-account" data-industry="construction">Request a Fleet Account</a></div>
       </div>
       <div class="fleet-industry-item">
         <button type="button" class="fleet-industry" aria-expanded="false" aria-controls="fleet-industry-panel">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M12 4c2 3 2 5 0 6-2-1-2-3 0-6zM20 12c-3 2-5 2-6 0 1-2 3-2 6 0zM12 20c-2-3-2-5 0-6 2 1 2 3 0 6zM4 12c3-2 5-2 6 0-1 2-3 2-6 0z"/></svg>
           <h3 class="fleet-industry-label">HVAC</h3>
         </button>
-        <div class="fleet-industry-body"><p>HVAC Fleet Maintenance. These service vans usually need:</p><ul><li>Oil changes</li><li>Brakes</li><li>Diagnostics</li></ul><a href="#fleet-request">Request a Fleet Account</a></div>
+        <div class="fleet-industry-body"><p>HVAC Fleet Maintenance. These service vans usually need:</p><ul><li>Oil changes</li><li>Brakes</li><li>Diagnostics</li></ul><a href="#request-fleet-account" data-industry="hvac">Request a Fleet Account</a></div>
       </div>
       <div class="fleet-industry-item">
         <button type="button" class="fleet-industry" aria-expanded="false" aria-controls="fleet-industry-panel">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.6 5.6L4 17l3 3 5.1-5.1a4 4 0 0 0 5.6-5.6L15 12l-3-3 2.7-2.7z"/></svg>
           <h3 class="fleet-industry-label">Plumbing</h3>
         </button>
-        <div class="fleet-industry-body"><p>Plumbing Fleet Maintenance. These vans usually need:</p><ul><li>Oil changes</li><li>Brakes</li><li>Battery checks</li></ul><a href="#fleet-request">Request a Fleet Account</a></div>
+        <div class="fleet-industry-body"><p>Plumbing Fleet Maintenance. These vans usually need:</p><ul><li>Oil changes</li><li>Brakes</li><li>Battery checks</li></ul><a href="#request-fleet-account" data-industry="plumbing">Request a Fleet Account</a></div>
       </div>
       <div class="fleet-industry-item">
         <button type="button" class="fleet-industry" aria-expanded="false" aria-controls="fleet-industry-panel">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16h11V8H3z"/><path d="M14 11h4l3 3v2h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
           <h3 class="fleet-industry-label">Delivery</h3>
         </button>
-        <div class="fleet-industry-body"><p>Delivery Van Maintenance. These vans usually need:</p><ul><li>Brakes</li><li>Oil changes</li><li>Tire rotation</li></ul><a href="#fleet-request">Request a Fleet Account</a></div>
+        <div class="fleet-industry-body"><p>Delivery Van Maintenance. These vans usually need:</p><ul><li>Brakes</li><li>Oil changes</li><li>Tire rotation</li></ul><a href="#request-fleet-account" data-industry="delivery">Request a Fleet Account</a></div>
       </div>
       <div class="fleet-industry-item">
         <button type="button" class="fleet-industry" aria-expanded="false" aria-controls="fleet-industry-panel">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c-4.5 0-7-3.2-7-7 4.2.2 7 2.6 7 7z"/><path d="M12 12c4.5 0 7-3.2 7-7-4.2.2-7 2.6-7 7z"/></svg>
           <h3 class="fleet-industry-label">Landscaping</h3>
         </button>
-        <div class="fleet-industry-body"><p>Landscaping Truck Repair. These trucks usually need:</p><ul><li>Diesel maintenance</li><li>Oil changes</li><li>Brakes</li></ul><a href="#fleet-request">Request a Fleet Account</a></div>
+        <div class="fleet-industry-body"><p>Landscaping Truck Repair. These trucks usually need:</p><ul><li>Diesel maintenance</li><li>Oil changes</li><li>Brakes</li></ul><a href="#request-fleet-account" data-industry="landscaping">Request a Fleet Account</a></div>
       </div>
       <div class="fleet-industry-item fleet-industry-other">
         <button type="button" class="fleet-industry" aria-expanded="false" aria-controls="fleet-industry-panel">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="1"/><path d="M8 8V6h8v2M9 13h6M9 16h4"/></svg>
           <h3 class="fleet-industry-label">Other Industries</h3>
         </button>
-        <div class="fleet-industry-body"><p>Don't see your industry? We maintain work vehicles for all kinds of local businesses. Tell us about your fleet.</p><a href="#fleet-request">Request a Fleet Account</a></div>
+        <div class="fleet-industry-body"><p>Don't see your industry? We maintain work vehicles for all kinds of local businesses. Tell us about your fleet.</p><a href="#request-fleet-account" data-industry="other">Request a Fleet Account</a></div>
       </div>
       <div class="fleet-industry-panel" id="fleet-industry-panel" hidden></div>
     </div>
@@ -642,10 +646,10 @@ html.fleet-js .fleet-step-details p.is-active { display: block; }
   </div>
 </section>
 
-<section class="band cream" id="fleet-request">
+<section class="band cream" id="request-fleet-account">
   <div class="wrap narrow">
     <span class="eyebrow">Fleet accounts</span>
-    <h2>Request a Fleet Account</h2>
+    <h2 id="fleet-request">Request a Fleet Account</h2>
     <p id="form-thanks" hidden>Thanks, we got your message. We'll be in touch soon.</p>
 
     <div id="fleet-form-live">
@@ -657,6 +661,18 @@ html.fleet-js .fleet-step-details p.is-active { display: block; }
         <input type="hidden" name="_next" value="https://truefixauto.co/fleet-auto-repair-colorado-springs.html?sent=1">
         <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="field">Company name <input name="company" autocomplete="organization" required data-clarity-mask="true"></label>
+        <label class="field">Industry
+          <select name="industry">
+            <option value="">Select an industry</option>
+            <option value="Pest Control">Pest Control</option>
+            <option value="Construction">Construction</option>
+            <option value="HVAC">HVAC</option>
+            <option value="Plumbing">Plumbing</option>
+            <option value="Delivery">Delivery</option>
+            <option value="Landscaping">Landscaping</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
         <label class="field">Contact name <input name="contact" autocomplete="name" required data-clarity-mask="true"></label>
         <label class="field">Phone <input name="phone" type="tel" autocomplete="tel" required data-clarity-mask="true"></label>
         <label class="field">Email <input name="email" type="email" autocomplete="email" data-clarity-mask="true"></label>
@@ -680,6 +696,18 @@ html.fleet-js .fleet-step-details p.is-active { display: block; }
       <p class="lede">Fill this in on screen, then copy it, email it, or print it. Nothing is sent from this page while the online form is down.</p>
       <form class="card" id="fleet-sheet" action="#" method="get">
         <label class="field">Company name <input name="company" autocomplete="organization" data-clarity-mask="true"></label>
+        <label class="field">Industry
+          <select name="industry">
+            <option value="">Select an industry</option>
+            <option value="Pest Control">Pest Control</option>
+            <option value="Construction">Construction</option>
+            <option value="HVAC">HVAC</option>
+            <option value="Plumbing">Plumbing</option>
+            <option value="Delivery">Delivery</option>
+            <option value="Landscaping">Landscaping</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
         <label class="field">Contact name <input name="contact" autocomplete="name" data-clarity-mask="true"></label>
         <label class="field">Phone <input name="phone" type="tel" autocomplete="tel" data-clarity-mask="true"></label>
         <label class="field">Email <input name="email" type="email" autocomplete="email" data-clarity-mask="true"></label>
@@ -731,6 +759,6 @@ html.fleet-js .fleet-step-details p.is-active { display: block; }
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
 <script>(function(){var K="tfa_fleet_sent";var f=document.getElementById("form-thanks");var fm=document.getElementById("fleet-inquiry-form");if(fm)fm.addEventListener("submit",function(){try{sessionStorage.setItem(K,"1");}catch(e){}});if(new URLSearchParams(location.search).get("sent")==="1"){var ok=false;try{ok=sessionStorage.getItem(K)==="1";sessionStorage.removeItem(K);}catch(e){}if(ok&&f){f.hidden=false;window.__tfaPendingFormSuccess="fleet";}try{var u=new URL(location.href);u.searchParams.delete("sent");history.replaceState(null,"",u.pathname+u.search+u.hash);}catch(e){}}})();</script>
 <script src="js/site.js?v=49" defer></script>
-<script src="js/fleet-page.js?v=7" defer></script>
+<script src="js/fleet-page.js?v=8" defer></script>
 </body>
 </html>

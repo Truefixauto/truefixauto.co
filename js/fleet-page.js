@@ -18,10 +18,21 @@
     return el ? String(el.value || "").trim() : "";
   }
 
+  var INDUSTRY_LABELS = {
+    "pest-control": "Pest Control",
+    "construction": "Construction",
+    "hvac": "HVAC",
+    "plumbing": "Plumbing",
+    "delivery": "Delivery",
+    "landscaping": "Landscaping",
+    "other": "Other"
+  };
+
   function sheetText(form) {
     var lines = [
       "TrueFix Auto fleet info sheet",
       "Company name: " + fieldValue(form, "company"),
+      "Industry: " + fieldValue(form, "industry"),
       "Contact name: " + fieldValue(form, "contact"),
       "Phone: " + fieldValue(form, "phone"),
       "Email: " + fieldValue(form, "email"),
@@ -205,12 +216,107 @@
     });
   }
 
+  function normalizeIndustry(raw) {
+    var key = String(raw || "").trim().toLowerCase().replace(/[_ ]+/g, "-");
+    if (INDUSTRY_LABELS[key]) return key;
+    var labels = Object.keys(INDUSTRY_LABELS);
+    for (var i = 0; i < labels.length; i++) {
+      if (INDUSTRY_LABELS[labels[i]].toLowerCase() === String(raw || "").trim().toLowerCase()) return labels[i];
+    }
+    return "";
+  }
+
+  function industryFromLocation() {
+    var search = "";
+    try { search = new URLSearchParams(location.search).get("industry") || ""; } catch (err) { search = ""; }
+    if (search) return normalizeIndustry(search);
+    var hash = String(location.hash || "");
+    var match = hash.match(/[?&]industry=([^&]+)/i);
+    if (match) return normalizeIndustry(decodeURIComponent(match[1]));
+    return "";
+  }
+
+  function setIndustry(slug) {
+    var label = INDUSTRY_LABELS[slug];
+    if (!label) return;
+    var selects = document.querySelectorAll('select[name="industry"]');
+    for (var i = 0; i < selects.length; i++) selects[i].value = label;
+    syncEmailLink();
+  }
+
+  function requestSection() {
+    return $("request-fleet-account") || $("fleet-request");
+  }
+
+  function focusFirstEmptyField() {
+    var form = formsDown() ? $("fleet-sheet") : $("fleet-inquiry-form");
+    if (!form) return;
+    var fields = form.querySelectorAll("input, select, textarea");
+    for (var i = 0; i < fields.length; i++) {
+      var el = fields[i];
+      if (!el || el.type === "hidden" || el.name === "_honey" || el.disabled) continue;
+      if (!String(el.value || "").trim()) {
+        el.focus({ preventScroll: true });
+        return;
+      }
+    }
+    var company = form.elements.company;
+    if (company && company.focus) company.focus({ preventScroll: true });
+  }
+
+  function writeIndustryUrl(slug) {
+    var hash = "#request-fleet-account" + (slug ? "?industry=" + encodeURIComponent(slug) : "");
+    var next = location.pathname + location.search + hash;
+    if (history.replaceState) history.replaceState(null, "", next);
+    else location.hash = hash;
+  }
+
+  function scrollInstant(el) {
+    if (!el) return;
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    if (el.scrollIntoView) el.scrollIntoView({ block: "start", inline: "nearest" });
+    root.style.scrollBehavior = prev;
+  }
+
+  function goToFleetRequest(slug) {
+    var key = normalizeIndustry(slug);
+    if (key) setIndustry(key);
+    writeIndustryUrl(key);
+    scrollInstant(requestSection());
+    window.setTimeout(focusFirstEmptyField, 40);
+  }
+
+  function bindIndustryPrefill() {
+    var slug = industryFromLocation();
+    if (slug) setIndustry(slug);
+    var hash = String(location.hash || "");
+    if (slug && /request-fleet-account|fleet-request/.test(hash)) {
+      var section = requestSection();
+      scrollInstant(section);
+    }
+    document.addEventListener("click", function (event) {
+      var link = event.target && event.target.closest ? event.target.closest("a[data-industry]") : null;
+      if (!link) return;
+      event.preventDefault();
+      goToFleetRequest(link.getAttribute("data-industry"));
+    });
+  }
+
   function bindCallClearance() {
     document.addEventListener("focusin", function (event) {
       var el = event.target;
-      if (!el || !el.closest || !el.closest("#fleet-request, #fleet-calc")) return;
+      if (!el || !el.closest || !el.closest("#fleet-request, #request-fleet-account, #fleet-calc")) return;
       window.setTimeout(function () {
-        if (el.scrollIntoView) el.scrollIntoView({ block: "center", inline: "nearest" });
+        var bar = document.querySelector(".callbar");
+        var box = el.getBoundingClientRect();
+        var covered = box.bottom < 8 || box.top > window.innerHeight - 8;
+        if (bar && getComputedStyle(bar).display !== "none") {
+          var barBox = bar.getBoundingClientRect();
+          if (box.bottom > barBox.top - 8) covered = true;
+        }
+        if (covered && el.scrollIntoView) el.scrollIntoView({ block: "center", inline: "nearest" });
       }, 50);
     });
   }
@@ -308,6 +414,7 @@
     applyMode();
     bindSheet();
     bindIndustries();
+    bindIndustryPrefill();
     bindStepper();
     bindReveal();
     bindCalc();
