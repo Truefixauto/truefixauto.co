@@ -31,18 +31,10 @@
       '" font-family="Barlow Condensed, Barlow, Arial, sans-serif" font-weight="800" text-anchor="' + (anchor || "middle") + '">' + text + "</text>";
   }
 
+  // Same shared side-view car used by the other TrueFix guides.
   function car(x, flip, label) {
-    var s = flip ? -1 : 1;
-    var nose = flip ? x + 18 : x + 168;
-    return '<g transform="translate(' + x + ' 0)">' +
-      '<ellipse cx="96" cy="248" rx="78" ry="12" fill="#101418"/>' +
-      '<path d="M18 196c8-46 28-78 78-86 42-6 78 10 96 42l18 28c8 12 6 28-8 34H28c-14-4-18-12-10-18z" fill="' + CAR + '"/>' +
-      '<path d="M52 128c16-22 40-32 68-30 22 2 40 14 52 34H58z" fill="#8FB7C9"/>' +
-      '<rect x="28" y="188" width="168" height="28" rx="10" fill="' + CAR2 + '"/>' +
-      '<circle cx="58" cy="214" r="22" fill="#11161A"/><circle cx="58" cy="214" r="10" fill="#6B7780"/>' +
-      '<circle cx="154" cy="214" r="22" fill="#11161A"/><circle cx="154" cy="214" r="10" fill="#6B7780"/>' +
-      '<rect x="' + (flip ? 18 : 176) + '" y="176" width="16" height="10" rx="3" fill="#E8C15A"/>' +
-      "</g>" + txt(x + 96, 278, label, WHITE, 16);
+    var center = flip ? x + 300 - 156 : x + 156;
+    return window.TFASceneKit.carSide(x, 72, { flip: flip }) + txt(center, 282, label, WHITE, 17);
   }
 
   function battery(x, y, title) {
@@ -76,13 +68,13 @@
   }
 
   function scene1() {
-    return wrap(
-      car(36, false, "DEAD CAR") +
-      car(392, true, "DONOR CAR") +
-      txt(320, 168, "GAP", MINT, 20) +
-      '<rect x="268" y="188" width="104" height="28" rx="14" fill="' + GREEN + '"/>' +
-      txt(320, 208, "PARK", WHITE, 16) +
-      txt(320, 318, "ENGINES OFF", WHITE, 18),
+    return window.TFASceneKit.wrap(
+      car(4, false, "DEAD CAR") +
+      car(336, true, "DONOR CAR") +
+      txt(320, 46, "GAP", MINT, 20) +
+      '<rect x="268" y="58" width="104" height="28" rx="14" fill="' + GREEN + '"/>' +
+      txt(320, 78, "PARK", WHITE, 16) +
+      txt(320, 322, "ENGINES OFF", WHITE, 18),
       "Two cars parked close with engines off"
     );
   }
