@@ -15,7 +15,7 @@
       bodyId: "tfa-lights",
       css: ["css/warning-lights.css?v=1", "css/copy-notes.css?v=2"],
       js: ["js/copy-notes.js?v=4"],
-      modules: ["js/warning-lights.js?v=11"]
+      modules: ["js/warning-lights.js?v=12"]
     },
     vin: {
       id: "vin",
@@ -43,7 +43,7 @@
       path: "whats-due.html",
       bodyId: "tfa-due",
       css: ["css/whats-due.css?v=21"],
-      js: ["js/toolbox-vehicle.js?v=3", "js/nhtsa-request.js?v=1", "js/whats-due-logic.js?v=2", "js/whats-due.js?v=21"]
+      js: ["js/toolbox-vehicle.js?v=3", "js/nhtsa-request.js?v=1", "js/whats-due-logic.js?v=3", "js/whats-due.js?v=22"]
     },
     recall: {
       id: "recall",

@@ -157,7 +157,7 @@ toolbox: true
         </div>
         <label for="wd-miles">Current mileage</label>
         <div class="wd-scan-row">
-          <input id="wd-miles" name="miles" type="number" inputmode="numeric" min="0" max="500000" step="1" placeholder="e.g. 60000">
+          <input id="wd-miles" name="miles" type="number" inputmode="numeric" min="0" max="2000000" step="1" placeholder="e.g. 60000">
           <button class="wd-go" type="submit">Show What's Due</button>
         </div>
       </form>
@@ -166,7 +166,7 @@ toolbox: true
         <input id="wd-vin" name="vin" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="Type or paste a VIN" data-clarity-mask="true">
         <label for="wd-vin-miles">Current mileage</label>
         <div class="wd-scan-row">
-          <input id="wd-vin-miles" name="vinMiles" type="number" inputmode="numeric" min="0" max="500000" step="1" placeholder="e.g. 60000">
+          <input id="wd-vin-miles" name="vinMiles" type="number" inputmode="numeric" min="0" max="2000000" step="1" placeholder="e.g. 60000">
           <button class="wd-go" type="submit">Show What's Due</button>
         </div>
       </form>
@@ -189,21 +189,21 @@ toolbox: true
         </div>
         <div class="wd-history-fields" id="wd-history-fields" hidden>
           <label for="wd-last-oil-mi">Last oil change mileage</label>
-          <input id="wd-last-oil-mi" type="number" inputmode="numeric" min="0" max="500000" step="1" placeholder="e.g. 54000">
+          <input id="wd-last-oil-mi" type="number" inputmode="numeric" min="0" max="2000000" step="1" placeholder="e.g. 54000">
           <label for="wd-last-oil-date">Last oil change date</label>
           <input id="wd-last-oil-date" type="date">
           <label for="wd-last-brake-mi">Last brake fluid mileage</label>
-          <input id="wd-last-brake-mi" type="number" inputmode="numeric" min="0" max="500000" step="1" placeholder="optional">
+          <input id="wd-last-brake-mi" type="number" inputmode="numeric" min="0" max="2000000" step="1" placeholder="optional">
           <label for="wd-last-brake-date">Last brake fluid date</label>
           <input id="wd-last-brake-date" type="date">
           <label for="wd-last-cool-mi">Last coolant service mileage</label>
-          <input id="wd-last-cool-mi" type="number" inputmode="numeric" min="0" max="500000" step="1" placeholder="optional">
+          <input id="wd-last-cool-mi" type="number" inputmode="numeric" min="0" max="2000000" step="1" placeholder="optional">
           <label for="wd-last-cool-date">Last coolant service date</label>
           <input id="wd-last-cool-date" type="date">
           <label for="wd-last-batt-date">Last battery test date</label>
           <input id="wd-last-batt-date" type="date">
           <label for="wd-last-plugs-mi">Last spark plug mileage</label>
-          <input id="wd-last-plugs-mi" type="number" inputmode="numeric" min="0" max="500000" step="1" placeholder="optional">
+          <input id="wd-last-plugs-mi" type="number" inputmode="numeric" min="0" max="2000000" step="1" placeholder="optional">
         </div>
       </details>
       <div class="wd-drive-block">
@@ -325,8 +325,8 @@ toolbox: true
 <script src="js/toolbox-share.js?v=8" defer></script>
 <script src="js/toolbox-vehicle.js?v=3" defer></script>
 <script src="js/nhtsa-request.js?v=1" defer></script>
-<script src="js/whats-due-logic.js?v=2" defer></script>
-<script src="js/whats-due.js?v=21" defer></script>
+<script src="js/whats-due-logic.js?v=3" defer></script>
+<script src="js/whats-due.js?v=22" defer></script>
 <script src="js/site.js?v=45" defer></script>
 </body>
 </html>
