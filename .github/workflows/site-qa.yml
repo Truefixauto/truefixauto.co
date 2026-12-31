@@ -54,6 +54,25 @@ jobs:
           path: _site
           retention-days: 1
 
+  playwright:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/cache@v4
+        id: pw-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-webkit
+
+      - name: Install Playwright browsers
+        run: |
+          npm install --no-save "playwright@${PLAYWRIGHT_VERSION}"
+          npx playwright install --with-deps chromium webkit
+
   static:
     needs: build
     runs-on: ubuntu-latest
@@ -78,7 +97,7 @@ jobs:
           node scripts/site-qa.mjs --site _site
 
   pages:
-    needs: build
+    needs: [build, playwright]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -99,10 +118,10 @@ jobs:
         with:
           node-version: "22"
 
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         with:
           path: ~/.cache/ms-playwright
-          key: ms-playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}
+          key: ms-playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-webkit
 
       - name: Install Playwright Chromium
         run: |
@@ -124,7 +143,7 @@ jobs:
         run: node scripts/site-qa.mjs --site _site --browser --browser-only --skip-vin --browser-concurrency 4 --shard "${{ matrix.shard }}" ${{ steps.scope.outputs.pages_args }}
 
   header:
-    needs: build
+    needs: [build, playwright]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -143,10 +162,10 @@ jobs:
         with:
           node-version: "22"
 
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         with:
           path: ~/.cache/ms-playwright
-          key: ms-playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}
+          key: ms-playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-webkit
 
       - name: Install Playwright
         run: |
@@ -157,7 +176,7 @@ jobs:
         run: node scripts/header-width-sweep.mjs --site _site --engine ${{ matrix.engine }}
 
   tools:
-    needs: build
+    needs: [build, playwright]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -172,10 +191,10 @@ jobs:
         with:
           node-version: "22"
 
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         with:
           path: ~/.cache/ms-playwright
-          key: ms-playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}
+          key: ms-playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-webkit
 
       - name: Install Playwright Chromium
         run: |
@@ -207,7 +226,7 @@ jobs:
   qa:
     name: qa
     if: always()
-    needs: [build, static, pages, header, tools]
+    needs: [build, playwright, static, pages, header, tools]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
