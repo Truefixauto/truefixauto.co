@@ -262,6 +262,10 @@ p, li, label, summary { color: inherit; background: transparent; }
   text-decoration: none;
   white-space: nowrap;
 }
+html[lang="es"] .nav-links a.nav-toolbox {
+  white-space: normal;
+  line-height: 1.15;
+}
 .nav-links a.nav-toolbox:hover,
 .nav-links a.nav-toolbox[aria-current="page"] {
   color: #58B83E;
@@ -3269,4 +3273,14 @@ main h2 {
 }
 @media (max-width: 340px) {
   .tfa-forms-down-acts { grid-template-columns: 1fr; }
+}
+form.tfa-form-disabled input:not([type="hidden"]),
+form.tfa-form-disabled textarea,
+form.tfa-form-disabled select,
+form.tfa-form-disabled button {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+#active-promo {
+  scroll-margin-top: calc(var(--nav-h, 73px) + 56px);
 }

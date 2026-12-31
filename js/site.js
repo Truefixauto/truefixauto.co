@@ -762,6 +762,29 @@ tfaReady(function () {
     var details = event.target && event.target.closest && event.target.closest("a.nye-details");
     if (details) track("promo_details_click", "Details");
   });
+  function revealActivePromo() {
+    if ((location.hash || "") !== "#active-promo") return;
+    var promo = document.getElementById("active-promo");
+    if (!promo) return;
+    promo.hidden = false;
+    var fold = promo.querySelector("details");
+    if (fold) fold.open = true;
+    var card = promo.querySelector(".card");
+    if (card) {
+      card.classList.add("is-open");
+      card.setAttribute("aria-expanded", "true");
+    }
+    if (promo.scrollIntoView) promo.scrollIntoView({ block: "start", inline: "nearest" });
+  }
+  function schedulePromoReveal() {
+    revealActivePromo();
+    window.setTimeout(revealActivePromo, 0);
+    window.setTimeout(revealActivePromo, 250);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", schedulePromoReveal);
+  else schedulePromoReveal();
+  window.addEventListener("hashchange", schedulePromoReveal);
+  window.addEventListener("load", schedulePromoReveal);
 
   var tools = {
     "code-lookup.html": "code_lookup",
@@ -1130,7 +1153,7 @@ tfaReady(function () {
       el.textContent = String(end);
       return function () {};
     }
-    el.textContent = "0";
+    el.textContent = String(end);
     function frame(now) {
       if (!start) start = now;
       var t = Math.min(1, (now - start) / duration);
@@ -1179,7 +1202,7 @@ tfaReady(function () {
         cancelCount = function () {};
         resetStars = function () {};
         playing = false;
-        if (num) num.textContent = reduce ? String(end) : "0";
+        if (num) num.textContent = String(end);
         if (reduce) {
           block.querySelectorAll(".tfa-review-stars span").forEach(function (star) {
             star.classList.add("is-on");
@@ -1196,7 +1219,7 @@ tfaReady(function () {
         reset();
         return;
       }
-      if (num) num.textContent = "0";
+      if (num) num.textContent = String(end);
       if (!("IntersectionObserver" in window)) {
         go();
         return;
