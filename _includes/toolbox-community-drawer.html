@@ -1,15 +1,12 @@
+{%- assign tb_home = include.home -%}
 <section class="tb-drawer" id="tb-community" aria-labelledby="tb-community-title">
-  <button class="tb-drawer-face" type="button" id="tb-drawer-toggle" aria-expanded="false" aria-controls="tb-drawer-panel">
-    <span class="tb-drawer-screws" aria-hidden="true"></span>
-    <span class="tb-drawer-kicker" id="tb-community-title">COMMUNITY RESOURCES</span>
-    <span class="tb-drawer-handle" aria-hidden="true">
-      <span class="tb-drawer-handle-bar"></span>
-    </span>
-    <span class="tb-drawer-cue">Pull to open ▾</span>
-  </button>
-  <div class="tb-drawer-panel" id="tb-drawer-panel">
-    <div class="tb-drawer-panel-inner">
-      <div class="tb-foam" role="list">
+  <div class="tb-drawer-case">
+    <span class="tb-drawer-rail tb-drawer-rail-l" aria-hidden="true"><span></span></span>
+    <span class="tb-drawer-rail tb-drawer-rail-r" aria-hidden="true"><span></span></span>
+    <div class="tb-drawer-panel" id="tb-drawer-panel">
+      <div class="tb-drawer-panel-inner">
+        <div class="tb-drawer-tray">
+      <div class="tb-foam" id="tb-community-foam" role="list">
         <a class="tb-foam-slot" href="/first-car-checklist.html" role="listitem" data-resource="checklist">
           <span class="tb-foam-icon" aria-hidden="true">
             <svg viewBox="0 0 48 48" focusable="false">
@@ -90,6 +87,7 @@
           <span class="tb-foam-title">Checking Coolant</span> <span class="tb-foam-sub">Cold overflow-tank check</span>
         </a>
       </div>
+      {%- unless tb_home -%}
 
       <article class="tb-resource" id="tb-resource-checklist" data-resource-card="checklist" hidden>
         <header class="tb-resource-head">
@@ -754,6 +752,33 @@
           <a class="tb-resource-book" href="{{ site.data.business.booking_url }}" onclick="if (typeof onShowBooking==='function'){event.preventDefault();onShowBooking('{{ site.data.business.tekmetric_shop_id }}')}">Schedule Service</a>
         </div>
       </article>
+      {%- endunless -%}
+          <div class="tb-drawer-slider" hidden>
+            <p class="tb-drawer-slider-hint">← Swipe for more guides →</p>
+            <div class="tb-drawer-dots" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
     </div>
+    <button class="tb-drawer-face" type="button" id="tb-drawer-toggle" aria-expanded="false" aria-controls="tb-drawer-panel" aria-labelledby="tb-community-title">
+      <span class="tb-drawer-screw tb-drawer-screw-1" aria-hidden="true"></span>
+      <span class="tb-drawer-screw tb-drawer-screw-2" aria-hidden="true"></span>
+      <span class="tb-drawer-screw tb-drawer-screw-3" aria-hidden="true"></span>
+      <span class="tb-drawer-screw tb-drawer-screw-4" aria-hidden="true"></span>
+      <span class="tb-drawer-kicker" id="tb-community-title">COMMUNITY RESOURCES</span>
+      <span class="tb-drawer-handle" id="tb-drawer-handle">
+        <span class="tb-drawer-handle-post tb-drawer-handle-post-l" aria-hidden="true"></span>
+        <span class="tb-drawer-handle-bar" aria-hidden="true"></span>
+        <span class="tb-drawer-handle-post tb-drawer-handle-post-r" aria-hidden="true"></span>
+      </span>
+    </button>
   </div>
+  <p class="tb-drawer-cue" id="tb-drawer-cue">Tap the handle to open</p>
+  <noscript>
+    <style>
+      .tb-drawer .tb-drawer-panel { grid-template-rows: 1fr !important; }
+      .tb-drawer .tb-drawer-rail { visibility: visible !important; }
+      .tb-drawer .tb-drawer-cue { display: none; }
+    </style>
+  </noscript>
 </section>
