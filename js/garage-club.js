@@ -93,8 +93,9 @@
   var toastEl = null;
   var panelEl = null;
   var lastFocus = null;
-  var pendingLegend = false;
-  var pendingRank = null;
+  var toastQueue = [];
+  var toastBusy = false;
+  var heldToast = null;
   var focusEgg = "";
   var filter = "all";
   var state = load();
@@ -170,12 +171,12 @@
     var link = document.createElement("link");
     link.id = CSS_ID;
     link.rel = "stylesheet";
-    link.href = "/css/garage-club.css?v=8";
+    link.href = "/css/garage-club.css?v=9";
     document.head.appendChild(link);
   }
-  function track(id) {
+  function track(name, params) {
     try {
-      if (typeof window.gtag === "function") window.gtag("event", "garage_club_unlock", { achievement_id: id });
+      if (typeof window.gtag === "function") window.gtag("event", name, params || {});
     } catch (err) {}
   }
   function maybeLegend() {
@@ -184,11 +185,8 @@
     state.unlocked["garage-legend"] = 1;
     state.fresh["garage-legend"] = 1;
     save();
-    track("garage-legend");
-    try {
-      if (typeof window.gtag === "function") window.gtag("event", "garage_club_complete", { achievement_id: "garage-legend" });
-    } catch (err) {}
-    pendingLegend = true;
+    track("achievement_unlocked", { egg_id: "garage-legend", rarity: "legendary" });
+    track("garage_club_completed");
   }
   function unlock(id) {
     var item = BY_ID[id];
@@ -196,18 +194,56 @@
     state.unlocked[id] = 1;
     state.fresh[id] = 1;
     save();
-    track(id);
+    track("achievement_unlocked", { egg_id: id, rarity: rarityOf(item) });
+    var hadLegend = !!state.unlocked["garage-legend"];
     maybeLegend();
     var nowRank = rankFor(count());
     if (state.rankSeen < 0) state.rankSeen = 0;
+    toastQueue.push({ item: item });
     if (nowRank.min > state.rankSeen) {
       state.rankSeen = nowRank.min;
-      pendingRank = nowRank;
       save();
+      track("garage_rank_up", { rank: nowRank.name });
+      toastQueue.push({ rank: nowRank });
     }
-    showToast(item);
+    if (!hadLegend && state.unlocked["garage-legend"]) toastQueue.push({ item: BY_ID["garage-legend"] });
+    pumpToasts();
     renderPanel();
     return true;
+  }
+
+  function eggPopupOpen() {
+    var nodes = document.querySelectorAll(".tfa-note, .tfa-stamp, .tfa-10mm-toast, .tfa-cel-toast, .tfa-insider, #tfa-search-overlay");
+    for (var i = 0; i < nodes.length; i++) {
+      if (!nodes[i].hidden) return true;
+    }
+    return false;
+  }
+
+  function pumpToasts() {
+    if (toastBusy || eggPopupOpen()) return;
+    var next = heldToast || toastQueue.shift();
+    heldToast = null;
+    if (!next) return;
+    toastBusy = true;
+    if (next.rank) showRankToast(next.rank);
+    else showToast(next.item);
+  }
+
+  function watchPopups() {
+    var obs = new MutationObserver(function () {
+      if (eggPopupOpen()) {
+        if (toastBusy && toastEl && !toastEl.hidden) {
+          heldToast = toastEl.getAttribute("data-rank") === "1"
+            ? { rank: { min: Number(toastEl.getAttribute("data-rank-min") || 0), name: toastEl.querySelector(".tfa-gc-toast-name").textContent, icon: "star" } }
+            : { item: BY_ID[toastEl.getAttribute("data-egg")] || BY_ID["garage-legend"] };
+          hideToast();
+        }
+        return;
+      }
+      pumpToasts();
+    });
+    obs.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
   }
 
   function placeToast() {
@@ -243,14 +279,8 @@
       if (!toastEl) return;
       toastEl.hidden = true;
       toastEl.classList.remove("is-out");
-      if (pendingRank) {
-        var ranked = pendingRank;
-        pendingRank = null;
-        showRankToast(ranked);
-      } else if (pendingLegend) {
-        pendingLegend = false;
-        showToast(BY_ID["garage-legend"]);
-      }
+      toastBusy = false;
+      pumpToasts();
     }, reducedMotion() ? 180 : 220);
   }
 
@@ -281,6 +311,7 @@
     toastEl.querySelector(".tfa-gc-toast-prog").textContent = found + " of " + N + " Easter eggs";
     toastEl.querySelector(".tfa-gc-toast-bar i").style.transform = "scaleX(" + (found / N) + ")";
     toastEl.setAttribute("data-egg", item.id);
+    toastEl.setAttribute("data-rank", "0");
     toastEl.setAttribute("aria-label", "Achievement unlocked: " + item.name + ". " + (item.flavor || item.line) + " " + found + " of " + N + " Easter eggs. Open Garage Club.");
     toastEl.hidden = false;
     toastEl.classList.remove("is-out");
@@ -296,7 +327,7 @@
       });
     }
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(hideToast, 3500);
+    toastTimer = setTimeout(function () { hideToast(); }, 3500);
   }
 
   function showRankToast(rank) {
@@ -312,6 +343,8 @@
     toastEl.querySelector(".tfa-gc-toast-kicker").textContent = "RANK UP";
     toastEl.setAttribute("aria-label", "Rank up: " + rank.name + ". Open Garage Club.");
     toastEl.setAttribute("data-egg", "");
+    toastEl.setAttribute("data-rank", "1");
+    toastEl.setAttribute("data-rank-min", String(rank.min));
   }
 
   function flipBadge(btn) {
@@ -321,6 +354,7 @@
     var item = BY_ID[btn.getAttribute("data-egg")];
     if (!item) return;
     var unlocked = !!state.unlocked[item.id];
+    if (!on && !unlocked) track("achievement_hint_viewed", { egg_id: item.id, rarity: rarityOf(item) });
     btn.setAttribute("aria-label", item.name + (unlocked ? ", unlocked. " : ", locked. ") + (on ? "Showing front." : (unlocked ? "Found! " + item.line : item.hint)));
   }
 
@@ -373,9 +407,11 @@
       '<button type="button" class="tfa-gc-claim">Claim my prize</button>' +
       '<a class="tfa-gc-call" href="tel:+17198773191">Call (719) 877-3191</a>' +
       "</div>" +
-      '<p class="tfa-gc-fine">First 5 finders each month. One per person. Terms apply.</p>' +
+      '<p class="tfa-gc-fine">First 3 finders each month. One per person. Terms apply.</p>' +
       '<details class="tfa-gc-rules"><summary>Prize rules</summary><ul>' +
-      "<li>First 5 finders each month.</li>" +
+      "<li>No purchase necessary.</li>" +
+      "<li>First 3 verified claims received each month win. The count resets on the 1st of each month (Mountain Time).</li>" +
+      "<li>If that month's 3 prizes are already claimed, your claim is first in line for next month.</li>" +
       "<li>Limit one prize per person.</li>" +
       "<li>Free alignment is available only if the vehicle can be aligned.</li>" +
       "<li>Any parts needed for the alignment are paid separately.</li>" +
@@ -427,6 +463,10 @@
         })
       }).then(function (res) {
         if (!res.ok) throw new Error("send");
+        return res.json();
+      }).then(function (data) {
+        if (!data || !(data.success === "true" || data.success === true)) throw new Error("send");
+        track("prize_claimed");
         status.textContent = "Thanks. The shop has your claim.";
       }).catch(function () {
         status.textContent = "Could not send right now. Please call (719) 877-3191.";
@@ -553,6 +593,7 @@
     renderPanel();
     panelEl.hidden = false;
     document.documentElement.classList.add("tfa-gc-open");
+    track("garage_club_open");
     fillMeter();
     celebrateLegend();
     var pulsed = false;
@@ -592,7 +633,7 @@
     if (!legal || document.querySelector(".tfa-gc-foot")) return;
     var card = document.createElement("div");
     card.className = "tfa-gc-foot";
-    card.innerHTML = '<div class="tfa-gc-foot-top">' + ICO.trophy + '<strong>TrueFix Garage Club</strong></div><p>24 Easter eggs are hidden around our site. Find them all for a free alignment.</p><button type="button">Explore the Garage Club</button><p class="tfa-gc-foot-fine">Free to play. No account needed.</p>';
+    card.innerHTML = '<div class="tfa-gc-foot-top">' + ICO.trophy + '<strong>TrueFix Garage Club</strong></div><p>24 Easter eggs are hidden around our site. Find them all for a chance at a free alignment. The first 3 finders each month win.</p><button type="button">Explore the Garage Club</button><p class="tfa-gc-foot-fine">Free to play. No account needed.</p>';
     legal.parentNode.insertBefore(card, legal.nextSibling);
     card.querySelector("button").addEventListener("click", function () { openPanel(); });
 
@@ -766,6 +807,7 @@
     watchDue();
     watchExisting();
     watchSport();
+    watchPopups();
     if (/military-discount/.test(location.pathname)) {
       var mission = document.querySelector("header.hero h1");
       if (mission) {
