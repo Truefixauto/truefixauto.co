@@ -139,33 +139,80 @@
   }
 
   function bindIndustries() {
+    var grid = document.querySelector(".fleet-industries");
+    var items = document.querySelectorAll(".fleet-industry-item");
     var tiles = document.querySelectorAll(".fleet-industry");
-    function closeOthers(except) {
+    var panel = document.getElementById("fleet-industry-panel");
+    if (!grid || !panel) return;
+
+    function closeAll() {
       for (var i = 0; i < tiles.length; i++) {
-        if (tiles[i] !== except) tiles[i].classList.remove("is-open");
+        tiles[i].classList.remove("is-open");
+        tiles[i].setAttribute("aria-expanded", "false");
+      }
+      panel.hidden = true;
+      panel.innerHTML = "";
+    }
+
+    function placePanel(tile) {
+      var item = tile.closest(".fleet-industry-item") || tile;
+      var top = item.offsetTop;
+      var last = item;
+      for (var i = 0; i < items.length; i++) {
+        if (Math.abs(items[i].offsetTop - top) < 4) last = items[i];
+      }
+      if (last.nextSibling !== panel) grid.insertBefore(panel, last.nextSibling);
+    }
+
+    function openTile(tile) {
+      var item = tile.closest(".fleet-industry-item");
+      var body = item ? item.querySelector(".fleet-industry-body") : null;
+      var label = tile.querySelector(".fleet-industry-label");
+      closeAll();
+      tile.classList.add("is-open");
+      tile.setAttribute("aria-expanded", "true");
+      panel.innerHTML = "<h3>" + (label ? label.textContent : "") + "</h3>" + (body ? body.innerHTML : "");
+      panel.hidden = false;
+      placePanel(tile);
+      var bar = document.querySelector(".callbar");
+      if (bar && getComputedStyle(bar).display !== "none") {
+        var panelBox = panel.getBoundingClientRect();
+        var barBox = bar.getBoundingClientRect();
+        if (panelBox.bottom > barBox.top - 8) {
+          var root = document.documentElement;
+          var prev = root.style.scrollBehavior;
+          root.style.scrollBehavior = "auto";
+          window.scrollBy(0, panelBox.bottom - barBox.top + 16);
+          root.style.scrollBehavior = prev;
+        }
       }
     }
+
     for (var i = 0; i < tiles.length; i++) {
       (function (tile) {
         tile.setAttribute("aria-expanded", "false");
-        tile.addEventListener("click", function (event) {
-          if (event.target.closest && event.target.closest("a")) return;
-          var open = tile.classList.contains("is-open");
-          closeOthers(tile);
-          tile.classList.toggle("is-open", !open);
-          tile.setAttribute("aria-expanded", tile.classList.contains("is-open") ? "true" : "false");
-          for (var k = 0; k < tiles.length; k++) {
-            if (tiles[k] !== tile) tiles[k].setAttribute("aria-expanded", "false");
-          }
-        });
-        tile.addEventListener("keydown", function (event) {
-          if (event.key !== "Enter" && event.key !== " ") return;
-          if (event.target.closest && event.target.closest("a")) return;
-          event.preventDefault();
-          tile.click();
+        tile.setAttribute("aria-controls", "fleet-industry-panel");
+        tile.addEventListener("click", function () {
+          if (tile.classList.contains("is-open")) closeAll();
+          else openTile(tile);
         });
       })(tiles[i]);
     }
+
+    window.addEventListener("resize", function () {
+      var open = document.querySelector(".fleet-industry.is-open");
+      if (open && !panel.hidden) placePanel(open);
+    });
+  }
+
+  function bindCallClearance() {
+    document.addEventListener("focusin", function (event) {
+      var el = event.target;
+      if (!el || !el.closest || !el.closest("#fleet-request, #fleet-calc")) return;
+      window.setTimeout(function () {
+        if (el.scrollIntoView) el.scrollIntoView({ block: "center", inline: "nearest" });
+      }, 50);
+    });
   }
 
   function bindStepper() {
@@ -252,6 +299,11 @@
     update();
   }
 
+  function dropProgress() {
+    var bar = document.querySelector(".tfa-progress");
+    if (bar) bar.remove();
+  }
+
   function boot() {
     applyMode();
     bindSheet();
@@ -259,6 +311,13 @@
     bindStepper();
     bindReveal();
     bindCalc();
+    bindCallClearance();
+    dropProgress();
+    if (window.MutationObserver) {
+      var watch = new MutationObserver(dropProgress);
+      watch.observe(document.documentElement, { childList: true, subtree: true });
+      window.setTimeout(function () { watch.disconnect(); dropProgress(); }, 2500);
+    }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

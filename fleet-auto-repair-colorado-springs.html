@@ -34,6 +34,7 @@ layout: null
 <link rel="preload" href="fonts/barlow-condensed-800.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-700.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/img/shop-exterior-780.webp" type="image/webp" media="(min-width: 901px)" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=122">
 <link rel="stylesheet" href="css/site-shared.css?v=19">
 <style>
@@ -45,7 +46,21 @@ body.fleet-page { background: #111; }
   text-align: left;
 }
 .fleet-hero::before { background: none; }
-.fleet-hero .hero-inner { width: min(720px, calc(100% - 40px)); padding: 28px 0 12px; }
+.fleet-hero .hero-inner {
+  width: min(1120px, calc(100% - 40px));
+  padding: 28px 0 20px;
+  display: grid;
+  gap: 24px;
+  align-items: center;
+}
+.fleet-hero-copy { min-width: 0; }
+.fleet-hero-photo { display: none; margin: 0; }
+.fleet-hero-photo img { width: 100%; height: auto; display: block; border-radius: 18px; }
+.fleet-page .tfa-progress { display: none !important; }
+@media (min-width: 901px) {
+  .fleet-hero .hero-inner { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); padding: 36px 0 28px; }
+  .fleet-hero-photo { display: block; }
+}
 .fleet-hero-sub { max-width: 42rem; margin: 0 0 18px; color: #c8c8c8; font-size: clamp(16px, 2.2vw, 20px); line-height: 1.45; }
 .fleet-hero h1 { font-size: clamp(32px, 8vw, 64px); color: #fff; }
 .fleet-hero h1 .ln { display: block; }
@@ -67,6 +82,11 @@ body.fleet-page { background: #111; }
   padding: 8px 0;
 }
 .fleet-hero-call:hover { color: #439735; }
+@media (min-width: 901px) {
+  .fleet-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+  .fleet-hero-actions .btn-book { width: auto; min-width: 240px; padding-left: 22px; padding-right: 22px; }
+  .fleet-hero-call { text-align: left; padding: 8px 4px; }
+}
 .fleet-dark { background: #111; color: #fff; padding: 36px 0 36px; scroll-margin-top: calc(var(--nav-h, 73px) + 56px); }
 .fleet-dark h2 { scroll-margin-top: calc(var(--nav-h, 73px) + 56px); }
 .fleet-dark h2 { color: #fff; }
@@ -90,7 +110,12 @@ body.fleet-page { background: #111; }
   gap: 16px;
 }
 .fleet-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; align-items: stretch; }
-.fleet-industries { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fleet-industries { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.fleet-industry-item { min-width: 0; display: flex; flex-direction: column; }
+.fleet-industry-other { grid-column: 1 / -1; }
+body.fleet-page #tfa-drive,
+body.fleet-page .tfa-drive,
+body.fleet-page .tfa-drive-launch { display: none !important; }
 @media (min-width: 768px) {
   .fleet-industries { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -118,9 +143,10 @@ body.fleet-page { background: #111; }
 .fleet-card h3,
 .fleet-industry h3,
 .fleet-industry-label {
-  font-size: clamp(16px, 2.4vw, 22px);
+  font-size: clamp(15px, 2.2vw, 20px);
   margin: 0 0 6px;
   line-height: 1.2;
+  min-height: 2.4em;
   color: #fff;
   font-weight: 800;
   hyphens: none;
@@ -147,11 +173,17 @@ html.fleet-js .fleet-card.fleet-reveal { opacity: 0; transform: translateY(14px)
 html.fleet-js .fleet-card.fleet-reveal.is-in { opacity: 1; transform: none; }
 .fleet-card:hover { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(17,17,17,.08); }
 .fleet-card.is-in:hover { transform: translateY(-4px); }
-.fleet-industry {
+button.fleet-industry {
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  color: inherit;
+  width: 100%;
+  flex: 1 1 auto;
   cursor: pointer;
   position: relative;
   touch-action: manipulation;
-  transition: box-shadow .18s ease, transform .18s ease;
+  transition: box-shadow .12s ease, opacity .12s ease;
 }
 .fleet-industry.is-open,
 .fleet-industry:focus-visible { box-shadow: 0 0 0 2px rgba(37,106,34,.35); }
@@ -165,22 +197,35 @@ html.fleet-js .fleet-card.fleet-reveal.is-in { opacity: 1; transform: none; }
   font-weight: 600;
 }
 .fleet-industry.is-open::after { content: "Hide details ▴"; }
-.fleet-industry-body { display: none; margin-top: 10px; text-align: left; color: #c8c8c8; }
-.fleet-industry.is-open .fleet-industry-body { display: block; }
+.fleet-industry-body { display: block; margin-top: 10px; text-align: left; color: #c8c8c8; }
 .fleet-industry-body ul { margin: 0 0 10px; padding-left: 18px; }
 .fleet-industry-body a { font-weight: 700; color: #439735; }
+html.fleet-js .fleet-industry-body { display: none !important; }
+.fleet-industry-panel {
+  grid-column: 1 / -1;
+  background: #1f1f1f;
+  border: 1px solid #2c2c2c;
+  border-radius: 18px;
+  padding: 18px 16px;
+  color: #c8c8c8;
+  text-align: left;
+  animation: fleet-panel-in .12s ease;
+}
+@keyframes fleet-panel-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.fleet-industry-panel[hidden] { display: none !important; }
+.fleet-industry-panel h3 { margin: 0 0 8px; color: #fff; text-align: left; min-height: 0; }
+.fleet-industry-panel ul { margin: 0 0 10px; padding-left: 18px; }
+.fleet-industry-panel a { font-weight: 700; color: #439735; }
 @media (hover: hover) and (pointer: fine) {
   .fleet-industry::after { content: "Hover for details ▾"; }
   .fleet-industry:hover,
-  .fleet-industry:focus-within {
+  .fleet-industry:focus-visible {
     box-shadow: 0 0 0 2px rgba(37,106,34,.45);
-    transform: translateY(-1px);
   }
-  .fleet-industry:hover .fleet-industry-body,
-  .fleet-industry:focus-within .fleet-industry-body { display: block; }
-  .fleet-industry:hover::after,
-  .fleet-industry:focus-within::after,
-  .fleet-industry.is-open::after { content: none; display: none; }
+  .fleet-industry.is-open::after { content: "Hide details ▴"; }
 }
 @media (hover: none), (pointer: coarse), (max-width: 900px) {
   .fleet-industry::after { content: "Tap for details ▾"; }
@@ -329,6 +374,26 @@ html.fleet-js .fleet-card.fleet-reveal.is-in { opacity: 1; transform: none; }
 .fleet-sheet-acts a.btn { width: 100%; justify-content: center; text-align: center; white-space: normal; }
 #fleet-sheet-status { margin: 10px 0 0; font-weight: 600; }
 #fleet-request { scroll-margin-top: calc(var(--nav-h, 73px) + 16px); }
+body.fleet-page .field input,
+body.fleet-page .field textarea,
+body.fleet-page .fleet-sheet-acts,
+body.fleet-page .fleet-sheet-acts .btn,
+body.fleet-page .fleet-down-call,
+body.fleet-page .fleet-industry,
+body.fleet-page .fleet-industry-panel,
+body.fleet-page #fleet-calc,
+body.fleet-page #fleet-calc input,
+body.fleet-page #fleet-request {
+  scroll-margin-bottom: 96px;
+  scroll-margin-top: calc(var(--nav-h, 73px) + 12px);
+}
+@media (max-width: 900px) {
+  html { scroll-padding-bottom: 96px; }
+  body.fleet-page { padding-bottom: 96px; }
+  .fleet-industries,
+  #fleet-calc,
+  #fleet-request { scroll-margin-bottom: 96px; }
+}
 .fleet-close .btns { justify-content: flex-start; }
 @media (max-width: 900px) {
   .fleet-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -347,8 +412,10 @@ html.fleet-js .fleet-card.fleet-reveal.is-in { opacity: 1; transform: none; }
   .fleet-card:hover,
   .fleet-card.is-in:hover,
   .fleet-industry,
+  .fleet-industry-panel,
   .fleet-stepper-line span {
     transition: none;
+    animation: none;
     transform: none;
   }
   html.fleet-js .fleet-card.fleet-reveal,
@@ -378,25 +445,30 @@ html.fleet-js .fleet-step-details p.is-active { display: block; }
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do you service medium-duty diesel trucks?","acceptedAnswer":{"@type":"Answer","text":"Yes. We service fleet vehicles up to medium duty diesel trucks, including all the maintenance services listed on our site."}},{"@type":"Question","name":"How fast can you get my work truck back on the road?","acceptedAnswer":{"@type":"Answer","text":"We start on fleet vehicles as soon as they arrive. Oil changes and regular maintenance are done same day, usually back on the road in about 1 to 1.5 hours."}},{"@type":"Question","name":"Do you offer fleet discounts?","acceptedAnswer":{"@type":"Answer","text":"Fleet accounts get customized fleet account pricing and a customized maintenance proposal. We do not publish negotiated rates. Call us at {{ site.data.business.phone_display }} or request a fleet account on this page."}},{"@type":"Question","name":"How do I pay?","acceptedAnswer":{"@type":"Answer","text":"Payment is due at pickup."}},{"@type":"Question","name":"Do you offer mobile service for fleets?","acceptedAnswer":{"@type":"Answer","text":"Yes. Mobile fleet service covers the same services as our regular mobile appointments: oil changes, select brake services, spark plug replacement, and battery replacement. Mobile appointments include a $125 service call fee for up to 25 driving miles from our shop. Work that needs a lift is done at our shop."}},{"@type":"Question","name":"Do you do digital inspections?","acceptedAnswer":{"@type":"Answer","text":"Yes. We send a digital vehicle inspection with pictures and notes so you can see findings before approving repairs."}},{"@type":"Question","name":"Do fleet vehicles get priority?","acceptedAnswer":{"@type":"Answer","text":"Yes. Fleet vehicles get priority at the shop so they get back on the road faster. We start on fleet vehicles as soon as they arrive."}},{"@type":"Question","name":"Do you schedule preventive maintenance?","acceptedAnswer":{"@type":"Answer","text":"Fleet customers get priority scheduling for preventive maintenance. Call us at {{ site.data.business.phone_display }} to set up a regular service schedule for your vehicles."}},{"@type":"Question","name":"What is the warranty?","acceptedAnswer":{"@type":"Answer","text":"{{ site.data.business.warranty_sentence }} Your warranty starts the day your repair is completed. If something isn't right, call us at {{ site.data.business.phone_display }} and we'll take care of it."}},{"@type":"Question","name":"How do I reach the shop?","acceptedAnswer":{"@type":"Answer","text":"Call {{ site.data.business.phone_display }} or request a fleet account on this page. Hours are {{ site.data.business.hours }}"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://truefixauto.co/services.html"},{"@type":"ListItem","position":3,"name":"Fleet Maintenance","item":"https://truefixauto.co/fleet-auto-repair-colorado-springs.html"}]}</script>
 </head>
-<body class="fleet-page">
+<body class="fleet-page tfa-hide-drive">
 <a class="skip" href="#content">Skip to content</a>
 {% if site.holiday_bar %}{% include holiday-bar.html %}{% endif %}
 {% include nav.html prefix="" toggle=true current="|Fleet|" financing="/#financing" %}
 <main id="content">
 <header class="hero fleet-hero">
   <div class="hero-inner">
-    <p class="crumbs"><a href="/">Home</a> / <a href="services.html">Services</a> / <span>Fleet Maintenance</span></p>
-    <h1><span class="ln">Your Business Moves.</span> <span class="ln">We Keep It Moving.</span></h1>
-    <p class="fleet-hero-sub">Reliable fleet maintenance and repair for Colorado Springs businesses. Less downtime, transparent pricing and one trusted automotive partner.</p>
-    <a class="g-badge" href="https://maps.google.com/?cid=18315432901524962302"><span class="stars" aria-hidden="true">★★★★★</span> {{ site.data.business.rating }} on Google, {{ site.data.business.review_count }} reviews</a>
-    <div class="fleet-hero-actions">
-      <a class="btn btn-book" href="#fleet-request">Request a Fleet Account</a>
-      <a class="fleet-hero-call" href="tel:{{ site.data.business.phone_tel }}">Call our team: {{ site.data.business.phone_display }}</a>
+    <div class="fleet-hero-copy">
+      <p class="crumbs"><a href="/">Home</a> / <a href="services.html">Services</a> / <span>Fleet Maintenance</span></p>
+      <h1><span class="ln">Your Business Moves.</span> <span class="ln">We Keep It Moving.</span></h1>
+      <p class="fleet-hero-sub">Reliable fleet maintenance and repair for Colorado Springs businesses. Less downtime, transparent pricing and one trusted automotive partner.</p>
+      <a class="g-badge" href="https://maps.google.com/?cid=18315432901524962302"><span class="stars" aria-hidden="true">★★★★★</span> {{ site.data.business.rating }} on Google, {{ site.data.business.review_count }} reviews</a>
+      <div class="fleet-hero-actions">
+        <a class="btn btn-book" href="#fleet-request">Request a Fleet Account</a>
+        <a class="fleet-hero-call" href="tel:{{ site.data.business.phone_tel }}">Call our team: {{ site.data.business.phone_display }}</a>
+      </div>
     </div>
+    <figure class="fleet-hero-photo">
+      <img src="img/shop-exterior-780.webp" srcset="img/shop-exterior-780.webp 780w, img/shop-exterior-1200.webp 1200w" sizes="(min-width: 901px) 520px, 100vw" width="780" height="439" alt="TrueFix Auto shop at 3826 E Pikes Peak Ave, Colorado Springs" fetchpriority="high" decoding="async">
+    </figure>
   </div>
 </header>
 
-<section class="fleet-dark" data-progress-label="Benefits">
+<section class="fleet-dark">
   <div class="wrap">
     <hr class="fleet-divider">
     <h2>Fleet Maintenance Services in Colorado Springs</h2>
@@ -405,7 +477,7 @@ html.fleet-js .fleet-step-details p.is-active { display: block; }
       <article class="fleet-card fleet-reveal">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
         <h3>Priority Scheduling</h3>
-        <p>Minimize vehicle downtime. Oil changes and regular maintenance done same day, usually back on the road in about 1 to 1.5 hours. We start on fleet vehicles as soon as they arrive.</p>
+        <p>Minimize vehicle downtime.</p>
       </article>
       <article class="fleet-card fleet-reveal">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3z"/></svg>
@@ -426,50 +498,70 @@ html.fleet-js .fleet-step-details p.is-active { display: block; }
   </div>
 </section>
 
-<section class="fleet-dark" data-progress-label="Industries">
+<section class="fleet-dark">
   <div class="wrap">
     <h2>Fleet Services by Industry</h2>
     <p class="fleet-community">We maintain the vehicles that build our community.</p>
     <div class="fleet-industries">
-      <article class="fleet-industry" tabindex="0" aria-expanded="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="4"/><path d="M12 9V6M8 11L5 9M16 11l3-2M8 15l-3 2M16 15l3 2M9 7c1-2 5-2 6 0"/></svg>
-        <h3 class="fleet-industry-label">Pest Control</h3>
+      <div class="fleet-industry-item">
+        <button type="button" class="fleet-industry" aria-expanded="false" aria-controls="fleet-industry-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="4"/><path d="M12 9V6M8 11L5 9M16 11l3-2M8 15l-3 2M16 15l3 2M9 7c1-2 5-2 6 0"/></svg>
+          <h3 class="fleet-industry-label">Pest Control</h3>
+        </button>
         <div class="fleet-industry-body"><p>Pest Control Fleet Maintenance. These vans usually need:</p><ul><li>Oil changes</li><li>Brakes</li><li>Inspections</li></ul><a href="#fleet-request">Request a Fleet Account</a></div>
-      </article>
-      <article class="fleet-industry" tabindex="0" aria-expanded="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h16v3H4z"/><path d="M7 14V10a5 5 0 0 1 10 0v4"/><path d="M12 5v2"/></svg>
-        <h3 class="fleet-industry-label">Construction</h3>
+      </div>
+      <div class="fleet-industry-item">
+        <button type="button" class="fleet-industry" aria-expanded="false" aria-controls="fleet-industry-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h16v3H4z"/><path d="M7 14V10a5 5 0 0 1 10 0v4"/><path d="M12 5v2"/></svg>
+          <h3 class="fleet-industry-label">Construction</h3>
+        </button>
         <div class="fleet-industry-body"><p>Construction Truck Repair. These work trucks usually need:</p><ul><li>Diesel maintenance</li><li>Brakes</li><li>Inspections</li></ul><a href="#fleet-request">Request a Fleet Account</a></div>
-      </article>
-      <article class="fleet-industry" tabindex="0" aria-expanded="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M12 4c2 3 2 5 0 6-2-1-2-3 0-6zM20 12c-3 2-5 2-6 0 1-2 3-2 6 0zM12 20c-2-3-2-5 0-6 2 1 2 3 0 6zM4 12c3-2 5-2 6 0-1 2-3 2-6 0z"/></svg>
-        <h3 class="fleet-industry-label">HVAC</h3>
+      </div>
+      <div class="fleet-industry-item">
+        <button type="button" class="fleet-industry" aria-expanded="false" aria-controls="fleet-industry-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M12 4c2 3 2 5 0 6-2-1-2-3 0-6zM20 12c-3 2-5 2-6 0 1-2 3-2 6 0zM12 20c-2-3-2-5 0-6 2 1 2 3 0 6zM4 12c3-2 5-2 6 0-1 2-3 2-6 0z"/></svg>
+          <h3 class="fleet-industry-label">HVAC</h3>
+        </button>
         <div class="fleet-industry-body"><p>HVAC Fleet Maintenance. These service vans usually need:</p><ul><li>Oil changes</li><li>Brakes</li><li>Diagnostics</li></ul><a href="#fleet-request">Request a Fleet Account</a></div>
-      </article>
-      <article class="fleet-industry" tabindex="0" aria-expanded="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.6 5.6L4 17l3 3 5.1-5.1a4 4 0 0 0 5.6-5.6L15 12l-3-3 2.7-2.7z"/></svg>
-        <h3 class="fleet-industry-label">Plumbing</h3>
+      </div>
+      <div class="fleet-industry-item">
+        <button type="button" class="fleet-industry" aria-expanded="false" aria-controls="fleet-industry-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.6 5.6L4 17l3 3 5.1-5.1a4 4 0 0 0 5.6-5.6L15 12l-3-3 2.7-2.7z"/></svg>
+          <h3 class="fleet-industry-label">Plumbing</h3>
+        </button>
         <div class="fleet-industry-body"><p>Plumbing Fleet Maintenance. These vans usually need:</p><ul><li>Oil changes</li><li>Brakes</li><li>Battery checks</li></ul><a href="#fleet-request">Request a Fleet Account</a></div>
-      </article>
-      <article class="fleet-industry" tabindex="0" aria-expanded="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16h11V8H3z"/><path d="M14 11h4l3 3v2h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
-        <h3 class="fleet-industry-label">Delivery</h3>
+      </div>
+      <div class="fleet-industry-item">
+        <button type="button" class="fleet-industry" aria-expanded="false" aria-controls="fleet-industry-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16h11V8H3z"/><path d="M14 11h4l3 3v2h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+          <h3 class="fleet-industry-label">Delivery</h3>
+        </button>
         <div class="fleet-industry-body"><p>Delivery Van Maintenance. These vans usually need:</p><ul><li>Brakes</li><li>Oil changes</li><li>Tire rotation</li></ul><a href="#fleet-request">Request a Fleet Account</a></div>
-      </article>
-      <article class="fleet-industry" tabindex="0" aria-expanded="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c-4.5 0-7-3.2-7-7 4.2.2 7 2.6 7 7z"/><path d="M12 12c4.5 0 7-3.2 7-7-4.2.2-7 2.6-7 7z"/></svg>
-        <h3 class="fleet-industry-label">Landscaping</h3>
+      </div>
+      <div class="fleet-industry-item">
+        <button type="button" class="fleet-industry" aria-expanded="false" aria-controls="fleet-industry-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c-4.5 0-7-3.2-7-7 4.2.2 7 2.6 7 7z"/><path d="M12 12c4.5 0 7-3.2 7-7-4.2.2-7 2.6-7 7z"/></svg>
+          <h3 class="fleet-industry-label">Landscaping</h3>
+        </button>
         <div class="fleet-industry-body"><p>Landscaping Truck Repair. These trucks usually need:</p><ul><li>Diesel maintenance</li><li>Oil changes</li><li>Brakes</li></ul><a href="#fleet-request">Request a Fleet Account</a></div>
-      </article>
+      </div>
+      <div class="fleet-industry-item fleet-industry-other">
+        <button type="button" class="fleet-industry" aria-expanded="false" aria-controls="fleet-industry-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="1"/><path d="M8 8V6h8v2M9 13h6M9 16h4"/></svg>
+          <h3 class="fleet-industry-label">Other Industries</h3>
+        </button>
+        <div class="fleet-industry-body"><p>Don't see your industry? We maintain work vehicles for all kinds of local businesses. Tell us about your fleet.</p><a href="#fleet-request">Request a Fleet Account</a></div>
+      </div>
+      <div class="fleet-industry-panel" id="fleet-industry-panel" hidden></div>
     </div>
   </div>
 </section>
 
-<section class="band cream" data-progress-label="Services">
+<section class="band cream">
   <div class="wrap">
     <span class="eyebrow">Fleet Maintenance Services</span>
     <h2>Commercial Vehicle Repair for Local Businesses</h2>
-    <p class="lede">We provide commercial vehicle repair and work truck repair for fleet vehicles up to medium duty diesel trucks, including all the maintenance services listed on our site. Diesel fleet service covers the trucks those businesses rely on.</p>
+    <p class="lede">We provide commercial vehicle repair and work truck repair for fleet vehicles up to medium duty diesel trucks, including all the maintenance services listed on our site. Diesel fleet service covers the trucks those businesses rely on. Oil changes and regular maintenance are done same day, usually back on the road in about 1 to 1.5 hours. We start on fleet vehicles as soon as they arrive.</p>
     <ul class="check-grid">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Preventive maintenance</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Oil changes</span></li>
@@ -484,7 +576,7 @@ html.fleet-js .fleet-step-details p.is-active { display: block; }
   </div>
 </section>
 
-<section class="band white" data-progress-label="Downtime">
+<section class="band white">
   <div class="wrap narrow">
     <span class="eyebrow">The cost of a sitting truck</span>
     <h2>Why downtime costs you</h2>
@@ -504,7 +596,7 @@ html.fleet-js .fleet-step-details p.is-active { display: block; }
   </div>
 </section>
 
-<section class="band cream" data-progress-label="Start">
+<section class="band cream">
   <div class="wrap">
     <span class="eyebrow">Fleet accounts</span>
     <h2>How Our Fleet Accounts Work</h2>
@@ -527,7 +619,7 @@ html.fleet-js .fleet-step-details p.is-active { display: block; }
   </div>
 </section>
 
-<section class="band white" data-progress-label="Trust">
+<section class="band white">
   <div class="wrap">
     <span class="eyebrow">Why businesses call TrueFix</span>
     <h2>Veteran-owned fleet repair in Colorado Springs</h2>
@@ -550,7 +642,7 @@ html.fleet-js .fleet-step-details p.is-active { display: block; }
   </div>
 </section>
 
-<section class="band cream" id="fleet-request" data-progress-label="Request">
+<section class="band cream" id="fleet-request">
   <div class="wrap narrow">
     <span class="eyebrow">Fleet accounts</span>
     <h2>Request a Fleet Account</h2>
@@ -605,7 +697,7 @@ html.fleet-js .fleet-step-details p.is-active { display: block; }
   </div>
 </section>
 
-<section class="band white" data-progress-label="FAQ">
+<section class="band white">
   <div class="wrap narrow">
     <h2>Fleet Maintenance FAQs</h2>
     <div class="faq">
@@ -623,7 +715,7 @@ html.fleet-js .fleet-step-details p.is-active { display: block; }
   </div>
 </section>
 
-<section class="band cream fleet-close" data-progress-label="Close">
+<section class="band cream fleet-close">
   <div class="wrap narrow">
     <h2>Ready to set up a fleet account?</h2>
     <p class="lede">Request a fleet account, or call our team and we will walk you through the next step.</p>
@@ -638,7 +730,7 @@ html.fleet-js .fleet-step-details p.is-active { display: block; }
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
 <script>(function(){var K="tfa_fleet_sent";var f=document.getElementById("form-thanks");var fm=document.getElementById("fleet-inquiry-form");if(fm)fm.addEventListener("submit",function(){try{sessionStorage.setItem(K,"1");}catch(e){}});if(new URLSearchParams(location.search).get("sent")==="1"){var ok=false;try{ok=sessionStorage.getItem(K)==="1";sessionStorage.removeItem(K);}catch(e){}if(ok&&f){f.hidden=false;window.__tfaPendingFormSuccess="fleet";}try{var u=new URL(location.href);u.searchParams.delete("sent");history.replaceState(null,"",u.pathname+u.search+u.hash);}catch(e){}}})();</script>
-<script src="js/site.js?v=48" defer></script>
-<script src="js/fleet-page.js?v=5" defer></script>
+<script src="js/site.js?v=49" defer></script>
+<script src="js/fleet-page.js?v=7" defer></script>
 </body>
 </html>

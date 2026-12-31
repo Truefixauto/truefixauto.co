@@ -47,7 +47,9 @@
     "checking-brake-fluid.html": 1,
     "checking-brake-fluid": 1,
     "cleaning-battery-corrosion.html": 1,
-    "cleaning-battery-corrosion": 1
+    "cleaning-battery-corrosion": 1,
+    "fleet-auto-repair-colorado-springs.html": 1,
+    "fleet-auto-repair-colorado-springs": 1
   };
   var HIDE_IDS = {
     "tfa-toolbox": 1,
