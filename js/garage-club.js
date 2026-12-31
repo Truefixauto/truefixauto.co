@@ -198,7 +198,7 @@
     var link = document.createElement("link");
     link.id = CSS_ID;
     link.rel = "stylesheet";
-    link.href = "/css/garage-club.css?v=21";
+    link.href = "/css/garage-club.css?v=22";
     document.head.appendChild(link);
   }
   function track(name, params) {
@@ -901,6 +901,7 @@
     Array.prototype.forEach.call(grid.querySelectorAll(".tfa-gc-flip"), function (btn) {
       btn.addEventListener("click", function () { flipBadge(btn); });
     });
+    syncPanelPad();
     Array.prototype.forEach.call(grid.querySelectorAll(".tfa-gc-morehint"), function (btn) {
       btn.addEventListener("click", function (e) {
         e.stopPropagation();
@@ -954,6 +955,9 @@
     document.documentElement.classList.add("tfa-gc-open");
     track("garage_club_open");
     fillMeter();
+    syncPanelPad();
+    var card = panelEl.querySelector(".tfa-gc-card");
+    if (card) card.scrollTop = 0;
     celebrateLegend();
     var pulsed = false;
     Array.prototype.forEach.call(panelEl.querySelectorAll(".tfa-gc-badge.is-fresh"), function (btn) {
@@ -1065,6 +1069,36 @@
     if (file === "oil-change-colorado-springs.html") addPeek("diesel", ".intro-lift", "tfa-gc-peek-diesel-oil", "Something peeking from the service card");
     if (file === "404.html" || document.body.id === "tfa-404") addPeek("diesel", "#content .wrap", "tfa-gc-peek-diesel-404", "Something peeking from the empty bay");
     if (file === "careers.html") addPeek("princess", "main .wrap.narrow", "tfa-gc-peek-princess-careers", "Something small peeking nearby");
+    placeDiesel404();
+  }
+  function syncPanelPad() {
+    if (!panelEl) return;
+    var card = panelEl.querySelector(".tfa-gc-card");
+    var sticky = panelEl.querySelector(".tfa-gc-sticky");
+    if (!card || !sticky) return;
+    card.style.scrollPaddingTop = Math.ceil(sticky.getBoundingClientRect().height + 8) + "px";
+  }
+  function placeDiesel404() {
+    var peek = document.querySelector(".tfa-gc-peek-diesel-404");
+    var bay = document.querySelector("#tfa-404 .tfa-bay, .tfa-bay");
+    var wrap = document.querySelector("#content .wrap");
+    var btns = document.querySelector("#content .btns");
+    if (!peek || !bay || !wrap) return;
+    var wrapBox = wrap.getBoundingClientRect();
+    var bayBox = bay.getBoundingClientRect();
+    var peekW = peek.offsetWidth || 44;
+    var peekH = peek.offsetHeight || 44;
+    var room = wrapBox.right - bayBox.right;
+    peek.style.left = "auto";
+    peek.style.right = "0px";
+    peek.style.bottom = "auto";
+    if (room >= peekW + 4) {
+      wrap.style.paddingBottom = "";
+      peek.style.top = Math.max(0, Math.round(bayBox.bottom - wrapBox.top - peekH)) + "px";
+    } else if (btns) {
+      wrap.style.paddingBottom = (peekH + 16) + "px";
+      peek.style.top = Math.round(btns.getBoundingClientRect().bottom - wrapBox.top + 10) + "px";
+    }
   }
 
   function matchSearch(query) {
@@ -1391,6 +1425,10 @@
         limiterOn = false;
         fullAt = 0;
         level = Math.max(0, level - dt / 0.7);
+        if (read) {
+          if (level <= 0.01) read.textContent = "Hold the accelerator to spool the turbo.";
+          else if (level < 1) read.textContent = "Boost dropping.";
+        }
       }
       paint();
       if (holding || level > 0 || limiterOn) raf = requestAnimationFrame(step);
@@ -1415,6 +1453,8 @@
       limiterOn = false;
       fullAt = 0;
       last = performance.now();
+      if (read && level < 1) read.textContent = level <= 0.01 ? "Hold the accelerator to spool the turbo." : "Boost dropping.";
+      else if (read && limiterOn === false && level >= 1) read.textContent = "Full boost.";
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(step);
     }
@@ -1608,6 +1648,11 @@
     ensureCss();
     addFooter();
     addPeeks();
+    window.addEventListener("resize", function () {
+      placeDiesel404();
+      syncPanelPad();
+    });
+    window.addEventListener("load", placeDiesel404);
     watchSearch();
     watchDue();
     watchExisting();

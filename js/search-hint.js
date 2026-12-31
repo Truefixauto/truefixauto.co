@@ -225,8 +225,16 @@
     return !(a.right < b.left - pad || a.left > b.right + pad || a.bottom < b.top - pad || a.top > b.bottom + pad);
   }
 
+  function footerInView() {
+    var footer = document.querySelector(".footer");
+    if (!footer) return false;
+    var box = footer.getBoundingClientRect();
+    return box.top < window.innerHeight - 4 && box.bottom > 4;
+  }
+
   function nearTop() {
     if ((window.scrollY || window.pageYOffset || 0) > 32) return false;
+    if (footerInView()) return false;
     var btn = searchButton();
     var box = btn && visibleBox(btn);
     if (!box) return false;
@@ -283,7 +291,7 @@
     if (left + tw > window.innerWidth - 10) left = Math.max(10, window.innerWidth - 10 - tw);
 
     var placed = { left: left, right: left + tw, top: top, bottom: top + th };
-    var blockers = document.querySelectorAll(".footer-social, .footer, #garage-club, .tfa-gc-foot, .callbar");
+    var blockers = document.querySelectorAll(".footer-social, .footer, .footer a, #garage-club, .tfa-gc-foot, .callbar");
     for (var b = 0; b < blockers.length; b++) {
       var blockBox = visibleBox(blockers[b]);
       if (blockBox && overlaps(placed, blockBox, 2)) return false;
