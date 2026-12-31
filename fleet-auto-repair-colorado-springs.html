@@ -363,7 +363,15 @@ html.fleet-js .fleet-industry-body { display: none !important; }
 }
 .fleet-trust-point strong { display: block; margin: 0 0 4px; color: #111; }
 .fleet-trust-grid img,
-.fleet-shop-photos img { width: 100%; height: auto; display: block; border-radius: 14px; }
+.fleet-shop-photos img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
 .fleet-shop-photos {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -711,20 +719,17 @@ html.fleet-js .fleet-step-details p.is-active { display: block; }
         <p class="fleet-trust-point"><strong>Dedicated Fleet Contact</strong> Every fleet account gets one point of contact to coordinate maintenance, track service needs and keep your vehicles on the road.</p>
         <p class="lede"><a href="digital-vehicle-inspection-colorado-springs.html">See how digital inspections work</a> or <a href="reviews.html">read Google reviews</a>.</p>
       </div>
-      <picture>
-        <source srcset="img/about-shop-780.webp 780w, img/about-shop-1200.webp 1200w, img/about-shop.webp 1520w" type="image/webp" sizes="(max-width: 900px) calc(100vw - 40px), 520px">
-        <img src="img/about-shop.webp" width="1520" height="855" alt="A TrueFix Auto technician working beside a vehicle on a lift in the Colorado Springs shop" loading="lazy" decoding="async">
-      </picture>
+      <img src="img/hero/alignment.webp" width="1560" height="1050" alt="A TrueFix Auto technician working at the alignment rack beside a vehicle in the Colorado Springs shop" loading="lazy" decoding="async">
     </div>
     <div class="fleet-shop-photos">
       <figure>
-        <img src="img/hero/shop-bays-780.webp" srcset="img/hero/shop-bays-780.webp 780w, img/hero/shop-bays.webp 1092w" sizes="(max-width: 900px) calc(100vw - 40px), 360px" width="780" height="486" alt="TrueFix Auto shop bays for diagnostics, alignment, tune-up, and oil change in Colorado Springs" loading="lazy" decoding="async">
+        <img src="img/shop-exterior-780.webp" srcset="img/shop-exterior-780.webp 780w, img/shop-exterior-1200.webp 1200w" sizes="(max-width: 900px) calc(100vw - 40px), 360px" width="780" height="439" alt="TrueFix Auto shop exterior with the mobile service van at 3826 E Pikes Peak Ave, Colorado Springs" loading="lazy" decoding="async">
       </figure>
       <figure>
-        <img src="img/shop-exterior-780.webp" srcset="img/shop-exterior-780.webp 780w, img/shop-exterior-1200.webp 1200w" sizes="(max-width: 900px) calc(100vw - 40px), 360px" width="780" height="439" alt="TrueFix Auto shop exterior and mobile service van at 3826 E Pikes Peak Ave, Colorado Springs" loading="lazy" decoding="async">
+        <img src="assets/img/fluid-check-engine-bay.webp" width="1024" height="768" alt="Open-hood engine bay with the battery, coolant reservoir, oil cap, and dipsticks" loading="lazy" decoding="async">
       </figure>
       <figure>
-        <img src="img/digital-vehicle-inspection-780.webp" srcset="img/digital-vehicle-inspection-780.webp 780w, img/digital-vehicle-inspection.webp 1555w" sizes="(max-width: 900px) calc(100vw - 40px), 360px" width="780" height="508" alt="A TrueFix Auto technician reviewing a digital vehicle inspection on a tablet in the shop" loading="lazy" decoding="async">
+        <img src="img/hero/ac-compressor.webp" width="1920" height="1440" alt="Air conditioning manifold gauges in front of a vehicle in the TrueFix Auto shop" loading="lazy" decoding="async">
       </figure>
     </div>
   </div>
