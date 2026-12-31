@@ -18,7 +18,8 @@ export function monthKey(date = new Date()) {
   }).formatToParts(date);
   const year = parts.find((part) => part.type === "year").value;
   const month = parts.find((part) => part.type === "month").value;
-  return year + "-" + month;
+  const key = year + "-" + month;
+  return key < "2027-01" ? "2027-01" : key;
 }
 
 export function cleanText(value, max) {

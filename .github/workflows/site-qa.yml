@@ -101,6 +101,7 @@ jobs:
       - name: Unit and static QA
         run: |
           node scripts/whats-due-logic.test.mjs
+          node workers/garage-claims/test/logic.test.mjs
           node scripts/nhtsa-request.test.mjs
           node scripts/site-search.test.mjs --site _site --static-only
           node scripts/site-qa.mjs --site _site

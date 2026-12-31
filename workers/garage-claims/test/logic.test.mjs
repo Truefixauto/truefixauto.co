@@ -5,8 +5,12 @@ assert.equal(normalizePhone("(719) 877-3191"), "7198773191");
 assert.equal(normalizePhone("1-719-877-3191"), "7198773191");
 assert.equal(normalizePhone("877-3191"), null);
 
-assert.equal(monthKey(new Date("2026-01-01T06:30:00Z")), "2025-12");
-assert.equal(monthKey(new Date("2026-01-01T08:00:00Z")), "2026-01");
+assert.equal(monthKey(new Date("2026-01-01T06:30:00Z")), "2027-01");
+assert.equal(monthKey(new Date("2026-01-01T08:00:00Z")), "2027-01");
+assert.equal(monthKey(new Date("2026-12-31T23:00:00Z")), "2027-01");
+assert.equal(monthKey(new Date("2027-01-01T06:59:00Z")), "2027-01");
+assert.equal(monthKey(new Date("2027-01-01T07:00:00Z")), "2027-01");
+assert.equal(monthKey(new Date("2027-02-01T07:00:00Z")), "2027-02");
 
 assert.equal(parseClaim({ name: "Ada", phone: "7198773191", vehicle: "Civic", code: "TF-7K2M-9Q4P" }).phone, "7198773191");
 assert.equal(parseClaim({ name: "Ada", phone: "7198773191", vehicle: "Civic", code: "TF-TEST-CODE" }).error != null, true);

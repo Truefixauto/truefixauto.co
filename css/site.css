@@ -259,16 +259,16 @@ p, li, label, summary { color: inherit; background: transparent; }
 .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
 .nav-links a.nav-toolbox {
   color: var(--green-on-dark);
-  text-decoration: underline;
-  text-decoration-color: rgba(67, 139, 53, 0.85);
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
+  text-decoration: none;
   white-space: nowrap;
 }
 .nav-links a.nav-toolbox:hover,
 .nav-links a.nav-toolbox[aria-current="page"] {
   color: #58B83E;
+  text-decoration: underline;
   text-decoration-color: #58B83E;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
 .nav-drop { position: relative; }
 .nav-drop-btn {
