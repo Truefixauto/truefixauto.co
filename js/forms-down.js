@@ -79,8 +79,39 @@
     if (narrow || largeText || buttonsOverflow(acts)) acts.classList.add("is-stack");
   }
 
+  function isDownForm(form) {
+    if (!form || form.tagName !== "FORM") return false;
+    var action = form.getAttribute("action") || "";
+    return action.indexOf("formsubmit.co") !== -1 || form.id === "tb-suggest-form" || form.classList.contains("tfa-gc-claim-form") || form.classList.contains("tfa-qq-sendform");
+  }
+
+  function lockForm(form) {
+    if (!window.TFA_FORMS_DOWN || !form || form.getAttribute("data-tfa-forms-locked") === "1") return;
+    form.setAttribute("data-tfa-forms-locked", "1");
+    form.classList.add("tfa-form-disabled");
+    form.setAttribute("aria-disabled", "true");
+    var fields = form.querySelectorAll("input, textarea, select, button");
+    for (var i = 0; i < fields.length; i++) {
+      var field = fields[i];
+      if (field.type === "hidden" || field.name === "_honey") continue;
+      field.disabled = true;
+      field.setAttribute("aria-disabled", "true");
+    }
+  }
+
+  function blockSubmit(event) {
+    if (!window.TFA_FORMS_DOWN) return;
+    var form = event.target;
+    if (!isDownForm(form)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.stopImmediatePropagation) event.stopImmediatePropagation();
+    lockForm(form);
+  }
+
   function mountBefore(el) {
     if (!window.TFA_FORMS_DOWN || !el || !el.parentNode) return null;
+    lockForm(el);
     var prev = el.previousElementSibling;
     var shown = formVisible(el);
     if (prev && prev.classList.contains("tfa-forms-down")) {
@@ -113,6 +144,7 @@
   };
 
   function boot() {
+    document.addEventListener("submit", blockSubmit, true);
     scan();
     window.addEventListener("resize", scan);
     if (!window.MutationObserver) return;
