@@ -321,7 +321,11 @@ p, li, label, summary { color: inherit; background: transparent; }
 .nav-links a.nav-fleet[aria-current="page"],
 .nav-mega a.nav-fleet:hover,
 .nav-mega a.nav-fleet:focus-visible,
-.nav-mega a.nav-fleet[aria-current="page"] { color: #b7e3a8; }
+.nav-mega a.nav-fleet[aria-current="page"] {
+  color: #438B35;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .nav-links a.nav-toolbox {
   color: var(--green-on-dark);
   text-decoration: none;

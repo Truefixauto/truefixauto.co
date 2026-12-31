@@ -286,8 +286,6 @@
   bottom: 40px;
   z-index: 3;
   margin: 0;
-  max-height: 2.6em;
-  overflow: hidden;
   padding: 4px 8px;
   border-radius: 8px;
   background: rgba(13, 25, 18, 0.94);
@@ -295,6 +293,9 @@
   font-size: 11px;
   line-height: 1.25;
   pointer-events: none;
+}
+@media (max-width: 360px) {
+  .fleet-fluid-tip { font-size: 10px; line-height: 1.2; padding: 3px 6px; }
 }
 .fleet-fluid-link {
   position: absolute;

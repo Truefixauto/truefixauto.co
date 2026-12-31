@@ -1397,6 +1397,10 @@
       }
       var links=wrap.querySelector('.nav-links');
       if(links){
+        if(links.scrollWidth>links.clientWidth+1)return true;
+        var linksBox=links.getBoundingClientRect();
+        var badge=wrap.querySelector('.vet-badge');
+        var badgeBox=badge?badge.getBoundingClientRect():null;
         var items=links.children;
         var firstTop=null;
         for(var j=0;j<items.length;j++){
@@ -1404,6 +1408,8 @@
           if(ib.width<1||getComputedStyle(items[j]).display==='none')continue;
           if(firstTop===null)firstTop=ib.top;
           else if(Math.abs(ib.top-firstTop)>8)return true;
+          if(ib.right>linksBox.right+1||ib.left<linksBox.left-1)return true;
+          if(badgeBox&&badgeBox.width>1&&ib.right>badgeBox.left+0.5&&ib.left<badgeBox.right-0.5&&ib.bottom>badgeBox.top+0.5&&ib.top<badgeBox.bottom-0.5)return true;
         }
       }
       return false;

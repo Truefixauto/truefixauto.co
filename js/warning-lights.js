@@ -1783,7 +1783,7 @@ async function startScene() {
       btn.type = "button";
       btn.className = "wl-hit";
       btn.setAttribute("data-light", info.id);
-      btn.removeAttribute("aria-label");
+      btn.setAttribute("aria-label", info.name);
       btn.addEventListener("click", () => selectLight(info.id, "", "key", btn));
       hitLayer.appendChild(btn);
     });
