@@ -35,6 +35,11 @@ const TOOLBOX_PAGES = new Set([
   "checking-coolant.html",
   "replacing-wiper-blades.html",
   "first-car-checklist.html",
+  "replacing-engine-air-filter.html",
+  "replacing-cabin-air-filter.html",
+  "topping-off-washer-fluid.html",
+  "checking-brake-fluid.html",
+  "cleaning-battery-corrosion.html",
 ]);
 const FOOTER_SOCIAL_ORDER = [
   "instagram.com/truefixauto_",

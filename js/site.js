@@ -37,7 +37,17 @@
     "replacing-wiper-blades.html": 1,
     "replacing-wiper-blades": 1,
     "first-car-checklist.html": 1,
-    "first-car-checklist": 1
+    "first-car-checklist": 1,
+    "replacing-engine-air-filter.html": 1,
+    "replacing-engine-air-filter": 1,
+    "replacing-cabin-air-filter.html": 1,
+    "replacing-cabin-air-filter": 1,
+    "topping-off-washer-fluid.html": 1,
+    "topping-off-washer-fluid": 1,
+    "checking-brake-fluid.html": 1,
+    "checking-brake-fluid": 1,
+    "cleaning-battery-corrosion.html": 1,
+    "cleaning-battery-corrosion": 1
   };
   var HIDE_IDS = {
     "tfa-toolbox": 1,
