@@ -2370,7 +2370,7 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 .sat-cel .sat-cel-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 0 3px rgba(245, 184, 0, 0.55)); }
 .sat-cel .sat-cel-txt { position: absolute; left: 19%; right: 17%; top: 30%; bottom: 12%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif; font-weight: 700; text-transform: uppercase; text-align: center; line-height: 1; letter-spacing: 0.02em; }
 .sat-cel .sat-cel-txt span { display: block; font-size: 12px; line-height: 1.05; white-space: nowrap; }
-.sat-cel .sat-cel-txt { max-width: 100%; overflow: hidden; }
+.sat-cel .sat-cel-txt { max-width: 100%; overflow: visible; }
 @media (max-width: 380px) {
   .nav .wrap > .sat-cel { width: 72px; height: 46px; margin-right: 6px; }
   .nav .sat-cel .sat-cel-txt { left: 20%; right: 18%; top: 30%; bottom: 14%; }
@@ -3199,7 +3199,7 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 @media (max-width: 430px) {
   .nav .wrap > .sat-cel,
   html[lang="es"] .nav .wrap > .sat-cel { width: 54px; height: 58px; }
-  .nav .sat-cel .sat-cel-txt { left: 18%; right: 16%; top: 34%; bottom: 28%; }
+  .nav .sat-cel .sat-cel-txt { left: 18%; right: 16%; top: 29%; bottom: 24%; overflow: visible; }
   .nav .sat-cel .sat-cel-txt span { font-size: 8.5px; letter-spacing: -0.7px; line-height: 1.2; white-space: nowrap; }
   .nav .sat-cel .sat-cel-txt .sat-cel-days,
   .nav .sat-cel .sat-cel-txt .sat-cel-days-short,
@@ -3218,6 +3218,8 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 .nav .sat-cel[data-hours-fit="short"] .sat-cel-days-short,
 .nav .sat-cel[data-hours-fit="short"] .sat-cel-combo { display: none; }
 .nav .sat-cel[data-hours-fit="short"] .sat-cel-hours { display: block; }
+.nav .sat-cel[data-hours-fit="open"] .sat-cel-txt span { display: none; }
+.nav .sat-cel[data-hours-fit="open"] .sat-cel-txt span:first-child { display: block; }
 @media (min-width: 901px) and (max-width: 1100px) {
   .nav .sat-cel .sat-cel-txt { left: 22%; right: 20%; top: 32%; bottom: 24%; }
   .nav .sat-cel .sat-cel-txt span { font-size: 7px; letter-spacing: 0; line-height: 0.95; white-space: nowrap; }

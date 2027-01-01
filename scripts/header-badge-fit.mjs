@@ -153,14 +153,30 @@ async function measureBadge(page) {
           const dist = Math.hypot(dx, dy);
           if (dist < clear) clear = dist;
         }
+        let clippedBy = "";
+        let ancestor = el.parentElement;
+        while (ancestor) {
+          const style = getComputedStyle(ancestor);
+          const clips = /(hidden|clip|scroll|auto)/.test(style.overflow + style.overflowX + style.overflowY);
+          if (clips) {
+            const ar = ancestor.getBoundingClientRect();
+            if (glyph.left < ar.left - 0.5 || glyph.right > ar.right + 0.5 || glyph.top < ar.top - 0.5 || glyph.bottom > ar.bottom + 0.5) {
+              clippedBy = ancestor.className || ancestor.tagName;
+              break;
+            }
+          }
+          ancestor = ancestor.parentElement;
+        }
         return {
           text: (el.textContent || "").trim(),
           font: parseFloat(getComputedStyle(el).fontSize) || 0,
           clear: Number.isFinite(clear) ? clear : 0,
+          clippedBy,
           width: rect.right - rect.left,
           height: rect.bottom - rect.top
         };
       });
+    const clipped = lines.some((line) => line.clippedBy);
     const book = document.querySelector(".nav-actions .btn");
     const bookBox = book ? book.getBoundingClientRect() : null;
     return {
@@ -169,6 +185,7 @@ async function measureBadge(page) {
       lines,
       fontOk: lines.every((line) => line.font + 0.01 >= 8.5),
       clearOk: lines.length > 0 && lines.every((line) => line.clear + 0.01 >= minClear),
+      clipOk: !clipped,
       headerOk: !bookBox || (bookBox.right <= window.innerWidth + 1 && bookBox.left >= -1),
       worst: lines.reduce((min, line) => Math.min(min, line.clear), Infinity)
     };
@@ -214,7 +231,7 @@ for (const [engineName, engine] of selected) {
             if (window.TFAFitHours) window.TFAFitHours();
           });
           const info = await measureBadge(page);
-          const ok = !info.missing && info.strokeCount > 40 && info.fontOk && info.clearOk && info.headerOk;
+          const ok = !info.missing && info.strokeCount > 40 && info.fontOk && info.clearOk && info.clipOk && info.headerOk;
           if (!ok) {
             bad.push(width + ":" + JSON.stringify({
               worst: info.worst,
@@ -243,7 +260,7 @@ for (const [engineName, engine] of selected) {
           await page.setViewportSize({ width, height: 844 });
           await forceFontScale(page, zoom);
           const info = await measureBadge(page);
-          const ok = !info.missing && info.strokeCount > 40 && info.clearOk;
+          const ok = !info.missing && info.strokeCount > 40 && info.clearOk && info.clipOk;
           if (!ok) bad.push(width + ":" + JSON.stringify({ worst: info.worst, lines: info.lines, fit: await page.evaluate(() => document.querySelector(".nav .sat-cel").getAttribute("data-hours-fit")) }));
         }
         assert(
@@ -275,7 +292,7 @@ for (const [engineName, engine] of selected) {
         await page.setViewportSize({ width, height: 844 });
         await page.evaluate(() => { if (window.TFAFitHours) window.TFAFitHours(); });
         const info = await measureBadge(page);
-        if (!(!info.missing && info.strokeCount > 40 && info.clearOk)) {
+        if (!(!info.missing && info.strokeCount > 40 && info.clearOk && info.clipOk)) {
           bad.push(width + ":" + JSON.stringify({ worst: info.worst, lines: info.lines }));
         }
       }
