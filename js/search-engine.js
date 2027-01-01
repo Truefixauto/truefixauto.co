@@ -199,7 +199,7 @@
   var BLOCKED_OFFERS = [
     "porsche", "jaguar", "tire sales", "new tires", "mount tires", "tire mounting",
     "tire balancing", "balance tires", "emissions test", "emissions testing",
-    "dmv vin", "vin inspection dmv", "cv boot", "mobile mechanic", "mobile service",
+    "dmv vin", "vin inspection dmv", "cv boot",
     "we come to you", "electric vehicle repair", "ev repair", "tesla repair"
   ];
 
@@ -530,6 +530,27 @@
     return false;
   }
 
+  function mobileMaintenanceQuery(query) {
+    var q = normalize(query);
+    if (q === "mobile") return true;
+    return /\bmobile (service|mechanic|maintenance)\b/.test(q);
+  }
+
+  function mobileMaintenanceResult() {
+    return {
+      url: "/mobile-service-colorado-springs.html",
+      title: "Limited mobile maintenance, call to book",
+      desc: "",
+      kind: "service",
+      price: "",
+      badge: "",
+      score: 100,
+      compact: true,
+      callHref: "tel:+17198773191",
+      callLabel: "Call (719) 877-3191"
+    };
+  }
+
   function shortDesc(text) {
     var value = String(text || "").replace(/\s+/g, " ").trim();
     if (value.length <= 92) return value;
@@ -596,6 +617,21 @@
     var query = normalize(raw);
     if (!query) {
       return { query: "", privacy: privacy, empty: true, noResults: false, recommended: null, tools: [], guides: [], vehicles: [], pages: [], common: commonSearches(index) };
+    }
+
+    if (mobileMaintenanceQuery(query)) {
+      return {
+        query: query,
+        privacy: privacy,
+        empty: false,
+        noResults: false,
+        recommended: mobileMaintenanceResult(),
+        tools: [],
+        guides: [],
+        vehicles: [],
+        pages: [],
+        note: ""
+      };
     }
 
     if (blockedOffer(query)) {
