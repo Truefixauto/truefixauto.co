@@ -1671,7 +1671,7 @@ tfaReady(function () {
     var svg = badge && badge.querySelector("svg");
     var text = badge && badge.querySelector(".sat-cel-txt");
     if (!badge || !svg || !text || getComputedStyle(svg).display === "none") return;
-    var modes = window.innerWidth <= 430 ? ["combo", "split", "short"] : ["", "combo", "split", "short"];
+    var modes = window.innerWidth <= 430 ? ["combo", "short", "open"] : ["", "combo", "short", "open"];
     function interior() {
       var ctm = svg.getScreenCTM();
       if (!ctm) return null;
@@ -1700,11 +1700,23 @@ tfaReady(function () {
         var line = lines[i];
         if (getComputedStyle(line).display === "none" || !(line.textContent || "").trim()) continue;
         if (line.scrollWidth > line.clientWidth + 1 && !text.style.transform) return false;
+        if (text.scrollHeight > text.clientHeight + 1 && !text.style.transform) return false;
         var range = document.createRange();
         range.selectNodeContents(line);
         var glyph = range.getBoundingClientRect();
         if (glyph.width < 1 || glyph.height < 1) continue;
         if (glyph.left < box.left - 0.75 || glyph.right > box.right + 0.75 || glyph.top < box.top - 0.75 || glyph.bottom > box.bottom + 0.75) return false;
+        var clip = text;
+        while (clip) {
+          var clipStyle = getComputedStyle(clip);
+          var clips = /(hidden|clip|scroll|auto)/.test(clipStyle.overflow + clipStyle.overflowX + clipStyle.overflowY);
+          if (clips) {
+            var cr = clip.getBoundingClientRect();
+            if (glyph.left < cr.left - 0.5 || glyph.right > cr.right + 0.5 || glyph.top < cr.top - 0.5 || glyph.bottom > cr.bottom + 0.5) return false;
+          }
+          if (clip === badge) break;
+          clip = clip.parentElement;
+        }
       }
       return true;
     }
