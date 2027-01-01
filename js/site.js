@@ -1827,7 +1827,10 @@ tfaReady(function () {
             });
           });
         };
-        document.addEventListener("tfa-css-ready", run, { once: true });
+        document.addEventListener("tfa-css-ready", function () {
+          syncNavH();
+          run();
+        }, { once: true });
         setTimeout(run, 3500);
         return;
       }

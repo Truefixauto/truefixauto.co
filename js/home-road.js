@@ -85,60 +85,61 @@
       if (done) done();
       return;
     }
+    var vb = svg.viewBox.baseVal;
+    var count = 120;
+    var points = [];
+    var i = 0;
+    function sampleChunk() {
+      if (token !== lookupToken) return;
+      var end = Math.min(count, i + 15);
+      for (; i <= end; i++) points.push(path.getPointAtLength(len * (i / count)));
+      if (i <= count) window.requestAnimationFrame(sampleChunk);
+      else finishLookup();
+    }
+    function finishLookup() {
+    if (token !== lookupToken) return;
     var svgBox = svg.getBoundingClientRect();
     var boardBox = board.getBoundingClientRect();
-    var vb = svg.viewBox.baseVal;
     var scaleX = vb.width ? svgBox.width / vb.width : 1;
     var scaleY = vb.height ? svgBox.height / vb.height : 1;
-    var count = 120;
-    var i = 0;
-    function finish() {
-      var nodes = Array.prototype.slice.call(board.querySelectorAll(".path-node"));
-      var nodeBoxes = nodes.map(function (node) { return node.getBoundingClientRect(); });
-      nodeProgress = nodeBoxes.map(function (box) {
-        var cx = box.left + box.width / 2 - boardBox.left;
-        var cy = box.top + box.height / 2 - boardBox.top;
-        var best = 0;
-        var bestDist = Infinity;
-        for (var s = 0; s < lookup.length; s++) {
-          var dx = lookup[s].x - cx;
-          var dy = lookup[s].y - cy;
-          var dist2 = dx * dx + dy * dy;
-          if (dist2 < bestDist) {
-            bestDist = dist2;
-            best = s / (lookup.length - 1);
-          }
-        }
-        return best;
+    for (var p = 0; p < points.length; p++) {
+      var sample = points[p];
+      var prev = points[Math.max(0, p - 1)];
+      var next = points[Math.min(points.length - 1, p + 1)];
+      lookup.push({
+        x: (sample.x - vb.x) * scaleX + (svgBox.left - boardBox.left),
+        y: (sample.y - vb.y) * scaleY + (svgBox.top - boardBox.top),
+        angle: Math.atan2((next.y - prev.y) * scaleY, (next.x - prev.x) * scaleX) * 180 / Math.PI
       });
-      litState = [];
-      if (done) done();
     }
-    function chunk() {
-      if (token !== lookupToken) return;
-      var end = Math.min(count, i + 4);
-      for (; i <= end; i++) {
-        var dist = len * (i / count);
-        var point = path.getPointAtLength(dist);
-        var look = 3;
-        var ahead = Math.min(len, dist + look);
-        var behind = Math.max(0, ahead - look);
-        if (ahead - behind < 0.5) {
-          ahead = len;
-          behind = Math.max(0, len - look);
+    var nodes = Array.prototype.slice.call(board.querySelectorAll(".path-node"));
+    var nodeBoxes = nodes.map(function (node) { return node.getBoundingClientRect(); });
+    nodeProgress = nodeBoxes.map(function (box) {
+      var cx = box.left + box.width / 2 - boardBox.left;
+      var cy = box.top + box.height / 2 - boardBox.top;
+      var best = 0;
+      var bestDist = Infinity;
+      for (var s = 0; s < lookup.length; s++) {
+        var dx = lookup[s].x - cx;
+        var dy = lookup[s].y - cy;
+        var dist2 = dx * dx + dy * dy;
+        if (dist2 < bestDist) {
+          bestDist = dist2;
+          best = s / (lookup.length - 1);
         }
-        var next = path.getPointAtLength(ahead);
-        var prev = path.getPointAtLength(behind);
-        lookup.push({
-          x: (point.x - vb.x) * scaleX + (svgBox.left - boardBox.left),
-          y: (point.y - vb.y) * scaleY + (svgBox.top - boardBox.top),
-          angle: Math.atan2((next.y - prev.y) * scaleY, (next.x - prev.x) * scaleX) * 180 / Math.PI
-        });
       }
-      if (i <= count) window.requestAnimationFrame(chunk);
-      else finish();
+      return best;
+    });
+    for (var n = 1; n < nodeProgress.length; n++) {
+      if (!(nodeProgress[n] > nodeProgress[n - 1] + 0.02)) {
+        nodeProgress = [0.12, 0.38, 0.64, 0.9];
+        break;
+      }
     }
-    chunk();
+    litState = [];
+    if (done) done();
+    }
+    sampleChunk();
   }
   function lightSteps(progress) {
     for (var i = 0; i < steps.length; i++) {
@@ -239,17 +240,33 @@
       start();
     });
   }
-  if ("IntersectionObserver" in window) {
-    var buildObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) scheduleRebuild();
-      });
-    }, { rootMargin: "240px", threshold: 0 });
-    buildObserver.observe(section);
-  } else {
-    scheduleRebuild();
+  var watching = false;
+  function watchRoad() {
+    if (watching) return;
+    watching = true;
+    if ("IntersectionObserver" in window) {
+      var buildObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) scheduleRebuild();
+        });
+      }, { rootMargin: "240px", threshold: 0 });
+      buildObserver.observe(section);
+    } else {
+      scheduleRebuild();
+    }
+  }
+  if (window.__tfaCssReady) watchRoad();
+  else {
+    document.addEventListener("tfa-css-ready", watchRoad, { once: true });
+    window.setTimeout(watchRoad, 4000);
   }
   window.addEventListener("resize", scheduleRebuild);
+  document.addEventListener("tfa-css-ready", function () {
+    built = false;
+    builtWidth = 0;
+    builtHeight = 0;
+    scheduleRebuild();
+  });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleRebuild);
   if (reduce.addEventListener) reduce.addEventListener("change", scheduleRebuild);
   if (mobile.addEventListener) mobile.addEventListener("change", scheduleRebuild);

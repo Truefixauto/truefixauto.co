@@ -42,6 +42,11 @@ layout: null
 <style>:root { --green: #438B35; --green-on-dark: #439735; --green-btn: #256A22; --green-hover: #1A4B18; --cream: #F3EBDD; --cream-2: #E8DCC8; --black: #111111; --text: #1A1A1A; --muted: #5A564E; --white: #ffffff; --nav-h: 73px; }
 @font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 800; font-display: swap; src: url("/fonts/barlow-condensed-800.woff2?v=2") format("woff2"); unicode-range: U+0-9F, U+2000-206F; }
 @font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 800; font-display: swap; src: url("/fonts/barlow-condensed-800.woff2?v=2") format("woff2"); unicode-range: U+A0-FF; }
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 600; src: local("Barlow Condensed Placeholder"); unicode-range: U+0000; }
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; src: local("Barlow Condensed Placeholder"); unicode-range: U+0000; }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/barlow-400.woff2?v=2") format("woff2"); unicode-range: U+0-9F, U+2000-206F; }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/barlow-400.woff2?v=2") format("woff2"); unicode-range: U+A0-FF; }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 600; src: local("Barlow Placeholder"); unicode-range: U+0000; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h, 73px) + 44px); }
 html, body { margin: 0px; background: var(--cream); color: var(--text); font-family: Barlow, "Barlow Fallback", sans-serif; font-size: 17px; line-height: 1.5; }
@@ -55,8 +60,12 @@ html, body { margin: 0px; background: var(--cream); color: var(--text); font-fam
 }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
-@font-face { font-family: "Barlow Fallback"; font-weight: 100 900; font-style: normal; src: local("Arial"), local("Arimo"), local("Liberation Sans"); size-adjust: 92.87%; ascent-override: 100%; descent-override: 20%; line-gap-override: 0%; }
-@font-face { font-family: "Barlow Condensed Fallback"; font-weight: 100 900; font-style: normal; src: local("Arial"), local("Arimo"), local("Liberation Sans"); size-adjust: 75.5%; ascent-override: 100%; descent-override: 20%; line-gap-override: 0%; }
+@font-face { font-family: "Barlow Fallback"; font-weight: 100 900; font-style: normal; src: local("Arial"), local("Arimo"), local("Liberation Sans"); size-adjust: 95%; ascent-override: 100%; descent-override: 20%; line-gap-override: 0%; }
+@font-face { font-family: "Barlow Condensed Fallback"; font-weight: 100 900; font-style: normal; src: local("Arial"), local("Arimo"), local("Liberation Sans"); size-adjust: 66%; ascent-override: 100%; descent-override: 20%; line-gap-override: 0%; }
+@font-face { font-family: "Barlow Condensed Fallback 700"; font-weight: 100 900; font-style: normal; src: local("Arial"), local("Arimo"), local("Liberation Sans"); size-adjust: 70%; ascent-override: 100%; descent-override: 20%; line-gap-override: 0%; }
+@font-face { font-family: "Barlow Condensed Fallback Button"; font-weight: 100 900; font-style: normal; src: local("Arial"), local("Arimo"), local("Liberation Sans"); size-adjust: 67.5%; ascent-override: 100%; descent-override: 20%; line-gap-override: 0%; }
+@font-face { font-family: "Barlow Condensed Fallback QQ"; font-weight: 100 900; font-style: normal; src: local("Arial"), local("Arimo"), local("Liberation Sans"); size-adjust: 76%; ascent-override: 100%; descent-override: 20%; line-gap-override: 0%; }
+@font-face { font-family: "Barlow Condensed Fallback Call"; font-weight: 100 900; font-style: normal; src: local("Arial"), local("Arimo"), local("Liberation Sans"); size-adjust: 71%; ascent-override: 100%; descent-override: 20%; line-gap-override: 0%; }
 h1, h2, h3 { font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; line-height: 0.95; color: var(--black); background: none; }
 h1 a.heading-link, h2 a.heading-link, h3 a.heading-link, h4 a.heading-link { color: inherit; text-decoration: none; }
 p, li, label, summary { color: inherit; background: none; }
@@ -150,7 +159,7 @@ p, li, label, summary { color: inherit; background: none; }
 @media (max-width: 900px){.oil-include, .why-grid { grid-template-columns: 1fr; }}
 @media (max-width: 900px){.city-cols { grid-template-columns: 1fr 1fr; }}
 @media (max-width: 900px){.why-card.feature { grid-column: auto; }}
-@media (max-width: 900px){:root { --nav-h: 108px; }}
+@media (max-width: 900px){:root { --nav-h: 115px; }}
 @media (max-width: 900px){.nav { overflow-x: clip; }}
 @media (max-width: 900px){.nav .wrap { flex-wrap: wrap; align-items: center; justify-content: space-between; width: 100%; max-width: 100%; min-height: 0px; box-sizing: border-box; padding: 8px 12px 0px; gap: 8px; }}
 @media (max-width: 900px){.nav-call { display: inline-flex; }}
@@ -163,7 +172,7 @@ p, li, label, summary { color: inherit; background: none; }
 @media (max-width: 900px){.rev-grid { grid-template-columns: 1fr; }}
 @media (max-width: 640px){.oil-check, .ex-grid, .sign-grid, .check-grid { grid-template-columns: 1fr; }}
 @media (max-width: 640px){.city-cols { grid-template-columns: 1fr 1fr; }}
-@media (max-width: 640px){:root { --nav-h: 108px; }}
+@media (max-width: 640px){:root { --nav-h: 115px; }}
 @media (max-width: 640px){.rev-grid { grid-template-columns: 1fr; }}
 @media (max-width: 640px){.grid { grid-template-columns: 1fr 1fr; gap: 10px; }}
 @media (max-width: 640px){.tile { min-height: 150px; padding: 16px 14px; border-radius: 10px; }}
@@ -182,6 +191,8 @@ p, li, label, summary { color: inherit; background: none; }
 @media (max-width: 640px){#financing-partners .fine { margin-bottom: 84px; }}
 @media (max-width: 640px){.nav-drop { width: auto; min-width: 0px; }}
 @media (max-width: 640px){.path { display: flex; flex-direction: column; gap: 26px; min-height: 0px; padding: 0px 0px 0px 8px; }}
+@media (max-width: 360px){#tfa-home #top .hero-logo { width: min(180px, 52vw); }}
+@media (max-width: 640px) and (max-height: 700px){#tfa-home #top .hero-logo { width: min(148px, 42vw); margin-bottom: 4px; } #tfa-home #top h1 { margin-bottom: 4px; } #tfa-home #top .hero-inner > p { margin-top: 6px; margin-bottom: 8px; } #tfa-home #top .hero-inner { padding-top: 4px; }}
 @media (max-width: 640px) and (min-height: 780px){#tfa-home #top.hero { align-items: stretch; }}
 @media (max-width: 640px) and (min-height: 780px){#tfa-home #top .hero-inner { display: flex; flex-direction: column; align-items: center; justify-content: center; justify-content: safe center; box-sizing: border-box; min-height: calc(100svh - var(--nav-h) - 48px); padding-top: 8px; padding-bottom: 176px; }}
 @media (max-width: 640px) and (min-height: 780px){html.tfa-nye-off #tfa-home #top .hero-inner { min-height: calc(100svh - var(--nav-h)); padding-bottom: 132px; }}
@@ -340,6 +351,7 @@ main section, main header, main h2 { scroll-margin-top: calc(var(--nav-h, 73px) 
 @media (max-width: 700px){#tfa-holiday .nye-cta { padding: 0px 6px; }}
 @media (max-width: 700px){#tfa-holiday .nye-details { padding: 0px 5px; }}
 @media (max-width: 700px){#tfa-holiday .nye-dismiss { width: 22px; height: 22px; font-size: 16px; }}
+@media (max-width: 360px){#tfa-holiday.tfa-nye { height: auto; min-height: 64px; flex-wrap: wrap; align-items: stretch; } #tfa-holiday .nye-marquee { flex: 1 1 100%; min-height: 28px; } #tfa-holiday .nye-actions { width: 100%; justify-content: flex-end; }}
 .footer .tfa-foot-estimate .btn { display: inline-flex; align-items: center; justify-content: center; }
 .tfa-foot-eggs { position: relative; width: 100%; display: flex; justify-content: flex-start; align-items: flex-end; box-sizing: border-box; }
 .tfa-cel { position: relative; width: auto; display: flex; justify-content: flex-start; }
@@ -614,10 +626,130 @@ html.has-scroll-reveal .tfa-reveal.is-settled { opacity: 1; transform: none; wil
 html.has-scroll-reveal .hero-shop { transform: translate3d(0, var(--tfa-parallax, 0px), 0) scale(1.08); transform-origin: center center; }
 html.tfa-reveal-fallback .tfa-reveal { opacity: 1; transform: none; }
 #tfa-holiday .nye-actions { min-width: 168px; }
+.btn, .tfa-btn, .callbar, .nav-lang, .nav .sat-cel .sat-cel-txt { font-family: "Barlow Condensed", "Barlow Condensed Fallback Button", sans-serif; }
+.nav-actions .nav-call { font-family: "Barlow Condensed", "Barlow Condensed Fallback Call", sans-serif; }
+#tfa-holiday .nye-code, #tfa-holiday .nye-cta, #tfa-holiday .nye-dismiss { font-family: "Barlow Condensed", "Barlow Condensed Fallback 700", sans-serif; }
+.tfa-drive.is-deferred {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.tfa-drive.is-deferred.is-ready {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tfa-drive.is-deferred { transition: none; }
+}
+.tfa-qq.is-deferred {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.tfa-qq.is-deferred.is-ready {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tfa-qq.is-deferred { transition: none; }
+}
+html.tfa-hero-clear #tfa-home #top .hero-inner {
+  padding-bottom: var(--tfa-hero-clear);
+}
+html.tfa-hero-tight #tfa-home #top .hero-logo,
+html.tfa-hero-tight-2 #tfa-home #top .hero-logo,
+html.tfa-hero-tight-3 #tfa-home #top .hero-logo {
+  width: min(132px, 38vw);
+  margin-bottom: 2px;
+}
+html.tfa-hero-tight #tfa-home #top h1,
+html.tfa-hero-tight-2 #tfa-home #top h1,
+html.tfa-hero-tight-3 #tfa-home #top h1 { margin-bottom: 4px; }
+html.tfa-hero-tight #tfa-home #top .hero-inner > p,
+html.tfa-hero-tight-2 #tfa-home #top .hero-inner > p,
+html.tfa-hero-tight-3 #tfa-home #top .hero-inner > p {
+  margin-top: 4px;
+  margin-bottom: 6px;
+}
+html.tfa-hero-tight #tfa-home #top .btns,
+html.tfa-hero-tight-2 #tfa-home #top .btns,
+html.tfa-hero-tight-3 #tfa-home #top .btns { gap: 8px; }
+html.tfa-hero-tight #tfa-home #top .btn,
+html.tfa-hero-tight-2 #tfa-home #top .btn,
+html.tfa-hero-tight-3 #tfa-home #top .btn {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+html.tfa-hero-tight-2 #tfa-home #top .hero-logo,
+html.tfa-hero-tight-3 #tfa-home #top .hero-logo {
+  width: min(104px, 32vw);
+  margin-bottom: 0;
+}
+html.tfa-hero-tight-2 #tfa-home #top .hero-inner > p,
+html.tfa-hero-tight-3 #tfa-home #top .hero-inner > p {
+  margin-top: 2px;
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+html.tfa-hero-tight-2 #tfa-home #top .btns,
+html.tfa-hero-tight-3 #tfa-home #top .btns { gap: 6px; }
+html.tfa-hero-tight-2 #tfa-home #top .btn,
+html.tfa-hero-tight-3 #tfa-home #top .btn {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+html.tfa-hero-tight-3 #tfa-home #top .hero-logo { width: min(84px, 28vw); }
+html.tfa-hero-tight-3 #tfa-home #top .hero-inner > p { line-height: 1.15; }
+html.tfa-hero-tight-3 #tfa-home #top .hero-meta,
+html.tfa-hero-tight-3 #tfa-home #top .hero-addr { margin-top: 2px; margin-bottom: 2px; }
+html.tfa-hero-tight-3 #tfa-home #top .btn-book,
+html.tfa-hero-tight-3 #tfa-home #top .btn-call {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+html.tfa-hero-tight-4 #tfa-home #top .hero-logo { width: min(72px, 24vw); margin-bottom: 0; }
+html.tfa-hero-tight-4 #tfa-home #top h1 { margin-bottom: 2px; line-height: 1; }
+html.tfa-hero-tight-4 #tfa-home #top .hero-inner > p {
+  margin-top: 0;
+  margin-bottom: 2px;
+  line-height: 1.1;
+}
+html.tfa-hero-tight-4 #tfa-home #top .btns { gap: 4px; }
+html.tfa-hero-tight-4 #tfa-home #top .btn {
+  padding: 6px 10px;
+}
+html.tfa-hero-tight-4 #tfa-home #top .hero-meta,
+html.tfa-hero-tight-4 #tfa-home #top .hero-addr { margin-top: 0; margin-bottom: 0; }
+html.tfa-hero-tight-5 #tfa-home #top .hero-logo { display: none; }
+html.tfa-hero-tight-5 #tfa-home #top h1 { margin-bottom: 0; line-height: 0.82; }
+html.tfa-hero-tight-5 #tfa-home #top .hero-inner > p {
+  margin-top: 0;
+  margin-bottom: 0;
+  line-height: 0.9;
+}
+html.tfa-hero-tight-5 #tfa-home #top .btns { gap: 3px; }
+html.tfa-hero-tight-5 #tfa-home #top .btn { padding: 6px 10px; }
+html.tfa-hero-tight-5 #tfa-home #top .hero-meta,
+html.tfa-hero-tight-5 #tfa-home #top .hero-addr { margin-top: 0; margin-bottom: 0; line-height: 1; }
+html.tfa-hero-tight-6 #tfa-home #top .hero-logo { display: none; }
+html.tfa-hero-tight-6 #tfa-home #top h1 { margin-bottom: 0; line-height: 0.78; }
+html.tfa-hero-tight-6 #tfa-home #top .hero-inner > p {
+  margin-top: 0;
+  margin-bottom: 0;
+  line-height: 0.86;
+}
+html.tfa-hero-tight-6 #tfa-home #top .hero-meta { display: none; }
+html.tfa-hero-tight-6 #tfa-home #top .btns { gap: 2px; }
+html.tfa-hero-tight-6 #tfa-home #top .btn { padding: 6px 10px; }
+html.tfa-hero-tight-6 #tfa-home #top .hero-addr { margin-top: 0; line-height: 1; }
 </style>
 <style>.dvi-home-scan .dvi-scan-stage--vertical{width:118px;height:176px;min-width:118px;min-height:176px}@media (min-width:901px){.dvi-home-scan .dvi-scan-stage--vertical{width:136px;height:198px;min-width:136px;min-height:198px}}@media (max-width:420px){.dvi-home-scan .dvi-scan-stage--vertical{width:114px;height:172px;min-width:114px;min-height:172px}}</style>
 <script src="js/home-boot.js?v=3" defer></script>
-<noscript><link rel="stylesheet" href="css/site.css?v=140"><link rel="stylesheet" href="css/site-shared.css?v=22"><link rel="stylesheet" href="css/site-search.css?v=5"><link rel="stylesheet" href="css/toolbox.css?v=27"><link rel="stylesheet" href="css/dvi-scan.css?v=5"><link rel="stylesheet" href="css/toolbox-community.css?v=16"><link rel="stylesheet" href="css/scroll-reveal.css?v=5"></noscript>
+<noscript><link rel="stylesheet" href="css/site.css?v=140"><link rel="stylesheet" href="css/site-shared.css?v=23"><link rel="stylesheet" href="css/site-search.css?v=5"><link rel="stylesheet" href="css/toolbox.css?v=27"><link rel="stylesheet" href="css/dvi-scan.css?v=5"><link rel="stylesheet" href="css/toolbox-community.css?v=16"><link rel="stylesheet" href="css/scroll-reveal.css?v=5"></noscript>
 <script>
 (function () {
   try {
@@ -1925,7 +2057,7 @@ html.tfa-reveal-fallback .tfa-reveal { opacity: 1; transform: none; }
 </main>
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
-<script src="js/site.js?v=55" defer></script>
+<script src="js/site.js?v=56" defer></script>
 <noscript>
 <script src="js/toolbox-chest.js?v=6"></script>
 <script src="js/toolbox-community.js?v=12"></script>
@@ -2111,6 +2243,7 @@ html.tfa-reveal-fallback .tfa-reveal { opacity: 1; transform: none; }
 })();
 </script>
 {% include quick-chat.html %}
+<style>.tfa-qq-launch { font-family: "Barlow Condensed", "Barlow Condensed Fallback QQ", sans-serif; }</style>
 <script src="js/hero-clear.js?v=1"></script>
 
 </body>

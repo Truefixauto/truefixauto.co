@@ -2,7 +2,7 @@
 (function () {
   var hrefs = [
     "css/site.css?v=140",
-    "css/site-shared.css?v=22",
+    "css/site-shared.css?v=23",
     "css/site-search.css?v=5",
     "css/toolbox.css?v=27",
     "css/toolbox-community.css?v=16",
@@ -10,6 +10,26 @@
     "css/scroll-reveal.css?v=5"
   ];
   var index = 0;
+  var faces = [
+    ["Barlow", "400", "/fonts/barlow-400.woff2?v=2"],
+    ["Barlow", "600", "/fonts/barlow-600.woff2?v=2"],
+    ["Barlow Condensed", "600", "/fonts/barlow-condensed-600.woff2?v=2"],
+    ["Barlow Condensed", "700", "/fonts/barlow-condensed-700.woff2?v=2"]
+  ];
+
+  function loadFaces(done) {
+    if (!window.FontFace || !document.fonts) {
+      done();
+      return;
+    }
+    var pending = faces.map(function (face) {
+      var font = new FontFace(face[0], "url(" + face[2] + ")", { weight: face[1], style: "normal", display: "swap" });
+      return font.load().then(function (loaded) {
+        document.fonts.add(loaded);
+      }).catch(function () {});
+    });
+    Promise.all(pending).then(done, done);
+  }
 
   function applyNext() {
     if (index >= hrefs.length) {
@@ -34,5 +54,5 @@
     document.head.appendChild(link);
   }
 
-  applyNext();
+  loadFaces(applyNext);
 })();

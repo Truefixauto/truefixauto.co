@@ -2,7 +2,7 @@
 (function () {
   var sources = [
     "js/stats-idle.js?v=1",
-    "js/home-road.js?v=1",
+    "js/home-road.js?v=3",
     "js/home-idle.js?v=2"
   ];
   var index = 0;
@@ -27,7 +27,7 @@
     if (cssStarted || document.querySelector("script[data-tfa-load-css]")) return;
     cssStarted = true;
     var script = document.createElement("script");
-    script.src = "js/load-css.js?v=8";
+    script.src = "js/load-css.js?v=11";
     script.setAttribute("data-tfa-load-css", "1");
     document.body.appendChild(script);
   }
