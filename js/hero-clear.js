@@ -67,6 +67,19 @@
     }
   }
 
+  function addrBottom() {
+    var addr = document.querySelector("#tfa-home #top .hero-addr");
+    if (!addr || window.getComputedStyle(addr).display === "none") return 0;
+    var bottom = addr.getBoundingClientRect().bottom;
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(addr);
+      var rects = range.getClientRects();
+      for (var i = 0; i < rects.length; i++) bottom = Math.max(bottom, rects[i].bottom);
+    } catch (e) {}
+    return bottom;
+  }
+
   function callbarOverlap() {
     var bar = document.querySelector(".callbar");
     if (!bar || window.getComputedStyle(bar).display === "none") return false;
@@ -77,7 +90,8 @@
       if (!r) continue;
       if (r.top < window.innerHeight && r.bottom > 0 && overlaps(r, br)) return true;
     }
-    return false;
+    var lineBottom = addrBottom();
+    return lineBottom > 0 && lineBottom > br.top - 8;
   }
 
   function update() {
@@ -86,6 +100,7 @@
     if (callbarOverlap()) document.documentElement.classList.add("tfa-hero-fit-2");
     if (callbarOverlap()) document.documentElement.classList.add("tfa-hero-fit-3");
     if (callbarOverlap()) document.documentElement.classList.add("tfa-hero-fit-4");
+    if (callbarOverlap()) document.documentElement.classList.add("tfa-hero-fit-5");
     var targets = heroTargets();
     var car = launcherBox(drive, ".tfa-drive-launch");
     var bubble = launcherBox(qq, ".tfa-qq-launch");

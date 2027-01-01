@@ -3591,3 +3591,6 @@ form.tfa-form-disabled button {
   font-weight: 700;
   cursor: pointer;
 }
+@media (max-width: 640px) {
+  :root { --nav-h: 115px; }
+}
