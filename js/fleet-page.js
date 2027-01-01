@@ -15,7 +15,14 @@
 
   function fieldValue(form, name) {
     var el = form && form.elements ? form.elements[name] : null;
-    return el ? String(el.value || "").trim() : "";
+    if (!el) return "";
+    if (el.type === "checkbox") return el.checked ? String(el.value || "yes").trim() : "";
+    return String(el.value || "").trim();
+  }
+
+  function pilotChecked(form) {
+    var el = form && form.elements ? form.elements.fleet_pilot : null;
+    return !!(el && el.checked);
   }
 
   var INDUSTRY_LABELS = {
@@ -38,7 +45,8 @@
       "Email: " + fieldValue(form, "email"),
       "Number of vehicles: " + fieldValue(form, "vehicles"),
       "Vehicle types: " + fieldValue(form, "vehicle_types"),
-      "Message: " + fieldValue(form, "message")
+      "Message: " + fieldValue(form, "message"),
+      "30-day fleet pilot: " + (pilotChecked(form) ? "Yes" : "No")
     ];
     return lines.join("\n");
   }
@@ -310,6 +318,55 @@
         scrollInstant(requestSection());
         window.setTimeout(focusFirstEmptyField, 40);
       }
+    });
+  }
+
+  function pilotFromLocation() {
+    var hash = String(location.hash || "");
+    if (/^#pilot(?:[/?&]|$)/i.test(hash)) return true;
+    if (/[?&]pilot=1(?:&|$)/i.test(hash)) return true;
+    try {
+      if ((new URLSearchParams(location.search).get("pilot") || "") === "1") return true;
+    } catch (err) {}
+    return false;
+  }
+
+  function setPilotChecked(on) {
+    var boxes = document.querySelectorAll('input[type="checkbox"][name="fleet_pilot"]');
+    for (var i = 0; i < boxes.length; i++) boxes[i].checked = !!on;
+    syncEmailLink();
+  }
+
+  function scrollToFleetRequest() {
+    var el = requestSection();
+    if (!el) return;
+    if (reduceMotion()) {
+      scrollInstant(el);
+      return;
+    }
+    if (el.scrollIntoView) el.scrollIntoView({ block: "start", inline: "nearest" });
+  }
+
+  function applyPilotIntent(shouldScroll) {
+    if (!pilotFromLocation()) return;
+    setPilotChecked(true);
+    if (shouldScroll) scrollToFleetRequest();
+  }
+
+  function bindPilotInterest() {
+    applyPilotIntent(true);
+    document.addEventListener("click", function (event) {
+      var link = event.target && event.target.closest ? event.target.closest("a[data-fleet-pilot]") : null;
+      if (!link) return;
+      event.preventDefault();
+      setPilotChecked(true);
+      var next = location.pathname + location.search + "#fleet-request?pilot=1";
+      if (history.replaceState) history.replaceState(null, "", next);
+      else location.hash = "#fleet-request?pilot=1";
+      scrollToFleetRequest();
+    });
+    window.addEventListener("hashchange", function () {
+      applyPilotIntent(true);
     });
   }
 
@@ -777,6 +834,7 @@
     bindSheet();
     bindIndustries();
     bindIndustryPrefill();
+    bindPilotInterest();
     bindFleetRoad();
     bindReveal();
     bindCalc();

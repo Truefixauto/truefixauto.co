@@ -36,9 +36,9 @@ layout: null
 <link rel="preload" href="fonts/barlow-condensed-700.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/img/shop-exterior-780.webp" type="image/webp" media="(min-width: 901px)" fetchpriority="high">
-<link rel="preload" href="css/site.css?v=131" as="style">
+<link rel="preload" href="css/site.css?v=132" as="style">
 <link rel="preload" href="css/site-shared.css?v=21" as="style">
-<link rel="stylesheet" href="css/site.css?v=131">
+<link rel="stylesheet" href="css/site.css?v=132">
 <link rel="stylesheet" href="css/site-shared.css?v=21">
 <link rel="stylesheet" href="css/dvi-sample.css?v=5" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="css/dvi-scan.css?v=5" media="print" onload="this.media='all'">
@@ -271,9 +271,9 @@ html.fleet-js .fleet-industry-body { display: none !important; }
   overflow-wrap: anywhere;
 }
 #fleet-how .path-car {
-  width: 50px;
-  height: 20px;
-  margin: -10px 0 0 -25px;
+  width: 57.5px;
+  height: 23px;
+  margin: -11.5px 0 0 -28.75px;
   z-index: 1;
 }
 #fleet-how .path-car svg,
@@ -284,9 +284,9 @@ html.fleet-js .fleet-industry-body { display: none !important; }
 }
 #fleet-how .path-car .path-car-top { display: none; }
 #fleet-how .fleet-convoy-van {
-  width: 54px;
-  height: 22px;
-  margin: -11px 0 0 -27px;
+  width: 62.1px;
+  height: 25.3px;
+  margin: -12.65px 0 0 -31.05px;
 }
 #fleet-how .path-step.is-lit .path-badge { color: #000; }
 .fleet-calc {
@@ -512,6 +512,40 @@ html.fleet-js .fleet-industry-body { display: none !important; }
   gap: 10px;
   margin-top: 16px;
 }
+.fleet-pilot-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.fleet-page .field.fleet-pilot-check input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  min-height: 22px;
+  margin: 1px 0 0;
+  padding: 0;
+  border: 2px solid #438B35;
+  border-radius: 4px;
+  background: #fff;
+  box-sizing: border-box;
+}
+.fleet-page .field.fleet-pilot-check input[type="checkbox"]:checked {
+  background-color: #438B35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' d='M3.2 8.2l3.1 3.1 6.5-6.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 14px 14px;
+}
+.fleet-page .field.fleet-pilot-check input[type="checkbox"]:focus-visible {
+  outline: 3px solid #438B35;
+  outline-offset: 2px;
+}
+.fleet-pilot-check span { min-width: 0; }
 .fleet-sheet-acts .btn,
 .fleet-sheet-acts a.btn { width: 100%; justify-content: center; text-align: center; white-space: normal; }
 #fleet-sheet-status { margin: 10px 0 0; font-weight: 600; }
@@ -569,11 +603,11 @@ body.fleet-page #request-fleet-account {
   #fleet-how .path-road-mobile-track { stroke-width: 16; }
   #fleet-how .path-car,
   #fleet-how .fleet-convoy-van {
-    width: 34px;
-    height: 15px;
-    margin: -7.5px 0 0 -17px;
+    width: 39.1px;
+    height: 17.25px;
+    margin: -8.625px 0 0 -19.55px;
   }
-  #fleet-how .fleet-convoy-van { width: 36px; height: 16px; margin: -8px 0 0 -18px; }
+  #fleet-how .fleet-convoy-van { width: 41.4px; height: 18.4px; margin: -9.2px 0 0 -20.7px; }
   #fleet-how .path-car .path-car-side { display: block; width: 100%; height: 100%; }
   #fleet-how .path-car .path-car-top { display: none; }
   #fleet-how .path-step h3,
@@ -645,7 +679,7 @@ body.fleet-page #request-fleet-account {
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["AutoRepair","LocalBusiness"],"@id":"https://truefixauto.co/#business","name":"TrueFix Auto","alternateName":["True Fix Auto","TrueFix Auto Colorado Springs"],"telephone":"{{ site.data.business.phone_e164 }}","image":"https://truefixauto.co/img/logo.png","logo":"https://truefixauto.co/img/logo.png","url":"https://truefixauto.co/","sameAs":["https://www.instagram.com/truefixauto_","https://www.facebook.com/Truefixauto/","https://www.tiktok.com/@truefixauto_","https://www.youtube.com/@TrueFix_Auto","https://www.threads.com/@truefixauto_","https://maps.google.com/?cid=18315432901524962302"],"hasMap":"https://maps.google.com/?cid=18315432901524962302","priceRange":"$$","paymentAccepted":"Cash, Credit Card, Financing","address":{"@type":"PostalAddress","streetAddress":"{{ site.data.business.street }}","addressLocality":"Colorado Springs","addressRegion":"CO","postalCode":"80909","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":38.832315,"longitude":-104.756284},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification",{{ site.data.business.hours_spec }}}],"specialOpeningHoursSpecification":{{ site.data.business.special_hours_spec }},"areaServed":[{"@type":"City","name":"Colorado Springs"},{"@type":"City","name":"Fountain"},{"@type":"City","name":"Security-Widefield"},{"@type":"City","name":"Manitou Springs"},{"@type":"City","name":"Cimarron Hills"},{"@type":"City","name":"Falcon"},{"@type":"City","name":"Monument"},{"@type":"City","name":"Black Forest"},{"@type":"City","name":"Peyton"},{"@type":"City","name":"Woodmoor"},{"@type":"City","name":"Gleneagle"},{"@type":"City","name":"Air Force Academy"},{"@type":"City","name":"Stratmoor"},{"@type":"City","name":"Fort Carson"},{"@type":"City","name":"Peterson SFB"},{"@type":"City","name":"Cheyenne Mountain SFS"},{"@type":"City","name":"Schriever SFB"},{"@type":"City","name":"Ramah"},{"@type":"City","name":"Calhan"},{"@type":"City","name":"Palmer Lake"},{"@type":"City","name":"Crystola"},{"@type":"City","name":"Cascade-Chipita Park"},{"@type":"City","name":"Green Mountain Falls"},{"@type":"City","name":"Woodland Park"},{"@type":"City","name":"Divide"},{"@type":"City","name":"Florissant"},{"@type":"City","name":"Pueblo"},{"@type":"City","name":"Penrose"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"{{ site.data.business.rating }}","reviewCount":"{{ site.data.business.review_count }}","ratingCount":"{{ site.data.business.review_count }}"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Fleet Maintenance and Repair","serviceType":"Fleet Maintenance and Repair","description":"Reliable fleet maintenance and repair for Colorado Springs businesses. Less downtime, transparent pricing and one trusted automotive partner. Commercial vehicle repair, work truck repair, diesel fleet service, and preventive maintenance, with priority scheduling, digital inspections, and fleet account pricing customized to your business. We service fleet vehicles, including diesel pickups like the Ram 2500/3500, Chevy Silverado HD, and Ford F-250/F-350 Super Duty, and all the maintenance services listed on our site.","areaServed":[{"@type":"City","name":"Colorado Springs"},{"@type":"City","name":"Fountain"},{"@type":"City","name":"Monument"},{"@type":"City","name":"Falcon"},{"@type":"City","name":"Security-Widefield"},{"@type":"City","name":"Manitou Springs"}],"provider":{"@id":"https://truefixauto.co/#business"},"url":"https://truefixauto.co/fleet-auto-repair-colorado-springs.html","hasOfferCatalog":{"@type":"OfferCatalog","name":"Fleet Maintenance Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Fleet maintenance"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Fleet repair"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Commercial vehicle repair"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Work truck repair"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Diesel fleet service"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Preventive maintenance"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Oil changes"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Brakes"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Digital inspections"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Mobile fleet service"}}]}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do you service diesel pickups?","acceptedAnswer":{"@type":"Answer","text":"Yes. We service fleet vehicles, including diesel pickups like the Ram 2500/3500, Chevy Silverado HD, and Ford F-250/F-350 Super Duty, and all the maintenance services listed on our site."}},{"@type":"Question","name":"How fast can you get my work truck back on the road?","acceptedAnswer":{"@type":"Answer","text":"Same-day oil changes and maintenance are based on availability. When you schedule ahead, most routine maintenance is done in about 1–2 hours. We start on fleet vehicles as soon as they arrive."}},{"@type":"Question","name":"Do you offer fleet discounts?","acceptedAnswer":{"@type":"Answer","text":"Fleet accounts get customized fleet account pricing and a customized maintenance proposal. We do not publish negotiated rates. Call us at {{ site.data.business.phone_display }} or request a fleet account on this page."}},{"@type":"Question","name":"How do I pay?","acceptedAnswer":{"@type":"Answer","text":"Payment is due at pickup."}},{"@type":"Question","name":"Do you offer mobile service for fleets?","acceptedAnswer":{"@type":"Answer","text":"Yes. Mobile fleet service covers the same services as our regular mobile appointments: oil changes, select brake services, spark plug replacement, and battery replacement. Mobile appointments include a $125 service call fee for up to 25 driving miles from our shop. Work that needs a lift is done at our shop."}},{"@type":"Question","name":"Do you do digital inspections?","acceptedAnswer":{"@type":"Answer","text":"Yes. We send a digital vehicle inspection with pictures and notes so you can see findings before approving repairs."}},{"@type":"Question","name":"Do fleet vehicles get priority?","acceptedAnswer":{"@type":"Answer","text":"Yes. Fleet vehicles get priority at the shop so they get back on the road faster. We start on fleet vehicles as soon as they arrive."}},{"@type":"Question","name":"Can we try TrueFix before switching our whole fleet?","acceptedAnswer":{"@type":"Answer","text":"Yes. Start with the 30-Day Fleet Pilot. Give us 30 days. Let us earn your business. Experience the TrueFix difference without committing your entire fleet. Start with a few vehicles and see how we keep your business moving. Pay only for approved services. Day 1: We learn your vehicles and needs. Days 2–29: We service them and send photo inspections. Day 30: We review the work and plan what's next with you."}},{"@type":"Question","name":"Will I have one point of contact?","acceptedAnswer":{"@type":"Answer","text":"Every fleet account gets one point of contact to coordinate maintenance, track service needs and keep your vehicles on the road."}},{"@type":"Question","name":"Do you schedule preventive maintenance?","acceptedAnswer":{"@type":"Answer","text":"Fleet customers get priority scheduling for preventive maintenance. Call us at {{ site.data.business.phone_display }} to set up a regular service schedule for your vehicles."}},{"@type":"Question","name":"What is the warranty?","acceptedAnswer":{"@type":"Answer","text":"{{ site.data.business.warranty_sentence }} Your warranty starts the day your repair is completed. If something isn't right, call us at {{ site.data.business.phone_display }} and we'll take care of it."}},{"@type":"Question","name":"How do I reach the shop?","acceptedAnswer":{"@type":"Answer","text":"Call {{ site.data.business.phone_display }} or request a fleet account on this page. Hours are {{ site.data.business.hours }}"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do you service diesel pickups?","acceptedAnswer":{"@type":"Answer","text":"Yes. We service fleet vehicles, including diesel pickups like the Ram 2500/3500, Chevy Silverado HD, and Ford F-250/F-350 Super Duty, and all the maintenance services listed on our site."}},{"@type":"Question","name":"How fast can you get my work truck back on the road?","acceptedAnswer":{"@type":"Answer","text":"Same-day oil changes and maintenance are based on availability. When you schedule ahead, most routine maintenance is done in about 1–2 hours. Fleet vehicles are worked in based on scheduled appointments and shop availability."}},{"@type":"Question","name":"Do you offer fleet discounts?","acceptedAnswer":{"@type":"Answer","text":"Fleet accounts get customized fleet account pricing and a customized maintenance proposal. We do not publish negotiated rates. Call us at {{ site.data.business.phone_display }} or request a fleet account on this page."}},{"@type":"Question","name":"How do I pay?","acceptedAnswer":{"@type":"Answer","text":"Payment is due at pickup."}},{"@type":"Question","name":"Do you offer mobile service for fleets?","acceptedAnswer":{"@type":"Answer","text":"Yes. Mobile fleet service covers the same services as our regular mobile appointments: oil changes, select brake services, spark plug replacement, and battery replacement. Mobile appointments include a $125 service call fee for up to 25 driving miles from our shop. Work that needs a lift is done at our shop."}},{"@type":"Question","name":"Do you do digital inspections?","acceptedAnswer":{"@type":"Answer","text":"Yes. We send a digital vehicle inspection with pictures and notes so you can see findings before approving repairs."}},{"@type":"Question","name":"Do fleet vehicles get priority?","acceptedAnswer":{"@type":"Answer","text":"Yes. Fleet vehicles get priority at the shop so they get back on the road faster. Fleet vehicles are worked in based on scheduled appointments and shop availability."}},{"@type":"Question","name":"Can we try TrueFix before switching our whole fleet?","acceptedAnswer":{"@type":"Answer","text":"Yes. Start with the 30-Day Fleet Pilot. Give us 30 days. Let us earn your business. Experience the TrueFix difference without committing your entire fleet. Start with a few vehicles and see how we keep your business moving. Pay only for approved services. Day 1: We learn your vehicles and needs. Days 2–29: We service them and send photo inspections. Day 30: We review the work and plan what's next with you."}},{"@type":"Question","name":"Will I have one point of contact?","acceptedAnswer":{"@type":"Answer","text":"Every fleet account gets one point of contact to coordinate maintenance, track service needs and keep your vehicles on the road."}},{"@type":"Question","name":"Do you schedule preventive maintenance?","acceptedAnswer":{"@type":"Answer","text":"Fleet customers get priority scheduling for preventive maintenance. Call us at {{ site.data.business.phone_display }} to set up a regular service schedule for your vehicles."}},{"@type":"Question","name":"What is the warranty?","acceptedAnswer":{"@type":"Answer","text":"{{ site.data.business.warranty_sentence }} Your warranty starts the day your repair is completed. If something isn't right, call us at {{ site.data.business.phone_display }} and we'll take care of it."}},{"@type":"Question","name":"How do I reach the shop?","acceptedAnswer":{"@type":"Answer","text":"Call {{ site.data.business.phone_display }} or request a fleet account on this page. Hours are {{ site.data.business.hours }}"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://truefixauto.co/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://truefixauto.co/services.html"},{"@type":"ListItem","position":3,"name":"Fleet Maintenance","item":"https://truefixauto.co/fleet-auto-repair-colorado-springs.html"}]}</script>
 </head>
 <body class="fleet-page tfa-hide-drive">
@@ -786,7 +820,7 @@ body.fleet-page #request-fleet-account {
   <div class="wrap">
     <span class="eyebrow">Fleet Maintenance Services</span>
     <h2>Commercial Vehicle Repair for Local Businesses</h2>
-    <p class="lede">We provide commercial vehicle repair and work truck repair for fleet vehicles, including diesel pickups like the Ram 2500/3500, Chevy Silverado HD, and Ford F-250/F-350 Super Duty, and all the maintenance services listed on our site. Diesel fleet service covers the trucks those businesses rely on. Same-day oil changes and maintenance are based on availability. When you schedule ahead, most routine maintenance is done in about 1–2 hours. We start on fleet vehicles as soon as they arrive.</p>
+    <p class="lede">We provide commercial vehicle repair and work truck repair for fleet vehicles, including diesel pickups like the Ram 2500/3500, Chevy Silverado HD, and Ford F-250/F-350 Super Duty, and all the maintenance services listed on our site. Diesel fleet service covers the trucks those businesses rely on. Same-day oil changes and maintenance are based on availability. When you schedule ahead, most routine maintenance is done in about 1–2 hours. Fleet vehicles are worked in based on scheduled appointments and shop availability.</p>
     <ul class="check-grid">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Preventive maintenance</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Oil changes</span></li>
@@ -1010,7 +1044,7 @@ body.fleet-page #request-fleet-account {
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Digital vehicle inspections</span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Dedicated fleet contact</span></li>
       </ul>
-      <a class="btn btn-book" href="#fleet-request">Start your 30-day fleet pilot</a>
+      <a class="btn btn-book" href="#fleet-request?pilot=1" data-fleet-pilot="1">Start your 30-day fleet pilot</a>
       <p class="fleet-pilot-note">Pay only for approved services.</p>
     </div>
     <ol class="fleet-pilot-steps">
@@ -1055,6 +1089,7 @@ body.fleet-page #request-fleet-account {
         <label class="field">Number of vehicles <input name="vehicles" type="number" min="1" step="1" data-clarity-mask="true"></label>
         <label class="field">Vehicle types <input name="vehicle_types" type="text" data-clarity-mask="true"></label>
         <label class="field">Message <textarea name="message" data-clarity-mask="true"></textarea></label>
+        <label class="field fleet-pilot-check"><input type="checkbox" name="fleet_pilot" value="yes"> <span>I'm interested in the 30-day fleet pilot</span></label>
         <p class="end"><button class="btn btn-book" type="submit">Request a Fleet Account</button></p>
       </form>
       <p>This form is delivered through FormSubmit so we can reply. We use these details only to respond to you. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
@@ -1089,6 +1124,7 @@ body.fleet-page #request-fleet-account {
         <label class="field">Number of vehicles <input name="vehicles" type="number" min="1" step="1" data-clarity-mask="true"></label>
         <label class="field">Vehicle types <input name="vehicle_types" type="text" data-clarity-mask="true"></label>
         <label class="field">Message <textarea name="message" data-clarity-mask="true"></textarea></label>
+        <label class="field fleet-pilot-check"><input type="checkbox" name="fleet_pilot" value="yes"> <span>I'm interested in the 30-day fleet pilot</span></label>
         <div class="fleet-sheet-acts">
           <button class="btn btn-book" type="button" id="fleet-sheet-copy">Copy</button>
           <a class="btn btn-call" id="fleet-sheet-email" href="mailto:service@truefixauto.co?subject=Fleet%20account%20request%20from%20truefixauto.co">Email</a>
@@ -1105,12 +1141,12 @@ body.fleet-page #request-fleet-account {
     <h2>Fleet Maintenance FAQs</h2>
     <div class="faq">
       <details><summary>Do you service diesel pickups?</summary><p>Yes. We service fleet vehicles, including diesel pickups like the Ram 2500/3500, Chevy Silverado HD, and Ford F-250/F-350 Super Duty, and all the maintenance services listed on our site.</p></details>
-      <details><summary>How fast can you get my work truck back on the road?</summary><p>Same-day oil changes and maintenance are based on availability. When you schedule ahead, most routine maintenance is done in about 1–2 hours. We start on fleet vehicles as soon as they arrive.</p></details>
+      <details><summary>How fast can you get my work truck back on the road?</summary><p>Same-day oil changes and maintenance are based on availability. When you schedule ahead, most routine maintenance is done in about 1–2 hours. Fleet vehicles are worked in based on scheduled appointments and shop availability.</p></details>
       <details><summary>Do you offer fleet discounts?</summary><p>Fleet accounts get customized fleet account pricing and a customized maintenance proposal. We do not publish negotiated rates. Call us at <a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a> or request a fleet account on this page.</p></details>
       <details><summary>How do I pay?</summary><p>Payment is due at pickup.</p></details>
       <details><summary>Do you offer mobile service for fleets?</summary><p>Yes. Mobile fleet service covers the same services as our regular mobile appointments: oil changes, select brake services, spark plug replacement, and battery replacement. Mobile appointments include a $125 service call fee for up to 25 driving miles from our shop. Work that needs a lift is done at our shop.</p></details>
       <details><summary>Do you do digital inspections?</summary><p>Yes. We send a <a href="digital-vehicle-inspection-colorado-springs.html">digital vehicle inspection</a> with pictures and notes so you can see findings before approving repairs.</p></details>
-      <details><summary>Do fleet vehicles get priority?</summary><p>Yes. Fleet vehicles get priority at the shop so they get back on the road faster. We start on fleet vehicles as soon as they arrive.</p></details>
+      <details><summary>Do fleet vehicles get priority?</summary><p>Yes. Fleet vehicles get priority at the shop so they get back on the road faster. Fleet vehicles are worked in based on scheduled appointments and shop availability.</p></details>
       <details><summary>Can we try TrueFix before switching our whole fleet?</summary><p>Yes. Start with the 30-Day Fleet Pilot. Give us 30 days. Let us earn your business. Experience the TrueFix difference without committing your entire fleet. Start with a few vehicles and see how we keep your business moving. Pay only for approved services. Day 1: We learn your vehicles and needs. Days 2–29: We service them and send photo inspections. Day 30: We review the work and plan what's next with you.</p></details>
       <details><summary>Will I have one point of contact?</summary><p>Every fleet account gets one point of contact to coordinate maintenance, track service needs and keep your vehicles on the road.</p></details>
       <details><summary>Do you schedule preventive maintenance?</summary><p>Fleet customers get priority scheduling for preventive maintenance. Call us at <a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a> to set up a regular service schedule for your vehicles.</p></details>
@@ -1137,7 +1173,7 @@ body.fleet-page #request-fleet-account {
 <script>(function(){var K="tfa_fleet_sent";var f=document.getElementById("form-thanks");var fm=document.getElementById("fleet-inquiry-form");if(fm)fm.addEventListener("submit",function(){try{sessionStorage.setItem(K,"1");}catch(e){}});if(new URLSearchParams(location.search).get("sent")==="1"){var ok=false;try{ok=sessionStorage.getItem(K)==="1";sessionStorage.removeItem(K);}catch(e){}if(ok&&f){f.hidden=false;window.__tfaPendingFormSuccess="fleet";}try{var u=new URL(location.href);u.searchParams.delete("sent");history.replaceState(null,"",u.pathname+u.search+u.hash);}catch(e){}}})();</script>
 <script src="js/dvi-scan.js?v=4" defer></script>
 <script src="js/site.js?v=51" defer></script>
-<script src="js/fleet-page.js?v=15" defer></script>
+<script src="js/fleet-page.js?v=16" defer></script>
 <script src="js/compact-fluid-checker.js?v=2" defer></script>
 </body>
 </html>
