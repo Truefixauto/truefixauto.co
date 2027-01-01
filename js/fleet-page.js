@@ -429,9 +429,9 @@
       if (!link) return;
       event.preventDefault();
       setPilotChecked(true);
-      var next = location.pathname + location.search + "#fleet-request?pilot=1";
+      var next = location.pathname + location.search + "#fleet-request";
       if (history.replaceState) history.replaceState(null, "", next);
-      else location.hash = "#fleet-request?pilot=1";
+      else location.hash = "#fleet-request";
       scrollToFleetRequest();
     });
     window.addEventListener("hashchange", function () {
