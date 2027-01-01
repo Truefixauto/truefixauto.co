@@ -40,15 +40,15 @@ layout: null
 <link rel="preload" href="fonts/barlow-condensed-700.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/img/hero/shop-bays.webp" imagesrcset="/img/hero/shop-bays-780.webp 780w, /img/hero/shop-bays.webp 1092w" imagesizes="100vw" fetchpriority="high">
-<link rel="preload" href="css/site.css?v=130" as="style">
-<link rel="stylesheet" href="css/site.css?v=130">
+<link rel="preload" href="css/site.css?v=131" as="style">
+<link rel="stylesheet" href="css/site.css?v=131">
 <link rel="stylesheet" href="css/site-shared.css?v=21">
 <link rel="stylesheet" href="css/toolbox.css?v=27" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="css/toolbox-community.css?v=16">
+<link rel="stylesheet" href="css/toolbox-community.css?v=16" media="print" onload="this.media='all'">
 <style>.dvi-home-scan .dvi-scan-stage--vertical{width:118px;height:176px;min-width:118px;min-height:176px}@media (min-width:901px){.dvi-home-scan .dvi-scan-stage--vertical{width:136px;height:198px;min-width:136px;min-height:198px}}@media (max-width:420px){.dvi-home-scan .dvi-scan-stage--vertical{width:114px;height:172px;min-width:114px;min-height:172px}}</style>
 <link rel="stylesheet" href="css/dvi-scan.css?v=5" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="css/toolbox.css?v=27"><link rel="stylesheet" href="css/dvi-scan.css?v=5"></noscript>
-<link rel="stylesheet" href="css/scroll-reveal.css?v=5">
+<noscript><link rel="stylesheet" href="css/toolbox.css?v=27"><link rel="stylesheet" href="css/dvi-scan.css?v=5"><link rel="stylesheet" href="css/toolbox-community.css?v=16"><link rel="stylesheet" href="css/scroll-reveal.css?v=5"></noscript>
+<link rel="stylesheet" href="css/scroll-reveal.css?v=5" media="print" onload="this.media='all'">
 <script>
 (function () {
   try {
@@ -595,6 +595,7 @@ layout: null
 }
 #tfa-home #how .path-step.is-lit .path-badge {
   background: #438B35;
+  color: #000;
 }
 #tfa-home #reviews {
   color: #111;
@@ -1604,7 +1605,7 @@ layout: null
     lightSteps(wrapped);
   }
   var section = document.getElementById("how") || board;
-  var inView = true;
+  var inView = !("IntersectionObserver" in window);
   var pageHidden = document.visibilityState === "hidden";
   var elapsed = 0;
   var lastNow = 0;
@@ -1633,10 +1634,17 @@ layout: null
     lastNow = 0;
     raf = window.requestAnimationFrame(tick);
   }
+  var built = false;
+  var rebuildQueued = false;
+  function sectionNear() {
+    var box = section.getBoundingClientRect();
+    return box.bottom > -240 && box.top < window.innerHeight + 240;
+  }
   function start() {
     pauseLoop();
     if (mobile.matches) buildMobileRoad();
     buildLookup();
+    built = true;
     if (reduce.matches) {
       place(1);
       for (var i = 0; i < steps.length; i++) {
@@ -1648,12 +1656,29 @@ layout: null
     if (canRun()) resumeLoop();
     else place((elapsed / 9000) % 1);
   }
-  start();
-  window.addEventListener("load", start);
-  window.addEventListener("resize", start);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
-  if (reduce.addEventListener) reduce.addEventListener("change", start);
-  if (mobile.addEventListener) mobile.addEventListener("change", start);
+  function scheduleRebuild() {
+    if (rebuildQueued) return;
+    rebuildQueued = true;
+    window.requestAnimationFrame(function () {
+      rebuildQueued = false;
+      if (!built && !sectionNear()) return;
+      start();
+    });
+  }
+  if ("IntersectionObserver" in window) {
+    var buildObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) scheduleRebuild();
+      });
+    }, { rootMargin: "240px", threshold: 0 });
+    buildObserver.observe(section);
+  } else {
+    scheduleRebuild();
+  }
+  window.addEventListener("resize", scheduleRebuild);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleRebuild);
+  if (reduce.addEventListener) reduce.addEventListener("change", scheduleRebuild);
+  if (mobile.addEventListener) mobile.addEventListener("change", scheduleRebuild);
   document.addEventListener("visibilitychange", function () {
     pageHidden = document.visibilityState === "hidden";
     if (pageHidden) pauseLoop();

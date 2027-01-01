@@ -123,9 +123,6 @@
     var box = notice(kindFor(el));
     el.parentNode.insertBefore(box, el);
     syncStack(box);
-    if (el.id === "tb-suggest-form" || el.classList.contains("tfa-gc-claim-form") || el.classList.contains("tfa-qq-sendform")) {
-      if (box.scrollIntoView) box.scrollIntoView({ block: "nearest", inline: "nearest" });
-    }
     return box;
   }
 
@@ -133,6 +130,16 @@
     if (!window.TFA_FORMS_DOWN) return;
     var forms = document.querySelectorAll('form[action*="formsubmit.co"], #tb-suggest-form, .tfa-gc-claim-form, .tfa-qq-sendform');
     for (var i = 0; i < forms.length; i++) mountBefore(forms[i]);
+  }
+
+  var scanQueued = false;
+  function scheduleScan() {
+    if (scanQueued) return;
+    scanQueued = true;
+    window.requestAnimationFrame(function () {
+      scanQueued = false;
+      scan();
+    });
   }
 
   window.TFAFormsDown = {
@@ -146,9 +153,16 @@
   function boot() {
     document.addEventListener("submit", blockSubmit, true);
     scan();
-    window.addEventListener("resize", scan);
+    window.addEventListener("resize", scheduleScan);
     if (!window.MutationObserver) return;
-    var obs = new MutationObserver(scan);
+    var obs = new MutationObserver(function (records) {
+      for (var i = 0; i < records.length; i++) {
+        var target = records[i].target;
+        if (target && target.classList && target.classList.contains("path-car")) continue;
+        scheduleScan();
+        return;
+      }
+    });
     obs.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
   }
 
