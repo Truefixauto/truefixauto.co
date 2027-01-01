@@ -36,13 +36,11 @@ layout: null
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=3">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
-<link rel="preload" as="image" href="/img/hero/shop-bays-780.webp" type="image/webp" media="(max-width: 900px)" fetchpriority="high">
-<link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" media="(min-width: 901px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero/shop-bays-540.webp" imagesrcset="img/hero/shop-bays-540.webp 540w, img/hero/shop-bays-780.webp 780w, img/hero/shop-bays.webp 1092w" imagesizes="100vw" type="image/webp" media="(max-width: 900px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero/shop-bays.webp" type="image/webp" media="(min-width: 901px)" fetchpriority="high">
 <link rel="preload" href="fonts/barlow-condensed-800.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/barlow-condensed-700.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/barlow-400.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="css/site.css?v=137" as="style">
-<link rel="stylesheet" href="css/site.css?v=137">
+<link rel="preload" href="css/site.css?v=138" as="style">
+<link rel="stylesheet" href="css/site.css?v=138">
 <link rel="stylesheet" href="css/site-shared.css?v=22">
 <link rel="stylesheet" href="css/toolbox.css?v=27" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="css/toolbox-community.css?v=16" media="print" onload="this.media='all'">
@@ -789,7 +787,7 @@ layout: null
 {% include nav.html prefix="" toggle=true current="" financing="#financing" %}
 <main id="content">
 <header class="hero" id="top">
-  <img class="hero-shop" src="img/hero/shop-bays-780.webp" srcset="img/hero/shop-bays-780.webp 780w, img/hero/shop-bays.webp 1092w" sizes="100vw" width="780" height="486" alt="TrueFix Auto shop bays for diagnostics, alignment, tune-up, and oil change in Colorado Springs" fetchpriority="high">
+  <img class="hero-shop" src="img/hero/shop-bays-540.webp" srcset="img/hero/shop-bays-540.webp 540w, img/hero/shop-bays-780.webp 780w, img/hero/shop-bays.webp 1092w" sizes="100vw" width="540" height="336" alt="TrueFix Auto shop bays for diagnostics, alignment, tune-up, and oil change in Colorado Springs" fetchpriority="high">
   <div class="hero-inner">
     <img class="hero-logo" src="img/logo-hero-440.webp" srcset="img/logo-hero-440.webp 440w, img/logo-hero-880.webp 880w, img/logo-hero-1210.webp 1210w" sizes="(max-width: 700px) 220px, 400px" width="1210" height="664" alt="TrueFix Auto, Where Integrity Drives">
     <h1><span class="ln">Expert Auto Repair Services</span><span class="ln">in Colorado Springs</span></h1>
@@ -1319,7 +1317,7 @@ layout: null
         <a class="btn btn-call" href="https://www.google.com/maps/dir/?api=1&amp;destination=3826%20E%20Pikes%20Peak%20Ave%2C%20Colorado%20Springs%2C%20CO%2080909">Get directions</a>
       </div>
       <div class="visit-map">
-        <iframe title="TrueFix Auto location map - 3826 E Pikes Peak Ave, Colorado Springs, CO 80909" src="https://maps.google.com/maps?q=TrueFix%20Auto%2C%203826%20E%20Pikes%20Peak%20Ave%2C%20Colorado%20Springs%2C%20CO%2080909&amp;z=16&amp;output=embed" width="100%" height="320" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allow="fullscreen https://maps.google.com https://www.google.com"></iframe>
+        <iframe title="TrueFix Auto location map - 3826 E Pikes Peak Ave, Colorado Springs, CO 80909" data-map-src="https://maps.google.com/maps?q=TrueFix%20Auto%2C%203826%20E%20Pikes%20Peak%20Ave%2C%20Colorado%20Springs%2C%20CO%2080909&amp;z=16&amp;output=embed" width="100%" height="320" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allow="fullscreen https://maps.google.com https://www.google.com"></iframe>
       </div>
     </div>
   </div>
@@ -1359,7 +1357,7 @@ layout: null
 <script src="js/toolbox-mobile.js?v=3" defer></script>
 <script src="js/home-symptoms.js?v=2" defer></script>
 <script src="js/dvi-scan.js?v=4" defer></script>
-<script src="js/site.js?v=52" defer></script>
+<script src="js/site.js?v=53" defer></script>
 <script src="js/scroll-reveal.js?v=5" defer></script>
 <script>
 (function () {
@@ -1529,55 +1527,71 @@ layout: null
   function activeTrack() {
     return mobile.matches && mobileTrack && mobileTrack.getAttribute("d") ? mobileTrack : track;
   }
-  function buildLookup() {
+  var lookupToken = 0;
+  function buildLookup(done) {
+    var token = ++lookupToken;
     var path = activeTrack();
     var svg = path.ownerSVGElement;
     var len = path.getTotalLength();
     lookup = [];
-    if (!len) return;
+    if (!len) {
+      if (done) done();
+      return;
+    }
     var svgBox = svg.getBoundingClientRect();
     var boardBox = board.getBoundingClientRect();
     var vb = svg.viewBox.baseVal;
     var scaleX = vb.width ? svgBox.width / vb.width : 1;
     var scaleY = vb.height ? svgBox.height / vb.height : 1;
-    var count = 240;
-    for (var i = 0; i <= count; i++) {
-      var dist = len * (i / count);
-      var point = path.getPointAtLength(dist);
-      var look = 3;
-      var ahead = Math.min(len, dist + look);
-      var behind = Math.max(0, ahead - look);
-      if (ahead - behind < 0.5) {
-        ahead = len;
-        behind = Math.max(0, len - look);
-      }
-      var next = path.getPointAtLength(ahead);
-      var prev = path.getPointAtLength(behind);
-      lookup.push({
-        x: (point.x - vb.x) * scaleX + (svgBox.left - boardBox.left),
-        y: (point.y - vb.y) * scaleY + (svgBox.top - boardBox.top),
-        angle: Math.atan2((next.y - prev.y) * scaleY, (next.x - prev.x) * scaleX) * 180 / Math.PI
-      });
-    }
-    var nodes = Array.prototype.slice.call(board.querySelectorAll(".path-node"));
-    nodeProgress = nodes.map(function (node) {
-      var box = node.getBoundingClientRect();
-      var cx = box.left + box.width / 2 - boardBox.left;
-      var cy = box.top + box.height / 2 - boardBox.top;
-      var best = 0;
-      var bestDist = Infinity;
-      for (var s = 0; s < lookup.length; s++) {
-        var dx = lookup[s].x - cx;
-        var dy = lookup[s].y - cy;
-        var dist2 = dx * dx + dy * dy;
-        if (dist2 < bestDist) {
-          bestDist = dist2;
-          best = s / (lookup.length - 1);
+    var count = 120;
+    var i = 0;
+    function finish() {
+      var nodes = Array.prototype.slice.call(board.querySelectorAll(".path-node"));
+      var nodeBoxes = nodes.map(function (node) { return node.getBoundingClientRect(); });
+      nodeProgress = nodeBoxes.map(function (box) {
+        var cx = box.left + box.width / 2 - boardBox.left;
+        var cy = box.top + box.height / 2 - boardBox.top;
+        var best = 0;
+        var bestDist = Infinity;
+        for (var s = 0; s < lookup.length; s++) {
+          var dx = lookup[s].x - cx;
+          var dy = lookup[s].y - cy;
+          var dist2 = dx * dx + dy * dy;
+          if (dist2 < bestDist) {
+            bestDist = dist2;
+            best = s / (lookup.length - 1);
+          }
         }
+        return best;
+      });
+      litState = [];
+      if (done) done();
+    }
+    function chunk() {
+      if (token !== lookupToken) return;
+      var end = Math.min(count, i + 4);
+      for (; i <= end; i++) {
+        var dist = len * (i / count);
+        var point = path.getPointAtLength(dist);
+        var look = 3;
+        var ahead = Math.min(len, dist + look);
+        var behind = Math.max(0, ahead - look);
+        if (ahead - behind < 0.5) {
+          ahead = len;
+          behind = Math.max(0, len - look);
+        }
+        var next = path.getPointAtLength(ahead);
+        var prev = path.getPointAtLength(behind);
+        lookup.push({
+          x: (point.x - vb.x) * scaleX + (svgBox.left - boardBox.left),
+          y: (point.y - vb.y) * scaleY + (svgBox.top - boardBox.top),
+          angle: Math.atan2((next.y - prev.y) * scaleY, (next.x - prev.x) * scaleX) * 180 / Math.PI
+        });
       }
-      return best;
-    });
-    litState = [];
+      if (i <= count) window.requestAnimationFrame(chunk);
+      else finish();
+    }
+    chunk();
   }
   function lightSteps(progress) {
     for (var i = 0; i < steps.length; i++) {
@@ -1637,25 +1651,37 @@ layout: null
   }
   var built = false;
   var rebuildQueued = false;
+  var builtWidth = 0;
+  var builtHeight = 0;
+  var building = false;
   function sectionNear() {
     var box = section.getBoundingClientRect();
     return box.bottom > -240 && box.top < window.innerHeight + 240;
   }
   function start() {
+    var boardBox = board.getBoundingClientRect();
+    var nextWidth = Math.round(boardBox.width);
+    var nextHeight = Math.round(boardBox.height);
+    if ((built || building) && nextWidth === builtWidth && nextHeight === builtHeight) return;
+    builtWidth = nextWidth;
+    builtHeight = nextHeight;
+    building = true;
     pauseLoop();
     if (mobile.matches) buildMobileRoad();
-    buildLookup();
-    built = true;
-    if (reduce.matches) {
-      place(1);
-      for (var i = 0; i < steps.length; i++) {
-        litState[i] = 1;
-        steps[i].classList.add("is-lit");
+    buildLookup(function () {
+      building = false;
+      built = true;
+      if (reduce.matches) {
+        place(1);
+        for (var i = 0; i < steps.length; i++) {
+          litState[i] = 1;
+          steps[i].classList.add("is-lit");
+        }
+        return;
       }
-      return;
-    }
-    if (canRun()) resumeLoop();
-    else place((elapsed / 9000) % 1);
+      if (canRun()) resumeLoop();
+      else place((elapsed / 9000) % 1);
+    });
   }
   function scheduleRebuild() {
     if (rebuildQueued) return;
@@ -1756,6 +1782,29 @@ layout: null
     });
   }, { rootMargin: "100px", threshold: 0 });
   observer.observe(bay);
+})();
+</script>
+<script>
+(function () {
+  var frame = document.querySelector(".visit-map iframe[data-map-src]");
+  if (!frame) return;
+  var loaded = false;
+  function loadMap() {
+    if (loaded) return;
+    loaded = true;
+    frame.src = frame.getAttribute("data-map-src");
+  }
+  if ("IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      if (entries.some(function (entry) { return entry.isIntersecting; })) {
+        loadMap();
+        observer.disconnect();
+      }
+    }, { rootMargin: "200px" });
+    observer.observe(frame);
+  } else {
+    loadMap();
+  }
 })();
 </script>
 {% include quick-chat.html %}
