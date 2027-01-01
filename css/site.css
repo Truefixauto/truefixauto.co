@@ -3325,10 +3325,30 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
     padding-right: 6px;
     letter-spacing: 0.02em;
   }
+  html.tfa-menu-wrap .nav .wrap { row-gap: 0; }
   html.tfa-menu-wrap .nav-links {
     flex-wrap: wrap;
     overflow-x: visible;
-    row-gap: 0;
+    row-gap: 1px;
+    column-gap: 4px;
+    justify-content: center;
+  }
+  html.tfa-menu-wrap.tfa-nav-actions-stack .nav .wrap {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+    grid-template-areas:
+      "logo badge hours search"
+      "actions actions actions actions"
+      "menu menu menu menu";
+  }
+  html.tfa-menu-wrap.tfa-nav-actions-stack .tfa-search-btn { grid-area: search; }
+  html.tfa-menu-wrap.tfa-nav-actions-stack .nav-links { width: 100%; }
+  html.tfa-menu-wrap .nav-links > a,
+  html.tfa-menu-wrap .nav-drop-btn,
+  html.tfa-menu-wrap .nav-links a.nav-drop-btn {
+    padding-left: 1px;
+    padding-right: 1px;
+    letter-spacing: 0;
+    min-height: 28px;
   }
   html.tfa-menu-wrap .nav .wrap::before,
   html.tfa-menu-wrap .nav .wrap::after { display: none; }

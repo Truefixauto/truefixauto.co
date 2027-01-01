@@ -263,7 +263,7 @@
     var iconBox = cssRect(icon);
     var center = iconBox.left + iconBox.width / 2;
     var mobile = phoneLayout();
-    var blockers = document.querySelectorAll("nav.nav, .nav-links, .nav-links a, .nav-links .nav-drop-btn, .hero-logo, #top h1, h1, h2, h3, .hero-addr, #top .btn, .footer-social, .footer, .footer a, #garage-club, .tfa-gc-foot, .callbar, .btn-book, .nav-actions .btn, .nye-cta");
+    var blockers = document.querySelectorAll("nav.nav, .nav-links, .nav-links a, .nav-links .nav-drop-btn, .hero-logo, #top h1, h1, h2, h3, #top .hero-inner > p, .hero-addr, .hero-meta, #top .btn, .tfa-drive-launch, .tfa-qq-launch, .footer-social, .footer, .footer a, #garage-club, .tfa-gc-foot, .callbar, .btn-book, .nav-actions .btn, .nye-cta");
 
     function measure() {
       tip.style.left = "0px";
@@ -298,6 +298,11 @@
         list.push({ left: preferredLeft, top: box.bottom + 18 });
         list.push({ left: 10, top: box.bottom + 18 });
         list.push({ left: Math.max(8, window.innerWidth - 8 - tw), top: box.bottom + 18 });
+      }
+      var start = Math.max(navBox.bottom, btnBox.bottom) + 8;
+      var lefts = [preferredLeft, 10, Math.max(8, window.innerWidth - 8 - tw)];
+      for (var top = start; top + th <= window.innerHeight - 8; top += 6) {
+        for (var li = 0; li < lefts.length; li++) list.push({ left: lefts[li], top: top });
       }
       return list;
     }

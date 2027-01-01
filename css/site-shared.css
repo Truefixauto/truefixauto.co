@@ -512,10 +512,20 @@ html.tfa-hero-fit-4 #tfa-home #top .hero-inner > p:not(.hero-addr):not(.hero-met
 }
 html.tfa-hero-fit-4 #tfa-home #top .hero-addr { line-height: 0.98; }
 html.tfa-hero-fit-5 #tfa-home #top h1 { margin-bottom: 8px; line-height: 0.74; }
-html.tfa-hero-fit-5 #tfa-home #top .btns { gap: 2px; }
+html.tfa-hero-fit-5 #tfa-home #top .btns { gap: 1px; }
 html.tfa-hero-fit-5 #tfa-home #top .btn { padding-top: 6px; padding-bottom: 6px; }
 html.tfa-hero-fit-5 #tfa-home #top .hero-addr { margin-top: 0; margin-bottom: 0; line-height: 0.98; }
-html.tfa-hero-scroll-clear #tfa-home #top .hero-inner { padding-bottom: 68px; }
+html.tfa-hero-fit-5 #tfa-home #top .btn { letter-spacing: 0; padding-left: 4px; padding-right: 4px; }
+html.tfa-hero-fit-5 #tfa-home #top h1 { margin-bottom: 2px; line-height: 0.86; }
+html.tfa-hero-fit-5 #tfa-home #top .hero-inner > p:not(.hero-addr):not(.hero-meta) { margin-top: 0; margin-bottom: 2px; line-height: 0.96; }
+html.tfa-hero-fit-5 #tfa-home #top .hero-addr { line-height: 1.02; margin-top: 0; }
+html.tfa-hero-fit-5 #tfa-home #top .btns { gap: 3px; }
+@media (max-width: 360px) {
+  html.tfa-hero-fit-5 #tfa-home #top .hero-inner { width: calc(100% - 16px); }
+}
+html.tfa-hero-fit-5 #tfa-home #top .hero-inner { padding-top: 0; padding-bottom: 76px; }
+html.tfa-hero-fit-5 #tfa-home #top .hero-logo { width: min(44px, 14vw); margin-bottom: 0; }
+html.tfa-hero-scroll-clear #tfa-home #top .hero-inner { padding-bottom: 76px; }
 .tfa-qq.is-deferred {
   opacity: 0;
   visibility: hidden;

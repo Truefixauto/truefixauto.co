@@ -21,7 +21,17 @@
   }
 
   function heroTargets() {
+    var sentence = null;
+    var paras = document.querySelectorAll("#tfa-home #top .hero-inner > p");
+    for (var i = 0; i < paras.length; i++) {
+      if (!paras[i].classList.contains("hero-addr") && !paras[i].classList.contains("hero-meta")) {
+        sentence = paras[i];
+        break;
+      }
+    }
     return [
+      document.querySelector("#tfa-home #top h1"),
+      sentence,
       document.querySelector("#tfa-home #top .btn-book"),
       document.querySelector("#tfa-home #top .btn-call"),
       document.querySelector("#tfa-home #top .btn-toolbox"),
@@ -48,14 +58,10 @@
   }
 
   function buttonsClear() {
-    var buttons = [
-      document.querySelector("#tfa-home #top .btn-book"),
-      document.querySelector("#tfa-home #top .btn-call"),
-      document.querySelector("#tfa-home #top .btn-toolbox")
-    ];
+    var targets = heroTargets();
     var car = launcherBox(drive, ".tfa-drive-launch");
     var bubble = launcherBox(qq, ".tfa-qq-launch");
-    return !hitsAny(car, buttons) && !hitsAny(bubble, buttons);
+    return !hitsAny(car, targets) && !hitsAny(bubble, targets);
   }
 
   function setReady(ready) {
@@ -97,7 +103,9 @@
   function reserveCallbarClearance(overlap) {
     var bar = document.querySelector(".callbar");
     var inner = document.querySelector("#tfa-home #top .hero-inner");
+    var addr = document.querySelector("#tfa-home #top .hero-addr");
     if (!bar || !inner || window.getComputedStyle(bar).display === "none") return;
+    if (addr) addr.style.marginTop = "";
     if (!overlap) {
       document.documentElement.classList.remove("tfa-hero-scroll-clear");
       inner.style.paddingBottom = "";
@@ -106,6 +114,13 @@
     var clear = Math.ceil(bar.getBoundingClientRect().height) + 12;
     document.documentElement.classList.add("tfa-hero-scroll-clear");
     if (inner.style.paddingBottom !== clear + "px") inner.style.paddingBottom = clear + "px";
+    if (!addr) return;
+    var addrBox = addr.getBoundingClientRect();
+    var barTop = bar.getBoundingClientRect().top;
+    if (addrBox.top < window.innerHeight && addrBox.bottom > barTop) {
+      var push = Math.ceil(window.innerHeight - addrBox.top + 8);
+      addr.style.marginTop = push + "px";
+    }
   }
 
   function update() {
@@ -138,4 +153,6 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
   var inner = document.querySelector("#tfa-home #top .hero-inner");
   if (inner && "ResizeObserver" in window) new ResizeObserver(schedule).observe(inner);
+  var nav = document.querySelector("nav.nav");
+  if (nav && "ResizeObserver" in window) new ResizeObserver(schedule).observe(nav);
 })();
