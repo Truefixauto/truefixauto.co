@@ -284,7 +284,22 @@
     applyExpiry();
     var bar=document.getElementById('tfa-holiday');
     if(!bar)return;
-    var fx=startFireworks(bar);
+    var fx={burst:function(){},resize:function(){}};
+    function armFireworks(){
+      if(fx&&fx.armed)return;
+      fx=startFireworks(bar);
+      fx.armed=true;
+    }
+    if(document.body&&document.body.id==="tfa-home"){
+      var startFx=function(){
+        if("requestIdleCallback" in window) requestIdleCallback(armFireworks,{timeout:1800});
+        else setTimeout(armFireworks,600);
+      };
+      if(document.readyState==="complete") startFx();
+      else window.addEventListener("load",startFx);
+    }else{
+      armFireworks();
+    }
     var dismiss=bar.querySelector('.nye-dismiss');
     var codeBtn=bar.querySelector('.nye-code');
     var copied=bar.querySelector('.nye-copied');
