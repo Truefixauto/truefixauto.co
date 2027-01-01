@@ -1588,10 +1588,20 @@ p.about-closer,
   #tfa-home #top .hero-inner > p { margin-top: 6px; margin-bottom: 8px; }
   #tfa-home #top .hero-inner { padding-top: 4px; }
 }
+@font-face {
+  font-family: "Barlow Hero Fallback";
+  font-weight: 100 900;
+  font-style: normal;
+  src: local("Arial"), local("Arimo"), local("Liberation Sans");
+  size-adjust: 97%;
+  ascent-override: 100%;
+  descent-override: 20%;
+  line-gap-override: 0%;
+}
 @media (max-width: 360px) and (max-height: 640px) {
   #tfa-home #top .hero-logo { width: min(56px, 18vw); margin-bottom: 0; }
   #tfa-home #top h1 { margin-bottom: 0; line-height: 0.84; }
-  #tfa-home #top .hero-inner > p { margin-top: 0; margin-bottom: 0; line-height: 0.98; }
+  #tfa-home #top .hero-inner > p { margin-top: 0; margin-bottom: 0; line-height: 0.98; font-family: Barlow, "Barlow Hero Fallback", sans-serif; }
   #tfa-home #top .hero-inner { padding-top: 2px; padding-bottom: 132px; }
   #tfa-home #top .btns { gap: 3px; }
   #tfa-home #top .btn { padding: 8px 8px; min-height: 44px; }
@@ -3072,7 +3082,7 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
   .btn, .btn-book, .btn-call { min-height: 44px; }
 }
 @media (max-width: 430px) {
-  :root { --nav-h: 131px; }
+  :root { --nav-h: 130px; }
   .nav .wrap { padding: 8px 8px 0; column-gap: 4px; }
   .nav-logo img { height: 42px; }
   .nav .vet-badge { width: 36px; height: 36px; }
@@ -3677,7 +3687,4 @@ form.tfa-form-disabled button {
   font: inherit;
   font-weight: 700;
   cursor: pointer;
-}
-@media (max-width: 640px) {
-  :root { --nav-h: 115px; }
 }

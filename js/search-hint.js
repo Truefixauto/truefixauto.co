@@ -193,7 +193,8 @@
         "#" + HINT_ID + " .tfa-search-hint-tail{display:block;position:absolute;top:-6px;left:var(--arrow,calc(100% - 30px));width:15px;height:9px;overflow:visible;fill:#408432;}" +
       "}" +
       "@media (prefers-reduced-motion:reduce){#" + HINT_ID + ".is-fade{transition:none;}}" +
-      "@media (max-width:900px) and (max-width:340px){#" + HINT_ID + "{white-space:normal;}}";
+      "@media (max-width:900px) and (max-width:340px){#" + HINT_ID + "{white-space:normal;}}" +
+      "#" + HINT_ID + ".is-compact{padding:3px 8px;font-size:11px;line-height:14px;}";
     document.head.appendChild(style);
   }
 
@@ -254,54 +255,76 @@
     if (!btnBox || navBox.height < 2) return false;
 
     fillTip();
-    tip.style.left = "0px";
-    tip.style.top = "0px";
-    var tipBox = cssRect(tip);
-    var tw = tipBox.width;
-    var th = tipBox.height;
+    tip.classList.remove("is-compact");
     var icon = btn.querySelector("svg") || btn;
     var iconBox = cssRect(icon);
     var center = iconBox.left + iconBox.width / 2;
     var mobile = phoneLayout();
-    var left;
-    var top;
-    var arrow;
+    var blockers = document.querySelectorAll("h1, h2, h3, .hero-addr, .footer-social, .footer, .footer a, #garage-club, .tfa-gc-foot, .callbar, .btn-book, .nav-actions .btn, .nye-cta");
 
-    if (mobile) {
-      left = Math.max(10, Math.min(window.innerWidth - 10 - tw, center + 16 - tw));
-      top = Math.max(navBox.bottom, btnBox.bottom) + 7;
-      arrow = center - left - 14;
-    } else {
-      left = Math.max(10, Math.min(center - tw / 2, window.innerWidth - 10 - tw));
-      top = Math.max(navBox.bottom, btnBox.bottom) + 10;
-      arrow = center - left - 8;
+    function measure() {
+      tip.style.left = "0px";
+      tip.style.top = "0px";
+      var tipBox = cssRect(tip);
+      return { tw: tipBox.width, th: tipBox.height };
     }
 
-    var books = document.querySelectorAll(".btn-book, .nav-actions .btn, .nye-cta");
-    var floor = top;
-    for (var i = 0; i < books.length; i++) {
-      var bookBox = visibleBox(books[i]);
-      if (!bookBox) continue;
-      var probe = { left: left, right: left + tw, top: floor, bottom: floor + th };
-      if (overlaps(probe, bookBox, 4)) floor = Math.max(floor, bookBox.bottom + 8);
-    }
-    top = floor;
-
-    if (top < navBox.bottom + 4) top = navBox.bottom + 4;
-    if (top + th > window.innerHeight - 8) return false;
-    if (left < 10) left = 10;
-    if (left + tw > window.innerWidth - 10) left = Math.max(10, window.innerWidth - 10 - tw);
-
-    var placed = { left: left, right: left + tw, top: top, bottom: top + th };
-    var blockers = document.querySelectorAll(".footer-social, .footer, .footer a, #garage-club, .tfa-gc-foot, .callbar");
-    for (var b = 0; b < blockers.length; b++) {
-      var blockBox = visibleBox(blockers[b]);
-      if (blockBox && overlaps(placed, blockBox, 2)) return false;
+    function clearOfBlockers(left, top, tw, th) {
+      if (left < 8 || top < 4 || left + tw > window.innerWidth - 8 || top + th > window.innerHeight - 8) return false;
+      var placed = { left: left, right: left + tw, top: top - (mobile ? 8 : 0), bottom: top + th };
+      for (var b = 0; b < blockers.length; b++) {
+        var blockBox = visibleBox(blockers[b]);
+        if (!blockBox) continue;
+        if (blockBox.bottom < 0 || blockBox.top > window.innerHeight) continue;
+        if (overlaps(placed, blockBox, 3)) return false;
+      }
+      return true;
     }
 
-    tip.style.left = Math.round(left) + "px";
-    tip.style.top = Math.round(top) + "px";
-    tip.style.setProperty("--arrow", Math.round(Math.max(8, Math.min(tw - 22, arrow))) + "px");
+    function candidates(tw, th) {
+      var list = [];
+      var below = Math.max(navBox.bottom, btnBox.bottom) + (mobile ? 7 : 10);
+      var preferredLeft = mobile
+        ? Math.max(10, Math.min(window.innerWidth - 10 - tw, center + 16 - tw))
+        : Math.max(10, Math.min(center - tw / 2, window.innerWidth - 10 - tw));
+      list.push({ left: preferredLeft, top: below });
+      list.push({ left: Math.max(8, btnBox.left - tw - 8), top: Math.max(8, btnBox.top + (btnBox.height - th) / 2) });
+      list.push({ left: Math.min(window.innerWidth - 8 - tw, btnBox.right + 8), top: Math.max(8, btnBox.top + (btnBox.height - th) / 2) });
+      list.push({ left: preferredLeft, top: Math.max(8, btnBox.top - th - 8) });
+      var texts = document.querySelectorAll("h1, h2, h3, .hero-addr, #top .hero-inner > p");
+      for (var i = 0; i < texts.length; i++) {
+        var box = visibleBox(texts[i]);
+        if (!box || box.bottom < 0 || box.top > window.innerHeight) continue;
+        list.push({ left: preferredLeft, top: box.bottom + 8 });
+        list.push({ left: 10, top: box.bottom + 8 });
+        list.push({ left: Math.max(8, window.innerWidth - 8 - tw), top: box.bottom + 8 });
+      }
+      return list;
+    }
+
+    function choose(tw, th) {
+      var options = candidates(tw, th);
+      for (var i = 0; i < options.length; i++) {
+        var left = options[i].left;
+        var top = options[i].top;
+        if (clearOfBlockers(left, top, tw, th)) return { left: left, top: top };
+      }
+      return null;
+    }
+
+    var size = measure();
+    var spot = choose(size.tw, size.th);
+    if (!spot) {
+      tip.classList.add("is-compact");
+      size = measure();
+      spot = choose(size.tw, size.th);
+    }
+    if (!spot) return false;
+
+    var arrow = center - spot.left - (mobile ? 14 : 8);
+    tip.style.left = Math.round(spot.left) + "px";
+    tip.style.top = Math.round(spot.top) + "px";
+    tip.style.setProperty("--arrow", Math.round(Math.max(8, Math.min(size.tw - 22, arrow))) + "px");
     return true;
   }
 

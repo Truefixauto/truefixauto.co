@@ -810,20 +810,7 @@ html.tfa-hero-tight-6 #tfa-home #top .hero-addr { margin-top: 0; line-height: 1;
   font: inherit;
 }
 @media (max-width: 430px) {
-  .tfa-spot { pointer-events: none; }
-  .tfa-spot::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 22px;
-    height: 22px;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    pointer-events: auto;
-  }
-  .tfa-spot-label,
-  .tfa-dot { pointer-events: auto; }
+  .tfa-spot { pointer-events: auto; }
 }
 .tfa-spot-label { position: absolute; white-space: nowrap; }
 .tfa-spot-above .tfa-spot-label { bottom: calc(100% - 6px); left: 50%; transform: translateX(-50%); }
@@ -1025,6 +1012,9 @@ html.tfa-hero-tight-6 #tfa-home #top .hero-addr { margin-top: 0; line-height: 1;
   .tfa-drive-panel { width: min(366px, calc(100vw - 16px)); }
 }
 @media (max-width: 430px) {
+  .tfa-spot-heat { left: 98%; top: 38%; }
+  .tfa-spot-crank { left: 78%; top: 28%; }
+  .tfa-spot-brakes { left: 72%; top: 90%; }
   .tfa-spot-heat .tfa-spot-label { top: -74px; right: -2px; }
   .tfa-spot-crank .tfa-spot-label { top: -30px; left: -78px; right: auto; }
   .tfa-spot-flash .tfa-spot-label { top: -18px; left: -118px; }
