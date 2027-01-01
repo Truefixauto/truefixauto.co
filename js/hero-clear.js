@@ -94,13 +94,29 @@
     return lineBottom > 0 && lineBottom > br.top - 8;
   }
 
+  function reserveCallbarClearance(overlap) {
+    var bar = document.querySelector(".callbar");
+    var inner = document.querySelector("#tfa-home #top .hero-inner");
+    if (!bar || !inner || window.getComputedStyle(bar).display === "none") return;
+    if (!overlap) {
+      document.documentElement.classList.remove("tfa-hero-scroll-clear");
+      inner.style.paddingBottom = "";
+      return;
+    }
+    var clear = Math.ceil(bar.getBoundingClientRect().height) + 12;
+    document.documentElement.classList.add("tfa-hero-scroll-clear");
+    if (inner.style.paddingBottom !== clear + "px") inner.style.paddingBottom = clear + "px";
+  }
+
   function update() {
     scheduled = false;
-    if (callbarOverlap()) document.documentElement.classList.add("tfa-hero-fit");
-    if (callbarOverlap()) document.documentElement.classList.add("tfa-hero-fit-2");
-    if (callbarOverlap()) document.documentElement.classList.add("tfa-hero-fit-3");
-    if (callbarOverlap()) document.documentElement.classList.add("tfa-hero-fit-4");
-    if (callbarOverlap()) document.documentElement.classList.add("tfa-hero-fit-5");
+    var overlap = callbarOverlap();
+    if (overlap) document.documentElement.classList.add("tfa-hero-fit");
+    if (overlap) document.documentElement.classList.add("tfa-hero-fit-2");
+    if (overlap) document.documentElement.classList.add("tfa-hero-fit-3");
+    if (overlap) document.documentElement.classList.add("tfa-hero-fit-4");
+    if (overlap) document.documentElement.classList.add("tfa-hero-fit-5");
+    reserveCallbarClearance(callbarOverlap());
     var targets = heroTargets();
     var car = launcherBox(drive, ".tfa-drive-launch");
     var bubble = launcherBox(qq, ".tfa-qq-launch");

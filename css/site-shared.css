@@ -515,6 +515,7 @@ html.tfa-hero-fit-5 #tfa-home #top h1 { margin-bottom: 8px; line-height: 0.74; }
 html.tfa-hero-fit-5 #tfa-home #top .btns { gap: 2px; }
 html.tfa-hero-fit-5 #tfa-home #top .btn { padding-top: 6px; padding-bottom: 6px; }
 html.tfa-hero-fit-5 #tfa-home #top .hero-addr { margin-top: 0; margin-bottom: 0; line-height: 0.98; }
+html.tfa-hero-scroll-clear #tfa-home #top .hero-inner { padding-bottom: 68px; }
 .tfa-qq.is-deferred {
   opacity: 0;
   visibility: hidden;
