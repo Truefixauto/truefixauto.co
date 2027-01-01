@@ -169,7 +169,20 @@ assert("blocks tire sales", engine.search("tire sales", index).noResults === tru
 assert("blocks emissions testing", engine.search("emissions testing", index).noResults === true);
 assert("blocks DMV VIN", engine.search("dmv vin inspection", index).noResults === true);
 assert("blocks CV boot", engine.search("cv boot replacement", index).noResults === true);
-assert("blocks mobile service", engine.search("mobile service", index).noResults === true);
+for (const query of ["mobile", "mobile service", "mobile mechanic", "mobile maintenance"]) {
+  const mobile = engine.search(query, index);
+  assert(
+    query + " shows the limited mobile maintenance result",
+    mobile.noResults === false &&
+      mobile.recommended &&
+      mobile.recommended.title === "Limited mobile maintenance, call to book" &&
+      mobile.recommended.url === "/mobile-service-colorado-springs.html" &&
+      mobile.recommended.callHref === "tel:+17198773191" &&
+      !(mobile.tools || []).length &&
+      !(mobile.pages || []).length,
+    JSON.stringify(mobile.recommended)
+  );
+}
 
 const empty = engine.search("", index);
 assert("empty state lists common searches", empty.empty && empty.common && empty.common.length === 5);

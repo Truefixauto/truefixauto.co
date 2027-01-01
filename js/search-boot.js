@@ -86,8 +86,8 @@
   function preload() {
     if (loading) return loading;
     loadCss();
-    loading = loadScript("/js/search-engine.js?v=6").then(function () {
-      return loadScript("/js/site-search.js?v=5");
+    loading = loadScript("/js/search-engine.js?v=7").then(function () {
+      return loadScript("/js/site-search.js?v=6");
     }).then(function () {
       if (pendingOpen && window.TFASearch && window.TFASearch.open) {
         pendingOpen = false;

@@ -125,7 +125,12 @@
       return;
     }
     var html = "";
-    if (result.recommended) {
+    if (result.recommended && result.recommended.compact) {
+      html += cardHtml(result.recommended);
+      if (result.recommended.callHref) {
+        html += '<p class="ss-note"><a href="' + engine.escapeHtml(result.recommended.callHref) + '">' + engine.escapeHtml(result.recommended.callLabel || "Call") + "</a></p>";
+      }
+    } else if (result.recommended) {
       html += section(result.recommended.kind === "tool" ? "Recommended tool" : "Recommended service", cardHtml(result.recommended, "ss-primary"));
       if (result.note) html += '<p class="ss-note">' + engine.escapeHtml(result.note) + "</p>";
     }
