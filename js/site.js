@@ -561,16 +561,7 @@ tfaReady(function () {
         card.appendChild(src);
         happyRoot.appendChild(card);
       });
-      if (document.body && document.body.id === "tfa-home" && "IntersectionObserver" in window) {
-        var happyObserver = new IntersectionObserver(function (entries) {
-          if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
-          happyObserver.disconnect();
-          armHappyQuotes(happyRoot);
-        }, { rootMargin: "240px 0px" });
-        happyObserver.observe(happyRoot);
-      } else {
-        armHappyQuotes(happyRoot);
-      }
+      armHappyQuotes(happyRoot);
     }
   }
 
@@ -1254,17 +1245,8 @@ tfaReady(function () {
     script.setAttribute("data-tfa-progress-js", "1");
     document.body.appendChild(script);
   }
-  function startExperience() {
-    if (document.body && document.body.id === "tfa-home") {
-      var run = function () { loadExperience(); };
-      if ("requestIdleCallback" in window) requestIdleCallback(run, { timeout: 2400 });
-      else setTimeout(run, 280);
-      return;
-    }
-    loadExperience();
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startExperience);
-  else startExperience();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loadExperience);
+  else loadExperience();
 })();
 
 /* Phase 3 interactive upgrades. Tiny vanilla JS, no libraries. */
@@ -1785,7 +1767,7 @@ tfaReady(function () {
 
   function start() {
     syncNavH();
-    if (!window.TFAFitHours) armHoursFit();
+    armHoursFit();
     window.addEventListener("resize", syncNavH);
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(syncNavH);
@@ -1811,29 +1793,6 @@ tfaReady(function () {
     armBay();
   }
 
-  function startWhenReady() {
-    if (document.body && document.body.id === "tfa-home") {
-      syncNavH();
-      armHoursFit();
-      if (!window.__tfaCssReady) {
-        var startedHome = false;
-        var run = function () {
-          if (startedHome) return;
-          startedHome = true;
-          requestAnimationFrame(function () {
-            requestAnimationFrame(function () {
-              if ("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 1200 });
-              else setTimeout(start, 80);
-            });
-          });
-        };
-        document.addEventListener("tfa-css-ready", run, { once: true });
-        setTimeout(run, 3500);
-        return;
-      }
-    }
-    start();
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startWhenReady);
-  else startWhenReady();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
 })();

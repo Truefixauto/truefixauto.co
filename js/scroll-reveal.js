@@ -295,11 +295,9 @@
     }
 
     refreshScrollRange();
-    window.requestAnimationFrame(function () {
-      settleVisibleNow();
-      updateProgressBar();
-      updateParallax();
-    });
+    settleVisibleNow();
+    updateProgressBar();
+    updateParallax();
 
     window.addEventListener("scroll", requestTick, { passive: true });
     window.addEventListener("resize", function () {
@@ -398,13 +396,10 @@
   }
 
   try {
-    var startInit = function () {
-      window.requestAnimationFrame(init);
-    };
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", startInit);
+      document.addEventListener("DOMContentLoaded", init);
     } else {
-      startInit();
+      init();
     }
   } catch (err) {
     revealAllNow();
