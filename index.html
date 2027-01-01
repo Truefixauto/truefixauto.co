@@ -1535,20 +1535,35 @@ layout: null
     var len = path.getTotalLength();
     lookup = [];
     if (!len) {
-      if (done) done();
+      if (done) done(false);
       return;
     }
-    var svgBox = svg.getBoundingClientRect();
-    var boardBox = board.getBoundingClientRect();
     var vb = svg.viewBox.baseVal;
-    var scaleX = vb.width ? svgBox.width / vb.width : 1;
-    var scaleY = vb.height ? svgBox.height / vb.height : 1;
     var count = 120;
     var i = 0;
+    var samples = [];
     function finish() {
+      if (token !== lookupToken) return;
+      var svgBox = svg.getBoundingClientRect();
+      var boardBox = board.getBoundingClientRect();
+      var scaleX = vb.width ? svgBox.width / vb.width : 1;
+      var scaleY = vb.height ? svgBox.height / vb.height : 1;
+      lookup = [];
+      if (!svgBox.width || !svgBox.height) {
+        if (done) done(false);
+        return;
+      }
+      for (var p = 0; p < samples.length; p++) {
+        var sample = samples[p];
+        lookup.push({
+          x: (sample.x - vb.x) * scaleX + (svgBox.left - boardBox.left),
+          y: (sample.y - vb.y) * scaleY + (svgBox.top - boardBox.top),
+          angle: Math.atan2((sample.nextY - sample.prevY) * scaleY, (sample.nextX - sample.prevX) * scaleX) * 180 / Math.PI
+        });
+      }
       var nodes = Array.prototype.slice.call(board.querySelectorAll(".path-node"));
       var nodeBoxes = nodes.map(function (node) { return node.getBoundingClientRect(); });
-      nodeProgress = nodeBoxes.map(function (box) {
+      var measured = nodeBoxes.map(function (box) {
         var cx = box.left + box.width / 2 - boardBox.left;
         var cy = box.top + box.height / 2 - boardBox.top;
         var best = 0;
@@ -1564,8 +1579,16 @@ layout: null
         }
         return best;
       });
+      for (var n = 1; n < measured.length; n++) {
+        if (!(measured[n] > measured[n - 1] + 0.02)) {
+          lookup = [];
+          if (done) done(false);
+          return;
+        }
+      }
+      nodeProgress = measured;
       litState = [];
-      if (done) done();
+      if (done) done(true);
     }
     function chunk() {
       if (token !== lookupToken) return;
@@ -1582,10 +1605,13 @@ layout: null
         }
         var next = path.getPointAtLength(ahead);
         var prev = path.getPointAtLength(behind);
-        lookup.push({
-          x: (point.x - vb.x) * scaleX + (svgBox.left - boardBox.left),
-          y: (point.y - vb.y) * scaleY + (svgBox.top - boardBox.top),
-          angle: Math.atan2((next.y - prev.y) * scaleY, (next.x - prev.x) * scaleX) * 180 / Math.PI
+        samples.push({
+          x: point.x,
+          y: point.y,
+          nextX: next.x,
+          nextY: next.y,
+          prevX: prev.x,
+          prevY: prev.y
         });
       }
       if (i <= count) window.requestAnimationFrame(chunk);
@@ -1668,8 +1694,15 @@ layout: null
     building = true;
     pauseLoop();
     if (mobile.matches) buildMobileRoad();
-    buildLookup(function () {
+    buildLookup(function (ok) {
       building = false;
+      if (!ok) {
+        built = false;
+        builtWidth = 0;
+        builtHeight = 0;
+        window.setTimeout(scheduleRebuild, 160);
+        return;
+      }
       built = true;
       if (reduce.matches) {
         place(1);
