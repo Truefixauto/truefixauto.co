@@ -349,13 +349,15 @@
       { el: van, lag: 0.16 }
     ];
     var DURATION = 12000;
-    var START = 0.22;
+    var FADE = 0.045;
     var raf = 0;
     var elapsed = 0;
     var lastNow = 0;
     var inView = true;
     var pageHidden = document.visibilityState === "hidden";
     var nodeProgress = [0.12, 0.38, 0.64, 0.9];
+    var lookup = [];
+    var litState = [-1, -1, -1, -1];
 
     function fmt(n) {
       return (Math.round(n * 10) / 10).toFixed(1);
@@ -379,7 +381,7 @@
       var path = activeTrack();
       var len = path.getTotalLength();
       if (!len) return;
-      var gap = mobile.matches ? 118 : 210;
+      var gap = mobile.matches ? 52 : 78;
       vehicles[0].lag = 0;
       vehicles[1].lag = Math.min(0.28, gap / len);
     }
@@ -402,15 +404,31 @@
       sizeSvg(roadSvg, width, height, pad);
       var nodes = nodeCenters();
       if (nodes.length < 2) return;
-      var points = nodes.map(function (node) {
-        return { x: node.cx, y: node.cy };
+      var steps = Array.prototype.slice.call(board.querySelectorAll(".path-step"));
+      var textBoxes = steps.map(function (step) {
+        var h3 = step.querySelector("h3").getBoundingClientRect();
+        var p = step.querySelector("p").getBoundingClientRect();
+        return {
+          left: Math.min(h3.left, p.left) - boardBox.left,
+          right: Math.max(h3.right, p.right) - boardBox.left
+        };
       });
-      var d = "M" + fmt(points[0].x) + " " + fmt(points[0].y);
-      for (var i = 0; i < points.length - 1; i++) {
-        var from = points[i];
-        var to = points[i + 1];
-        var midX = (from.x + to.x) / 2;
-        d += " C" + fmt(midX) + " " + fmt(from.y) + ", " + fmt(midX) + " " + fmt(to.y) + ", " + fmt(to.x) + " " + fmt(to.y);
+      var halfLen = Math.max(van.offsetWidth, pickup.offsetWidth) / 2;
+      var halfThick = Math.max(van.offsetHeight, pickup.offsetHeight) / 2;
+      var clear = Math.hypot(halfLen, halfThick) + 8;
+      var d = "M" + fmt(nodes[0].cx) + " " + fmt(nodes[0].cy);
+      for (var i = 0; i < nodes.length - 1; i++) {
+        var from = nodes[i];
+        var to = nodes[i + 1];
+        var descending = to.cy > from.cy;
+        var leaveX = descending ? textBoxes[i].right + clear : from.cx;
+        var arriveX = descending ? to.cx : textBoxes[i + 1].left - clear;
+        if (descending) leaveX = Math.min(Math.max(leaveX, from.cx + 8), to.cx - 24);
+        else arriveX = Math.max(Math.min(arriveX, to.cx - 8), from.cx + 24);
+        var midX = (leaveX + arriveX) / 2;
+        d += " L" + fmt(leaveX) + " " + fmt(from.cy);
+        d += " C" + fmt(midX) + " " + fmt(from.cy) + ", " + fmt(midX) + " " + fmt(to.cy) + ", " + fmt(arriveX) + " " + fmt(to.cy);
+        d += " L" + fmt(to.cx) + " " + fmt(to.cy);
       }
       track.setAttribute("d", d);
       if (center) center.setAttribute("d", d);
@@ -424,31 +442,36 @@
       var pad = 16;
       sizeSvg(mobileSvg, width, height, pad);
       var nodes = nodeCenters();
-      var labels = Array.prototype.slice.call(board.querySelectorAll(".path-step h3"));
+      var labels = Array.prototype.slice.call(board.querySelectorAll(".path-step h3, .path-step p"));
       if (nodes.length < 2) return;
       var labelLeft = labels.reduce(function (min, label) {
         return Math.min(min, label.getBoundingClientRect().left - boardBox.left);
       }, width);
-      var strokeClear = 14;
+      var strokeClear = 12;
       var minX = Math.max(-pad + strokeClear, strokeClear - boardBox.left + 4);
-      var maxX = Math.min(width - strokeClear, labelLeft - 18);
+      var maxX = Math.min(width - strokeClear, labelLeft - 20);
       function curve(c1x, c1y, c2x, c2y, x, y) {
         return " C" + fmt(c1x) + " " + fmt(c1y) + ", " + fmt(c2x) + " " + fmt(c2y) + ", " + fmt(x) + " " + fmt(y);
       }
       var outer = nodes.map(function (node, index) {
         var side = index % 2 === 0 ? 1 : -1;
-        var outX = node.cx + side * (node.r + 22);
+        var outX = node.cx + side * (node.r + 12);
         if (side > 0) outX = Math.min(outX, maxX);
         else outX = Math.max(outX, minX);
         return { x: outX, y: node.cy };
       });
-      var d = "M" + fmt(outer[0].x) + " " + fmt(outer[0].y);
+      var first = nodes[0];
+      var last = nodes[nodes.length - 1];
+      var lead = 14;
+      var d = "M" + fmt(first.cx) + " " + fmt(first.cy);
+      d += curve(first.cx + lead, first.cy, outer[0].x, outer[0].y - lead, outer[0].x, outer[0].y);
       for (var i = 0; i < outer.length - 1; i++) {
         var from = outer[i];
         var to = outer[i + 1];
         var dy = Math.max(22, Math.abs(to.y - from.y) * 0.5);
         d += curve(from.x, from.y + dy, to.x, to.y - dy, to.x, to.y);
       }
+      d += curve(outer[outer.length - 1].x, last.cy + 8, last.cx - 8, last.cy, last.cx, last.cy);
       mobileTrack.setAttribute("d", d);
       mobileCenter.setAttribute("d", d);
     }
@@ -457,32 +480,67 @@
       return mobile.matches && mobileTrack && mobileTrack.getAttribute("d") ? mobileTrack : track;
     }
 
-    function pointOnPath(path, progress) {
+    function wrapProgress(progress) {
+      if (progress >= 1) return 1;
+      var wrapped = progress % 1;
+      return wrapped < 0 ? wrapped + 1 : wrapped;
+    }
+
+    function buildLookup() {
+      var path = activeTrack();
       var svg = path.ownerSVGElement;
       var len = path.getTotalLength();
-      if (!len) return null;
-      var clamped = Math.max(0, Math.min(1, progress));
-      var dist = len * clamped;
-      var point = path.getPointAtLength(dist);
-      var look = 3;
-      var ahead = Math.min(len, dist + look);
-      var behind = Math.max(0, ahead - look);
-      if (ahead - behind < 0.5) {
-        ahead = len;
-        behind = Math.max(0, len - look);
-      }
-      var next = path.getPointAtLength(ahead);
-      var prev = path.getPointAtLength(behind);
+      lookup = [];
+      if (!len) return;
       var svgBox = svg.getBoundingClientRect();
       var boardBox = board.getBoundingClientRect();
       var vb = svg.viewBox.baseVal;
       var scaleX = vb.width ? svgBox.width / vb.width : 1;
       var scaleY = vb.height ? svgBox.height / vb.height : 1;
+      var count = 280;
+      for (var i = 0; i <= count; i++) {
+        var dist = len * (i / count);
+        var point = path.getPointAtLength(dist);
+        var look = Math.max(2, len * 0.004);
+        var ahead = Math.min(len, dist + look);
+        var behind = Math.max(0, ahead - look);
+        if (ahead - behind < 0.5) {
+          ahead = len;
+          behind = Math.max(0, len - look);
+        }
+        var next = path.getPointAtLength(ahead);
+        var prev = path.getPointAtLength(behind);
+        lookup.push({
+          x: (point.x - vb.x) * scaleX + (svgBox.left - boardBox.left),
+          y: (point.y - vb.y) * scaleY + (svgBox.top - boardBox.top),
+          angle: Math.atan2((next.y - prev.y) * scaleY, (next.x - prev.x) * scaleX) * 180 / Math.PI
+        });
+      }
+    }
+
+    function pointOnPath(progress) {
+      if (!lookup.length) return null;
+      var wrapped = wrapProgress(progress);
+      var scaled = wrapped * (lookup.length - 1);
+      var index = Math.min(lookup.length - 2, Math.floor(scaled));
+      var frac = scaled - index;
+      var from = lookup[index];
+      var to = lookup[index + 1];
+      var delta = to.angle - from.angle;
+      if (delta > 180) delta -= 360;
+      if (delta < -180) delta += 360;
       return {
-        x: (point.x - vb.x) * scaleX + (svgBox.left - boardBox.left),
-        y: (point.y - vb.y) * scaleY + (svgBox.top - boardBox.top),
-        angle: Math.atan2((next.y - prev.y) * scaleY, (next.x - prev.x) * scaleX) * 180 / Math.PI
+        x: from.x + (to.x - from.x) * frac,
+        y: from.y + (to.y - from.y) * frac,
+        angle: from.angle + delta * frac
       };
+    }
+
+    function fadeOpacity(progress) {
+      var wrapped = wrapProgress(progress);
+      if (wrapped < FADE) return wrapped / FADE;
+      if (wrapped > 1 - FADE) return (1 - wrapped) / FADE;
+      return 1;
     }
 
     function measureNodes() {
@@ -517,16 +575,21 @@
     }
 
     function lightSteps(lead) {
+      var wrapped = wrapProgress(lead);
       for (var i = 0; i < steps.length; i++) {
-        var lit = lead + 0.012 >= nodeProgress[i];
-        steps[i].classList.toggle("is-lit", lit);
+        var lit = wrapped + 0.012 >= nodeProgress[i] ? 1 : 0;
+        if (litState[i] === lit) continue;
+        litState[i] = lit;
+        steps[i].classList.toggle("is-lit", lit === 1);
       }
     }
 
     function placeVehicle(vehicle, lead) {
-      var pose = pointOnPath(activeTrack(), Math.max(0, lead - vehicle.lag));
+      var progress = lead - vehicle.lag;
+      var pose = pointOnPath(progress);
       if (!pose) return;
       vehicle.el.style.transform = "translate(" + pose.x + "px," + pose.y + "px) rotate(" + pose.angle + "deg)";
+      vehicle.el.style.opacity = String(fadeOpacity(progress));
     }
 
     function paint(lead) {
@@ -547,7 +610,7 @@
       if (!lastNow) lastNow = now;
       elapsed += now - lastNow;
       lastNow = now;
-      paint(START + ((elapsed / DURATION) % (1 - START)));
+      paint((elapsed / DURATION) % 1);
       raf = window.requestAnimationFrame(tick);
     }
 
@@ -564,8 +627,16 @@
     }
 
     function showFinal() {
-      paint(1);
-      for (var i = 0; i < steps.length; i++) steps[i].classList.add("is-lit");
+      for (var i = 0; i < vehicles.length; i++) {
+        var pose = pointOnPath(1 - vehicles[i].lag);
+        if (!pose) continue;
+        vehicles[i].el.style.transform = "translate(" + pose.x + "px," + pose.y + "px) rotate(" + pose.angle + "deg)";
+        vehicles[i].el.style.opacity = "1";
+      }
+      for (var s = 0; s < steps.length; s++) {
+        litState[s] = 1;
+        steps[s].classList.add("is-lit");
+      }
     }
 
     function start() {
@@ -574,12 +645,14 @@
       else buildDesktopRoad();
       setEvenSpacing();
       measureNodes();
+      buildLookup();
+      litState = [-1, -1, -1, -1];
       if (reduce.matches) {
         showFinal();
         return;
       }
       if (canRun()) resumeLoop();
-      else paint(START + ((elapsed / DURATION) % (1 - START)));
+      else paint((elapsed / DURATION) % 1);
     }
 
     start();

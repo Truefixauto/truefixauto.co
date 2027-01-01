@@ -1067,6 +1067,17 @@ p.about-closer,
 }
 .path-step h3 { font-size: 20px; margin: 0 auto 6px; max-width: 16ch; }
 .path-step p { color: var(--muted); font-size: 15px; margin: 0 auto; max-width: 24ch; }
+.path-car { will-change: transform, opacity; }
+.path-step.is-lit .path-icon {
+  background: #438B35;
+  border-color: #438B35;
+}
+.path-step.is-lit .path-icon svg { stroke: #fff; }
+.path-step.is-lit .path-badge {
+  background: #438B35;
+  box-shadow: 0 0 0 3px rgba(67, 139, 53, 0.28);
+}
+.path-step.is-lit h3 { color: #1a4b18; }
 .finance-panel {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
