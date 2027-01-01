@@ -30,6 +30,7 @@
     }
     link.addEventListener("load", advance, { once: true });
     link.addEventListener("error", advance, { once: true });
+    window.setTimeout(advance, 2500);
     document.head.appendChild(link);
   }
 

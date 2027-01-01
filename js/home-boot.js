@@ -1,20 +1,13 @@
-/* Start homepage scripts after load, so they stay off the LCP path. */
+/* Start homepage CSS after the hero paints, and below-fold scripts after load. */
 (function () {
   var sources = [
-    "js/eggs.js?v=2",
-    "js/forms-down.js?v=4",
-    "js/lite-mode.js?v=2",
-    "js/search-hint.js?v=6",
-    "js/site-shared.js?v=30",
-    "js/search-boot.js?v=6",
-    "js/garage-club.js?v=27",
     "js/stats-idle.js?v=1",
-    "js/site.js?v=55",
     "js/home-road.js?v=1",
     "js/home-idle.js?v=2"
   ];
   var index = 0;
   var started = false;
+  var cssStarted = false;
   function next() {
     if (index >= sources.length) return;
     var script = document.createElement("script");
@@ -31,9 +24,10 @@
     });
   }
   function startCss() {
-    if (document.querySelector("script[data-tfa-load-css]")) return;
+    if (cssStarted || document.querySelector("script[data-tfa-load-css]")) return;
+    cssStarted = true;
     var script = document.createElement("script");
-    script.src = "js/load-css.js?v=7";
+    script.src = "js/load-css.js?v=8";
     script.setAttribute("data-tfa-load-css", "1");
     document.body.appendChild(script);
   }
@@ -43,8 +37,13 @@
     });
   }
   var img = document.querySelector("img.hero-shop");
-  if (img && !img.complete) img.addEventListener("load", afterPaint, { once: true });
-  else afterPaint();
+  if (img && !img.complete) {
+    img.addEventListener("load", afterPaint, { once: true });
+    img.addEventListener("error", afterPaint, { once: true });
+  } else {
+    afterPaint();
+  }
+  window.setTimeout(startCss, 1800);
   if (document.readyState === "complete") start();
   else window.addEventListener("load", start);
 })();
