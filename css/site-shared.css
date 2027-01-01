@@ -469,6 +469,109 @@ html.tfa-nye-off #tfa-holiday{display:none!important}
 @media (prefers-reduced-motion: reduce) {
   .tfa-drive.is-deferred { transition: none; }
 }
+.tfa-qq.is-deferred {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.tfa-qq.is-deferred.is-ready {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tfa-qq.is-deferred { transition: none; }
+}
+html.tfa-hero-clear #tfa-home #top .hero-inner {
+  padding-bottom: var(--tfa-hero-clear);
+}
+html.tfa-hero-tight #tfa-home #top .hero-logo,
+html.tfa-hero-tight-2 #tfa-home #top .hero-logo,
+html.tfa-hero-tight-3 #tfa-home #top .hero-logo {
+  width: min(132px, 38vw);
+  margin-bottom: 2px;
+}
+html.tfa-hero-tight #tfa-home #top h1,
+html.tfa-hero-tight-2 #tfa-home #top h1,
+html.tfa-hero-tight-3 #tfa-home #top h1 { margin-bottom: 4px; }
+html.tfa-hero-tight #tfa-home #top .hero-inner > p,
+html.tfa-hero-tight-2 #tfa-home #top .hero-inner > p,
+html.tfa-hero-tight-3 #tfa-home #top .hero-inner > p {
+  margin-top: 4px;
+  margin-bottom: 6px;
+}
+html.tfa-hero-tight #tfa-home #top .btns,
+html.tfa-hero-tight-2 #tfa-home #top .btns,
+html.tfa-hero-tight-3 #tfa-home #top .btns { gap: 8px; }
+html.tfa-hero-tight #tfa-home #top .btn,
+html.tfa-hero-tight-2 #tfa-home #top .btn,
+html.tfa-hero-tight-3 #tfa-home #top .btn {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+html.tfa-hero-tight-2 #tfa-home #top .hero-logo,
+html.tfa-hero-tight-3 #tfa-home #top .hero-logo {
+  width: min(104px, 32vw);
+  margin-bottom: 0;
+}
+html.tfa-hero-tight-2 #tfa-home #top .hero-inner > p,
+html.tfa-hero-tight-3 #tfa-home #top .hero-inner > p {
+  margin-top: 2px;
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+html.tfa-hero-tight-2 #tfa-home #top .btns,
+html.tfa-hero-tight-3 #tfa-home #top .btns { gap: 6px; }
+html.tfa-hero-tight-2 #tfa-home #top .btn,
+html.tfa-hero-tight-3 #tfa-home #top .btn {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+html.tfa-hero-tight-3 #tfa-home #top .hero-logo { width: min(84px, 28vw); }
+html.tfa-hero-tight-3 #tfa-home #top .hero-inner > p { line-height: 1.15; }
+html.tfa-hero-tight-3 #tfa-home #top .hero-meta,
+html.tfa-hero-tight-3 #tfa-home #top .hero-addr { margin-top: 2px; margin-bottom: 2px; }
+html.tfa-hero-tight-3 #tfa-home #top .btn-book,
+html.tfa-hero-tight-3 #tfa-home #top .btn-call {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+html.tfa-hero-tight-4 #tfa-home #top .hero-logo { width: min(72px, 24vw); margin-bottom: 0; }
+html.tfa-hero-tight-4 #tfa-home #top h1 { margin-bottom: 2px; line-height: 1; }
+html.tfa-hero-tight-4 #tfa-home #top .hero-inner > p {
+  margin-top: 0;
+  margin-bottom: 2px;
+  line-height: 1.1;
+}
+html.tfa-hero-tight-4 #tfa-home #top .btns { gap: 4px; }
+html.tfa-hero-tight-4 #tfa-home #top .btn {
+  padding: 6px 10px;
+}
+html.tfa-hero-tight-4 #tfa-home #top .hero-meta,
+html.tfa-hero-tight-4 #tfa-home #top .hero-addr { margin-top: 0; margin-bottom: 0; }
+html.tfa-hero-tight-5 #tfa-home #top .hero-logo { display: none; }
+html.tfa-hero-tight-5 #tfa-home #top h1 { margin-bottom: 0; line-height: 0.82; }
+html.tfa-hero-tight-5 #tfa-home #top .hero-inner > p {
+  margin-top: 0;
+  margin-bottom: 0;
+  line-height: 0.9;
+}
+html.tfa-hero-tight-5 #tfa-home #top .btns { gap: 3px; }
+html.tfa-hero-tight-5 #tfa-home #top .btn { padding: 6px 10px; }
+html.tfa-hero-tight-5 #tfa-home #top .hero-meta,
+html.tfa-hero-tight-5 #tfa-home #top .hero-addr { margin-top: 0; margin-bottom: 0; line-height: 1; }
+html.tfa-hero-tight-6 #tfa-home #top .hero-logo { display: none; }
+html.tfa-hero-tight-6 #tfa-home #top h1 { margin-bottom: 0; line-height: 0.78; }
+html.tfa-hero-tight-6 #tfa-home #top .hero-inner > p {
+  margin-top: 0;
+  margin-bottom: 0;
+  line-height: 0.86;
+}
+html.tfa-hero-tight-6 #tfa-home #top .hero-meta { display: none; }
+html.tfa-hero-tight-6 #tfa-home #top .btns { gap: 2px; }
+html.tfa-hero-tight-6 #tfa-home #top .btn { padding: 6px 10px; }
+html.tfa-hero-tight-6 #tfa-home #top .hero-addr { margin-top: 0; line-height: 1; }
 .tfa-drive-dim {
   position: fixed;
   inset: 0;
