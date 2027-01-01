@@ -1839,6 +1839,8 @@ p.about-closer,
     padding-bottom: 32px;
   }
   .intro-card { padding: 18px 16px 16px; }
+  /* Keep intro copy clear of the fixed safe-drive launcher. */
+  .intro-card { padding-left: 56px; padding-bottom: 28px; }
   .intro-facts li { flex-basis: 100%; }
 }
 
@@ -3115,6 +3117,10 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
   html.tfa-nav-actions-stack .nav-actions {
     grid-area: actions;
     justify-self: center;
+    justify-content: center;
+    width: max-content;
+    max-width: 100%;
+    margin-inline: auto;
   }
   .nav-logo img { height: clamp(36px, 9.6vw, 48px); width: auto; }
   .nav .vet-badge {
@@ -3143,6 +3149,9 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 @media (max-width: 360px) {
   .nav .wrap > .sat-cel { max-width: 100%; min-width: 0; }
   .nav .sat-cel .sat-cel-txt { max-width: 100%; }
+  .nav .wrap { column-gap: 3px; padding-left: 6px; padding-right: 6px; }
+  .nav-actions { gap: 3px; }
+  .nav-actions .btn { padding-left: 5px; padding-right: 5px; }
 }
 @media (max-width: 340px) {
   html[lang="en"] .nav .wrap { padding-right: 8px; column-gap: 3px; }
@@ -3156,6 +3165,13 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 }
 .sat-cel .sat-cel-txt .sat-cel-days-short,
 .sat-cel .sat-cel-txt .sat-cel-combo { display: none; }
+/* Badge type stays sized to the icon when the browser scales page text. */
+.nav .sat-cel,
+.nav .sat-cel .sat-cel-txt,
+.nav .sat-cel .sat-cel-txt span {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 /* Keep readable hours text inside the engine outline on narrow phones. */
 @media (max-width: 430px) {
   .nav .wrap > .sat-cel,
