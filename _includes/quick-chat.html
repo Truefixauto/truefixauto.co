@@ -346,6 +346,7 @@
     openBtn.addEventListener('click', function () {
       chips.hidden = true;
       alt.replaceWith(sendForm(typed));
+      if (window.TFAForms) window.TFAForms.scan();
     });
     alt.appendChild(note);
     alt.appendChild(openBtn);

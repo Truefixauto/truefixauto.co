@@ -844,6 +844,7 @@
     });
     win.querySelector(".tfa-gc-claim").addEventListener("click", function () {
       win.querySelector(".tfa-gc-claim-form").hidden = false;
+      if (window.TFAForms) window.TFAForms.scan();
       win.querySelector('[name="name"]').focus();
     });
     showPrizeLeft(win.querySelector(".tfa-gc-prize-left"));
