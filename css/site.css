@@ -1600,7 +1600,7 @@ p.about-closer,
 }
 @media (max-width: 360px) and (max-height: 640px) {
   #tfa-home #top .hero-logo { width: min(56px, 18vw); margin-bottom: 0; }
-  #tfa-home #top h1 { margin-bottom: 0; line-height: 0.84; }
+  #tfa-home #top h1 { margin-bottom: 8px; line-height: 0.84; }
   #tfa-home #top .hero-inner > p { margin-top: 0; margin-bottom: 0; line-height: 0.98; font-family: Barlow, "Barlow Hero Fallback", sans-serif; }
   #tfa-home #top .hero-inner { padding-top: 2px; padding-bottom: 132px; }
   #tfa-home #top .btns { gap: 3px; }
