@@ -56,6 +56,10 @@
 
   function loadCss() {
     if (document.getElementById("tfa-search-css")) return;
+    if (document.body && document.body.id === "tfa-home" && !window.__tfaHeroPainted) {
+      document.addEventListener("tfa-hero-painted", loadCss, { once: true });
+      return;
+    }
     var link = document.createElement("link");
     link.id = "tfa-search-css";
     link.rel = "stylesheet";

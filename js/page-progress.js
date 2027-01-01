@@ -338,7 +338,22 @@
 
   function setupSwipe() {
     if (!phone.matches) return;
-    document.querySelectorAll("#tfa-home .rev-grid, #tfa-sample .si-recs, #tfa-sample .si-grid").forEach(wrapSwipe);
+    var grids = document.querySelectorAll("#tfa-home .rev-grid, #tfa-sample .si-recs, #tfa-sample .si-grid");
+    if (!("IntersectionObserver" in window)) {
+      Array.prototype.forEach.call(grids, wrapSwipe);
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        io.unobserve(entry.target);
+        wrapSwipe(entry.target);
+      });
+    }, { rootMargin: "180px 0px" });
+    Array.prototype.forEach.call(grids, function (grid) {
+      if (grid.parentNode && grid.parentNode.classList.contains("tfa-swipe-wrap")) return;
+      io.observe(grid);
+    });
   }
 
   function setupProgress() {
@@ -359,13 +374,36 @@
   function refresh() {
     setupProgress();
     setupSwipe();
-    syncProgressMetrics();
+    if (track) syncProgressMetrics();
   }
 
   window.TFAExperience = { refresh: refresh };
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", refresh);
-  else refresh();
+  function boot() {
+    if (document.body && document.body.id === "tfa-home") {
+      var go = function () {
+        window.requestAnimationFrame(function () {
+          window.requestAnimationFrame(refresh);
+        });
+      };
+      var armed = false;
+      var idle = function () {
+        if (armed) return;
+        armed = true;
+        if ("requestIdleCallback" in window) requestIdleCallback(go, { timeout: 1800 });
+        else setTimeout(go, 220);
+      };
+      if (window.__tfaCssReady) idle();
+      else {
+        document.addEventListener("tfa-css-ready", idle, { once: true });
+        setTimeout(idle, 4000);
+      }
+      return;
+    }
+    refresh();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
   window.addEventListener("resize", function () {
     setupSwipe();
     syncProgressMetrics();
