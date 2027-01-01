@@ -54,7 +54,8 @@ layout: null
   <div class="wrap narrow" style="text-align:center">
     <h1>Thanks, we got your message.</h1>
     <p>We'll be in touch soon.</p>
-    <div class="btns" style="justify-content:center">
+    <style>.form-received-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px;margin:24px auto 0}.form-received-actions .btn{width:100%;margin:0;justify-content:center;box-sizing:border-box;white-space:normal}.form-received-actions .btn:last-child{grid-column:1/-1}@media(max-width:340px){.form-received-actions{grid-template-columns:1fr}.form-received-actions .btn:last-child{grid-column:auto}}</style>
+    <div class="btns form-received-actions">
       <a class="btn btn-book" href="{{ site.data.business.booking_url }}">Book online</a>
       <a class="btn btn-call" href="tel:{{ site.data.business.phone_tel }}">Call {{ site.data.business.phone_display }}</a>
       <a class="btn btn-call" href="/">Back to home</a>
