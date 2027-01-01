@@ -77,10 +77,12 @@
       makeLink.hidden = false;
       makeLink.href = href;
       makeLink.textContent = String(make).trim() + " repair page";
+      makeLink.removeAttribute("aria-label");
     } else {
       makeLink.hidden = true;
       makeLink.removeAttribute("href");
       makeLink.textContent = "";
+      makeLink.setAttribute("aria-label", "Open the matching vehicle page");
     }
   }
 
@@ -90,6 +92,7 @@
       makeLink.hidden = true;
       makeLink.removeAttribute("href");
       makeLink.textContent = "";
+      makeLink.setAttribute("aria-label", "Open the matching vehicle page");
     }
   }
   var pasteBtn = document.getElementById("vv-paste");

@@ -90,6 +90,12 @@ if (siteDir) {
     assert("index includes VIN Decoder page", urls.includes("/vin-validator.html"));
     const encoded = index.pages.filter((page) => /&amp;|&lt;|&gt;|&quot;/.test([page.title, page.heading, page.description, page.text].join(" ")));
     assert("built index decodes HTML entities", encoded.length === 0, encoded.slice(0, 3).map((page) => page.url + " " + page.title).join(" | "));
+    const dirty = index.pages.filter((page) => {
+      const blob = [page.title, page.heading, page.description, page.text].join(" ");
+      return blob.includes("<") || blob.includes("</") || blob.includes("&lt;") || blob.includes("TRUEFIX27");
+    });
+    assert("built index has plain page text", dirty.length === 0, dirty.slice(0, 5).map((page) => page.url).join(" | "));
+    assert("built index excludes Spanish and English redirect folders", !urls.some((url) => url === "/es/" || url === "/en/" || url.startsWith("/es/") || url.startsWith("/en/")));
   }
 }
 
@@ -116,14 +122,25 @@ for (const [query, url] of examples) {
 
 const typos = [
   ["braks", "/brake-repair-colorado-springs.html"],
+  ["breaks", "/brake-repair-colorado-springs.html"],
+  ["brake", "/brake-repair-colorado-springs.html"],
   ["allignment", "/alignment-colorado-springs.html"],
+  ["alingment", "/alignment-colorado-springs.html"],
+  ["alignmnet", "/alignment-colorado-springs.html"],
   ["oil chnage", "/oil-change-colorado-springs.html"],
-  ["chek engine", "/check-engine-light-colorado-springs.html"]
+  ["chek engine", "/check-engine-light-colorado-springs.html"],
+  ["check engin", "/check-engine-light-colorado-springs.html"],
+  ["tranny", "/transmission-repair-colorado-springs.html"],
+  ["battary", "/battery-replacement-colorado-springs.html"],
+  ["deisel", "/diesel/"],
+  ["diesel", "/diesel/"]
 ];
 for (const [query, url] of typos) {
   const result = engine.search(query, index);
-  const hit = topUrl(result) + " " + (result.tools || []).map((item) => item.url).join(" ") + " " + (result.pages || []).map((item) => item.url).join(" ");
-  assert("typo: " + query, hit.indexOf(url) !== -1, hit);
+  const hit = resultUrls(result);
+  const top = topUrl(result);
+  const sensible = hit.indexOf(url) !== -1 && (query === "diesel" || query === "deisel" || top.indexOf(url) === 0 || hit.indexOf(url) !== -1);
+  assert("typo: " + query, sensible, top + " | " + hit);
 }
 
 const code = engine.search("P0300", index);
