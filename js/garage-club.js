@@ -579,17 +579,9 @@
       return { status: "", label: "UNVERIFIED - checker offline", message: checkerMessage(null) };
     });
   }
-  function sendClaimEmail(body) {
-    return fetch("https://formsubmit.co/ajax/service@truefixauto.co", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(body)
-    }).then(function (res) {
-      if (!res.ok) throw new Error("send");
-      return res.json();
-    }).then(function (data) {
-      if (!data || !(data.success === "true" || data.success === true)) throw new Error("send");
-    });
+  function sendClaimEmail(body, form) {
+    if (!window.TFAForms) return Promise.reject(new Error("unavailable"));
+    return window.TFAForms.send("garage", body, form);
   }
   function hidePrizeLeft(el) {
     if (!el) return;
@@ -823,11 +815,12 @@
       "<li>TrueFix Auto may verify claim codes and may change or end this contest at any time.</li>" +
       "<li>Show this screen or your claim code at TrueFix Auto.</li>" +
       '</ul><p><a href="/terms.html#garage-club-prize-rules">Garage Club prize rules</a></p></details>' +
-      '<form class="tfa-gc-claim-form" hidden>' +
+      '<form class="tfa-gc-claim-form" data-tfa-form="garage" method="post" action="https://api.web3forms.com/submit" hidden>' +
       '<label>Name <input name="name" autocomplete="name" required></label>' +
       '<label>Phone <input name="phone" type="tel" autocomplete="tel" required></label>' +
       '<label>Email <input name="email" type="email" autocomplete="email"></label>' +
       '<label>Vehicle <input name="vehicle" autocomplete="off" required></label>' +
+      '<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true" aria-label="Leave this unchecked">' +
       '<button type="submit">Send claim</button>' +
       '<p class="tfa-gc-claim-status" role="status" hidden></p>' +
       "</form>" +
@@ -851,6 +844,7 @@
     });
     win.querySelector(".tfa-gc-claim").addEventListener("click", function () {
       win.querySelector(".tfa-gc-claim-form").hidden = false;
+      if (window.TFAForms) window.TFAForms.scan();
       win.querySelector('[name="name"]').focus();
     });
     showPrizeLeft(win.querySelector(".tfa-gc-prize-left"));
@@ -866,6 +860,15 @@
       e.preventDefault();
       var form = e.target;
       var status = form.querySelector(".tfa-gc-claim-status");
+      if (form.getAttribute("data-tfa-claim-pending") === "1") return;
+      if (!window.TFAForms || window.TFAForms.isDown("garage")) {
+        if (window.TFAForms) window.TFAForms.fallback(form, "garage", true);
+        else {
+          status.hidden = false;
+          status.textContent = "The claim form is temporarily unavailable. Call (719) 877-3191 with your claim code.";
+        }
+        return;
+      }
       var claimName = form.querySelector('[name="name"]').value.trim();
       var claimPhone = form.querySelector('[name="phone"]').value.trim();
       var claimEmail = form.querySelector('[name="email"]').value.trim();
@@ -875,6 +878,8 @@
         status.textContent = "Enter your name, phone, and vehicle.";
         return;
       }
+      window.TFAForms.clear(form);
+      form.setAttribute("data-tfa-claim-pending", "1");
       status.hidden = false;
       status.textContent = "Checking your claim...";
       checkClaim({ name: claimName, phone: claimPhone, email: claimEmail, vehicle: claimVehicle, code: code }).then(function (checker) {
@@ -888,15 +893,18 @@
           claim_code: code,
           month: when,
           checker_status: checker.label,
-          page: window.location.href,
-          _subject: "Garage Legend prize claim from truefixauto.co",
-          _template: "table"
-        }).then(function () { return checker; });
+          page: window.location.origin + window.location.pathname
+        }, form).then(function () { return checker; });
       }).then(function (checker) {
         track("prize_claimed");
         status.textContent = checker.message;
       }).catch(function (err) {
-        status.textContent = (err && err.visitor) || ((window.TFAFormsDown && window.TFAFormsDown.claimMessage) || "The claim form is temporarily down. Call (719) 877-3191 with your code to claim your free alignment.");
+        var shown = form.nextElementSibling && form.nextElementSibling.getAttribute("data-tfa-form-error") === "garage";
+        if (!shown && window.TFAForms) window.TFAForms.fallback(form, "garage", false);
+        status.textContent = (err && err.visitor) || "";
+        status.hidden = !status.textContent;
+      }).finally(function () {
+        form.removeAttribute("data-tfa-claim-pending");
       });
     });
   }

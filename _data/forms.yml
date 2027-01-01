@@ -1,0 +1,37 @@
+# Website form delivery through Web3Forms.
+# Access keys are public form identifiers, not secrets, but request each one for the recipient shown.
+# Leave a key empty until Web3Forms has issued it. Forms without a key show the call/book fallback.
+# Set enabled: false to turn off only that form. Other forms keep working.
+endpoint: https://api.web3forms.com/submit
+recipients:
+  service:
+    email: service@truefixauto.co
+    access_key: "51cac6d3-d20b-4dea-89ee-ed18a149979a"
+  fleet:
+    email: fleet@truefixauto.co
+    access_key: "ba07dacb-b048-4f06-811e-dc5c66646752"
+forms:
+  contact:
+    recipient: service
+    enabled: true
+    subject: "Contact inquiry from truefixauto.co"
+  careers:
+    recipient: service
+    enabled: true
+    subject: "Careers interest from truefixauto.co"
+  fleet:
+    recipient: fleet
+    enabled: true
+    subject: "Fleet account request from truefixauto.co"
+  toolbox:
+    recipient: service
+    enabled: true
+    subject: "Toolbox tool suggestion - TrueFix Auto"
+  questions:
+    recipient: service
+    enabled: true
+    subject: "Website Quick Question - TrueFix Auto"
+  garage:
+    recipient: service
+    enabled: true
+    subject: "Garage Legend prize claim from truefixauto.co"

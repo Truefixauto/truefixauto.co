@@ -1193,7 +1193,7 @@ tfaReady(function () {
   }
 
   tfaReady(function () {
-    document.querySelectorAll('form[action*="formsubmit.co"]').forEach(function (form) {
+    document.querySelectorAll('form[action*="api.web3forms.com"]').forEach(function (form) {
       form.noValidate = true;
       form.addEventListener("submit", function (event) {
         var bad = [];
