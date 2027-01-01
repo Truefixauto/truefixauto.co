@@ -50,9 +50,18 @@
   function syncStack(box) {
     var acts = box.querySelector(".tfa-forms-down-acts");
     if (!acts || acts.children.length < 2) return;
-    var narrow = window.innerWidth <= 340 || window.innerWidth < 380 && !!box.closest(".tfa-qq-panel");
+    acts.classList.remove("is-stack");
+    var narrow = window.innerWidth <= 340;
     var large = (parseFloat(window.getComputedStyle(document.documentElement).fontSize) || 16) >= 22;
-    acts.classList.toggle("is-stack", narrow || large);
+    var call = acts.querySelector(".tfa-forms-down-call");
+    var wrapped = false;
+    if (call) {
+      var range = document.createRange();
+      range.selectNodeContents(call);
+      var rects = Array.prototype.filter.call(range.getClientRects(), function (r) { return r.width > 0; });
+      wrapped = new Set(rects.map(function (r) { return Math.round(r.top); })).size > 1 || call.scrollWidth > call.clientWidth + 1;
+    }
+    acts.classList.toggle("is-stack", narrow || large || wrapped);
   }
 
   function clear(form) {

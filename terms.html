@@ -89,8 +89,8 @@ layout: null
     <noscript>
     <h3>Send a Garage Club claim</h3>
     <p>If you have a Garage Club claim code, you can send your claim here. The shop will verify your code and apply the prize rules above.</p>
-<form class="card" data-tfa-native-only="garage" action="{{ site.data.forms.endpoint }}" method="POST">
 {% include form-unavailable.html form="garage" %}
+<form class="card" data-tfa-native-only="garage" action="{{ site.data.forms.endpoint }}" method="POST">
 {% include form-fields.html form="garage" %}
 <label class="field">Name <input name="name" autocomplete="name" required></label>
 <label class="field">Phone <input name="phone" type="tel" autocomplete="tel" required></label>
@@ -101,7 +101,7 @@ layout: null
 <input type="hidden" name="checker_status" value="UNVERIFIED - submitted without JavaScript; shop must verify">
 <input type="hidden" name="page" value="https://truefixauto.co/terms.html">
 <p style="text-align:center"><button class="btn btn-book" type="submit"{% include form-submit-state.html form="garage" %}>Send claim</button></p></form>
-<noscript><p>If your message does not go through, call <a href="tel:+17198773191">(719) 877-3191</a> or <a href="https://booking.tekmetric.com/?shop=3cb3215a-6490-4fc7-a79a-b58e09e67d48">book online</a>.</p></noscript>
+<p>If your message does not go through, call <a href="tel:+17198773191">(719) 877-3191</a> or <a href="https://booking.tekmetric.com/?shop=3cb3215a-6490-4fc7-a79a-b58e09e67d48">book online</a>.</p>
     </noscript>
     <h3 id="garage-club-faq">Garage Club FAQ</h3>
     <p><strong>How is progress saved?</strong> Progress is saved on this device and in this browser only. Clearing browser data, or switching devices, starts over. No account is needed.</p>

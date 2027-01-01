@@ -287,13 +287,13 @@ html, body { background: #0b0e13; }
 <div class="tb-wrap narrow" style="max-width:680px;margin:0 auto">
 <details>
 <summary style="cursor:pointer;text-align:center;font-weight:700;padding:12px">Suggest a tool</summary>
-<form class="card" data-tfa-native-only="toolbox" action="{{ site.data.forms.endpoint }}" method="POST">
 {% include form-unavailable.html form="toolbox" %}
+<form class="card" data-tfa-native-only="toolbox" action="{{ site.data.forms.endpoint }}" method="POST">
 {% include form-fields.html form="toolbox" %}
 <label style="display:block;margin:12px 0">Your idea <textarea name="idea" required maxlength="500" style="display:block;width:100%;min-height:110px;box-sizing:border-box"></textarea></label>
 <input type="hidden" name="page" value="https://truefixauto.co/toolbox.html">
 <p style="text-align:center"><button class="btn btn-book" type="submit"{% include form-submit-state.html form="toolbox" %}>Send idea</button></p></form>
-<noscript><p>If your message does not go through, call <a href="tel:+17198773191">(719) 877-3191</a> or <a href="https://booking.tekmetric.com/?shop=3cb3215a-6490-4fc7-a79a-b58e09e67d48">book online</a>.</p></noscript>
+<p>If your message does not go through, call <a href="tel:+17198773191">(719) 877-3191</a> or <a href="https://booking.tekmetric.com/?shop=3cb3215a-6490-4fc7-a79a-b58e09e67d48">book online</a>.</p>
 </details>
 </div>
 </section>
