@@ -526,6 +526,18 @@ html.tfa-hero-fit-5 #tfa-home #top .btns { gap: 3px; }
 html.tfa-hero-fit-5 #tfa-home #top .hero-inner { padding-top: 0; padding-bottom: 76px; }
 html.tfa-hero-fit-5 #tfa-home #top .hero-logo { width: min(44px, 14vw); margin-bottom: 0; }
 html.tfa-hero-scroll-clear #tfa-home #top .hero-inner { padding-bottom: 76px; }
+@media (max-width: 359px) {
+  #tfa-home #top .hero-inner > p:not(.hero-addr):not(.hero-meta),
+  html.tfa-hero-fit #tfa-home #top .hero-inner > p:not(.hero-addr):not(.hero-meta),
+  html.tfa-hero-fit-2 #tfa-home #top .hero-inner > p:not(.hero-addr):not(.hero-meta),
+  html.tfa-hero-fit-3 #tfa-home #top .hero-inner > p:not(.hero-addr):not(.hero-meta),
+  html.tfa-hero-fit-4 #tfa-home #top .hero-inner > p:not(.hero-addr):not(.hero-meta),
+  html.tfa-hero-fit-5 #tfa-home #top .hero-inner > p:not(.hero-addr):not(.hero-meta) {
+    line-height: 1.05;
+    margin-bottom: 12px;
+  }
+  #tfa-home #top .hero-trust { white-space: nowrap; }
+}
 .tfa-qq.is-deferred {
   opacity: 0;
   visibility: hidden;
