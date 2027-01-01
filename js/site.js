@@ -1554,8 +1554,90 @@ tfaReady(function () {
     }
   }
 
+  function fitHoursBadge() {
+    var badge = document.querySelector(".nav .sat-cel");
+    var svg = badge && badge.querySelector("svg");
+    var text = badge && badge.querySelector(".sat-cel-txt");
+    if (!badge || !svg || !text || getComputedStyle(svg).display === "none") return;
+    var modes = window.innerWidth <= 430 ? ["combo", "split", "short"] : ["", "combo", "split", "short"];
+    function interior() {
+      var ctm = svg.getScreenCTM();
+      if (!ctm) return null;
+      function point(x, y) {
+        var p = svg.createSVGPoint();
+        p.x = x;
+        p.y = y;
+        return p.matrixTransform(ctm);
+      }
+      var left = point(23.5, 42);
+      var right = point(110.5, 42);
+      var top = point(64, 26.2);
+      var bottom = point(64, 62.2);
+      return {
+        left: left.x + 1.5,
+        right: right.x - 1.5,
+        top: top.y + 1.5,
+        bottom: bottom.y - 1.5
+      };
+    }
+    function fits() {
+      var box = interior();
+      if (!box) return false;
+      var lines = text.querySelectorAll("span");
+      for (var i = 0; i < lines.length; i++) {
+        var line = lines[i];
+        if (getComputedStyle(line).display === "none" || !(line.textContent || "").trim()) continue;
+        if (line.scrollWidth > line.clientWidth + 1 && !text.style.transform) return false;
+        var range = document.createRange();
+        range.selectNodeContents(line);
+        var glyph = range.getBoundingClientRect();
+        if (glyph.width < 1 || glyph.height < 1) continue;
+        if (glyph.left < box.left - 0.75 || glyph.right > box.right + 0.75 || glyph.top < box.top - 0.75 || glyph.bottom > box.bottom + 0.75) return false;
+      }
+      return true;
+    }
+    text.style.transform = "";
+    text.style.transformOrigin = "center center";
+    for (var m = 0; m < modes.length; m++) {
+      if (modes[m]) badge.setAttribute("data-hours-fit", modes[m]);
+      else badge.removeAttribute("data-hours-fit");
+      if (fits()) return;
+    }
+    var scale = 1;
+    while (scale > 0.45) {
+      scale = Math.round((scale - 0.04) * 100) / 100;
+      text.style.transform = "scale(" + scale + ")";
+      if (fits()) return;
+    }
+  }
+
+  function armHoursFit() {
+    var badge = document.querySelector(".nav .sat-cel");
+    if (!badge) return;
+    var queued = false;
+    function schedule() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        fitHoursBadge();
+      });
+    }
+    window.TFAFitHours = fitHoursBadge;
+    fitHoursBadge();
+    window.addEventListener("resize", schedule);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+    if ("ResizeObserver" in window) {
+      var observer = new ResizeObserver(schedule);
+      observer.observe(badge);
+      var text = badge.querySelector(".sat-cel-txt");
+      if (text) observer.observe(text);
+    }
+  }
+
   function start() {
     syncNavH();
+    armHoursFit();
     window.addEventListener("resize", syncNavH);
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(syncNavH);

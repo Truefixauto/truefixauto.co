@@ -3181,6 +3181,18 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
   .nav .sat-cel .sat-cel-txt .sat-cel-hours { display: none; }
   .nav .sat-cel .sat-cel-txt .sat-cel-combo { display: block; font-size: 8.5px; line-height: 1.2; letter-spacing: -0.7px; }
 }
+.nav .sat-cel[data-hours-fit="combo"] .sat-cel-days,
+.nav .sat-cel[data-hours-fit="combo"] .sat-cel-days-short,
+.nav .sat-cel[data-hours-fit="combo"] .sat-cel-hours { display: none; }
+.nav .sat-cel[data-hours-fit="combo"] .sat-cel-combo { display: block; }
+.nav .sat-cel[data-hours-fit="split"] .sat-cel-days,
+.nav .sat-cel[data-hours-fit="split"] .sat-cel-combo { display: none; }
+.nav .sat-cel[data-hours-fit="split"] .sat-cel-days-short,
+.nav .sat-cel[data-hours-fit="split"] .sat-cel-hours { display: block; }
+.nav .sat-cel[data-hours-fit="short"] .sat-cel-days,
+.nav .sat-cel[data-hours-fit="short"] .sat-cel-days-short,
+.nav .sat-cel[data-hours-fit="short"] .sat-cel-combo { display: none; }
+.nav .sat-cel[data-hours-fit="short"] .sat-cel-hours { display: block; }
 @media (min-width: 901px) and (max-width: 1100px) {
   .nav .sat-cel .sat-cel-txt { left: 22%; right: 20%; top: 32%; bottom: 24%; }
   .nav .sat-cel .sat-cel-txt span { font-size: 7px; letter-spacing: 0; line-height: 0.95; white-space: nowrap; }

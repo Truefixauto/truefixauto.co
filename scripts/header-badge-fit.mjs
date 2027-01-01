@@ -72,6 +72,19 @@ const zooms = [1, 1.25, 1.5];
 const MIN_CLEAR = 1.5;
 const MIN_FONT = 8.5;
 
+async function forceFontScale(page, zoom) {
+  await page.evaluate((factor) => {
+    const nodes = Array.from(document.querySelectorAll("body *"));
+    nodes.forEach((el) => el.style.removeProperty("font-size"));
+    if (factor === 1) return;
+    const sizes = nodes.map((el) => parseFloat(getComputedStyle(el).fontSize) || 0);
+    nodes.forEach((el, index) => {
+      if (sizes[index]) el.style.setProperty("font-size", sizes[index] * factor + "px", "important");
+    });
+    if (window.TFAFitHours) window.TFAFitHours();
+  }, zoom);
+}
+
 async function applyTextScale(page, engineName, zoom) {
   const percent = Math.round(zoom * 100) + "%";
   await page.evaluate((value) => {
@@ -196,7 +209,10 @@ for (const [engineName, engine] of selected) {
         const bad = [];
         for (const width of widths) {
           await page.setViewportSize({ width, height: 844 });
-          await page.evaluate(() => { if (window.TFAFitNav) window.TFAFitNav(); });
+          await page.evaluate(() => {
+            if (window.TFAFitNav) window.TFAFitNav();
+            if (window.TFAFitHours) window.TFAFitHours();
+          });
           const info = await measureBadge(page);
           const ok = !info.missing && info.strokeCount > 40 && info.fontOk && info.clearOk && info.headerOk;
           if (!ok) {
@@ -216,9 +232,61 @@ for (const [engineName, engine] of selected) {
       }
       await page.close();
     }
+    for (const pagePath of ["/", "/fleet-auto-repair-colorado-springs.html"]) {
+      for (const zoom of [1.25, 1.5]) {
+        const page = await context.newPage();
+        await page.goto(origin + pagePath + "?no_analytics=1", { waitUntil: "load" });
+        await page.evaluate(() => (document.fonts && document.fonts.ready) || Promise.resolve());
+        await forceFontScale(page, zoom);
+        const bad = [];
+        for (const width of widths) {
+          await page.setViewportSize({ width, height: 844 });
+          await forceFontScale(page, zoom);
+          const info = await measureBadge(page);
+          const ok = !info.missing && info.strokeCount > 40 && info.clearOk;
+          if (!ok) bad.push(width + ":" + JSON.stringify({ worst: info.worst, lines: info.lines, fit: await page.evaluate(() => document.querySelector(".nav .sat-cel").getAttribute("data-hours-fit")) }));
+        }
+        assert(
+          `${engineName} ${pagePath} forced ${Math.round(zoom * 100)}% fonts keep hours glyphs inside the outline`,
+          bad.length === 0,
+          bad.slice(0, 3).join(" | ")
+        );
+        await page.close();
+      }
+    }
   } finally {
     await context.close();
     await browser.close();
+  }
+
+  if (engineName === "chromium") {
+    for (const minimum of [12, 14, 16]) {
+      const minBrowser = await engine.launch({
+        headless: true,
+        args: [`--blink-settings=minimumFontSize=${minimum},minimumLogicalFontSize=${minimum}`]
+      });
+      const minContext = await minBrowser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+      const page = await minContext.newPage();
+      await page.goto(origin + "/?no_analytics=1", { waitUntil: "load" });
+      const session = await minContext.newCDPSession(page);
+      await session.send("Page.setFontSizes", { fontSizes: { standard: minimum, fixed: minimum } });
+      const bad = [];
+      for (const width of widths) {
+        await page.setViewportSize({ width, height: 844 });
+        await page.evaluate(() => { if (window.TFAFitHours) window.TFAFitHours(); });
+        const info = await measureBadge(page);
+        if (!(!info.missing && info.strokeCount > 40 && info.clearOk)) {
+          bad.push(width + ":" + JSON.stringify({ worst: info.worst, lines: info.lines }));
+        }
+      }
+      assert(
+        `chromium minimum font ${minimum}px keeps hours glyphs inside the outline`,
+        bad.length === 0,
+        bad.slice(0, 3).join(" | ")
+      );
+      await minContext.close();
+      await minBrowser.close();
+    }
   }
 }
 
