@@ -1,16 +1,16 @@
-/* Fleet account request: FormSubmit when forms are up, info sheet when they are down. */
+/* Fleet account request: Web3Forms when this form is available, info sheet when this form is unavailable. */
 (function () {
   var EMAIL = "fleet@truefixauto.co";
   var PHONE_TEL = "+17198773191";
   var PHONE_DISPLAY = "(719) 877-3191";
-  var NOTICE = "The online form is temporarily down. Please call " + PHONE_DISPLAY + " or book online.";
+  var NOTICE = "The fleet form is temporarily unavailable. Please call " + PHONE_DISPLAY + " or book online.";
 
   function $(id) {
     return document.getElementById(id);
   }
 
   function formsDown() {
-    return window.TFA_FORMS_DOWN === true;
+    return !!(window.TFAForms && window.TFAForms.isDown("fleet"));
   }
 
   function fieldValue(form, name) {
@@ -108,7 +108,19 @@
     if (fallback) fallback.setAttribute("aria-hidden", down ? "false" : "true");
     if (form) form.setAttribute("aria-hidden", down ? "true" : "false");
     var notice = $("fleet-down-notice-text");
-    if (notice) notice.textContent = NOTICE;
+    if (notice) {
+      notice.textContent = "The fleet form is temporarily unavailable. Please ";
+      var call = document.createElement("a");
+      call.href = "tel:" + PHONE_TEL;
+      call.textContent = PHONE_DISPLAY;
+      var book = document.createElement("a");
+      book.href = "https://booking.tekmetric.com/?shop=3cb3215a-6490-4fc7-a79a-b58e09e67d48";
+      book.textContent = "book online";
+      notice.appendChild(call);
+      notice.appendChild(document.createTextNode(" or "));
+      notice.appendChild(book);
+      notice.appendChild(document.createTextNode("."));
+    }
     syncEmailLink();
   }
 

@@ -31,28 +31,20 @@
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     if (!form.reportValidity()) return;
+    if (window.TFAForms && window.TFAForms.status("toolbox").pending) return;
     var submit = form.querySelector('button[type="submit"]');
     var err = document.getElementById("tb-suggest-err");
-    var honey = form.querySelector('[name="_honey"]');
+    var honey = form.querySelector('[name="botcheck"]');
     if (err) err.hidden = true;
     if (submit) {
       submit.disabled = true;
       submit.textContent = "Sending...";
     }
-    fetch("https://formsubmit.co/ajax/service@truefixauto.co", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        idea: idea ? idea.value.trim() : "",
-        page: window.location.href,
-        _subject: "Toolbox tool suggestion - TrueFix Auto",
-        _template: "table",
-        _honey: honey ? honey.value : ""
-      })
-    }).then(function (res) {
-      if (!res.ok) throw new Error("send");
-      return res.json();
-    }).then(function (data) {
+    (window.TFAForms ? window.TFAForms.send("toolbox", {
+      idea: idea ? idea.value.trim() : "",
+      page: window.location.origin + window.location.pathname,
+      botcheck: !!(honey && honey.checked)
+    }, form) : Promise.reject(new Error("unavailable"))).then(function (data) {
       if (!data || !(data.success === "true" || data.success === true)) throw new Error("send");
       form.hidden = true;
       if (thanks) thanks.hidden = false;
@@ -62,8 +54,11 @@
         submit.textContent = "Send idea";
       }
       if (err) {
-        err.hidden = false;
-        err.textContent = (window.TFAFormsDown && window.TFAFormsDown.message) || "The online form is temporarily down. Please call (719) 877-3191 or book online.";
+        if (window.TFAForms) err.hidden = true;
+        else {
+          err.hidden = false;
+          err.innerHTML = 'We couldn\'t send your idea. Please call <a href="tel:+17198773191">(719) 877-3191</a> or <a href="https://booking.tekmetric.com/?shop=3cb3215a-6490-4fc7-a79a-b58e09e67d48">book online</a>.';
+        }
       }
     });
   });

@@ -5,7 +5,7 @@ toolbox: true
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms https://*.clarity.ms https://booking.tekmetric.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.clarity.ms https://c.bing.com; font-src 'self'; connect-src 'self' https://formsubmit.co https://garage-claims.truefixauto.workers.dev https://vpic.nhtsa.dot.gov https://api.nhtsa.gov https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://clarity.ms https://*.clarity.ms https://c.bing.com https://cloudflareinsights.com; frame-src 'self' https://booking.tekmetric.com https://maps.google.com https://www.google.com https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms https://*.clarity.ms https://booking.tekmetric.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.clarity.ms https://c.bing.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://garage-claims.truefixauto.workers.dev https://vpic.nhtsa.dot.gov https://api.nhtsa.gov https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://clarity.ms https://*.clarity.ms https://c.bing.com https://cloudflareinsights.com; frame-src 'self' https://booking.tekmetric.com https://maps.google.com https://www.google.com https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com;">
 <script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};try{var tfaVinUrl=new URL(location.href);if(tfaVinUrl.searchParams.has('vin')){var tfaVin=String(tfaVinUrl.searchParams.get('vin')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,17);tfaVinUrl.searchParams.delete('vin');if(history.replaceState)history.replaceState(null,'',tfaVinUrl.pathname+tfaVinUrl.search+tfaVinUrl.hash);if(tfaVin.length===17){var tfaCur={};try{tfaCur=JSON.parse(sessionStorage.getItem('tfa-toolbox-vehicle')||'{}')||{};}catch(e){}tfaCur.vin=tfaVin;sessionStorage.setItem('tfa-toolbox-vehicle',JSON.stringify(tfaCur));}}}catch(e){}if((location.hostname==='truefixauto.co'||location.hostname==='www.truefixauto.co')&&!navigator.webdriver&&!/HeadlessChrome|Playwright|Puppeteer|bot|crawl|spider|slurp|lighthouse|pagespeed|gtmetrix/i.test(navigator.userAgent||'')&&location.search.indexOf('no_analytics=1')===-1){var tfaLoadStats=function(){if(window.__tfaStatsLoaded)return;window.__tfaStatsLoaded=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-QNPCPGHSTY';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-QNPCPGHSTY');(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","znkiz37swa");};var tfaStatsSoon=function(){if('requestIdleCallback' in window){requestIdleCallback(tfaLoadStats,{timeout:2500});}else{setTimeout(tfaLoadStats,1200);}};if(document.readyState==='complete'){tfaStatsSoon();}else{window.addEventListener('load',tfaStatsSoon);}}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -282,18 +282,34 @@ html, body { background: #0b0e13; }
   {% include toolbox-dock-rail.html %}
   <div id="tb-tool-host" class="tb-tool-host" aria-live="polite"></div>
 </div>
+<noscript>
+<section class="tb-band" style="padding:20px 16px">
+<div class="tb-wrap narrow" style="max-width:680px;margin:0 auto">
+<details>
+<summary style="cursor:pointer;text-align:center;font-weight:700;padding:12px">Suggest a tool</summary>
+{% include form-unavailable.html form="toolbox" %}
+<form class="card" data-tfa-native-only="toolbox" action="{{ site.data.forms.endpoint }}" method="POST">
+{% include form-fields.html form="toolbox" %}
+<label style="display:block;margin:12px 0">Your idea <textarea name="idea" required maxlength="500" style="display:block;width:100%;min-height:110px;box-sizing:border-box"></textarea></label>
+<input type="hidden" name="page" value="https://truefixauto.co/toolbox.html">
+<p style="text-align:center"><button class="btn btn-book" type="submit"{% include form-submit-state.html form="toolbox" %}>Send idea</button></p></form>
+<p>If your message does not go through, call <a href="tel:+17198773191">(719) 877-3191</a> or <a href="https://booking.tekmetric.com/?shop=3cb3215a-6490-4fc7-a79a-b58e09e67d48">book online</a>.</p>
+</details>
+</div>
+</section>
+</noscript>
 <div class="tb-modal" id="tb-suggest-modal" hidden>
   <div class="tb-modal-back" data-close></div>
   <div class="tb-modal-card" role="dialog" aria-modal="true" aria-labelledby="tb-suggest-title">
     <button class="tb-modal-x" type="button" data-close>Close</button>
     <h2 id="tb-suggest-title">Suggest a tool</h2>
     <p>Tell us a question or a helper you wish this toolbox had.</p>
-    <form id="tb-suggest-form">
+    {% include form-unavailable.html form="toolbox" %}<form id="tb-suggest-form" data-tfa-form="toolbox" action="{{ site.data.forms.endpoint }}" method="POST">
+{% include form-fields.html form="toolbox" %}
       <label for="tb-suggest-idea">Your idea
         <textarea id="tb-suggest-idea" name="idea" required maxlength="500" placeholder="What should we add?" data-clarity-mask="true"></textarea>
       </label>
-      <input class="tb-honey" type="text" name="_honey" tabindex="-1" autocomplete="off">
-      <button type="submit">Send idea</button>
+      <button type="submit"{% include form-submit-state.html form="toolbox" %}>Send idea</button>
       <p class="tb-suggest-err" id="tb-suggest-err" hidden></p>
     </form>
     <p class="tb-suggest-thanks" id="tb-suggest-thanks" hidden>Thanks. We got your tool idea.</p>
@@ -314,7 +330,7 @@ html, body { background: #0b0e13; }
 </main>
 {% include footer.html prefix="" %}
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
-<script src="js/toolbox.js?v=2" defer></script>
+<script src="js/toolbox.js?v=3" defer></script>
 <script src="js/toolbox-chest.js?v=6" defer></script>
 <script src="js/toolbox-vehicle.js?v=3" defer></script>
 <script src="js/toolbox-dock.js?v=25" defer></script>
@@ -322,6 +338,6 @@ html, body { background: #0b0e13; }
 <script src="js/toolbox-community-diagrams.js?v=4" defer></script>
 <script src="js/toolbox-community.js?v=12" defer></script>
 <script src="js/toolbox-mobile.js?v=3" defer></script>
-<script src="js/site.js?v=56" defer></script>
+<script src="js/site.js?v=57" defer></script>
 </body>
 </html>

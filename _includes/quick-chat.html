@@ -346,6 +346,7 @@
     openBtn.addEventListener('click', function () {
       chips.hidden = true;
       alt.replaceWith(sendForm(typed));
+      if (window.TFAForms) window.TFAForms.scan();
     });
     alt.appendChild(note);
     alt.appendChild(openBtn);
@@ -355,16 +356,22 @@
   function sendForm(typed) {
     var f = document.createElement('form');
     f.className = 'tfa-qq-sendform';
+    f.method = 'post';
+    f.setAttribute('data-tfa-form', 'questions');
+    if (window.TFA_FORMS_CONFIG) f.action = window.TFA_FORMS_CONFIG.endpoint;
     f.appendChild(field('input', 'Name', 'name', 'Your name'));
     f.appendChild(field('input', 'Phone or email', 'contact', 'Phone or email'));
     var qWrap = field('textarea', 'Your question', 'question', '');
     qWrap.querySelector('textarea').value = typed || '';
     f.appendChild(qWrap);
     var honey = document.createElement('input');
+    honey.type = 'checkbox';
     honey.className = 'tfa-qq-honey';
-    honey.name = '_honey';
+    honey.name = 'botcheck';
     honey.tabIndex = -1;
-    honey.autocomplete = 'off';
+    honey.setAttribute('aria-hidden', 'true');
+    honey.setAttribute('aria-label', 'Leave this unchecked');
+    honey.style.display = 'none';
     f.appendChild(honey);
     var row = document.createElement('div');
     row.className = 'tfa-qq-sendrow';
@@ -386,26 +393,18 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!f.reportValidity()) return;
+      if (window.TFAForms && window.TFAForms.status('questions').pending) return;
       submit.disabled = true;
       submit.textContent = 'Sending...';
       var err = f.querySelector('.tfa-qq-err');
       if (err) err.remove();
-      fetch('https://formsubmit.co/ajax/service@truefixauto.co', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
+      (window.TFAForms ? window.TFAForms.send('questions', {
           name: f.querySelector('[name="name"]').value.trim(),
           contact: f.querySelector('[name="contact"]').value.trim(),
           question: f.querySelector('[name="question"]').value.trim(),
-          page: window.location.href,
-          _subject: 'Website Quick Question - TrueFix Auto',
-          _template: 'table',
-          _honey: honey.value
-        })
-      }).then(function (res) {
-        if (!res.ok) throw new Error('send');
-        return res.json();
-      }).then(function (data) {
+          page: window.location.origin + window.location.pathname,
+          botcheck: honey.checked
+        }, f) : Promise.reject(new Error('unavailable'))).then(function (data) {
         if (!data || !(data.success === 'true' || data.success === true)) throw new Error('send');
         var done = document.createElement('p');
         done.textContent = 'Thanks! We got your question and will get back to you soon.';
@@ -413,10 +412,12 @@
       }).catch(function () {
         submit.disabled = false;
         submit.textContent = 'Send question';
-        var msg = document.createElement('p');
-        msg.className = 'tfa-qq-err';
-        msg.textContent = (window.TFAFormsDown && window.TFAFormsDown.message) || 'The online form is temporarily down. Please call (719) 877-3191 or book online.';
-        f.appendChild(msg);
+        if (!window.TFAForms) {
+          var msg = document.createElement('p');
+          msg.className = 'tfa-qq-err';
+          msg.innerHTML = 'We couldn\'t send your question. Please call <a href="tel:+17198773191">(719) 877-3191</a> or <a href="https://booking.tekmetric.com/?shop=3cb3215a-6490-4fc7-a79a-b58e09e67d48">book online</a>.';
+          f.appendChild(msg);
+        }
       });
     });
     return f;
