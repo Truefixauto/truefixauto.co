@@ -3196,16 +3196,73 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
-/* Keep readable hours text inside the engine outline on narrow phones. */
-@media (max-width: 430px) {
+/* Full hours on regular phones: Open / Mon to Sat / 9-5. */
+@media (min-width: 360px) and (max-width: 430px) {
   .nav .wrap > .sat-cel,
-  html[lang="es"] .nav .wrap > .sat-cel { width: 54px; height: 58px; }
-  .nav .sat-cel .sat-cel-txt { left: 18%; right: 16%; top: 29%; bottom: 24%; overflow: visible; }
-  .nav .sat-cel .sat-cel-txt span { font-size: 8.5px; letter-spacing: -0.7px; line-height: 1.2; white-space: nowrap; }
+  html[lang="es"] .nav .wrap > .sat-cel {
+    width: clamp(76px, 19.4vw, 84px);
+    height: clamp(70px, 17.8vw, 74px);
+  }
+  .nav .sat-cel .sat-cel-txt { left: 17%; right: 15%; top: 27%; bottom: 17%; overflow: visible; }
+  .nav .sat-cel .sat-cel-txt span,
+  .nav .sat-cel .sat-cel-txt span:nth-child(2) {
+    font-size: 9px;
+    letter-spacing: 0;
+    line-height: 1.02;
+    white-space: nowrap;
+  }
+  .nav .sat-cel .sat-cel-txt .sat-cel-days,
+  .nav .sat-cel .sat-cel-txt .sat-cel-hours { display: block; }
+  .nav .sat-cel .sat-cel-txt .sat-cel-days-short,
+  .nav .sat-cel .sat-cel-txt .sat-cel-combo { display: none; }
+}
+/* Tiny phones keep the hours on one combo line. */
+@media (max-width: 359px) {
+  .nav .wrap > .sat-cel,
+  html[lang="es"] .nav .wrap > .sat-cel { width: 68px; height: 62px; }
+  .nav .sat-cel .sat-cel-txt { left: 16%; right: 14%; top: 28%; bottom: 16%; overflow: visible; }
+  .nav .sat-cel .sat-cel-txt span { font-size: 8.5px; letter-spacing: -0.6px; line-height: 1.15; white-space: nowrap; }
   .nav .sat-cel .sat-cel-txt .sat-cel-days,
   .nav .sat-cel .sat-cel-txt .sat-cel-days-short,
   .nav .sat-cel .sat-cel-txt .sat-cel-hours { display: none; }
-  .nav .sat-cel .sat-cel-txt .sat-cel-combo { display: block; font-size: 8.5px; line-height: 1.2; letter-spacing: -0.7px; }
+  .nav .sat-cel .sat-cel-txt .sat-cel-combo { display: block; font-size: 8.5px; line-height: 1.15; letter-spacing: -0.6px; }
+  .nav .wrap:not(:has(.vet-badge)) > .sat-cel,
+  html[lang="es"] .nav .wrap:not(:has(.vet-badge)) > .sat-cel { width: 56px; height: 58px; }
+}
+@media (min-width: 360px) and (max-width: 430px) {
+  .nav .wrap:not(:has(.vet-badge)) > .sat-cel,
+  html[lang="es"] .nav .wrap:not(:has(.vet-badge)) > .sat-cel {
+    width: 68px;
+    height: 64px;
+  }
+}
+/* Larger phones and tablets: keep the three-line hours readable. */
+@media (min-width: 431px) and (max-width: 900px) {
+  .nav .wrap > .sat-cel,
+  html[lang="es"] .nav .wrap > .sat-cel {
+    width: clamp(78px, 12vw, 92px);
+    height: clamp(68px, 9.4vw, 72px);
+  }
+  .nav .sat-cel .sat-cel-txt { left: 17%; right: 15%; top: 28%; bottom: 15%; overflow: visible; }
+  .nav .sat-cel .sat-cel-txt span,
+  .nav .sat-cel .sat-cel-txt span:nth-child(2) {
+    font-size: 10px;
+    letter-spacing: 0;
+    line-height: 1.02;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 901px) and (max-width: 1439px) {
+  .nav .wrap > .sat-cel { width: 90px; height: 64px; }
+  .nav .sat-cel .sat-cel-txt { left: 18%; right: 16%; top: 30%; bottom: 15%; }
+  .nav .sat-cel .sat-cel-txt span,
+  .nav .sat-cel .sat-cel-txt span:nth-child(2) { font-size: 9.5px; letter-spacing: 0; line-height: 1; }
+}
+@media (min-width: 1440px) {
+  .nav .wrap > .sat-cel { width: 100px; height: 72px; }
+  .nav .sat-cel .sat-cel-txt { left: 18%; right: 16%; top: 29%; bottom: 16%; }
+  .nav .sat-cel .sat-cel-txt span,
+  .nav .sat-cel .sat-cel-txt span:nth-child(2) { font-size: 11px; letter-spacing: 0; line-height: 1.02; }
 }
 .nav .sat-cel[data-hours-fit="combo"] .sat-cel-days,
 .nav .sat-cel[data-hours-fit="combo"] .sat-cel-days-short,
@@ -3215,17 +3272,10 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 .nav .sat-cel[data-hours-fit="split"] .sat-cel-combo { display: none; }
 .nav .sat-cel[data-hours-fit="split"] .sat-cel-days-short,
 .nav .sat-cel[data-hours-fit="split"] .sat-cel-hours { display: block; }
-.nav .sat-cel[data-hours-fit="short"] .sat-cel-days,
-.nav .sat-cel[data-hours-fit="short"] .sat-cel-days-short,
-.nav .sat-cel[data-hours-fit="short"] .sat-cel-combo { display: none; }
-.nav .sat-cel[data-hours-fit="short"] .sat-cel-hours { display: block; }
-.nav .sat-cel[data-hours-fit="open"] .sat-cel-txt span { display: none; }
-.nav .sat-cel[data-hours-fit="open"] .sat-cel-txt span:first-child { display: block; }
-@media (min-width: 901px) and (max-width: 1100px) {
-  .nav .sat-cel .sat-cel-txt { left: 22%; right: 20%; top: 32%; bottom: 24%; }
-  .nav .sat-cel .sat-cel-txt span { font-size: 7px; letter-spacing: 0; line-height: 0.95; white-space: nowrap; }
-  .nav .sat-cel .sat-cel-txt span:nth-child(2) { font-size: 6.4px; }
-}
+.nav .sat-cel[data-hours-fit="full"] .sat-cel-days,
+.nav .sat-cel[data-hours-fit="full"] .sat-cel-hours { display: block; }
+.nav .sat-cel[data-hours-fit="full"] .sat-cel-days-short,
+.nav .sat-cel[data-hours-fit="full"] .sat-cel-combo { display: none; }
 main section,
 main header,
 main h2 {

@@ -1672,12 +1672,25 @@ tfaReady(function () {
     }
   }
 
+  var fittingHours = false;
   function fitHoursBadge() {
     var badge = document.querySelector(".nav .sat-cel");
     var svg = badge && badge.querySelector("svg");
     var text = badge && badge.querySelector(".sat-cel-txt");
-    if (!badge || !svg || !text || getComputedStyle(svg).display === "none") return;
-    var modes = window.innerWidth <= 430 ? ["combo", "short", "open"] : ["", "combo", "short", "open"];
+    if (fittingHours || !badge || !svg || !text || getComputedStyle(svg).display === "none") return;
+    fittingHours = true;
+    try {
+      fitHoursBadgeNow(badge, svg, text);
+    } finally {
+      fittingHours = false;
+    }
+  }
+
+  function fitHoursBadgeNow(badge, svg, text) {
+    text.style.transform = "";
+    text.style.transformOrigin = "center center";
+    var tiny = window.innerWidth < 360;
+    var modes = tiny ? ["combo", "split", "full"] : ["full", "split", "combo"];
     function interior() {
       var ctm = svg.getScreenCTM();
       if (!ctm) return null;
@@ -1687,10 +1700,10 @@ tfaReady(function () {
         p.y = y;
         return p.matrixTransform(ctm);
       }
-      var left = point(23.5, 42);
-      var right = point(110.5, 42);
-      var top = point(64, 26.2);
-      var bottom = point(64, 62.2);
+      var left = point(26.5, 42);
+      var right = point(107.5, 42);
+      var top = point(64, 25.2);
+      var bottom = point(64, 70.6);
       return {
         left: left.x + 1.5,
         right: right.x - 1.5,
@@ -1702,9 +1715,13 @@ tfaReady(function () {
       var box = interior();
       if (!box) return false;
       var lines = text.querySelectorAll("span");
+      var visible = 0;
+      var sawHours = false;
       for (var i = 0; i < lines.length; i++) {
         var line = lines[i];
         if (getComputedStyle(line).display === "none" || !(line.textContent || "").trim()) continue;
+        visible += 1;
+        if (/9-5/.test(line.textContent || "")) sawHours = true;
         if (line.scrollWidth > line.clientWidth + 1 && !text.style.transform) return false;
         if (text.scrollHeight > text.clientHeight + 1 && !text.style.transform) return false;
         var range = document.createRange();
@@ -1724,17 +1741,46 @@ tfaReady(function () {
           clip = clip.parentElement;
         }
       }
+      var combo = text.querySelector(".sat-cel-combo");
+      if (combo && getComputedStyle(combo).display !== "none") {
+        var comboRange = document.createRange();
+        comboRange.selectNodeContents(combo);
+          if (comboRange.getBoundingClientRect().width > badge.getBoundingClientRect().width * 0.52) return false;
+      }
+      return visible > 0 && sawHours;
+    }
+    function applyMode(mode) {
+      if (mode === "full") badge.removeAttribute("data-hours-fit");
+      else badge.setAttribute("data-hours-fit", mode);
+    }
+    function headerFits() {
+      var actions = document.querySelector(".nav-actions");
+      var book = document.querySelector(".nav-actions .btn");
+      if (!actions || !book) return true;
+      var hoursBox = badge.getBoundingClientRect();
+      var actionsBox = actions.getBoundingClientRect();
+      var bookBox = book.getBoundingClientRect();
+      var call = document.querySelector(".nav-actions .nav-call");
+      var search = document.querySelector(".tfa-search-btn");
+      var stacked = document.documentElement.classList.contains("tfa-nav-actions-stack");
+      if (bookBox.right > window.innerWidth + 1) return false;
+      if (call && call.getBoundingClientRect().right > window.innerWidth + 1) return false;
+      if (search && search.getBoundingClientRect().width > 8 && search.getBoundingClientRect().right > window.innerWidth + 1) return false;
+      if (book.scrollWidth > book.clientWidth + 1 || (call && call.scrollWidth > call.clientWidth + 1)) return false;
+      if (!stacked && hoursBox.right > actionsBox.left + 0.5) return false;
       return true;
     }
-    text.style.transform = "";
-    text.style.transformOrigin = "center center";
-    for (var m = 0; m < modes.length; m++) {
-      if (modes[m]) badge.setAttribute("data-hours-fit", modes[m]);
-      else badge.removeAttribute("data-hours-fit");
-      if (fits()) return;
+    function tryModes() {
+      for (var m = 0; m < modes.length; m++) {
+        applyMode(modes[m]);
+        if (fits() && headerFits()) return true;
+      }
+      return false;
     }
+    if (tryModes()) return;
+    applyMode("combo");
     var scale = 1;
-    while (scale > 0.45) {
+    while (scale > 0.42) {
       scale = Math.round((scale - 0.04) * 100) / 100;
       text.style.transform = "scale(" + scale + ")";
       if (fits()) return;
