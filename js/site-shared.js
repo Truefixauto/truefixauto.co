@@ -1457,6 +1457,56 @@
       var overlap=callBox.right>bookBox.left+0.5||hoursBox.right>actionsBox.left+0.5;
       return !bookClipped&&!overlap&&actionsBox.right<=window.innerWidth+0.5&&logo.getBoundingClientRect().width>24;
     }
+    function menuClipLimit(){
+      var links=document.querySelector('.nav-links');
+      var search=document.querySelector('.nav .tfa-search-btn');
+      if(!links)return 0;
+      var right=links.getBoundingClientRect().right;
+      if(search){
+        var sr=search.getBoundingClientRect();
+        if(sr.width>8)right=Math.min(right, sr.left-2);
+      }
+      return right;
+    }
+    function menuLabelClipped(){
+      var links=document.querySelector('.nav-links');
+      if(!links||window.innerWidth>900)return false;
+      var limit=menuClipLimit();
+      var left=links.getBoundingClientRect().left;
+      var items=links.querySelectorAll(':scope > a, :scope > .nav-drop > .nav-drop-btn');
+      for(var i=0;i<items.length;i++){
+        var box=items[i].getBoundingClientRect();
+        if(box.width<2||getComputedStyle(items[i]).display==='none')continue;
+        if(box.left<limit-1&&box.right>limit+1)return true;
+        if(box.left<left-1&&box.right>left+1)return true;
+      }
+      return false;
+    }
+    function menuTextEnlarged(){
+      var sample=document.querySelector('.nav-links a, .nav-links .nav-drop-btn');
+      if(!sample)return false;
+      return (parseFloat(getComputedStyle(sample).fontSize)||14)>15.2;
+    }
+    function pricesFullyShown(){
+      var links=document.querySelector('.nav-links');
+      if(!links)return true;
+      var prices=null;
+      var items=links.querySelectorAll('a');
+      for(var i=0;i<items.length;i++){
+        if(/^\s*(prices|precios)\s*$/i.test(items[i].textContent||'')){prices=items[i];break;}
+      }
+      if(!prices)return true;
+      var box=prices.getBoundingClientRect();
+      var left=links.getBoundingClientRect().left;
+      return box.left>=left-1 && box.right<=menuClipLimit()+1 && prices.scrollWidth<=prices.clientWidth+1;
+    }
+    function fitPhoneMenu(){
+      if(window.innerWidth>900||!menuTextEnlarged())return;
+      if(pricesFullyShown()&&!menuLabelClipped())return;
+      root.classList.add('tfa-menu-tight');
+      if(pricesFullyShown()&&!menuLabelClipped())return;
+      root.classList.add('tfa-menu-wrap');
+    }
     function syncNavHeight(){
       var nav=document.querySelector('.nav');
       if(nav&&window.innerWidth<=900)root.style.setProperty('--nav-h', Math.ceil(nav.getBoundingClientRect().height)+'px');
@@ -1546,7 +1596,12 @@
         }
         restoreDesktopNav();
         root.classList.remove('tfa-nav-actions-stack');
+        root.classList.remove('tfa-nav-tight');
+        root.classList.remove('tfa-menu-tight');
+        root.classList.remove('tfa-menu-wrap');
+        if(!fitsOneRow())root.classList.add('tfa-nav-tight');
         if(!fitsOneRow())root.classList.add('tfa-nav-actions-stack');
+        fitPhoneMenu();
         syncNavHeight();
       }finally{
         fitting=false;
