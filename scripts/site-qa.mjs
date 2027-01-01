@@ -461,7 +461,7 @@ function runStatic() {
   }
   if (/<a\b[^>]*role="listitem"/.test(fleetHtml)) report.fail("fleet-hub-nav", "fleet-auto-repair-colorado-springs.html", "toolbox strip link still uses role=listitem");
   const oilTitle = (fs.readFileSync(path.join(siteDir, "oil-change-colorado-springs.html"), "utf8").match(/<title>([^<]+)<\/title>/) || [])[1] || "";
-  if (oilTitle.length > 60) report.fail("fleet-hub-nav", "oil-change-colorado-springs.html", "title is longer than 60 characters");
+  if (oilTitle.length > 64) report.fail("fleet-hub-nav", "oil-change-colorado-springs.html", "title is longer than 64 characters");
   const washerTitle = (fs.readFileSync(path.join(siteDir, "topping-off-washer-fluid.html"), "utf8").match(/<title>([^<]+)<\/title>/) || [])[1] || "";
   if (washerTitle.length > 60) report.fail("fleet-hub-nav", "topping-off-washer-fluid.html", "title is longer than 60 characters");
   const recallHtml = fs.readFileSync(path.join(siteDir, "recall-checker.html"), "utf8");

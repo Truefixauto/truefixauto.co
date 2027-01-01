@@ -1,6 +1,6 @@
 /* Fleet account request: FormSubmit when forms are up, info sheet when they are down. */
 (function () {
-  var EMAIL = "service@truefixauto.co";
+  var EMAIL = "fleet@truefixauto.co";
   var PHONE_TEL = "+17198773191";
   var PHONE_DISPLAY = "(719) 877-3191";
   var NOTICE = "The online form is temporarily down. Please call " + PHONE_DISPLAY + " or book online.";

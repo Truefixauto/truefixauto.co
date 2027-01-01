@@ -359,8 +359,10 @@ html.tfa-nye-off #tfa-holiday{display:none!important}
   width: 32px; height: 32px; border: 0; border-radius: 6px; background: transparent;
   color: #fff; font-size: 24px; line-height: 1; cursor: pointer;
 }
-.tfa-insider-card h2 { margin: 0; padding: 18px 18px 0; color: #111; font-size: 32px; text-transform: none; letter-spacing: 0; }
+.tfa-insider-card h2,
+.tfa-insider-card .tfa-insider-title { margin: 0; padding: 18px 18px 0; color: #111; font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif; font-weight: 700; font-size: 32px; text-transform: none; letter-spacing: 0; line-height: 0.95; }
 .tfa-insider-card > p { margin: 10px 0 0; padding: 0 18px; color: #1A1A1A; font-size: 16px; line-height: 1.45; }
+.tfa-insider-card > p.tfa-insider-title { margin: 0; padding: 18px 18px 0; color: #111; font-size: 32px; line-height: 0.95; }
 .tfa-insider-acts { display: flex; flex-wrap: wrap; gap: 10px; padding: 18px; }
 .tfa-insider-back {
   background: transparent; color: #111; border: 2px solid #111; border-radius: 4px;
@@ -855,6 +857,16 @@ html.tfa-hero-tight-6 #tfa-home #top .hero-addr { margin-top: 0; line-height: 1;
 .tfa-drive-car h2 { font-size: 20px; line-height: 1.05; margin: 0 0 4px; }
 .tfa-drive-car h3 { color: #F5B800; font-size: 14px; line-height: 1.1; margin: 6px 0 3px; }
 .tfa-drive-car p { color: #fff; font-size: 13px; line-height: 1.3; margin: 0 0 4px; }
+.tfa-drive-car p.tfa-drive-result-title,
+.tfa-drive-car p.tfa-drive-shop-check {
+  font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+.tfa-drive-car p.tfa-drive-result-title { font-size: 20px; line-height: 1.05; margin: 0 0 4px; }
+.tfa-drive-car p.tfa-drive-shop-check { color: #F5B800; font-size: 14px; line-height: 1.1; margin: 6px 0 3px; }
 .tfa-drive-actions { flex: none; padding: 4px 8px 8px; }
 .tfa-drive-actions .btns { gap: 6px; }
 .tfa-drive-actions .btn {
@@ -959,6 +971,17 @@ html.tfa-hero-tight-6 #tfa-home #top .hero-addr { margin-top: 0; line-height: 1;
 @media (max-width: 390px) {
   .tfa-drive-panel { width: min(366px, calc(100vw - 16px)); }
 }
+
+.tfa-article-callout {
+  margin: 0 0 22px;
+  padding: 14px 16px;
+  background: #0d1912;
+  border-top: 1px solid rgba(46, 204, 113, 0.38);
+  border-bottom: 1px solid rgba(46, 204, 113, 0.38);
+  color: #e8f5e4;
+}
+.tfa-article-callout p { margin: 0; color: #e8f5e4; font-size: 16px; line-height: 1.45; }
+.band .tfa-article-callout a:not(.btn) { color: #4ade80; font-weight: 700; }
 
 /* TrueFix Toolbox strip (service pages) — slim full-width bar, no nested card */
 .tb-callout.tfa-tb-strip,
