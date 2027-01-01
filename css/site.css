@@ -1839,8 +1839,6 @@ p.about-closer,
     padding-bottom: 32px;
   }
   .intro-card { padding: 18px 16px 16px; }
-  /* Keep intro copy clear of the fixed safe-drive launcher. */
-  .intro-card { padding-left: 56px; padding-bottom: 28px; }
   .intro-facts li { flex-basis: 100%; }
 }
 

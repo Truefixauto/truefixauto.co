@@ -455,6 +455,20 @@ html.tfa-nye-off #tfa-holiday{display:none!important}
   font-family: "Barlow", "Barlow Fallback", sans-serif;
   color: #fff;
 }
+.tfa-drive.is-deferred {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.tfa-drive.is-deferred.is-ready {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tfa-drive.is-deferred { transition: none; }
+}
 .tfa-drive-dim {
   position: fixed;
   inset: 0;
