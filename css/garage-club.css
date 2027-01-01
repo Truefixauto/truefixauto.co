@@ -475,6 +475,9 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
   cursor: pointer;
 }
 .tfa-gc-sharecard {
+  position: absolute;
+  left: -9999px;
+  top: 0;
   margin: 12px auto 0;
   max-width: 280px;
   padding: 12px 12px 14px;
@@ -685,7 +688,7 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
   text-align: center;
   line-height: 1.2;
   font-size: 15px;
-  white-space: nowrap;
+  white-space: normal;
 }
 @media (min-width: 360px) and (max-width: 419px) {
   .tfa-gc-winner-acts .tfa-gc-share,
@@ -902,10 +905,10 @@ html.tfa-gc-open .tfa-qq-launch { visibility: hidden !important; pointer-events:
   .tfa-gc-toast-badge { width: 44px; height: 44px; }
   .tfa-gc-toast-name { font-size: 14px; }
   .tfa-gc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tfa-gc-head { flex-wrap: wrap; margin-right: 48px; }
-  .tfa-gc-head h2 { font-size: 16px; letter-spacing: 0; gap: 6px; white-space: normal; }
+  .tfa-gc-head { flex-wrap: nowrap; margin-right: 48px; }
+  .tfa-gc-head h2 { font-size: 16px; letter-spacing: 0; gap: 6px; white-space: normal; min-width: 0; }
   .tfa-gc-head h2 svg { width: 18px; height: 18px; }
-  .tfa-gc-count { width: 100%; margin-top: 2px; }
+  .tfa-gc-count { width: auto; margin-top: 0; flex: none; }
 }
 @media (max-width: 359px) {
   .tfa-gc-winner-acts { grid-template-columns: 1fr; }

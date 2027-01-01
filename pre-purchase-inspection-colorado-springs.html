@@ -4,15 +4,16 @@ layout: null
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms https://*.clarity.ms https://booking.tekmetric.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.clarity.ms https://c.bing.com; font-src 'self'; connect-src 'self' https://formsubmit.co https://garage-claims.truefixauto.workers.dev https://vpic.nhtsa.dot.gov https://api.nhtsa.gov https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://clarity.ms https://*.clarity.ms https://c.bing.com https://cloudflareinsights.com; frame-src 'self' https://booking.tekmetric.com https://maps.google.com https://www.google.com https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co;">
 <script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};try{var tfaVinUrl=new URL(location.href);if(tfaVinUrl.searchParams.has('vin')){var tfaVin=String(tfaVinUrl.searchParams.get('vin')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,17);tfaVinUrl.searchParams.delete('vin');if(history.replaceState)history.replaceState(null,'',tfaVinUrl.pathname+tfaVinUrl.search+tfaVinUrl.hash);if(tfaVin.length===17){var tfaCur={};try{tfaCur=JSON.parse(sessionStorage.getItem('tfa-toolbox-vehicle')||'{}')||{};}catch(e){}tfaCur.vin=tfaVin;sessionStorage.setItem('tfa-toolbox-vehicle',JSON.stringify(tfaCur));}}}catch(e){}if((location.hostname==='truefixauto.co'||location.hostname==='www.truefixauto.co')&&!navigator.webdriver&&!/HeadlessChrome|Playwright|Puppeteer|bot|crawl|spider|slurp|lighthouse|pagespeed|gtmetrix/i.test(navigator.userAgent||'')&&location.search.indexOf('no_analytics=1')===-1){var tfaLoadStats=function(){if(window.__tfaStatsLoaded)return;window.__tfaStatsLoaded=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-QNPCPGHSTY';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-QNPCPGHSTY');(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","znkiz37swa");};var tfaStatsSoon=function(){if('requestIdleCallback' in window){requestIdleCallback(tfaLoadStats,{timeout:2500});}else{setTimeout(tfaLoadStats,1200);}};if(document.readyState==='complete'){tfaStatsSoon();}else{window.addEventListener('load',tfaStatsSoon);}}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Pre-Purchase Inspection {{ site.data.business.price_99_99 }}, Colorado Springs | TrueFix Auto</title>
+<title>Pre-Purchase Inspection {{ site.data.business.price_99_99 }}, Colorado Springs | TrueFix</title>
 <meta name="description" content="A pre-purchase inspection at TrueFix Auto is $99.99 in Colorado Springs. 5.0 from 154 Google reviews. We show what we find before you buy.">
 <link rel="canonical" href="https://truefixauto.co/pre-purchase-inspection-colorado-springs.html">
 <meta property="og:url" content="https://truefixauto.co/pre-purchase-inspection-colorado-springs.html">
-<meta property="og:title" content="Pre-Purchase Inspection {{ site.data.business.price_99_99 }}, Colorado Springs | TrueFix Auto">
+<meta property="og:title" content="Pre-Purchase Inspection {{ site.data.business.price_99_99 }}, Colorado Springs | TrueFix">
 <meta property="og:description" content="A pre-purchase inspection at TrueFix Auto is $99.99 in Colorado Springs. 5.0 from 154 Google reviews. We show what we find before you buy.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TrueFix Auto">
@@ -20,7 +21,7 @@ layout: null
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Pre-Purchase Inspection {{ site.data.business.price_99_99 }}, Colorado Springs | TrueFix Auto">
+<meta name="twitter:title" content="Pre-Purchase Inspection {{ site.data.business.price_99_99 }}, Colorado Springs | TrueFix">
 <meta name="twitter:description" content="A pre-purchase inspection at TrueFix Auto is $99.99 in Colorado Springs. 5.0 from 154 Google reviews. We show what we find before you buy.">
 <meta name="twitter:image" content="https://truefixauto.co/img/shop-exterior.jpg">
 <link rel="icon" href="/favicon.ico?v=3" sizes="16x16 32x32 48x48">
@@ -36,8 +37,8 @@ layout: null
 <link rel="preload" href="fonts/barlow-400.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/img/hero/shop-bays-780.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="/img/hero/shop-bays.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
-<link rel="stylesheet" href="css/site.css?v=129">
-<link rel="stylesheet" href="css/site-shared.css?v=20">
+<link rel="stylesheet" href="css/site.css?v=130">
+<link rel="stylesheet" href="css/site-shared.css?v=21">
 <link rel="stylesheet" href="css/toolbox-embed.css?v=4">
 <link rel="stylesheet" href="css/dvi-sample.css?v=5">
 <style>
@@ -298,6 +299,6 @@ layout: null
 <aside aria-label="Call"><a class="callbar" href="tel:{{ site.data.business.phone_tel }}">Call now {{ site.data.business.phone_display }}</a></aside>
 <script src="js/toolbox-vehicle.js?v=3" defer></script>
 <script src="js/vin-recall-card.js?v=6" defer></script>
-<script src="js/site.js?v=50" defer></script>
+<script src="js/site.js?v=51" defer></script>
 </body>
 </html>

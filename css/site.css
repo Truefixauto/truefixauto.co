@@ -635,7 +635,9 @@ p, li, label, summary { color: inherit; background: transparent; }
 .band.white { background: var(--white); }
 .band.black { background: var(--black); color: var(--cream); }
 .band.black h2, .band.black h3 { color: #fff; }
-.band.black .eyebrow { color: var(--green); }
+.band.black .eyebrow { color: var(--green-on-dark); }
+.warranty-terms-link { display: inline-flex; align-items: center; min-height: 24px; }
+.intro-facts a { display: inline-flex; align-items: center; min-height: 24px; }
 .band.black .btn-call, .band.black .tfa-btn-call { color: #fff; }
 .band h2 { font-size: clamp(32px, 5vw, 52px); margin: 0 0 22px; }
 .lede { max-width: 62ch; margin: 0 0 14px; }
@@ -1817,6 +1819,7 @@ p.about-closer,
 .intro-facts li a {
   flex: 1 1 auto;
   min-width: 0;
+  min-height: 24px;
   color: inherit;
   font-family: inherit;
   font-size: inherit;
@@ -2184,8 +2187,9 @@ li a,
 @media (max-width: 900px) {
   .intro-facts li { position: relative; }
   .intro-facts li a {
-    display: inline;
-    min-height: 0;
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     min-width: 0;
     padding: 0;
     justify-content: flex-start;
@@ -2341,6 +2345,7 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 .sat-cel .sat-cel-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 0 3px rgba(245, 184, 0, 0.55)); }
 .sat-cel .sat-cel-txt { position: absolute; left: 19%; right: 17%; top: 30%; bottom: 12%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif; font-weight: 700; text-transform: uppercase; text-align: center; line-height: 1; letter-spacing: 0.02em; }
 .sat-cel .sat-cel-txt span { display: block; font-size: 12px; line-height: 1.05; white-space: nowrap; }
+.sat-cel .sat-cel-txt { max-width: 100%; overflow: hidden; }
 @media (max-width: 388px) { .nav .wrap > .sat-cel { width: 74px; height: 47px; } .sat-cel .sat-cel-txt span { font-size: 10px; } }
 @media (max-width: 374px) { .nav .wrap > .sat-cel { width: 64px; height: 41px; } .sat-cel .sat-cel-txt span { font-size: 9px; } }
 @media (min-width: 901px) { .nav .wrap > .sat-cel { width: 100px; height: 64px; margin: 0 0 0 auto; } .sat-cel .sat-cel-txt span { font-size: 13px; } }
@@ -3053,8 +3058,8 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
   .nav .wrap { gap: 4px; padding-left: 10px; padding-right: 10px; }
   .nav-logo img { height: 56px; width: auto; }
   .nav-links { min-width: 0; }
-  .nav .wrap > .sat-cel { width: 58px; height: 38px; }
-  .nav .sat-cel .sat-cel-txt span { font-size: 8px; }
+  .nav .wrap > .sat-cel { width: 74px; height: 46px; }
+  .nav .sat-cel .sat-cel-txt span { font-size: 9px; }
   .nav-actions { gap: 6px; }
   .nav-actions .btn { padding: 8px 8px; font-size: 12px; }
   html[lang="es"] .nav-links a, html[lang="es"] .nav-drop-btn { font-size: 10px; letter-spacing: 0; }
@@ -3413,7 +3418,7 @@ main h2 {
 .tfa-forms-down-book {
   border: 2px solid #438B35;
   background: #fff;
-  color: #438B35;
+  color: #2F6B24;
 }
 @media (max-width: 340px) {
   .tfa-forms-down-acts { grid-template-columns: 1fr; }
@@ -3484,4 +3489,17 @@ form.tfa-form-disabled button {
   html[lang="es"] .nav .nav-links > .nav-drop > .nav-drop-btn {
     letter-spacing: 1px;
   }
+}
+.tfa-expand-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
 }

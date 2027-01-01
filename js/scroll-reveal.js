@@ -353,9 +353,15 @@
     }
 
     if (typeof ResizeObserver === "function") {
+      var sizeQueued = false;
       var sizeWatch = new ResizeObserver(function () {
-        refreshScrollRange();
-        requestTick();
+        if (sizeQueued) return;
+        sizeQueued = true;
+        requestAnimationFrame(function () {
+          sizeQueued = false;
+          refreshScrollRange();
+          requestTick();
+        });
       });
       sizeWatch.observe(document.body);
     }

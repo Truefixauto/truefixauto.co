@@ -37,7 +37,10 @@
       if (!next) return;
       try {
         var url = new URL(next, location.href);
-        if (url.hash || url.search) event.viewTransition.skipTransition();
+        if (url.hash || url.search) {
+          event.viewTransition.skipTransition();
+          if (event.viewTransition.finished && event.viewTransition.finished.catch) event.viewTransition.finished.catch(function () {});
+        }
       } catch (err) {}
     }
     window.addEventListener("pageswap", skipHashedTransition);

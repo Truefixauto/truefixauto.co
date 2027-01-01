@@ -5,7 +5,7 @@ html, body { background: #0b0e13; }
 #tfa-lights .hero.short { min-height: 0; background: #0b0e13; background-image: none; }
 #tfa-lights .hero.short .hero-inner { padding: 10px 0 4px; }
 #tfa-lights .hero h1, #tfa-lights .hero p, #tfa-lights .hero .eyebrow { color: #fff; }
-#tfa-lights .hero .eyebrow { color: var(--green); }
+#tfa-lights .hero .eyebrow { color: #439735; }
 #tfa-lights .hero h1 { font-size: clamp(28px, 4.4vw, 40px); margin: 0 0 6px; }
 #tfa-lights .hero p { max-width: 42rem; margin: 0; font-size: 16px; line-height: 1.35; }
 #tfa-lights .hero .wl-planner { margin: 8px 0 0; }
@@ -20,9 +20,9 @@ html, body { background: #0b0e13; }
   font-size: 13px; line-height: 1.2; letter-spacing: 0.02em; text-transform: none;
   white-space: nowrap;
 }
-@media (max-width: 360px) {
+@media (max-width: 430px) {
   #tfa-lights .nav .wrap > .sat-cel {
-    width: 58px;
+    width: 78px;
     min-width: 0;
     padding: 2px 0;
   }
@@ -32,7 +32,7 @@ html, body { background: #0b0e13; }
     letter-spacing: 0;
     white-space: normal;
     text-align: center;
-    width: 58px;
+    width: 78px;
   }
 }
 #tfa-lights .wl-band { background: #0b0e13; padding: 4px 0 72px; }
@@ -132,12 +132,12 @@ html, body { background: #0b0e13; }
 #tfa-lights .wl-drive[data-tone="green"] { border-left-color: #34c759; }
 #tfa-lights .wl-drive[data-tone="blue"] { border-left-color: #4da3ff; }
 #tfa-lights .wl-panel h3 { margin: 12px 0 6px; color: #fff; font-size: 18px; text-transform: uppercase; }
-#tfa-lights .wl-panel h3.wl-next { color: var(--green); }
+#tfa-lights .wl-panel h3.wl-next { color: #8dcc7a; }
 #tfa-lights .wl-panel ol, #tfa-lights .wl-panel ul { margin: 0; padding-left: 1.2rem; color: #fff; }
 #tfa-lights .wl-panel li { margin: 0 0 4px; line-height: 1.35; }
 #tfa-lights .wl-panel ol#wl-steps li::marker { color: var(--green); font-weight: 700; }
 #tfa-lights .wl-service { margin: 10px 0 0; }
-#tfa-lights .wl-service a { color: var(--green); }
+#tfa-lights .wl-service a { color: #8dcc7a; }
 #tfa-lights .wl-copy-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
 #tfa-lights .wl-copy-btn {
   min-height: 40px; padding: 8px 12px; border: 1px solid rgba(245, 184, 0, 0.45);

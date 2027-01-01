@@ -600,9 +600,15 @@
   });
 
   if (window.ResizeObserver && panel) {
+    var trayQueued = false;
     new ResizeObserver(function () {
-      if (drag || !drawer.classList.contains("is-open") || !drawer.classList.contains("is-dragging")) return;
-      panel.style.height = trayHeight() + "px";
+      if (trayQueued) return;
+      trayQueued = true;
+      requestAnimationFrame(function () {
+        trayQueued = false;
+        if (drag || !drawer.classList.contains("is-open") || !drawer.classList.contains("is-dragging")) return;
+        panel.style.height = trayHeight() + "px";
+      });
     }).observe(drawer.querySelector(".tb-drawer-tray") || panel);
   }
 
