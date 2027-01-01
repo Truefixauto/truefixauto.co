@@ -12,7 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import http from "node:http";
 import { fileURLToPath } from "node:url";
-import { spawn } from "node:child_process";
+import { spawn, execFileSync } from "node:child_process";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SHOP_ID = "3cb3215a-6490-4fc7-a79a-b58e09e67d48";
@@ -61,6 +61,90 @@ const browserLimit = Number(argValue("--browser-limit") || "0");
 const pagesFile = argValue("--pages-file");
 const shardSpec = argValue("--shard");
 const browserConcurrency = Math.max(1, Number(argValue("--browser-concurrency") || process.env.QA_BROWSER_CONCURRENCY || "1"));
+
+function currentAssetVersion(assetVersions, asset) {
+  const seen = assetVersions.get(asset);
+  if (!seen || seen.size !== 1) return "";
+  return [...seen.keys()][0];
+}
+
+function cacheBustBase() {
+  const candidates = [];
+  if (process.env.GITHUB_BASE_REF) candidates.push(`origin/${process.env.GITHUB_BASE_REF}`);
+  candidates.push("origin/main", "HEAD^");
+  for (const ref of candidates) {
+    try {
+      return execFileSync("git", ["rev-parse", "--verify", ref], { cwd: ROOT, encoding: "utf8" }).trim();
+    } catch {
+      // Try the next base ref.
+    }
+  }
+  return "";
+}
+
+function versionsInText(text, asset) {
+  const escaped = asset.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const found = new Set();
+  const pattern = new RegExp(`${escaped}\\?v=([0-9A-Za-z._-]+)`, "g");
+  for (const match of text.matchAll(pattern)) found.add(match[1]);
+  return found;
+}
+
+function baseAssetVersions(base, asset) {
+  let listing = "";
+  try {
+    listing = execFileSync("git", ["grep", "-l", "-F", `${asset}?v=`, base, "--", "*.html", "_includes"], { cwd: ROOT, encoding: "utf8" });
+  } catch {
+    return new Set();
+  }
+  const versions = new Set();
+  for (const line of listing.split("\n")) {
+    const file = line.replace(`${base}:`, "").trim();
+    if (!file) continue;
+    let text = "";
+    try { text = execFileSync("git", ["show", `${base}:${file}`], { cwd: ROOT, encoding: "utf8" }); } catch { continue; }
+    for (const version of versionsInText(text, asset)) versions.add(version);
+  }
+  return versions;
+}
+
+function checkCacheBust(report, assetVersions) {
+  const base = cacheBustBase();
+  if (!base) {
+    report.fail("asset-versions", "git", "cache-bust check could not resolve the base commit");
+    return;
+  }
+  let changed = "";
+  try {
+    changed = execFileSync("git", ["diff", "--name-only", base, "--", "css/site-shared.css", "js"], { cwd: ROOT, encoding: "utf8" });
+  } catch {
+    report.fail("asset-versions", "git", "cache-bust check could not diff shared assets against the base commit");
+    return;
+  }
+  const files = changed.split("\n").map((line) => line.trim()).filter(Boolean);
+  for (const file of files) {
+    if (file !== "css/site-shared.css" && !/^js\/[^/]+\.js$/.test(file)) continue;
+    let before = "";
+    try {
+      before = execFileSync("git", ["show", `${base}:${file}`], { cwd: ROOT, encoding: "utf8" });
+    } catch {
+      before = "";
+    }
+    let now = "";
+    try { now = fs.readFileSync(path.join(ROOT, file), "utf8"); } catch { now = ""; }
+    if (before === now) continue;
+    const oldVersions = baseAssetVersions(base, file);
+    if (!oldVersions.size) continue;
+    const version = currentAssetVersion(assetVersions, file);
+    if (!version) {
+      report.fail("asset-versions", file, "changed asset is missing a ?v= cache reference");
+      continue;
+    }
+    if (oldVersions.has(version)) {
+      report.fail("asset-versions", file, `changed without bumping ?v=${version}`);
+    }
+  }
+}
 
 function argValue(flag) {
   const i = args.indexOf(flag);
@@ -452,6 +536,7 @@ function runStatic() {
       report.fail("asset-versions", asset, `multiple cache versions: ${detail}`);
     }
   }
+  checkCacheBust(report, assetVersions);
 
   report.check("fleet-hub-nav");
   const fleetHtml = fs.readFileSync(path.join(siteDir, "fleet-auto-repair-colorado-springs.html"), "utf8");

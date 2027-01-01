@@ -997,7 +997,30 @@
         pr = panel.getBoundingClientRect();
       }
     }
+    fitSpotLabels();
     drawLeads();
+  }
+  function fitSpotLabels() {
+    var canvas = root.querySelector('.tfa-drive-canvas');
+    if (!canvas || panel.hidden) return;
+    canvas.style.paddingTop = '';
+    canvas.style.paddingBottom = '';
+    var panelBox = panel.getBoundingClientRect();
+    var labels = root.querySelectorAll('.tfa-spot-label');
+    var overflow = 0;
+    for (var i = 0; i < labels.length; i++) {
+      var lr = labels[i].getBoundingClientRect();
+      overflow = Math.max(overflow, lr.bottom - panelBox.bottom, panelBox.top - lr.top);
+    }
+    if (overflow <= 1) return;
+    var style = window.getComputedStyle(canvas);
+    var top = parseFloat(style.paddingTop) || 0;
+    var bottom = parseFloat(style.paddingBottom) || 0;
+    var shrink = Math.ceil(overflow + 4);
+    var nextTop = Math.max(8, top - shrink);
+    var remain = shrink - (top - nextTop);
+    canvas.style.paddingTop = nextTop + 'px';
+    canvas.style.paddingBottom = Math.max(8, bottom - Math.max(0, remain)) + 'px';
   }
   function setAdvice(kind) {
     if (!actions) return;
@@ -1077,16 +1100,47 @@
   launch.addEventListener('click', function () { setOpen(panel.hidden); });
   if (dim) dim.addEventListener('click', function () { setOpen(false); });
   root.querySelector('.tfa-drive-x').addEventListener('click', function () { setOpen(false); });
+  function spotAtPoint(x, y) {
+    var spots = root.querySelectorAll('.tfa-spot');
+    var labelHits = [];
+    var buttonHits = [];
+    for (var i = 0; i < spots.length; i++) {
+      var spot = spots[i];
+      var label = spot.querySelector('.tfa-spot-label');
+      var lr = label ? label.getBoundingClientRect() : null;
+      var br = spot.getBoundingClientRect();
+      var dot = spot.querySelector('.tfa-dot');
+      var dr = dot ? dot.getBoundingClientRect() : br;
+      var dist = Math.hypot(x - (dr.left + dr.right) / 2, y - (dr.top + dr.bottom) / 2);
+      if (lr && x >= lr.left && x <= lr.right && y >= lr.top && y <= lr.bottom) labelHits.push({ spot: spot, dist: dist });
+      else if (x >= br.left && x <= br.right && y >= br.top && y <= br.bottom) buttonHits.push({ spot: spot, dist: dist });
+    }
+    var pool = labelHits.length ? labelHits : buttonHits;
+    if (!pool.length) return null;
+    pool.sort(function (a, b) { return a.dist - b.dist; });
+    return pool[0].spot;
+  }
+  function chooseSpot(spot) {
+    var id = spot.getAttribute('data-sym');
+    showSymptom(id);
+    trackEvent('safe_to_drive_hotspot', {
+      hotspot_id: id,
+      hotspot_label: spot.getAttribute('aria-label') || ''
+    });
+    fitPanel();
+  }
+  panel.addEventListener('click', function (e) {
+    if (panel.hidden || !e.detail) return;
+    var spot = spotAtPoint(e.clientX, e.clientY);
+    if (!spot) return;
+    e.preventDefault();
+    e.stopPropagation();
+    chooseSpot(spot);
+  }, true);
   var parts = root.querySelectorAll('[data-sym]');
   for (var p = 0; p < parts.length; p++) {
     parts[p].addEventListener('click', function (e) {
-      var id = e.currentTarget.getAttribute('data-sym');
-      showSymptom(id);
-      trackEvent('safe_to_drive_hotspot', {
-        hotspot_id: id,
-        hotspot_label: e.currentTarget.getAttribute('aria-label') || ''
-      });
-      fitPanel();
+      chooseSpot(e.currentTarget);
     });
   }
   var decoder = root.querySelector('.tfa-drive-decoder');
