@@ -3154,11 +3154,18 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
   html[lang="es"] .nav-actions .nav-call { font-size: 10px; padding-left: 1px; padding-right: 1px; }
   html[lang="es"] .nav-actions .btn { font-size: 9px; padding-left: 4px; padding-right: 4px; letter-spacing: 0.02em; }
 }
-/* Keep the compact hours badge ahead of the later phone-header size rules. */
+.sat-cel .sat-cel-txt .sat-cel-days-short,
+.sat-cel .sat-cel-txt .sat-cel-combo { display: none; }
+/* Keep readable hours text inside the engine outline on narrow phones. */
 @media (max-width: 430px) {
-  .nav .sat-cel .sat-cel-txt { left: 21%; right: 19%; top: 34%; bottom: 27%; }
-  .nav .sat-cel .sat-cel-txt span { font-size: 5.4px; letter-spacing: 0; line-height: 0.86; white-space: nowrap; }
-  .nav .sat-cel .sat-cel-txt span:nth-child(2) { font-size: 4.9px; }
+  .nav .wrap > .sat-cel,
+  html[lang="es"] .nav .wrap > .sat-cel { width: 54px; height: 58px; }
+  .nav .sat-cel .sat-cel-txt { left: 18%; right: 16%; top: 34%; bottom: 28%; }
+  .nav .sat-cel .sat-cel-txt span { font-size: 8.5px; letter-spacing: -0.7px; line-height: 1.2; white-space: nowrap; }
+  .nav .sat-cel .sat-cel-txt .sat-cel-days,
+  .nav .sat-cel .sat-cel-txt .sat-cel-days-short,
+  .nav .sat-cel .sat-cel-txt .sat-cel-hours { display: none; }
+  .nav .sat-cel .sat-cel-txt .sat-cel-combo { display: block; font-size: 8.5px; line-height: 1.2; letter-spacing: -0.7px; }
 }
 @media (min-width: 901px) and (max-width: 1100px) {
   .nav .sat-cel .sat-cel-txt { left: 22%; right: 20%; top: 32%; bottom: 24%; }

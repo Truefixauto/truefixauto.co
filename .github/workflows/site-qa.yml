@@ -203,6 +203,9 @@ jobs:
       - name: Header width sweep
         run: node scripts/header-width-sweep.mjs --site _site --engine ${{ matrix.engine }}
 
+      - name: Hours badge glyph clearance
+        run: node scripts/header-badge-fit.mjs --site _site --engine ${{ matrix.engine }}
+
   tools:
     needs: [build, playwright]
     runs-on: ubuntu-latest

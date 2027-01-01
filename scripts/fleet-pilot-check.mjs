@@ -70,19 +70,47 @@ async function visiblePilot(page) {
   });
 }
 
+async function landing(page) {
+  return page.evaluate(() => {
+    const heading = document.getElementById("fleet-request");
+    const nav = document.querySelector(".nav");
+    const boxes = Array.from(document.querySelectorAll('input[type="checkbox"][name="fleet_pilot"]'));
+    const box = boxes.find((el) => el.getClientRects().length > 0) || null;
+    const below = heading && nav ? heading.getBoundingClientRect().top - nav.getBoundingClientRect().bottom : null;
+    return { checked: !!(box && box.checked), below };
+  });
+}
+
+async function waitForLanding(page) {
+  await page.waitForFunction(() => {
+    const heading = document.getElementById("fleet-request");
+    const nav = document.querySelector(".nav");
+    const boxes = Array.from(document.querySelectorAll('input[type="checkbox"][name="fleet_pilot"]'));
+    const box = boxes.find((el) => el.getClientRects().length > 0);
+    if (!heading || !nav || !box || !box.checked) return false;
+    const below = heading.getBoundingClientRect().top - nav.getBoundingClientRect().bottom;
+    return below >= 0 && below <= 150;
+  }, null, { timeout: 8000 });
+}
+
 const playwright = await import("playwright");
 const server = await startServer();
 const { port } = server.address();
 const origin = `http://127.0.0.1:${port}`;
+
+async function blockAnalytics(context) {
+  await context.route("**/*", (route) => {
+    const url = route.request().url();
+    if (/googletagmanager\.com|google-analytics\.com|clarity\.ms|analytics\.google\.com|G-QNPCPGHSTY|znkiz37swa/i.test(url)) {
+      return route.abort();
+    }
+    return route.continue();
+  });
+}
+
 const browser = await playwright.chromium.launch({ headless: true });
 const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
-await context.route("**/*", (route) => {
-  const url = route.request().url();
-  if (/googletagmanager\.com|google-analytics\.com|clarity\.ms|analytics\.google\.com|G-QNPCPGHSTY|znkiz37swa/i.test(url)) {
-    return route.abort();
-  }
-  return route.continue();
-});
+await blockAnalytics(context);
 
 try {
   const page = await context.newPage();
@@ -145,8 +173,46 @@ try {
   assert("fleet pilot page has no console or page errors", errors.length === 0, errors.join(" | "));
 } finally {
   await browser.close();
-  server.close();
 }
+
+const deepLinks = [
+  ["#fleet-request?pilot=1", "/fleet-auto-repair-colorado-springs.html?no_analytics=1#fleet-request?pilot=1"],
+  ["#pilot", "/fleet-auto-repair-colorado-springs.html?no_analytics=1#pilot"],
+  ["?pilot=1", "/fleet-auto-repair-colorado-springs.html?no_analytics=1&pilot=1"]
+];
+
+for (const engineName of ["chromium", "webkit"]) {
+  const engine = playwright[engineName];
+  const deepBrowser = await engine.launch({ headless: true });
+  try {
+    for (const width of [390, 1440]) {
+      for (const [label, pathName] of deepLinks) {
+        const fresh = await deepBrowser.newContext({ viewport: { width, height: width >= 900 ? 900 : 844 } });
+        await blockAnalytics(fresh);
+        const deepPage = await fresh.newPage();
+        await deepPage.goto(origin + pathName, { waitUntil: "load" });
+        let info = { checked: false, below: null };
+        try {
+          await waitForLanding(deepPage);
+          info = await landing(deepPage);
+        } catch (err) {
+          info = await landing(deepPage);
+          info.error = String(err.message || err);
+        }
+        assert(
+          `${engineName} ${width} ${label} checks the box and lands the form heading below the header`,
+          info.checked === true && info.below >= 0 && info.below <= 150,
+          JSON.stringify(info)
+        );
+        await fresh.close();
+      }
+    }
+  } finally {
+    await deepBrowser.close();
+  }
+}
+
+server.close();
 
 console.log(`Fleet pilot checks: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

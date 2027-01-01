@@ -337,14 +337,71 @@
     syncEmailLink();
   }
 
+  function visibleFormAnchor() {
+    return $("fleet-request") || requestSection();
+  }
+
+  function headerClearance() {
+    var nav = document.querySelector(".nav");
+    var navBottom = nav ? nav.getBoundingClientRect().bottom : 0;
+    return Math.max(navBottom, 0) + 12;
+  }
+
+  function placeFormHeading() {
+    var heading = visibleFormAnchor();
+    var nav = document.querySelector(".nav");
+    if (!heading || !nav) return;
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    var docTop = heading.getBoundingClientRect().top + window.pageYOffset;
+    var target = docTop - nav.getBoundingClientRect().height - 12;
+    window.scrollTo(0, Math.max(0, Math.round(target)));
+    var gap = heading.getBoundingClientRect().top - nav.getBoundingClientRect().bottom;
+    if (gap < 0 || gap > 150) window.scrollBy(0, gap - 12);
+    root.style.scrollBehavior = prev;
+  }
+
+  var pilotScrollToken = 0;
+
   function scrollToFleetRequest() {
-    var el = requestSection();
-    if (!el) return;
-    if (reduceMotion()) {
-      scrollInstant(el);
-      return;
+    var token = ++pilotScrollToken;
+    function ready(next) {
+      var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+      fonts.then(function () {
+        if (token !== pilotScrollToken) return;
+        next();
+      }).catch(function () {
+        if (token !== pilotScrollToken) return;
+        next();
+      });
     }
-    if (el.scrollIntoView) el.scrollIntoView({ block: "start", inline: "nearest" });
+    function settle() {
+      if (token !== pilotScrollToken) return;
+      placeFormHeading();
+      var corrected = false;
+      var observer = null;
+      function recorrect() {
+        if (corrected || token !== pilotScrollToken) return;
+        corrected = true;
+        if (observer) observer.disconnect();
+        placeFormHeading();
+      }
+      if (window.ResizeObserver) {
+        var seen = 0;
+        observer = new ResizeObserver(function () {
+          seen += 1;
+          if (seen < 2) return;
+          window.requestAnimationFrame(recorrect);
+        });
+        observer.observe(document.documentElement);
+        var main = document.querySelector("main");
+        if (main) observer.observe(main);
+      }
+      window.setTimeout(recorrect, 450);
+    }
+    if (document.readyState === "complete") ready(settle);
+    else window.addEventListener("load", function () { ready(settle); }, { once: true });
   }
 
   function applyPilotIntent(shouldScroll) {
