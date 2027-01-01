@@ -196,8 +196,8 @@
   }
   function ensureCss() {
     if (document.getElementById(CSS_ID)) return;
-    if (document.body && document.body.id === "tfa-home" && !window.__tfaHeroPainted) {
-      document.addEventListener("tfa-hero-painted", ensureCss, { once: true });
+    if (document.body && document.body.id === "tfa-home" && document.readyState !== "complete") {
+      window.addEventListener("load", ensureCss, { once: true });
       return;
     }
     var link = document.createElement("link");
@@ -1779,7 +1779,7 @@
           startClub();
         }
       };
-      if (!window.__tfaHeroPainted) document.addEventListener("tfa-hero-painted", runClub, { once: true });
+      if (document.readyState !== "complete") window.addEventListener("load", runClub, { once: true });
       else runClub();
     } else {
       startClub();
