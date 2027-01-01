@@ -1785,7 +1785,7 @@ tfaReady(function () {
 
   function start() {
     syncNavH();
-    armHoursFit();
+    if (!window.TFAFitHours) armHoursFit();
     window.addEventListener("resize", syncNavH);
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(syncNavH);
@@ -1812,21 +1812,25 @@ tfaReady(function () {
   }
 
   function startWhenReady() {
-    if (document.body && document.body.id === "tfa-home" && !window.__tfaCssReady) {
-      var startedHome = false;
-      var run = function () {
-        if (startedHome) return;
-        startedHome = true;
-        requestAnimationFrame(function () {
+    if (document.body && document.body.id === "tfa-home") {
+      syncNavH();
+      armHoursFit();
+      if (!window.__tfaCssReady) {
+        var startedHome = false;
+        var run = function () {
+          if (startedHome) return;
+          startedHome = true;
           requestAnimationFrame(function () {
-            if ("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 1200 });
-            else setTimeout(start, 80);
+            requestAnimationFrame(function () {
+              if ("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 1200 });
+              else setTimeout(start, 80);
+            });
           });
-        });
-      };
-      document.addEventListener("tfa-css-ready", run, { once: true });
-      setTimeout(run, 3500);
-      return;
+        };
+        document.addEventListener("tfa-css-ready", run, { once: true });
+        setTimeout(run, 3500);
+        return;
+      }
     }
     start();
   }
