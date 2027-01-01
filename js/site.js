@@ -272,6 +272,12 @@ function tfaReady(fn) {
 }
 
 tfaReady(function () {
+  var copyYear = document.querySelector("[data-copy-year]");
+  if (copyYear) {
+    var year = String(new Date().getFullYear());
+    if (copyYear.textContent !== year) copyYear.textContent = year;
+  }
+
   var hours = tfaHoursLine();
   document.querySelectorAll("[data-hours]").forEach(function (node) {
     node.textContent = hours;

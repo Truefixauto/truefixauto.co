@@ -99,7 +99,7 @@
         </button>
       </div>
     </div>
-    <p class="footer-legal">© 2026 TrueFix Auto. {% if include.lang == "es" %}Todos los derechos reservados. No se permite copiar, extraer, reproducir ni usar sin autorización el contenido, las fotos, la marca o las herramientas de este sitio sin permiso previo por escrito.{% else %}All rights reserved. No copying, scraping, reproduction, or unauthorized use of any site content, photos, branding, or tools without prior written permission.{% endif %}</p>
+    <p class="footer-legal">© <span data-copy-year>{{ site.time | date: "%Y" }}</span> TrueFix Auto. {% if include.lang == "es" %}Todos los derechos reservados. No se permite copiar, extraer, reproducir ni usar sin autorización el contenido, las fotos, la marca o las herramientas de este sitio sin permiso previo por escrito.{% else %}All rights reserved. No copying, scraping, reproduction, or unauthorized use of any site content, photos, branding, or tools without prior written permission.{% endif %}</p>
   </div>
 </footer>
 <div class="tfa-insider" hidden>
