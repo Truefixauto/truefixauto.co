@@ -4,7 +4,7 @@ layout: null
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms https://*.clarity.ms https://booking.tekmetric.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.clarity.ms https://c.bing.com; font-src 'self'; connect-src 'self' https://formsubmit.co https://garage-claims.truefixauto.workers.dev https://vpic.nhtsa.dot.gov https://api.nhtsa.gov https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://clarity.ms https://*.clarity.ms https://c.bing.com https://cloudflareinsights.com; frame-src 'self' https://booking.tekmetric.com https://maps.google.com https://www.google.com https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms https://*.clarity.ms https://booking.tekmetric.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.clarity.ms https://c.bing.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://garage-claims.truefixauto.workers.dev https://vpic.nhtsa.dot.gov https://api.nhtsa.gov https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://clarity.ms https://*.clarity.ms https://c.bing.com https://cloudflareinsights.com; frame-src 'self' https://booking.tekmetric.com https://maps.google.com https://www.google.com https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com;">
 <script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};try{var tfaVinUrl=new URL(location.href);if(tfaVinUrl.searchParams.has('vin')){var tfaVin=String(tfaVinUrl.searchParams.get('vin')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,17);tfaVinUrl.searchParams.delete('vin');if(history.replaceState)history.replaceState(null,'',tfaVinUrl.pathname+tfaVinUrl.search+tfaVinUrl.hash);if(tfaVin.length===17){var tfaCur={};try{tfaCur=JSON.parse(sessionStorage.getItem('tfa-toolbox-vehicle')||'{}')||{};}catch(e){}tfaCur.vin=tfaVin;sessionStorage.setItem('tfa-toolbox-vehicle',JSON.stringify(tfaCur));}}}catch(e){}if((location.hostname==='truefixauto.co'||location.hostname==='www.truefixauto.co')&&!navigator.webdriver&&!/HeadlessChrome|Playwright|Puppeteer|bot|crawl|spider|slurp|lighthouse|pagespeed|gtmetrix/i.test(navigator.userAgent||'')&&location.search.indexOf('no_analytics=1')===-1){var tfaLoadStats=function(){if(window.__tfaStatsLoaded)return;window.__tfaStatsLoaded=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-QNPCPGHSTY';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-QNPCPGHSTY');(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","znkiz37swa");};var tfaStatsSoon=function(){if('requestIdleCallback' in window){requestIdleCallback(tfaLoadStats,{timeout:2500});}else{setTimeout(tfaLoadStats,1200);}};if(document.readyState==='complete'){tfaStatsSoon();}else{window.addEventListener('load',tfaStatsSoon);}}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -90,22 +90,19 @@ layout: null
   <div class="wrap narrow">
     <span class="eyebrow">Questions</span>
     <h2>Send Us a Message</h2>
-    <p>Tell us how we can help. This form is delivered through FormSubmit so we can reply by email. We use these details only to respond to you. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+    <p>Tell us how we can help. This form is delivered through Web3Forms so we can reply by email. We use these details only to respond to you. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
     <p id="form-thanks" hidden role="status">Thanks, we got your message. We'll be in touch soon.</p>
-    <p id="form-error" hidden role="alert">The online form is temporarily down. Please call <a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a> or book online.</p>
-    <form class="card" id="contact-inquiry" action="https://formsubmit.co/service@truefixauto.co" method="POST">
-      <input type="hidden" name="_subject" value="Contact inquiry from truefixauto.co">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" value="https://truefixauto.co/contact.html?sent=1">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p id="form-error" hidden role="alert">We couldn't send your message. Please call <a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a> or <a href="{{ site.data.business.booking_url }}">book online</a>.</p>
+    {% include form-unavailable.html form="contact" %}<form class="card" id="contact-inquiry" action="{{ site.data.forms.endpoint }}" data-tfa-form="contact" method="POST">
+{% include form-fields.html form="contact" %}
       <label class="field">Name <input name="name" autocomplete="name" required data-clarity-mask="true"></label>
       <label class="field">Phone <input name="phone" type="tel" autocomplete="tel" required data-clarity-mask="true"></label>
       <label class="field">Email <input name="email" type="email" autocomplete="email" required data-clarity-mask="true"></label>
       <label class="field"><span>Vehicle year, make, and model <span class="field-optional">(optional)</span></span> <input name="vehicle" autocomplete="off" data-clarity-mask="true"></label>
       <label class="field">How can we help? <textarea name="message" required data-clarity-mask="true"></textarea></label>
-      <p class="end"><button class="btn btn-book" type="submit">Send message</button></p>
+      <p class="end"><button class="btn btn-book" type="submit"{% include form-submit-state.html form="contact" %}>Send message</button></p>
     </form>
+    <noscript><p>If your message does not go through, call <a href="tel:+17198773191">(719) 877-3191</a> or <a href="https://booking.tekmetric.com/?shop=3cb3215a-6490-4fc7-a79a-b58e09e67d48">book online</a>.</p></noscript>
   </div>
 </section>
 <section class="band cream">
@@ -140,63 +137,10 @@ layout: null
 (function () {
   var form = document.getElementById("contact-inquiry");
   var thanks = document.getElementById("form-thanks");
-  var err = document.getElementById("form-error");
-  if (!form) return;
-  if (window.location.search.indexOf("sent=1") !== -1) {
+  if (form && new URLSearchParams(window.location.search).get("sent") === "1") {
     form.hidden = true;
-    if (thanks) {
-      thanks.hidden = false;
-      thanks.setAttribute("tabindex", "-1");
-      thanks.focus();
-    }
+    if (thanks) { thanks.hidden = false; thanks.setAttribute("tabindex", "-1"); thanks.focus(); }
   }
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    if (err) err.hidden = true;
-    var bad = [];
-    Array.prototype.forEach.call(form.querySelectorAll("input, textarea, select"), function (field) {
-      if (field.type === "hidden" || field.name === "_honey") return;
-      if (!field.willValidate) return;
-      if (!field.checkValidity()) bad.push(field);
-    });
-    if (bad.length) {
-      bad[0].focus();
-      return;
-    }
-    var submit = form.querySelector('button[type="submit"]');
-    if (submit) { submit.disabled = true; submit.textContent = "Sending..."; }
-    var honey = form.querySelector('[name="_honey"]');
-    fetch("https://formsubmit.co/ajax/service@truefixauto.co", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({
-        name: form.querySelector('[name="name"]').value.trim(),
-        phone: form.querySelector('[name="phone"]').value.trim(),
-        email: form.querySelector('[name="email"]').value.trim(),
-        vehicle: form.querySelector('[name="vehicle"]').value.trim(),
-        message: form.querySelector('[name="message"]').value.trim(),
-        page: window.location.href,
-        _subject: "Contact inquiry from truefixauto.co",
-        _template: "table",
-        _honey: honey ? honey.value : ""
-      })
-    }).then(function (res) {
-      if (!res.ok) throw new Error("send");
-      return res.json();
-    }).then(function (data) {
-      if (!data || !(data.success === "true" || data.success === true)) throw new Error("send");
-      form.hidden = true;
-      if (thanks) {
-        thanks.hidden = false;
-        thanks.focus && thanks.setAttribute("tabindex", "-1");
-        thanks.focus();
-      }
-      try { document.dispatchEvent(new CustomEvent("tfa:form-success", { detail: { form: "contact" } })); } catch (err) {}
-    }).catch(function () {
-      if (submit) { submit.disabled = false; submit.textContent = "Send message"; }
-      if (err) err.hidden = false;
-    });
-  });
 })();
 </script>
 

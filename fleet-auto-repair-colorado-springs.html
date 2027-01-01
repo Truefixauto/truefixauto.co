@@ -4,7 +4,7 @@ layout: null
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms https://*.clarity.ms https://booking.tekmetric.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.clarity.ms https://c.bing.com; font-src 'self'; connect-src 'self' https://formsubmit.co https://garage-claims.truefixauto.workers.dev https://vpic.nhtsa.dot.gov https://api.nhtsa.gov https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://clarity.ms https://*.clarity.ms https://c.bing.com https://cloudflareinsights.com; frame-src 'self' https://booking.tekmetric.com https://maps.google.com https://www.google.com https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms https://*.clarity.ms https://booking.tekmetric.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.clarity.ms https://c.bing.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://garage-claims.truefixauto.workers.dev https://vpic.nhtsa.dot.gov https://api.nhtsa.gov https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://clarity.ms https://*.clarity.ms https://c.bing.com https://cloudflareinsights.com; frame-src 'self' https://booking.tekmetric.com https://maps.google.com https://www.google.com https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com;">
 <script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};try{var tfaVinUrl=new URL(location.href);if(tfaVinUrl.searchParams.has('vin')){var tfaVin=String(tfaVinUrl.searchParams.get('vin')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,17);tfaVinUrl.searchParams.delete('vin');if(history.replaceState)history.replaceState(null,'',tfaVinUrl.pathname+tfaVinUrl.search+tfaVinUrl.hash);if(tfaVin.length===17){var tfaCur={};try{tfaCur=JSON.parse(sessionStorage.getItem('tfa-toolbox-vehicle')||'{}')||{};}catch(e){}tfaCur.vin=tfaVin;sessionStorage.setItem('tfa-toolbox-vehicle',JSON.stringify(tfaCur));}}}catch(e){}if((location.hostname==='truefixauto.co'||location.hostname==='www.truefixauto.co')&&!navigator.webdriver&&!/HeadlessChrome|Playwright|Puppeteer|bot|crawl|spider|slurp|lighthouse|pagespeed|gtmetrix/i.test(navigator.userAgent||'')&&location.search.indexOf('no_analytics=1')===-1){var tfaLoadStats=function(){if(window.__tfaStatsLoaded)return;window.__tfaStatsLoaded=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-QNPCPGHSTY';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-QNPCPGHSTY');(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","znkiz37swa");};var tfaStatsSoon=function(){if('requestIdleCallback' in window){requestIdleCallback(tfaLoadStats,{timeout:2500});}else{setTimeout(tfaLoadStats,1200);}};if(document.readyState==='complete'){tfaStatsSoon();}else{window.addEventListener('load',tfaStatsSoon);}}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1061,15 +1061,11 @@ body.fleet-page #request-fleet-account {
     <h2 id="fleet-request">Request a Fleet Account</h2>
     <p id="form-thanks" hidden>Thanks, we got your message. We'll be in touch soon.</p>
 
-    <div id="fleet-form-live">
+    <div id="fleet-form-live"{% unless site.data.forms.forms.fleet.enabled and site.data.forms.recipients.fleet.access_key != "" %} class="fleet-mode-hidden"{% endunless %}>
       <p class="lede">Tell us about your fleet. We will follow up with a customized maintenance proposal. We do not publish negotiated rates.</p>
       <a class="fleet-down-call" href="tel:{{ site.data.business.phone_tel }}">Call our team: {{ site.data.business.phone_display }}</a>
-      <form class="card" id="fleet-inquiry-form" action="https://formsubmit.co/fleet@truefixauto.co" method="POST">
-        <input type="hidden" name="_subject" value="Fleet account request from truefixauto.co">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://truefixauto.co/fleet-auto-repair-colorado-springs.html?sent=1">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <form class="card" id="fleet-inquiry-form" action="{{ site.data.forms.endpoint }}" data-tfa-form="fleet" method="POST">
+{% include form-fields.html form="fleet" %}
         <label class="field">Company name <input name="company" autocomplete="organization" required data-clarity-mask="true"></label>
         <label class="field">Industry
           <select name="industry">
@@ -1090,16 +1086,18 @@ body.fleet-page #request-fleet-account {
         <label class="field">Vehicle types <input name="vehicle_types" type="text" data-clarity-mask="true"></label>
         <label class="field">Message <textarea name="message" data-clarity-mask="true"></textarea></label>
         <label class="field fleet-pilot-check"><input type="checkbox" name="fleet_pilot" value="yes"> <span>I'm interested in the 30-day fleet pilot</span></label>
-        <p class="end"><button class="btn btn-book" type="submit">Request a Fleet Account</button></p>
+        <p class="end"><button class="btn btn-book" type="submit"{% include form-submit-state.html form="fleet" %}>Request a Fleet Account</button></p>
       </form>
-      <p>This form is delivered through FormSubmit so we can reply. We use these details only to respond to you. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+      <noscript><p>If your message does not go through, call <a href="tel:+17198773191">(719) 877-3191</a> or <a href="https://booking.tekmetric.com/?shop=3cb3215a-6490-4fc7-a79a-b58e09e67d48">book online</a>.</p></noscript>
+      <p>This form is delivered through Web3Forms so we can reply. We use these details only to respond to you. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
     </div>
 
-    <div id="fleet-form-down" class="fleet-mode-hidden">
+    <div id="fleet-form-down"{% if site.data.forms.forms.fleet.enabled and site.data.forms.recipients.fleet.access_key != "" %} class="fleet-mode-hidden"{% endif %}>
       <div class="tfa-forms-down" role="status">
-        <p id="fleet-down-notice-text">The online form is temporarily down. Please call {{ site.data.business.phone_display }} or book online.</p>
+        <p id="fleet-down-notice-text">The fleet form is temporarily unavailable. Please call <a href="tel:{{ site.data.business.phone_tel }}">{{ site.data.business.phone_display }}</a> or <a href="{{ site.data.business.booking_url }}">book online</a>.</p>
         <div class="tfa-forms-down-acts">
           <a class="tfa-forms-down-call" href="tel:{{ site.data.business.phone_tel }}">Call {{ site.data.business.phone_display }}</a>
+          <a class="tfa-forms-down-book" href="{{ site.data.business.booking_url }}">Book online</a>
         </div>
       </div>
       <h3>Fleet info sheet</h3>
@@ -1173,7 +1171,7 @@ body.fleet-page #request-fleet-account {
 <script>(function(){var K="tfa_fleet_sent";var f=document.getElementById("form-thanks");var fm=document.getElementById("fleet-inquiry-form");if(fm)fm.addEventListener("submit",function(){try{sessionStorage.setItem(K,"1");}catch(e){}});if(new URLSearchParams(location.search).get("sent")==="1"){var ok=false;try{ok=sessionStorage.getItem(K)==="1";sessionStorage.removeItem(K);}catch(e){}if(ok&&f){f.hidden=false;window.__tfaPendingFormSuccess="fleet";}try{var u=new URL(location.href);u.searchParams.delete("sent");history.replaceState(null,"",u.pathname+u.search+u.hash);}catch(e){}}})();</script>
 <script src="js/dvi-scan.js?v=4" defer></script>
 <script src="js/site.js?v=56" defer></script>
-<script src="js/fleet-page.js?v=18" defer></script>
+<script src="js/fleet-page.js?v=19" defer></script>
 <script src="js/compact-fluid-checker.js?v=2" defer></script>
 </body>
 </html>

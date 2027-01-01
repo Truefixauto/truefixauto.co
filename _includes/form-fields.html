@@ -1,0 +1,6 @@
+{% assign tf_cfg = site.data.forms.forms[include.form] %}{% assign tf_to = site.data.forms.recipients[tf_cfg.recipient] %}{% assign tf_on = false %}{% if tf_cfg.enabled and tf_to.access_key != nil and tf_to.access_key != "" %}{% assign tf_on = true %}{% endif %}<input type="hidden" name="access_key" value="{{ tf_to.access_key | escape }}">
+<input type="hidden" name="subject" value="{{ tf_cfg.subject | escape }}">
+<input type="hidden" name="from_name" value="TrueFix Auto website">
+<input type="hidden" name="redirect" value="https://truefixauto.co/form-received.html">
+<input type="hidden" name="form" value="{{ include.form }}">
+<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Leave this unchecked">

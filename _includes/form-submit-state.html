@@ -1,0 +1,1 @@
+{% assign tf_cfg = site.data.forms.forms[include.form] %}{% assign tf_to = site.data.forms.recipients[tf_cfg.recipient] %}{% assign tf_on = false %}{% if tf_cfg.enabled and tf_to.access_key != nil and tf_to.access_key != "" %}{% assign tf_on = true %}{% endif %}{% unless tf_on %} disabled{% endunless %}
