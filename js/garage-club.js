@@ -196,10 +196,6 @@
   }
   function ensureCss() {
     if (document.getElementById(CSS_ID)) return;
-    if (document.body && document.body.id === "tfa-home" && document.readyState !== "complete") {
-      window.addEventListener("load", ensureCss, { once: true });
-      return;
-    }
     var link = document.createElement("link");
     link.id = CSS_ID;
     link.rel = "stylesheet";
@@ -1760,30 +1756,8 @@
       save();
     }
     ensureCss();
-    var startClub = function () {
-      addFooter();
-      addPeeks();
-    };
-    var clubCss = document.getElementById(CSS_ID);
-    if (document.body && document.body.id === "tfa-home" && (!clubCss || !clubCss.sheet)) {
-      var startedClub = false;
-      var runClub = function () {
-        if (startedClub) return;
-        startedClub = true;
-        ensureCss();
-        var link = document.getElementById(CSS_ID);
-        if (link && !link.sheet) {
-          link.addEventListener("load", startClub, { once: true });
-          link.addEventListener("error", startClub, { once: true });
-        } else {
-          startClub();
-        }
-      };
-      if (document.readyState !== "complete") window.addEventListener("load", runClub, { once: true });
-      else runClub();
-    } else {
-      startClub();
-    }
+    addFooter();
+    addPeeks();
     window.addEventListener("resize", function () {
       placeDiesel404();
       syncPanelPad();

@@ -1,4 +1,4 @@
-{% unless include.async_css %}<link rel="stylesheet" href="/css/site-search.css?v=5">{% endunless %}
+<link rel="stylesheet" href="/css/site-search.css?v=5">
 <nav class="nav" aria-label="{% if include.lang == 'es' %}Principal{% else %}Primary{% endif %}"><div class="wrap"><a class="nav-logo" href="/"><img src="{{ include.prefix }}img/logo-header.webp" srcset="{{ include.prefix }}img/logo-header.webp 204w, {{ include.prefix }}img/logo-header-2x.webp 408w" sizes="102px" width="204" height="112" alt="{% if include.lang == 'es' %}TrueFix Auto, Donde la integridad conduce{% else %}TrueFix Auto, Where Integrity Drives{% endif %}"></a><div class="nav-links">
       <div class="nav-drop" data-services>
         <button class="nav-drop-btn" type="button"{% if include.toggle %} data-services-toggle{% endif %} aria-expanded="false" aria-controls="svc-menu"{% if include.current contains "|Services|" %} aria-current="page"{% endif %}>{% if include.lang == "es" %}Servicios{% else %}Services{% endif %}</button>
