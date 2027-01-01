@@ -72,6 +72,22 @@ const zooms = [1, 1.25, 1.5];
 const MIN_CLEAR = 1.5;
 const MIN_FONT = 8.5;
 
+async function applyTextScale(page, engineName, zoom) {
+  const percent = Math.round(zoom * 100) + "%";
+  await page.evaluate((value) => {
+    const root = document.documentElement;
+    root.style.fontSize = value === "100%" ? "" : value;
+    root.style.webkitTextSizeAdjust = value === "100%" ? "" : value;
+    root.style.textSizeAdjust = value === "100%" ? "" : value;
+  }, percent);
+  if (engineName === "chromium") {
+    const session = await page.context().newCDPSession(page);
+    const size = zoom === 1 ? 16 : zoom === 1.25 ? 20 : 24;
+    await session.send("Page.setFontSizes", { fontSizes: { standard: size, fixed: size } });
+    await session.detach();
+  }
+}
+
 async function measureBadge(page) {
   return page.evaluate(async ({ minClear }) => {
     const badge = document.querySelector(".nav .sat-cel");
@@ -176,9 +192,7 @@ for (const [engineName, engine] of selected) {
       await page.goto(origin + pagePath + "?no_analytics=1", { waitUntil: "load" });
       await page.evaluate(() => (document.fonts && document.fonts.ready) || Promise.resolve());
       for (const zoom of zooms) {
-        await page.evaluate((value) => {
-          document.documentElement.style.fontSize = value === 1 ? "" : Math.round(value * 100) + "%";
-        }, zoom);
+        await applyTextScale(page, engineName, zoom);
         const bad = [];
         for (const width of widths) {
           await page.setViewportSize({ width, height: 844 });

@@ -790,6 +790,21 @@
   var root = document.getElementById('tfa-drive');
   if (!root || root.getAttribute('data-ready') === '1') return;
   root.setAttribute('data-ready', '1');
+  (function deferAreaLauncher() {
+    var path = String(location.pathname || "").split("?")[0].replace(/\/+$/, "");
+    var file = (path.split("/").pop() || "").toLowerCase();
+    if (!/^auto-repair-.+-co\.html$/.test(file)) return;
+    root.classList.add("is-deferred");
+    function reveal() {
+      var intro = document.querySelector(".intro-lift") || document.querySelector(".hero");
+      var pastIntro = intro ? intro.getBoundingClientRect().bottom <= 72 : false;
+      if (pastIntro || window.scrollY >= 600) root.classList.add("is-ready");
+      else root.classList.remove("is-ready");
+    }
+    reveal();
+    window.addEventListener("scroll", reveal, { passive: true });
+    window.addEventListener("resize", reveal);
+  })();
   var launch = root.querySelector('.tfa-drive-launch');
   var dim = root.querySelector('.tfa-drive-dim');
   var panel = document.getElementById('tfa-drive-panel');
