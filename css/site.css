@@ -1588,6 +1588,16 @@ p.about-closer,
   #tfa-home #top .hero-inner > p { margin-top: 6px; margin-bottom: 8px; }
   #tfa-home #top .hero-inner { padding-top: 4px; }
 }
+@media (max-width: 360px) and (max-height: 640px) {
+  #tfa-home #top .hero-logo { width: min(56px, 18vw); margin-bottom: 0; }
+  #tfa-home #top h1 { margin-bottom: 0; line-height: 0.84; }
+  #tfa-home #top .hero-inner > p { margin-top: 0; margin-bottom: 0; line-height: 0.98; }
+  #tfa-home #top .hero-inner { padding-top: 2px; padding-bottom: 132px; }
+  #tfa-home #top .btns { gap: 3px; }
+  #tfa-home #top .btn { padding: 8px 8px; min-height: 44px; }
+  #tfa-home #top .hero-meta,
+  #tfa-home #top .hero-addr { margin-top: 1px; margin-bottom: 0; line-height: 1.05; }
+}
 @media (max-width: 640px) {
   #tfa-contact .contact-grid > div:first-child > p a[href^="tel:"],
   #tfa-contact .contact-grid > div:first-child > p a[href^="mailto:"] {
