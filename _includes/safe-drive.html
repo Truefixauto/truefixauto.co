@@ -66,35 +66,35 @@
       <div class="tfa-drive-readout" hidden>
         <div class="tfa-drive-copy">
             <div class="tfa-drive-result" id="tfa-drive-flash" tabindex="-1" hidden>
-              <h2>{% if include.lang == "es" %}¿Qué luz de advertencia ve?{% else %}Which warning light do you see?{% endif %}</h2>
+              <p class="tfa-drive-result-title">{% if include.lang == "es" %}¿Qué luz de advertencia ve?{% else %}Which warning light do you see?{% endif %}</p>
               <p>{% if include.lang == "es" %}Las luces del tablero significan cosas distintas. Abra el decodificador de luces, toque el símbolo que coincide con el suyo y vea qué hacer.{% else %}Dashboard lights mean different things. {% if include.lang == "es" %}Abrir el decodificador de luces{% else %}Open the Warning Light Decoder{% endif %}, tap the symbol that matches yours, and see what to do next.{% endif %}</p>
               <p class="tfa-drive-decoder-wrap"><a class="tfa-drive-decoder" href="/warning-lights.html">{% if include.lang == "es" %}Abrir el decodificador de luces{% else %}Open the Warning Light Decoder{% endif %}</a></p>
               <p>{% if include.lang == "es" %}Si la luz de check engine parpadea, oríllese cuando pueda hacerlo con seguridad y llame al taller de inmediato. También puede agendar una visita.{% else %}A flashing check engine light means pull over when you can do it safely and call the shop right away. You can also schedule a visit.{% endif %}</p>
-              <h3>{% if include.lang == "es" %}Lo que revisamos en el taller{% else %}What we check in the shop{% endif %}</h3>
+              <p class="tfa-drive-shop-check">{% if include.lang == "es" %}Lo que revisamos en el taller{% else %}What we check in the shop{% endif %}</p>
               <p>{% if include.lang == "es" %}Leemos la falla guardada, revisamos datos en vivo y probamos la causa probable antes de nombrar una pieza. Lo explicamos en palabras claras. No empieza ningún trabajo hasta que usted lo apruebe.{% else %}We read the stored fault, look at live data, and test the likely cause before we name a part. We explain it in plain words. No work starts until you approve it.{% endif %}</p>
             </div>
             <div class="tfa-drive-result" id="tfa-drive-brakes" tabindex="-1" hidden>
-              <h2>{% if include.lang == "es" %}Haga remolcar el auto.{% else %}Have the car towed.{% endif %}</h2>
+              <p class="tfa-drive-result-title">{% if include.lang == "es" %}Haga remolcar el auto.{% else %}Have the car towed.{% endif %}</p>
               <p>{% if include.lang == "es" %}Un pedal suave o esponjoso, o un rechinido al frenar, es motivo para dejar de manejar. Haga remolcar el auto al taller. Un pedal suave puede significar que el auto necesita más distancia para detenerse, y un rechinido que no se va puede significar que hay metal con metal.{% else %}A soft or spongy pedal, or a grind when you brake, is a reason to stop driving. Have the car towed to the shop. A soft pedal can mean the car needs more distance to stop, and a grind that stays can mean metal is touching metal.{% endif %}</p>
-              <h3>{% if include.lang == "es" %}Lo que revisamos en el taller{% else %}What we check in the shop{% endif %}</h3>
+              <p class="tfa-drive-shop-check">{% if include.lang == "es" %}Lo que revisamos en el taller{% else %}What we check in the shop{% endif %}</p>
               <p>{% if include.lang == "es" %}Una inspección de frenos gratuita revisa las pastillas, los rotores, los cálipers y el líquido de frenos. Le decimos lo que encontramos. No hay obligación, y no empieza ningún trabajo hasta que usted lo apruebe.{% else %}A free brake inspection checks the pads, rotors, calipers, and brake fluid. We tell you what we find. There is no obligation, and no work starts until you approve it.{% endif %}</p>
             </div>
             <div class="tfa-drive-result" id="tfa-drive-click" tabindex="-1" hidden>
-              <h2>{% if include.lang == "es" %}Agende una visita al taller esta semana.{% else %}Book a shop visit this week.{% endif %}</h2>
+              <p class="tfa-drive-result-title">{% if include.lang == "es" %}Agende una visita al taller esta semana.{% else %}Book a shop visit this week.{% endif %}</p>
               <p>{% if include.lang == "es" %}Si el auto todavía maneja con normalidad, puede agendar una visita al taller esta semana. Un clic o un golpe al girar puede ser una junta desgastada, y puede empeorar si se deja así. Si el ruido es súbito y el auto se siente inseguro, oríllese y hágalo remolcar.{% else %}If the car still drives normally, you can book a shop visit this week. Clicking or popping in a turn can be a worn joint, and it can get worse if it is left alone. If the noise is sudden and the car feels unsafe, pull over and have it towed instead.{% endif %}</p>
-              <h3>{% if include.lang == "es" %}Lo que revisamos en el taller{% else %}What we check in the shop{% endif %}</h3>
+              <p class="tfa-drive-shop-check">{% if include.lang == "es" %}Lo que revisamos en el taller{% else %}What we check in the shop{% endif %}</p>
               <p>{% if include.lang == "es" %}Una bota rota puede ser señal de que la flecha necesita trabajo. Recibe fotos y notas en una inspección digital, y cotizamos cualquier reparación antes de empezar.{% else %}A torn boot can be a sign the axle needs work. You get pictures and notes in a digital vehicle inspection, and we quote any repair before work starts.{% endif %}</p>
             </div>
             <div class="tfa-drive-result" id="tfa-drive-heat" tabindex="-1" hidden>
-              <h2>{% if include.lang == "es" %}Haga remolcar el auto.{% else %}Have the car towed.{% endif %}</h2>
+              <p class="tfa-drive-result-title">{% if include.lang == "es" %}Haga remolcar el auto.{% else %}Have the car towed.{% endif %}</p>
               <p>{% if include.lang == "es" %}Deténgase y deje que el motor se enfríe. No siga manejando mientras esté caliente. El calor puede deformar piezas del motor. Cuando se enfríe, haga remolcar el auto al taller.{% else %}Stop and let the engine cool. Do not keep driving while it is hot. Heat can warp engine parts. After it cools, have the car towed to the shop.{% endif %}</p>
-              <h3>{% if include.lang == "es" %}Lo que revisamos en el taller{% else %}What we check in the shop{% endif %}</h3>
+              <p class="tfa-drive-shop-check">{% if include.lang == "es" %}Lo que revisamos en el taller{% else %}What we check in the shop{% endif %}</p>
               <p>{% if include.lang == "es" %}Hacemos una prueba de presión del sistema de enfriamiento y revisamos las mangueras, la tapa y el radiador. Incluimos fotos y notas, y explicamos el precio antes de cualquier trabajo.{% else %}We pressure test the cooling system and check the hoses, the cap, and the radiator. We include pictures and notes, and we explain the price before any work.{% endif %}</p>
             </div>
             <div class="tfa-drive-result" id="tfa-drive-crank" tabindex="-1" hidden>
-              <h2>{% if include.lang == "es" %}Agende una visita al taller esta semana.{% else %}Book a shop visit this week.{% endif %}</h2>
+              <p class="tfa-drive-result-title">{% if include.lang == "es" %}Agende una visita al taller esta semana.{% else %}Book a shop visit this week.{% endif %}</p>
               <p>{% if include.lang == "es" %}Si el motor todavía arranca, puede agendar una visita al taller esta semana. Un arranque lento en una mañana fría a menudo apunta a la batería. Si el auto no arranca, llámenos en lugar de intentos repetidos que descargan la batería.{% else %}If the engine still starts, you can book a shop visit this week. A slow crank on a cold morning often points to the battery. If the car will not start, call us instead of repeated tries that drain the battery.{% endif %}</p>
-              <h3>{% if include.lang == "es" %}Lo que revisamos en el taller{% else %}What we check in the shop{% endif %}</h3>
+              <p class="tfa-drive-shop-check">{% if include.lang == "es" %}Lo que revisamos en el taller{% else %}What we check in the shop{% endif %}</p>
               <p>{% if include.lang == "es" %}Probamos primero la batería y luego el sistema de carga, para no confundir una batería débil con la marcha o el alternador.{% else %}We test the battery first, then the charging system, so a weak battery is not confused with the starter or the alternator.{% endif %}</p>
             </div>
           </div>
