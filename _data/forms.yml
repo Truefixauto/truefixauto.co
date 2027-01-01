@@ -6,10 +6,10 @@ endpoint: https://api.web3forms.com/submit
 recipients:
   service:
     email: service@truefixauto.co
-    access_key: ""
+    access_key: "51cac6d3-d20b-4dea-89ee-ed18a149979a"
   fleet:
     email: fleet@truefixauto.co
-    access_key: ""
+    access_key: "ba07dacb-b048-4f06-811e-dc5c66646752"
 forms:
   contact:
     recipient: service
