@@ -318,7 +318,6 @@
       paint(1);
       return;
     }
-    paint(0);
     if (!("IntersectionObserver" in window)) {
       run();
       return;

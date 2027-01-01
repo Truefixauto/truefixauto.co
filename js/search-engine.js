@@ -48,6 +48,9 @@
     alignment: "alignment",
     allignment: "alignment",
     alignement: "alignment",
+    alingment: "alignment",
+    alignmnet: "alignment",
+    alignmant: "alignment",
     maintanance: "maintenance",
     maintainance: "maintenance",
     diagnostc: "diagnostics",
@@ -56,9 +59,32 @@
     brak: "brake",
     breake: "brake",
     breakes: "brakes",
+    breaks: "brakes",
+    break: "brake",
     chnage: "change",
-    chek: "check"
+    chek: "check",
+    engin: "engine",
+    emmisions: "emissions",
+    emmision: "emissions",
+    emission: "emissions",
+    tyre: "tire",
+    tyres: "tires",
+    battary: "battery",
+    batery: "battery",
+    deisel: "diesel",
+    diesal: "diesel",
+    transmision: "transmission",
+    transmisson: "transmission"
   };
+
+  var PHRASES = [
+    ["oil chnage", "oil change"],
+    ["oil chage", "oil change"],
+    ["check engin", "check engine"],
+    ["chek engine", "check engine"],
+    ["air conditioning", "air conditioning"],
+    ["a c", "air conditioning"]
+  ];
 
   var MAKE_ALIASES = {
     chevy: "chevrolet",
@@ -129,7 +155,7 @@
 
   var SYMPTOMS = [
     { keys: ["shakes when braking", "shake when braking", "shaking when braking", "vibrat", "steering wheel shakes when braking", "car shakes when i brake", "pulsing brake"], service: "/brake-repair-colorado-springs.html", title: "Brake Repair", desc: "Start with an inspection to find the cause.", badge: "Free brake inspection available", tools: ["/is-it-safe-to-drive.html", "/warning-lights.html"], guides: ["/car-shaking-when-braking-colorado-springs.html", "/blog/signs-your-brakes-need-attention.html"] },
-    { keys: ["squeal", "squeak", "grind", "grinding brakes", "brakes squeak", "metal on metal", "brakes", "brake repair", "braks"], service: "/brake-repair-colorado-springs.html", title: "Brake Repair", desc: "Start with an inspection to find the cause.", badge: "Free brake inspection available", tools: ["/is-it-safe-to-drive.html"], guides: ["/blog/signs-your-brakes-need-attention.html"] },
+    { keys: ["squeal", "squeak", "grind", "grinding brakes", "brakes squeak", "metal on metal", "brakes", "brake", "brake repair", "braks", "breaks", "breakes"], service: "/brake-repair-colorado-springs.html", title: "Brake Repair", desc: "Start with an inspection to find the cause.", badge: "Free brake inspection available", tools: ["/is-it-safe-to-drive.html"], guides: ["/blog/signs-your-brakes-need-attention.html"] },
     { keys: ["soft pedal", "spongy brake", "brake pedal to the floor", "low brake fluid"], service: "/brake-repair-colorado-springs.html", title: "Brake Repair", desc: "A soft pedal needs a brake check before more driving.", badge: "Free brake inspection available", tools: ["/is-it-safe-to-drive.html", "/fluid-check-guide.html?fluid=brake", "/checking-brake-fluid.html"], guides: ["/blog/signs-your-brakes-need-attention.html"] },
     { keys: ["pulls to the right", "pulls to the left", "pulls right", "pulls left", "car pulls", "steering wheel off center", "off-center steering", "vehicle pulls"], service: "/alignment-colorado-springs.html", title: "Wheel Alignment", desc: "Alignment is for a pull, an off-center wheel, or uneven tire wear.", tools: ["/is-it-safe-to-drive.html"], guides: [] },
     { keys: ["heater blowing cold", "heater blows cold", "no heat", "heater not working", "heat not working", "cold air from heater", "heater blowing cool"], service: "/car-heater-repair-colorado-springs.html", title: "Car Heater Repair", desc: "No heat can be low coolant, a thermostat, a blend door, or a heater core.", tools: ["/checking-coolant.html", "/fluid-check-guide.html?fluid=coolant"], guides: [] },
@@ -264,12 +290,16 @@
 
   function expandQuery(raw) {
     var q = normalize(raw);
+    PHRASES.forEach(function (pair) {
+      if (q.indexOf(pair[0]) !== -1) q = normalize(q + " " + pair[1]);
+    });
     var parts = tokens(q);
     var extra = [];
     parts.forEach(function (part) {
       if (SYNONYMS[part]) extra.push(SYNONYMS[part]);
       if (MAKE_ALIASES[part]) extra.push(MAKE_ALIASES[part]);
     });
+    if (SYNONYMS[q]) extra.push(SYNONYMS[q]);
     if (MAKE_ALIASES[q]) extra.push(MAKE_ALIASES[q]);
     return normalize(q + " " + extra.join(" "));
   }
@@ -584,6 +614,7 @@
     }
 
     var expanded = expandQuery(raw);
+    var matchText = expanded || raw;
     var pages = ((index && index.pages) || []).map(function (page) {
       return Object.assign({}, page, { kind: pageKind(page) });
     });
@@ -615,7 +646,7 @@
       uniquePush(tools, resultFromPage(pageByUrl(index, "/check-engine-light-colorado-springs.html") || { url: "/check-engine-light-colorado-springs.html", title: "Check Engine Light" }, { kind: "service", desc: "A code is a starting point, not a diagnosis." }));
     }
 
-    var light = matchLight(raw);
+    var light = matchLight(matchText);
     if (!recommended && light) {
       var lightsPage = pageByUrl(index, "/warning-lights.html") || { url: "/warning-lights.html", title: "Warning Lights" };
       recommended = resultFromPage(lightsPage, {
@@ -627,7 +658,7 @@
       });
     }
 
-    var hub = matchHub(raw);
+    var hub = matchHub(raw) || matchHub(matchText);
     if (!recommended && hub) {
       var hubPage = pageByUrl(index, hub.url) || { url: hub.url, title: hub.title, description: hub.desc };
       recommended = resultFromPage(hubPage, {
@@ -639,7 +670,7 @@
       });
     }
 
-    var symptom = matchSymptom(raw);
+    var symptom = matchSymptom(matchText);
     if (!recommended && symptom) {
       var servicePage = pageByUrl(index, symptom.service.split("?")[0]);
       if (servicePage || symptom.kind === "tool") {
@@ -665,7 +696,7 @@
       }
     }
 
-    var exact = matchExactService(raw, index);
+    var exact = matchExactService(raw, index) || matchExactService(matchText, index);
     if (exact) {
       var previous = recommended;
       var sameSymptom = symptom && symptom.service.split("?")[0] === exact.url;

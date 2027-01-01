@@ -57,7 +57,7 @@
   function loadIndex() {
     if (index) return Promise.resolve(index);
     if (indexPromise) return indexPromise;
-    indexPromise = fetch("/search.json?v=4", { credentials: "same-origin" }).then(function (res) {
+    indexPromise = fetch("/search.json?v=5", { credentials: "same-origin" }).then(function (res) {
       if (!res.ok) throw new Error("index");
       return res.json();
     }).then(function (data) {

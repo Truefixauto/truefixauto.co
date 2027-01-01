@@ -177,6 +177,8 @@ async function measureBadge(page) {
         };
       });
     const clipped = lines.some((line) => line.clippedBy);
+    const visibleText = lines.map((line) => line.text).join(" ");
+    const hoursOk = /9-5/.test(visibleText) && !/^Open$|^Abierto$/i.test(visibleText.trim());
     const book = document.querySelector(".nav-actions .btn");
     const bookBox = book ? book.getBoundingClientRect() : null;
     return {
@@ -186,6 +188,7 @@ async function measureBadge(page) {
       fontOk: lines.every((line) => line.font + 0.01 >= 8.5),
       clearOk: lines.length > 0 && lines.every((line) => line.clear + 0.01 >= minClear),
       clipOk: !clipped,
+      hoursOk,
       headerOk: !bookBox || (bookBox.right <= window.innerWidth + 1 && bookBox.left >= -1),
       worst: lines.reduce((min, line) => Math.min(min, line.clear), Infinity)
     };
@@ -231,7 +234,7 @@ for (const [engineName, engine] of selected) {
             if (window.TFAFitHours) window.TFAFitHours();
           });
           const info = await measureBadge(page);
-          const ok = !info.missing && info.strokeCount > 40 && info.fontOk && info.clearOk && info.clipOk && info.headerOk;
+          const ok = !info.missing && info.strokeCount > 40 && info.fontOk && info.clearOk && info.clipOk && info.hoursOk && info.headerOk;
           if (!ok) {
             bad.push(width + ":" + JSON.stringify({
               worst: info.worst,
@@ -260,7 +263,7 @@ for (const [engineName, engine] of selected) {
           await page.setViewportSize({ width, height: 844 });
           await forceFontScale(page, zoom);
           const info = await measureBadge(page);
-          const ok = !info.missing && info.strokeCount > 40 && info.clearOk && info.clipOk;
+          const ok = !info.missing && info.strokeCount > 40 && info.clearOk && info.clipOk && info.hoursOk;
           if (!ok) bad.push(width + ":" + JSON.stringify({ worst: info.worst, lines: info.lines, fit: await page.evaluate(() => document.querySelector(".nav .sat-cel").getAttribute("data-hours-fit")) }));
         }
         assert(
@@ -292,7 +295,7 @@ for (const [engineName, engine] of selected) {
         await page.setViewportSize({ width, height: 844 });
         await page.evaluate(() => { if (window.TFAFitHours) window.TFAFitHours(); });
         const info = await measureBadge(page);
-        if (!(!info.missing && info.strokeCount > 40 && info.clearOk && info.clipOk)) {
+        if (!(!info.missing && info.strokeCount > 40 && info.clearOk && info.clipOk && info.hoursOk)) {
           bad.push(width + ":" + JSON.stringify({ worst: info.worst, lines: info.lines }));
         }
       }

@@ -26,6 +26,8 @@ sitemap: false
 {% unless path contains ".html" %}{% assign skip = true %}{% endunless %}
 {% if path == "search.json" or path == "404.html" %}{% assign skip = true %}{% endif %}
 {% if path contains "mobile-service" %}{% assign skip = true %}{% endif %}
+{% assign path_head = path | slice: 0, 3 %}
+{% if path_head == "es/" or path_head == "en/" %}{% assign skip = true %}{% endif %}
 {% if raw contains "noindex" %}{% assign skip = true %}{% endif %}
 {% if raw contains "http-equiv" and raw contains "refresh" %}{% assign skip = true %}{% endif %}
 {% unless skip %}
@@ -34,7 +36,7 @@ sitemap: false
 {% assign title_parts = raw | split: "<title>" %}
 {% if title_parts.size > 1 %}{% assign title = title_parts[1] | split: "</title>" | first | strip_html | strip %}{% endif %}
 {% endif %}
-{% assign title = title | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&#39;", "'" | replace: "&apos;", "'" | replace: "&amp;", "&" %}
+{% assign title = title | strip_html | replace: "&nbsp;", " " | replace: "&middot;", " " | replace: "&amp;", "&" | replace: "&lt;", " " | replace: "&gt;", " " | replace: "&quot;", '"' | replace: "&#39;", "'" | replace: "&apos;", "'" | replace: "<", " " | replace: ">", " " | replace: "TRUEFIX27", " " | normalize_whitespace | strip %}
 {% assign desc = page.description | default: "" | strip %}
 {% if desc == "" %}
 {% assign desc_parts = raw | split: 'name="description" content="' %}
@@ -44,15 +46,22 @@ sitemap: false
 {% assign desc_parts = raw | split: "name='description' content='" %}
 {% if desc_parts.size > 1 %}{% assign desc = desc_parts[1] | split: "'" | first | strip %}{% endif %}
 {% endif %}
-{% assign desc = desc | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&#39;", "'" | replace: "&apos;", "'" | replace: "&amp;", "&" %}
+{% assign desc = desc | strip_html | replace: "&nbsp;", " " | replace: "&middot;", " " | replace: "&amp;", "&" | replace: "&lt;", " " | replace: "&gt;", " " | replace: "&quot;", '"' | replace: "&#39;", "'" | replace: "&apos;", "'" | replace: "<", " " | replace: ">", " " | replace: "TRUEFIX27", " " | normalize_whitespace | strip %}
 {% assign heading = "" %}
 {% assign h1_parts = raw | split: "<h1" %}
 {% if h1_parts.size > 1 %}
-{% assign heading = h1_parts[1] | split: "</h1>" | first | split: ">" | last | strip_html | strip %}
+{% assign h1_inner = h1_parts[1] | split: "</h1>" | first %}
+{% assign heading = h1_inner | prepend: "<h1" | append: "</h1>" | strip_html | strip %}
 {% endif %}
-{% assign heading = heading | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&#39;", "'" | replace: "&apos;", "'" | replace: "&amp;", "&" %}
-{% assign body = raw | strip_html | normalize_whitespace | truncate: 720 %}
-{% assign body = body | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&#39;", "'" | replace: "&apos;", "'" | replace: "&amp;", "&" %}
+{% assign heading = heading | strip_html | replace: "&nbsp;", " " | replace: "&middot;", " " | replace: "&amp;", "&" | replace: "&lt;", " " | replace: "&gt;", " " | replace: "&quot;", '"' | replace: "&#39;", "'" | replace: "&apos;", "'" | replace: "<", " " | replace: ">", " " | replace: "TRUEFIX27", " " | normalize_whitespace | strip %}
+{% assign main = raw %}
+{% if raw contains "<main" %}
+{% assign after_main = raw | split: "<main" | last | split: "</main>" | first %}
+{% assign open_bits = after_main | split: ">" %}
+{% assign open_tag = open_bits | first %}
+{% assign main = after_main | remove_first: open_tag | remove_first: ">" %}
+{% endif %}
+{% assign body = main | strip_html | replace: "&nbsp;", " " | replace: "&middot;", " " | replace: "&amp;", "&" | replace: "&lt;", " " | replace: "&gt;", " " | replace: "&quot;", '"' | replace: "&#39;", "'" | replace: "&apos;", "'" | replace: "<", " " | replace: ">", " " | replace: "TRUEFIX27", " " | normalize_whitespace | truncate: 720 %}
 {% assign url = page.url | default: "" %}
 {% if url == "/index.html" %}{% assign url = "/" %}{% endif %}
 {% if url contains "/index.html" %}{% assign url = url | replace: "index.html", "" %}{% endif %}
