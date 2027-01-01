@@ -2346,6 +2346,12 @@ h3 a.heading-link, h2 a.heading-link { padding-top: 5px; padding-bottom: 5px; ma
 .sat-cel .sat-cel-txt { position: absolute; left: 19%; right: 17%; top: 30%; bottom: 12%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; font-family: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif; font-weight: 700; text-transform: uppercase; text-align: center; line-height: 1; letter-spacing: 0.02em; }
 .sat-cel .sat-cel-txt span { display: block; font-size: 12px; line-height: 1.05; white-space: nowrap; }
 .sat-cel .sat-cel-txt { max-width: 100%; overflow: hidden; }
+@media (max-width: 380px) {
+  .nav .wrap > .sat-cel { width: 72px; height: 46px; margin-right: 6px; }
+  .nav .sat-cel .sat-cel-txt { left: 20%; right: 18%; top: 30%; bottom: 14%; }
+  .nav .sat-cel .sat-cel-txt span { font-size: 7.5px; letter-spacing: 0; line-height: 1; white-space: nowrap; }
+  .nav .sat-cel .sat-cel-txt span:nth-child(2) { font-size: 6.5px; }
+}
 @media (max-width: 388px) { .nav .wrap > .sat-cel { width: 74px; height: 47px; } .sat-cel .sat-cel-txt span { font-size: 10px; } }
 @media (max-width: 374px) { .nav .wrap > .sat-cel { width: 64px; height: 41px; } .sat-cel .sat-cel-txt span { font-size: 9px; } }
 @media (min-width: 901px) { .nav .wrap > .sat-cel { width: 100px; height: 64px; margin: 0 0 0 auto; } .sat-cel .sat-cel-txt span { font-size: 13px; } }

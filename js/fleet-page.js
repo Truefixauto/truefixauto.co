@@ -353,7 +353,7 @@
     var raf = 0;
     var elapsed = 0;
     var lastNow = 0;
-    var inView = true;
+    var inView = !("IntersectionObserver" in window);
     var pageHidden = document.visibilityState === "hidden";
     var nodeProgress = [0.12, 0.38, 0.64, 0.9];
     var lookup = [];
@@ -468,7 +468,7 @@
       for (var i = 0; i < outer.length - 1; i++) {
         var from = outer[i];
         var to = outer[i + 1];
-        var dy = Math.max(22, Math.abs(to.y - from.y) * 0.5);
+        var dy = Math.max(36, Math.abs(to.y - from.y) * 0.72);
         d += curve(from.x, from.y + dy, to.x, to.y - dy, to.x, to.y);
       }
       d += curve(outer[outer.length - 1].x, last.cy + 8, last.cx - 8, last.cy, last.cx, last.cy);
@@ -497,11 +497,11 @@
       var vb = svg.viewBox.baseVal;
       var scaleX = vb.width ? svgBox.width / vb.width : 1;
       var scaleY = vb.height ? svgBox.height / vb.height : 1;
-      var count = 280;
+      var count = mobile.matches ? 420 : 280;
       for (var i = 0; i <= count; i++) {
         var dist = len * (i / count);
         var point = path.getPointAtLength(dist);
-        var look = Math.max(2, len * 0.004);
+        var look = Math.max(mobile.matches ? 8 : 2, len * (mobile.matches ? 0.012 : 0.004));
         var ahead = Math.min(len, dist + look);
         var behind = Math.max(0, ahead - look);
         if (ahead - behind < 0.5) {
@@ -515,6 +515,18 @@
           y: (point.y - vb.y) * scaleY + (svgBox.top - boardBox.top),
           angle: Math.atan2((next.y - prev.y) * scaleY, (next.x - prev.x) * scaleX) * 180 / Math.PI
         });
+      }
+      for (var pass = 0; pass < 2; pass++) {
+        var angles = lookup.map(function (sample) { return sample.angle; });
+        for (var s = 1; s < lookup.length - 1; s++) {
+          var prevAngle = angles[s - 1];
+          var nextAngle = angles[s + 1];
+          if (prevAngle - angles[s] > 180) prevAngle -= 360;
+          if (prevAngle - angles[s] < -180) prevAngle += 360;
+          if (nextAngle - angles[s] > 180) nextAngle -= 360;
+          if (nextAngle - angles[s] < -180) nextAngle += 360;
+          lookup[s].angle = (prevAngle + angles[s] + nextAngle) / 3;
+        }
       }
     }
 
@@ -544,30 +556,18 @@
     }
 
     function measureNodes() {
-      var path = activeTrack();
-      var len = path.getTotalLength();
-      if (!len) return;
+      if (!lookup.length) return;
       var nodes = nodeCenters();
-      var boardBox = board.getBoundingClientRect();
       nodeProgress = nodes.map(function (node) {
         var best = 0;
         var bestDist = Infinity;
-        for (var i = 0; i <= 80; i++) {
-          var t = i / 80;
-          var pt = path.getPointAtLength(len * t);
-          var svg = path.ownerSVGElement;
-          var svgBox = svg.getBoundingClientRect();
-          var vb = svg.viewBox.baseVal;
-          var scaleX = vb.width ? svgBox.width / vb.width : 1;
-          var scaleY = vb.height ? svgBox.height / vb.height : 1;
-          var x = (pt.x - vb.x) * scaleX + (svgBox.left - boardBox.left);
-          var y = (pt.y - vb.y) * scaleY + (svgBox.top - boardBox.top);
-          var dx = x - node.cx;
-          var dy = y - node.cy;
+        for (var i = 0; i < lookup.length; i++) {
+          var dx = lookup[i].x - node.cx;
+          var dy = lookup[i].y - node.cy;
           var dist = dx * dx + dy * dy;
           if (dist < bestDist) {
             bestDist = dist;
-            best = t;
+            best = i / (lookup.length - 1);
           }
         }
         return best;
@@ -639,13 +639,23 @@
       }
     }
 
+    var built = false;
+    var rebuildQueued = false;
+    var section = document.getElementById("fleet-how") || board;
+
+    function sectionNear() {
+      var box = section.getBoundingClientRect();
+      return box.bottom > -240 && box.top < window.innerHeight + 240;
+    }
+
     function start() {
       pauseLoop();
       if (mobile.matches) buildMobileRoad();
       else buildDesktopRoad();
       setEvenSpacing();
-      measureNodes();
       buildLookup();
+      measureNodes();
+      built = true;
       litState = [-1, -1, -1, -1];
       if (reduce.matches) {
         showFinal();
@@ -655,19 +665,36 @@
       else paint((elapsed / DURATION) % 1);
     }
 
-    start();
-    window.addEventListener("load", start);
-    window.addEventListener("resize", start);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
-    if (reduce.addEventListener) reduce.addEventListener("change", start);
-    if (mobile.addEventListener) mobile.addEventListener("change", start);
+    function scheduleRebuild() {
+      if (rebuildQueued) return;
+      rebuildQueued = true;
+      window.requestAnimationFrame(function () {
+        rebuildQueued = false;
+        if (!built && !sectionNear()) return;
+        start();
+      });
+    }
+
+    if ("IntersectionObserver" in window) {
+      var buildObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) scheduleRebuild();
+        });
+      }, { rootMargin: "240px", threshold: 0 });
+      buildObserver.observe(section);
+    } else {
+      scheduleRebuild();
+    }
+    window.addEventListener("resize", scheduleRebuild);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleRebuild);
+    if (reduce.addEventListener) reduce.addEventListener("change", scheduleRebuild);
+    if (mobile.addEventListener) mobile.addEventListener("change", scheduleRebuild);
     document.addEventListener("visibilitychange", function () {
       pageHidden = document.visibilityState === "hidden";
       if (pageHidden) pauseLoop();
       else resumeLoop();
     });
     if ("IntersectionObserver" in window) {
-      var section = document.getElementById("fleet-how") || board;
       var observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           inView = entry.isIntersecting;

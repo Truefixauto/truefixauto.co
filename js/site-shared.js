@@ -1235,7 +1235,14 @@
     syncBookingBanner();
     if(window.__tfaBookingBannerWatch)return;
     window.__tfaBookingBannerWatch=true;
-    var obs=new MutationObserver(syncBookingBanner);
+    var obs=new MutationObserver(function(records){
+      for(var i=0;i<records.length;i++){
+        var target=records[i].target;
+        if(target&&target.classList&&target.classList.contains('path-car')) continue;
+        syncBookingBanner();
+        return;
+      }
+    });
     obs.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class','hidden']});
     window.addEventListener('resize',syncBookingBanner);
   }
