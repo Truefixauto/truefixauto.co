@@ -447,6 +447,118 @@ tfaReady(function () {
     event.stopPropagation();
   });
 
+  function happyToggleCopy(expanded) {
+    var fine = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (expanded) return fine ? "Show less \u25b4" : "Hide details \u25b4";
+    return fine ? "Read more \u25be" : "Tap for details \u25be";
+  }
+  function armHappyQuotes(root) {
+    var cards = Array.prototype.slice.call(root.querySelectorAll(".happy-card"));
+    function syncCard(card) {
+      var quote = card.querySelector(".happy-quote");
+      var text = quote && quote.querySelector("p");
+      var btn = card.querySelector(".happy-toggle");
+      if (!quote || !text) return;
+      var expanded = btn && btn.getAttribute("aria-expanded") === "true";
+      quote.classList.add("is-clamped");
+      var overflows = text.scrollHeight > text.clientHeight + 1;
+      if (expanded) quote.classList.remove("is-clamped");
+      if (!overflows && !expanded) {
+        quote.classList.remove("is-clamped");
+        if (btn) btn.remove();
+        return;
+      }
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "happy-toggle";
+        btn.setAttribute("aria-controls", text.id);
+        btn.setAttribute("aria-expanded", "false");
+        quote.insertAdjacentElement("afterend", btn);
+        btn.addEventListener("click", function () {
+          var open = btn.getAttribute("aria-expanded") === "true";
+          btn.setAttribute("aria-expanded", open ? "false" : "true");
+          quote.classList.toggle("is-clamped", open);
+          btn.textContent = happyToggleCopy(!open);
+        });
+      }
+      btn.textContent = happyToggleCopy(btn.getAttribute("aria-expanded") === "true");
+    }
+    function equalizeCards() {
+      cards.forEach(function (card) { card.style.minHeight = ""; });
+      var max = 0;
+      cards.forEach(function (card) {
+        var btn = card.querySelector(".happy-toggle");
+        if (btn && btn.getAttribute("aria-expanded") === "true") return;
+        max = Math.max(max, Math.ceil(card.getBoundingClientRect().height));
+      });
+      if (!max) return;
+      cards.forEach(function (card) {
+        var btn = card.querySelector(".happy-toggle");
+        if (btn && btn.getAttribute("aria-expanded") === "true") return;
+        card.style.minHeight = max + "px";
+      });
+    }
+    function refreshCards() {
+      cards.forEach(syncCard);
+      equalizeCards();
+    }
+    refreshCards();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(refreshCards);
+    }
+    var resizeTimer = 0;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(refreshCards, 120);
+    });
+    root.addEventListener("click", function (event) {
+      if (event.target && event.target.classList.contains("happy-toggle")) {
+        requestAnimationFrame(equalizeCards);
+      }
+    });
+  }
+
+  var happyRoot = document.querySelector("[data-happy-reviews]");
+  if (happyRoot && typeof REVIEWS !== "undefined") {
+    var happyNames = ["Iris Mendoza", "Serena Delamare", "James Curry", "mayerli perea", "Ariel Everaldo", "Rodrigo Martinez"];
+    var happyPicked = [];
+    happyNames.forEach(function (name) {
+      REVIEWS.forEach(function (review) {
+        if (review.name === name) happyPicked.push(review);
+      });
+    });
+    if (happyPicked.length) {
+      happyRoot.textContent = "";
+      happyPicked.forEach(function (review, index) {
+        var card = document.createElement("article");
+        card.className = "happy-card";
+        var stars = document.createElement("p");
+        stars.className = "happy-stars";
+        stars.setAttribute("aria-label", review.stars + " stars");
+        stars.textContent = "\u2605\u2605\u2605\u2605\u2605";
+        var quote = document.createElement("blockquote");
+        quote.className = "happy-quote";
+        var quoteText = document.createElement("p");
+        quoteText.id = "happy-quote-" + index;
+        quoteText.textContent = review.quote;
+        quote.appendChild(quoteText);
+        var name = document.createElement("p");
+        name.className = "happy-name";
+        name.textContent = review.name;
+        var src = document.createElement("p");
+        src.className = "happy-src";
+        src.textContent = "Google review";
+        card.appendChild(stars);
+        card.appendChild(quote);
+        card.appendChild(name);
+        card.appendChild(src);
+        happyRoot.appendChild(card);
+      });
+      armHappyQuotes(happyRoot);
+    }
+  }
+
   var reviewRoot = document.querySelector("[data-reviews]");
   if (reviewRoot && typeof REVIEWS !== "undefined" && !reviewRoot.querySelector(".rev")) {
     reviewRoot.textContent = "";
